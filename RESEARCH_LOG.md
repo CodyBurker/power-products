@@ -860,3 +860,7 @@ basis targets) and the counting lemmas, which are checked by scripts.
 - Lean note: `omega` hit maxRecDepth on goals containing `tyAll.card`; abstracting it with
   `obtain ⟨T, hT⟩ : ∃ T, tyAll.card = T` fixed it.
 - N₀ here is 2^(10⁹) + 10⁶ (from `polylog_le_linear`); next: an explicit, small N₀.
+- Explicit threshold: `polylog_explicit` (10⁹(log₂A+1)⁴ ≤ A for A ≥ 2⁵⁶, induction with
+  (m+1)⁴ ≤ 2m⁴) gives `power_products_ge : ∀ n ≥ 2⁵⁶ + 10⁶, Nonempty (Solution n)`.
+  The assembly is now `power_products_of_polylog A₀ hA₀`, so a smaller A₀ only needs a sharper
+  polylog bound (the binding condition is exp_partition's 10⁷P ≤ N − j − A with N − j − A ≥ 0.03A).

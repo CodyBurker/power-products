@@ -7,6 +7,7 @@ import PowerProducts.QGadget
 /-!
 # The Power Products conjecture for all sufficiently large n (construction M1)
 
+`power_products_ge : ∀ n ≥ 2⁵⁶ + 10⁶, Nonempty (Solution n)` and
 `power_products_large : ∃ N₀, ∀ n ≥ N₀, Nonempty (Solution n)`.
 
 Assembly of `research/asymptotic_proof.md`:
@@ -18,7 +19,7 @@ Assembly of `research/asymptotic_proof.md`:
 5. `solution_of_QGs`.
 
 Every numeric hypothesis is "linear in A ≥ polylog in A": it is closed by `omega` from
-`10⁹ (log₂ A + 1)⁴ ≤ A` (`polylog_le_linear`) and the integer bounds
+`10⁹ (log₂ A + 1)⁴ ≤ A` (`polylog_explicit`, A ≥ 2⁵⁶) and the integer bounds
 `8x ≤ 35 Φ(x) + 53`, `35 Φ(x) ≤ 8x + 53` (`roughCount_bound`) at x = A, A/6, A/10, A/18, A/32.
 -/
 
@@ -41,10 +42,11 @@ theorem gads_tile_count (r A : ℕ) (gads : List (Tile × ℕ))
     rw [hg, hT]
   omega
 
-/-- **Power Products for all sufficiently large n** (Lean-certified, construction M1). -/
-theorem power_products_large : ∃ N₀, ∀ n ≥ N₀, Nonempty (Solution n) := by
-  obtain ⟨A₀, hA₀⟩ := polylog_le_linear (10 ^ 9)
-  refine ⟨A₀ + 10 ^ 6, fun n hn => ?_⟩
+/-- **Construction M1**, given a threshold `A₀` beyond which `10⁹ (log₂ A + 1)⁴ ≤ A`. -/
+theorem power_products_of_polylog (A₀ : ℕ)
+    (hA₀ : ∀ A ≥ A₀, 10 ^ 9 * (Nat.log 2 A + 1) ^ 4 ≤ A) :
+    ∀ n ≥ A₀ + 10 ^ 6, Nonempty (Solution n) := by
+  intro n hn
   obtain ⟨r, A, gads, Del, Add, -, hcore, hperm, hgads, -, hElen, hDl, hAl, -, -, hAddm, -,
     hDelm, hodd, -, hcnt, -, hAN, hNA, h103, hnA⟩ := layout n (by omega)
   have hPA := hA₀ A (by omega)
@@ -124,5 +126,33 @@ theorem power_products_large : ∃ N₀, ∀ n ≥ N₀, Nonempty (Solution n) :
   refine (List.Perm.append_left _ (hgsperm.trans (List.Perm.append_left _ hQperm))).trans ?_
   rw [hEdef, ← List.append_assoc]
   exact hperm
+
+/-- `10⁹ (L + 1)⁴ ≤ 2^L` for `L ≥ 56`. -/
+theorem polylog_explicit_aux {L : ℕ} (hL : 56 ≤ L) : 10 ^ 9 * (L + 1) ^ 4 ≤ 2 ^ L := by
+  induction L, hL using Nat.le_induction with
+  | base => norm_num
+  | succ L hL ih =>
+    have h : (L + 1 + 1) ^ 4 ≤ 2 * (L + 1) ^ 4 := by
+      obtain ⟨m, rfl⟩ : ∃ m, L = m + 56 := ⟨L - 56, by omega⟩
+      ring_nf
+      nlinarith [sq_nonneg m, mul_nonneg (Nat.zero_le m) (sq_nonneg m)]
+    calc 10 ^ 9 * (L + 1 + 1) ^ 4 ≤ 10 ^ 9 * (2 * (L + 1) ^ 4) := Nat.mul_le_mul_left _ h
+      _ = 2 * (10 ^ 9 * (L + 1) ^ 4) := by ring
+      _ ≤ 2 * 2 ^ L := Nat.mul_le_mul_left _ ih
+      _ = 2 ^ (L + 1) := by ring
+
+/-- `10⁹ (log₂ A + 1)⁴ ≤ A` for `A ≥ 2⁵⁶`. -/
+theorem polylog_explicit {A : ℕ} (hA : 2 ^ 56 ≤ A) : 10 ^ 9 * (Nat.log 2 A + 1) ^ 4 ≤ A := by
+  have hA0 : A ≠ 0 := by positivity
+  have hL : 56 ≤ Nat.log 2 A := Nat.le_log_of_pow_le (by norm_num) hA
+  exact (polylog_explicit_aux hL).trans (Nat.pow_log_le_self 2 hA0)
+
+/-- **Power Products for every n ≥ 2⁵⁶ + 10⁶** (Lean-certified, construction M1). -/
+theorem power_products_ge (n : ℕ) (hn : 2 ^ 56 + 10 ^ 6 ≤ n) : Nonempty (Solution n) :=
+  power_products_of_polylog (2 ^ 56) (fun _ hA => polylog_explicit hA) n hn
+
+/-- **Power Products for all sufficiently large n.** -/
+theorem power_products_large : ∃ N₀, ∀ n ≥ N₀, Nonempty (Solution n) :=
+  ⟨2 ^ 56 + 10 ^ 6, power_products_ge⟩
 
 end PowerProducts

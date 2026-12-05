@@ -11,9 +11,9 @@ _Last updated: 2026-12-05 (research run 1 in progress)._
 
 **Milestone M1 reached 2026-12-05: `power_products_large : ∃ N₀, ∀ n ≥ N₀, Nonempty (Solution n)`
 is PROVEN in Lean** (`PowerProducts/Large.lean`; axioms propext, Classical.choice, Quot.sound only;
-`scripts/check.sh` passes). The infinite case is settled formally; the N₀ it yields comes from
-`polylog_le_linear 10⁹` (2^(10⁹) + 10⁶), so the remaining work is an explicit small N₀ and the finite
-range below it.
+`scripts/check.sh` passes), with the explicit threshold **`power_products_ge : ∀ n ≥ 2⁵⁶ + 10⁶`**
+(≈ 7.2·10¹⁶). The infinite case is settled formally. Remaining: the finite range 3 ≤ n < 2⁵⁶ + 10⁶
+(Lean-certified today: n ≤ 1000), by lowering the threshold and/or uniform constructions.
 
 Milestone reached 2026-12-05: a **computer-assisted proof** (Python-checked, not Lean) covers every
 n ≥ 3. That is Lean certificates for n ≤ 1000, exact sweeps for 1000..77169 and the lemmas of
@@ -40,7 +40,7 @@ is `research/plan_full_lean.md`.
 | Base selection: core gadgets excluded; `gcount r A` (non-core gadgets with max ≤ A) grows by ≤ 1 per step and is unbounded; `selA r G` (least A with ≥ G) has `gcount = G` exactly; `|baseSet r A| = 4·gcount r A` | PROVEN (standard axioms) | `PowerProducts/Base.lean` |
 | 7-rough sequence ρ(i) = 210⌊i/48⌋ + RES[i mod 48]: coprime, Φ(ρ(i)) = i+1, every rough number is some ρ(i), ρ(i+48) = ρ(i)+210, gaps ∈ {2,4,6,8,10} | PROVEN (standard axioms; residues kernel-checked) | `PowerProducts/RoughSeq.lean` |
 | (B1) class structure: x ≤ A is a non-base iff its rough index lies in [Φ(A/max τ), Φ(A/s)) (`nonbase_iff_index`); for rough k: k ≤ y ↔ Φ(k) ≤ Φ(y) | PROVEN (standard axioms) | `PowerProducts/Classes.lean` |
-| **`power_products_large`: ∃ N₀, ∀ n ≥ N₀, `Nonempty (Solution n)`** (construction M1) | PROVEN (standard axioms) | `PowerProducts/Large.lean`, `research/asymptotic_proof.md` |
+| **`power_products_ge`: ∀ n ≥ 2⁵⁶ + 10⁶, `Nonempty (Solution n)`; `power_products_large`** (construction M1) | PROVEN (standard axioms) | `PowerProducts/Large.lean`, `research/asymptotic_proof.md` |
 | Basic library: `prodPow` algebra (append, perm, `= List.prod`), `isPermOfRange_iff` (↔ `List.Perm` of `range' 1 m`), `Solution.ofPerm`, `Solution.swap`, `Solution.length` | PROVEN (standard axioms only) | `PowerProducts/Basic.lean` |
 | Cube gadget: multiplicative 3-cube of bases + additive 3-cube of exponents, sides by parity, is balanced (`cube_balanced`); balanced gadgets combine (`prodPow_flatMap_balanced`) | PROVEN (propext only) | `PowerProducts/Cube.lean`, `research/cube_gadgets.md` |
 | Cube-gadget construction (≈ 99% cubes + 32-number CP-SAT repair) solves n = 2000, 2200, …, 3400 | COMPUTATIONALLY VERIFIED | `scripts/cube_construct.py` |
