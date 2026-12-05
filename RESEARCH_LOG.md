@@ -773,3 +773,9 @@ basis targets) and the counting lemmas, which are checked by scripts.
   by 210m, m ≤ 1 + #removed between; #pairs with m ≥ 2 ≤ #removed row cells), `rows_squares` and
   `rows_squares_disjoint` (all rows: squares Q with q.2.1 = q.1 + 210m, ≤ |O| + 1 leftover pairs
   of difference ≤ 210(|O|+1), T cells at the row tops, Σ len ≤ 4·#210-squares + #rows + 3|O| + 2).
+
+## 2026-12-05 — M1 Lean: ClassDecomp
+
+- `PowerProducts/ClassDecomp.lean` (sub-agent): `smoothList`, `classRun`, `nonbase_perm`
+  ({x ∈ [1, A] : A < cellMax x} is exactly the disjoint union of the class runs),
+  `smoothList_length` (≤ (log₂A + 1)⁴ classes), `mem_classRun`, `sv_rough_smooth_mul`.
