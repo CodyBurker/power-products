@@ -48,6 +48,8 @@ def main() -> None:
             "`scripts/generate_certificates.py` from `data/solutions.json`. Do not edit by hand. -/\n\n"
             "namespace PowerProducts\n\n" + body + "\nend PowerProducts\n")
     mods = sorted(p.stem for p in outdir.glob("N*_N*.lean"))
+    # large-n certificates from scripts/cube_lean.py live in Big/ and are kept
+    mods += sorted(f"Big.{p.stem}" for p in (outdir / "Big").glob("N*.lean"))
     (outdir.parent / "Certificates.lean").write_text(
         "".join(f"import PowerProducts.Certificates.{m}\n" for m in mods))
 

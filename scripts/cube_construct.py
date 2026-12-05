@@ -205,6 +205,22 @@ def repair_smooth(bases: list[int], exps: list[int], timeout: float, workers: in
 def construct(n: int, reserve: int = 16, timeout: float = 60):
     """reserve: minimum number of small 7-smooth numbers kept out of the cubes. The leftover set
     is then (reserve numbers, used as bases) + (as many leftover exponents)."""
+    parts, k, x = construct_parts(n, reserve, timeout)
+    if parts is None:
+        return None, k, x
+    bc, ec, L, R = parts
+    L, R = list(L), list(R)
+    for b, e in zip(bc, ec):
+        for idx in range(8):
+            i, j, l = idx & 1, (idx >> 1) & 1, (idx >> 2) & 1
+            (L if (i + j + l) % 2 == 0 else R).append((b[idx], e[idx]))
+    return (sorted(L), sorted(R)), k, x
+
+
+def construct_parts(n: int, reserve: int = 16, timeout: float = 60):
+    """As `construct`, but keeps the structure: returns ((bc, ec, L_rep, R_rep), cubes, leftover)
+    with base cube bc[t] paired with exponent cube ec[t] (corner index i + 2j + 4l) and (L_rep,
+    R_rep) the repaired leftover; or (None, cubes, leftover) on failure."""
     N = 2 * n
     K = max(0, (n - reserve) // 8)                     # target number of cube pairs
     K = min(K, len(base_cubes(N, 8 * K)))              # fewer if the base side runs short
@@ -244,11 +260,7 @@ def construct(n: int, reserve: int = 16, timeout: float = 60):
     if rep is None:
         return None, len(bc), len(X)
     L, R = rep
-    for b, e in zip(bc, ec):
-        for idx in range(8):
-            i, j, l = idx & 1, (idx >> 1) & 1, (idx >> 2) & 1
-            (L if (i + j + l) % 2 == 0 else R).append((b[idx], e[idx]))
-    return (sorted(L), sorted(R)), len(bc), len(X)
+    return (bc, ec, sorted(L), sorted(R)), len(bc), len(X)
 
 
 def main() -> int:
