@@ -54,3 +54,14 @@ beyond `propext`, `Classical.choice`, `Quot.sound`, or a broken Python certifier
 - Unverified or experimental Lean goes in `research/scratch/` (not part of the Lake library) or on
   an experiment branch.
 - Python tools are untrusted discovery aids; only Lean results count as PROVEN.
+
+## Long sweeps and stored solutions
+
+- `scripts/sweep_and_push.sh "<n values>"` runs `scripts/cube_construct.py` per n, saves each
+  verified solution as `data/cube_solutions/n<NNNNN>.json.gz` (fields n, lhs, rhs, method, …),
+  appends a summary line to `data/cube_sweep.csv`, and commits + pushes at least every
+  `PUSH_EVERY` seconds (default 300). It skips n already saved, so it can simply be restarted.
+- While such a sweep runs, wrap your own git commands in `flock .git/agent.lock …` to avoid
+  index-lock clashes with its automatic commits.
+- Check stored solutions with `scripts/verify.py`-style exact checks before relying on them; they
+  are COMPUTATIONALLY VERIFIED, not Lean-verified.
