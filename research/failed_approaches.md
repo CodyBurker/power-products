@@ -33,3 +33,11 @@ the run. Greedy cubes below N − W followed by an exact CP-SAT cover of the top
 n = 2002..2007 (infeasible even after enforcing the mod-4 invariants of additive cubes). Not
 proven impossible: the greedy prefix may be the culprit. See RESEARCH_LOG 2026-12-05
 "Translation-invariant exceptional gadgets".
+
+## Packings of R_X with losses in a fixed small set (2026-12-05)
+
+`research/scratch/fixed_loss.py 400 1,2,3,4,6,8`: for most X ≤ 147 there is NO parallelogram
+packing of the 7-smooth numbers ≤ X whose uncovered cells all lie in {1,2,3,4,6,8} (INFEASIBLE or
+UNKNOWN in 57 of 57 tested X apart from 8). Newly added large smooth numbers cannot be packed until partners exist,
+so losses sit near the top of R_X. The greedy infinite tiling (RESEARCH_LOG, "uniform base
+side") takes this into account: lost cells lie in (A/ratio, A].
