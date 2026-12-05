@@ -59,3 +59,31 @@ theorem cube_balanced (C P0 P1 Q0 Q1 R0 R1 e α β γ : ℕ) :
     prodPow [(C*P0*Q0*R0, e), (C*P1*Q1*R0, e+α+β), (C*P1*Q0*R1, e+α+γ), (C*P0*Q1*R1, e+β+γ)] =
     prodPow [(C*P1*Q0*R0, e+α), (C*P0*Q1*R0, e+β), (C*P0*Q0*R1, e+γ), (C*P1*Q1*R1, e+α+β+γ)]
 ```
+
+## Computational status of the covering conjecture (2026-12-05)
+
+`scripts/cube_construct.py` builds solutions in which ≈ 99% of 1..2n is covered by cube gadgets,
+for n = 2000..3400 (sampled every 200), with a fixed exceptional part of 32 numbers
+(16 small 3-smooth bases with even total 2- and 3-adic valuation + 16 leftover exponents,
+solved by a 2-equation CP-SAT model). For n ≤ 1800 the base side currently yields too few
+cubes. Upper bounds on column-pure covers: 3-smooth rows ≈ 0.38 N (insufficient),
+7-smooth rows 0.500 N (N = 3000), 0.537 N (N = 12000).
+
+## Proof blueprint (what a universal proof along these lines needs)
+
+1. **Lean glue (done):** `cube_balanced`, `prodPow_flatMap_balanced`, `Solution.ofPerm`,
+   `isPermOfRange_iff`.
+2. **Uniform base cubes.** An explicit rule, valid for all N ≥ N₀, choosing disjoint
+   multiplicative cubes P × {k, k'} (P a parallelogram of 7-smooth rows, k, k' 7-rough columns).
+   Packing efficiency only matters for small column types X = N // k (finitely many, a fixed
+   table); for large X a block rule (e.g. s·{1,2,3,6}, s = 4^i 9^j 5^c 7^d) loses a vanishing
+   fraction. Exact count control: drop cubes to hit the target.
+3. **Uniform exponent cubes.** The complement is a union of row segments s·(7-rough ∩ (L, U]);
+   7-rough numbers are periodic mod 210 (48 residues), so 8 consecutive terms of a residue class
+   form an additive cube. Leftover ≤ 7 per residue per segment: bounded only if the number of
+   row segments is bounded — the main technical risk.
+4. **Exceptional part.** A fixed-shape gadget family for "small 3-smooth bases + large nearly
+   equal exponents" (parity conditions known), proven once symbolically.
+5. **Counting lemmas** for 7-rough numbers in intervals (periodicity mod 210 suffices; no prime
+   number theory needed). This is what makes a Lean proof plausible: everything is defined by
+   divisibility by 2, 3, 5, 7 and sizes, never by primality.

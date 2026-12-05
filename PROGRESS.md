@@ -18,6 +18,7 @@ _Last updated: 2026-12-05 (research run 1 in progress)._
 | `Nonempty (Solution n)` for n = 7..40 | PROVEN (kernel `decide`, no axioms; < 1 s each) | `PowerProducts/Certificates/` |
 | Basic library: `prodPow` algebra (append, perm, `= List.prod`), `isPermOfRange_iff` (↔ `List.Perm` of `range' 1 m`), `Solution.ofPerm`, `Solution.swap`, `Solution.length` | PROVEN (standard axioms only) | `PowerProducts/Basic.lean` |
 | Cube gadget: multiplicative 3-cube of bases + additive 3-cube of exponents, sides by parity, is balanced (`cube_balanced`); balanced gadgets combine (`prodPow_flatMap_balanced`) | PROVEN (propext only) | `PowerProducts/Cube.lean`, `research/cube_gadgets.md` |
+| Cube-gadget construction (≈ 99% cubes + 32-number CP-SAT repair) solves n = 2000, 2200, …, 3400 | COMPUTATIONALLY VERIFIED | `scripts/cube_construct.py` |
 | H1-shaped (class zero-sum) solutions exist for n = 3..40 | COMPUTATIONALLY VERIFIED | `data/solutions_h1.json` |
 | Supplied Python certifier finds solutions for n = 3..10 | COMPUTATIONALLY VERIFIED | `certify_power_products.py` |
 
@@ -52,13 +53,14 @@ What is known about covers (RESEARCH_LOG, "how far do column-pure cube covers re
 - rows = 7-smooth numbers, columns = 7-rough parts: upper bound 0.500 N (N = 3000),
   0.537 N (N = 12000) — enough room for large N.
 
-Recommended next steps, in order:
-1. Constructive cover generator with 7-smooth rows: pair columns of equal type, pack
-   parallelograms (twin-column cubes), greedily split the complement into additive cubes,
-   repair the leftover with CP-SAT. Measure leftover size vs N. If bounded or tiny, look for a
-   uniform rule (step 3 gate).
-2. Use the generator to extend Lean certificates (currently n ≤ 40).
-3. Formalise: a `Solution` from a list of cube gadgets + exceptional gadgets (generic lemma).
+Recommended next steps, in order (details: "Proof blueprint" in `research/cube_gadgets.md`):
+1. Make the cube construction uniform: fixed packing table for small column types + block rule
+   for large ones; check whether the exponent-side leftover stays bounded as n grows.
+2. Close the gap n = 41..1999 computationally (better column pairing, or P = 5/7 mix, or a
+   larger repair), so the computational range is contiguous.
+3. End-to-end Lean certificate for one large n via cube gadgets (tests the proof pipeline:
+   `Solution.ofPerm` + `prodPow_flatMap_balanced` + `cube_balanced`).
+
 ## Blockers
 
 None.
