@@ -652,3 +652,6 @@ basis targets) and the counting lemmas, which are checked by scripts.
   Σ = 0.572832; C/4 = 0.573336) the (B3) requirement A ≤ 0.9573 N holds from N ≈ 6.7·10⁵. Below
   that, (B3) will be checked on n-intervals with exact Φ sums (monotone in A). This needs a
   closed-form `roughCount` (48⌊x/210⌋ + table) for kernel speed.
+- `PowerProducts/Core.lean`: the cores of `cores.json` as exponent-vector entries; `core_balanced`
+  (all four, every N ≥ 20; closes GAP 3 "Lemma 0" of `AUDIT_proof.md`). `Rough.lean`:
+  `roughCountFast` (48⌊x/210⌋ + table) with `roughCountFast_eq`.
