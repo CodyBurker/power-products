@@ -733,3 +733,14 @@ basis targets) and the counting lemmas, which are checked by scripts.
   narrowed to [a+7, a+7+26h₀] (else 79h₀ and A₀ ≈ 3.27·10¹¹); Lemma H gives ≤ ⌊3h/2⌋
   non-block squares, not h; no upper bound on N stated (N ≤ 2A + 26 suffices); threshold.py
   checked grid points only (auditor re-checked per interval with the fixes: passes from 3.1·10¹¹).
+
+## 2026-12-05 — Audit fixes applied to `asymptotic_proof.md`; threshold re-checked on intervals
+
+- All audit findings addressed in the text: (I2) now 52h₀ with b ∈ [a+7, a+7+26h₀]; Lemma H gives
+  ≤ ⌊3h₀/2⌋ non-blocks (irregular total still ≤ 2h₀); (S1) with D̄ − 106; Φ(A/10) − 2,
+  Φ(A/18) − 2; explicit N ≤ 2A + 26; (R) squares (≤ 24(Ψ+3)) counted in 𝒬_W; |X| ≤ 47;
+  Lemma Z hypotheses |𝒬_W| ≥ 660 + 4K + 2 and (Z4) ≥ |X| + 1.
+- `threshold.py` rewritten: every interval [L, 1.01L] checked (supplies at L, demands at 1.01L),
+  K from N ≤ 2A + 26. All 4000 intervals pass from A₀ ≈ 2.45·10¹¹ (simple) and 3.6·10⁹ (with
+  (R)); the 52h₀ fix lowers A₀ from the earlier 3.1·10¹¹.
+- New Lean to-do from the audit: strengthen `holes_lemma` (blocks ++ M, |M| ≤ ⌊3h/2⌋).
