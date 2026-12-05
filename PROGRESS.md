@@ -39,6 +39,9 @@ CHARTER.md §6–§9; the charter's integrity, git and documentation rules still
 | 3 | **Main gate:** structured solutions, look for a pattern uniform in n or n mod M | IN PROGRESS: cube covers | `ccr-3f092685-h6ymcu` |
 | 4 | Lean reduction theorem: a design gives a `Solution n` | blocked on 3 | — |
 | 5 | Formalise the pattern: one infinite family, then all n | blocked on 3, 4 | — |
+| 6 | Independent check of Lemma (B): recompute Φ, G(A), Σ_τ 1/max τ = C/4, the analytic error vs 0.00145 N crossover | IN PROGRESS | `help/verify-capacity` (hermes sub-agent; runs outside this repo, lands on that branch) |
+| 7 | Independent check of Lemma (E1): per-period rough-pair counts, blocked cells ≤ 6i, the 15⌊(M−α−D)/210⌋ > 12i inequality | IN PROGRESS | `help/verify-e1` (hermes sub-agent; runs outside this repo, lands on that branch) |
+| 8 | Adjacent-literature memo, narrow: PTE equivalence, absorption/divisibility barriers, prior existence theorem | IN PROGRESS | `help/lit-memo` (hermes sub-agent; runs outside this repo, lands on that branch) |
 
 When you take a step, write your branch name in the last column, commit and push **before**
 doing the work, so a concurrent agent does not duplicate it.
