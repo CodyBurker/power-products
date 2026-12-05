@@ -186,8 +186,9 @@ def repair_smooth(bases: list[int], exps: list[int], timeout: float, workers: in
         c[b] = m.NewIntVar(-max(exps), max(exps), '')
         m.Add(c[b] == w).OnlyEnforceIf(s)
         m.Add(c[b] == -w).OnlyEnforceIf(s.Not())
-    for p in (2, 3):
-        m.Add(sum(factor(b).get(p, 0) * c[b] for b in bases if b > 1) == 0)
+    for p in PS:
+        if any(b % p == 0 for b in bases):
+            m.Add(sum(factor(b).get(p, 0) * c[b] for b in bases if b % p == 0) == 0)
     sv = cp_model.CpSolver()
     sv.parameters.max_time_in_seconds = timeout
     sv.parameters.num_workers = workers
@@ -206,28 +207,31 @@ def construct(n: int, reserve: int = 16, timeout: float = 60):
     is then (reserve numbers, used as bases) + (as many leftover exponents)."""
     N = 2 * n
     K = max(0, (n - reserve) // 8)                     # target number of cube pairs
-    # 3-smooth numbers only: then the repair only has to balance the primes 2 and 3
-    # (a reserve with 7 and 14 but not 21 is infeasible). Column 1 never enters base cubes.
+    K = min(K, len(base_cubes(N, 8 * K)))              # fewer if the base side runs short
+    # Reserve = r small smooth numbers used as bases in the repair (column 1: never in cubes).
+    # Prefer 3-smooth (only primes 2, 3 to balance; a reserve with 7 and 14 but not 21 is
+    # infeasible); if more are needed, use 7-smooth. Leftover exponents are nearly equal, so the
+    # reserve needs an even total p-adic valuation for every prime p, or no balance exists.
+    r = n - 8 * K
     smooth3 = [x for x in smooth_upto(N) if x % 5 and x % 7]
-    # leftover exponents are nearly equal (top of the range), so sum of ±v_p(b) must vanish:
-    # pick the reserve with even total 2-adic and 3-adic valuation.
-    r = n - 8 * K                                      # r in [reserve, reserve + 7]
-    keep = set(smooth3[:r])
+    if r > len(smooth3) - 2:
+        smooth3 = smooth_upto(N)
     v = lambda x, p: factor(x).get(p, 0)
-    if sum(v(x, 2) for x in keep) % 2 or sum(v(x, 3) for x in keep) % 2:
-        base = smooth3[:r - 1]
-        for cand in smooth3[r - 1:]:
-            t = base + [cand]
-            if sum(v(x, 2) for x in t) % 2 == 0 and sum(v(x, 3) for x in t) % 2 == 0:
-                keep = set(t)
-                break
-        else:
-            for i, j in combinations(range(r, len(smooth3)), 2):
-                t = smooth3[:r - 2] + [smooth3[i], smooth3[j]]
-                if sum(v(x, 2) for x in t) % 2 == 0 and sum(v(x, 3) for x in t) % 2 == 0:
-                    keep = set(t)
+    even = lambda t: all(sum(v(x, p) for x in t) % 2 == 0 for p in PS)
+    keep = set(smooth3[:r])
+    if not even(keep):
+        found = False
+        for drop in range(1, 4):
+            head = smooth3[:r - drop]
+            for tail in combinations(smooth3[r - drop:r - drop + 12], drop):
+                if even(head + list(tail)):
+                    keep, found = set(head + list(tail)), True
                     break
+            if found:
+                break
     bc = base_cubes(N, 8 * K)
+    if r > len(smooth3):
+        return None, len(bc), 2 * r
     used = {x for cb in bc for x in cb}
     rest = set(range(1, N + 1)) - used - keep
     ec = exponent_cubes(rest, len(bc))
@@ -255,6 +259,7 @@ def main() -> int:
     ap.add_argument("--reserve", type=int, default=16)
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--csv", default=None, help="append one summary line per n (n,ok,cubes,leftover,seconds)")
     args = ap.parse_args()
     out = Path(args.out) if args.out else None
     data = json.loads(out.read_text()) if out and out.exists() else {"solutions": [], "failures": []}
@@ -274,6 +279,9 @@ def main() -> int:
             data["solutions"].append({"n": n, "lhs": sol[0], "rhs": sol[1], "method": "cube+repair",
                                       "cubes": k, "leftover": x, "runtime_s": round(dt, 2),
                                       "python_verified": ok, "lean_verified": False})
+        if args.csv:
+            with open(args.csv, "a") as f:
+                f.write(f"{n},{int(sol is not None)},{k},{x},{dt:.1f}\n")
         if out:
             data["solutions"].sort(key=lambda r: r["n"])
             out.write_text(json.dumps(data, separators=(",", ":")).replace('{"n"', '\n{"n"') + "\n")
