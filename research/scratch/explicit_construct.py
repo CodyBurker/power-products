@@ -29,6 +29,7 @@ PAIRING = ['greedy']
 SMALL_S = 200
 ASSIGN = ['mix']
 BIG_SPAN = [40]
+ROW_STATS = [None]
 TILES = json.load(open('data/tilings/hybrid_S1000.json'))['tiles']
 CORES = json.load(open('data/tilings/cores.json'))
 
@@ -291,6 +292,32 @@ def balance(gads):
             if c != 1 and other == 1 and not swap[g]:
                 swap[g] = True
                 need -= 1
+    # completeness of the basis directions: move small coefficients onto them by swaps
+    BASL = [(1, 0, 0, 0), (0, 1, 0, 0), (-2, 0, 1, 0), (0, 2, 0, -1)]
+    for b in BASL:
+        for _ in range(G):
+            cs = sorted(c for c, _, _ in coefs()[b])
+            tot, bad = 0, None
+            for c in cs:
+                if c > tot + 1:
+                    bad = c
+                    break
+                tot += c
+            if bad is None:
+                break
+            # a gadget with b in one slot carrying a coefficient >= bad, the other slot < bad
+            cand = None
+            for g, (dv, du, p, q) in enumerate(gads):
+                cv, cu = (q, p) if swap[g] else (p, q)
+                if dv == b and cv >= bad and cu < bad and du not in BASL:
+                    cand = g
+                    break
+                if du == b and cu >= bad and cv < bad and dv not in BASL:
+                    cand = g
+                    break
+            if cand is None:
+                break
+            swap[cand] = not swap[cand]
     # (a) parity: r = sum_delta (S_delta mod 2) delta must be 0 mod 2
     def parity_vec():
         D = coefs()
@@ -464,7 +491,15 @@ def construct(n):
     E = set(range(1, N + 1)) - cells - C - top
     assert len(E) == 4 * G
     M = max(cells)
-    if PAIRING[0] in ('sqdp', 'greedy'):
+    if PAIRING[0] == 'rows':
+        import row_scheme
+        sq, st = row_scheme.row_scheme(E, square_greedy)
+        if sq is None:
+            return None, f"row scheme: {st}"
+        ROW_STATS[0] = st
+        allx = sorted(x for a, p, q in sq for x in (a, a + p, a + q, a + p + q))
+        assert allx == sorted(E), "row scheme: not a partition of E"
+    elif PAIRING[0] in ('sqdp', 'greedy'):
         sq, stuck = (square_dp if PAIRING[0] == 'sqdp' else square_greedy)(E)
         if sq is None:
             return None, f"square dp stuck at {stuck}"

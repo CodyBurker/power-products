@@ -380,3 +380,30 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   `research/square_architecture.md`. The remaining gap for all n is the square partition lemma
   (E″); sub-steps and two failed alternatives recorded (forced tile {4,8,12,24}: capacity 0.464;
   class-AP partition + top absorber: too many leftovers for moderate n).
+
+## 2026-12-05 (night, cont.) — Row scheme: a structured exponent partition (toward a proof of E″)
+
+- `research/scratch/row_scheme.py` (PAIRING = 'rows' in `explicit_construct.py`): rows = residue
+  classes mod 210. **Rough rows** are full APs of step 210 above A/6: consecutive members give
+  pairs (x, x+210), and any two pairs with equal difference form a square. **Non-rough rows**:
+  consecutive members ≤ 840 apart are paired; equal-difference pairs ≤ 2000 apart are grouped
+  into squares; everything else (sparse/deep elements, unmatched pairs) goes to Y. **Y** is
+  absorbed in increasing order: odd y by a square {y, a, b, a+b−y} of free rough numbers (the
+  one with the smallest top), even elements paired consecutively, each pair (e, e+D) with a rough
+  partner pair (o, o+D). **Run-parity rule:** a rough cell may be used only if every non-final
+  run of its row stays even (then no rough pair crosses a hole); this needed no fallback in any
+  test once unmatched pairs are dissolved before absorption. Leftovers T (≈ one per row, all
+  within 1500 of M) are absorbed by the top interval via partner pairs (t, t+D); the interval
+  minus the partners is cut by the greedy.
+- **Results (COMPUTATIONALLY VERIFIED):** n = 5000, 7000, 10⁴, 1.5·10⁴, 2·10⁴, 2.5·10⁴, 3·10⁴,
+  5·10⁴, 10⁵. Max span 1480–2561. n = 3000 fails: |I| = 169 is too small for |T| = 126.
+- **Invariants found:** (i) in one rough row run, any re-pairing has an even number of
+  even-multiple-of-210 pairs (a parity argument on level colours), so a single unmatched pair of
+  difference 420 can never be repaired inside the rough rows; (ii) absorbing in a region whose
+  rows already have holes above is impossible under the run-parity rule (rows are "locked") —
+  hence the single ordered pass.
+- **Why it matters:** each step is now a local rule whose success is a finite statement
+  (absorber existence for every row-parity state: an F2 system per residue; non-rough row level
+  patterns: periodic in the dense part; top absorption: interval with ≤ 2|T| holes). This is
+  the proof template for (E″); the greedy remains the practical default (it also works at
+  n < 5000).
