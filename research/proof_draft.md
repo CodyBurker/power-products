@@ -66,7 +66,8 @@ Consequences, each used by a checker:
   and k₀ ≥ 7 gives 6s·k₀ > A. Only (P2) with k′ = 1 and τ′ = τ(s) deletes one. The other cells
   2s, 3s, 6s of a T0 tile are not T0-mins, and a fixed tile contains no T0-min (> 1000). So the
   swap deletes ≤ 1 T0-min singleton (Lemma D).
-* (Pc) rough cells: ≤ 15 rough cells change, so Σ_rows ⌊ℓ_r/2⌋ drops by ≤ 15 (Lemma W, `− 15`).
+* (Pc) rough cells: ≤ 15 cells change; they are counted among the removed cells H of the row
+  loss in Lemma W (1.5 each).
 * (Pd) big squares. Lemma N counts *every* g-pair a of a class as a potential lower pair, with
   span ≤ s·(distance to the next g-pair of the same class). That holds whatever the phase of the
   merged list of difference s·g, so a perturbation never matters through the merged lists. It
@@ -105,8 +106,12 @@ difference multiplicities (gaps g ∈ {2, 4, 6, 8, 10}; d = s·g) (±10). ∎
 odd elements (x + (x+p+q) ≡ (x+p) + (x+q)). So, after adding ≤ 3 of the lowest elements of I
 to S, both #even(S) and #odd(S) are even.
 
-**Step 3 (E1: partners).** Pair S: evens first, then odds, each sorted, consecutively, but never
-at distance 210 (then take the next one). For each pair (e, e + D) choose a partner pair
+**Step 3 (E1: partners).** Pair S (`class_scheme.pair_singletons`): evens first, then odds,
+each sorted, consecutively, but never at distance 210 (then take the next one). If the last pair
+of a parity would be (u, u + 210), re-pair it with the previous pair (p, q) as
+(p, u), (q, u + 210) or (p, u + 210), (q, u). The first fails only if p = u − 210, the second
+only if q = u − 210, so one of them works (≥ 4 elements of each parity, Lemma D). Every pair
+then lies within 4 consecutive same-parity elements of S. For each pair (e, e + D) choose a partner pair
 (o, o + D) of isolated free rough cells, o ∈ [⌊A/6⌋ + 1, M − D). A cell is isolated if its
 row neighbours x ± 210 are free rough cells, or lie outside (A/6, M). The square is
 {e, e+D, o, o+D}.
@@ -131,9 +136,11 @@ attained, at D = 2, and that the 12i over-count is valid.)
   So s is a singleton.
 * The parity swap deletes at most one of these: only the new gadget can contain such an s as a
   cell, and the removed gadget's cells never fall into such a class.
-* Let g = the largest gap between same-parity points of {⌊A/6⌋} ∪ {T0-mins in (A/5, A]} ∪
-  {A + 3} after deleting any one T0-min. Consecutive same-parity singletons are ≤ g apart, and a
-  pair skips at most one element, so every D ≤ 2g.
+* Let T = {⌊A/6⌋} ∪ {T0-mins in (A/5, A] of one parity} ∪ {A + 12} (all singletons lie in
+  (A/6, A + 12]: M ≤ A + 9 and the ≤ 3 parity elements are ≤ M + 2), and g = the largest
+  two-step gap of T. Require ≥ 4 T0-mins per parity. The singletons of that parity contain T
+  minus ≤ 1 point, so 4 consecutive ones span ≤ a 3-step gap of T minus a point, which is
+  ≤ a 4-step gap of T ≤ 2g. So every D ≤ 2g.
 * For x ≥ 10⁵, same-parity T0-mins have consecutive ratios ≤ 1.1023 and two-step ratios
   ≤ 1.2003. This is a finite check on [10⁵, 9·10⁵] (odd) and [10⁵, 5·10⁵] (even); the sets are
   closed under ×9 (and ×4). Hence g ≤ 0.2004A and D ≤ 0.401A. ∎
@@ -154,7 +161,8 @@ differences ≥ 8 (rough numbers differ by ≥ 2). Each T pair (y, y + D) gets a
 (t, t + D) in I, at distance ≥ 7 from all holes and within [lo + 3, top − 3]. If |T| < 8,
 each T cell y gets a square {y, a, b, a + b − y} with a, b, a + b − y ∈ I (three holes).
 
-*Counting.* There are ≤ 4 + 2·27 + 21 < 70 holes. Each existing hole excludes ≤ 26 values of
+*Counting.* There are ≤ 4 + max(2·27, 3·7) = 58 < 70 holes (the pair path and the |T| < 8
+path are exclusive). Each existing hole excludes ≤ 26 values of
 t, so |I| ≥ 26·70 + 430 suffices.
 
 *Lemma H* (PROVEN; `holes_lemma.py` docstring). Let the holes H in [lo + 3, hi − 3] be pairwise
@@ -187,6 +195,13 @@ multiset of coefficients it receives. With free signs, the defect is
 **Lemma C (completeness).** A multiset C is *complete* if, sorted, each c ≤ 1 + (sum of the
 earlier ones). A complete C reaches every target t ≡ ΣC (mod 2) with |t| ≤ ΣC by signs. Suppose
 1 ∈ C, C has ≥ 210 elements in {1, 2}, and Σ_{c ∈ C, c ≤ 210} c ≥ max C − 1. Then C is complete.
+(In the construction: each basis direction gets ≥ PRE blocks, i.e. PRE coefficients in {1, 2}.
+The take is min(PRE, cap/2 − filled), so the checker requires cap/2 ≥ PRE + 2. Each block
+gives one 1 and one 2, to its two directions. The ≤ 4 later parity swaps of blocks keep the
+{1, 2} counts and move ≤ 4 ones. Every basis direction b lies in an AB type (u, v) with ≥ PRE
+blocks. The ones-balancing rule gives each block's 1 to the one of u, v with fewer 1s so far,
+and counts only grow, so min(#1s of u, #1s of v) rises at least every 2 blocks of the type:
+b ends with ≥ PRE/2 = 105 ≥ 5 ones, measured 319–539.)
 *Proof.* Elements ≤ 2 come after a 1. An element c ≤ 210 has ≥ 209 before it. An element
 c > 210 has every element ≤ 210 before it. ∎
 
@@ -212,7 +227,13 @@ Targets: |t_b| ≤ Σ_δ |coord_b(δ)|·(|r_δ| + 1) + 8.
 
 **Lemma W (counting).**
 * W := #squares with max = 210 ≥ #rough squares (210, Δ ≤ 210)
-  ≥ (Σ_rows ⌊ℓ_r/2⌋ − |S| − 18)/2 − A/211 − 1. Consecutive grouping by lo leaves
+  ≥ (Σ_rows ⌊ℓ_r/2⌋ − 1.5(|S| + 18) − 24)/2 − A/211 − 1.
+  *Row loss.* A row is an arithmetic progression x₁ < … < x_ℓ with step 210. Remove h pairwise
+  non-adjacent cells and pair the rest consecutively. Within a run every pair has difference
+  210, and a pair crossing a hole has 420. With X ≤ h crossing pairs and c ∈ {0, 1} a leftover
+  top cell, #210-pairs = (ℓ − h − c)/2 − X ≥ ⌊ℓ/2⌋ − h − ⌈h/2⌉ − 1/2. Summed over the 48 rows
+  with H = Σh ≤ |S| + 3 + 15 removed cells: loss ≤ 1.5H + 24.
+  Consecutive grouping by lo leaves
   ≤ (A − A/6)/211 groups with lo gap > 210.
 * D'Hondt: in any window of m consecutive dealt squares, a type receives
   ≥ cap′_τ(m − K)/Σcap′ − 1 of them (K = #types).
@@ -229,7 +250,10 @@ other pair b satisfies b ≤ (the next g-pair of class s after a), and the span 
   sparse rough squares (`z_check.nbig_bound`).
 
 **Conditions checked** (`z_check.py` per n; `grid_check.py`; `tail_check.py`):
-* (Zb) #blocks ≥ 638;
+* (Zb) #blocks ≥ 638, where #blocks ≥ (|I| − 12 − 7·HOLES)/4 − 1 (the Lemma H interval starts
+  at ≤ A + 13), and every AB type has cap/2 ≥ PRE + 2;
+* the parity vectors u + v (mod 2) of the types span F₂⁴. This is checked per n and per
+  interval; the type set only grows with A;
 * (Zr) the big-square bound ≤ the room of T0 and (d5, e1);
 * (Z1) s210(b) ≥ N for b ∈ {e1, e2, d5} and s210(d7) ≥ X. With Lemma C (all coefficients are
   < N; d7 only gets ≤ X) the basis is complete;

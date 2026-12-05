@@ -369,9 +369,10 @@ def assign_proof(info, squares, N):
             alt[u, v, mx] += 1
             small_on_v = (v == e1) == (c3 < 2)
         elif u in B and v not in B:
-            small_on_v = False            # u (basis) takes the larger: the smaller goes to v
+            small_on_v = True             # u (basis) takes the larger: the smaller goes to v
         elif v in B and u not in B:
-            small_on_v = True
+            small_on_v = False            # v (basis) takes the larger: the smaller goes to u
+            # (fixed 2026-12-05: the two booleans were inverted, AUDIT_checkers.md item 1)
         else:                             # (d5, e1) and non-basis types: alternate
             alt[u, v, mx] ^= 1
             small_on_v = bool(alt[u, v, mx])

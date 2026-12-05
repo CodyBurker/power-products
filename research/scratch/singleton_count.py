@@ -202,12 +202,8 @@ def e1_check(n, A, slack_S=8, slack_kill=24):
            sum(1 for y in sing + ext if y % 2 == 0) % 2):
         ext.append(M + len(ext))
     ys = sorted(sing + ext)
-    rem = [y for y in ys if y % 2 == 0] + [y for y in ys if y % 2]
-    pairs = []
-    while rem:
-        a = rem.pop(0)
-        k = next((k for k, b in enumerate(rem) if b - a != 210 and (b - a) % 2 == 0), 0)
-        pairs.append((a, rem.pop(k)))
+    from class_scheme import pair_singletons
+    pairs = pair_singletons(ys)
     worst = None
     Dmax = 0
     for i, (a, b) in enumerate(pairs):
@@ -229,19 +225,21 @@ def t0_gap_bound(A, A_hi=None):
     the parity swap can delete at most one of them (the new gadget may contain one T0-min as a
     cell; the removed gadget never adds an element to such a class).  Let g = the largest
     distance between same-parity points of {floor(A/6)} + {T0-mins in (A/5, A]} + {A + 3} after
-    deleting any one T0-min (= max of two consecutive gaps).  Every same-parity singleton has its
-    successor within g, and a pair skips at most one element (D != 210 rule), so D <= 2 g.
-    With A_hi: a bound valid for every A in [A, A_hi] (T0-mins in (A_hi/5, A], ends A/6 and
-    A_hi + 3)."""
+    deleting any one T0-min (bounded by the max two-step gap g of the full set).  Pairs
+    (class_scheme.pair_singletons) lie within 4 consecutive same-parity singletons y_i..y_{i+3};
+    the singletons contain the T0-mins minus one, so y_{i+3} - y_i <= (3-step gap of the T0-mins
+    minus one) <= (4-step gap of the T0-mins) <= 2 g.  All singletons lie in (A/6, A + 12]
+    (M <= A + 9, ext elements <= M + 2).  With A_hi: a bound valid for every A in [A, A_hi]
+    (T0-mins in (A_hi/5, A], ends A/6 and A_hi + 12)."""
     from hybrid_tiling import t0_mins
     A_lo, A_hi = A, A_hi or A
     xs = [x for x in t0_mins(A_lo) if A_hi / 5 < x <= A_lo and x > S0_]
     g = 0
     for par in (0, 1):
         ys = sorted(x for x in xs if x % 2 == par)
-        if len(ys) < 2:
+        if len(ys) < 4:          # >= 3 after the swap deletion, so the parity list has >= 4
             return None
-        ys = [A_lo // 6] + ys + [A_hi + 3]
+        ys = [A_lo // 6] + ys + [A_hi + 12]   # top: M <= A + 9, ext elements up to M + 2
         g = max(g, max(ys[i + 1] - ys[i - 1] for i in range(1, len(ys) - 1)))
     return 2 * g
 

@@ -527,3 +527,25 @@ Three independent audit reports (another agent) are on `origin/audit/e1:REPORT.m
 * **Literature.** No prior theorem settles the problem; it is open. Noted necessary conditions:
   ∏ side = perfect square, forced exponents for primes p > 2n/3. Both are consistent with our
   construction (the gadget identity forces equality).
+
+## 2026-12-05 (late night, 2) — checker audit: 1 bug, 2 gaps, 7 smaller items, all fixed
+
+The independent checker audit is in `research/scratch/AUDIT_checkers.md`.
+1. **BUG, fixed:** `clean_balance.assign_proof` gave the larger coefficient of one-basis types
+   to the NON-basis direction, the opposite of the checkers and docs. So the code that ran was
+   not the one certified. Under the inverted rule (Z1) fails for d5 at every n, so the code was
+   changed, not the checker. With the fix, the end-to-end exact check passes at n = 70001,
+   80000, 100000. Class-sweep solutions are still valid: each is exactly verified on its own.
+   But proof-variant runs before this commit used the inverted rule.
+2. **GAP, fixed:** removing h isolated cells from a rough row can lose up to h + ⌈h/2⌉
+   210-pairs, not h. All checkers now charge 1.5(|S| + 18) + 24. The (Z) threshold rises from
+   ~59k to ~66–70k, still below the E1 threshold 77170.
+3. **GAP, fixed:** a forced last pair at distance 210 has no isolated partner. New
+   `class_scheme.pair_singletons` re-pairs the last 4 of that parity, and pairs now lie within 4
+   consecutive same-parity singletons. `t0_gap_bound` requires ≥ 4 T0-mins per parity, and
+   D ≤ 2g still holds (4-step ≤ 2 × two-step).
+4.–10. Fixed in the checkers: the last-pair off-by-one in grid (and b ≤ A + 8); top endpoint
+   A + 12 in Lemma D; the (A/6, A/5] text; `back` with room + 6; |I| − 12 for blocks; a
+   parity-rank-4 check; and cap/2 ≥ PRE + 2, plus a 1-per-direction argument in Lemma C. The
+   holes count in Lemma H's text is corrected to ≤ 58 < 70.
+E1, Z and grid scans were restarted on the fixed checkers. Tail rerun: OK, unchanged margins.

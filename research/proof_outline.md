@@ -75,11 +75,12 @@ on [6000, 10⁵] and 0.046 beyond. Independent check claimed by step 6 (`help/ve
    isolated rough partner pair (o, o + D), o ∈ [A/6, M − D). Existence: #candidates
    ≥ 15⌊(M − α − D)/210⌋, and pair i kills ≤ 12i of them. Distance bound, **corrected
    2026-12-05 night**:
-   * a T0-min s is a size-1 class {s}, hence a singleton, only for s ∈ (A/5, A]: for
-     s ∈ (A/6, A/5] the class is {s, 5s};
+   * a T0-min s ∈ (A/5, A] is a size-1 class {s}, hence a singleton (those in (A/6, A/5] are
+     singletons too, since K_s = {1}, but the bound does not use them: fewer points only make
+     the gaps larger);
    * the parity swap can delete at most one such singleton (the new gadget may contain s as a
      cell; the removed gadget never adds to such a class);
-   * with g = the largest same-parity gap among {A/6} ∪ {T0-mins in (A/5, A]} ∪ {A + 3} after
+   * with g = the largest same-parity gap among {A/6} ∪ {T0-mins in (A/5, A]} ∪ {A + 12} after
      deleting any one point, D ≤ 2g ≈ 0.26–0.36 A (`singleton_count.t0_gap_bound`).
 
    The old analytic statement (T0-mins in (A/6, A], D ≤ 0.21A) was wrong in the (A/6, A/5]
@@ -125,7 +126,9 @@ Lemmas:
 * *Targets.* Then the basis targets are |t_b| ≤ Σ_δ |coord_b δ|·(ρ_δ + 1) + 8 ≤ s210(b) ≤ S_b.
 * *Counting.*
   * W := #squares with max = 210 ≥ #rough squares (210, Δ ≤ 210)
-    ≥ (Σ_rows ⌊ℓ_r/2⌋ − |S| − 11)/2 − A/211 − 1.
+    ≥ (Σ_rows ⌊ℓ_r/2⌋ − 1.5(|S| + 18) − 24)/2 − A/211 − 1. Removing h pairwise
+    non-adjacent cells from a row costs ≤ h + ⌈h/2⌉ pairs of difference 210 (a 420-pair can
+    cross each hole). The earlier charge of 1 per cell was not a bound: AUDIT_checkers.md item 2.
   * D'Hondt (lower quota on any window of m squares): ≥ cap′_τ(m − K)/Σcap′ − 1.
   * nbig ≤ Σ over (class s, gap g) of #g-pairs with s·g > X or s·(distance to the next g-pair
     in the period pattern) > X. Both pairs of a square are consecutive in the merged list of

@@ -116,7 +116,7 @@ def nbig_bound(A, X, S, parts=None):
                     one += min(c, sc.count_idx(pp, g, i0, hi))
                 both += c
             it = sc.top_pair_index(par, g, i0, hi)
-            if it is not None and A - s * sc.rho(it) > X:
+            if it is not None and A + 8 - s * sc.rho(it) > X:   # b <= A + 8 (bypassed cells)
                 last += 1
         tot += one
         extra.append(both - one)
@@ -125,6 +125,21 @@ def nbig_bound(A, X, S, parts=None):
     if parts is not None:
         parts.update(cls=tot, pert=sum(extra[:16]) + 80, last=last, other=other)
     return tot + sum(extra[:16]) + 80 + last + other
+
+
+def parity_rank(keys):
+    """Rank over F2 of the parity vectors u + v (mod 2) of the types (u, v)."""
+    rows = []
+    for u, v in keys:
+        rows.append(sum(((u[i] + v[i]) % 2) << i for i in range(4)))
+    rank = 0
+    for bit in range(4):
+        piv = next((r for r in rows if r >> bit & 1), None)
+        if piv is None:
+            continue
+        rank += 1
+        rows = [r ^ piv if r >> bit & 1 else r for r in rows if r != piv]
+    return rank
 
 
 CFG = dict(XFRAC=50, route=('T0', 'd5e1'), d5e1='alt', t0='2of3')   # = clean_balance.assign_proof
@@ -164,11 +179,13 @@ def check(n, A, I, types):
     names = {'T0': {E1, E2}, 'd5e1': {D5, E1}, 'd7e1': {D7, E1}}
     route = [k for k in AB if any(set(k) == names[r] for r in CFG['route'])]
     bad = []
-    blocks = (I - 7 * HOLES) // 4 - 1
+    if parity_rank(caps) < 4:
+        bad.append("type parity vectors do not span F2^4")
+    blocks = (I - 12 - 7 * HOLES) // 4 - 1     # Lemma H interval starts at lo <= A + 13
     P = 8 + PRE * len(AB)
     if blocks < P:
         bad.append(f"blocks {blocks} < {P}")
-    if any(lo[k] // 2 < PRE for k in AB):
+    if any(lo[k] // 2 < PRE + 2 for k in AB):   # PRE take after <= 2 parity blocks
         bad.append("AB type too small for PRE")
     S = sc.singletons(A)[0] + 201
     nb = nbig_bound(A, X, S)
@@ -180,12 +197,15 @@ def check(n, A, I, types):
     for r in RES:
         cnt = (A - r) // 210 - (A // 6 - r) // 210 if A >= r else 0
         rows += max(0, cnt) // 2
-    p210 = rows - (S + 3) - 15
+    # removing h pairwise non-adjacent cells from a row loses <= h + ceil(h/2) 210-pairs
+    # (AUDIT_checkers.md item 2): H <= S + 3 partner cells + 15 perturbed, <= 1.5 H + 24 overall
+    p210 = rows - (3 * (S + 18) + 1) // 2 - 24
     W = (p210 - 1) // 2 - A // 211 - 1
     dirs = {d for k in caps for d in k}
     s210 = {d: 10 ** 18 for d in dirs}
     for nbig in (0, nb):
-        back = {k: (nbig * (lo[k] - pref[k]) // max(1, R) + 1 if k in route else 0) for k in caps}
+        back = {k: (-(-nbig * (lo[k] - pref[k] + 6) // max(1, R)) + 1 if k in route else 0)
+                for k in caps}
         capd = {k: lo[k] - pref[k] - back[k] for k in caps}
         tot = G - sum(pref.values()) - nbig + 4 * K
         got = defaultdict(int)

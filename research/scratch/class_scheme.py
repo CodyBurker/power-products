@@ -68,6 +68,36 @@ def group_global(pairs):
 
 
 SINGLE = ['spread']
+def pair_singletons(ys):
+    """Pair the singletons: per parity (evens, then odds), sorted, consecutively, never at
+    distance 210 (a partner pair at distance 210 would be two adjacent cells of one rough row).
+    Each element pairs with the first later one of its parity not 210 above it, so a pair
+    skips at most one element.  If the LAST pair of a parity would be (u, u + 210), it is
+    re-paired with the previous pair (p, q) as (p, u), (q, u + 210) or (p, u + 210), (q, u):
+    the first fails only if p = u - 210, the second only if q = u - 210, so one of them works.
+    Every pair then lies within 4 consecutive same-parity elements (Lemma D: D <= 2 g).
+    Each parity class must have an even size; a parity class of size 2 at distance 210 is
+    returned as is (never happens: >= 4 T0-min singletons of each parity, t0_gap_bound)."""
+    out = []
+    for par in (0, 1):
+        rem = sorted(y for y in ys if y % 2 == par)
+        assert len(rem) % 2 == 0
+        prs = []
+        while rem:
+            a = rem.pop(0)
+            k = next((k for k, b in enumerate(rem) if b - a != 210), 0)
+            prs.append((a, rem.pop(k)))
+        if len(prs) >= 2 and prs[-1][1] - prs[-1][0] == 210:
+            (p, q), (u, w) = prs[-2], prs[-1]
+            if u - p != 210 and w - q != 210:
+                prs[-2:] = [(min(p, u), max(p, u)), (min(q, w), max(q, w))]
+            else:
+                prs[-2:] = [(min(p, w), max(p, w)), (min(q, u), max(q, u))]
+            assert all(b - a != 210 for a, b in prs[-2:])
+        out += prs
+    return out
+
+
 PROOF = [False]   # proof variant: top singletons, top leftover pairs, isolated partners only
 ABSORB = ['pairs']   # 'pairs': all singletons paired + rough partner pairs; 'triple': odd ones by 3 cells
 
@@ -184,11 +214,7 @@ def class_scheme(E, greedy=None, single=None, A=None):
         xs = sorted((y, a, b, c))
         squares.append((xs[0], xs[1] - xs[0], xs[2] - xs[0]))
     maxD = 0
-    epairs, rem = [], list(yev)
-    while rem:          # consecutive pairing, but never at distance 210 (the partner pair would
-        a_ = rem.pop(0)  # be two adjacent cells of one rough row)
-        k = next((k for k, b_ in enumerate(rem) if b_ - a_ != 210 and (b_ - a_) % 2 == 0), 0)
-        epairs.append((a_, rem.pop(k)))
+    epairs = pair_singletons(yev)   # per parity, never at distance 210 (see its docstring)
     for e1, e2 in epairs:
         D = e2 - e1
         maxD = max(maxD, D)

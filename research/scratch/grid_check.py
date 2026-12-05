@@ -61,8 +61,9 @@ def nbig_interval(A_lo, A_hi, X, S):
                 else:
                     tot += z._count_big(pp, g, i0, i1, X // s)
                 # last g-pair: at index >= the top pair of [i0hi, i1lo) (if any)
-                it = sc.top_pair_index(pp, g, i0hi, i1lo) if i1lo > i0hi else None
-                if it is None or A_hi - s * sc.rho(it) > X:
+                # the pair must end inside the class: last start index <= i1lo - 2 (audit item 4)
+                it = sc.top_pair_index(pp, g, i0hi, i1lo - 1) if i1lo - 1 > i0hi else None
+                if it is None or A_hi + 8 - s * sc.rho(it) > X:
                     last += 1
     other = (S + 1) // 2 + 2 + 2 * (A_hi // X) + 2 + 30 + HOLES // 2
     return tot + 80 + last + other
@@ -73,7 +74,7 @@ def check_interval(A_lo, A_hi, maxes, types):
     n_lo = 4 * (G_of(A_lo - 1, maxes) - 4)
     n_hi = 4 * G_of(A_hi, maxes) + 13
     N_lo, N_hi = 2 * n_lo, 2 * n_hi
-    I_lo = N_lo - A_hi - 10
+    I_lo = N_lo - A_hi - 10 - 12      # Lemma H interval starts at lo <= A + 13
     psi = len(sc.smooth_upto(A_hi))
     S = 3 * psi + 3 + 198
     # (E1)
@@ -103,8 +104,10 @@ def check_interval(A_lo, A_hi, maxes, types):
     P = 8 + PRE * len(AB)
     if blocks < P:
         bad.append(f"blocks {blocks} < {P}")
-    if any(lo[k] // 2 < PRE for k in AB):
+    if any(lo[k] // 2 < PRE + 2 for k in AB):
         bad.append("AB type too small for PRE")
+    if z.parity_rank(caps) < 4:
+        bad.append("parity rank < 4")
     nb = nbig_interval(A_lo, A_hi, X_lo, S)
     pref = {k: (PRE if k in AB else 0) + 2 for k in caps}
     R = sum(lo[k] - pref[k] for k in route)
@@ -114,11 +117,12 @@ def check_interval(A_lo, A_hi, maxes, types):
     for r in z.RES:
         cnt = (A_lo - r) // 210 - (A_hi // 6 - r) // 210
         rows += max(0, cnt) // 2
-    W = (rows - (S + 3) - 15 - 1) // 2 - A_hi // 211 - 1
+    W = (rows - (3 * (S + 18) + 1) // 2 - 24 - 1) // 2 - A_hi // 211 - 1   # audit item 2
     dirs = {d for k in caps for d in k}
     s210 = {d: 10 ** 18 for d in dirs}
     for nbig in (0, nb):
-        back = {k: (nbig * (lo[k] - pref[k]) // max(1, R) + 1 if k in route else 0) for k in caps}
+        back = {k: (-(-nbig * (lo[k] - pref[k] + 6) // max(1, R)) + 1 if k in route else 0)
+                for k in caps}
         capd = {k: lo[k] - pref[k] - back[k] for k in caps}
         tot = G_hi - sum(pref.values()) - nbig + 4 * K
         got = defaultdict(int)

@@ -14,7 +14,8 @@ conditions in that worst case.  The A-independent inputs:
   * |Phi(x) - 8x/35| <= 1.6, #tiles(A) <= 49 + P(ln A);
   * T0-min gaps: consecutive same-parity T0-mins have ratio <= 1.1023, two-step <= 1.2003, for
     every x >= 10^5 (finite check on [10^5, 9*10^5] / [10^5, 5*10^5], closed under x9, x4), so
-    D <= 2 g with g <= max(0.2003 A, 1.2003 A/5 - A/6, A - A/1.2003 + 3) <= 0.2004 A.
+    D <= 2 g with g <= max(0.2003 A, 1.2003 A/5 - A/6, A - A/1.2003 + 12) <= 0.2004 A
+    (t0_ratio_check.py proves the ratio claims exactly).
 Usage: python3 research/scratch/tail_check.py
 """
 import math
@@ -77,11 +78,11 @@ def main():
         bad.append('E1')
     # (H): |I| >= N - A - 10 >= 26*70 + 430
     I_lo = N_lo - 1 - 10 / A0
-    if I_lo * A0 < 26 * 70 + 430 or (I_lo * A0 - 7 * 70) / 4 - 1 < 8 + 210 * len(AB):
+    if I_lo * A0 < 26 * 70 + 430 + 12 or (I_lo * A0 - 12 - 7 * 70) / 4 - 1 < 8 + 210 * len(AB):
         bad.append('H / blocks')
     # (Z)
     cap = {k: k8 * w[k] - eps_cap for k in w}
-    W = (2 / 21 - S - 70 / A0) / 2 - 1 / 211 - 2 / A0
+    W = (2 / 21 - 1.5 * S - 80 / A0) / 2 - 1 / 211 - 2 / A0    # 1.5 per removed rough cell
     # big squares: classes s > X/210 >= A N_lo / (50 * 210): all their pairs (both phases),
     # elements <= (8/35) A / s + 1.6 per class; plus last pairs (10 per class), 40, partners,
     # rough lo-gaps (2 A / X + 2), T and straddle squares
@@ -98,7 +99,7 @@ def main():
         got = defaultdict(float)
         tot = G_hi - sum(pref.values()) - nbig * 0 + 4 * K / A0
         for k in w:
-            back = (nbig * (cap[k] - pref[k]) / R + 1 / A0) if k in route else 0
+            back = (nbig * (cap[k] - pref[k] + 6 / A0) / R + 2 / A0) if k in route else 0
             capd = cap[k] - pref[k] - back
             c = capd * (W - K / A0) / tot - 2 / A0           # share per A (floor slack 1)
             for d, x in orient(k, c, B).items():
