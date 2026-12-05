@@ -11716,3 +11716,8 @@ FAIL 77168 -9 0 0
 FAIL 77169 -9 0 0
 up to 80000: fails 11714, worst margin (-915, 60006, 0, 0)
 up to 90000: fails 11714, worst margin (-915, 60006, 0, 0)
+up to 100000: fails 11714, worst margin (-915, 60006, 0, 0)
+up to 110000: fails 11714, worst margin (-915, 60006, 0, 0)
+up to 120000: fails 11714, worst margin (-915, 60006, 0, 0)
+up to 130000: fails 11714, worst margin (-915, 60006, 0, 0)
+up to 140000: fails 11714, worst margin (-915, 60006, 0, 0)
