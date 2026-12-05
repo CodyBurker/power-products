@@ -67,10 +67,14 @@ Consequences, each used by a checker:
   2s, 3s, 6s of a T0 tile are not T0-mins, and a fixed tile contains no T0-min (> 1000). So the
   swap deletes ≤ 1 T0-min singleton (Lemma D).
 * (Pc) rough cells: ≤ 15 rough cells change, so Σ_rows ⌊ℓ_r/2⌋ drops by ≤ 15 (Lemma W, `− 15`).
-* (Pd) big squares: a perturbed class may switch pairing phase above the perturbed cell. Its
-  squares are bounded by counting both phases of ≤ 16 classes. A phase switch changes the merged
-  list of each difference s·g at ≤ 5 places per cell, which shifts the pairing of the merged list
-  (2 squares per place, both phases): ≤ 15·5 + 5 = 80 extra (`z_check.nbig_bound`).
+* (Pd) big squares. Lemma N counts *every* g-pair a of a class as a potential lower pair, with
+  span ≤ s·(distance to the next g-pair of the same class). That holds whatever the phase of the
+  merged list of difference s·g, so a perturbation never matters through the merged lists. It
+  matters only through the class's own pairing: above a perturbed cell the class may switch
+  phase. Hence (i) count the pairs of both phases for the ≤ 15 perturbed classes (the checker
+  takes the 16 largest such excesses). (ii) At each switch, for each of the 5 gaps, ≤ 1 pair
+  just below the switch has its next same-class g-pair in the other phase, at a distance that
+  neither period table bounds. That is ≤ 5 per cell, ≤ 80 in all (`z_check.nbig_bound`).
 * (Pe) E1 partners. Only rough perturbed cells matter: x and x ± 210 have the same gcd with 210,
   so a non-rough change never touches a rough row. Each gadget has exactly one rough cell (the
   one with smooth part 1, in the tile of 1), so (P1) and (P2) give ≤ 2 rough changes. (P3) only
