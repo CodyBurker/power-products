@@ -691,3 +691,15 @@ basis targets) and the counting lemmas, which are checked by scripts.
 - Verified solutions (independent `verify.check`) for n = 400000..400006, including parity-swap
   cases. Failures at 2·10⁵ come only from the room in the top interval (|S| ≈ 960 singletons ×
   2 holes × spacing 7 against |I| ≈ 18400). Asymptotically |S| = O(Ψ(A)) is polylogarithmic.
+
+## 2026-12-05 — `research/asymptotic_proof.md`: complete proof draft for all large n (M1)
+
+- Written proof of construction M1 with explicit conditions (§5) and a threshold
+  (`research/scratch/m1/threshold.py`): A₀ ≈ 3.1·10¹¹ with the crude exponent-box bound for Ψ
+  (n ≳ 1.7·10¹¹). With refinement (R), class leftovers paired and grouped as in Lemma S, it is
+  4.9·10⁹. Above that the conditions hold as O(log⁴ A) demands against linear main terms.
+- The infinite case needs no computation. All remaining uncertainty is in formalization. §7 maps
+  each piece to the Lean modules: PROVEN pieces and to-do pieces (parity swap, runs/chunks,
+  Ψ box bound, near rough cell, rows, top interval, abstract Lemma Z, threshold, assembly).
+- Prototype sweep so far: every n tested OK by the independent checker: 300000..468024 step 7001
+  (still running to 10⁶) and 400000..400024 consecutively (running to 400040). No failures.

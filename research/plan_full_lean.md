@@ -152,6 +152,11 @@ bookkeeping):
   * #AB gadgets ≈ 0.074A + T0 gadgets ≥ |W|;
   * (d7, e1) gadgets are needed only for blocks.
 
+**Superseded detail (2026-12-05, later):** the M1 construction and its complete proof are now in
+`research/asymptotic_proof.md` (singletons get a near rough cell plus a partner pair on top, so no
+Lemma D / E1 counting; the absorber takes all row squares; Lemma Z is abstract). Threshold with
+crude bounds: A₀ ≈ 3·10¹¹ (4.9·10⁹ with refinement (R)). Its §7 table is the Lean to-do list.
+
 **Lean order for M1:**
 1. Z-large abstract lemma (cancelling pairs + absorber), on top of Lemmas C and Z*.
 2. E pieces: chunk scheme on index intervals; rows with isolated holes; E1 partner existence;
