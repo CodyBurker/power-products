@@ -73,6 +73,14 @@ Recommended next steps, in order:
    additive cubes (|S| ≡ 0 mod 8, #odd ≡ 0 mod 4, ΣS ≡ 0 mod 4). The open core is an
    explicit, provable rule for the exponent side; a first attempt at exact covers failed
    (`research/failed_approaches.md`).
+   **Update (night):** the exponent side now has a simple rule that works in practice:
+   equal-difference 4-APs (two same-difference 4-APs form a cube), hard elements paired first
+   (`research/cube_gadgets.md`, last section). With a 3-smooth reserve (`KEEP3`) the tiling
+   construction in `research/scratch/tiling_construct.py` solves n = 12500..30000 (step 2500;
+   n = 25000 and n ≥ 40000 not finished for lack of CPU time). Remaining non-uniform parts: the
+   greedy tiling, the greedy 4-AP cut, and a 2-prime repair on ~25 numbers. Next: run n = 25000,
+   40000, 50000 alone; then try to replace the repair by a translation-invariant gadget on an
+   exponent interval; then look for provable versions of the two greedy steps.
 3. Prove a bounded-loss packing lemma for 7-smooth sets R_X (makes the capacity limit rigorous).
 
 ### n = 86 — RESOLVED on `exp/n86-diagnosis` (H1 model solution; certified in `solution_of_le_400`)
