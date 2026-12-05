@@ -161,6 +161,6 @@ Asymptotically: shares and W are ∝ A with fixed constants, while nbig/G → 0 
    plus `origin/audit/{e1,capacity,literature}`). Everything they found is fixed, including the
    perturbation accounting, now Lemma P in `proof_draft.md`.
 4. Lean formalisation. Done: the gadget identity and defect calculus (`Square.lean`); Lemmas C
-   and R (`Complete.lean`); Lemma H (`Holes.lean`). Remaining: Lemma Z* (unimodular basis
-   targets; a ring identity plus `Complete.exists_signed_sum`), and the counting lemmas, which
+   and R (`Complete.lean`); Lemma H (`Holes.lean`). Lemma Z* (`basis_absorbs`). Remaining: the
+   counting lemmas, which
    would need verified period tables and a verified version of the scans.

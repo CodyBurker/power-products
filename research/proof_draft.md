@@ -229,7 +229,8 @@ subtracting c when r > 0 and adding it otherwise. The final |r| is
 So a direction δ whose coefficients are all ≤ X has
 |r_δ| ≤ max(210, X − s210(δ)), where s210(δ) := Σ_{c ∈ C_δ, c ≤ 210} c.
 
-**Lemma Z*** (`clean_balance.py` docstring). Suppose:
+**Lemma Z*** — PROVEN (Lean): `basis_absorbs` in `PowerProducts/Complete.lean` (basis decomposition
+`basis_decomp`; parity and bounds as hypotheses). Suppose:
 * the 4 basis directions are complete;
 * the parity condition Σ_δ (ΣC_δ mod 2)·δ ≡ 0 (mod 2) holds (it can be arranged by swapping
   blocks, rule 2);

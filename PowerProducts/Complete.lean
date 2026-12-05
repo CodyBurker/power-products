@@ -148,4 +148,34 @@ theorem signedGreedy_abs_le (D : ℤ) :
       · rw [abs_of_nonpos (by linarith)]; linarith
       · rw [abs_of_pos (by linarith)]; linarith
 
+/-! ## Lemma Z*: the four basis directions absorb any defect -/
+
+/-- The basis `e1 = (1,0,0,0)`, `e2 = (0,1,0,0)`, `d5 = (−2,0,1,0)`, `d7 = (0,2,0,−1)` of `ℤ⁴`. -/
+def basisVec : Fin 4 → Fin 4 → ℤ
+  | 0 => ![1, 0, 0, 0]
+  | 1 => ![0, 1, 0, 0]
+  | 2 => ![-2, 0, 1, 0]
+  | 3 => ![0, 2, 0, -1]
+
+/-- Coordinates in that basis (it is unimodular): `(a, b, c, d) ↦ (a + 2c, b + 2d, c, −d)`. -/
+def basisCoord (w : Fin 4 → ℤ) : Fin 4 → ℤ := ![w 0 + 2 * w 2, w 1 + 2 * w 3, w 2, -w 3]
+
+theorem basis_decomp (w : Fin 4 → ℤ) : ∑ b, basisCoord w b • basisVec b = w := by
+  funext i
+  fin_cases i <;> simp [Fin.sum_univ_four, basisCoord, basisVec] <;> ring
+
+/-- **Lemma Z*** (`research/proof_draft.md` §4). Let the four basis directions have complete
+coefficient lists `C b`, and let `w` be the defect left by all other directions. If the basis
+targets `t = basisCoord (−w)` satisfy `|t b| ≤ (C b).sum` and `t b ≡ (C b).sum (mod 2)`, then
+signs on the basis coefficients cancel `w` exactly. -/
+theorem basis_absorbs (C : Fin 4 → List ℕ) (hC : ∀ b, Complete (C b)) (w : Fin 4 → ℤ)
+    (hbound : ∀ b, |basisCoord (-w) b| ≤ ((C b).sum : ℤ))
+    (hpar : ∀ b, basisCoord (-w) b ≡ ((C b).sum : ℤ) [ZMOD 2]) :
+    ∃ s : Fin 4 → List ℕ, (∀ b, (s b).Sublist (C b)) ∧
+      (∑ b, (((s b).sum : ℤ) - ((C b).sum - (s b).sum)) • basisVec b) + w = 0 := by
+  choose s hs hsum using fun b => (hC b).exists_signed_sum _ (hbound b) (hpar b)
+  refine ⟨s, hs, ?_⟩
+  simp only [hsum, basis_decomp]
+  simp
+
 end PowerProducts

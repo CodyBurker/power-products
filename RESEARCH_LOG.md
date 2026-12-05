@@ -586,3 +586,4 @@ induction carrying at most one pending pair (h − 1, h + 1). Two pending pairs 
 a pair still pending at the end contradicts the parity count. The square partition's pure
 combinatorics (Lemmas C, R, H) is now all Lean-verified. Still on paper: Lemma Z* (unimodular
 basis targets) and the counting lemmas, which are checked by scripts.
+* Lemma Z* added to `Complete.lean` (`basis_absorbs`, `basis_decomp`). The balance step's algebra is now Lean-verified; only its counting inequalities rest on scripts.
