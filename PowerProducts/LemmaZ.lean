@@ -175,7 +175,6 @@ theorem lz_zip_prop {G : List (Tile × ℕ)} {S : List Quad} {PG : (Tile × ℕ)
 
 /-! ## Specific facts -/
 
-instance : DecidablePred IsBlk := fun q => by unfold IsBlk IsSq; infer_instance
 
 theorem isBlk_of_ish {q : Quad} (hq : IsSq q) (h : ish q = (1, 2)) : IsBlk q := by
   simp only [ish, Prod.mk.injEq] at h

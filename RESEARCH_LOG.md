@@ -835,3 +835,15 @@ basis targets) and the counting lemmas, which are checked by scripts.
   Pairs by key, star pair, blocks, absorber (`lz_absorb` on `absorb_all`), `cancel_pairs`.
 - Lean note: splits written as `l.length = a + l2.length` instead of `l.length - a`; the latter made
   `omega` exhaust memory.
+
+## 2026-12-05 — M1 Lean: exponent partition (Lemma E) PROVEN
+
+- `PowerProducts/ExpPartition.lean` (sub-agent, ~700 lines): `exp_partition` — for 100 ≤ A,
+  10⁷P ≤ N − j − A, N − j ≤ 2A + 26, |Del|, |Add| ≤ 4, Add ⊂ [A/6, A], Del ≤ A + 100,
+  |E| ≡ 0 (4), #odd(E) even: E ~ squares Qreg ++ Qirr, all NormSq, Qreg shapes in
+  `shapeSet A` (≤ 5P + 1), #blocks ≥ (N−j−A)/8 − 200, 4|Qirr| ≤ |R| + 20000P,
+  |R| ≤ 4·#210-squares(Qirr) + 2000P, where |R| = Φ(A) − Φ(A/6). Chunks (`run_chunks`), near
+  rough cells, rows of R (`rows_squares'`, a local variant recording LP differences 210m),
+  top interval; top non-blocks normalised by `normQ`.
+- The `DecidablePred IsBlk` instance now lives in `AbsorbAll` (`decIsBlk`), shared by LemmaZ and
+  ExpPartition.

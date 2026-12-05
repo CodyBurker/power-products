@@ -24,13 +24,14 @@ proved asymptotically (`Psi.polylog_le_linear`).
 | core balanced | `Core.core_balanced` |
 | base selection | `Base.gcount`, `baseSet`, `selA`, `gcount_selA` |
 | Lemma Z selection | `LemmaZ.lemmaZ` |
+| exponent partition (Lemma E) | `ExpPartition.exp_partition` |
 | base layout + parity swap (Lemma B) | `Layout.layout` |
 | rough class as rows | `RoughRows.rough_run_rows` |
 | gadget type counts | `GadCounts.tile_count_ge`, `tile6/10/18/32`, `tyAll`, `fixed_typ_bound` |
 
 ## In progress (sub-agents, scratch files `research/scratch/m1/lean/`)
 
-- `ExpPartition.lean`: the exponent partition of the layout's E into Qreg / Qirr (item 2 below).
+- final assembly `Large.lean` (items 3, 4 below); items 1, 2 are done.
 
 ## Remaining after those
 

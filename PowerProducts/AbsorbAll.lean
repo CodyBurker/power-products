@@ -24,6 +24,8 @@ def NormSq (q : Quad) : Prop := IsSq q ∧ q.1 ≤ q.2.1 ∧ q.1 ≤ q.2.2.1
 /-- A block-shaped square `(x, x+1, x+2, x+3)`. -/
 def IsBlk (q : Quad) : Prop := IsSq q ∧ q.2.1 = q.1 + 1 ∧ q.2.2.1 = q.1 + 2
 
+instance decIsBlk : DecidablePred IsBlk := fun q => by unfold IsBlk IsSq; infer_instance
+
 def typAB1 : (Fin 4 → ℤ) × (Fin 4 → ℤ) := (basisVec 0, basisVec 1)
 def typAB2 : (Fin 4 → ℤ) × (Fin 4 → ℤ) := (basisVec 2, basisVec 0)
 def typAB3 : (Fin 4 → ℤ) × (Fin 4 → ℤ) := (basisVec 3, basisVec 0)

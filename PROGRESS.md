@@ -69,7 +69,10 @@ with deletions D = chunk squares of shape (s·g, 210s) + ≤ 95(|D|+1) leftovers
 even, |E| = 4·#gadgets, N ≤ 2A + 26, 103A ≤ 100(N − j)), `LemmaZ` (§4 in full: gadgets with
 types in Ty and squares Qreg ++ Qirr, with enough blocks, 210-squares, AB gadgets and a star pair,
 ⇒ valid QGs with Σ defZ = 0 using exactly those numbers).**
-**M1 Lean remaining: exponent partition of E (sub-agent running), final assembly + asymptotics.**
+`ExpPartition` (Lemma E: the layout's E = chunk squares + blocks (Qreg, ≤ 5P+1 shapes) + rough-class
+row squares and top non-blocks (Qirr), with 4|Qirr| ≤ |R| + 20000P, |R| ≤ 4·#210-squares + 2000P,
+#blocks ≥ (N−j−A)/8 − 200, P = (log₂A+1)⁴).
+**M1 Lean remaining: final assembly `power_products_large` + asymptotic inequalities (in progress).**
 **M1 Lean assembly plan and remaining pieces: `research/m1_lean_plan.md`.**
 **M1 audit (2026-12-05, `research/scratch/m1/AUDIT.md`): 4 BUG / 4 GAP / 6 NIT, all fixable,
 construction sound; fixes being applied to `asymptotic_proof.md`.**
