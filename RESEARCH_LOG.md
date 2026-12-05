@@ -785,3 +785,14 @@ basis targets) and the counting lemmas, which are checked by scripts.
 - `PowerProducts/RunChunks.lean` (sub-agent): `run_chunks` — a class run with an arbitrary set D
   of deleted numbers splits into chunk squares (q.2.1 = q.1 + s·g, g ∈ {2,4,6,8,10},
   q.2.2.1 = q.1 + 210s) and ≤ 95(|D| + 1) leftovers; `run_chunks_aux` (bound per deleted index).
+
+## 2026-12-05 — M1 Lean: AbsorbAll (absorber + singles + parity, complete)
+
+- `PowerProducts/AbsorbAll.lean`: `absorb_all`. Inputs: singles X (blocks, signs +) and one
+  single xs of type typStar = ((3,0,0,−1),(2,−1,0,0)); absorber families of types (e1,e2),
+  (d5,e1), (d7,e1) given as lists of (gadget, square): flip blocks b1..b3, block lists A1, B1,
+  A2, A3 (≥ 210 each), 210-square lists H1, H1', H2, H3 (≥ K each), arbitrary normalized rest
+  O1..O3; N ≤ 210K, 12M(|X|+1) ≤ 210K (M bounds the tile directions). Output: valid QGs with
+  total defect 0 using exactly these numbers. Parity is chosen by `parity_fix`; signs by
+  `signs_of_rich` (Lemma C). What remains of Lemma Z is the selection (pairing by type/shape,
+  choosing X, W and the absorber lists from the raw gadget and square lists).
