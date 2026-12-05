@@ -361,3 +361,22 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   (up to ~0.7 N); a basis direction whose other coefficients sum to less than such a p cannot
   reach its target. Conclusion: a provable balance lemma needs **bounded p, q** (or giant squares
   in identical, cancelling pairs). Next: partition E directly into squares of bounded span.
+
+## 2026-12-05 (late night) — Greedy local exponent squares: the solver-free construction works
+
+- **Change:** E is partitioned directly into additive squares of small span by a greedy (smallest
+  remaining a, the square {a<b<c<d}, a+d = b+c, with the smallest d among the next K remaining
+  elements, K = 60 → 400 → 3000). No pairs, no parity blocks. Plus three balance fixes: swaps
+  put coefficient-1 entries on every direction (either slot), the odd-parity swap may use any
+  gadget up to N, and squares of span > 40 go to gadgets with popular directions (one span-249
+  square on a direction used once broke n = 4364).
+- **Results (COMPUTATIONALLY VERIFIED):** every n = 1000..6000 so far, n = 10⁴..3·10⁴ (step 5000),
+  5·10⁴, 10⁵, 2·10⁵ (11 s). Below ~1000 it fails (capacity, sparse directions) — covered by
+  certificates. A sweep 1000..6000 + 6001..10⁵ step 97 is running (`data/explicit/`).
+- **Spans:** max 220 / 1088 / 956 / 832 / 1120 at n = 5·10³ / 2·10⁴ / 5·10⁴ / 10⁵ / 2·10⁵; the long
+  ones lie in (A/6, A/3) and are forced: a square has an even number of even elements and the
+  only even exponents there are sparse T0-tail classes (gap ≤ 4096, provable via 1024·j).
+- **Balance lemma** written with proof (complete multisets; unimodular basis; parity) in
+  `research/square_architecture.md`. The remaining gap for all n is the square partition lemma
+  (E″); sub-steps and two failed alternatives recorded (forced tile {4,8,12,24}: capacity 0.464;
+  class-AP partition + top absorber: too many leftovers for moderate n).

@@ -82,3 +82,82 @@ So step 2 is a fully explicit rule; the only bookkeeping is one parity bit per d
 
 Open questions recorded in OPEN_QUESTIONS.md: (i) an explicit tiling with provable capacity > 1/2;
 (ii) a proof of the balance lemma (Z), possibly with p bounded by grouping only nearby pairs.
+
+## Solver-free construction (2026-12-05, `research/scratch/explicit_construct.py`)
+
+Every step is an explicit rule; no solver is called for a given n.
+
+1. **Bases.** Hybrid tiling (T0 background + the 49-tile patch below 1000). Gadget = (tile,
+   column k), k 7-rough; take the G gadgets with the smallest max cell (A = that max), minus the
+   first column-1 tiles, which belong to the core. If #odd(E) would be odd, the last gadget is
+   swapped for one whose tile has the other parity (every additive square has 0, 2 or 4 odd
+   elements, so #odd(E) even is necessary).
+2. **Core.** A fixed balanced set (first t column-1 tiles + j top exponents N−d), balanced
+   identically in N, one per n mod 4 (`data/tilings/cores.json`, `core_search.py`).
+3. **Exponents: greedy local squares.** Repeatedly take the smallest remaining a ∈ E and the
+   square {a < b < c < d}, a + d = b + c, among remaining elements with the smallest d (search the
+   next K = 60, then 400, then 3000 remaining elements). Square (x, p, q) = (a, b−a, c−a).
+4. **Assignment.** Squares of span p + q > 40 go to the gadgets whose two directions are the
+   most popular; the rest in a fixed pseudo-random order.
+5. **Balance** (see the lemma below): swaps so that every direction owns coefficients 1 (basis
+   directions ≥ 8), an F2 swap fix of the parity vector, small directions aimed at S mod 2,
+   weighted least-squares targets for the large ones, exact targets for the unimodular basis
+   e1 = (1,0,0,0), e2 = (0,1,0,0), d5 = (−2,0,1,0), d7 = (0,2,0,−1), each reached by the signed
+   descending greedy.
+
+**Evidence (COMPUTATIONALLY VERIFIED, exact big-integer check of every output):** sweep of every
+n in 1000..6000 and n = 6001..100000 step 97 in progress (`data/explicit/sweep_greedy.log`, one
+line per n; no failure so far), plus n = 10⁵, 2·10⁵;
+n = 2·10⁵ takes 11 s. Below n ≈ 1000 the rule fails (base capacity, small directions) — that range
+is covered by the certificates (`solution_of_le_1000`).
+
+**Span data.** Max span of a greedy square: 220 (n = 5000), 1088 (2·10⁴), 956 (5·10⁴),
+832 (10⁵), 1120 (2·10⁵) — not growing. The long squares all lie in (A/6, A/3) and contain two
+even elements. Reason (proof sketch): an additive square has an even number of even elements;
+in (A/6, A/3] the only even exponents are the T0-tail classes s > S0 (min of a ratio-6 tile), so
+consecutive even exponents there are far apart. They are never more than 4096 apart: every
+x = 1024·j with j ≡ ±1 mod 6 has s(x) = 1024·5^c 7^d > 1000 and (v2, v3) = (10, 0) even, hence is
+the min of its T0 tile and an exponent above A/6. Forcing a dense even class there (tile
+{4, 8, 12, 24}) costs too much capacity (C → 2.028, base fraction 0.464 < 1/2): see
+`research/failed_approaches.md`.
+
+### Lemmas for all n — status
+
+* **(Z) Balance lemma — PROVEN on paper (elementary), conditional on its hypotheses.**
+  *Complete multisets.* Call c₁ ≤ … ≤ c_m (positive integers, sum S) complete if
+  c_i ≤ 1 + Σ_{j<i} c_j for all i. Then every t ≡ S (mod 2) with |t| ≤ S is a signed sum Σ ε_i c_i,
+  and the descending greedy (give c the sign that moves the residual r toward 0; start r = t)
+  finds it. Proof: invariant |r| ≤ c + S_rest and r ≡ c + S_rest (mod 2) before processing c
+  (S_rest = sum of the smaller ones); if |r| ≥ c then |r − sign(r)c| ≤ S_rest; if |r| < c then
+  |r − sign(r)c| ≤ c − 1 ≤ S_rest by completeness (r = 0 forces c ≤ S_rest by parity).
+  *Lemma.* Directions Δ ⊂ ℤ⁴, a unimodular basis B ⊂ Δ. Fix the swaps; let C_δ be the multiset of
+  coefficients on δ, S_δ its sum. Suppose (i) every basis direction is complete, (ii)
+  Σ_δ (S_δ mod 2)·δ ∈ 2ℤ⁴, (iii) S_b ≥ Σ_{δ∉B} m_δ·|coord_b(δ)| for b ∈ B, where m_δ = 1 if C_δ is
+  complete and m_δ = max C_δ otherwise. Then signs with total 0 exist. Proof: non-basis δ get
+  t_δ = S_δ mod 2 if complete, otherwise the greedy value (|t_δ| ≤ max C_δ, t_δ ≡ S_δ mod 2); the
+  basis targets t_b = −coord_b(Σ_{δ∉B} t_δ δ) have the parity of S_b by (ii) and |t_b| ≤ S_b by
+  (iii); apply completeness on each b.
+  The prototype's least-squares step is only a heuristic for keeping targets small; the lemma
+  needs only (i)–(iii). (i) and (iii) hold as soon as each basis direction gets enough squares
+  with a coefficient 1 or 2 (the top interval of E is a run of consecutive integers and gives
+  squares {x, x+1, x+2, x+3}, (p, q) = (1, 2), in any number), and every square has span ≤ P₀
+  with a rare direction never receiving a large coefficient (rule 4). (ii) is the F2 swap fix:
+  a swap of a gadget with p − q odd adds dv + du mod 2; it needs those vectors to span F2⁴ (true
+  for the tiles {1,2,3,6}, {4,5,8,10}, {7,9,14,18}, … in many columns — a finite check).
+* **(E″) Square partition lemma — OPEN (the main gap).** For n ≥ n₀, E can be partitioned into
+  additive squares of span ≤ P₀ (P₀ absolute). Evidence: the greedy never failed in the sweep.
+  Route to a proof: (E1) even exponents have gaps ≤ 4096 (above); (E2) pair consecutive evens
+  (e, e + D) and give each an odd 7-rough partner pair (o, o + D) with o − e < 210 (CRT); (E3) the
+  remaining odd elements — all 7-rough numbers in (A/6, N] minus the partners, plus sparse odd
+  non-rough classes — partition into squares. (E3) is the open core: the rough numbers alone
+  partition period by period (the consecutive pairing of the 48 residues mod 210 uses
+  differences 10, 4, 4, 2, 4, 4, 6, 6, 2, 4, 8, 2, 2, 8, 4, 2, 6, 6, 4, 4, 2, 4, 4, 10 — every
+  difference an even number of times), but the holes and the sparse extra elements need a local
+  repair argument (finite check per local pattern, or an absorber).
+  Alternative tried on paper: partition each class s·(rough interval) by the period pattern and
+  absorb the leftovers in the top interval. Provable, but leftovers are too many for moderate n
+  (Σ_s min(|E_s|, 120) ≈ 0.8 of the top interval at n = 10⁵, 2.4× at n = 10⁴).
+* **(B) Capacity** — explicit counting with the hybrid tiling (C = 2.2931), open.
+* **Range.** A proof valid for n ≥ n₀ must be joined to verified computation for n < n₀. Running the
+  full construction costs ≈ n/2·10⁴ s per n, so n₀ must be ≲ 3·10⁴ for a direct sweep — or only the
+  lemma hypotheses (partition success, completeness, parity) are checked per n, by fast code.

@@ -45,43 +45,28 @@ doing the work, so a concurrent agent does not duplicate it.
 
 ## Next action
 
-**Main line: the covering conjecture** (OPEN_QUESTIONS #0, `research/cube_gadgets.md`). Each
-multiplicative 3-cube of bases paired with an additive 3-cube of exponents is balanced (PROVEN,
-`PowerProducts/Cube.lean`), so a cover of 1..2n by such cubes plus a bounded exceptional part
-proves `Nonempty (Solution n)` via `prodPow_flatMap_balanced` and `Solution.ofPerm`.
+**Main line: the square architecture, now fully solver-free** (`research/square_architecture.md`,
+section "Solver-free construction"; OPEN_QUESTIONS #00). One square gadget per (tile, column);
+the gadget identity and the defect calculus are PROVEN (`PowerProducts/Square.lean`). The
+construction `research/scratch/explicit_construct.py` uses only explicit rules (hybrid tiling,
+fixed cores per n mod 4, greedy local exponent squares, a balance rule) and is COMPUTATIONALLY
+VERIFIED on every n tested from 1000 up (sweep log: `data/explicit/sweep_greedy.log`).
 
-What is known about covers (RESEARCH_LOG, "how far do column-pure cube covers reach"):
-- rows = 3-smooth numbers: parallelogram packing covers only ≈ 0.38 N bases — insufficient;
-- rows = 7-smooth numbers, columns = 7-rough parts: upper bound 0.500 N (N = 3000),
-  0.537 N (N = 12000) — enough room for large N.
+The proof for all n reduces to three lemmas (details and status in the blueprint):
+1. **(E″) square partition** of the exponent set E into additive squares of bounded span —
+   OPEN, the main gap. Spans observed ≤ 1120 up to n = 2·10⁵; the long squares are forced by
+   the sparse even exponents in (A/6, A/3) (gap ≤ 4096, provable). Sub-steps (E1)–(E3) listed.
+2. **(Z) balance** — PROVEN on paper given completeness + parity + size hypotheses (the
+   complete-multiset lemma); the hypotheses follow from (E″) with bounded span plus enough
+   (1,2)-squares from the top interval. Worth formalising in Lean (pure combinatorics).
+3. **(B) capacity** — explicit counting for the hybrid tiling (C = 2.2931 → 0.524 > 1/2).
+Then join to computation: n ≤ 1000 by certificates; the middle range by the explicit
+construction (fast; ideally a fast checker of the lemma hypotheses rather than full big-integer
+verification).
 
-Status (2026-12-05, night): **PROVEN for 3 ≤ n ≤ 1000** (`solution_of_le_1000`; full `lake build` 6 min on 4 cores). Large-n
-certificates are cheap (structured: `scripts/cube_lean.py`, 2–8 s kernel time up to n = 10000;
-direct: `scripts/stored_lean.py`, ~0.1 s per n up to 400). The contiguous sweep 401..1000 is
-complete (`data/cube_solutions/`); the sampled sweep covers n = 450..3400
-(step 50), all solved since `--col1` (3-cubes inside column 1) was added.
-
-Recommended next steps, in order:
-1. **Extend the proven range.** Run `scripts/sweep_and_push.sh "$(seq 1001 2000)"` (it skips
-   saved n; ~15-25 s per n), `scripts/retry_failed.sh` on any gaps, then
-   `scripts/stored_lean.py --max M` + `scripts/check.sh`. Watch build time: if it grows past
-   a few minutes, put n > 400 in a separate non-default `lean_lib`.
-2. **Uniform proof (the real goal).** See `research/cube_gadgets.md`, sections "Uniform proof
-   architecture" and "Two observations". Known pieces: asymptotic base capacity ≈ 0.57 > 0.5
-   (if loss(X) stays bounded); translation-invariant exceptional gadgets for r = 1, 4..12
-   (RESEARCH_LOG "Translation-invariant exceptional gadgets"); congruence invariants of
-   additive cubes (|S| ≡ 0 mod 8, #odd ≡ 0 mod 4, ΣS ≡ 0 mod 4). The open core is an
-   explicit, provable rule for the exponent side; a first attempt at exact covers failed
-   (`research/failed_approaches.md`).
-   **Update (night):** the exponent side now has a simple rule that works in practice:
-   equal-difference 4-APs (two same-difference 4-APs form a cube), hard elements paired first
-   (`research/cube_gadgets.md`, last section). With a 3-smooth reserve (`KEEP3`) the tiling
-   construction in `research/scratch/tiling_construct.py` solves n = 12500..30000 (step 2500;
-   n = 25000 and n ≥ 40000 not finished for lack of CPU time). Remaining non-uniform parts: the
-   greedy tiling, the greedy 4-AP cut, and a 2-prime repair on ~25 numbers. Next: run n = 25000,
-   40000, 50000 alone; then try to replace the repair by a translation-invariant gadget on an
-   exponent interval; then look for provable versions of the two greedy steps.
-3. Prove a bounded-loss packing lemma for 7-smooth sets R_X (makes the capacity limit rigorous).
+Background: the cube sweep (`scripts/sweep_and_push.sh`) extends stored certificates beyond
+1000; run `scripts/stored_lean.py --max M` + `scripts/check.sh` when a contiguous block is done.
+Older cube-architecture notes: `research/cube_gadgets.md`.
 
 ### n = 86 — RESOLVED on `exp/n86-diagnosis` (H1 model solution; certified in `solution_of_le_400`)
 

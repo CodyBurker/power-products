@@ -25,9 +25,10 @@ import square_construct as sc  # noqa: E402
 from verify import check  # noqa: E402
 
 KMIN = 0
-PAIRING = ['dp']
+PAIRING = ['greedy']
 SMALL_S = 200
 ASSIGN = ['mix']
+BIG_SPAN = [40]
 TILES = json.load(open('data/tilings/hybrid_S1000.json'))['tiles']
 CORES = json.load(open('data/tilings/cores.json'))
 
@@ -368,36 +369,47 @@ def balance(gads):
         out.update(sg)
         for i in range(4):
             rest[i] += (Ssum[delta] % 2 - r) * delta[i]
-    # large directions: weighted least squares  min sum (t/S)^2  s.t.  sum t delta = -rest
+    # large directions: weighted least squares  min sum (t/S)^2  s.t.  sum t delta = -rest, then
+    # the basis solves exactly (unimodular); a basis direction out of range gets a smaller
+    # weight and we retry.
     import numpy as np
     dl = absorb + list(basis)
     M = np.array(dl, dtype=float).T                  # 4 x m
-    W = np.diag([float(Ssum[d]) ** 2 for d in dl])
-    tgt = -np.array(rest, dtype=float)
-    tt = W @ M.T @ np.linalg.solve(M @ W @ M.T, tgt)
-    for d, tv in zip(absorb, tt[:len(absorb)]):
-        t = int(round(tv))
-        if (t - Ssum[d]) % 2:
-            t += 1 if tv > t else -1
-        t = max(-Ssum[d] + (Ssum[d] % 2 == 0 and 0 or 0), min(Ssum[d], t))
-        if (t - Ssum[d]) % 2:
-            t -= 1 if t > 0 else -1
-        sg, r = signed_greedy(D[d], t)
-        out.update(sg)
-        for i in range(4):
-            rest[i] += (t - r) * d[i]
-    # basis targets: sum_b t_b b = -rest, t_b = S_b mod 2 + 2 y_b
-    Pb = {d: sum(c for c, _, _ in D[d]) % 2 for d in basis}
-    rr = [rest[i] + sum(Pb[d] * d[i] for d in basis) for i in range(4)]
-    if any(x % 2 for x in rr):
-        return None, f"parity inconsistency {rr}"
-    a, b, c, d = [-x // 2 for x in rr]
-    y = {e1: a + 2 * c, e2: b + 2 * d, d5: c, d7: -d}
+    wt = {d: float(Ssum[d]) for d in dl}
+    Pb = {d: Ssum[d] % 2 for d in basis}
+    for _attempt in range(40):
+        W = np.diag([wt[d] ** 2 for d in dl])
+        tgt = -np.array(rest, dtype=float)
+        tt = W @ M.T @ np.linalg.solve(M @ W @ M.T, tgt)
+        tA, sgA = {}, {}
+        for d, tv in zip(absorb, tt[:len(absorb)]):
+            t = int(round(tv))
+            if (t - Ssum[d]) % 2:
+                t += 1 if tv > t else -1
+            t = max(-Ssum[d], min(Ssum[d], t))
+            if (t - Ssum[d]) % 2:
+                t -= 1 if t > 0 else -1
+            sg, r = signed_greedy(D[d], t)
+            tA[d], sgA[d] = t - r, sg          # value actually reached
+        rr = [rest[i] + sum(tA[d] * d[i] for d in absorb) + sum(Pb[d] * d[i] for d in basis)
+              for i in range(4)]
+        if any(x % 2 for x in rr):
+            return None, f"parity inconsistency {rr}"
+        a, b, c, d = [-x // 2 for x in rr]
+        y = {e1: a + 2 * c, e2: b + 2 * d, d5: c, d7: -d}
+        tB = {dlt: Pb[dlt] + 2 * y[dlt] for dlt in basis}
+        bad = [dlt for dlt in basis if abs(tB[dlt]) > Ssum[dlt]]
+        if not bad:
+            break
+        for dlt in bad:
+            wt[dlt] /= 2
+    for d in absorb:
+        out.update(sgA[d])
     for dlt in basis:
-        t = Pb[dlt] + 2 * y[dlt]
+        t = tB[dlt]
         sg, r = signed_greedy(D[dlt], t)
         if r != 0:
-            return None, f"basis direction {dlt} missed target {t} by {r} (sum {sum(c for c, _, _ in D[dlt])})"
+            return None, f"basis direction {dlt} missed target {t} by {r} (sum {Ssum[dlt]})"
         out.update(sg)
     return [(swap[g], out[g, 'v'], out[g, 'u']) for g in range(G)], "ok"
 
@@ -474,11 +486,20 @@ def construct(n):
     if ASSIGN[0] == 'popular':
         gi = sorted(range(G), key=lambda g: -pop[info[g][1]])
         sqs = sorted(sq, key=lambda x: -x[1])
-    else:   # deterministic mixing: squares in a fixed pseudo-random order
+    else:   # deterministic mixing, but squares of large span go to gadgets whose two directions
+        # are both popular (a large coefficient on a rare direction cannot be balanced)
         import random
+        rng = random.Random(12345)
         gi = list(range(G))
-        sqs = list(sq)
-        random.Random(12345).shuffle(sqs)
+        rng.shuffle(gi)
+        gi.sort(key=lambda g: -min(pop[info[g][0]], pop[info[g][1]]))
+        big = sorted((x for x in sq if x[1] + x[2] > BIG_SPAN[0]), key=lambda x: -(x[1] + x[2]))
+        small = [x for x in sq if x[1] + x[2] <= BIG_SPAN[0]]
+        rng.shuffle(small)
+        rest_g = gi[len(big):]
+        rng.shuffle(rest_g)
+        gi = gi[:len(big)] + rest_g
+        sqs = big + small
     assign = [None] * G
     for g, s_ in zip(gi, sqs):
         assign[g] = s_

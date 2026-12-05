@@ -41,3 +41,21 @@ packing of the 7-smooth numbers ≤ X whose uncovered cells all lie in {1,2,3,4,
 UNKNOWN for 49 of the 57 distinct R_X tested; feasible only for X = 1..4, 14, 20, 28, 45). Newly added large smooth numbers cannot be packed until partners exist,
 so losses sit near the top of R_X. The greedy infinite tiling (RESEARCH_LOG, "uniform base
 side") takes this into account: lost cells lie in (A/ratio, A].
+
+## Exponent squares from far-apart equal-difference pairs (giant p) — ABANDONED (2026-12-05)
+
+Sorted (or DP) pairing of E, then grouping equal-difference pairs into squares: rare
+differences (and parity-fix pairs in the top interval) give squares with p up to ~0.7 N; a
+direction whose other coefficients sum to less than p cannot be balanced (n = 5000, 10000, 20000,
+25000 failed). Replaced by greedy local squares (span ≤ ~1100 in all tests).
+
+## Contiguous-block square DP on E — DISPROVEN in practice
+
+Partition sorted E into consecutive blocks of 4/8/12 elements, each a union of squares: stuck at
+the very start (A/6) for every n tested — consecutive 7-rough numbers rarely form squares within
+12 elements. Squares must skip elements (the greedy does).
+
+## Dense even class in (A/6, A/3) via forced tile {4, 8, 12, 24} — ABANDONED (capacity)
+
+Would make the even exponents there dense (gap ≤ 40) and the squares short, but the hybrid patch
+with that tile forced has C = 2.028 (S0 = 1000) / 2.058 (S0 = 10⁴): base fraction 0.464 < 1/2.
