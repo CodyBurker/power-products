@@ -63,7 +63,10 @@ rough class minus O paired and grouped into squares; ≤ |O|+1 leftover pairs, �
 of class runs s·ρ_i, i ∈ [Φ(A/m_s), Φ(A/s)), over ≤ (log₂A+1)⁴ smooth s), `RunChunks` (a class run
 with deletions D = chunk squares of shape (s·g, 210s) + ≤ 95(|D|+1) leftovers), `AbsorbAll`
 (Lemma Z steps 1, 3–5: singles X with blocks + odd-weight single + three absorber families with
-≥ 210 blocks / K 210-squares per direction ⇒ gadgets of total defect 0, parity included).**
+≥ 210 blocks / K 210-squares per direction ⇒ gadgets of total defect 0, parity included),
+`GadCounts`, `RoughRows`, `Layout` (Lemma B in full: for n ≥ 10⁶, core + gadgets + parity swap with
+[1, 2n] ~ core ++ gadget cells ++ E, E = class runs \ Del ++ Add ++ (A, 2n − j] \ Del, #odd(E)
+even, |E| = 4·#gadgets, N ≤ 2A + 26, 103A ≤ 100(N − j)).**
 **M1 Lean assembly plan and remaining pieces: `research/m1_lean_plan.md`.**
 **M1 audit (2026-12-05, `research/scratch/m1/AUDIT.md`): 4 BUG / 4 GAP / 6 NIT, all fixable,
 construction sound; fixes being applied to `asymptotic_proof.md`.**

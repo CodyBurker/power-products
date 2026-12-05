@@ -812,3 +812,15 @@ basis targets) and the counting lemmas, which are checked by scripts.
 - `PowerProducts/RoughRows.lean` (sub-agent): `rough_run_rows` (the rough class run ρ_i,
   i ∈ [lo, hi), is a union of ≤ 48 rows c + 210t with distinct residues mod 210, each reaching
   within 210 of the top), `classRun_one_perm`, `rho_add_mul_48`, `rho_mod_210_inj`.
+
+## 2026-12-05 — M1 Lean: Layout (Lemma B with the parity swap) PROVEN
+
+- `PowerProducts/Layout.lean` (sub-agent, 818 lines): `layout` — for n ≥ 10⁶ there are r = n % 4,
+  A, a gadget list (fixed or T0 tiles, rough multipliers) with |gads| = gcount r A, and lists
+  Del, Add (parity swap: the gadget of A is replaced by {4,5,8,10}·k′ or {1,2,3,6}·k′, k′ the least
+  rough with top > A) such that the balanced core, the gadget cells and
+  E = classRuns(A) \ Del ++ Add ++ (A, 2n − j_r] \ Del form a permutation of [1, 2n]; #odd(E) even;
+  core pairs + 4·|gads| = n; per-tile gadget counts within ±1 of the Finset counts; size bounds
+  4|gads| ≤ A, N ≤ 2A + 26, 103A ≤ 100(N − j_r), n ≤ A + 16. The linear lower bound uses the 49
+  fixed-tile tops (Σ 1/val ≥ 91/160, slope 64/35·Σ > 1.04).
+- Note: Add elements satisfy A ≤ 6x (not A/6 < x; equality occurs for {1,2,3,6}·k with A = 6k).
