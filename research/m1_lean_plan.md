@@ -23,16 +23,14 @@ proved asymptotically (`Psi.polylog_le_linear`).
 | Ψ box bound, polylog ≤ linear | `Psi.card_smooth_le`, `Psi.polylog_le_linear` |
 | core balanced | `Core.core_balanced` |
 | base selection | `Base.gcount`, `baseSet`, `selA`, `gcount_selA` |
+| Lemma Z selection | `LemmaZ.lemmaZ` |
+| base layout + parity swap (Lemma B) | `Layout.layout` |
+| rough class as rows | `RoughRows.rough_run_rows` |
+| gadget type counts | `GadCounts.tile_count_ge`, `tile6/10/18/32`, `tyAll`, `fixed_typ_bound` |
 
 ## In progress (sub-agents, scratch files `research/scratch/m1/lean/`)
 
-- `LemmaZ.lean`: `lemmaZ` — from raw gadgets (types in a finite set Ty, coordinates ≤ M) and squares
-  Qreg (shapes in Sh) ++ Qirr (with ≥ 4K squares q.2.1 = q.1 + 210) with |gads| = |Q|, enough blocks
-  in Qreg and enough AB-type gadgets: valid QGs with Σ defZ = 0 using exactly those numbers.
-- `Layout.lean`: `layout` — for large n: r, A, core (cl, cr), gadget list, parity swap (Del, Add),
-  with [1, 2n] ~ core ++ gadget cells ++ E where
-  E = classRuns(A) \ Del ++ Add ++ (A, 2n − j_r] \ Del, and #odd(E) even.
-- `RoughRows.lean`: the rough class run is a union of ≤ 48 rows (APs of step 210, distinct residues).
+- `ExpPartition.lean`: the exponent partition of the layout's E into Qreg / Qirr (item 2 below).
 
 ## Remaining after those
 

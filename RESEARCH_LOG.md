@@ -824,3 +824,14 @@ basis targets) and the counting lemmas, which are checked by scripts.
   4|gads| ≤ A, N ≤ 2A + 26, 103A ≤ 100(N − j_r), n ≤ A + 16. The linear lower bound uses the 49
   fixed-tile tops (Σ 1/val ≥ 91/160, slope 64/35·Σ > 1.04).
 - Note: Add elements satisfy A ≤ 6x (not A/6 < x; equality occurs for {1,2,3,6}·k with A = 6k).
+
+## 2026-12-05 — M1 Lean: Lemma Z selection PROVEN
+
+- `PowerProducts/LemmaZ.lean` (sub-agent, 578 lines): `lemmaZ` — gadgets (GOk, types in a Finset
+  Ty, coordinates ≤ M) and normalized squares Qreg ++ Qirr (entries ≤ N, Qreg shapes in Sh) with
+  |gads| = |Q|, ≥ |Ty| + 900 blocks in Qreg, ≥ 4K 210-squares in Qirr, N ≤ 210K,
+  12M(|Ty|+2) ≤ 210K, ≥ 2 star gadgets, AB counts ≥ 2K+440, K+230, K+230 and
+  |Qirr| + |Sh| + |Ty| + 1000 ≤ c_AB ⇒ valid QGs, Σ defZ = 0, numbers exactly gadgets ++ squares.
+  Pairs by key, star pair, blocks, absorber (`lz_absorb` on `absorb_all`), `cancel_pairs`.
+- Lean note: splits written as `l.length = a + l2.length` instead of `l.length - a`; the latter made
+  `omega` exhaust memory.
