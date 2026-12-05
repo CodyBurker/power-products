@@ -54,7 +54,10 @@ key/difference into squares), `Psi` (box bound on smooth numbers, polylog ≤ li
 `Orient` (8 orientations of a square on a tile, `mkQG`), `Absorb` (Lemma Z absorber: signs for
 the four basis coefficient lists ⇒ gadgets of total defect −R), `Chunks` (class chunk squares,
 shape invariance chunk c vs c+96), `NearRough` (§3.2 greedy near rough cells, (S1)),
-`Cancel` (exact cancellation of same-type gadget pairs with same-shape square pairs; X gadgets).**
+`Cancel` (exact cancellation of same-type gadget pairs with same-shape square pairs; X gadgets),
+`TopInterval` (§3.4 complete: partner pairs and triples placed as holes, Lemma H with a count of
+non-block squares, ≥ (hi−lo)/8 blocks), `AbsorbRich` (Lemma C wrapper for rich coefficient
+lists; parity fix with 3 absorber flips + the odd-weight X gadget).**
 **M1 audit (2026-12-05, `research/scratch/m1/AUDIT.md`): 4 BUG / 4 GAP / 6 NIT, all fixable,
 construction sound; fixes being applied to `asymptotic_proof.md`.**
 The older table of `research/plan_review.md` steps is kept in the log; steps 0a–8 are done or

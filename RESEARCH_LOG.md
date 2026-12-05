@@ -753,3 +753,16 @@ basis targets) and the counting lemmas, which are checked by scripts.
 - `PowerProducts/Cancel.lean`: `ish` (integer shape), `Tile.typ`, `cancel_pairs` (§4 step 2: gadget
   pairs of equal type with square pairs of equal shape, orientations (+,+)/(−,−), total defect 0),
   `plus_gadgets` (X gadgets with signs +,+ and chosen swap).
+
+## 2026-12-05 — M1 Lean: TopInterval (audit GAP 3 closed), AbsorbRich
+
+- `PowerProducts/TopInterval.lean` (sub-agent): `holes_lemma_nb` (Lemma H plus
+  2·#non-block ≤ 3·#holes, the audit's ⌊3h/2⌋) and `top_interval` (§3.4 in full: greedy triples
+  {z, a, b, c} and partner pairs (t, t + D) as holes ≥ 7 apart, Lemma H below h*, blocks above;
+  ≥ (hi − lo)/8 blocks; 2·#non-blocks ≤ 8·#pairs + 11·#singles). Room hypothesis is linear in the
+  numbers of pairs/singles plus Dmax and Y, so it holds for large A with any constants.
+- `PowerProducts/AbsorbRich.lean`: `signs_of_rich` (a coefficient list with ≥ 210 values in {1,2}
+  including 1, and h values 210 with N ≤ 210|h|, can be signed to any t with |t| ≤ 210|h| and the
+  right parity), `parity_fix` (the four flips reach all 16 parity patterns; τ* = {21,24,28,32}).
+- Decision: the Lean target is `∃ N₀, ∀ n ≥ N₀`, so every threshold condition is proved
+  asymptotically (linear main term against polylog demands); constants need not be optimal.
