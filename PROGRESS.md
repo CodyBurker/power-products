@@ -62,6 +62,23 @@ Recommended next steps, in order (details: "Proof blueprint" in `research/cube_g
 3. End-to-end Lean certificate for one large n via cube gadgets (tests the proof pipeline:
    `Solution.ofPerm` + `prodPow_flatMap_balanced` + `cube_balanced`).
 
+### Claimed: n = 86 diagnosis — branch `exp/n86-diagnosis`
+
+Claimed by an independent agent (not the sweep runner). `n = 86` is the only value in 41..225
+with no stored solution, and unlike the other failures in `data/cube_sweep.csv` (176, 206, 207,
+212, 213, 217, 218 — all ≥ 60 s, i.e. the repair timeout) it fails in **0.0 s**, so it is a
+structural rejection rather than a search budget issue.
+
+Work in progress on `exp/n86-diagnosis`:
+- reproduce the instant failure and identify the exact rejection point in `cube_construct.py`;
+- test the parity hypothesis (total v₂ / v₃ of the reserve must be even) against n = 86;
+- search for a verified solution for n = 86 by other means (direct CP-SAT model, H1 model, or a
+  cube construction with a different reserve / repair), and store it as
+  `data/cube_solutions/n00086.json.gz` only after exact verification.
+
+Findings will be appended to `RESEARCH_LOG.md` in the commit that lands them. Do not restart a
+sweep over 86 in the meantime.
+
 ## Blockers
 
 None.
