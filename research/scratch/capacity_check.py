@@ -10,6 +10,7 @@ Usage: python3 research/scratch/capacity_check.py N_lo N_hi [step]   (prints min
 """
 import json
 import sys
+from fractions import Fraction
 from math import gcd
 
 sys.path.insert(0, 'research/scratch')
@@ -18,7 +19,12 @@ from hybrid_tiling import t0_mins  # noqa: E402
 TAB = [0] * 211
 for x in range(1, 211):
     TAB[x] = TAB[x - 1] + (gcd(x, 210) == 1)
-E_PHI = max(abs(TAB[x] - 8 * x / 35) for x in range(211))
+# sup over real x >= 0 (Phi is a step function: check each step's two ends), exact = 53/35;
+# rounded up so float use is a valid upper bound (audit/capacity, 2026-12-05)
+_E = max(max(abs(Fraction(TAB[x]) - Fraction(8 * x, 35)), Fraction(8 * (x + 1), 35) - TAB[x])
+         for x in range(210))
+assert _E == Fraction(53, 35)
+E_PHI = 1.5143
 D = json.load(open('data/tilings/hybrid_S1000.json'))
 S0, FIN = D['S0'], [tuple(t) for t in D['tiles']]
 CORES = json.load(open('data/tilings/cores.json'))

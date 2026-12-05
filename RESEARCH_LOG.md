@@ -509,3 +509,21 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   are polylogarithmic; the analytic write-up is OPEN.
 - Map updated: `research/proof_outline.md`. Cube sweep paused at n = 1791 (restartable) to free
   CPU for the scans.
+
+## 2026-12-05 (late night) — independent audits (E1, capacity, literature) incorporated
+
+Three independent audit reports (another agent) are on `origin/audit/e1:REPORT.md`,
+`origin/audit/capacity:REPORT.md`, `origin/audit/literature:ADJACENT_LITERATURE.md`.
+* **E1 survives.** The per-period count 15 is exact and attained (D = 2), the 12i over-count is
+  valid, and a brute-force check found no violation. The statement lacked the hypothesis
+  "D even" (false for odd D). It holds in the construction, because pairs are same-parity, and is
+  now in `research/proof_draft.md`.
+* **Capacity (B) survives, with constant fixes.** C = 19660913399/8573040000 ≈ 2.2933420816 (the
+  docs had 2.2931). sup|Φ(x) − 8x/35| = 53/35 ≈ 1.5142857, so the stated bound 1.514 was false.
+  `capacity_check.E_PHI` is now computed exactly (asserted = 53/35, rounded up to 1.5143).
+  The analytic route alone covers n ≥ 83769; below that the exact sieve covers every n.
+  A ≤ 0.965N fails at 59 n in [1992, 3164]. Nothing in the class-scheme lemmas uses it: those
+  apply from ~7.7·10⁴, and smaller n are covered by direct computation. tail_check uses 1.6 ≥ 53/35.
+* **Literature.** No prior theorem settles the problem; it is open. Noted necessary conditions:
+  ∏ side = perfect square, forced exponents for primes p > 2n/3. Both are consistent with our
+  construction (the gadget identity forces equality).

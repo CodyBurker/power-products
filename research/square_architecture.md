@@ -65,7 +65,7 @@ So step 2 is a fully explicit rule; the only bookkeeping is one parity bit per d
   Σ_s s/(max tile(s))/s large enough; computed constant for the greedy: capacity 0.532 N.
   **Progress:** a provable tiling exists with capacity 0.524: background T0 = {s,2s,3s,6s}
   (s = 4^a 9^b 5^c 7^d) plus a finite exact patch of 49 tiles below S0 = 1000
-  (`data/tilings/hybrid_S1000.json`, `research/scratch/hybrid_tiling.py`); C = 2.2931 exactly.
+  (`data/tilings/hybrid_S1000.json`, `research/scratch/hybrid_tiling.py`); C = 19660913399/8573040000 ≈ 2.29334 exactly (audit/capacity; earlier "2.2931" was mis-rounded).
   The construction runs end to end with it (n = 1000..9000).
 * **(E) Exponent pairing.** Elementary given (B)'s threshold structure and the Jacobsthal bound
   j(210) = 10 (a finite check). Needs care only at the reserve and at the dropped gadgets.
@@ -159,7 +159,7 @@ the min of its T0 tile and an exponent above A/6. Forcing a dense even class the
   Alternative tried on paper: partition each class s·(rough interval) by the period pattern and
   absorb the leftovers in the top interval. Provable, but leftovers are too many for moderate n
   (Σ_s min(|E_s|, 120) ≈ 0.8 of the top interval at n = 10⁵, 2.4× at n = 10⁴).
-* **(B) Capacity** — explicit counting with the hybrid tiling (C = 2.2931), open.
+* **(B) Capacity** — explicit counting with the hybrid tiling (C ≈ 2.29334), done: see `research/proof_outline.md`.
 * **Range.** A proof valid for n ≥ n₀ must be joined to verified computation for n < n₀. Running the
   full construction costs ≈ n/2·10⁴ s per n, so n₀ must be ≲ 3·10⁴ for a direct sweep — or only the
   lemma hypotheses (partition success, completeness, parity) are checked per n, by fast code.

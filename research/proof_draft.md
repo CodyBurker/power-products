@@ -9,7 +9,7 @@ here is Lean-verified except the gadget identity (`PowerProducts/Square.lean`).
 
 Notation: N = 2n. A square is a 4-set {x, x+p, x+q, x+p+q} with 1 ≤ p < q (written (x, p, q)).
 A number is 7-rough if it is coprime to 210, and 7-smooth if all its prime factors are ≤ 7.
-Ψ(x) = #{7-smooth s ≤ x}. Φ(x) = #{7-rough k ≤ x}; |Φ(x) − 8x/35| ≤ 1.514.
+Ψ(x) = #{7-smooth s ≤ x}. Φ(x) = #{7-rough k ≤ x}; sup_{x ≥ 0} |Φ(x) − 8x/35| = 53/35 ≈ 1.51429 (exact; audit/capacity).
 
 ## 1. Reduction: gadgets and the defect
 
@@ -75,8 +75,12 @@ at distance 210 (then take the next one). For each pair (e, e + D) choose a part
 row neighbours x ± 210 are free rough cells, or lie outside (A/6, M). The square is
 {e, e+D, o, o+D}.
 
-*Lemma E1.* Such partners exist for all pairs processed in order, if
+*Lemma E1.* Every pair difference D is even (the two singletons have the same parity). Then such
+partners exist for all pairs processed in order, if
 15⌊(M − α − D_max)/210⌋ > 12·(#pairs) + 24 (α = ⌊A/6⌋ + 1).
+(The hypothesis "D even" is needed: for odd D there are no o with o, o + D both odd. Pointed out
+by the independent audit, `origin/audit/e1:REPORT.md`, which also confirms the count 15 is
+attained, at D = 2, and that the 12i over-count is valid.)
 *Proof.*
 * The number of o in [α, M − D) with o and o + D both 7-rough is ≥ 15⌊(M − α − D)/210⌋. In each
   period of 210, #{r : r and r + D coprime to 210} = ∏_{p ∈ {3,5,7}} (p − 1 − [p ∤ D]) ≥ 1·3·5,

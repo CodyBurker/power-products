@@ -59,7 +59,11 @@ is periodic with period 210 (48 residues), so all class counts come from period 
 (`singleton_count.py`).
 
 **(B) Capacity.** DONE: exact for every n ≤ 10⁶ via a sieve. The analytic part (from 2·10⁶ on)
-is |Φ(x) − 8x/35| ≤ 1.514, which gives the margin 0.00145 N ≫ 1.514·#tiles. Min |I|/N = 0.0427
+is sup |Φ(x) − 8x/35| = 53/35 (exact; earlier text said 1.514, which is slightly too small:
+audit `origin/audit/capacity:REPORT.md`). The analytic route alone (margin 0.00145N vs
+(53/35)·#tiles) takes over at n = 83769 by that audit; below that the exact sieve covers every
+n, so (B) is unaffected. Note A ≤ 0.965N is not global: it fails at 59 values of n in
+[1992, 3164] (those n are covered by the Lean / greedy sweeps, not by the class-scheme lemmas). Min |I|/N = 0.0427
 on [6000, 10⁵] and 0.046 beyond. Independent check claimed by step 6 (`help/verify-capacity`).
 
 **(E) Exponent partition (class scheme, proof variant).**
@@ -80,10 +84,11 @@ on [6000, 10⁵] and 0.046 beyond. Independent check claimed by step 6 (`help/ve
 
    The old analytic statement (T0-mins in (A/6, A], D ≤ 0.21A) was wrong in the (A/6, A/5]
    part. With the corrected D the inequality
-   15⌊(A − A/6 − D)/210⌋ > 12·((|S| + 124 + 3)/2 + 1) + 24 is checked:
-   * exactly for every n ≥ 64482 so far (`e1_scan_robust.py`; |S| exact for the ideal set,
-     + 121 slack for the swap and core);
-   * on intervals with |S| ≤ 3Ψ(A_hi) + 124 (`grid_check.py`).
+   15⌊(A − A/6 − D)/210⌋ > 12·((|S| + 198 + 3)/2 + 1) + 24 is checked (D is even, as the
+   count 15 per period requires; confirmed by the independent audit `origin/audit/e1`):
+   * exactly for every n from the threshold on (`e1_scan_robust.py`; |S| exact for the ideal
+     set, + 198 slack for the swap and core; threshold ≈ 7.7·10⁴ being re-measured);
+   * on intervals with |S| ≤ 3Ψ(A_hi) + 201 (`grid_check.py`).
 
    Asymptotically: D ≤ 0.36A, so the left side ≥ 0.033A ≫ 18Ψ(A) = O(log⁴ A).
 3. Rough rows: isolation means only differences 210 and 420 occur. T = the top cells of odd rows
