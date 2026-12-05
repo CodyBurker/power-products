@@ -12,6 +12,10 @@ This repository holds the supplied starting materials for an autonomous research
 conjecture. The operating instructions — mission, proof-integrity rules, repository layout, git
 workflow, research phases, evidence vocabulary — are in **[CHARTER.md](CHARTER.md)**.
 
+**Picking this up?** Read [PROGRESS.md](PROGRESS.md) first, then
+[research/plan_review.md](research/plan_review.md) (the research plan in force) and
+[AGENTS.md](AGENTS.md).
+
 ## Contents
 
 | File | What it is |

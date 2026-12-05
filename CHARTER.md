@@ -198,6 +198,10 @@ between sessions. **Before starting any work — not merely before pushing:**
 6. Commit and push frequently. Unpushed work is invisible work, and invisible work gets
    duplicated or lost.
 
+> **Owner decision, 2026-12-05.** The order of work in §6–§9 is replaced by the plan in
+> `research/plan_review.md`. Current status and the next step are in `PROGRESS.md`. All other
+> sections of this charter remain in force.
+
 6. Phase 0: Validate the starting point
 
 Before attempting novel mathematical research:

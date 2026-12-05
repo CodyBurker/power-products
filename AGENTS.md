@@ -1,6 +1,35 @@
 # AGENTS.md — operating notes for agents working in this repository
 
-`CHARTER.md` is authoritative. This file only records practical, persistent operating notes.
+`CHARTER.md` is authoritative on integrity, git and documentation rules. The research order is
+the one in `research/plan_review.md`, adopted by the owner on 2026-12-05.
+
+## Start here (every session)
+
+1. `git fetch --all --prune`, then `git branch -r` and `git log --oneline --all -n 20 --decorate`.
+   Another agent may have pushed since you last looked. The default branch is `master`.
+2. Read `PROGRESS.md`, then `research/plan_review.md`, then the tail of `RESEARCH_LOG.md`.
+3. Pick the first unclaimed step in `PROGRESS.md`, write your branch in its row, commit, push.
+
+## Surviving a sudden stop
+
+Sessions are run until the owner's credits run out, with no warning and no clean shutdown. The
+next agent has only what is on GitHub. Therefore:
+
+- Push after **every** commit. Never hold more than about 20 minutes of uncommitted work.
+- Update `PROGRESS.md` and append to `RESEARCH_LOG.md` in the same commit as the work, not later.
+- Long computations write results incrementally to `data/` and are committed while they run;
+  a sweep that dies must leave its finished part on the remote.
+- Insights go into the repo (log, `OPEN_QUESTIONS.md`, `research/`) the moment they exist.
+- Record dead ends in `research/failed_approaches.md` (create it at the first one).
+
+## Branches
+
+- `master`: coherent, checked state only. After each verified step:
+  `git fetch origin && git merge origin/master && scripts/check.sh && git push origin HEAD:master`.
+  Fast-forward or merge only; never force-push, never rewrite.
+- Session or task branches hold work in progress; experiments go on `exp/<topic>`. Push them all.
+- Sub-agents share one working tree: give each a disjoint set of files, and have one agent do
+  the commits.
 
 ## Environment
 
@@ -8,7 +37,7 @@
 - Fresh machine: install elan (see README), then `lake exe cache get && lake build`.
   Never let Lake rebuild Mathlib from source: if `lake build` starts compiling `Mathlib.*`, stop and
   rerun `lake exe cache get`.
-- Python: 3.13 with `sympy` (`python3 -m pip install sympy`).
+- Python: 3.13; `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` (sympy pinned).
 - Single-file checks: `lake env lean path/to/File.lean` (needed for anything importing Mathlib).
 
 ## Before every commit of verified Lean code
