@@ -57,7 +57,9 @@ shape invariance chunk c vs c+96), `NearRough` (§3.2 greedy near rough cells, (
 `Cancel` (exact cancellation of same-type gadget pairs with same-shape square pairs; X gadgets),
 `TopInterval` (§3.4 complete: partner pairs and triples placed as holes, Lemma H with a count of
 non-block squares, ≥ (hi−lo)/8 blocks), `AbsorbRich` (Lemma C wrapper for rich coefficient
-lists; parity fix with 3 absorber flips + the odd-weight X gadget).**
+lists; parity fix with 3 absorber flips + the odd-weight X gadget), `Rows` (§3.3: rows of the
+rough class minus O paired and grouped into squares; ≤ |O|+1 leftover pairs, ≤ #rows T cells,
+#210-squares ≥ (|R| − #rows − 3|O| − 2)/4).**
 **M1 audit (2026-12-05, `research/scratch/m1/AUDIT.md`): 4 BUG / 4 GAP / 6 NIT, all fixable,
 construction sound; fixes being applied to `asymptotic_proof.md`.**
 The older table of `research/plan_review.md` steps is kept in the log; steps 0a–8 are done or

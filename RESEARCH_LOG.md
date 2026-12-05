@@ -766,3 +766,10 @@ basis targets) and the counting lemmas, which are checked by scripts.
   right parity), `parity_fix` (the four flips reach all 16 parity patterns; τ* = {21,24,28,32}).
 - Decision: the Lean target is `∃ N₀, ∀ n ≥ N₀`, so every threshold condition is proved
   asymptotically (linear main term against polylog demands); constants need not be optimal.
+
+## 2026-12-05 — M1 Lean: Rows
+
+- `PowerProducts/Rows.lean` (sub-agent): `row_pairs` (consecutive remaining cells of a row differ
+  by 210m, m ≤ 1 + #removed between; #pairs with m ≥ 2 ≤ #removed row cells), `rows_squares` and
+  `rows_squares_disjoint` (all rows: squares Q with q.2.1 = q.1 + 210m, ≤ |O| + 1 leftover pairs
+  of difference ≤ 210(|O|+1), T cells at the row tops, Σ len ≤ 4·#210-squares + #rows + 3|O| + 2).
