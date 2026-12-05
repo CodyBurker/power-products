@@ -638,3 +638,7 @@ basis targets) and the counting lemmas, which are checked by scripts.
   piped check.sh into `tail`, which hides the exit code. Fixed the audit to keep a namespace
   stack; check.sh now passes with every Design theorem audited (standard axioms only). Always
   test `check.sh` by its exit code.
+- `PowerProducts/Tiling.lean`: `smooth_rough_unique`, `exists_smooth_rough`, `coprime_210_iff`;
+  `Tile`, `t0Tile`, `fixedTiles` (49, from `hybrid_S1000.json`), `tileOf`; `mem_tileOf`,
+  `tileOf_of_mem` (partition), `tileOf_good` (relation, increasing, max ≤ 6 min). The fixed part
+  is a kernel check over a 10×8×5×4 box (`fixedOK_true`, a few seconds).
