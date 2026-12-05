@@ -151,6 +151,7 @@ def exponent_cubes_ap(S, want, dmax=512, first=()):
 EXP = ['ap']
 ROUNDS = [4]
 DMAXES = (512, 384, 768, 256)
+KEEP3 = [False]
 
 
 def construct(n, reserve=32, timeout=60):
@@ -164,6 +165,8 @@ def construct(n, reserve=32, timeout=60):
     even = lambda t: all(sum(v(x, p) for x in t) % 2 == 0 for p in cc.PS)
     core = set(s3[:reserve // 2])
     whole = {x for t in T if set(t) & core for x in t}   # whole column-1 tiles: reserve bases
+    if KEEP3[0]:   # reserve = 3-smooth numbers only; the rest of their tiles go to the exponents
+        whole = set(s3[:reserve - 8])
     K = (n - len(whole)) // 8
     r = n - 8 * K
     extra_pool = [x for x in s3 if x not in whole][:16]
