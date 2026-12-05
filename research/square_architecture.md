@@ -63,6 +63,10 @@ So step 2 is a fully explicit rule; the only bookkeeping is one parity bit per d
   parallelograms, and all N ≥ N₀: the number of gadgets with max cell ≤ A is ≥ (N/2 − z)/4 for
   some A ≤ N. Needs: an explicit, provable 𝒯 (the greedy is not provable as is) with
   Σ_s s/(max tile(s))/s large enough; computed constant for the greedy: capacity 0.532 N.
+  **Progress:** a provable tiling exists with capacity 0.524: background T0 = {s,2s,3s,6s}
+  (s = 4^a 9^b 5^c 7^d) plus a finite exact patch of 49 tiles below S0 = 1000
+  (`data/tilings/hybrid_S1000.json`, `research/scratch/hybrid_tiling.py`); C = 2.2931 exactly.
+  The construction runs end to end with it (n = 1000..9000).
 * **(E) Exponent pairing.** Elementary given (B)'s threshold structure and the Jacobsthal bound
   j(210) = 10 (a finite check). Needs care only at the reserve and at the dropped gadgets.
 * **(Z) Balance lemma.** Given G gadget vectors with their 16 orientations and the reserve

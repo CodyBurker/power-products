@@ -41,9 +41,27 @@ def sub(a, b):
     return tuple(x - y for x, y in zip(a, b))
 
 
+TILING = ['greedy']   # 'greedy' (greedy_tiling.py) or 'hybrid' (data/tilings/hybrid_S1000.json + T0)
+_HYB = []
+
+
+def hybrid_tiles_upto(L):
+    """Provable tiling: the finite list for U plus T0 tiles {s,2s,3s,6s}, s = 4^a 9^b 5^c 7^d > S0."""
+    if not _HYB:
+        import json
+        d = json.load(open('data/tilings/hybrid_S1000.json'))
+        _HYB.append((d['S0'], [tuple(t) for t in d['tiles']]))
+    S0, fin = _HYB[0]
+    out = [t for t in fin if t[3] <= L]
+    sys.path.insert(0, 'research/scratch')
+    from hybrid_tiling import t0_mins
+    out += [(x, 2 * x, 3 * x, 6 * x) for x in t0_mins(L // 6) if x > S0 and 6 * x <= L]
+    return out
+
+
 def base_squares(A, avoid=frozenset()):
     out = []
-    for t in tiles_upto(A):
+    for t in (hybrid_tiles_upto(A) if TILING[0] == 'hybrid' else tiles_upto(A)):
         for k in rough_upto(A // t[3]):
             if k == 1 and avoid & set(t):
                 continue
@@ -171,6 +189,8 @@ def construct(n, z=None, F=48, timeout=60):
 if __name__ == '__main__':
     a, b = int(sys.argv[1]), int(sys.argv[2])
     step = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+    if len(sys.argv) > 4:
+        TILING[0] = sys.argv[4]
     for n in range(a, b + 1, step):
         t0 = time.time()
         sol, msg = construct(n)

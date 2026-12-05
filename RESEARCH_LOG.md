@@ -321,3 +321,24 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
 - **Meaning.** The construction now has three explicit-ish pieces: tiling (base side), sorted
   pairing (exponent side, explicit), and a single 4-dimensional balancing problem. The proof
   blueprint and the open lemmas are in `research/square_architecture.md`; OPEN_QUESTIONS #00.
+
+## 2026-12-05 (night) — A provable base tiling: T0 background + finite exact patch
+
+- **Observation.** Capacity is decided by the small smooth numbers: the 1/s-mass of the 7-smooth
+  numbers above 1000 is ≈ 0.023 of 4.375. So a provable tiling can be "trivial background +
+  finite computer-found patch".
+- **Background T0:** tiles {s, 2s, 3s, 6s} for s = 4^a 9^b 5^c 7^d — an exact tiling of all
+  7-smooth numbers (split v2 = 2a + i, v3 = 2b + j). Alone it has capacity only 0.333.
+- **Patch:** U = union of the T0-tiles with s ≤ S0 is re-tiled (greedy restricted to U, then an
+  exact CP-SAT re-cover of the top shell maximising Σ 4/max). Every tiling found is checked to be
+  an exact tiling of U with a·d = b·c. Capacity constant C = Σ_P 4/max(P) (exact rational;
+  asymptotic base fraction (48/210)(A/N)·C, need > 1/2):
+  S0 = 1000: 49 tiles, **C = 2.2931 → 0.524**; S0 = 10⁴: C = 2.3209 → 0.531;
+  S0 = 10⁵: C = 2.3259 → 0.532 (the unprovable greedy: 0.532). All tile ratios ≤ 6.
+  Stored: `data/tilings/hybrid_S1000.json` (49 tiles + rule; C as an exact fraction).
+- **End to end:** `square_construct.py N N step hybrid` with this tiling solves and verifies
+  n = 1000, 2000, …, 9000 (0.3–60 s).
+- **Meaning.** The base side of the square architecture is now explicit and provable in
+  principle: an exact-tiling check of 49 tiles (finite, decidable) + the T0 rule + a counting
+  bound #rough(≤ X) ≥ (48/210)X − D. The exponent side is the explicit sorted pairing. What is
+  left non-explicit is only the global ℤ⁴ balance (greedy orientations + a final CP-SAT).
