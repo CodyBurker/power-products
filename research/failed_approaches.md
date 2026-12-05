@@ -38,6 +38,6 @@ proven impossible: the greedy prefix may be the culprit. See RESEARCH_LOG 2026-1
 
 `research/scratch/fixed_loss.py 400 1,2,3,4,6,8`: for most X ≤ 147 there is NO parallelogram
 packing of the 7-smooth numbers ≤ X whose uncovered cells all lie in {1,2,3,4,6,8} (INFEASIBLE or
-UNKNOWN in 57 of 57 tested X apart from 8). Newly added large smooth numbers cannot be packed until partners exist,
+UNKNOWN for 49 of the 57 distinct R_X tested; feasible only for X = 1..4, 14, 20, 28, 45). Newly added large smooth numbers cannot be packed until partners exist,
 so losses sit near the top of R_X. The greedy infinite tiling (RESEARCH_LOG, "uniform base
 side") takes this into account: lost cells lie in (A/ratio, A].
