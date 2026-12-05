@@ -19,6 +19,7 @@ _Last updated: 2026-12-05 (research run 1 in progress)._
 | Basic library: `prodPow` algebra (append, perm, `= List.prod`), `isPermOfRange_iff` (↔ `List.Perm` of `range' 1 m`), `Solution.ofPerm`, `Solution.swap`, `Solution.length` | PROVEN (standard axioms only) | `PowerProducts/Basic.lean` |
 | Cube gadget: multiplicative 3-cube of bases + additive 3-cube of exponents, sides by parity, is balanced (`cube_balanced`); balanced gadgets combine (`prodPow_flatMap_balanced`) | PROVEN (propext only) | `PowerProducts/Cube.lean`, `research/cube_gadgets.md` |
 | Cube-gadget construction (≈ 99% cubes + 32-number CP-SAT repair) solves n = 2000, 2200, …, 3400 | COMPUTATIONALLY VERIFIED | `scripts/cube_construct.py` |
+| Lean certificates from cube constructions: `scripts/cube_lean.py N` emits `certified_n_N`; gadgets proved symbolically (`prodPow_cubesLhs_eq`), permutation by linear bitmask check (`isPermOfRange_of_fastPermCheck`); n = 200 in the library, n = 600..10000 in `research/scratch/big/` (2–8 s each) | PROVEN (standard axioms) for n = 200; scratch files kernel-checked | `PowerProducts/CubeCert.lean`, `research/lean_big_certificates.md` |
 | H1-shaped (class zero-sum) solutions exist for n = 3..40 | COMPUTATIONALLY VERIFIED | `data/solutions_h1.json` |
 | Supplied Python certifier finds solutions for n = 3..10 | COMPUTATIONALLY VERIFIED | `certify_power_products.py` |
 

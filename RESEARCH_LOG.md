@@ -163,3 +163,14 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
 - **Tail.** The crude bound loss ≤ |R_X| is too weak (gives 0.4445). If loss(X) ≤ L for all
   X > X₀ (as the data suggest, L = 2), the tail is ≤ L/X₀ = 0.007 and the limit is ≈ 0.568 —
   comfortably above 0.5. A bounded-loss packing lemma would make this rigorous (CONJECTURED).
+
+## 2026-12-05 — Lean certificates for large n are cheap (merged `lean/cube-certificates`)
+
+- `scripts/cube_lean.py N` turns one cube construction into `certified_n_N : Nonempty (Solution N)`.
+  Gadget products are never evaluated: `prodPow_cubesLhs_eq` proves any gadget list balanced from
+  `cube_balanced`; only the small repaired part is checked by `decide`. The permutation check uses
+  a bitmask (`fastPermCheck`, soundness lemma `isPermOfRange_of_fastPermCheck`), linear in n.
+- Kernel time ≈ 1.6 s + 0.6 s per 1000 n (n = 10000: 7.8 s). The bottleneck is now the Python
+  construction (n = 10000 needs `--reserve 24`; n = 20000 ran out of memory).
+- Consequence: every n for which the construction succeeds can be PROVEN at ~seconds per n.
+  Generated files must use `noncomputable def` and chunked list literals (recursion depth).
