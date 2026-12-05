@@ -744,3 +744,12 @@ basis targets) and the counting lemmas, which are checked by scripts.
   K from N ≤ 2A + 26. All 4000 intervals pass from A₀ ≈ 2.45·10¹¹ (simple) and 3.6·10⁹ (with
   (R)); the 52h₀ fix lowers A₀ from the earlier 3.1·10¹¹.
 - New Lean to-do from the audit: strengthen `holes_lemma` (blocks ++ M, |M| ≤ ⌊3h/2⌋).
+
+## 2026-12-05 — M1 Lean: NearRough, Cancel
+
+- `PowerProducts/NearRough.lean` (sub-agent): `exists_rough_in` (a fresh rough number in (a, b]
+  when 35·|F| + 106 < 8(b − a)), `near_rough` (§3.2: distinct rough cells o(e) ∈ (A/6, A] with
+  7 ≤ |o(e) − e| ≤ D for all singletons, given D ≤ 5A/12 and 35(|S| + |forb|) + 1048 < 8D).
+- `PowerProducts/Cancel.lean`: `ish` (integer shape), `Tile.typ`, `cancel_pairs` (§4 step 2: gadget
+  pairs of equal type with square pairs of equal shape, orientations (+,+)/(−,−), total defect 0),
+  `plus_gadgets` (X gadgets with signs +,+ and chosen swap).

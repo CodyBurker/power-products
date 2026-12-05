@@ -53,7 +53,8 @@ assembly), `Signs` (per-position signs from Lemma C), `Pairing` (consecutive pai
 key/difference into squares), `Psi` (box bound on smooth numbers, polylog ≤ linear),
 `Orient` (8 orientations of a square on a tile, `mkQG`), `Absorb` (Lemma Z absorber: signs for
 the four basis coefficient lists ⇒ gadgets of total defect −R), `Chunks` (class chunk squares,
-shape invariance chunk c vs c+96).**
+shape invariance chunk c vs c+96), `NearRough` (§3.2 greedy near rough cells, (S1)),
+`Cancel` (exact cancellation of same-type gadget pairs with same-shape square pairs; X gadgets).**
 **M1 audit (2026-12-05, `research/scratch/m1/AUDIT.md`): 4 BUG / 4 GAP / 6 NIT, all fixable,
 construction sound; fixes being applied to `asymptotic_proof.md`.**
 The older table of `research/plan_review.md` steps is kept in the log; steps 0a–8 are done or
