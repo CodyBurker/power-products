@@ -893,3 +893,7 @@ basis targets) and the counting lemmas, which are checked by scripts.
   only 58–273 squares without an equal-shape twin, against 283–7117 AB gadgets
   (`research/scratch/m2/gap_pairing.py`). Rough provable threshold n ≈ 3·10⁴ (√N bound on
   irregular squares), floor ≈ 10⁴ (top-interval ladder). Details: `research/threshold_plan.md`.
+- Owner approved the M3 prototype; an Opus sub-agent is building it in `research/scratch/m3/`
+  (construction, sweeps, provable-threshold report). Prompt for the owner's local background agent
+  (certificates 1001..10000 on branch `cert/finite-range`, compact format, separate Lake library):
+  `research/local_agent_cert_prompt.md`.
