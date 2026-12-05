@@ -6,7 +6,7 @@ no per-n computation and no interval check: every counting condition is a linear
 against a polylogarithmic demand, so it holds for all A ≥ A₀ with an explicit A₀ (§6).
 Prototype: `research/scratch/m1/construct_m1.py`. It uses the optional refinement of §3.1 (R),
 and it gives solutions accepted by the independent checker `scripts/verify.py` for every n tested
-(sampled n from 300000 with step 7001 and 400000… consecutively, parity-swap cases included; logs `research/scratch/m1/sweep_*.log`).
+(n = 300000…531033 with step 7001 and 400001…400034 consecutively, parity-swap cases included; logs `research/scratch/m1/sweep_*.log`).
 
 Compared with `proof_draft.md`, M1 needs none of the following:
 * Lemma D (T0 ratios);

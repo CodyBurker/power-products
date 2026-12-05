@@ -701,5 +701,5 @@ basis targets) and the counting lemmas, which are checked by scripts.
 - The infinite case needs no computation. All remaining uncertainty is in formalization. §7 maps
   each piece to the Lean modules: PROVEN pieces and to-do pieces (parity swap, runs/chunks,
   Ψ box bound, near rough cell, rows, top interval, abstract Lemma Z, threshold, assembly).
-- Prototype sweep so far: every n tested OK by the independent checker: 300000..468024 step 7001
-  (still running to 10⁶) and 400000..400024 consecutively (running to 400040). No failures.
+- Prototype sweep: every n tested OK by the independent checker: 300000..531033 step 7001 and
+  400001..400034 consecutively (68 values, sweeps then stopped to free CPU for Lean). No failures.
