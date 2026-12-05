@@ -25,6 +25,8 @@ is `research/plan_full_lean.md`.
 | **`solution_of_le_1000`: ∀ n, 3 ≤ n ≤ 1000 → `Nonempty (Solution n)`** (n = 86 from the H1 model, found on `exp/n86-diagnosis`; the rest cube construction) | PROVEN (standard axioms; kernel `decide` on stored solutions) | `PowerProducts/Certificates/Range.lean`, `Stored/`, `scripts/stored_lean.py` |
 | Lemma H (an interval with holes ≥ 7 apart, inside [lo + 3, hi − 3], size ≡ 0 mod 4 and an even number of odd elements, is a disjoint union of additive squares) | PROVEN (standard axioms) | `PowerProducts/Holes.lean` |
 | Lemma C (complete multisets: every target of the right parity with |t| ≤ sum is a signed sum; the 1 / P blocks / s_P ≥ max − 1 criterion) Lemma R (signed-greedy residual) and Lemma Z* (the four basis directions absorb any defect within bounds and of the right parity) of the balance step | PROVEN (standard axioms) | `PowerProducts/Complete.lean` |
+| Φ(x) (7-rough count): period 210 (+48), exact error bound |Φ(t) − 8t/35| ≤ 53/35 (`roughCount_bound`, sharp) | PROVEN (standard axioms) | `PowerProducts/Rough.lean` |
+| T0-min ratio bounds for t ≥ 10⁵ (each parity: one element in (t, 1.1023t], two in (t, 1.2003t]) — Lemma D input | PROVEN (standard axioms; ×9 / ×4 lift + kernel-checked chain) | `PowerProducts/T0Ratio.lean` |
 | Basic library: `prodPow` algebra (append, perm, `= List.prod`), `isPermOfRange_iff` (↔ `List.Perm` of `range' 1 m`), `Solution.ofPerm`, `Solution.swap`, `Solution.length` | PROVEN (standard axioms only) | `PowerProducts/Basic.lean` |
 | Cube gadget: multiplicative 3-cube of bases + additive 3-cube of exponents, sides by parity, is balanced (`cube_balanced`); balanced gadgets combine (`prodPow_flatMap_balanced`) | PROVEN (propext only) | `PowerProducts/Cube.lean`, `research/cube_gadgets.md` |
 | Cube-gadget construction (≈ 99% cubes + 32-number CP-SAT repair) solves n = 2000, 2200, …, 3400 | COMPUTATIONALLY VERIFIED | `scripts/cube_construct.py` |
@@ -42,7 +44,7 @@ superseded.
 |---|---|---|---|
 | 0 | `Main.lean` skeleton: final theorem from three ranges (conditional until done) | TODO | — |
 | 1 | Design ⇒ `Solution n` (square gadgets, core, defect vector) | TODO | `ccr-3f092685-h6ymcu` |
-| 2 | Bases: tiling exact cover, Φ table and the 53/35 bound, T0 ratios, capacity | TODO | `ccr-3f092685-h6ymcu` |
+| 2 | Bases: tiling exact cover, Φ table and the 53/35 bound, T0 ratios, capacity | IN PROGRESS: Φ bound and T0 ratios PROVEN | `ccr-3f092685-h6ymcu` |
 | 3 | Exponent partition: period tables, Lemma D, P, E1 counting (H done) | TODO | — |
 | 4 | Balance: D'Hondt, Lemma N, W, parity rank, Z counting (C, R, Z* done) | TODO | — |
 | 5 | Lean interval checker + analytic tail | TODO | — |

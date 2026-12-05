@@ -609,3 +609,14 @@ basis targets) and the counting lemmas, which are checked by scripts.
   steps take ≈ 4 s, 10⁵ list-fold steps ≈ 8 s, 2.1·10⁴ gcds ≈ 3 s. Hence the per-n scans cannot be
   replayed in Lean, and stored certificates are feasible only up to N₀ ≈ 3000–5000. The critical
   path is threshold reduction (R1) or cheaper certificates.
+
+## 2026-12-05 — WP2 started: Φ bound and T0 ratios in Lean
+
+- `PowerProducts/Rough.lean`: `roughCount` (Φ), `roughCount_add_210`, `roughCount_mul_add`,
+  `roughCount_bound` (−53 ≤ 35Φ(x) − 8x ≤ 53 and 8(x+1) − 35Φ(x) ≤ 53, i.e. the exact 53/35 of
+  the capacity audit; the residues are checked by the kernel), `roughCount_eq_card`.
+- `PowerProducts/T0Ratio.lean`: Lean version of `t0_ratio_check.py`. A generic lift
+  (`cover_lift`, `Next.lift`, `Next2.lift`; closure under ×9 / ×4) and a kernel-checked chain
+  certificate on [10⁵, m·10⁵) (`chain1_cover`, `chain2_cover`). Main: `oddT0_next`, `oddT0_two`,
+  `evenT0_next`, `evenT0_two`. Integer t; real t follows via ⌊t⌋.
+- check.sh passes; standard axioms only.
