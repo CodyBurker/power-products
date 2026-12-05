@@ -174,3 +174,15 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   construction (n = 10000 needs `--reserve 24`; n = 20000 ran out of memory).
 - Consequence: every n for which the construction succeeds can be PROVEN at ~seconds per n.
   Generated files must use `noncomputable def` and chunked list literals (recursion depth).
+
+## 2026-12-05 — Contiguous Lean range n = 3..85; stored solutions certified directly
+
+- Direct kernel checking of a stored solution (full lhs/rhs, `decide +kernel` on `prodPow`,
+  bitmask permutation check) costs ~0.1–0.5 s per n for n ≤ 260, so no structured certificate or
+  rerun is needed in this range. `scripts/stored_lean.py` regenerates
+  `PowerProducts/Certificates/Stored/*.lean` (10 n per file) and `Range.lean` with
+  `solution_of_le_M` for the largest contiguous M. Build of 207 certificates: ~40 s.
+- **PROVEN: the conjecture holds for 3 ≤ n ≤ 85** (`solution_of_le_85`). The bound is set by
+  n = 86 (no solution yet; claimed by another agent on `exp/n86-diagnosis`). After new solutions
+  land, rerun `scripts/stored_lean.py` and `scripts/check.sh`.
+- `scripts/retry_failed.sh` retries unsolved n with other reserves (176, 206, 207 solved so far).
