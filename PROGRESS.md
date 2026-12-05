@@ -50,7 +50,12 @@ any size); finite range deferred. Design and Lean order: plan §5.**
 its §7 lists the Lean to-do pieces. Prototype `research/scratch/m1/construct_m1.py` verified.**
 **M1 Lean foundations PROVEN: `QGadget` (quadruple gadgets, defect formula, `solution_of_QGs`
 assembly), `Signs` (per-position signs from Lemma C), `Pairing` (consecutive pairing, grouping by
-key/difference into squares), `Psi` (box bound on smooth numbers, polylog ≤ linear).**
+key/difference into squares), `Psi` (box bound on smooth numbers, polylog ≤ linear),
+`Orient` (8 orientations of a square on a tile, `mkQG`), `Absorb` (Lemma Z absorber: signs for
+the four basis coefficient lists ⇒ gadgets of total defect −R), `Chunks` (class chunk squares,
+shape invariance chunk c vs c+96).**
+**M1 audit (2026-12-05, `research/scratch/m1/AUDIT.md`): 4 BUG / 4 GAP / 6 NIT, all fixable,
+construction sound; fixes being applied to `asymptotic_proof.md`.**
 The older table of `research/plan_review.md` steps is kept in the log; steps 0a–8 are done or
 superseded.
 

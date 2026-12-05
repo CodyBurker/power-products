@@ -717,3 +717,19 @@ basis targets) and the counting lemmas, which are checked by scripts.
     (needs p.1 ≤ p.2; counterexample recorded in the file);
   - `Psi.lean`: `card_smooth_le` (#smooth ≤ A is ≤ (log₂A+1)⁴) and `polylog_le_linear`.
 - Independent audit of `asymptotic_proof.md` still running.
+
+## 2026-12-05 — M1 Lean: Orient, Absorb, Chunks; audit of the proof received
+
+- `PowerProducts/Orient.lean`: `orientQ` (8 symmetries of a square), `mkQG`, `mkQG_ok`,
+  `mkQG_nums`, `mkQG_defZ` (defect = ±p'·u ± p·v or ±p·u ± p'·v with free signs and swap).
+- `PowerProducts/Absorb.lean`: `buildW_spec`, `absorb`: absorber entries of the types (e1,e2),
+  (d5,e1), (d7,e1) and sign lists hitting `basisCoord (−R)` on the four coefficient lists give
+  valid gadgets with total defect −R using exactly the entries' numbers (Lemma Z, step "absorb").
+- `PowerProducts/Chunks.lean` (sub-agent): `chunkQuads` / `runQuads` are squares partitioning
+  class runs of 96 indices; `chunkQuads_shape`; `chunkQuads_shift_shape` (chunk c+96 has the
+  same shapes as chunk c, which gives exact cancellation in Lemma Z).
+- Independent audit of `asymptotic_proof.md` (`research/scratch/m1/AUDIT.md`): 4 BUG, 4 GAP,
+  6 NIT; all fixable, construction sound. Most important: (I2) constant 66h₀ needs b's range
+  narrowed to [a+7, a+7+26h₀] (else 79h₀ and A₀ ≈ 3.27·10¹¹); Lemma H gives ≤ ⌊3h/2⌋
+  non-block squares, not h; no upper bound on N stated (N ≤ 2A + 26 suffices); threshold.py
+  checked grid points only (auditor re-checked per interval with the fixes: passes from 3.1·10¹¹).
