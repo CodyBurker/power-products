@@ -796,3 +796,13 @@ basis targets) and the counting lemmas, which are checked by scripts.
   total defect 0 using exactly these numbers. Parity is chosen by `parity_fix`; signs by
   `signs_of_rich` (Lemma C). What remains of Lemma Z is the selection (pairing by type/shape,
   choosing X, W and the absorber lists from the raw gadget and square lists).
+
+## 2026-12-05 — M1 Lean: GadCounts; Lean assembly plan
+
+- `PowerProducts/GadCounts.lean`: `tile_count_ge` (non-core gadgets of the tile of a top v with
+  max ≤ A number ≥ Φ(A/val v) − 1); the four tiles used by Lemma Z: {1,2,3,6} (typAB1),
+  {4,5,8,10} (typAB2), {7,9,14,18} (typAB3), {21,24,28,32} (typStar), verified by `decide`;
+  `t0Tile_typ` (all T0 tiles have type (e1, e2)); `tyAll` (≤ #fixedTiles + 1 types) and the
+  coordinate bound 10 (`fixed_typ_bound`, `typ_mem_of`).
+- `research/m1_lean_plan.md`: assembly plan of `power_products_large`, proven pieces, pieces in
+  progress (LemmaZ selection, Layout with parity swap, RoughRows), and what remains.
