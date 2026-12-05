@@ -477,3 +477,35 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
 - Remaining for n > 10⁵ (see `research/proof_outline.md`): write-ups of the counting arguments
   (routine), the analytic (Z1) counts, and accounting for the parity-swap gadget / core
   perturbations in the exact per-n checks.
+
+## 2026-12-05 (night) — every lemma checkable; interval verification to A = 10¹²; E1 correction
+
+- **Correction (E1, analytic part).** A T0-min s is a size-1 class only for s ∈ (A/5, A]: for
+  s ∈ (A/6, A/5] the class is {s, 5s} and has no singleton. The earlier "D ≤ 0.21A" used
+  (A/6, A] and is wrong there. The corrected bound (`singleton_count.t0_gap_bound`) takes
+  the largest same-parity gap among {A/6} ∪ {T0-mins in (A/5, A]} ∪ {A + 3}, allowing any one
+  T0-min to be deleted by the parity swap, and gives D ≤ 2g ≈ 0.26–0.36A. It still leaves a margin
+  linear in A. Independent checker of step 7: please use this version.
+- **Proof variant made robust to the parity swap**: the top interval starts at A + 1, and the
+  swap gadget's cells above A become Lemma H holes. With |T| < 8, T cells are absorbed one by
+  one by squares {y, a, b, a + b − y} (three holes each), so no T pair of difference < 7 arises.
+- **(E1) exact per-n scan with perturbation slack** (`e1_scan_robust.py`, |S| + 121): holds for
+  every n ≥ 64482 so far (scan to 1.2·10⁶ running).
+- **(Z) redesigned so that it is provable** (`clean_balance.assign_proof`, ASSIGN = 'proof'):
+  * squares with max > X = N/50 go only to T0 and (d5, e1); everything else is dealt by D'Hondt;
+  * fixed orientation rules (e2 takes 2/3 of T0's larger coefficients, d7 always in (d7, e1)).
+  Lemmas:
+  * (a) a basis direction is complete once its coefficients ≤ 210 sum to ≥ N (≥ X for d7);
+  * (b) residual lemma for the signed greedy, |r| ≤ max(1, max_i (c_i − Σ_{l>i} c_l)), so every
+    non-basis residual is ≤ max(210, X − s210(δ));
+  * (c) the basis targets are then ≤ Σ|coords|·ρ + 8.
+  The big-square count is bounded through the periodic pairing pattern (next-distance table per
+  gap and phase). Fast checker `z_check.py` (6 ms per n): holds for every n ≥ 59438 so far.
+  Verified end to end at n = 3·10⁴ … 3·10⁵. Measured s210/N: e1 3.0, e2 2.5, d5 1.45 (lower
+  bounds 1.03–1.6).
+- **Interval verification** `grid_check.py`: on A-intervals of ratio 1.003, every quantity is
+  bounded for all A in the interval, and n is bounded via the exact G(A). It runs from
+  A = 1.5·10⁶ and has passed 8·10¹⁰ with no failure (target 10¹²). Beyond that all error terms
+  are polylogarithmic; the analytic write-up is OPEN.
+- Map updated: `research/proof_outline.md`. Cube sweep paused at n = 1791 (restartable) to free
+  CPU for the scans.

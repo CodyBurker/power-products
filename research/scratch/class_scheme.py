@@ -27,6 +27,7 @@ from collections import defaultdict
 from math import gcd
 
 WIN = [630]
+TALONE = [8]      # T cells absorbed one by one when |T| < TALONE (proof variant)
 
 
 def smooth_part(x):
@@ -230,16 +231,34 @@ def class_scheme(E, greedy=None, single=None, A=None):
     from holes_lemma import interval_with_holes
     T.sort()
     lo = M
-    if len(T) % 2:
-        T.append(M)
-        lo = M + 1
-    h2 = len(T) // 2      # pair T[i] with T[i + h2]: differences >= 7 (needed by Lemma H)
-    tp = [(T[i], T[i + h2] - T[i]) for i in range(h2)] + left
-    if any(D < 7 for _, D in tp):
-        return None, f"T pair with difference < 7 {st}"
     holes = list(pre_holes)
     if any(b - a < 7 for a, b in zip(holes, holes[1:])) or (holes and holes[-1] > top - 3):
         return None, f"pre-existing holes too close {pre_holes} {st}"
+    singles_T = []
+    if len(T) < TALONE[0] and (PROOF[0] or len(T) == 2):
+        # few T cells (rare): each y is absorbed alone by a square {y, a, b, a + b - y} with
+        # a, b, a + b - y in I (three holes), so no T pair of difference < 7 can arise
+        singles_T, T = T, []
+    if len(T) % 2:
+        T.append(M)
+        lo = M + 1
+    h2 = len(T) // 2      # pair T[i] with T[i + h2]: differences >= 2 h2 >= 8 (Lemma H needs 7)
+    tp = [(T[i], T[i + h2] - T[i]) for i in range(h2)] + left
+    if any(D < 7 for _, D in tp):
+        return None, f"T pair with difference < 7 {st}"
+
+    def free(t):
+        return lo + 3 <= t <= top - 3 and all(abs(t - h) >= 7 for h in holes)
+    for y in singles_T:
+        sol = next(((a, b) for a in range(lo + 3, top - 3) if free(a)
+                    for b in range(a + 7, min(top - 3, a + 200)) if free(b)
+                    and free(a + b - y) and a + b - y - b >= 7), None)
+        if sol is None:
+            return None, f"no single T absorber for {y} {st}"
+        a, b = sol
+        holes += [a, b, a + b - y]
+        squares.append((y, a - y, b - y))
+    st['T_alone'] = len(singles_T)
     for y, D in sorted(tp, key=lambda t: -t[1]):
         t = next((t for t in range(lo + 3, top - 2 - D)
                   if all(abs(t - h) >= 7 and abs(t + D - h) >= 7 for h in holes)), None)

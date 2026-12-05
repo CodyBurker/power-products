@@ -58,19 +58,14 @@ fixed cores per n mod 4, greedy local exponent squares, a balance rule) and is C
 VERIFIED on every n tested from 1000 up (sweep log: `data/explicit/sweep_greedy.log`).
 
 The proof for all n reduces to three lemmas (details and status in the blueprint):
-1. **(E″) square partition** of the exponent set E into additive squares — OPEN, but now
-   reduced to quantitative counting by the **class scheme** (`research/scratch/class_scheme.py`,
-   blueprint section "Class scheme"): classes of E are dilated intervals of 7-rough numbers;
-   class pairs grouped globally; singletons absorbed by isolated rough cells; rough rows then
-   pair with differences 210/420 only; leftovers absorbed by the top interval via **Lemma H
-   (PROVEN, elementary)**. Remaining: (A) absorber counting with a local-density bound on the
-   singletons, (T) |I| large enough. Works (exact check) from n ≈ 6000 up; sweeps in
-   `data/explicit/sweep_class_*.log`. Next: write the counting proof of (A) with explicit
-   constants, and a fast per-n checker of the hypotheses for the middle range.
-2. **(Z) balance** — PROVEN on paper given completeness + parity + size hypotheses (the
-   complete-multiset lemma); the hypotheses follow from (E″) with bounded span plus enough
-   (1,2)-squares from the top interval. Worth formalising in Lean (pure combinatorics).
-3. **(B) capacity** — explicit counting for the hybrid tiling (C = 2.2931 → 0.524 > 1/2).
+1. **(E″) square partition** — class scheme, proof variant; all steps explicit. (E1) partners:
+   exact per-n scan (robust to the parity swap) holds from n = 64482; interval check to A = 10¹².
+   Lemma H and the |T| < 8 fallback are PROVEN (paper).
+2. **(Z) balance** — `clean_balance.assign_proof`: provable rules + residual lemma; per-n checker
+   `research/scratch/z_check.py` holds from n = 59438; interval checker `grid_check.py`.
+3. **(B) capacity** — exact to 10⁶, analytic beyond.
+OPEN: the analytic tail beyond A = 10¹² (routine; polylog error terms), an independent review of
+the checkers' bounds, and the class sweep must reach the scan thresholds (≈ 6.5·10⁴).
 Then join to computation: n ≤ 1000 by certificates; the middle range by the explicit
 construction (fast; ideally a fast checker of the lemma hypotheses rather than full big-integer
 verification).

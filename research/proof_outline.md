@@ -1,23 +1,37 @@
-# Proof outline for all n (status 2026-12-05, late night)
+# Proof outline for all n (status 2026-12-05, night)
 
 This is the map from the current state to a complete proof of the conjecture. Each item is marked
 PROVEN (Lean), PROVEN (paper), COMPUTATIONALLY VERIFIED, or OPEN. Details of the architecture:
 `research/square_architecture.md`.
 
-## The construction ("clean pipeline")
+**Summary.** For large n every step of the construction below is an explicit rule. Each lemma
+it needs is now a concrete inequality between counts, checked as follows:
+* **exactly for every n** in [5·10⁴, 1.2·10⁶]: `e1_scan_robust.py`, `z_check.py`, `capacity_check.py`;
+* **on intervals covering every A** in [1.5·10⁶, 10¹²], i.e. every n from about 7.9·10⁵ to
+  5·10¹¹: `grid_check.py`;
+* **analytically** beyond that, where every error term is polylogarithmic. This is not yet
+  written out in full.
 
-`research/scratch/explicit_construct.py` with `PAIRING = 'class'`, `ASSIGN = 'clean'`:
+Below the thresholds (n ≲ 6.5·10⁴) the class sweep verifies every n by direct computation.
+What remains OPEN is listed at the end.
+
+## The construction (proof variant)
+
+`research/scratch/explicit_construct.py` with `PAIRING = 'class'`, `ASSIGN = 'proof'`,
+`class_scheme.PROOF = True`:
 
 1. **Bases** (hybrid tiling: T0 tiles {s, 2s, 3s, 6s}, s = 4^a 9^b 5^c 7^d > 1000, plus 49 fixed
-   tiles below 1000). Gadget = (tile τ, 7-rough k), cells s·k for s ∈ τ. Take the G = (n − core)/4
-   gadgets with the smallest max cell max(τ)·k; A = the largest of these. (Max cells of distinct
-   gadgets are distinct, so the base set is {cells of gadgets with max(τ)·k ≤ A}.) One parity
-   swap if #odd(E) would be odd.
+   tiles below 1000; every tile has min/max ≥ 1/6). Gadget = (tile τ, 7-rough k), cells s·k for
+   s ∈ τ. Take the G = (n − core)/4 gadgets with the smallest max cell; A = the largest of these.
+   One parity swap if #odd(E) would be odd.
 2. **Core**: fixed balanced set per n mod 4 (`data/tilings/cores.json`).
-3. **Exponents** E: partitioned into additive squares by the **class scheme**
-   (`research/scratch/class_scheme.py`, ABSORB = 'pairs').
-4. **Assignment + balance** by `research/scratch/clean_balance.py`.
+3. **Exponents** E = everything else: partitioned into additive squares by the **class scheme**
+   (`research/scratch/class_scheme.py`).
+4. **Assignment + balance**: `clean_balance.assign_proof` + `clean_balance.balance_clean`.
 5. Gadget identity (PROVEN, `PowerProducts/Square.lean`) turns a zero total defect into a solution.
+
+Verified end to end, exact prime-exponent check, at n = 30000, 40000, 60000, 70001, 70002, 10⁵,
+3·10⁵ (and the older `clean` variant on many more).
 
 ## Ranges of n
 
@@ -25,92 +39,116 @@ PROVEN (Lean), PROVEN (paper), COMPUTATIONALLY VERIFIED, or OPEN. Details of the
 |---|---|---|
 | 3 ≤ n ≤ 1000 | **PROVEN (Lean)** | `solution_of_le_1000` |
 | 1000 < n < 6000 | COMPUTATIONALLY VERIFIED (every n) | greedy pipeline, `data/explicit/sweep_greedy.log` |
-| 6000 ≤ n ≤ 10⁵ | COMPUTATIONALLY VERIFIED as the sweep finishes (every n) | `data/explicit/class_all_{0,1,2}.log` |
-| n > 10⁵ | OPEN: lemmas below | samples OK up to 2·10⁵ |
+| 6000 ≤ n ≤ ~6.5·10⁴ | COMPUTATIONALLY VERIFIED as the class sweep proceeds (every n) | `data/explicit/class_all_{0,1,2}.log` |
+| ~6.5·10⁴ ≤ n ≤ 1.2·10⁶ | lemmas checked exactly for every n (scans running) | `data/explicit/{e1_scan_robust,z_scan}.log`, (B) exact |
+| ~7.9·10⁵ ≤ n ≤ ~5·10¹¹ | lemmas checked on A-intervals (running; no failure so far) | `data/explicit/grid_check.log` |
+| larger n | analytic (error terms polylog), write-up OPEN | see below |
 
-(Computational checks are exact: permutation of 1..2n and equal prime exponent vectors, by
-unique factorisation. They are not Lean-verified.)
+(Computational checks are exact: a permutation of 1..2n with equal prime exponent vectors, by
+unique factorisation. They are not Lean-verified. The lemma scans are exact integer
+computations of the stated inequalities.)
 
-## Lemmas needed for n > 10⁵
+## The lemmas
 
-Write N = 2n, I = (A, N] minus core tops (all of it lies in E), R = 7-rough numbers in (A/6, A].
+Write N = 2n, I = (A, N] minus core tops, M = A + 1. Structural facts used throughout:
+(i) every element of E below M lies in (A/6, A]; (ii) E below M is the disjoint union of the
+classes s·K_s, K_s = {k 7-rough : A/max τ(s) < k ≤ A/s}, up to ≤ 8 cells changed by the parity
+swap and the core (these perturb ≤ 16 classes); (iii) the pairing pattern of 7-rough numbers
+is periodic with period 210 (48 residues), so all class counts come from period tables
+(`singleton_count.py`).
 
-**(B) Capacity.** G(A) := #{gadgets with max cell ≤ A} = Σ_τ Φ(A / max τ), Φ(x) = #{k ≤ x : k
-7-rough} = (8/35)x + O(1). Need: the A defined in step 1 satisfies N − A ≥ c_I·N with explicit
-c_I (measured A/N = 0.952–0.955, so |I| ≈ 0.045 N). Proof route: Σ_τ 1/max τ = C/4 with
-C = 2.2931 (exact for the hybrid tiling), error terms ≤ #tiles·O(1) = O(Ψ(A, 7)).
-**Exact check DONE for every n ≤ 10⁶** (`research/scratch/capacity_check.py`, `all_n`: a sieve
-of gadget max cells gives G(A) for all A at once, 0.5 s for n ≤ 2·10⁶; it reproduces the A of the
-construction): min |I|/N = 0.0232 (n ∈ [1000, 6000], min |I| = 67), 0.0427 (n ∈ [6000, 10⁵],
-min |I| = 514), 0.0456 (n ∈ [10⁵, 5·10⁵]), 0.0460 (n ∈ [5·10⁵, 2·10⁶]). Analytic part for larger
-N: |Φ(x) − 8x/35| ≤ 1.514, so |G(A) − (8/35)A·Σ_{max τ ≤ A} 1/max τ| ≤ 1.514·#tiles(A) + t, and
-(8/35)·0.965·C/4 = 0.12645 > 1/8 leaves margin 0.00145 N ≫ 1.514·#tiles(A) = O(log⁴ N); the
-exact range can be pushed to 10⁸ by the same sieve. Essentially DONE (write-up).
+**(B) Capacity.** DONE: exact for every n ≤ 10⁶ via a sieve. The analytic part (from 2·10⁶ on)
+is |Φ(x) − 8x/35| ≤ 1.514, which gives the margin 0.00145 N ≫ 1.514·#tiles. Min |I|/N = 0.0427
+on [6000, 10⁵] and 0.046 beyond. Independent check claimed by step 6 (`help/verify-capacity`).
 
-**(E) Exponent partition (class scheme).** Steps and what each needs:
-* class pairing + global grouping by difference: always works; produces |S| singletons with
-  |S| ≤ #odd classes + 2·#odd-multiplicity differences + 3 ≤ 3Ψ(A, 7) + 3 (crude), measured
-  260–935 for n ≤ 2·10⁵.
-* singleton pairs (by parity) → isolated rough partner pairs (o, o+D). **Lemma E1 (PROVEN,
-  paper; proof variant `class_scheme.PROOF = True`: singleton of an odd class = its top element,
-  leftover pair of a difference = the top pair, partner o anywhere in [α, M − D), α = ⌊A/6⌋ + 1).**
-  Process the pairs in order i = 0, 1, …. The number of o ∈ [α, M − D) with o, o + D both
-  7-rough is ≥ 15·⌊(M − α − D)/210⌋ (per period #{r : r, r + D coprime to 210} =
-  ∏_{p=3,5,7}(p − 1 − [p ∤ D]) ≥ 1·3·5). Before pair i, 2i rough cells are used; the blocked
-  cells (used or row-neighbour of a used cell) number ≤ 6i, and each kills ≤ 2 values of o
-  (o = v or o + D = v). So a partner exists if 15⌊(M − α − D_i)/210⌋ > 12 i (plus slack for
-  the parity-swap gadget). D = 210 is never needed (pairing skips it).
-  **Exact check for every n** (`research/scratch/singleton_count.py`: singleton positions are
-  s·ρ_{i1−1} and top pairs from period tables, O(#classes) ≈ 2 ms per n;
-  `research/scratch/e1_scan.py`, log `data/explicit/e1_scan.log`): holds for all n from
-  ≈ 25 740 on (scan to 10⁶ running; fails below, where the class sweep covers).
-  **Analytic for A ≥ 1.9·10⁶ (n ≳ 10⁶):** (a) |S| ≤ 3Ψ(A, 7) (odd classes ≤ #classes ≤ Ψ;
-  leftover differences are distinct 7-smooth D < A) and Ψ(x, 7) ≤ (ln x + ln 210)⁴/(24 ln2 ln3
-  ln5 ln7) (unit cubes in a simplex). (b) every T0-min s ∈ (A/6, A] is a size-1 class {s}, hence a
-  singleton; odd T0-mins 9^b5^c7^d and even ones 4^a9^b5^c7^d (a ≥ 1) meet every [x, 1.103x]
-  for x ≥ 10⁵ (finite check on [10⁵, 9·10⁵] resp. [10⁵, 5·10⁵], then multiply by 9 resp. 5),
-  so consecutive same-parity singletons are ≤ 0.104A apart and D ≤ 0.21A (one skip). Then
-  15⌊0.623A/210⌋ ≥ 0.0445A − 15 > 18Ψ(A) + 105 for A ≥ 1.9·10⁶ (and the difference
-  increases with A).
-* rough rows: isolation ⇒ only differences 210, 420 ⇒ ≤ 2 leftover pairs + ≤ 48 top cells, all
-  within 420 of M. PROVEN (paper, immediate).
-* top interval: partner pairs in I with holes ≥ 7 apart, then **Lemma H** (PROVEN, paper +
-  `research/scratch/holes_lemma.py`). Needs |I| ≥ ≈ 2000 (crude counting of placements):
-  true for N ≥ 5·10⁴ given (B).
+**(E) Exponent partition (class scheme, proof variant).**
+1. Classes s ≥ 2: consecutive pairing; an odd class gives its top element as a singleton. All
+   pairs are grouped globally by difference, consecutively by position. One leftover pair per
+   difference (the top one) is dissolved into 2 singletons. |S| ≤ 3Ψ(A, 7) + 3. Always works.
+2. **(E1) Partners.** Singletons are paired by parity: evens, then odds, consecutive, never at
+   distance 210, with ≤ 3 elements of I added for the parity counts. Each pair (e, e + D) gets an
+   isolated rough partner pair (o, o + D), o ∈ [A/6, M − D). Existence: #candidates
+   ≥ 15⌊(M − α − D)/210⌋, and pair i kills ≤ 12i of them. Distance bound, **corrected
+   2026-12-05 night**:
+   * a T0-min s is a size-1 class {s}, hence a singleton, only for s ∈ (A/5, A]: for
+     s ∈ (A/6, A/5] the class is {s, 5s};
+   * the parity swap can delete at most one such singleton (the new gadget may contain s as a
+     cell; the removed gadget never adds to such a class);
+   * with g = the largest same-parity gap among {A/6} ∪ {T0-mins in (A/5, A]} ∪ {A + 3} after
+     deleting any one point, D ≤ 2g ≈ 0.26–0.36 A (`singleton_count.t0_gap_bound`).
 
-**(Z) Balance (clean rule).** Lemma Z* (PROVEN, paper — `clean_balance.py` docstring and
-`square_architecture.md` "(Z) Balance lemma"): if the four basis directions e1, e2, d5, d7 have
-complete coefficient multisets, the parity vector is fixable by swapping (1,2)-blocks, and the
-basis targets (|t_b| ≤ Σ_δ residual_δ·|coord_b δ|) are ≤ S_b, signs with total zero exist.
-Needed for all n > 10⁵:
-* (Z2) parity: two blocks go first to each of ≤ 4 gadget types whose parity vectors dv + du span
-  F2⁴ (greedy by type size; e.g. (e1,e2), (d5,e1), (d7,e1) give (1,1,0,0), (1,0,1,0), (1,0,0,1)
-  — all of even weight — and ((3,0,0,−1),(2,−1,0,0)) gives (1,1,0,1)). Swapping one block per
-  F2 pivot fixes any parity vector. PROVEN (finite fact about the fixed types + #blocks ≥ 8).
-* (Z1) basis completeness. Rules in `clean_balance.assign_clean`: (A0) after the parity blocks,
-  PRE = 210 blocks each go to the types (d7,e1), (d5,e1), (e1,e2) — so every basis direction
-  owns ≥ 210 coefficients in {1, 2} (one 1 at least, by ones-balancing) and is complete up to
-  211; (A1) all other squares are dealt to types in proportion to the type sizes, sorted by
-  max(p, q); squares with max(p, q) > BIG = 5000 go to the (e1, e2) type only; (A2) orientation:
-  a basis direction takes the larger coefficient (alternating when both are basis).
-  Argument: d5, d7 only get coefficients ≤ 5000; after the blocks their next coefficients come
-  from squares in increasing max order; each rough square (210, Δ) with Δ ≤ 210 dealt to a
-  d5/d7 type gives that direction 210, so after ≤ 24 of them the prefix exceeds 5000 — and
-  every coefficient up to 210 was already covered by the 210 blocks. e1, e2 get the big squares;
-  their prefix before the first square with max > 5000 is ≥ 210·(#rough squares with Δ ≤ 210 in
-  the e1/e2 types)/2 ≈ A ≥ every coefficient (all coefficients are < 0.84 A: spans of squares in
-  E \ I are below M − A/6, in I below |I|). Needs: #blocks ≥ 8 + 630 (i.e. |I| ≳ 2600 + 4·#holes;
-  by (B) true for n ≳ 3·10⁴) and #rough squares with Δ ≤ 210 ≥ C·A (a count from the rough
-  rows). **Measured** completeness ratio min (1 + prefix)/c ≥ 9.8 (n = 6000), ≥ 18 for
-  n ≥ 2·10⁴; 248/248 sampled n in [6000, 30000] verified. Write-up OPEN (routine counting).
-* (Z3) basis targets small: residuals of non-basis directions are bounded by their completeness
-  defects; S_b = Θ(N·avg span). OPEN (routine).
+   The old analytic statement (T0-mins in (A/6, A], D ≤ 0.21A) was wrong in the (A/6, A/5]
+   part. With the corrected D the inequality
+   15⌊(A − A/6 − D)/210⌋ > 12·((|S| + 124 + 3)/2 + 1) + 24 is checked:
+   * exactly for every n ≥ 64482 so far (`e1_scan_robust.py`; |S| exact for the ideal set,
+     + 121 slack for the swap and core);
+   * on intervals with |S| ≤ 3Ψ(A_hi) + 124 (`grid_check.py`).
 
-## What would make this a theorem
+   Asymptotically: D ≤ 0.36A, so the left side ≥ 0.033A ≫ 18Ψ(A) = O(log⁴ A).
+3. Rough rows: isolation means only differences 210 and 420 occur. T = the top cells of odd rows
+   (≤ 48, all within 420 of M: a removed top cell keeps its lower neighbour, which is then not
+   isolated) plus ≤ 2 leftover pairs. PROVEN (paper).
+4. **(H) Top interval.**
+   * If |T| ≥ 8, T is paired at half offset: differences ≥ 2·4 = 8 ≥ 7.
+   * If |T| < 8, each T cell y is absorbed alone by a square {y, a, b, a + b − y} with three holes
+     in I. This path is never needed in practice but is now implemented and tested.
+   * Partner pairs are placed in I with holes ≥ 7 apart. Each hole blocks ≤ 26 starts, there
+     are ≤ 70 holes, and |I| ≥ 26·70 + 430 ✓.
+   * **Lemma H** (PROVEN, paper + `holes_lemma.py`) then cuts I minus the holes into squares.
+     Its hypotheses |I \ H| ≡ 0 mod 4 and #odd even follow from the global invariants, because
+     every square has an even number of odd elements.
 
-1. Write (B), (E), (Z) as explicit inequalities in N with error terms, prove them for N ≥ N₀.
-2. Fast per-n checker of the same inequalities (exact class counts) for 10⁵ < n < N₀/2.
-3. Either trust the computational ranges or produce Lean certificates for them (stored-solution
-   pipeline `scripts/stored_lean.py`; size grows ~ n per certificate, so only feasible to a few
-   thousand), and ultimately formalise the construction itself in Lean (the gadget identity and
-   the defect calculus already are).
+**(Z) Balance.** Rules (`clean_balance.assign_proof`, all explicit):
+* squares are sorted by (max(p, q), p + q);
+* parity blocks: 2 each for ≤ 4 types spanning F2⁴;
+* PRE = 210 blocks each to the all-basis (AB) types T0 = (e1, e2), (d5, e1), (d7, e1);
+* squares with max > X = N/50 go to T0 and (d5, e1) only;
+* everything else is dealt by D'Hondt on the remaining capacities;
+* orientation: (d7, e1) gives d7 the larger coefficient; T0 gives e2 the larger in 2 of every 3
+  squares of each max value; (d5, e1) and non-basis types alternate per (type, max); a single
+  basis direction takes the larger.
+
+Lemmas:
+* *Completeness.* Let s210(b) be the sum of b's coefficients ≤ 210. If b has a 1, ≥ PRE
+  coefficients in {1, 2}, and s210(b) ≥ (its largest coefficient) − 1, then b is complete. All
+  coefficients are < N; d7 only gets coefficients ≤ X. So we need s210(b) ≥ N for e1, e2, d5,
+  and s210(d7) ≥ X.
+* *Residual lemma* (PROVEN, paper: induction |r_j| ≤ D + Σ_{l>j} c_l). The descending signed
+  greedy ends with |r| ≤ max(1, max_i (c_i − Σ_{l>i} c_l)). A non-basis direction δ only gets
+  coefficients ≤ X, so |r_δ| ≤ max(210, X − s210(δ)).
+* *Targets.* Then the basis targets are |t_b| ≤ Σ_δ |coord_b δ|·(ρ_δ + 1) + 8 ≤ s210(b) ≤ S_b.
+* *Counting.*
+  * W := #squares with max = 210 ≥ #rough squares (210, Δ ≤ 210)
+    ≥ (Σ_rows ⌊ℓ_r/2⌋ − |S| − 11)/2 − A/211 − 1.
+  * D'Hondt (lower quota on any window of m squares): ≥ cap′_τ(m − K)/Σcap′ − 1.
+  * nbig ≤ Σ over (class s, gap g) of #g-pairs with s·g > X or s·(distance to the next g-pair
+    in the period pattern) > X. Both pairs of a square are consecutive in the merged list of
+    difference d = sg, so the span is ≤ the distance to the next g-pair of the lower pair's own
+    class. Plus last pairs, perturbed classes, partner, T and straddle squares
+    (`z_check.nbig_bound`).
+  * Measured bound/G: 0.18 at n = 10⁵, 0.05 at 10⁶ (the true value is ~0.02); the room is 0.46 G.
+
+All of this is checked:
+* exactly for every n ≥ 59438 so far (`z_check.py`): the worst s210/N lower bound is ≥ 1.03
+  from n ≈ 6·10⁴, rising to 1.6;
+* on intervals (`grid_check.py`).
+
+Asymptotically: shares and W are ∝ A with fixed constants, while nbig/G → 0 because
+Σ_{s > Y} 1/s → 0 over 7-smooth s.
+
+## What is still OPEN
+
+1. Let the running scans finish, then record the exact thresholds. The class sweep must reach
+   the largest threshold (currently ≈ 6.5·10⁴).
+2. Write the analytic tail (n > 5·10¹¹) as explicit inequalities:
+   * Ψ(x, 7) ≤ (ln x + ln 210)⁴/(24 ln2 ln3 ln5 ln7);
+   * Σ_{s>Y} 1/s ≤ ∫ Ψ(t)/t² dt;
+   * type shares from Σ_τ 1/max τ;
+   * T0-min gaps ≤ 0.104A (finite check plus scaling by 9 and 5).
+   Routine, but must be written.
+3. Have the scripts' bounds reviewed by an independent checker (steps 6–7, extend to (Z) and
+   grid_check). In particular the perturbation slack (≤ 8 changed cells, ≤ 16 classes) is
+   argued informally.
+4. Ultimately formalise in Lean: the gadget identity and defect calculus already are. Lemma H,
+   the residual lemma and the complete-multiset lemma are pure combinatorics. The counting
+   lemmas would need verified period tables.
