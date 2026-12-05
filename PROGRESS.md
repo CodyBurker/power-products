@@ -3,7 +3,7 @@
 **Read this first.** Then `research/plan_review.md` (the plan in force) and the tail of
 `RESEARCH_LOG.md`. Keep this file short and current; history belongs in the log.
 
-_Last updated: 2026-12-05 (before the first research run)._
+_Last updated: 2026-12-05 (research run 1 in progress)._
 
 ## Status of the main conjecture
 
@@ -15,7 +15,8 @@ _Last updated: 2026-12-05 (before the first research run)._
 |---|---|---|
 | Specification compiles on Lean 4.36.0; checksum recorded | verified | `PowerProducts.lean`, `SHA256SUMS` |
 | `Nonempty (Solution n)` for n = 3, 4, 5, 6 | PROVEN (kernel `decide`, no axioms) | `PowerProducts.lean` |
-| Solutions exist for n = 7..22 | published by Friedman, **not yet checked here** | original page |
+| `Nonempty (Solution n)` for n = 7..40 | PROVEN (kernel `decide`, no axioms; < 1 s each) | `PowerProducts/Certificates/` |
+| H1-shaped (class zero-sum) solutions exist for n = 3..40 | COMPUTATIONALLY VERIFIED | `data/solutions_h1.json` |
 | Supplied Python certifier finds solutions for n = 3..10 | COMPUTATIONALLY VERIFIED | `certify_power_products.py` |
 
 ## Plan in force
@@ -26,7 +27,7 @@ CHARTER.md §6–§9; the charter's integrity, git and documentation rules still
 | # | Step | Status | Owner / branch |
 |---|---|---|---|
 | 0a | Faithfulness note: does `Solution n` match Friedman's statement? | IN PROGRESS | `ccr-3f092685-h6ymcu` |
-| 0b | Literature check beyond the original page (OEIS, later citations) | IN PROGRESS | `ccr-3f092685-h6ymcu` |
+| 0b | Literature check beyond the original page (OEIS, later citations) | DONE: nothing found | `research/literature.md` |
 | 0c | Recount solutions for n = 3..9 against Hoffman's published counts | IN PROGRESS | `ccr-3f092685-h6ymcu` |
 | 1 | Constraint solver on the class zero-sum design formulation; sweep n = 3..~150 | IN PROGRESS | `ccr-3f092685-h6ymcu` |
 | 2 | Lean `by decide` certificates for the sweep (core-only) | IN PROGRESS | `ccr-3f092685-h6ymcu` |
@@ -39,7 +40,10 @@ doing the work, so a concurrent agent does not duplicate it.
 
 ## Next action
 
-Steps 0a–0c and 1 are independent and can run in parallel. Step 1 is the critical path.
+CP-SAT models use n^2 booleans and stall near n ~ 40–60. Next: a constructive heuristic for
+H1 at large n (doubles as the step-3 candidate construction), and Lean basic lemmas
+(permutation characterisation of `isPermOfRange`, `prodPow` algebra) needed by any general proof.
+Certificates: regenerate with `scripts/generate_certificates.py A B` and run `scripts/check.sh`.
 
 ## Blockers
 
