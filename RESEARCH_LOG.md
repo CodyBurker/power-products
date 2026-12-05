@@ -252,3 +252,20 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   (ii) the exponent side = (A, N] ∪ row intervals, see "Refined architecture" in
   `research/cube_gadgets.md`; (iii) an explicit description of 𝒯 provable in Lean (e.g. a
   lattice tiling of ℤ⁴ with boundary layers), since a greedy is not provable for all N.
+
+## 2026-12-05 — Tiling-based construction: explicit base side works for n = 4000..10000
+
+- `research/scratch/tiling_construct.py`: base cubes come ONLY from the greedy tiling rule
+  (no packing solver). For each tile, consecutive admissible columns pair into cubes P × {k, k′};
+  leftover (tile, column) pairs of the same shape (t′ = w·t) pair into cubes in any columns.
+  A is the smallest bound giving K = (n − r)/8 cubes. The reserve consists of the whole column-1
+  tiles touching the smallest 3-smooth numbers, so their multiples of 5 and 7 come in
+  balanceable groups (a lone 5 or 7 multiple cannot balance nearly equal exponents). The
+  exponent side is unchanged (greedy additive cubes + 2..4-prime CP-SAT repair).
+- **Results (all verified exactly):** n = 4000, 5000..5007, 6000, 7000, 8000, 9000, 10000 solved
+  (A ≈ 0.965–0.99 N, leftover 48–64, 2–160 s). n = 3000: base short (368/371 cubes; pairing
+  losses ≈ number of tile shapes). Failures at n = 12500, 15000 come from the exponent side
+  (greedy 0–1 cube short or repair timeout), not from the bases.
+- **Meaning.** The base side of a uniform construction can be an explicit rule with margin from
+  N ≈ 8000 on. What remains non-uniform is the exponent side (greedy + repair) and the
+  provability of the tiling for all smooth numbers.

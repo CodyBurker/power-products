@@ -93,22 +93,21 @@ def construct(n, reserve=32, timeout=60):
     usually end in the repair, so the reserve must be large enough to absorb them)."""
     N = 2 * n
     T = tiles_upto(N)
-    K = (n - reserve) // 8
-    r = n - 8 * K
     s3 = [x for x in cc.smooth_upto(N) if x % 5 and x % 7]
     v = lambda x, p: cc.factor(x).get(p, 0)
     even = lambda t: all(sum(v(x, p) for x in t) % 2 == 0 for p in cc.PS)
-    keep = s3[:r]
-    if not even(keep):
-        done = False
-        for drop in range(1, 4):
-            for tail in combinations(s3[r - drop:r - drop + 12], drop):
-                if even(s3[:r - drop] + list(tail)):
-                    keep, done = s3[:r - drop] + list(tail), True
-                    break
-            if done:
-                break
-    keep = set(keep)
+    core = set(s3[:reserve // 2])
+    whole = {x for t in T if set(t) & core for x in t}   # whole column-1 tiles: reserve bases
+    K = (n - len(whole)) // 8
+    r = n - 8 * K
+    extra_pool = [x for x in s3 if x not in whole][:16]
+    keep = None
+    for e in combinations(extra_pool, r - len(whole)):
+        if even(list(whole) + list(e)):
+            keep = whole | set(e)
+            break
+    if keep is None:
+        return None, "no even reserve", 0, K
     avoid = {x for t in T if set(t) & keep for x in t}
     if len(base_cubes_tiling(N, avoid)) < K:
         return None, "base short", len(base_cubes_tiling(N, avoid)), K
@@ -145,6 +144,9 @@ if __name__ == '__main__':
     step = int(sys.argv[3]) if len(sys.argv) > 3 else 1
     for n in range(a, b + 1, step):
         t = time.time()
-        sol, msg, k, K = construct(n)
+        for res in (32, 48, 64, 24):
+            sol, msg, k, K = construct(n, reserve=res)
+            if sol:
+                break
         ok = check(n, *sol, 0)[0] if sol else False
         print(n, ok, msg, f"cubes {k}/{K}", f"{time.time() - t:.1f}s", flush=True)
