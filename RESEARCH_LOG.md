@@ -200,3 +200,27 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
 - `cube_lean.py` (structured certificates) still calls `construct_parts` with col1 = 0, since
   its `cube_params` assumes two-column cubes; stored solutions are certified by
   `stored_lean.py`, which needs no structure.
+
+## 2026-12-05 — Translation-invariant exceptional gadgets; congruence invariants of additive cubes
+
+- **Fixed gadgets (COMPUTATIONALLY VERIFIED, symbolic in e₀).** For r = 1 and r = 4..12 there
+  are bases b_1..b_r (distinct 7-smooth, ≤ 25) and sides such that the pairs (b_i, e₀ + d_i),
+  with {d_i} = {0, …, r−1}, are balanced for EVERY e₀ (both coefficients of the affine
+  log-imbalance vanish). Examples: r = 4: 8^(e+1) = 1^(e+2)·2^(e+3)·4^e;
+  r = 5: 4^(e+3)·9^(e+1) = 2^(e+4)·3^e·6^(e+2). r = 2, 3 are impossible.
+  (`research/scratch/fixed_gadget.py`.) Since 5..12 covers every residue mod 8, the
+  exceptional part of a cube cover could be ONE fixed gadget whose exponents are any run of r
+  consecutive integers — uniform in n, provable once in Lean.
+- **Congruence invariants of additive cubes (PROVEN by the Smith form computation in
+  `research/scratch/cube_invariants.py`, for residue counts mod m ≤ 16, m = 9, 12).** A set
+  that is a disjoint union of additive 3-cubes satisfies |S| ≡ 0 (mod 8), #odd(S) ≡ 0 (mod 4),
+  ΣS ≡ 0 (mod 4); no other residue-count conditions mod m for those m. (Direct reason: a cube's
+  parity pattern is affine on {0,1}³, so it has 0, 4 or 8 odd points; the sum is 8e + 4(α+β+γ).)
+- **Negative (for now): exact exponent covers with a fixed gadget.** `research/scratch/
+  uniform_construct.py` (construct2) takes the usual base cubes, the fixed gadget's bases, greedy
+  exponent cubes below N − W, and asks CP-SAT for an exact cover of the rest by additive cubes
+  plus one admissible run. For n = 2002..2007 it fails: INFEASIBLE even with the invariants
+  met and essentially all cubes allowed (n = 2006, W = 100: |U| = 86, 96k candidate cubes).
+  So the top window of the exponent set carries a further obstruction not visible mod m; or the
+  greedy part fixes too much. Unresolved. The flexible CP-SAT repair (16 small bases, 16 free
+  exponents) remains the working method.

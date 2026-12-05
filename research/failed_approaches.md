@@ -24,3 +24,12 @@ Largest-first greedy fails for 287 of n = 3..300. Not evidence that a partition 
 Counting: each Schur triple holds at most two exponents above N/2, but T3 leaves ≈ 0.75 n such
 exponents for ≈ n/3 triples. CP-SAT confirms infeasibility of the exponent exact cover for
 n = 100, 150, 200, 300 (`research/scratch/t3_schur_cpsat.py`). Works for n <= 60 only.
+
+## Fixed exceptional gadget + exact exponent cover (2026-12-05)
+
+Replacing the CP-SAT repair by a fixed translation-invariant gadget (bases ≤ 25, exponents a run
+of r consecutive integers) forces the exponent side to be cut EXACTLY into additive cubes plus
+the run. Greedy cubes below N − W followed by an exact CP-SAT cover of the top window failed for
+n = 2002..2007 (infeasible even after enforcing the mod-4 invariants of additive cubes). Not
+proven impossible: the greedy prefix may be the culprit. See RESEARCH_LOG 2026-12-05
+"Translation-invariant exceptional gadgets".

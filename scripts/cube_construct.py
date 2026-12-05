@@ -119,6 +119,13 @@ def column1_cubes(N: int, exclude: set[int], timeout: float = 20):
     cubes = sorted(cubes)
     if not cubes:
         return []
+    if len(cubes) > 50000:                     # too many for CP-SAT: greedy disjoint choice
+        out, seen = [], set()
+        for c in sorted(cubes, key=max):
+            if not seen & set(c):
+                out.append(c)
+                seen |= set(c)
+        return out
     m = cp_model.CpModel()
     x = [m.NewBoolVar('') for _ in cubes]
     use: dict[int, list] = {}
