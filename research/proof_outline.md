@@ -157,9 +157,10 @@ Asymptotically: shares and W are ∝ A with fixed constants, while nbig/G → 0 
    * same-parity T0-min ratios ≤ 1.1023 (two-step ≤ 1.2003), checked on a base range and
      closed under ×9 and ×4, hence D ≤ 0.401A.
    It should be turned into a written paragraph per inequality.
-3. Have the scripts' bounds reviewed by an independent checker (steps 6–7, extend to (Z) and
-   grid_check). In particular the perturbation slack (≤ 8 changed cells, ≤ 16 classes) is
-   argued informally.
-4. Ultimately formalise in Lean: the gadget identity and defect calculus already are. Lemma H,
-   the residual lemma and the complete-multiset lemma are pure combinatorics. The counting
-   lemmas would need verified period tables.
+3. Independent review: DONE twice (`research/scratch/AUDIT_checkers.md`, `AUDIT_tables.md`,
+   plus `origin/audit/{e1,capacity,literature}`). Everything they found is fixed, including the
+   perturbation accounting, now Lemma P in `proof_draft.md`.
+4. Lean formalisation. Done: the gadget identity and defect calculus (`Square.lean`); Lemmas C
+   and R (`Complete.lean`); Lemma H (`Holes.lean`). Remaining: Lemma Z* (unimodular basis
+   targets; a ring identity plus `Complete.exists_signed_sum`), and the counting lemmas, which
+   would need verified period tables and a verified version of the scans.
