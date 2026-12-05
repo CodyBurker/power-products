@@ -29,7 +29,7 @@ Lower bounds used:
     the next g-pair in the periodic pairing pattern, table NXT).  So nbig <= sum over classes and
     gaps of #g-pairs with s g > X or s * next-distance > X (per period count from NXT, times
     #periods + 1), + #(class, g) whose LAST g-pair a may be big (b <= A, so only if
-    A - a > X; a from the period tables, singleton_count.top_pair_index), + perturbed classes (16 classes counted in both phases, + 40),
+    A - a > X; a from the period tables, singleton_count.top_pair_index), + perturbed classes (<= 15 perturbed cells: 16 classes counted in both phases, + 5 phase-switch crossings per cell = 80),
     + partner squares (|S|/2 + 2), + rough squares with lo-gap > X (<= 2 A / X + 2), + T squares
     (30), + straddle squares (HOLES / 2).
   * D'Hondt: a type's share of any window of m consecutive dealt squares is
@@ -123,8 +123,8 @@ def nbig_bound(A, X, S, parts=None):
     extra.sort(reverse=True)
     other = (S + 1) // 2 + 2 + 2 * (A // X) + 2 + 30 + HOLES // 2
     if parts is not None:
-        parts.update(cls=tot, pert=sum(extra[:16]) + 40, last=last, other=other)
-    return tot + sum(extra[:16]) + 40 + last + other
+        parts.update(cls=tot, pert=sum(extra[:16]) + 80, last=last, other=other)
+    return tot + sum(extra[:16]) + 80 + last + other
 
 
 CFG = dict(XFRAC=50, route=('T0', 'd5e1'), d5e1='alt', t0='2of3')   # = clean_balance.assign_proof
@@ -170,7 +170,7 @@ def check(n, A, I, types):
         bad.append(f"blocks {blocks} < {P}")
     if any(lo[k] // 2 < PRE for k in AB):
         bad.append("AB type too small for PRE")
-    S = sc.singletons(A)[0] + 124
+    S = sc.singletons(A)[0] + 201
     nb = nbig_bound(A, X, S)
     pref = {k: (PRE if k in AB else 0) + 2 for k in caps}   # parity blocks: <= 2 per type
     R = sum(lo[k] - pref[k] for k in route)
@@ -180,7 +180,7 @@ def check(n, A, I, types):
     for r in RES:
         cnt = (A - r) // 210 - (A // 6 - r) // 210 if A >= r else 0
         rows += max(0, cnt) // 2
-    p210 = rows - (S + 3) - 8
+    p210 = rows - (S + 3) - 15
     W = (p210 - 1) // 2 - A // 211 - 1
     dirs = {d for k in caps for d in k}
     s210 = {d: 10 ** 18 for d in dirs}

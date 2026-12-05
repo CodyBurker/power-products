@@ -59,7 +59,7 @@ def main():
     route = [k for k in AB if any(set(k) == names[r] for r in z.CFG['route'])]
     # relative error terms at A0 (all decreasing in A)
     p = P(math.log(A0)) / A0                      # Psi(A)/A, #tiles(A)/A (up to 49/A)
-    S = 3 * p + 130 / A0                          # |S| / A  (3 Psi + 127)
+    S = 3 * p + 210 / A0                          # |S| / A  (3 Psi + 3 + 198)
     eps_cap = 1.6 * (p + 49 / A0) + 3 / A0        # per type: Phi errors and core / swap slack
     k8 = 8 / 35
     G_hi = k8 * c_inf + 1.6 * (p + 49 / A0) + 8 / A0          # G / A upper
@@ -81,12 +81,12 @@ def main():
         bad.append('H / blocks')
     # (Z)
     cap = {k: k8 * w[k] - eps_cap for k in w}
-    W = (2 / 21 - S - 60 / A0) / 2 - 1 / 211 - 2 / A0
+    W = (2 / 21 - S - 70 / A0) / 2 - 1 / 211 - 2 / A0
     # big squares: classes s > X/210 >= A N_lo / (50 * 210): all their pairs (both phases),
     # elements <= (8/35) A / s + 1.6 per class; plus last pairs (10 per class), 40, partners,
     # rough lo-gaps (2 A / X + 2), T and straddle squares
     Y = N_lo / (50 * 210) * A0
-    nb = 2 * k8 * Q(Y) + 2 * 1.6 * p + 10 * p + S / 2 + (2 / X_lo + 121) / A0
+    nb = 2 * k8 * Q(Y) + 2 * 1.6 * p + 10 * p + S / 2 + (2 / X_lo + 161) / A0
     pref = {k: ((210 if k in AB else 0) + 2) / A0 for k in w}
     R = sum(cap[k] - pref[k] for k in route)
     print(f"(Z) nbig/A <= {nb:.3e}, routed room/A >= {R:.4f}, W/A >= {W:.5f}")

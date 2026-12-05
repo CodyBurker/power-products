@@ -249,9 +249,11 @@ def t0_gap_bound(A, A_hi=None):
 S0_ = 1000
 
 
-def e1_check_robust(n, A, slack_S=121, slack_kill=24):
-    """(E1) with the perturbation slack of the parity swap: |S| <= |S_ideal| + slack_S and every
-    pair distance <= max(D_ideal, t0_gap_bound(A)).  Returns (ok, margin)."""
+def e1_check_robust(n, A, slack_S=198, slack_kill=24):
+    """(E1) with the perturbation slack: <= 15 perturbed cells (4 + 4 of the parity swap, <= 7
+    elements of E in (A, A + 8) bypassed by M), each changing |S| by <= 11 (class parity +-1,
+    <= 5 difference multiplicities +-2), plus <= 3 parity elements: |S| <= |S_ideal| + 198;
+    every pair distance <= t0_gap_bound(A).  Returns (ok, margin)."""
     ok, m, S, Dmax = e1_check(n, A, slack_S, slack_kill)
     Db = t0_gap_bound(A) or 10 ** 12
     M, alpha = A + 1, A // 6 + 1

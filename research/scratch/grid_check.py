@@ -7,7 +7,7 @@ gadget count G(A) = sum_tiles Phi(A // max tile) (capacity_check.all_n: A(n) = l
 G(A) >= (n - ncore)/4 + t):
     4 (G(A_lo - 1) - 4) <= n <= 4 G(A_hi) + 13,    |I| = N - A - j >= 2 n_lo - A_hi - 10.
 Bounds used (see z_check.py and singleton_count.py for the per-A versions):
-  * |S| <= 3 Psi(A_hi, 7) + 3 (+ 121 perturbation slack): #odd classes <= #classes <= Psi, and
+  * |S| <= 3 Psi(A_hi, 7) + 3 (+ 198 perturbation slack): #odd classes <= #classes <= Psi, and
     leftover pairs have distinct 7-smooth differences < A.
   * pair distances D <= singleton_count.t0_gap_bound(A_lo, A_hi).
   * caps: Phi(A_lo // m) - 3 per tile; W from A_lo; nbig over the union of the index ranges of
@@ -65,7 +65,7 @@ def nbig_interval(A_lo, A_hi, X, S):
                 if it is None or A_hi - s * sc.rho(it) > X:
                     last += 1
     other = (S + 1) // 2 + 2 + 2 * (A_hi // X) + 2 + 30 + HOLES // 2
-    return tot + 40 + last + other
+    return tot + 80 + last + other
 
 
 def check_interval(A_lo, A_hi, maxes, types):
@@ -75,7 +75,7 @@ def check_interval(A_lo, A_hi, maxes, types):
     N_lo, N_hi = 2 * n_lo, 2 * n_hi
     I_lo = N_lo - A_hi - 10
     psi = len(sc.smooth_upto(A_hi))
-    S = 3 * psi + 3 + 121
+    S = 3 * psi + 3 + 198
     # (E1)
     Db = sc.t0_gap_bound(A_lo, A_hi)
     if Db is None:
@@ -114,7 +114,7 @@ def check_interval(A_lo, A_hi, maxes, types):
     for r in z.RES:
         cnt = (A_lo - r) // 210 - (A_hi // 6 - r) // 210
         rows += max(0, cnt) // 2
-    W = (rows - (S + 3) - 8 - 1) // 2 - A_hi // 211 - 1
+    W = (rows - (S + 3) - 15 - 1) // 2 - A_hi // 211 - 1
     dirs = {d for k in caps for d in k}
     s210 = {d: 10 ** 18 for d in dirs}
     for nbig in (0, nb):
