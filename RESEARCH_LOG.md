@@ -864,3 +864,16 @@ basis targets) and the counting lemmas, which are checked by scripts.
   (m+1)⁴ ≤ 2m⁴) gives `power_products_ge : ∀ n ≥ 2⁵⁶ + 10⁶, Nonempty (Solution n)`.
   The assembly is now `power_products_of_polylog A₀ hA₀`, so a smaller A₀ only needs a sharper
   polylog bound (the binding condition is exp_partition's 10⁷P ≤ N − j − A with N − j − A ≥ 0.03A).
+
+## 2026-12-05 — Threshold reduction started: cost model, M2 prototype
+
+- Owner: "Go ahead with lowering the threshold." Plan and cost model: `research/threshold_plan.md`
+  (per-n certificates feasible only to N₁ ≈ 1–2·10⁴; above that a worst-case, A-interval-checkable
+  general theorem; gates G1–G3).
+- M1 prototype fails below ≈ 2·10⁵ (singletons need 2 holes each in the top interval).
+- **M2 prototype** (`research/scratch/m2/construct_m2.py`): singletons matched by difference
+  (two near-rough pairs with equal d form a square; only ≈ 10–50 open pairs need the top
+  interval), odd row tops paired at half shift and grouped by difference.
+  Independent check OK for every sampled n = 32000..120000 (step 4000). Failures: 24000, 28000
+  (Lemma C blocks in Z), 20000 (a row leftover pair with d ≈ |I|). Next: dyadic completeness (C*)
+  instead of 210 blocks per absorber family.

@@ -1,0 +1,45 @@
+# Lowering the threshold: plan and cost model (2026-12-05, after M1)
+
+State: `power_products_ge` (Lean) covers n ≥ 2⁵⁶ + 10⁶; `solution_of_le_1000` covers n ≤ 1000.
+Gap: 1000 < n < 2⁵⁶ + 10⁶.
+
+## Cost model (measured, `research/plan_full_lean.md` §2, `lean_big_certificates.md`)
+
+- Per-n certificates (cube format): ≈ 1.6 s + 0.6 s per 1000 n of kernel time, ≈ 7 bytes per n.
+  Total up to N₁: ≈ 3·10⁻⁴ N₁² s and 3.5 N₁² bytes. N₁ = 10⁴: 8 CPU-h, 350 MB;
+  N₁ = 2·10⁴: 33 CPU-h, 1.4 GB; N₁ = 5·10⁴: 210 CPU-h, 9 GB. 4 cores here.
+  ⇒ per-n certificates are only feasible to N₁ ≈ 1–2·10⁴ (storage needs compaction even then).
+- Any per-n *hypothesis* check (O(#classes) ≈ 10⁴ kernel steps ≈ 0.5–1 s) is too slow above
+  ≈ 10⁵–10⁶ n values. ⇒ above N₁ the general theorem must be checked on **A-intervals**
+  (supplies at the low end, demands at the high end, as `threshold.py` does): ≈ 3000 intervals
+  of ratio 1.01 reach 2⁵⁶.
+
+So the target is a general Lean theorem whose hypotheses are worst-case, interval-checkable
+inequalities, valid from n ≈ 1–2·10⁴, plus per-n certificates below.
+
+## Route: M2 = M1 with small-n fixes (reuses the M1 Lean library)
+
+M1's real construction (Python) works from ≈ 2·10⁵; its Lean lemmas are cruder (2⁵⁶). The binding
+parts at small n and their fixes:
+
+| Part | M1 limit | Fix (M2) | Status |
+|---|---|---|---|
+| singletons need 2 holes each in the top interval I (|S| ≈ 300–800 vs |I| ≈ 0.047A) | n ≈ 2·10⁵ | **difference matching**: each singleton e takes a near rough o(e), preferring a difference d for which an unmatched pair is open; two pairs of equal d form a square, no holes. Only ≤ #distinct-d open pairs need I | DONE (prototype): sopen ≈ 10–50 of |S| ≈ 500–800 |
+| odd row tops T need triples high in I | n ≈ 2·10⁴ | pair T cells at half shift, group by difference like the singletons | DONE (prototype) |
+| row leftover pairs with d = 210m large (> |I|) | n ≈ 2·10⁴ | open | — |
+| Lemma C needs 210 blocks per absorber family (≈ 900 blocks ≈ I/8 ⇒ A ≳ 1.6·10⁵ in the Lean lemma; prototype NBLK = 220 fails below n ≈ 3·10⁴) | n ≈ 3·10⁴ | **dyadic completeness** (Lemma C*: 1 ∈ C and Σ_{c ≤ 2^j} c ≥ 2^{j+1} − 1 ⇒ complete), with small coefficients from small-class chunk squares instead of blocks | next |
+| absorber AB counts: K + overhead ≤ Φ(A/18) ≈ 0.0127A vs K ≈ 0.0095A | margin 0.0032A | removing the +210 overhead (C*) | with C* |
+
+Prototype: `research/scratch/m2/construct_m2.py` (copy of M1's with the two fixes). Independent
+check (`verify.check`) OK for every sampled n = 32000, 36000, …, 120000 (step 4000).
+Failures: 24000, 28000 (blocks in Z), 20000 (a row leftover pair with d = 1904 ≈ |I|).
+
+## Gates (cost-conscious; stop at each)
+
+1. **G1 (Python, cheap):** M2 construction works end to end on a contiguous-sample range from
+   ≈ 1–2·10⁴ (C* + row-leftover fix). Then a worst-case evaluator of M2's conditions (exact Φ,
+   actual Ψ, interval demands) — the lowest A where they hold is the provable threshold.
+   Gate passes if that is ≤ ≈ 2·10⁴ in n (else: rethink, e.g. certificate compaction to raise N₁).
+2. **G2 (Lean):** generalise the M1 lemmas to M2 with explicit (non-asymptotic) hypotheses;
+   a kernel interval checker for [A₁, 2⁵⁶] replaces the asymptotic `omega` step.
+3. **G3 (Lean):** per-n certificates 1000 < n < N₁ (compacted), then `Main.lean`.
