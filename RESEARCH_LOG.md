@@ -45,3 +45,15 @@ Append-only, chronological. One entry per meaningful iteration. Newest at the bo
   evidence for n <= 40.
 - **Lesson.** Both CP-SAT models use n^2 pairing booleans and will not reach n ~ 150. Large n
   needs a constructive heuristic; that heuristic is also the candidate construction for step 3.
+
+## 2026-12-05 — Lean basic library (Phase 1 essentials)
+
+- **Objective.** The lemmas any symbolic-n proof needs, independent of the construction chosen.
+- **Results (PROVEN, `PowerProducts/Basic.lean`, axioms: propext/Classical.choice/Quot.sound).**
+  `prodPow_eq_prod`, `prodPow_append`, `prodPow_perm`, `flattenPairs_append`,
+  `length_flattenPairs`, `mem_flattenPairs`, `flattenPairs_perm`,
+  `isPermOfRange_iff : isPermOfRange xs m = true ↔ xs.Perm (List.range' 1 m)`,
+  `Solution.perm/nodup/mem_iff/length`, constructors `Solution.ofPerm`, `Solution.swap`.
+- **Notes.** Done by a sub-agent on branch `lean/basic-lemmas` (merged). Name theorems inside
+  `namespace PowerProducts` without `_root_`: `check.sh` derives audit names from the namespace.
+- **Commits.** `9296aaa` (branch), merged into master.

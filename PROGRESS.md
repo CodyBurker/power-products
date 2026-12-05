@@ -16,6 +16,7 @@ _Last updated: 2026-12-05 (research run 1 in progress)._
 | Specification compiles on Lean 4.36.0; checksum recorded | verified | `PowerProducts.lean`, `SHA256SUMS` |
 | `Nonempty (Solution n)` for n = 3, 4, 5, 6 | PROVEN (kernel `decide`, no axioms) | `PowerProducts.lean` |
 | `Nonempty (Solution n)` for n = 7..40 | PROVEN (kernel `decide`, no axioms; < 1 s each) | `PowerProducts/Certificates/` |
+| Basic library: `prodPow` algebra (append, perm, `= List.prod`), `isPermOfRange_iff` (↔ `List.Perm` of `range' 1 m`), `Solution.ofPerm`, `Solution.swap`, `Solution.length` | PROVEN (standard axioms only) | `PowerProducts/Basic.lean` |
 | H1-shaped (class zero-sum) solutions exist for n = 3..40 | COMPUTATIONALLY VERIFIED | `data/solutions_h1.json` |
 | Supplied Python certifier finds solutions for n = 3..10 | COMPUTATIONALLY VERIFIED | `certify_power_products.py` |
 
@@ -41,8 +42,9 @@ doing the work, so a concurrent agent does not duplicate it.
 ## Next action
 
 CP-SAT models use n^2 booleans and stall near n ~ 40–60. Next: a constructive heuristic for
-H1 at large n (doubles as the step-3 candidate construction), and Lean basic lemmas
-(permutation characterisation of `isPermOfRange`, `prodPow` algebra) needed by any general proof.
+H1 at large n (doubles as the step-3 candidate construction). The Lean basic lemmas any
+general proof needs are done (`PowerProducts/Basic.lean`); `Solution.ofPerm` builds a solution
+from a `List.Perm` proof instead of `decide`.
 Certificates: regenerate with `scripts/generate_certificates.py A B` and run `scripts/check.sh`.
 
 ## Blockers
