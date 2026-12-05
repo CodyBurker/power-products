@@ -273,3 +273,16 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   all fail on the exponent side. Greedy additive cubes fall 0–5 cubes short, and the shortfall
   grows with n (5 at n = 30000), so the CP-SAT repair (reserves 24..64) cannot balance. The base
   side always met its target. The greedy exponent step, not the tiling, is the bottleneck at large n.
+
+## 2026-12-05 (night) — PROVEN for 3 ≤ n ≤ 1000; 4-AP exponent rule
+
+- Contiguous cube-construction sweep 401..1000 finished (n = 408 needed the retry script with a
+  different reserve). `scripts/stored_lean.py --max 1000` → 959 stored certificates in 97 files;
+  full `lake build` 6 min 12 s (4 cores); `scripts/check.sh` passes.
+  **`solution_of_le_1000` is PROVEN** (axioms: propext, Classical.choice, Quot.sound).
+- Exponent side of the tiling construction: replaced the greedy additive-cube search by
+  equal-difference 4-APs (two disjoint 4-APs with the same difference form an additive cube),
+  with hard elements (isolated 7-smooth exponents, top numbers) paired first with a common
+  difference, and a parity preference for the rest. Details and measurements in
+  `research/cube_gadgets.md`, "Exponent side by equal-difference 4-APs". n = 12500, which failed
+  before (5 cubes short), now succeeds (all 1559 cubes, leftover 28). Larger n being rerun.

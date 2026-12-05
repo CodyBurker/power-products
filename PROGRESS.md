@@ -16,7 +16,7 @@ _Last updated: 2026-12-05 (research run 1 in progress)._
 | Specification compiles on Lean 4.36.0; checksum recorded | verified | `PowerProducts.lean`, `SHA256SUMS` |
 | `Nonempty (Solution n)` for n = 3, 4, 5, 6 | PROVEN (kernel `decide`, no axioms) | `PowerProducts.lean` |
 | `Nonempty (Solution n)` for n = 7..40 | PROVEN (kernel `decide`, no axioms; < 1 s each) | `PowerProducts/Certificates/` |
-| **`solution_of_le_400`: ∀ n, 3 ≤ n ≤ 400 → `Nonempty (Solution n)`** (n = 86 from the H1 model, found on `exp/n86-diagnosis`; the rest cube construction) | PROVEN (standard axioms; kernel `decide` on stored solutions) | `PowerProducts/Certificates/Range.lean`, `Stored/`, `scripts/stored_lean.py` |
+| **`solution_of_le_1000`: ∀ n, 3 ≤ n ≤ 1000 → `Nonempty (Solution n)`** (n = 86 from the H1 model, found on `exp/n86-diagnosis`; the rest cube construction) | PROVEN (standard axioms; kernel `decide` on stored solutions) | `PowerProducts/Certificates/Range.lean`, `Stored/`, `scripts/stored_lean.py` |
 | Basic library: `prodPow` algebra (append, perm, `= List.prod`), `isPermOfRange_iff` (↔ `List.Perm` of `range' 1 m`), `Solution.ofPerm`, `Solution.swap`, `Solution.length` | PROVEN (standard axioms only) | `PowerProducts/Basic.lean` |
 | Cube gadget: multiplicative 3-cube of bases + additive 3-cube of exponents, sides by parity, is balanced (`cube_balanced`); balanced gadgets combine (`prodPow_flatMap_balanced`) | PROVEN (propext only) | `PowerProducts/Cube.lean`, `research/cube_gadgets.md` |
 | Cube-gadget construction (≈ 99% cubes + 32-number CP-SAT repair) solves n = 2000, 2200, …, 3400 | COMPUTATIONALLY VERIFIED | `scripts/cube_construct.py` |
@@ -55,15 +55,15 @@ What is known about covers (RESEARCH_LOG, "how far do column-pure cube covers re
 - rows = 7-smooth numbers, columns = 7-rough parts: upper bound 0.500 N (N = 3000),
   0.537 N (N = 12000) — enough room for large N.
 
-Status (2026-12-05, evening): **PROVEN for 3 ≤ n ≤ 400** (`solution_of_le_400`). Large-n
+Status (2026-12-05, night): **PROVEN for 3 ≤ n ≤ 1000** (`solution_of_le_1000`; full `lake build` 6 min on 4 cores). Large-n
 certificates are cheap (structured: `scripts/cube_lean.py`, 2–8 s kernel time up to n = 10000;
-direct: `scripts/stored_lean.py`, ~0.1 s per n up to 400). A contiguous sweep 401..1000 is
-running and auto-pushing (`data/cube_solutions/`); the sampled sweep covers n = 450..3400
+direct: `scripts/stored_lean.py`, ~0.1 s per n up to 400). The contiguous sweep 401..1000 is
+complete (`data/cube_solutions/`); the sampled sweep covers n = 450..3400
 (step 50), all solved since `--col1` (3-cubes inside column 1) was added.
 
 Recommended next steps, in order:
-1. **Extend the proven range.** Restart `scripts/sweep_and_push.sh "$(seq 401 1000)"` if
-   it stopped (it skips saved n), run `scripts/retry_failed.sh` on any gaps, then
+1. **Extend the proven range.** Run `scripts/sweep_and_push.sh "$(seq 1001 2000)"` (it skips
+   saved n; ~15-25 s per n), `scripts/retry_failed.sh` on any gaps, then
    `scripts/stored_lean.py --max M` + `scripts/check.sh`. Watch build time: if it grows past
    a few minutes, put n > 400 in a separate non-default `lean_lib`.
 2. **Uniform proof (the real goal).** See `research/cube_gadgets.md`, sections "Uniform proof
