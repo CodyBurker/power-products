@@ -1,0 +1,189 @@
+"""Clean, provable assignment + balance for the square architecture (replaces the heuristic
+`balance` of explicit_construct.py when ASSIGN = 'clean').
+
+Lemma Z' (balance, all directions complete).  Gadgets g carry two directions dv_g, du_g in Z^4 and
+two coefficients (the square's p, q); the defect is sum_g (eps_g p_g dv_g + eta_g q_g du_g) with
+free signs.  For a direction delta let C_delta be the multiset of its coefficients.  Suppose
+  (i)  every C_delta is complete (sorted, each c <= 1 + sum of the smaller ones);
+  (ii) sum_delta (S_delta mod 2) delta = 0 (mod 2) (S_delta = sum of C_delta);
+  (iii) for the unimodular basis B = {e1, e2, d5, d7} (all present): S_b >= the size of the target
+       below.
+Then signs with total 0 exist and the descending signed greedy finds them.  Proof: complete
+multisets reach every t = S (mod 2) with |t| <= S; give every non-basis delta the target
+t_delta = S_delta mod 2 in {0, 1}; the basis targets are the unique solution of
+sum_b t_b b = - sum_{delta not in B} t_delta delta, which have the right parities by (ii) and size
+<= sum_{delta not in B} |coords| (tiny) <= S_b.
+
+Rules (every one explicit):
+  A. assignment: squares sorted by (max(p, q), p + q); each goes to the gadget TYPE (pair of
+     directions) with the smallest fill ratio (assigned + 1) / size, so every type receives a
+     proportional sample of the sorted sequence; inside a type gadgets are filled in order.
+     The smaller coefficient goes to the less popular direction of the gadget.
+  B. parity (ii): F2 elimination over swaps of gadgets carrying a (1,2)-block (a swap exchanges
+     1 and 2 between dv and du, i.e. adds dv + du mod 2).
+  C. targets as in the proof; per direction the descending signed greedy.
+"""
+import heapq
+from collections import defaultdict
+
+STATS = {}
+BASIS = ((1, 0, 0, 0), (0, 1, 0, 0), (-2, 0, 1, 0), (0, 2, 0, -1))
+
+
+def complete(cs):
+    tot = 0
+    for c in sorted(cs):
+        if c > tot + 1:
+            return False
+        tot += c
+    return True
+
+
+def first_gap(cs):
+    tot = 0
+    for c in sorted(cs):
+        if c > tot + 1:
+            return c, tot
+        tot += c
+    return None
+
+
+def assign_clean(info, squares):
+    """info[g] = (u, v) directions of gadget g; returns list of (square, swap) per gadget where
+    swap=False means p -> v-direction (dv), q -> u-direction (du)."""
+    G = len(info)
+    types = defaultdict(list)
+    pop = defaultdict(int)
+    for g, (u, v) in enumerate(info):
+        types[(u, v)].append(g)
+        pop[u] += 1
+        pop[v] += 1
+    heap = [(1 / len(gs), key) for key, gs in types.items()]
+    heapq.heapify(heap)
+    filled = defaultdict(int)
+    ones = defaultdict(int)
+    out = [None] * G
+    for sq in sorted(squares, key=lambda s: (max(s[1], s[2]), s[1] + s[2])):
+        _, key = heapq.heappop(heap)
+        g = types[key][filled[key]]
+        filled[key] += 1
+        if filled[key] < len(types[key]):
+            heapq.heappush(heap, ((filled[key] + 1) / len(types[key]), key))
+        u, v = info[g]
+        x, p, q = sq
+        # p goes to v (dv) unless swapped; put the smaller coefficient on the rarer direction
+        if min(p, q) == 1:      # a coefficient 1 goes to the direction with fewer 1s so far
+            small_on_v = ones[v] <= ones[u]
+            ones[v if small_on_v else u] += 1
+        else:
+            small_on_v = pop[v] <= pop[u]
+        swap = (p > q) == small_on_v and p != q
+        out[g] = (sq, swap)
+    assert all(o is not None for o in out)
+    return out
+
+
+def signed_greedy(lst, t):
+    r = t
+    sg = {}
+    for c, key in sorted(lst, reverse=True):
+        if r > 0:
+            r -= c
+            sg[key] = 1
+        else:
+            r += c
+            sg[key] = -1
+    return sg, r
+
+
+def balance_clean(gads, swap):
+    """gads[g] = (dv, du, p, q); swap[g] initial.  Returns (list of (swap, sv, su), "ok") or
+    (None, reason)."""
+    G = len(gads)
+    swap = list(swap)
+
+    def coefs():
+        D = defaultdict(list)
+        for g, (dv, du, p, q) in enumerate(gads):
+            cv, cu = (q, p) if swap[g] else (p, q)
+            D[dv].append((cv, (g, 'v')))
+            D[du].append((cu, (g, 'u')))
+        return D
+
+    def parity_vec(D):
+        r = [0, 0, 0, 0]
+        for delta, lst in D.items():
+            if sum(c for c, _ in lst) % 2:
+                for i in range(4):
+                    r[i] += delta[i]
+        return tuple(x % 2 for x in r)
+    D = coefs()
+    r = parity_vec(D)
+    if any(r):
+        basis = {}
+        for g, (dv, du, p, q) in enumerate(gads):
+            if {p, q} != {1, 2}:
+                continue
+            v = tuple((a + b) % 2 for a, b in zip(dv, du))
+            S = {g}
+            for piv in sorted(basis):
+                if v[piv]:
+                    bv, bS = basis[piv]
+                    v = tuple((a + b) % 2 for a, b in zip(v, bv))
+                    S = S ^ bS
+            if any(v):
+                basis[next(i for i in range(4) if v[i])] = (v, S)
+            if len(basis) == 4:
+                break
+        want, S = r, set()
+        for piv in sorted(basis):
+            if want[piv]:
+                bv, bS = basis[piv]
+                want = tuple((a + b) % 2 for a, b in zip(want, bv))
+                S ^= bS
+        if any(want):
+            return None, "parity not fixable with (1,2)-blocks"
+        for g in S:
+            swap[g] = not swap[g]
+        D = coefs()
+        assert not any(parity_vec(D))
+    if not all(b in D for b in BASIS):
+        return None, "basis direction missing"
+    bad = {b: first_gap([c for c, _ in D[b]]) for b in BASIS}
+    bad = {d: b for d, b in bad.items() if b}
+    if bad:
+        return None, f"incomplete basis directions: {list(bad.items())}"
+    S = {d: sum(c for c, _ in lst) for d, lst in D.items()}
+    rest = [0, 0, 0, 0]
+    t, fixed = {}, {}
+    STATS['defect'] = 0
+    for d in D:
+        if d not in BASIS:
+            # complete: reaches S mod 2 exactly; otherwise the greedy value (Lemma Z*)
+            sg, r = signed_greedy(D[d], S[d] % 2)
+            t[d] = S[d] % 2 - r
+            fixed[d] = sg
+            STATS['defect'] = max(STATS['defect'], abs(r))
+            for i in range(4):
+                rest[i] += t[d] * d[i]
+    Pb = {b: S[b] % 2 for b in BASIS}
+    rr = [rest[i] + sum(Pb[b] * b[i] for b in BASIS) for i in range(4)]
+    if any(x % 2 for x in rr):
+        return None, f"parity inconsistency {rr}"
+    a, b_, c, d = [-x // 2 for x in rr]
+    e1, e2, d5, d7 = BASIS
+    y = {e1: a + 2 * c, e2: b_ + 2 * d, d5: c, d7: -d}
+    for bb in BASIS:
+        t[bb] = Pb[bb] + 2 * y[bb]
+        if abs(t[bb]) > S[bb]:
+            return None, f"basis target {t[bb]} exceeds sum {S[bb]}"
+    out = {}
+    for dlt, lst in D.items():
+        if dlt in fixed:
+            out.update(fixed[dlt])
+            continue
+        sg, rres = signed_greedy(lst, t[dlt])
+        if rres != 0:
+            return None, f"direction {dlt} missed target by {rres}"
+        out.update(sg)
+    return [(swap[g], out[g, 'v'], out[g, 'u']) for g in range(G)], "ok"

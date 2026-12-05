@@ -546,10 +546,19 @@ def construct(n):
         rng.shuffle(rest_g)
         gi = gi[:len(big)] + rest_g
         sqs = big + small
-    assign = [None] * G
-    for g, s_ in zip(gi, sqs):
-        assign[g] = s_
-    res, why = balance([(info[g][1], info[g][0], assign[g][1], assign[g][2]) for g in range(G)])
+    if ASSIGN[0] == 'clean':
+        import clean_balance
+        asg = clean_balance.assign_clean(info, sq)
+        assign = [a_ for a_, _ in asg]
+        res, why = clean_balance.balance_clean(
+            [(info[g][1], info[g][0], assign[g][1], assign[g][2]) for g in range(G)],
+            [sw for _, sw in asg])
+    else:
+        assign = [None] * G
+        for g, s_ in zip(gi, sqs):
+            assign[g] = s_
+        res, why = balance([(info[g][1], info[g][0], assign[g][1], assign[g][2])
+                            for g in range(G)])
     if res is None:
         return None, f"balance: {why} (A={A})"
     L, R = list(cL), list(cR)
