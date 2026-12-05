@@ -847,3 +847,16 @@ basis targets) and the counting lemmas, which are checked by scripts.
   top interval; top non-blocks normalised by `normQ`.
 - The `DecidablePred IsBlk` instance now lives in `AbsorbAll` (`decIsBlk`), shared by LemmaZ and
   ExpPartition.
+
+## 2026-12-05 — MILESTONE M1: `power_products_large` PROVEN in Lean
+
+- `PowerProducts/Large.lean`: `power_products_large : ∃ N₀, ∀ n ≥ N₀, Nonempty (Solution n)`,
+  axioms propext / Classical.choice / Quot.sound only, `scripts/check.sh` rc 0.
+- Assembly: `layout n` (n ≥ 10⁶) → `exp_partition` → gadget type counts (`gads_tile_count`: tiles of
+  tops 6, 10, 18, 32 give ≥ Φ(A/m) − 2 gadgets of types AB1, AB2, AB3, star) → `lemmaZ` with
+  N = 2n, K = 2n/210 + 1, M = 10, Ty = tyAll (≤ 50), Sh = shapeSet A → `solution_of_QGs`.
+  All nine lemmaZ size conditions and the exp_partition size conditions close by `omega` from
+  10⁹(log₂A+1)⁴ ≤ A and `roughCount_bound` at A, A/6, A/10, A/18, A/32, as predicted.
+- Lean note: `omega` hit maxRecDepth on goals containing `tyAll.card`; abstracting it with
+  `obtain ⟨T, hT⟩ : ∃ T, tyAll.card = T` fixed it.
+- N₀ here is 2^(10⁹) + 10⁶ (from `polylog_le_linear`); next: an explicit, small N₀.

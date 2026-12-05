@@ -1,4 +1,7 @@
-# M1 in Lean: assembly plan for `power_products_large` (status 2026-12-05)
+# M1 in Lean: assembly plan for `power_products_large` (status 2026-12-05: DONE)
+
+**`power_products_large` is proven (`PowerProducts/Large.lean`). Next: explicit N₀, then the
+finite range.**
 
 Target: `theorem power_products_large : ∃ N₀, ∀ n ≥ N₀, Nonempty (Solution n)`. No sorry, no axioms
 beyond propext / Classical.choice / Quot.sound. Mathematics: `research/asymptotic_proof.md`
