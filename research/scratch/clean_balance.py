@@ -122,7 +122,9 @@ def assign_clean(info, squares):
         order.append((g, sq))
     order += list(zip(big_slots, srt_rest[len(srt_rest) - nbig:]))
     STATS['nbig'] = nbig
-    alt = [0]
+    STATS['t0_size'] = len(types[t0]) if t0 else 0
+    STATS['type_sizes'] = sorted(((len(gs), k) for k, gs in types.items()), reverse=True)
+    alt = defaultdict(int)     # per type: the larger coefficient alternates between u and v
     for g, sq in order:
         u, v = info[g]
         x, p, q = sq
@@ -131,8 +133,8 @@ def assign_clean(info, squares):
             small_on_v = ones[v] <= ones[u]
             ones[v if small_on_v else u] += 1
         elif u in BASIS and v in BASIS:   # two basis directions: the larger alternates
-            alt[0] ^= 1
-            small_on_v = bool(alt[0])
+            alt[u, v] ^= 1
+            small_on_v = bool(alt[u, v])
         elif u in BASIS or v in BASIS:    # one basis direction: it takes the larger
             small_on_v = u in BASIS
         else:
@@ -210,6 +212,12 @@ def balance_clean(gads, swap):
     if not all(b in D for b in BASIS):
         return None, "basis direction missing"
     for b in BASIS:
+        # Lemma C quantities: complete if 1 in C, sum_{c<=2} c >= 209 and
+        # sum_{c<=210} c >= max(C) - 1
+        cs_ = [c for c, _ in D[b]]
+        STATS['lemmaC', b] = dict(n=len(cs_), ones=cs_.count(1), s2=sum(c for c in cs_ if c <= 2),
+                                  s210=sum(c for c in cs_ if c <= 210),
+                                  n210=cs_.count(210), mx=max(cs_))
         tot, mg = 0, None
         for c in sorted(c for c, _ in D[b]):
             m = (tot + 1) / c
@@ -232,6 +240,7 @@ def balance_clean(gads, swap):
             t[d] = S[d] % 2 - r
             fixed[d] = sg
             STATS['defect'] = max(STATS['defect'], abs(r))
+            STATS['nb', d] = (len(D[d]), r, max(c for c, _ in D[d]), S[d])
             for i in range(4):
                 rest[i] += t[d] * d[i]
     Pb = {b: S[b] % 2 for b in BASIS}
@@ -243,6 +252,7 @@ def balance_clean(gads, swap):
     y = {e1: a + 2 * c, e2: b_ + 2 * d, d5: c, d7: -d}
     for bb in BASIS:
         t[bb] = Pb[bb] + 2 * y[bb]
+        STATS['target', bb] = (t[bb], S[bb])
         if abs(t[bb]) > S[bb]:
             return None, f"basis target {t[bb]} exceeds sum {S[bb]}"
     out = {}
@@ -255,3 +265,110 @@ def balance_clean(gads, swap):
             return None, f"direction {dlt} missed target by {rres}"
         out.update(sg)
     return [(swap[g], out[g, 'v'], out[g, 'u']) for g in range(G)], "ok"
+
+
+XFRAC = [100]     # big threshold X = N // XFRAC
+
+
+def assign_proof(info, squares, N):
+    """Assignment rule of the proof (research/proof_outline.md, (Z)).  Every step is explicit:
+      1. squares sorted by (max(p, q), p + q); blocks = squares with max <= 2 (the (1, 2) squares).
+      2. Z2: two blocks for each of <= 4 types whose parity vectors span F2^4.
+      3. A0: PRE blocks to each all-basis (AB) type: T0 = (e1, e2), (d5, e1), (d7, e1).
+      4. big squares (max > X = N // XFRAC) go to the AB types only, by D'Hondt on the AB types'
+         remaining capacities, into their LAST slots.
+      5. all other squares are dealt by D'Hondt on the remaining capacities cap' (pre-filled and
+         big slots excluded): the next square goes to the type maximising cap' / (dealt + 1).
+      6. orientation: blocks: the 1 goes to the direction with fewer 1s so far; (d7, e1): d7 takes
+         the larger coefficient; T0 and (d5, e1): the larger alternates, per (type, max(p, q));
+         one basis direction: it takes the larger; neither: the smaller to the rarer direction.
+    Lemma: basis directions are complete as soon as s210(b) := sum of b's coefficients <= 210 is
+    >= N (all coefficients are < N); non-basis directions only get coefficients <= X, so their
+    greedy residual is <= X and the basis targets are <= Lambda_b (X + 1) + 2."""
+    G = len(info)
+    X = N // XFRAC[0]
+    types = defaultdict(list)
+    pop = defaultdict(int)
+    for g, (u, v) in enumerate(info):
+        types[(u, v)].append(g)
+        pop[u] += 1
+        pop[v] += 1
+    B = set(BASIS)
+    AB = [k for k in types if k[0] in B and k[1] in B]
+    srt = sorted(squares, key=lambda s: (max(s[1], s[2]), s[1] + s[2]))
+    blocks = [i for i, sq in enumerate(srt) if max(sq[1], sq[2]) <= 2]
+    cap = {k: len(gs) for k, gs in types.items()}
+    filled = defaultdict(int)      # slots used from the front
+    pre = []
+    bi = 0
+    piv = {}
+    par_types = []
+    for k in sorted(types, key=lambda k: -len(types[k])):
+        w = tuple((a + b) % 2 for a, b in zip(*k))
+        for i in sorted(piv):
+            if w[i]:
+                w = tuple((a + b) % 2 for a, b in zip(w, piv[i]))
+        if any(w):
+            piv[next(i for i in range(4) if w[i])] = w
+            par_types.append(k)
+        if len(piv) == 4:
+            break
+    for k in par_types:
+        for _ in range(min(2, cap[k] - filled[k], len(blocks) - bi)):
+            pre.append((types[k][filled[k]], srt[blocks[bi]]))
+            filled[k] += 1
+            bi += 1
+    for k in sorted(AB):
+        for _ in range(min(PRE[0], cap[k] // 2 - filled[k], len(blocks) - bi)):
+            pre.append((types[k][filled[k]], srt[blocks[bi]]))
+            filled[k] += 1
+            bi += 1
+    STATS['pre_blocks'] = bi
+    rest = [sq for i, sq in enumerate(srt) if i not in set(blocks[:bi])]
+    nbig = sum(1 for sq in rest if max(sq[1], sq[2]) > X)
+    small, big = rest[:len(rest) - nbig], rest[len(rest) - nbig:]
+    room = {k: cap[k] - filled[k] for k in AB}
+    if nbig > sum(room.values()):
+        raise ValueError(f"big squares {nbig} exceed AB room {sum(room.values())}")
+    back = defaultdict(int)        # slots used from the back
+    order = list(pre)
+    for sq in big:
+        k = max(AB, key=lambda k: (room[k] / (back[k] + 1), str(k)))
+        back[k] += 1
+        order.append((types[k][cap[k] - back[k]], sq))
+    capd = {k: cap[k] - filled[k] - back[k] for k in types}
+    dealt = defaultdict(int)
+    heap = [(-capd[k], str(k), k) for k in types if capd[k] > 0]   # key cap' / (dealt + 1)
+    heap = [(-capd[k] / 1, str(k), k) for k in types if capd[k] > 0]
+    heapq.heapify(heap)
+    for sq in small:
+        _, _, k = heapq.heappop(heap)
+        order.append((types[k][filled[k] + dealt[k]], sq))
+        dealt[k] += 1
+        if dealt[k] < capd[k]:
+            heapq.heappush(heap, (-capd[k] / (dealt[k] + 1), str(k), k))
+    STATS.update(nbig=nbig, X=X, room=sum(room.values()), t0_size=0,
+                 type_sizes=sorted(((len(gs), k) for k, gs in types.items()), reverse=True))
+    e1, e2, d5, d7 = BASIS
+    ones = defaultdict(int)
+    alt = defaultdict(int)
+    out = [None] * G
+    for g, sq in order:
+        u, v = info[g]
+        x, p, q = sq
+        mx = max(p, q)
+        if mx <= 2:
+            small_on_v = ones[v] <= ones[u]
+            ones[v if small_on_v else u] += 1
+        elif {u, v} == {d7, e1}:
+            small_on_v = v == e1          # d7 takes the larger
+        elif u in B and v in B:
+            alt[u, v, mx] ^= 1
+            small_on_v = bool(alt[u, v, mx])
+        elif u in B or v in B:
+            small_on_v = u in B
+        else:
+            small_on_v = pop[v] <= pop[u]
+        out[g] = (sq, (p > q) == small_on_v and p != q)
+    assert all(o is not None for o in out)
+    return out

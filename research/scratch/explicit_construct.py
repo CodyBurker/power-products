@@ -546,9 +546,10 @@ def construct(n):
         rng.shuffle(rest_g)
         gi = gi[:len(big)] + rest_g
         sqs = big + small
-    if ASSIGN[0] == 'clean':
+    if ASSIGN[0] in ('clean', 'proof'):
         import clean_balance
-        asg = clean_balance.assign_clean(info, sq)
+        asg = (clean_balance.assign_clean(info, sq) if ASSIGN[0] == 'clean'
+               else clean_balance.assign_proof(info, sq, N))
         assign = [a_ for a_, _ in asg]
         res, why = clean_balance.balance_clean(
             [(info[g][1], info[g][0], assign[g][1], assign[g][2]) for g in range(G)],
