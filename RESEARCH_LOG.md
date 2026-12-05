@@ -126,3 +126,7 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
 - **Status.** Column-pure covers with 3-smooth rows: DISPROVEN (computational bound, n ≤ 1500;
   asymptotics not proven). With 7-smooth rows: open, borderline. Mixed shapes (cubes + H1-style
   gadgets, or cross-column cubes) likely needed.
+- **Follow-up, N = 12000.** P = 7: **0.537 N** (bound grows with N: 0.500 → 0.537); P = 5: 0.495 N.
+  So column-pure cube covers with 7-smooth rows have slack for large N. Next: build an actual
+  cover (pair columns, pack parallelograms, partition the complement into additive cubes,
+  repair a small exceptional set with CP-SAT) and measure the exceptional set's size.
