@@ -7,10 +7,9 @@ once, as base *or* exponent — and two sides with `Π aᵢ^{bᵢ} = Π cⱼ^{d�
 
 No published theorem settles, simplifies, or kills the argument. In prime-exponent coordinates the
 condition is a *single* vector equation `Σ σₐ b(a)·v(a) = 0` in `Z^{π(2n)}` whose coefficients are the
-exponents themselves; every named family I found (Prouhet–Tarry–Escott, product-multigrades, weighted
-zero-sum, absorption) lives in a different lattice or has a different quantifier shape, and the one
-family containing a multiplicative member degenerates to unique factorisation exactly at the case we
-need. The "large primes" obstruction is not a named theorem — it is a three-line valuation argument
+exponents themselves; every named family I found lives in a different lattice or has a different quantifier
+shape, and the one family containing a multiplicative member degenerates to unique factorisation
+exactly at the case we need. The "large primes" obstruction is not a named theorem — it is a three-line valuation argument
 which, sharpened, *forces* structure rather than forbidding it, on a technique that is Sylvester's;
 Friedman's December 2000 problem is still listed as open, its counts have no OEIS entry, and I found
 no follow-up, counterexample, or generalisation.
@@ -43,17 +42,16 @@ repeated `b` times: `Θ(n²)` terms, every value repeated. So the problem is a d
 parts", i.e. unique factorisation. The moment machinery is *vacuous* at `k = 0`; forcing this problem
 into it collapses back to the valuation equation.
 
-*Counting asymmetry (heuristic, not a theorem).* PTE's content is minimal size: degree `m` needs
-`n ≥ m+1` terms, the ideal case being extremal. Here `n` terms against `π(2n) ≈ 2n/ln 2n ≪ n`
-equations, so the problem looks wildly underdetermined — the right reason to expect existence, but
-not a theorem, and the lattice is degenerate (most of `1..2n` share prime support).
+*Counting asymmetry (heuristic, not a theorem).* PTE's content is minimal size — degree `m` needs
+`n ≥ m+1` terms. Here `n` terms face `π(2n) ≈ 2n/ln 2n ≪ n` equations, so the problem looks wildly
+underdetermined: the right reason to expect existence, but not a theorem.
 
 ---
 
 ## Q2. Is the large-prime obstruction a known theorem?
 
-**It is not, and as stated it does not obstruct.** The correct statement (elementary, two lines; no
-citation needed):
+**It is not, and as stated it does not obstruct.** Correct statement (elementary; no citation
+needed):
 
 > Let `b(a)` be the exponent paired with base `a` and `σₐ ∈ {±1}` the side. Balance is equivalent to
 > `Σ_{a∈B} σₐ b(a) v_p(a) = 0` for **every** prime `p`. If `3p > 2n` the only multiples of `p` in
@@ -72,18 +70,17 @@ the product of k consecutive integers `Π_{n,k} = n(n+1)···(n+k−1)` is nece
 `p > k`." Bauer & Bennett, Math. Comp. 77 (2008),
 [pdf](https://www.ams.org/journals/mcom/2008-77-264/S0025-5718-08-02134-0/S0025-5718-08-02134-0.pdf)
 / [doi](https://doi.org/10.1090/S0025-5718-08-02134-0), attributing it to Sylvester.
-*Satisfied:* the mechanism — a prime with few multiples in range, hence dividing the product exactly
-once. *Failed:* the hypothesis is *consecutive* integers with `n > k`; our product is over a set with
-exponents attached. Here the argument is stronger (multiples known exactly) and concludes a role
-assignment, not a contradiction. Sylvester-type primes are Erdős–Selfridge's tool against perfect
-powers; our target is not one.
+*Satisfied:* the mechanism — a prime with few multiples in range, hence dividing the product once.
+*Failed:* the hypothesis is *consecutive* integers with `n > k`; ours is a product over a set with
+exponents. Here the argument is stronger and concludes a role assignment, not a contradiction.
+Sylvester-type primes are Erdős–Selfridge's tool against perfect powers; our target is not one.
 
 **Iterative absorption** (Glock–Kühn–Lo–Osthus): "the trivially necessary divisibility conditions are
 sufficient to guarantee a decomposition of any sufficiently large complete r-uniform hypergraph into
 edge-disjoint copies of F" ([arXiv:1611.06827](https://arxiv.org/abs/1611.06827)).
-*Satisfied:* the meta-principle "a global divisibility condition is the only obstruction" — exactly
-the shape of the square condition. *Failed:* no host hypergraph, no density or quasirandomness, and
-the condition is one global congruence, not per-vertex degrees. Not applicable.
+*Satisfied:* the meta-principle "a global divisibility condition is the only obstruction", the shape
+of the square condition. *Failed:* no host hypergraph, no density or quasirandomness, and one global
+congruence rather than per-vertex degrees. Not applicable.
 
 **Weighted zero-sum.** `D±(G)` is "the smallest ℓ such that each sequence `g₁…g_ℓ` over `G` has a
 weighted zero-subsum with weights +1 and −1, i.e. … `Σ_{i∈I} aᵢ gᵢ = 0` for `aᵢ ∈ {+1,−1}`"
@@ -98,8 +95,8 @@ weighted zero-subsum with weights +1 and −1, i.e. … `Σ_{i∈I} aᵢ gᵢ = 
 
 - [mathmagic/1200.html](https://erich-friedman.github.io/mathmagic/1200.html): "Can this always be
   done with the numbers from 1 to 2n (for n≥3)? How many solutions are there?" Solutions for
-  `n = 3..22` (Fondanaiche, Owen, Sundquist, Lapierre); John Hoffman's solution counts
-  `2, 4, 4, 154, 428, 11938, 173476` for `n = 3..9`. Last updated 12/14/00. No proof, no construction.
+  `n = 3..22` (Fondanaiche, Owen, Sundquist, Lapierre); John Hoffman's counts
+  `2, 4, 4, 154, 428, 11938, 173476` for `n = 3..9`. Last updated 12/14/00; no proof, no construction.
 - **Still open:** item #5 on [Unsolved Problems](https://erich-friedman.github.io/mathmagic/unsolved.html),
   stated there for `n ≥ 2` (1200.html says `n ≥ 3`; `n = 2` fails — the only coincidence on `1..4`,
   `2⁴ = 4²`, needs a repeated integer).
@@ -112,7 +109,7 @@ weighted zero-subsum with weights +1 and −1, i.e. … `Σ_{i∈I} aᵢ gᵢ = 
 ## Superficial similarities rejected
 
 - **MO 419319 / OEIS A352813** — split `1..2n` into two sets with products as close as possible: same
-  pool, no powers, no pairing, and a near-equality objective.
+  pool, no powers, no pairing, near-equality objective.
 - **Friedman June 2008 #2** ([0608.html](https://erich-friedman.github.io/mathmagic/0608.html)) — how
   close `Σ ± aᵢ^{bᵢ}` can get to 0 on the same pool. Additive, not multiplicative; and for `2n = 6`
   the minimal difference is exactly `1`, from `(1⁵ + 2⁶) − 4³` — the very triple that solves the
@@ -124,17 +121,15 @@ weighted zero-subsum with weights +1 and −1, i.e. … `Σ_{i∈I} aᵢ gᵢ = 
   product-multigrade again. **UNVERIFIED beyond the title — do not cite for content**; full text not
   obtained this session.
 - **Zsigmondy / Catalan–Mihăilescu** — primitive prime divisors of `aⁿ − bⁿ`, consecutive perfect
-  powers: no subtraction and no consecutive-power condition here.
+  powers: no subtraction, no consecutive-power condition here.
 - **Erdős–Selfridge** — "the product of consecutive integers is never a power"
   ([doi](https://doi.org/10.1215/ijm/1256050816)): we need *equal* products, not a perfect power, and
   the base set is not consecutive. Overlap is only the Sylvester prime argument.
-- **Exact cover / NP-completeness** — a complexity classification, not a barrier to existence for a
-  structured family.
+- **Exact cover / NP-completeness** — a complexity classification, not a barrier to existence.
 
 ## Searched and not found
 
 `multiplicative multigrade`; `equal products of powers` + theorem; `product of powers equal` +
-identity; `power products` + Friedman; `"1^5" "2^6" "4^3"`; arXiv full text for papers citing
-mathmagic/1200 or restating the problem; OEIS (three count-sequences); a zbMATH/MathSciNet item for
-the problem itself; Choudhry full text. Only Friedman's own pages and generic exponent-rules material
-surfaced. No scholarly treatment of the existence question located.
+identity; `"1^5" "2^6" "4^3"`; arXiv full text for papers citing mathmagic/1200; OEIS (three
+count-sequences); a zbMATH/MathSciNet item for the problem; Choudhry full text. Only Friedman's own
+pages and generic exponent-rules material surfaced — no scholarly treatment located.
