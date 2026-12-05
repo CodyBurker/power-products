@@ -58,6 +58,8 @@ def group_global(pairs):
         xs.sort()
         if len(xs) % 2:                     # one pair of difference d is left over: an
             i = (hash(d) * 0x9E3779B1 >> 7) % (len(xs) // 2 + 1) * 2   # even index, spread
+            if PROOF[0]:
+                i = len(xs) - 1                 # proof variant: the top pair
             left.append((xs.pop(i), d))
         for a, b in zip(xs[0::2], xs[1::2]):
             sq.append(sq_of_pairs(a, b, d))
@@ -65,11 +67,12 @@ def group_global(pairs):
 
 
 SINGLE = ['spread']
+PROOF = [False]   # proof variant: top singletons, top leftover pairs, isolated partners only
 ABSORB = ['pairs']   # 'pairs': all singletons paired + rough partner pairs; 'triple': odd ones by 3 cells
 
 
 def class_scheme(E, greedy=None, single=None):
-    single = single or SINGLE[0]
+    single = 'top' if PROOF[0] else (single or SINGLE[0])
     E = sorted(E)
     Es = set(E)
     top = E[-1]
@@ -179,6 +182,12 @@ def class_scheme(E, greedy=None, single=None):
         near = sorted(range(e1 - 4 * W + 1 - e1 % 2, e1 + 4 * W, 2), key=lambda o: abs(o - e1))
         o = next((o for o in near if isolated(o) and isolated(o + D) and o + D < M
                   and D != 210), None)
+        if o is None and PROOF[0]:          # proof variant: any isolated partner in the range
+            o = next((o for o in sorted(range(rlo + (rlo % 2 == 0), M - D, 2),
+                                        key=lambda o: abs(o - e1))
+                      if isolated(o) and isolated(o + D) and D != 210), None)
+            if o is None:
+                return None, f"proof variant: no isolated partner for {(e1, e2)} {st}"
         if o is None:
             st['even_fallback'] = st.get('even_fallback', 0) + 1
             st.setdefault('efb', []).append((e1, D))
