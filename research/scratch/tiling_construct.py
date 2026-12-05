@@ -166,8 +166,8 @@ def construct(n, reserve=32, timeout=60):
     core = set(s3[:reserve // 2])
     whole = {x for t in T if set(t) & core for x in t}   # whole column-1 tiles: reserve bases
     if KEEP3[0]:   # reserve = 3-smooth numbers only; the rest of their tiles go to the exponents
-        whole = set(s3[:reserve - 8])
-    K = (n - len(whole)) // 8
+        whole = set(s3[:reserve - 16])
+    K = (n - len(whole) - (8 if KEEP3[0] else 0)) // 8
     r = n - 8 * K
     extra_pool = [x for x in s3 if x not in whole][:16]
     keep = None
