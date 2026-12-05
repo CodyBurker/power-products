@@ -587,3 +587,10 @@ a pair still pending at the end contradicts the parity count. The square partiti
 combinatorics (Lemmas C, R, H) is now all Lean-verified. Still on paper: Lemma Z* (unimodular
 basis targets) and the counting lemmas, which are checked by scripts.
 * Lemma Z* added to `Complete.lean` (`basis_absorbs`, `basis_decomp`). The balance step's algebra is now Lean-verified; only its counting inequalities rest on scripts.
+
+## 2026-12-05 (early morning) — E1 scan complete
+
+- `e1_scan_robust` (fixed checkers) finished [60000, 1 200 000]: `DONE ... fails 11714`, every
+  failure ≤ 77169 (last `FAIL 77169 -9`); (E1) holds for every n in [77170, 1.2·10⁶]. The grid
+  check (4477 intervals) and tail check cover beyond. Log: `data/explicit/e1_scan_robust.log`.
+- Z scan at n ≈ 1.005·10⁶, last failure 70029. Class sweep (6000..) near 73000.

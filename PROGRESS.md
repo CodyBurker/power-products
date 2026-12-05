@@ -61,13 +61,14 @@ VERIFIED on every n tested from 1000 up (sweep log: `data/explicit/sweep_greedy.
 
 The proof for all n reduces to three lemmas (details and status in the blueprint):
 1. **(E″) square partition** — class scheme, proof variant; all steps explicit. (E1) partners:
-   exact per-n scan (robust to the parity swap) holds from n = 77170 (final slack 198); interval
+   exact per-n scan (robust to the parity swap) DONE on [60000, 1.2·10⁶]: holds for every n from
+   77170 (last failure 77169; final slack 198); interval
    check to A = 10¹²; analytic tail beyond. Lemma H and the |T| < 8 fallback are PROVEN (paper).
 2. **(Z) balance** — `clean_balance.assign_proof` (one-basis orientation BUG fixed 2026-12-05,
    see `research/scratch/AUDIT_checkers.md`); per-n checker `z_check.py` (fixed checkers: holds for every n
    from 70030 up to the scan front; last failure 70029); interval checker `grid_check.py`; `tail_check.py`.
 3. **(B) capacity** — exact to 10⁶, analytic beyond (independent audit: sound, C exact, Φ error 53/35).
-OPEN: let the scans finish to 1.2·10⁶ (fixed checkers; grid rerun: 4477 intervals, 0 fails); the
+OPEN: let the Z scan finish to 1.2·10⁶ (E1 scan done; grid rerun: 4477 intervals, 0 fails); the
 class sweep must reach n = 77169; independent re-check of Lemma P (Pd); then merge to master. Draft proof text:
 `research/proof_draft.md`.
 Then join to computation: n ≤ 1000 by certificates; the middle range by the explicit
