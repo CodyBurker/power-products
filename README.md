@@ -42,19 +42,28 @@ Known observations about the source material:
   never uses `11`, so it is not a solution to the stated problem — it is the trivial identity
   `12⁷ = 6⁷ · 2⁷` combined with `3¹⁰ = 9⁵`. The `n = 6` certificate in `PowerProducts.lean`
   (`1¹² · 2¹¹ · 3¹⁰ · 6⁴ = 9⁷ · 8⁵`) is a genuine solution.
-- The charter asks for a Mathlib-pinned `lakefile.toml`; `PowerProducts.lean` is deliberately
-  core-only, so Mathlib is optional at this stage.
+- `PowerProducts.lean` is deliberately core-only; Mathlib is pinned as a project dependency for
+  the library lemmas that will be built on top of it (factorization, valuations).
 
 ## Reproducing
 
+The repository is a Lake project pinned to **Lean 4.36.0** (`lean-toolchain`) and **Mathlib
+`v4.36.0`** (`lakefile.toml`, exact commit in `lake-manifest.json`). `PowerProducts.lean` is the
+library root and itself imports nothing beyond Lean core.
+
 ```bash
-# Lean
-elan install leanprover/lean4:stable    # 4.36.0 verified
-lean PowerProducts.lean
+# Lean toolchain (elan reads lean-toolchain)
+curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+source ~/.elan/env
+lake exe cache get        # prebuilt Mathlib (~7 GB in .lake/); never build Mathlib from source
+lake build
 
 # Python (needs sympy)
 python3 -m pip install sympy
 python3 certify_power_products.py
+
+# All pre-commit checks: spec checksum, build, placeholder scan, axiom audit, Python certifier
+scripts/check.sh
 ```
 
 ## Scope

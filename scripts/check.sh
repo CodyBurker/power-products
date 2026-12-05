@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Pre-commit checks required by CHARTER.md §5:
+#   1. the immutable specification still matches its recorded checksum,
+#   2. `lake build` succeeds,
+#   3. no proof placeholders or unsafe escapes in the verified library,
+#   4. every theorem in the verified library depends only on Lean's standard axioms,
+#   5. the (untrusted) Python certifier still runs.
+# Usage: scripts/check.sh            (from anywhere inside the repository)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+[ -f "$HOME/.elan/env" ] && source "$HOME/.elan/env"
+
+fail() { echo "FAIL: $*" >&2; exit 1; }
+
+echo "== spec checksum"
+grep ' PowerProducts.lean$' SHA256SUMS | sha256sum -c - || fail "PowerProducts.lean differs from SHA256SUMS"
+
+echo "== lake build"
+lake build
+
+# The verified library: the root file plus anything under PowerProducts/ (research/scratch is excluded).
+mapfile -t LIB < <(ls PowerProducts.lean; find PowerProducts -name '*.lean' 2>/dev/null | sort)
+
+echo "== placeholder scan"
+if grep -nE '\b(sorry|admit|native_decide)\b|^\s*axiom\b|implemented_by|@\[extern' "${LIB[@]}" \
+     | grep -vE '^\S+:[0-9]+:\s*(--|/-|-/)'; then
+  fail "prohibited construct found in the verified library"
+fi
+
+echo "== axiom audit"
+AUDIT="$(mktemp --suffix=.lean)"; trap 'rm -f "$AUDIT"' EXIT
+{
+  for f in "${LIB[@]}"; do
+    mod="${f%.lean}"; echo "import ${mod//\//.}"
+  done
+  # Fully qualified theorem names: namespace + `theorem` declarations (single-level namespaces).
+  for f in "${LIB[@]}"; do
+    awk '/^namespace /{ns=$2} /^end /{ns=""} /^(private )?theorem /{n=($1=="private")?$3:$2; if(ns!="") n=ns"."n; print "#print axioms " n}' "$f"
+  done
+} > "$AUDIT"
+OUT="$(lake env lean "$AUDIT")"
+echo "$OUT"
+BAD="$(echo "$OUT" | grep -oE '\[[^]]*\]' | tr -d '[],' | tr ' ' '\n' \
+       | grep -vE '^(propext|Classical\.choice|Quot\.sound)?$' || true)"
+[ -z "$BAD" ] || fail "non-standard axioms: $BAD"
+
+echo "== python certifier (untrusted)"
+timeout 300 python3 certify_power_products.py > /dev/null
+
+echo "ALL CHECKS PASSED"
