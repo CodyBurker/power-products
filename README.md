@@ -19,7 +19,7 @@ workflow, research phases, evidence vocabulary — are in **[CHARTER.md](CHARTER
 | `CHARTER.md` | The research charter. Authoritative operating instructions. |
 | `PowerProducts.lean` | Lean 4 specification (core only, no Mathlib) plus certificates for `n = 3, 4, 5, 6`. |
 | `certify_power_products.py` | Python discovery/certification tool: prime-exponent verification, backtracking search, Lean theorem emission. Untrusted by design. |
-| `SHA256SUMS` | Checksums of the three supplied files as received, before any modification. |
+| `SHA256SUMS` | Checksums of the three supplied files as received, before any modification (state at import commit `64a9506`; `CHARTER.md` has since been amended). |
 
 The supplied files are committed **unmodified**. Per the charter, the specification is immutable;
 any defect found in it must be documented and corrected separately, never silently edited.

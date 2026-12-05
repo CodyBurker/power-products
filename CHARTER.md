@@ -154,7 +154,29 @@ Use separate branches for major experimental directions when appropriate.
 
 Do not rewrite or squash meaningful research history. Do not delete unsuccessful experiments that contain useful information.
 
-Do not push to a remote repository or publish anything externally without explicit authorization.
+Standing authorization is granted for this project's own remote — `origin`,
+https://github.com/CodyBurker/power-products — and is expected to be used:
+
+- Commit early and often. Every meaningful increment goes to Git: verified lemmas, new
+  certificates, improved solvers, discovered counterexamples, abandoned approaches, corrected
+  misunderstandings. A research session's value is what survives it.
+- Push after each commit. Never leave verified work sitting only on a local machine. Work that
+  is not on the remote is work that a wiped disk, a dead process, or a lost session can erase.
+- Use branches freely for experimental directions, and push those branches too. Unfinished,
+  speculative, or currently-failing lines of attack belong on their own branch — not withheld
+  from the remote and not mixed into `main`. Branch names should say what the experiment is.
+- Proving something is finished is not a precondition for pushing. Progress notes, negative
+  results, and half-built scaffolding are all wanted history.
+
+Authorization is still required to:
+
+- Rewrite, force-push, or squash shared history on `main`; delete branches or the repository.
+- Publish anything outside this repository — papers, gists, mailing lists, blog posts, package
+  registries, or messages to third parties (including the original author of the problem).
+- Add collaborator access or change repository visibility.
+
+Code that is not yet trustworthy belongs in `research/scratch/` (see §3) or on an experiment
+branch. Pushing it is encouraged; presenting it as a verified result is what is forbidden.
 
 6. Phase 0: Validate the starting point
 
