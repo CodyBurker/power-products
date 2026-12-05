@@ -101,6 +101,53 @@ def base_cubes(N: int, target: int):
     return cubes
 
 
+def column1_cubes(N: int, exclude: set[int], timeout: float = 20):
+    """Multiplicative 3-cubes P ∪ zP inside column 1 (the 7-smooth numbers <= N, minus `exclude`),
+    max packing by CP-SAT. Corner order idx = i + 2j + 4l: (a, au, av, auv, za, zau, zav, zauv)."""
+    S = [x for x in smooth_upto(N) if x not in exclude]
+    Sset = set(S)
+    paras = [q for q in packing_candidates(S)]
+    cubes = set()
+    for (a, au, av, auv) in paras:
+        for b in S:
+            if b <= a or (b * au) % a or (b * av) % a or (b * auv) % a:
+                continue
+            zq = (b, b * au // a, b * av // a, b * auv // a)
+            pts = (a, au, av, auv) + zq
+            if len(set(pts)) == 8 and all(x in Sset for x in zq):
+                cubes.add(pts)
+    cubes = sorted(cubes)
+    if not cubes:
+        return []
+    m = cp_model.CpModel()
+    x = [m.NewBoolVar('') for _ in cubes]
+    use: dict[int, list] = {}
+    for v, c in zip(x, cubes):
+        for t in c:
+            use.setdefault(t, []).append(v)
+    for vs in use.values():
+        m.Add(sum(vs) <= 1)
+    m.Maximize(sum(x))
+    sv = cp_model.CpSolver()
+    sv.parameters.max_time_in_seconds = timeout
+    sv.parameters.num_workers = 4
+    st = sv.Solve(m)
+    if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return []
+    return [c for v, c in zip(x, cubes) if sv.Value(v)]
+
+
+def packing_candidates(R: list[int]):
+    """All parallelograms (a, au, av, auv), a*auv = au*av, in the sorted list R."""
+    prod: dict[int, list[tuple[int, int]]] = {}
+    for i, j in combinations(range(len(R)), 2):
+        prod.setdefault(R[i] * R[j], []).append((i, j))
+    for pairs in prod.values():
+        for (i, j), (k, l) in combinations(pairs, 2):
+            if len({i, j, k, l}) == 4:
+                yield (R[i], R[k], R[l], R[j])
+
+
 def exponent_cubes(S: set[int], want: int, window: int = 64):
     """Greedy: repeatedly take the smallest element e and look for an additive cube in S."""
     S = set(S)
@@ -202,10 +249,10 @@ def repair_smooth(bases: list[int], exps: list[int], timeout: float, workers: in
     return L, R
 
 
-def construct(n: int, reserve: int = 16, timeout: float = 60):
+def construct(n: int, reserve: int = 16, timeout: float = 60, col1: int = 0):
     """reserve: minimum number of small 7-smooth numbers kept out of the cubes. The leftover set
     is then (reserve numbers, used as bases) + (as many leftover exponents)."""
-    parts, k, x = construct_parts(n, reserve, timeout)
+    parts, k, x = construct_parts(n, reserve, timeout, col1)
     if parts is None:
         return None, k, x
     bc, ec, L, R = parts
@@ -217,13 +264,34 @@ def construct(n: int, reserve: int = 16, timeout: float = 60):
     return (sorted(L), sorted(R)), k, x
 
 
-def construct_parts(n: int, reserve: int = 16, timeout: float = 60):
+def construct_parts(n: int, reserve: int = 16, timeout: float = 60, col1: int = 0):
     """As `construct`, but keeps the structure: returns ((bc, ec, L_rep, R_rep), cubes, leftover)
     with base cube bc[t] paired with exponent cube ec[t] (corner index i + 2j + 4l) and (L_rep,
-    R_rep) the repaired leftover; or (None, cubes, leftover) on failure."""
+    R_rep) the repaired leftover; or (None, cubes, leftover) on failure.
+    col1 > 0: also pack 3-cubes inside column 1 (7-smooth numbers), keeping its `col1` smallest
+    3-smooth numbers out of them for the reserve."""
     N = 2 * n
+    c1 = []
+    K0 = max(0, (n - reserve) // 8)
+    if col1 and len(base_cubes(N, 8 * K0)) >= K0:
+        col1 = 0                                         # base side not short: not needed
+    if col1:
+        excl = set([x for x in smooth_upto(N) if x % 5 and x % 7][:col1])
+        c1 = column1_cubes(N, excl)
     K = max(0, (n - reserve) // 8)                     # target number of cube pairs
-    K = min(K, len(base_cubes(N, 8 * K)))              # fewer if the base side runs short
+    K = min(K, len(c1) + len(base_cubes(N, 8 * K)))    # fewer if the base side runs short
+    if col1:
+        # the reserve (smallest 3-smooth numbers, plus up to 12 spares for the parity fix) must
+        # stay out of the column-1 cubes; shrink c1 until it does
+        s3 = [x for x in smooth_upto(N) if x % 5 and x % 7]
+        while True:
+            r = n - 8 * K
+            avoid = set(s3[:r + 12])
+            c1f = [c for c in c1 if not avoid & set(c)]
+            if len(c1f) == len(c1):
+                break
+            c1 = c1f
+            K = min(max(0, (n - reserve) // 8), len(c1) + len(base_cubes(N, 8 * K)))
     # Reserve = r small smooth numbers used as bases in the repair (column 1: never in cubes).
     # Prefer 3-smooth (only primes 2, 3 to balance; a reserve with 7 and 14 but not 21 is
     # infeasible); if more are needed, use 7-smooth. Leftover exponents are nearly equal, so the
@@ -245,7 +313,7 @@ def construct_parts(n: int, reserve: int = 16, timeout: float = 60):
                     break
             if found:
                 break
-    bc = base_cubes(N, 8 * K)
+    bc = (c1 + base_cubes(N, 8 * K))[:K]
     if r > len(smooth3):
         return None, len(bc), 2 * r
     used = {x for cb in bc for x in cb}
@@ -270,6 +338,8 @@ def main() -> int:
     ap.add_argument("--step", type=int, default=1)
     ap.add_argument("--reserve", type=int, default=16)
     ap.add_argument("--timeout", type=float, default=60)
+    ap.add_argument("--col1", type=int, default=40,
+                    help="also use 3-cubes inside column 1, keeping its COL1 smallest 3-smooth numbers free")
     ap.add_argument("--out", default=None)
     ap.add_argument("--solutions-dir", default=None,
                     help="write each verified solution to DIR/n<NNNNN>.json.gz")
@@ -282,7 +352,7 @@ def main() -> int:
         if n in have:
             continue
         t0 = time.time()
-        sol, k, x = construct(n, args.reserve, args.timeout)
+        sol, k, x = construct(n, args.reserve, args.timeout, args.col1)
         dt = time.time() - t0
         if sol is None:
             print(f"n={n}: repair FAILED (cubes={k}, leftover={x}) {dt:.1f}s", flush=True)

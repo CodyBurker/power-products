@@ -186,3 +186,17 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   n = 86 (no solution yet; claimed by another agent on `exp/n86-diagnosis`). After new solutions
   land, rerun `scripts/stored_lean.py` and `scripts/check.sh`.
 - `scripts/retry_failed.sh` retries unsolved n with other reserves (176, 206, 207 solved so far).
+
+## 2026-12-05 — Column-1 3-cubes close the small-n shortage
+
+- For n ≲ 1800 the column-pair base cubes run short and the CP-SAT repair had to handle
+  150–190 numbers (failures from n ≈ 260 on). New option `--col1 C` (default 40) of
+  `scripts/cube_construct.py`: when the base side is short, also pack multiplicative 3-cubes
+  P ∪ zP inside column 1 (the 7-smooth numbers ≤ N), keeping the C smallest 3-smooth numbers
+  (and the reserve) out of them.
+- Effect: n = 262–264 leftover 190 → 60 (all solved, ~21 s); n = 300: 56; n = 600, 1000, 1600,
+  2000: leftover 32 (the fixed reserve). n = 1600 previously failed. Not used when the base
+  side is not short (enumeration explodes for large N: 677k candidate cubes at N = 4000).
+- `cube_lean.py` (structured certificates) still calls `construct_parts` with col1 = 0, since
+  its `cube_params` assumes two-column cubes; stored solutions are certified by
+  `stored_lean.py`, which needs no structure.
