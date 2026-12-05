@@ -47,8 +47,8 @@ Sweep 8000..60000 step 53: `research/scratch/m2/sweep_8k_60k.log`.
 
 ## G1 findings so far (2026-12-05)
 
-**Construction (Python):** sweep 8000..60000 step 53: failures only below n = 18706 (43 of the
-first ~190 sampled n in 8000–18706; none from 18759 up to where the sweep had reached, 32698).
+**Construction (Python):** sweep 8000..60000 step 53 (982 values): 939 OK, 43 failures, all at
+n ≤ 18706; every sampled n from 18759 to 59963 passes the independent check.
 Failure kinds below 19000: no free rough cell near A for a singleton, a partner pair not fitting
 in I, and too few (e1,e2) gadgets for the absorber (`W too large`).
 
@@ -73,6 +73,15 @@ worst-case guarantees are weak:
   a general M2 lemma with exact per-n accounting, for 10⁴ ≲ n ≲ 2.5·10⁵. Estimated ≈ 1–2 s
   kernel time and ≈ 2 KB per n, i.e. 3–6 CPU-days and ≈ 500 MB. Heavy;
 - (c) full certificates for n ≲ 10⁴ (≈ 8 CPU-h, needs compaction).
+
+Estimate of (a) with the crude bounds (|S| ≤ 3Ψ(A) + 102, 15 partner candidates per 210, 2 kills per
+used cell): A = 2·10⁵ fails (supply 11857 vs demand 21024), A = 5·10⁵ holds (29643 vs 26496).
+Other conditions (rows, Z) are not yet included.
+
+**Gate G1 decision needed (owner):** the construction reaches n ≈ 1.9·10⁴, but the provable
+(interval-checkable) threshold is ≈ 2.5·10⁵ in n. Closing 10⁴–2.5·10⁵ costs either light per-n
+certificates (b, days of CPU) or research on sharper worst-case lemmas (leftover bound, kill
+count) of uncertain yield.
 
 (b) is the expensive part, and it shrinks only if the worst-case bounds of (a) get sharper
 (leftover bound, kill count). That is the research question for the next step.

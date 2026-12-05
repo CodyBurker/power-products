@@ -883,3 +883,8 @@ basis targets) and the counting lemmas, which are checked by scripts.
   difference too large for the top interval are sent back to the singleton matching. Construction
   now verified at n = 8000, 10000, 14000..28000, 40000, 100000 (and 32000..120000 step 4000).
   Below 8000 it fails (no free rough cell near the top). Sweep 8000..60000 step 53 started.
+- M2 sweep 8000..60000 step 53 done: 939/982 OK; all 43 failures at n ≤ 18706, every sampled n
+  in 18759..59963 OK. Provability analysis (`research/threshold_plan.md`, "G1 findings"): the
+  difference matching has no useful worst-case bound; the provable variant (rough partner pairs)
+  needs A ≳ 5·10⁵ with crude bounds. Gate G1 reached: decision on (b) per-n light certificates vs
+  sharper worst-case lemmas.
