@@ -107,6 +107,6 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   factorisation and no global balance condition remain. Additive cubes are easy (any 8
   consecutive AP terms). The open part is covering the base side with multiplicative cubes with
   exact counts.
-- **Lean status.** Identity not yet formalised (target statement in the file).
+- **Lean status.** PROVEN: `cube_balanced`, `prodPow_flatMap_balanced` in `PowerProducts/Cube.lean` (sub-agent, branch `lean/cube-gadget`, merged).
 - **Next.** (1) Lean proof of `cube_balanced`. (2) Computational search for cube coverings of
   1..2n (exact cover), to test the covering conjecture and look for a uniform pattern.

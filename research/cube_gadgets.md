@@ -1,7 +1,7 @@
 # Cube gadgets: a general balanced building block
 
-_2026-12-05. Status: the identity is a short algebraic argument (below), checked numerically on
-2000 random instances; Lean proof pending. The covering conjecture at the end is CONJECTURED._
+_2026-12-05. Status: the identity is **PROVEN in Lean** (`PowerProducts/Cube.lean`, `cube_balanced`,
+axioms: propext only). The covering conjecture at the end is CONJECTURED._
 
 ## The identity
 
