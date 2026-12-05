@@ -55,15 +55,27 @@ What is known about covers (RESEARCH_LOG, "how far do column-pure cube covers re
 - rows = 7-smooth numbers, columns = 7-rough parts: upper bound 0.500 N (N = 3000),
   0.537 N (N = 12000) — enough room for large N.
 
-Recommended next steps, in order (details: "Proof blueprint" in `research/cube_gadgets.md`):
-1. Make the cube construction uniform: fixed packing table for small column types + block rule
-   for large ones; check whether the exponent-side leftover stays bounded as n grows.
-2. Close the gap n = 41..1999 computationally (better column pairing, or P = 5/7 mix, or a
-   larger repair), so the computational range is contiguous.
-3. End-to-end Lean certificate for one large n via cube gadgets (tests the proof pipeline:
-   `Solution.ofPerm` + `prodPow_flatMap_balanced` + `cube_balanced`).
+Status (2026-12-05, evening): **PROVEN for 3 ≤ n ≤ 400** (`solution_of_le_400`). Large-n
+certificates are cheap (structured: `scripts/cube_lean.py`, 2–8 s kernel time up to n = 10000;
+direct: `scripts/stored_lean.py`, ~0.1 s per n up to 400). A contiguous sweep 401..1000 is
+running and auto-pushing (`data/cube_solutions/`); the sampled sweep covers n = 450..3400
+(step 50), all solved since `--col1` (3-cubes inside column 1) was added.
 
-### Claimed: n = 86 diagnosis — branch `exp/n86-diagnosis`
+Recommended next steps, in order:
+1. **Extend the proven range.** Restart `scripts/sweep_and_push.sh "$(seq 401 1000)"` if
+   it stopped (it skips saved n), run `scripts/retry_failed.sh` on any gaps, then
+   `scripts/stored_lean.py --max M` + `scripts/check.sh`. Watch build time: if it grows past
+   a few minutes, put n > 400 in a separate non-default `lean_lib`.
+2. **Uniform proof (the real goal).** See `research/cube_gadgets.md`, sections "Uniform proof
+   architecture" and "Two observations". Known pieces: asymptotic base capacity ≈ 0.57 > 0.5
+   (if loss(X) stays bounded); translation-invariant exceptional gadgets for r = 1, 4..12
+   (RESEARCH_LOG "Translation-invariant exceptional gadgets"); congruence invariants of
+   additive cubes (|S| ≡ 0 mod 8, #odd ≡ 0 mod 4, ΣS ≡ 0 mod 4). The open core is an
+   explicit, provable rule for the exponent side; a first attempt at exact covers failed
+   (`research/failed_approaches.md`).
+3. Prove a bounded-loss packing lemma for 7-smooth sets R_X (makes the capacity limit rigorous).
+
+### n = 86 — RESOLVED on `exp/n86-diagnosis` (H1 model solution; certified in `solution_of_le_400`)
 
 Claimed by an independent agent (not the sweep runner). `n = 86` is the only value in 41..225
 with no stored solution, and unlike the other failures in `data/cube_sweep.csv` (176, 206, 207,
