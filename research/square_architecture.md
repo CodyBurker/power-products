@@ -144,7 +144,9 @@ the min of its T0 tile and an exponent above A/6. Forcing a dense even class the
   with a rare direction never receiving a large coefficient (rule 4). (ii) is the F2 swap fix:
   a swap of a gadget with p − q odd adds dv + du mod 2; it needs those vectors to span F2⁴ (true
   for the tiles {1,2,3,6}, {4,5,8,10}, {7,9,14,18}, … in many columns — a finite check).
-* **(E″) Square partition lemma — OPEN (the main gap).** For n ≥ n₀, E can be partitioned into
+* **(E″) Square partition lemma — OPEN, now reduced to counting** (see "Class scheme" below; the
+  rest of this bullet is the older route).
+  **(E″, old route)** For n ≥ n₀, E can be partitioned into
   additive squares of span ≤ P₀ (P₀ absolute). Evidence: the greedy never failed in the sweep.
   Route to a proof: (E1) even exponents have gaps ≤ 4096 (above); (E2) pair consecutive evens
   (e, e + D) and give each an odd 7-rough partner pair (o, o + D) with o − e < 210 (CRT); (E3) the
@@ -161,3 +163,64 @@ the min of its T0 tile and an exponent above A/6. Forcing a dense even class the
 * **Range.** A proof valid for n ≥ n₀ must be joined to verified computation for n < n₀. Running the
   full construction costs ≈ n/2·10⁴ s per n, so n₀ must be ≲ 3·10⁴ for a direct sweep — or only the
   lemma hypotheses (partition success, completeness, parity) are checked per n, by fast code.
+
+## Class scheme: a provable route to (E″) (2026-12-05, `research/scratch/class_scheme.py`)
+
+Supersedes the row scheme (`row_scheme.py`) as the proof template: no run-parity bookkeeping,
+no search, every step is an explicit rule. `PAIRING = 'class'` in `explicit_construct.py`.
+
+**Structure used.** Below the top interval I = [M, N'] (everything above the largest base is an
+exponent), E splits into *classes* by 7-smooth part s: E_s = s·K_s with
+K_s = {k 7-rough : A/max(tile(s)) < k ≤ A/s} (an interval of 7-rough numbers; finitely many core /
+parity-swap modifications). Class s = 1 is the rough class R (every 7-rough number in (A/6, M)).
+
+**Steps.**
+1. Each class s ≥ 2: consecutive pairing in sorted order; an odd class leaves one singleton (any
+   even index may be chosen — positions are spread to keep singletons sparse). All class pairs
+   are grouped **globally by difference** (two pairs of equal difference = a square); at most one
+   pair per difference is left and is split into two singletons.
+2. If #even singletons is odd, the bottom of I (M, or M and M+1) joins the singletons
+   (#even(E) is even, so the parity defect sits in I).
+3. Odd singleton y: absorber square {y, a, b, c} of unused rough numbers (any of the three shapes
+   y + c = a + b, y + a = b + c, y + b = a + c). Even singletons: paired consecutively (never at
+   distance 210), each pair (e, e+D) gets a rough partner pair (o, o+D). Cells are chosen
+   **isolated** (both row neighbours o ± 210 still unused, or o at a row end).
+4. Rough rows (mod 210) minus the used cells: consecutive pairing per row. Because holes are
+   isolated, the differences are 210 and 420 only; group globally by difference. Leftovers: ≤ 2
+   pairs and the top cell of each odd row (≤ 48) → the set T.
+5. T is absorbed by I: T elements paired T[i] ↔ T[i + |T|/2] (differences ≥ 7), each pair
+   (y, y+D) gets a partner pair (t, t+D) in I, holes pairwise ≥ 7 apart; I minus the holes is cut
+   by **Lemma H**.
+
+**Lemma H (interval with sparse holes) — PROVEN (elementary), construction implemented and
+checked on 20000 random instances (`research/scratch/holes_lemma.py`).** If holes H ⊂ [lo+3, hi−3]
+are pairwise ≥ 7 apart, |[lo,hi] \ H| ≡ 0 (mod 4) and #odd([lo,hi] \ H) is even, then [lo,hi] \ H is a
+union of additive squares. Walk left to right with the carry c = (unused elements below the hole)
+mod 4: c = 0 nothing; c = 2 square {h−2, h−1, h+1, h+2}; c = 1 straddle pair (h−1, h+1);
+c = 3 square {h−3, h−2, h+2, h+3} + straddle pair (h−1, h+1); the rest are blocks of 4
+consecutive integers. Straddle pairs all have difference 2, so they pair up into squares; their
+number s is even because every block / local square has exactly 2 odd elements and a straddle
+pair has 2 or 0, giving #odd = (|I\H| − 2s)/2 + 2e, i.e. s ≡ |I\H|/2 − #odd ≡ 0 (mod 2).
+(Single holes cannot be handled locally when c is odd — #odd of the gadget is then odd — which is
+why the straddle pairs are needed; an even-distance pair of holes alone in an interval of length
+≡ 2 mod 4 is impossible by the #odd invariant, so T must be absorbed as a whole.)
+
+**Evidence (COMPUTATIONALLY VERIFIED, exact check of the final product identity):** n = 6000,
+6126, 7000, 10⁴, 2·10⁴, 5·10⁴ and the sweeps `data/explicit/sweep_class_{a,b,c}.log`
+(6000..12000 step 7, 12001..10⁵ step 997, 1000..6000). Below n ≈ 6000 it fails because |I| is too
+small for T (|I| ≈ 0.045 N); that range is covered by the greedy sweep and the certificates.
+
+**What remains to prove (all quantitative, no structural gap):**
+* (A) *absorber existence by counting.* For y odd and X = 210 m, the ordered pairs (a, b) in
+  (y, y + X]² with a, b, a + b − y 7-rough number m²·N(y mod 210), with
+  N(ρ) = ∏_{p∈{3,5,7}} N_p(ρ), N_p = (p−1)(p−2) if p | ρ else (p−1)² − (p−2); N ≥ 2·12·30 = 720.
+  Each bad cell (used, or row neighbour of a used cell) kills ≲ 3·(48/210)·X pairs, so an isolated
+  absorber exists in the window once m > ≈ 0.2·(#bad cells in [y, y + 2X]). Even partners:
+  #{rough r : r + D rough} ≥ 1·1·3·5 = 15 per period. Needs a bound on the **local density of
+  singletons** (positions are ours to choose in step 1; total #singletons ≤ #classes + 2·#distinct
+  class differences = O(log⁴ N), measured 260–600 for n ≤ 5·10⁴).
+* (T) |I| ≥ max D + 7·(#holes) + 6 with #holes ≤ 2·(48 + 2 + 1): true once N ≳ 2·10⁴ (|I| ≈ 0.045 N);
+  measured: works from n ≈ 6000.
+* (B) capacity and (Z) balance hypotheses, as before. Note the balance step coped with
+  max span up to 5.6·10⁴ (n = 5·10⁴): large spans are harmless when they go to popular
+  directions (completeness only needs each coefficient ≤ 1 + the sum of the smaller ones).

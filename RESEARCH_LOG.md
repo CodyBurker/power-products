@@ -407,3 +407,31 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   patterns: periodic in the dense part; top absorption: interval with ≤ 2|T| holes). This is
   the proof template for (E″); the greedy remains the practical default (it also works at
   n < 5000).
+
+## 2026-12-05 (night, cont.) — Class scheme + Lemma H: (E″) reduced to counting
+
+- **F2 check of the row-scheme absorbers** (`research/scratch/absorber_check.py`): odd-absorber
+  failure systems have bad affine spaces of dimension 0–1 (≤ 420 states, from mod-4 / mod-12
+  coset obstructions), so no odd absorber is robust for *every* row-parity state; even-partner
+  bad spaces have dimension 4–41 in 33444 of 44100 cases; pure-rough flip-4 moves through a given
+  row are never robust. Conclusion: the run-parity bookkeeping is the wrong thing to prove.
+- **Insight:** the run-parity rule is unnecessary. If absorber cells are *isolated* (row
+  neighbours unused) a hole only creates crossing pairs of difference 420; equal-difference pairs
+  group globally; ≤ 1 leftover pair per difference goes to the top set T as a *pair* (small D).
+- **Class scheme** (`research/scratch/class_scheme.py`, `PAIRING = 'class'`): E below the top
+  interval is ⊔_s s·(interval of 7-rough numbers). Classes paired consecutively, pairs grouped
+  globally by difference, singletons absorbed (odd: 3 isolated rough cells; even: paired, rough
+  partner pair), rough rows paired (differences 210/420), T absorbed in I. No search anywhere.
+- **Lemma H (PROVEN, elementary; `research/scratch/holes_lemma.py`, 20000 random checks):** an
+  interval minus holes pairwise ≥ 7 apart splits into squares iff the counts are consistent
+  (≡ 0 mod 4, #odd even): carry gadgets c ∈ {0,2} local, c ∈ {1,3} produce difference-2 straddle
+  pairs whose number is even by an #odd count. Side finding: a single even-distance hole pair in
+  an interval is impossible (#odd invariant) — explains why the greedy got stuck in such tests.
+- **Results (COMPUTATIONALLY VERIFIED):** n = 6000, 7000, 10⁴, 2·10⁴, 5·10⁴ and sweeps running
+  (`data/explicit/sweep_class_{a,b,c}.log`). Below ≈ 6000 the top interval is too small for T.
+  Balance coped with spans up to 5.6·10⁴.
+- **Remaining for (E″):** quantitative only — absorber existence by counting (N(ρ) ≥ 720 valid
+  residue pairs per 210², each bad cell kills ≲ 0.69 X pairs) given a local-density bound on
+  singletons, and |I| ≥ ≈ 400 + 7·#holes.
+- Greedy sweep (`sweep_greedy.log`) stopped at n = 56053 (all OK) to free a core for the class
+  sweeps.

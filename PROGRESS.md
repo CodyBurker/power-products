@@ -53,9 +53,15 @@ fixed cores per n mod 4, greedy local exponent squares, a balance rule) and is C
 VERIFIED on every n tested from 1000 up (sweep log: `data/explicit/sweep_greedy.log`).
 
 The proof for all n reduces to three lemmas (details and status in the blueprint):
-1. **(E″) square partition** of the exponent set E into additive squares of bounded span —
-   OPEN, the main gap. Spans observed ≤ 1120 up to n = 2·10⁵; the long squares are forced by
-   the sparse even exponents in (A/6, A/3) (gap ≤ 4096, provable). Sub-steps (E1)–(E3) listed.
+1. **(E″) square partition** of the exponent set E into additive squares — OPEN, but now
+   reduced to quantitative counting by the **class scheme** (`research/scratch/class_scheme.py`,
+   blueprint section "Class scheme"): classes of E are dilated intervals of 7-rough numbers;
+   class pairs grouped globally; singletons absorbed by isolated rough cells; rough rows then
+   pair with differences 210/420 only; leftovers absorbed by the top interval via **Lemma H
+   (PROVEN, elementary)**. Remaining: (A) absorber counting with a local-density bound on the
+   singletons, (T) |I| large enough. Works (exact check) from n ≈ 6000 up; sweeps in
+   `data/explicit/sweep_class_*.log`. Next: write the counting proof of (A) with explicit
+   constants, and a fast per-n checker of the hypotheses for the middle range.
 2. **(Z) balance** — PROVEN on paper given completeness + parity + size hypotheses (the
    complete-multiset lemma); the hypotheses follow from (E″) with bounded span plus enough
    (1,2)-squares from the top interval. Worth formalising in Lean (pure combinatorics).
