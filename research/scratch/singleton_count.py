@@ -221,22 +221,28 @@ def e1_check(n, A, slack_S=8, slack_kill=24):
     return worst > 0, worst, len(sing), Dmax
 
 
-def t0_gap_bound(A):
-    """Upper bound for the distance D of any singleton pair, robust to the parity-swap
-    perturbation.  The T0-mins s in (A/6, A] are size-1 classes {s}, hence singletons (the swap
-    can delete at most one of them: a gadget (T0 tile, k = 1) has max cell 6s ~ A, s ~ A/6).
-    Consecutive same-parity singletons are at most g apart, g = the largest gap between
-    consecutive same-parity T0-mins in (A/6, A] after deleting the lowest one (plus the distance
-    from the largest to A + 3); a pair may skip one element (D != 210 rule), so D <= 2g."""
+def t0_gap_bound(A, A_hi=None):
+    """Upper bound for the distance D of any singleton pair, robust to the parity swap.
+    Facts: (i) every element of E below M lies in (A/6, A] (min tile / max tile >= 1/6 for every
+    tile, data/tilings/hybrid_S1000.json and T0); (ii) a T0-min s (4^a 9^b 5^c 7^d > S0) in
+    (A/5, A] is the size-1 class {s} (k in (A/6s, A/s], so k = 1 only), hence a singleton;
+    the parity swap can delete at most one of them (the new gadget may contain one T0-min as a
+    cell; the removed gadget never adds an element to such a class).  Let g = the largest
+    distance between same-parity points of {floor(A/6)} + {T0-mins in (A/5, A]} + {A + 3} after
+    deleting any one T0-min (= max of two consecutive gaps).  Every same-parity singleton has its
+    successor within g, and a pair skips at most one element (D != 210 rule), so D <= 2 g.
+    With A_hi: a bound valid for every A in [A, A_hi] (T0-mins in (A_hi/5, A], ends A/6 and
+    A_hi + 3)."""
     from hybrid_tiling import t0_mins
-    xs = [x for x in t0_mins(A) if A / 6 < x <= A and x > S0_]
+    A_lo, A_hi = A, A_hi or A
+    xs = [x for x in t0_mins(A_lo) if A_hi / 5 < x <= A_lo and x > S0_]
     g = 0
     for par in (0, 1):
-        ys = sorted(x for x in xs if x % 2 == par)[1:]
-        if not ys:
+        ys = sorted(x for x in xs if x % 2 == par)
+        if len(ys) < 2:
             return None
-        ys = [A // 6] + ys + [A + 3]
-        g = max(g, max(b - a for a, b in zip(ys, ys[1:])))
+        ys = [A_lo // 6] + ys + [A_hi + 3]
+        g = max(g, max(ys[i + 1] - ys[i - 1] for i in range(1, len(ys) - 1)))
     return 2 * g
 
 
@@ -247,7 +253,7 @@ def e1_check_robust(n, A, slack_S=121, slack_kill=24):
     """(E1) with the perturbation slack of the parity swap: |S| <= |S_ideal| + slack_S and every
     pair distance <= max(D_ideal, t0_gap_bound(A)).  Returns (ok, margin)."""
     ok, m, S, Dmax = e1_check(n, A, slack_S, slack_kill)
-    Db = max(Dmax, t0_gap_bound(A) or 10 ** 12)
+    Db = t0_gap_bound(A) or 10 ** 12
     M, alpha = A + 1, A // 6 + 1
     npairs = (S + slack_S + 3) // 2 + 1
     margin = 15 * ((M - alpha - Db) // 210) - 12 * npairs - slack_kill
