@@ -231,3 +231,24 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   retries; n = 86 from the H1 CP-SAT model, found by the agent on `exp/n86-diagnosis`, copied to
   `data/other_solutions/`). `scripts/stored_lean.py --max 400` + `lake build`: 359 certificates
   in ~40 s; `scripts/check.sh` passes; axioms: propext, Classical.choice, Quot.sound.
+
+## 2026-12-05 — A uniform base side: greedy infinite tiling of the 7-smooth numbers
+
+- **Rule** (`research/scratch/greedy_tiling.py`). Go through the 7-smooth numbers in increasing
+  order; the smallest uncovered s gets the multiplicative parallelogram {s, b, c, bc/s} of
+  uncovered 7-smooth numbers with the smallest maximum. This defines ONE tiling 𝒯 of all 7-smooth
+  numbers (the choice for s only looks at numbers ≤ 50 s), independent of N.
+- **Computed (to 10⁶):** the greedy never gets stuck; the only block with ratio > 4 is
+  {1, 2, 3, 6}; the median ratio max/min is 1.07.
+- **Base rule.** For a bound A, cell s·k (k 7-rough) is a base iff max(tile(s))·k ≤ A. Then every
+  column holds whole tiles, so every base is in a parallelogram gadget. Every row s has a single
+  interval of exponents k ∈ (A/max(tile(s)), A/s], and all such cells lie in (A/ratio, A].
+- **Capacity (exact count, single-column gadgets):** 0.5280 N (N = 1000), 0.5320 (2000), 0.5300
+  (4000), 0.5340 (8000), 0.5323 (16000), 0.5319 (32000 .. 10⁶). Asymptotic constant
+  c = 2.048 → 0.5319. So **an explicit, solver-free base rule has margin ≥ 0.028 N for every
+  sampled N ≥ 1000** (not yet proven for all N; needs the tiling for all smooth numbers).
+- Remaining for a uniform construction: (i) cubes from tiles (pair columns sharing a tile, or
+  two same-shape tiles in one column), or single-column gadgets with the global ℤ⁴ balance;
+  (ii) the exponent side = (A, N] ∪ row intervals, see "Refined architecture" in
+  `research/cube_gadgets.md`; (iii) an explicit description of 𝒯 provable in Lean (e.g. a
+  lattice tiling of ℤ⁴ with boundary layers), since a greedy is not provable for all N.
