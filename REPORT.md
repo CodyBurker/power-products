@@ -201,5 +201,8 @@ results_phase1.json  results_sec3b.json  results_sec4.json
 
 `python3 code/phase1_capacity.py && python3 code/sec3b_crossover.py && python3 code/sec4_construction_A.py`
 (runs in ~20 s total; stdlib only). Phase-1 outputs are the commit `c5d7903` contents, unchanged.
+A handful of numbers appear only in this report (the exact crossover `n`, the ratio table, `min A/N`
+for `n ≥ 5501`); they are evaluations of the same formulas and were computed after the phase-1
+commit. None of the phase-1 numbers was changed.
 Nothing was pushed anywhere — the repository is local and has two commits (phase 1 predictions, then
 this report).
