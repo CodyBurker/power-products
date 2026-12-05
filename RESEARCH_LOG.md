@@ -153,7 +153,15 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
 - **Fix under test.** Replace the bail-out with a fall-through to an empty reserve, letting
   `repair()` (general CP-SAT, primes as balance equations) handle the entire 124-number leftover;
   budget 900 s, versus the 60 s that produced the recorded "failure".
-- **Status.** Running. No solution for n = 86 is claimed yet, and none is stored.
+- **Result of the fix: still fails, but for a different and now honest reason.**
+  `n=86: repair FAILED (cubes=3, leftover=124) 900.3s`. Removing the guard is necessary but not
+  sufficient: the general repair model on 124 numbers does not return an assignment within 900 s.
+  That is UNKNOWN, not INFEASIBLE — CP-SAT timed out, it did not prove infeasibility.
+- **Status.** No verified solution for n = 86 is stored, from this construction or any other. The
+  claim that n = 86 is *hard* remains unsupported: what is established is that (a) the recorded
+  0.0 s failure was a guard, and (b) this construction with an empty reserve does not close the
+  leftover within 15 minutes. An independent attempt to decide solvability at n = 86 by another
+  route is in progress; results will be appended here.
 
 ## 2026-12-05 — Cube construction works for large n (n = 2000..3400 sampled)
 
