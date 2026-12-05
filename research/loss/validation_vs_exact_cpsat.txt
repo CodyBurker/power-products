@@ -1,0 +1,9 @@
+     X   |S|  exact  greedy  loss_exact  loss_greedy
+    10    10      8       8           2            2
+    30    22     20      16           2            6
+   100    46     44      44           2            2
+   168    61     60      56           1            5
+   300    82     80      80           2            2
+   600   113    112     112           1            1
+
+over 17 prefixes: greedy shortfall vs exact max = mean 1.88, max 4
