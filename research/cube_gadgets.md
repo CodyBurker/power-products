@@ -173,3 +173,43 @@ Three exact tools for the exponent side:
 What is missing for a proof: a packing table with stable loss sets λ(X), explicit end-of-row
 bookkeeping, and the count n₀ from which all inequalities hold. If n₀ comes out near 10⁵, per-n
 certificates below n₀ are too expensive (see the "two observations" section).
+
+## Exponent side by equal-difference 4-APs (2026-12-05; analysis + computation, not PROVEN)
+
+**Observation (immediate from the cube identity).** An additive 3-cube is F ∪ (F + r) for an
+additive square F = {x, x+p, x+q, x+p+q}. A 4-term AP {x, x+d, x+2d, x+3d} is a square
+(p = d, q = 2d). Hence **any two disjoint 4-APs with the same difference d form an additive
+cube**: x + {0, d} + {0, 2d} + {0, y − x}, wherever they sit. `cube_balanced` already covers this
+(it allows any a, b, c), so no new Lean is needed.
+
+This reduces the exponent side from "cut E into 3-cubes" (8 elements, 3 free parameters per
+cube, all inside E) to "cut E into 4-APs, then fix the parity of each difference". 4-APs are much
+easier to find, and the pairing is global (the two APs need not be close).
+
+**Structure of E under the tiling base rule.** Write s(x) for the 7-smooth part of x and M(s) for
+the maximum of the tile of s. Then E = {x ≤ N : x > A·s(x)/M(s(x))} (minus the reserve and the
+cells of unpaired tiles). E is upward closed inside each smooth class: if x ∈ E and y > x has
+s(y) = s(x), then y ∈ E. In particular x + j·210·s(x)·t ∈ E for x ∈ E, as long as it is ≤ N.
+E is sparse below A/6 (only rough numbers with M/s large), dense in (A/2, A] and full on (A, N].
+
+**Greedy used** (`exponent_cubes_ap` in `research/scratch/tiling_construct.py`):
+1. *Hard elements first, in pairs.* The 7-smooth exponents (isolated: cells of unpaired tiles or
+   cut cubes) and the top 64 numbers. Take two of them, x and y, and use the smallest d such that
+   both APs x + {0..3}d and y + {0..3}d lie in E. They are paired by construction.
+2. *Everything else, ascending.* Take a 4-AP through the current element (in any of the 4
+   positions, so earlier leftovers are picked up) with d ≤ 512. Prefer a d whose AP count is odd
+   so far (this completes a pair), then the smallest d.
+3. Pair the APs of each difference into cubes.
+
+**Measured** (pure E from the rule, A = 0.951 N; `research/scratch/exponent_structure.py`):
+ascending greedy without parity preference leaves 412 elements at N = 30000 (4 singles, but 102
+differences with an odd count). With the parity preference it leaves 12 at both N = 10000 and
+N = 30000. Inside the full construction at n = 12500 the old greedy was 5 cubes short; the new
+one gets all 1559 cubes, leaves 28 elements, and the reserve repair succeeds.
+
+**Why this matters for a uniform proof.** Parity is a finite, global bookkeeping problem (one
+bit per difference), and 4-APs live inside each smooth class: s·k, s·(k + 210t), … are all in E
+once the first one is. A provable version could (a) cut each class E_s into 4-APs of difference
+210·s·t (residue classes mod 210), (b) move the O(1) boundary elements of each class with
+cross-class APs of small difference, and (c) fix parities with a bounded gadget. Step (b) is
+where a density argument is needed; it is the open part.
