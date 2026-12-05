@@ -1,0 +1,54 @@
+
+== random D in [2,0.21A], first-fit, neighbours: 500 steps, 0 failures
+   max(nkilled-12i)        = 0
+   max(nkilled-2|B|)       = 0
+   steps nkilled>12i       = 0
+   steps nkilled>2|B|      = 0
+   max kills per blocked cell = 2
+   max ndouble             = 852
+   max sum_per_b           = 3554
+   last: i=499 |B|=2495 nC=22574 killed=1974 double=143 12i=5988  kills/12i=0.330
+
+== D=2 constant, first-fit, neighbours: 500 steps, 0 failures
+   max(nkilled-12i)        = 0
+   max(nkilled-2|B|)       = 0
+   steps nkilled>12i       = 0
+   steps nkilled>2|B|      = 0
+   max kills per blocked cell = 1
+   max ndouble             = 998
+   max sum_per_b           = 1996
+   last: i=499 |B|=2026 nC=11906 killed=998 double=998 12i=5988  kills/12i=0.167
+
+== D=210 constant (excluded by construction): 60 steps, 0 failures
+   max(nkilled-12i)        = 0
+   max(nkilled-2|B|)       = 0
+   steps nkilled>12i       = 0
+   steps nkilled>2|B|      = 0
+   max kills per blocked cell = 2
+   max ndouble             = 129
+   max sum_per_b           = 306
+   last: i=59 |B|=225 nC=38048 killed=177 double=129 12i=708  kills/12i=0.250
+
+== random D, first-fit, USED-ONLY blocking: 500 steps, 0 failures
+   max(nkilled-12i)        = 0
+   max(nkilled-2|B|)       = 0
+   steps nkilled>12i       = 0
+   steps nkilled>2|B|      = 0
+   max kills per blocked cell = 2
+   max ndouble             = 310
+   max sum_per_b           = 1400
+   last: i=499 |B|=998 nC=22574 killed=805 double=22 12i=5988  kills/12i=0.134
+
+== random D, random-fit, neighbours: 500 steps, 0 failures
+   max(nkilled-12i)        = 0
+   max(nkilled-2|B|)       = 0
+   steps nkilled>12i       = 0
+   steps nkilled>2|B|      = 0
+   max kills per blocked cell = 2
+   max ndouble             = 481
+   max sum_per_b           = 4856
+   last: i=499 |B|=2965 nC=22574 killed=3508 double=153 12i=5988  kills/12i=0.586
+A=200000 D=2: periods=793 15*periods=11895 i_max(12i<15p)=991
+A=200000 D=6: periods=793 15*periods=11895 i_max(12i<15p)=991
+A=200000 D=14: periods=793 15*periods=11895 i_max(12i<15p)=991
+A=200000 D=210: periods=792 15*periods=11880 i_max(12i<15p)=990
