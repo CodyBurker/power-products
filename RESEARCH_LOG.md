@@ -162,6 +162,15 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   0.0 s failure was a guard, and (b) this construction with an empty reserve does not close the
   leftover within 15 minutes. An independent attempt to decide solvability at n = 86 by another
   route is in progress; results will be appended here.
+- **The base-cube supply at N = 172 cannot be improved by changing the smoothness bound.**
+  `research/scratch/n86_schemes.py` runs the same parallelogram packing with rows/columns at prime
+  bound P = 3, 5, 7 and gets **3, 2, 2** base cubes respectively (greedy packing; the stock CP-SAT
+  packing also returns 3). The reason is size, not smoothness: every column k with N//k >= 4 has
+  N//k <= 43, and a 7-rough column's row set at that scale holds only 1–2 tetrads, e.g.
+  cols(11,13) rows<=13 → 1, cols(17,19) rows<=9 → 1, cols(23,29) rows<=5 → 0. So ~124 of the 172
+  numbers are necessarily left to the repair at n = 86, and the repair is then solving close to the
+  entire instance rather than a small exceptional part. That, not the guard, is the real reason
+  n = 86 is the outlier in the sweep.
 
 ## 2026-12-05 — Cube construction works for large n (n = 2000..3400 sampled)
 
