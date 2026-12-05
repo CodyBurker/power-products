@@ -647,3 +647,8 @@ basis targets) and the counting lemmas, which are checked by scripts.
   `card_fiber_sv`, `gadgetCount`, `gadgetCount_ge` (capacity lower bound by any finite set of
   tile tops; (B3) needs only this lower bound, so a finite tile list suffices and no tail
   estimate of Σ 1/max τ is needed for it).
+- `gadgetCount_linear`: G(A) ≥ (8A/35)·Σ_{v∈L} 1/val v − (61/35)|L| for a duplicate-free list of
+  tile tops L (checked by `IsTop`, kernel-decidable). With L = tops ≤ 10⁵ (132 tiles,
+  Σ = 0.572832; C/4 = 0.573336) the (B3) requirement A ≤ 0.9573 N holds from N ≈ 6.7·10⁵. Below
+  that, (B3) will be checked on n-intervals with exact Φ sums (monotone in A). This needs a
+  closed-form `roughCount` (48⌊x/210⌋ + table) for kernel speed.

@@ -170,4 +170,48 @@ theorem gadgetCount_ge (A : ℕ) (L : Finset V4) (hL : ∀ v ∈ L, (tileOf v).t
     _ = s.card := h1.symm
     _ ≤ gadgetCount A := Finset.card_le_card h3
 
+/-- `Φ(⌊A/m⌋) ≥ 8A/(35m) − 61/35`. -/
+theorem roughCount_div_ge (A m : ℕ) (hm : 0 < m) :
+    (8 * (A : ℚ) / (35 * m) - 61 / 35) ≤ (roughCount (A / m) : ℚ) := by
+  have h1 := (roughCount_bound (A / m)).1
+  have h2 : (A : ℚ) / m - 1 ≤ ((A / m : ℕ) : ℚ) := by
+    have := Nat.lt_div_mul_add (a := A) hm
+    have hq : (A : ℚ) < ((A / m : ℕ) : ℚ) * m + m := by exact_mod_cast this
+    have hm' : (0 : ℚ) < m := by exact_mod_cast hm
+    rw [div_sub_one hm'.ne', div_le_iff₀ hm']; linarith
+  have h1' : (8 : ℚ) * ((A / m : ℕ) : ℚ) ≤ 35 * (roughCount (A / m) : ℚ) + 53 := by exact_mod_cast h1
+  have hm' : (0 : ℚ) < m := by exact_mod_cast hm
+  have : 8 * (A : ℚ) / (35 * m) = 8 / 35 * ((A : ℚ) / m) := by field_simp
+  rw [this]; nlinarith
+
+/-- Tile tops: `v` is the max cell vector of its own tile. -/
+def IsTop (v : V4) : Bool := decide ((tileOf v).t4 = v)
+
+/-- **(B3) in linear form.** For a duplicate-free list `L` of tile tops,
+`G(A) ≥ (8A/35)·Σ_{v∈L} 1/val v − (61/35)·|L|`. -/
+theorem gadgetCount_linear (L : List V4) (hnd : L.Nodup) (htop : L.all IsTop = true) (A : ℕ) :
+    8 * (A : ℚ) / 35 * (L.map (fun v => (1 : ℚ) / V4.val v)).sum - 61 / 35 * L.length ≤
+      (gadgetCount A : ℚ) := by
+  have hL : ∀ v ∈ L.toFinset, (tileOf v).t4 = v := by
+    intro v hv
+    have := List.all_eq_true.1 htop v (List.mem_toFinset.1 hv)
+    simpa [IsTop] using this
+  have hge := gadgetCount_ge A L.toFinset hL
+  have hge' : ((∑ v ∈ L.toFinset, roughCount (A / V4.val v) : ℕ) : ℚ) ≤ gadgetCount A := by
+    exact_mod_cast hge
+  rw [List.sum_toFinset _ hnd] at hge'
+  push_cast at hge'
+  refine le_trans ?_ hge'
+  clear hge hge' hL htop
+  induction L with
+  | nil => simp
+  | cons v L ih =>
+    simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.cast_add, Nat.cast_one]
+    have h := roughCount_div_ge A (V4.val v) (V4.val_pos v)
+    have ih' := ih (List.nodup_cons.1 hnd).2
+    have : 8 * (A : ℚ) / (35 * V4.val v) = 8 * (A : ℚ) / 35 * (1 / V4.val v) := by
+      have : (0 : ℚ) < V4.val v := by exact_mod_cast V4.val_pos v
+      field_simp
+    nlinarith
+
 end PowerProducts
