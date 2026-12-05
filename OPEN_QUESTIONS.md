@@ -2,6 +2,12 @@
 
 Prioritised. Fields: usefulness / difficulty / depends on / evidence / status.
 
+0. **Covering conjecture (CC, `research/cube_gadgets.md`).** Can 1..2n always be split into
+   multiplicative 3-cubes (bases) and additive 3-cubes (exponents), up to bounded exceptions?
+   Usefulness: decisive — a uniform cover gives a Lean-friendly proof (each cube is balanced by a
+   single identity). Difficulty: medium–high. Evidence: counting heuristic only. Status: open,
+   top priority.
+
 1. **Does a class zero-sum design (H1 in the log) exist for every n ≥ 3?**
    Usefulness: decisive — it is the proof route. Difficulty: low to test, high to prove.
    Depends on: solver (step 1). Evidence: density count only (≈13n/9 eligible bases vs n needed).

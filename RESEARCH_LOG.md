@@ -96,3 +96,17 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
 - **Candidate next shape (T5, counting only).** m ≤ N/6: {m,2m,3m,4m,6m}; N/6 < m ≤ N/4:
   {m,2m,3m,4m}; N/4 < m ≤ N/3: {m,2m,3m}; plus {8m,9m,12m} for m ≤ N/36. Asymptotically
   5N/18 + N/9 + N/12 + N/36 = N/2 bases; groups of 4 and 5 can be all large.
+
+## 2026-12-05 — Cube gadgets (key structural finding)
+
+- **Result.** A multiplicative 3-cube of bases paired corner-by-corner with an additive 3-cube of
+  exponents, sides by corner parity, is always balanced (`research/cube_gadgets.md`: two-line
+  proof via alternating sums killing degree ≤ 2 polynomials; 2000/2000 random numeric checks).
+- **Consequence.** The conjecture reduces (up to bounded exceptions) to a *covering problem*:
+  split 1..2n into multiplicative 3-cubes (bases) and additive 3-cubes (exponents). No prime
+  factorisation and no global balance condition remain. Additive cubes are easy (any 8
+  consecutive AP terms). The open part is covering the base side with multiplicative cubes with
+  exact counts.
+- **Lean status.** Identity not yet formalised (target statement in the file).
+- **Next.** (1) Lean proof of `cube_balanced`. (2) Computational search for cube coverings of
+  1..2n (exact cover), to test the covering conjecture and look for a uniform pattern.
