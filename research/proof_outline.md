@@ -42,7 +42,7 @@ Verified end to end, exact prime-exponent check, at n = 30000, 40000, 60000, 700
 | 1000 < n < 6000 | COMPUTATIONALLY VERIFIED (every n) | greedy pipeline, `data/explicit/sweep_greedy.log` |
 | 6000 ≤ n ≤ ~6.5·10⁴ | COMPUTATIONALLY VERIFIED as the class sweep proceeds (every n) | `data/explicit/class_all_{0,1,2}.log` |
 | ~6.5·10⁴ ≤ n ≤ 1.2·10⁶ | lemmas checked exactly for every n (scans running) | `data/explicit/{e1_scan_robust,z_scan}.log`, (B) exact |
-| ~7.9·10⁵ ≤ n ≤ ~4.8·10¹¹ | lemmas checked on A-intervals A ∈ [1.5·10⁶, 10¹²]: 4477 intervals, 0 failures | `data/explicit/grid_check.log` |
+| ~7.9·10⁵ ≤ n ≤ ~4.8·10¹¹ | lemmas checked on A-intervals A ∈ [1.5·10⁶, 10¹²]: 4477 intervals, 0 failures (rerun with the final constants, 2026-12-05) | `data/explicit/grid_check.log` |
 | A ≥ 10¹² | lemmas analytic: explicit bounds, monotone relative errors, checked at A₀ | `tail_check.py`, `data/explicit/tail_check.log` |
 
 (Computational checks are exact: a permutation of 1..2n with equal prime exponent vectors, by
@@ -145,7 +145,7 @@ Asymptotically: shares and W are ∝ A with fixed constants, while nbig/G → 0 
 ## What is still OPEN
 
 1. Let the running scans finish, then record the exact thresholds. The class sweep must reach
-   the largest threshold (currently ≈ 6.5·10⁴).
+   the largest threshold (E1 threshold with the final slack: 77170; the class sweep must reach n = 77169).
 2. The analytic tail is DONE as a script (`tail_check.py`; its docstring states the method).
    It uses:
    * Ψ(x, 7) ≤ (ln x + ln 210)⁴/(24 ln2 ln3 ln5 ln7);
