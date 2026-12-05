@@ -642,3 +642,8 @@ basis targets) and the counting lemmas, which are checked by scripts.
   `Tile`, `t0Tile`, `fixedTiles` (49, from `hybrid_S1000.json`), `tileOf`; `mem_tileOf`,
   `tileOf_of_mem` (partition), `tileOf_good` (relation, increasing, max ≤ 6 min). The fixed part
   is a kernel check over a 10×8×5×4 box (`fixedOK_true`, a few seconds).
+- `PowerProducts/Gadget.lean`: `sv`, `rough`, `cellMax`, `cellMin`, `gadgetCells`;
+  `le_cellMax`, `cellMax_le_six`, `gadget_of_cell`, `cellMax_of_cell`, `nonbase_gt` (B2),
+  `card_fiber_sv`, `gadgetCount`, `gadgetCount_ge` (capacity lower bound by any finite set of
+  tile tops; (B3) needs only this lower bound, so a finite tile list suffices and no tail
+  estimate of Σ 1/max τ is needed for it).
