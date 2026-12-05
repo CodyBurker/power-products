@@ -27,3 +27,21 @@ Append-only, chronological. One entry per meaningful iteration. Newest at the bo
   local extension n → n+k cannot work without global re-pairing.
 - **Commits.** `4e70b7e`.
 - **Next.** Steps 0a–0c and 1 in `PROGRESS.md`.
+
+## 2026-12-05 — Step 1: CP-SAT sweeps (direct model and H1 model)
+
+- **Objective.** Existence of solutions for a long range of n; test hypothesis H1 (class zero-sum).
+- **Approach.** `scripts/search.py` (direct model: pairing booleans, one balance constraint per
+  prime) and `scripts/search_h1.py` (bases restricted to class 1 or classes m with 3m <= N;
+  per-class signed exponent sum 0; global 2-adic and 3-adic balance).
+  Pruning used in the direct model (elementary, not yet in Lean): a prime p > N/2 cannot be a
+  base; for a prime N/3 < p <= N/2 neither p nor 2p can be a base (c_p + c_2p = 0 would force
+  equal exponents).
+- **Results.** Direct model: solutions for n = 3..32 (`data/solutions.json`), but time grows fast
+  (n = 31: 36 s, n = 32: 58 s); sweep stopped. Its solutions do not respect H1 (classes 5, 7, 35
+  interact). H1 model: **an H1 solution exists for every n = 3..40** (`data/solutions_h1.json`),
+  0–32 s each. All solutions pass `scripts/verify.py` (stdlib only, exact arithmetic).
+- **Status.** n = 3..40 COMPUTATIONALLY VERIFIED. H1-solvability for all n: CONJECTURED, now with
+  evidence for n <= 40.
+- **Lesson.** Both CP-SAT models use n^2 pairing booleans and will not reach n ~ 150. Large n
+  needs a constructive heuristic; that heuristic is also the candidate construction for step 3.
