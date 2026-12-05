@@ -25,11 +25,11 @@ CHARTER.md §6–§9; the charter's integrity, git and documentation rules still
 
 | # | Step | Status | Owner / branch |
 |---|---|---|---|
-| 0a | Faithfulness note: does `Solution n` match Friedman's statement? | TODO | — |
-| 0b | Literature check beyond the original page (OEIS, later citations) | TODO | — |
-| 0c | Recount solutions for n = 3..9 against Hoffman's published counts | TODO | — |
-| 1 | Constraint solver on the class zero-sum design formulation; sweep n = 3..~150 | TODO | — |
-| 2 | Lean `by decide` certificates for the sweep (core-only) | TODO | — |
+| 0a | Faithfulness note: does `Solution n` match Friedman's statement? | IN PROGRESS | `ccr-3f092685-h6ymcu` |
+| 0b | Literature check beyond the original page (OEIS, later citations) | IN PROGRESS | `ccr-3f092685-h6ymcu` |
+| 0c | Recount solutions for n = 3..9 against Hoffman's published counts | IN PROGRESS | `ccr-3f092685-h6ymcu` |
+| 1 | Constraint solver on the class zero-sum design formulation; sweep n = 3..~150 | IN PROGRESS | `ccr-3f092685-h6ymcu` |
+| 2 | Lean `by decide` certificates for the sweep (core-only) | IN PROGRESS | `ccr-3f092685-h6ymcu` |
 | 3 | **Main gate:** structured solutions, look for a pattern uniform in n or n mod M | TODO | — |
 | 4 | Lean reduction theorem: a design gives a `Solution n` | blocked on 3 | — |
 | 5 | Formalise the pattern: one infinite family, then all n | blocked on 3, 4 | — |
