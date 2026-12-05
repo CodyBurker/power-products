@@ -44,3 +44,35 @@ Sweep 8000..60000 step 53: `research/scratch/m2/sweep_8k_60k.log`.
 2. **G2 (Lean):** generalise the M1 lemmas to M2 with explicit (non-asymptotic) hypotheses;
    a kernel interval checker for [A₁, 2⁵⁶] replaces the asymptotic `omega` step.
 3. **G3 (Lean):** per-n certificates 1000 < n < N₁ (compacted), then `Main.lean`.
+
+## G1 findings so far (2026-12-05)
+
+**Construction (Python):** sweep 8000..60000 step 53: failures only below n = 18706 (43 of the
+first ~190 sampled n in 8000–18706; none from 18759 up to where the sweep had reached, 32698).
+Failure kinds below 19000: no free rough cell near A for a singleton, a partner pair not fitting
+in I, and too few (e1,e2) gadgets for the absorber (`W too large`).
+
+**Provability is the real gate.** The prototype's success rests on greedy choices whose
+worst-case guarantees are weak:
+
+- *Difference matching.* In practice only 10–60 pairs stay open, but the provable bound is
+  "one per distinct difference", i.e. up to the window width W ≈ 4.4(|S| + |forb|) of the
+  near-rough lemma (hundreds to thousands). That does not beat M1's worst case.
+- *Provable alternative:* give each open pair (a, a + d) a partner pair (o, o + d) of unused rough
+  cells in (A/6, A] instead of room in I. For d coprime to 210 there are 15 candidate o per 210
+  integers, and each used cell kills ≤ 2 candidates, so the condition is
+  15·⌊0.83A/210⌋ ≳ 2·(4|S| + …), i.e. A ≳ 136|S|.
+- With the provable leftover bound |S| ≲ 3Ψ(A) + 102 (refinement R, `threshold.py`) that gives
+  A ≳ 400Ψ(A), roughly A ≈ 5·10⁵ (n ≈ 2.5·10⁵). With actual |S| (≈ 1.3 per class) it would be
+  ≈ 10⁵, but actual |S| is not interval-checkable.
+
+**Consequence for the architecture** (to decide at the gate):
+
+- (a) worst-case interval-checked M2′ from n ≈ 2.5·10⁵ (estimate; to be computed exactly);
+- (b) per-n *light* certificates (the partner list, ≈ |S| numbers per n) checked by Lean against
+  a general M2 lemma with exact per-n accounting, for 10⁴ ≲ n ≲ 2.5·10⁵. Estimated ≈ 1–2 s
+  kernel time and ≈ 2 KB per n, i.e. 3–6 CPU-days and ≈ 500 MB. Heavy;
+- (c) full certificates for n ≲ 10⁴ (≈ 8 CPU-h, needs compaction).
+
+(b) is the expensive part, and it shrinks only if the worst-case bounds of (a) get sharper
+(leftover bound, kill count). That is the research question for the next step.
