@@ -149,6 +149,7 @@ def exponent_cubes_ap(S, want, dmax=512, first=()):
 
 
 EXP = ['ap']
+ROUNDS = [4]
 
 
 def construct(n, reserve=32, timeout=60):
@@ -191,7 +192,14 @@ def construct(n, reserve=32, timeout=60):
         hard = sorted((x for x in rest if cc.factor(x) and x == cc.smooth_part(x)), reverse=True) \
             if hasattr(cc, 'smooth_part') else sorted((x for x in rest if all(p in cc.PS for p in cc.factor(x))), reverse=True)
         hard = [x for x in range(N, N - 64, -1)] + hard
-        ec = exponent_cubes_ap(rest, len(bc), first=hard)
+        # restart with the previous leftovers treated as hard elements (paired first)
+        for _ in range(ROUNDS[0]):
+            ec = exponent_cubes_ap(rest, 10 ** 9, first=hard)
+            if len(ec) >= len(bc):
+                break
+            used_e = {x for c in ec for x in c}
+            hard = hard + [x for x in sorted(rest - used_e, reverse=True) if x not in hard]
+        ec = ec[:len(bc)]
     else:
         ec = cc.exponent_cubes(rest, len(bc), window=128)
     bc = bc[:len(ec)]
