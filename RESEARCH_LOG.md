@@ -806,3 +806,9 @@ basis targets) and the counting lemmas, which are checked by scripts.
   coordinate bound 10 (`fixed_typ_bound`, `typ_mem_of`).
 - `research/m1_lean_plan.md`: assembly plan of `power_products_large`, proven pieces, pieces in
   progress (LemmaZ selection, Layout with parity swap, RoughRows), and what remains.
+
+## 2026-12-05 — M1 Lean: RoughRows
+
+- `PowerProducts/RoughRows.lean` (sub-agent): `rough_run_rows` (the rough class run ρ_i,
+  i ∈ [lo, hi), is a union of ≤ 48 rows c + 210t with distinct residues mod 210, each reaching
+  within 210 of the top), `classRun_one_perm`, `rho_add_mul_48`, `rho_mod_210_inj`.
