@@ -1,0 +1,20 @@
+# Failed approaches
+
+Classification: DISPROVEN (mathematically impossible), INCOMPLETE (proof attempt not finished),
+RESOURCE (computational limits), ABANDONED (unproductive).
+
+## Fully self-balanced class gadgets — DISPROVEN by counting (paper argument, not in Lean)
+
+Idea: make every class (coprime-to-6 part m) balance its own 2- and 3-exponents, so gadgets are
+independent. Fails: classes with N/8 < m <= N/3 cannot host bases (their members m·{1,2,3,4,6}
+give no relation with distinct exponents: the v3 equation forces c_3m = −c_6m), which forces
+≈ 0.542 N exponents > N/2. See RESEARCH_LOG.md, 2026-12-05 "Step 3 groundwork".
+
+## Plain CP-SAT pairing models beyond n ≈ 40 — RESOURCE
+
+Both `scripts/search.py` and `scripts/search_h1.py` use n^2 pairing booleans; n = 32 took ~60 s
+(direct) and n = 40 ~32 s (H1), growing fast. Use structured models or heuristics for large n.
+
+## Greedy Schur-triple partition of the T3 exponent set — ABANDONED (weak heuristic)
+
+Largest-first greedy fails for 287 of n = 3..300. Not evidence that a partition does not exist.

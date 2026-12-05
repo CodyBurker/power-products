@@ -57,3 +57,25 @@ Append-only, chronological. One entry per meaningful iteration. Newest at the bo
 - **Notes.** Done by a sub-agent on branch `lean/basic-lemmas` (merged). Name theorems inside
   `namespace PowerProducts` without `_root_`: `check.sh` derives audit names from the namespace.
 - **Commits.** `9296aaa` (branch), merged into master.
+
+## 2026-12-05 — Step 3 groundwork: counting for structured constructions
+
+All statements here are elementary arguments written down by hand: CONJECTURED until checked.
+
+- **T3 base scheme (counting works).** For m coprime to 6, m >= 5, take base triples
+  {m,2m,3m} if 3m <= N, {4m,6m,9m} if 9m <= N, {8m,12m,18m} if 18m <= N. Asymptotically
+  N/3 + N/9 + N/18 = N/2 bases. Exact check for n <= 1000: n - |T3 bases| is always in [3, 13],
+  which the 3-smooth numbers (class 1, no zero-sum needed) can always top up
+  (`research/scratch/t3_schur_greedy.py`). Whether the exponents can then be assigned (Schur
+  triple a + b = c per base triple, plus global 2/3 balance) is being tested with CP-SAT
+  (`research/scratch/t3_cpsat.py`). A naive greedy Schur partition fails for most n — that only
+  says the greedy is weak.
+- **AP gadget (algebraic identity, valid for every s, a, d):**
+  s^a · (8s)^(a−d) = (2s)^(a+d) · (4s)^(a−2d). Four bases in a doubling chain, four exponents
+  in arithmetic progression {a−2d, a−d, a, a+d}; balanced by itself. Same for chains with ratio 3
+  or 6. Equal-difference pairs (x, x+d), (y, y+d) also give per-class zero sums.
+- **Negative (counting): fully self-balanced gadgets cannot cover [1, N].** If every class must
+  balance its own 2- and 3-exponents, classes m in (N/8, N/3] cannot host a base (their 3-smooth
+  multiples {1,2,3,4,6} admit no relation with distinct exponent magnitudes), so about
+  19N/72 + 5N/18 ≈ 0.542 N numbers are forced to be exponents, more than N/2. Hence the 2-adic and
+  3-adic balance must be global (across classes), as in H1. Recorded in failed approaches.
