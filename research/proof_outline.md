@@ -51,13 +51,27 @@ exact range can be pushed to 10⁸ by the same sieve. Essentially DONE (write-up
 * class pairing + global grouping by difference: always works; produces |S| singletons with
   |S| ≤ #odd classes + 2·#odd-multiplicity differences + 3 ≤ 3Ψ(A, 7) + 3 (crude), measured
   260–935 for n ≤ 2·10⁵.
-* singleton pairs (by parity) → isolated rough partner pairs (o, o+D): for each even D the
-  number of o in an interval of length 210m with o, o+D 7-rough is ≥ 15m; each used cell blocks
-  ≤ 3 cells (itself and its row neighbours), each blocked cell kills ≤ 2 candidates. Sufficient:
-  (M − A/6 − D) > 168|S| + 420 and every pair distance D ≤ (M − A/6)/2 (a pair violating this
-  takes o + D in I instead). Crude analytic bound: holds for N ≥ 10⁶; with the exact |S| (fast to
-  compute per n from the class structure) from N ≈ 1.5·10⁵. OPEN: write out; implement the fast
-  per-n check for 10⁵ < n < 5·10⁵.
+* singleton pairs (by parity) → isolated rough partner pairs (o, o+D). **Lemma E1 (PROVEN,
+  paper; proof variant `class_scheme.PROOF = True`: singleton of an odd class = its top element,
+  leftover pair of a difference = the top pair, partner o anywhere in [α, M − D), α = ⌊A/6⌋ + 1).**
+  Process the pairs in order i = 0, 1, …. The number of o ∈ [α, M − D) with o, o + D both
+  7-rough is ≥ 15·⌊(M − α − D)/210⌋ (per period #{r : r, r + D coprime to 210} =
+  ∏_{p=3,5,7}(p − 1 − [p ∤ D]) ≥ 1·3·5). Before pair i, 2i rough cells are used; the blocked
+  cells (used or row-neighbour of a used cell) number ≤ 6i, and each kills ≤ 2 values of o
+  (o = v or o + D = v). So a partner exists if 15⌊(M − α − D_i)/210⌋ > 12 i (plus slack for
+  the parity-swap gadget). D = 210 is never needed (pairing skips it).
+  **Exact check for every n** (`research/scratch/singleton_count.py`: singleton positions are
+  s·ρ_{i1−1} and top pairs from period tables, O(#classes) ≈ 2 ms per n;
+  `research/scratch/e1_scan.py`, log `data/explicit/e1_scan.log`): holds for all n from
+  ≈ 25 740 on (scan to 10⁶ running; fails below, where the class sweep covers).
+  **Analytic for A ≥ 1.9·10⁶ (n ≳ 10⁶):** (a) |S| ≤ 3Ψ(A, 7) (odd classes ≤ #classes ≤ Ψ;
+  leftover differences are distinct 7-smooth D < A) and Ψ(x, 7) ≤ (ln x + ln 210)⁴/(24 ln2 ln3
+  ln5 ln7) (unit cubes in a simplex). (b) every T0-min s ∈ (A/6, A] is a size-1 class {s}, hence a
+  singleton; odd T0-mins 9^b5^c7^d and even ones 4^a9^b5^c7^d (a ≥ 1) meet every [x, 1.103x]
+  for x ≥ 10⁵ (finite check on [10⁵, 9·10⁵] resp. [10⁵, 5·10⁵], then multiply by 9 resp. 5),
+  so consecutive same-parity singletons are ≤ 0.104A apart and D ≤ 0.21A (one skip). Then
+  15⌊0.623A/210⌋ ≥ 0.0445A − 15 > 18Ψ(A) + 105 for A ≥ 1.9·10⁶ (and the difference
+  increases with A).
 * rough rows: isolation ⇒ only differences 210, 420 ⇒ ≤ 2 leftover pairs + ≤ 48 top cells, all
   within 420 of M. PROVEN (paper, immediate).
 * top interval: partner pairs in I with holes ≥ 7 apart, then **Lemma H** (PROVEN, paper +
@@ -69,16 +83,26 @@ exact range can be pushed to 10⁸ by the same sieve. Essentially DONE (write-up
 complete coefficient multisets, the parity vector is fixable by swapping (1,2)-blocks, and the
 basis targets (|t_b| ≤ Σ_δ residual_δ·|coord_b δ|) are ≤ S_b, signs with total zero exist.
 Needed for all n > 10⁵:
-* (Z1) basis completeness under the proportional sorted assignment (squares with a coefficient
-  > BIG = 5000 go to the T0 type (e1, e2)). **Measured margin** min over c > 2 of
-  (1 + Σ smaller coefficients)/c on each basis direction (`clean_balance.STATS`): ≥ 13 for
-  n = 2·10⁴ … 2·10⁵ (≥ 6.6 at n = 6000), growing with n (≥ 99 at 2·10⁵) — completeness only
-  needs ≥ 1, so the proof can afford crude estimates. Former text: each basis direction gets
-  a proportional sample of the sorted coefficient sequence, which starts with ≈ |I|/4 blocks
-  (1, 2) and grows slowly; the 1s are balanced across directions. OPEN (needs the distribution of
-  square sizes from (E) — mostly ≤ 420 — and the type shares, which are fixed fractions).
-* (Z2) F2 span of dv + du over block-carrying gadget types = F2⁴: a finite check on the 48 types
-  (types are fixed by the tiling; each receives ≫ 4 blocks). OPEN (finite, easy).
+* (Z2) parity: two blocks go first to each of ≤ 4 gadget types whose parity vectors dv + du span
+  F2⁴ (greedy by type size; e.g. (e1,e2), (d5,e1), (d7,e1) give (1,1,0,0), (1,0,1,0), (1,0,0,1)
+  — all of even weight — and ((3,0,0,−1),(2,−1,0,0)) gives (1,1,0,1)). Swapping one block per
+  F2 pivot fixes any parity vector. PROVEN (finite fact about the fixed types + #blocks ≥ 8).
+* (Z1) basis completeness. Rules in `clean_balance.assign_clean`: (A0) after the parity blocks,
+  PRE = 210 blocks each go to the types (d7,e1), (d5,e1), (e1,e2) — so every basis direction
+  owns ≥ 210 coefficients in {1, 2} (one 1 at least, by ones-balancing) and is complete up to
+  211; (A1) all other squares are dealt to types in proportion to the type sizes, sorted by
+  max(p, q); squares with max(p, q) > BIG = 5000 go to the (e1, e2) type only; (A2) orientation:
+  a basis direction takes the larger coefficient (alternating when both are basis).
+  Argument: d5, d7 only get coefficients ≤ 5000; after the blocks their next coefficients come
+  from squares in increasing max order; each rough square (210, Δ) with Δ ≤ 210 dealt to a
+  d5/d7 type gives that direction 210, so after ≤ 24 of them the prefix exceeds 5000 — and
+  every coefficient up to 210 was already covered by the 210 blocks. e1, e2 get the big squares;
+  their prefix before the first square with max > 5000 is ≥ 210·(#rough squares with Δ ≤ 210 in
+  the e1/e2 types)/2 ≈ A ≥ every coefficient (all coefficients are < 0.84 A: spans of squares in
+  E \ I are below M − A/6, in I below |I|). Needs: #blocks ≥ 8 + 630 (i.e. |I| ≳ 2600 + 4·#holes;
+  by (B) true for n ≳ 3·10⁴) and #rough squares with Δ ≤ 210 ≥ C·A (a count from the rough
+  rows). **Measured** completeness ratio min (1 + prefix)/c ≥ 9.8 (n = 6000), ≥ 18 for
+  n ≥ 2·10⁴; 248/248 sampled n in [6000, 30000] verified. Write-up OPEN (routine counting).
 * (Z3) basis targets small: residuals of non-basis directions are bounded by their completeness
   defects; S_b = Θ(N·avg span). OPEN (routine).
 

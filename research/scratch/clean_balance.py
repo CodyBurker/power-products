@@ -28,6 +28,7 @@ from collections import defaultdict
 
 STATS = {}
 BIG = [5000]
+PRE = [210]
 BASIS = ((1, 0, 0, 0), (0, 1, 0, 0), (-2, 0, 1, 0), (0, 2, 0, -1))
 
 
@@ -71,18 +72,57 @@ def assign_clean(info, squares):
     # the proportional dealing below fills the T0 type from its start
     big_slots = types[t0][len(types[t0]) - nbig:] if nbig else []
     cap = {k: len(gs) - (nbig if k == t0 else 0) for k, gs in types.items()}
-    heap = [(1 / cap[k], k) for k in types if cap[k] > 0]
+    # A0: the first blocks go to the types (d7, e1), (d5, e1), (e1, e2), PRE each, so every basis
+    # direction gets >= PRE coefficients <= 2 (completeness up to PRE + 1 by blocks alone)
+    pre_types = [k for k in ((BASIS[3], BASIS[0]), (BASIS[0], BASIS[3]), (BASIS[2], BASIS[0]),
+                             (BASIS[0], BASIS[2]), (BASIS[0], BASIS[1]), (BASIS[1], BASIS[0]))
+                 if k in types]
+    blocks = [i for i, sq in enumerate(srt) if max(sq[1], sq[2]) <= 2]
+    pre = []
+    bi = 0
+    # Z2: two blocks for each of (at most) 4 types whose parity vectors dv + du span F2^4
+    piv = {}
+    par_types = []
+    for k in sorted(types, key=lambda k: -len(types[k])):
+        w = tuple((a + b) % 2 for a, b in zip(*k))
+        for i in sorted(piv):
+            if w[i]:
+                w = tuple((a + b) % 2 for a, b in zip(w, piv[i]))
+        if any(w):
+            piv[next(i for i in range(4) if w[i])] = w
+            par_types.append(k)
+        if len(piv) == 4:
+            break
+    for k in par_types:
+        for _ in range(min(2, cap[k] - filled[k], len(blocks) - bi)):
+            g = types[k][filled[k]]
+            filled[k] += 1
+            pre.append((g, srt[blocks[bi]]))
+            bi += 1
+    STATS['parity_types'] = len(par_types)
+    for k in pre_types:
+        take = min(PRE[0], cap[k] // 2 - filled[k], len(blocks) - bi)
+        for _ in range(take):
+            g = types[k][filled[k]]
+            filled[k] += 1
+            pre.append((g, srt[blocks[bi]]))
+            bi += 1
+    used_idx = set(blocks[:bi])
+    srt_rest = [sq for i, sq in enumerate(srt) if i not in used_idx]
+    STATS['pre_blocks'] = bi
+    heap = [((filled[k] + 1) / cap[k], k) for k in types if cap[k] > filled[k]]
     heapq.heapify(heap)
-    order = []
-    for sq in srt[:len(srt) - nbig]:
+    order = list(pre)
+    for sq in srt_rest[:len(srt_rest) - nbig]:
         _, key = heapq.heappop(heap)
         g = types[key][filled[key]]
         filled[key] += 1
         if filled[key] < cap[key]:
             heapq.heappush(heap, ((filled[key] + 1) / cap[key], key))
         order.append((g, sq))
-    order += list(zip(big_slots, srt[len(srt) - nbig:]))
+    order += list(zip(big_slots, srt_rest[len(srt_rest) - nbig:]))
     STATS['nbig'] = nbig
+    alt = [0]
     for g, sq in order:
         u, v = info[g]
         x, p, q = sq
@@ -90,6 +130,11 @@ def assign_clean(info, squares):
         if min(p, q) == 1:      # a coefficient 1 goes to the direction with fewer 1s so far
             small_on_v = ones[v] <= ones[u]
             ones[v if small_on_v else u] += 1
+        elif u in BASIS and v in BASIS:   # two basis directions: the larger alternates
+            alt[0] ^= 1
+            small_on_v = bool(alt[0])
+        elif u in BASIS or v in BASIS:    # one basis direction: it takes the larger
+            small_on_v = u in BASIS
         else:
             small_on_v = pop[v] <= pop[u]
         swap = (p > q) == small_on_v and p != q
