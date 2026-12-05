@@ -1,0 +1,402 @@
+3000 FAIL row scheme: top absorption failed for D=420 {'M': 5831, 'top': 6000, 'classes': 161, 'rough': 1111, 'class_squares': 375, 'singles': 215, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 109, 'max_abs_span': 0, 'max_even_D': 180, 'rough_diffs': 2, 'T_single': 21, 'T_pairs': 2} 0.2s
+3011 FAIL row scheme: top absorption failed for D=236 {'M': 5831, 'top': 6016, 'classes': 158, 'rough': 1110, 'class_squares': 373, 'singles': 212, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 107, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.2s
+3022 FAIL row scheme: top absorption failed for D=258 {'M': 5860, 'top': 6044, 'classes': 157, 'rough': 1117, 'class_squares': 374, 'singles': 218, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 110, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 35, 'T_pairs': 1} 0.2s
+3033 FAIL row scheme: top absorption failed for D=420 {'M': 5871, 'top': 6056, 'classes': 158, 'rough': 1121, 'class_squares': 376, 'singles': 209, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 106, 'max_abs_span': 0, 'max_even_D': 326, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.2s
+3044 FAIL row scheme: top absorption failed for D=420 {'M': 5881, 'top': 6088, 'classes': 154, 'rough': 1120, 'class_squares': 376, 'singles': 208, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 104, 'max_abs_span': 0, 'max_even_D': 406, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 2} 0.2s
+3055 FAIL row scheme: top absorption failed for D=420 {'M': 5931, 'top': 6104, 'classes': 157, 'rough': 1131, 'class_squares': 381, 'singles': 215, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 109, 'max_abs_span': 0, 'max_even_D': 336, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.2s
+3066 FAIL row scheme: top absorption failed for D=246 {'M': 5947, 'top': 6132, 'classes': 157, 'rough': 1132, 'class_squares': 381, 'singles': 218, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 110, 'max_abs_span': 0, 'max_even_D': 336, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.2s
+3077 FAIL row scheme: top absorption failed for D=239 {'M': 5981, 'top': 6144, 'classes': 157, 'rough': 1139, 'class_squares': 382, 'singles': 233, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 117, 'max_abs_span': 0, 'max_even_D': 336, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.1s
+3088 FAIL row scheme: top absorption failed for D=420 {'M': 5981, 'top': 6176, 'classes': 153, 'rough': 1139, 'class_squares': 382, 'singles': 221, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 111, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 21, 'T_pairs': 2} 0.1s
+3099 FAIL row scheme: top absorption failed for D=420 {'M': 5991, 'top': 6192, 'classes': 153, 'rough': 1142, 'class_squares': 383, 'singles': 212, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 107, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 26, 'T_pairs': 1} 0.1s
+3110 FAIL row scheme: top absorption failed for D=420 {'M': 6071, 'top': 6220, 'classes': 159, 'rough': 1159, 'class_squares': 395, 'singles': 215, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 109, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.1s
+3121 FAIL row scheme: top absorption failed for D=420 {'M': 6071, 'top': 6232, 'classes': 159, 'rough': 1157, 'class_squares': 394, 'singles': 213, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 108, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.1s
+3132 FAIL row scheme: top absorption failed for D=420 {'M': 6071, 'top': 6264, 'classes': 153, 'rough': 1156, 'class_squares': 392, 'singles': 210, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 106, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 2} 0.1s
+3143 FAIL row scheme: top absorption failed for D=252 {'M': 6091, 'top': 6280, 'classes': 153, 'rough': 1160, 'class_squares': 394, 'singles': 206, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 104, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.1s
+3154 FAIL row scheme: top absorption failed for D=420 {'M': 6115, 'top': 6308, 'classes': 153, 'rough': 1165, 'class_squares': 391, 'singles': 225, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 114, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 29, 'T_pairs': 2} 0.1s
+3165 FAIL row scheme: top absorption failed for D=292 {'M': 6127, 'top': 6320, 'classes': 153, 'rough': 1166, 'class_squares': 392, 'singles': 224, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 113, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 0} 0.1s
+3176 FAIL row scheme: top absorption failed for D=254 {'M': 6141, 'top': 6352, 'classes': 153, 'rough': 1170, 'class_squares': 392, 'singles': 222, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 111, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 0} 0.1s
+3187 FAIL row scheme: top absorption failed for D=420 {'M': 6171, 'top': 6368, 'classes': 152, 'rough': 1177, 'class_squares': 399, 'singles': 205, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 104, 'max_abs_span': 0, 'max_even_D': 380, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.1s
+3198 FAIL row scheme: top absorption failed for D=420 {'M': 6191, 'top': 6396, 'classes': 154, 'rough': 1179, 'class_squares': 393, 'singles': 235, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 119, 'max_abs_span': 0, 'max_even_D': 240, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.1s
+3209 FAIL row scheme: top absorption failed for D=420 {'M': 6191, 'top': 6408, 'classes': 152, 'rough': 1178, 'class_squares': 391, 'singles': 236, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 119, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.1s
+3220 FAIL row scheme: top absorption failed for D=270 {'M': 6223, 'top': 6440, 'classes': 155, 'rough': 1184, 'class_squares': 403, 'singles': 202, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 102, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.2s
+3231 FAIL row scheme: top absorption failed for D=420 {'M': 6261, 'top': 6456, 'classes': 160, 'rough': 1193, 'class_squares': 403, 'singles': 219, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 110, 'max_abs_span': 0, 'max_even_D': 220, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 2} 0.2s
+3242 FAIL row scheme: top absorption failed for D=294 {'M': 6261, 'top': 6484, 'classes': 154, 'rough': 1192, 'class_squares': 404, 'singles': 204, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 102, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 18, 'T_pairs': 1} 0.1s
+3253 FAIL row scheme: top absorption failed for D=420 {'M': 6283, 'top': 6496, 'classes': 155, 'rough': 1197, 'class_squares': 404, 'singles': 213, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 108, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.1s
+3264 FAIL row scheme: top absorption failed for D=214 {'M': 6295, 'top': 6528, 'classes': 154, 'rough': 1199, 'class_squares': 402, 'singles': 219, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 111, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.1s
+3275 FAIL row scheme: top absorption failed for D=204 {'M': 6311, 'top': 6544, 'classes': 155, 'rough': 1200, 'class_squares': 402, 'singles': 222, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 112, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.1s
+3286 FAIL row scheme: top absorption failed for D=260 {'M': 6343, 'top': 6572, 'classes': 153, 'rough': 1209, 'class_squares': 409, 'singles': 205, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 104, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 29, 'T_pairs': 0} 0.2s
+3297 FAIL row scheme: top absorption failed for D=420 {'M': 6367, 'top': 6584, 'classes': 153, 'rough': 1213, 'class_squares': 412, 'singles': 205, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 104, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 29, 'T_pairs': 2} 0.1s
+3308 FAIL row scheme: top absorption failed for D=420 {'M': 6381, 'top': 6616, 'classes': 156, 'rough': 1217, 'class_squares': 411, 'singles': 207, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 104, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.1s
+3319 FAIL row scheme: top absorption failed for D=420 {'M': 6409, 'top': 6632, 'classes': 157, 'rough': 1221, 'class_squares': 409, 'singles': 227, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 114, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 2} 0.1s
+3330 FAIL row scheme: top absorption failed for D=278 {'M': 6431, 'top': 6660, 'classes': 159, 'rough': 1224, 'class_squares': 415, 'singles': 210, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 106, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 20, 'T_pairs': 0} 0.1s
+3341 FAIL row scheme: top absorption failed for D=244 {'M': 6439, 'top': 6672, 'classes': 159, 'rough': 1225, 'class_squares': 412, 'singles': 221, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 112, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 0} 0.1s
+3352 FAIL row scheme: top absorption failed for D=420 {'M': 6463, 'top': 6704, 'classes': 159, 'rough': 1230, 'class_squares': 417, 'singles': 208, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 105, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 26, 'T_pairs': 1} 0.1s
+3363 FAIL row scheme: top absorption failed for D=242 {'M': 6475, 'top': 6720, 'classes': 156, 'rough': 1233, 'class_squares': 416, 'singles': 209, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 106, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 0} 0.2s
+3374 FAIL row scheme: top absorption failed for D=420 {'M': 6491, 'top': 6748, 'classes': 157, 'rough': 1236, 'class_squares': 415, 'singles': 214, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 108, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.1s
+3385 FAIL row scheme: top absorption failed for D=420 {'M': 6499, 'top': 6760, 'classes': 157, 'rough': 1238, 'class_squares': 415, 'singles': 212, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 107, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 20, 'T_pairs': 2} 0.2s
+3396 FAIL row scheme: top absorption failed for D=420 {'M': 6541, 'top': 6792, 'classes': 161, 'rough': 1246, 'class_squares': 418, 'singles': 222, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 111, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 16, 'T_pairs': 2} 0.1s
+3407 FAIL row scheme: top absorption failed for D=420 {'M': 6547, 'top': 6808, 'classes': 158, 'rough': 1246, 'class_squares': 419, 'singles': 212, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 107, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 2} 0.1s
+3418 FAIL row scheme: top absorption failed for D=268 {'M': 6589, 'top': 6836, 'classes': 160, 'rough': 1254, 'class_squares': 422, 'singles': 222, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 111, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 0} 0.1s
+3429 FAIL row scheme: top absorption failed for D=420 {'M': 6611, 'top': 6848, 'classes': 163, 'rough': 1258, 'class_squares': 423, 'singles': 228, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 115, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 16, 'T_pairs': 2} 0.1s
+3440 FAIL row scheme: top absorption failed for D=128 {'M': 6619, 'top': 6880, 'classes': 162, 'rough': 1260, 'class_squares': 423, 'singles': 222, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 112, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.1s
+3451 FAIL row scheme: top absorption failed for D=420 {'M': 6665, 'top': 6896, 'classes': 163, 'rough': 1270, 'class_squares': 427, 'singles': 230, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 115, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 2} 0.2s
+3462 FAIL row scheme: top absorption failed for D=420 {'M': 6667, 'top': 6924, 'classes': 160, 'rough': 1268, 'class_squares': 427, 'singles': 222, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 112, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 28, 'T_pairs': 2} 0.2s
+3473 FAIL row scheme: top absorption failed for D=277 {'M': 6689, 'top': 6936, 'classes': 160, 'rough': 1273, 'class_squares': 428, 'singles': 227, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 114, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 21, 'T_pairs': 0} 0.2s
+3484 FAIL row scheme: top absorption failed for D=420 {'M': 6711, 'top': 6968, 'classes': 159, 'rough': 1279, 'class_squares': 430, 'singles': 223, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 113, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 21, 'T_pairs': 2} 0.2s
+3495 FAIL row scheme: top absorption failed for D=264 {'M': 6739, 'top': 6984, 'classes': 161, 'rough': 1282, 'class_squares': 434, 'singles': 220, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 111, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.2s
+3506 FAIL row scheme: top absorption failed for D=236 {'M': 6751, 'top': 7012, 'classes': 157, 'rough': 1285, 'class_squares': 435, 'singles': 213, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 108, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.1s
+3517 FAIL row scheme: top absorption failed for D=256 {'M': 6771, 'top': 7024, 'classes': 158, 'rough': 1290, 'class_squares': 436, 'singles': 216, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 109, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 20, 'T_pairs': 0} 0.1s
+3528 FAIL row scheme: top absorption failed for D=282 {'M': 6781, 'top': 7056, 'classes': 157, 'rough': 1291, 'class_squares': 436, 'singles': 213, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 107, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 19, 'T_pairs': 1} 0.1s
+3539 FAIL row scheme: top absorption failed for D=420 {'M': 6799, 'top': 7072, 'classes': 157, 'rough': 1294, 'class_squares': 436, 'singles': 216, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 109, 'max_abs_span': 0, 'max_even_D': 438, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 2} 0.1s
+3550 FAIL row scheme: top absorption failed for D=328 {'M': 6823, 'top': 7100, 'classes': 159, 'rough': 1299, 'class_squares': 434, 'singles': 231, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 117, 'max_abs_span': 0, 'max_even_D': 452, 'rough_diffs': 2, 'T_single': 17, 'T_pairs': 0} 0.1s
+3561 FAIL row scheme: top absorption failed for D=232 {'M': 6891, 'top': 7112, 'classes': 166, 'rough': 1315, 'class_squares': 452, 'singles': 203, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 103, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 29, 'T_pairs': 0} 0.1s
+3572 FAIL row scheme: top absorption failed for D=420 {'M': 6891, 'top': 7144, 'classes': 162, 'rough': 1314, 'class_squares': 450, 'singles': 200, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 101, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 28, 'T_pairs': 2} 0.1s
+3583 FAIL row scheme: top absorption failed for D=204 {'M': 6907, 'top': 7160, 'classes': 162, 'rough': 1315, 'class_squares': 448, 'singles': 211, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 107, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 0} 0.1s
+3594 FAIL row scheme: top absorption failed for D=230 {'M': 6941, 'top': 7188, 'classes': 164, 'rough': 1321, 'class_squares': 452, 'singles': 211, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 106, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.1s
+3605 FAIL row scheme: top absorption failed for D=276 {'M': 6955, 'top': 7200, 'classes': 164, 'rough': 1324, 'class_squares': 453, 'singles': 210, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 106, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 20, 'T_pairs': 0} 0.1s
+3616 FAIL row scheme: top absorption failed for D=290 {'M': 6981, 'top': 7232, 'classes': 165, 'rough': 1329, 'class_squares': 457, 'singles': 203, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 102, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 0} 0.1s
+3627 FAIL row scheme: top absorption failed for D=420 {'M': 7009, 'top': 7248, 'classes': 165, 'rough': 1335, 'class_squares': 455, 'singles': 221, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 111, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 31, 'T_pairs': 1} 0.2s
+3638 FAIL row scheme: top absorption failed for D=420 {'M': 7021, 'top': 7276, 'classes': 162, 'rough': 1338, 'class_squares': 454, 'singles': 222, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 111, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 30, 'T_pairs': 1} 0.1s
+3649 FAIL row scheme: top absorption failed for D=298 {'M': 7027, 'top': 7288, 'classes': 161, 'rough': 1337, 'class_squares': 455, 'singles': 217, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 110, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 21, 'T_pairs': 0} 0.2s
+3660 FAIL row scheme: top absorption failed for D=420 {'M': 7051, 'top': 7320, 'classes': 162, 'rough': 1343, 'class_squares': 454, 'singles': 227, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 115, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.1s
+3671 FAIL row scheme: top absorption failed for D=222 {'M': 7073, 'top': 7336, 'classes': 164, 'rough': 1347, 'class_squares': 457, 'singles': 221, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 111, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 19, 'T_pairs': 1} 0.2s
+3682 FAIL row scheme: top absorption failed for D=420 {'M': 7099, 'top': 7364, 'classes': 164, 'rough': 1352, 'class_squares': 458, 'singles': 226, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 114, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 2} 0.2s
+3693 FAIL row scheme: top absorption failed for D=251 {'M': 7131, 'top': 7376, 'classes': 167, 'rough': 1361, 'class_squares': 461, 'singles': 229, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 116, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.2s
+3704 FAIL row scheme: top absorption failed for D=420 {'M': 7147, 'top': 7408, 'classes': 168, 'rough': 1361, 'class_squares': 466, 'singles': 213, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 108, 'max_abs_span': 0, 'max_even_D': 360, 'rough_diffs': 2, 'T_single': 21, 'T_pairs': 2} 0.2s
+3715 FAIL row scheme: top absorption failed for D=270 {'M': 7181, 'top': 7424, 'classes': 169, 'rough': 1368, 'class_squares': 471, 'singles': 208, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 104, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 28, 'T_pairs': 0} 0.2s
+3726 FAIL row scheme: top absorption failed for D=248 {'M': 7221, 'top': 7452, 'classes': 174, 'rough': 1378, 'class_squares': 474, 'singles': 214, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 107, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.1s
+3737 FAIL row scheme: top absorption failed for D=420 {'M': 7221, 'top': 7464, 'classes': 173, 'rough': 1376, 'class_squares': 473, 'singles': 212, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 106, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 26, 'T_pairs': 1} 0.1s
+3748 FAIL row scheme: top absorption failed for D=420 {'M': 7237, 'top': 7496, 'classes': 171, 'rough': 1378, 'class_squares': 468, 'singles': 234, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 117, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.2s
+3759 FAIL row scheme: top absorption failed for D=204 {'M': 7261, 'top': 7512, 'classes': 172, 'rough': 1383, 'class_squares': 471, 'singles': 229, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 115, 'max_abs_span': 0, 'max_even_D': 354, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 0} 0.2s
+3770 FAIL row scheme: top absorption failed for D=282 {'M': 7271, 'top': 7540, 'classes': 172, 'rough': 1385, 'class_squares': 468, 'singles': 237, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 120, 'max_abs_span': 0, 'max_even_D': 354, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.1s
+3781 OK singles=232 odd_abs=0 even_pairs=117 abs_fallback=0 even_fallback=0 T_single=16 T_pairs=0 max_span=2484 0.2s
+3792 FAIL row scheme: top absorption failed for D=180 {'M': 7309, 'top': 7584, 'classes': 172, 'rough': 1392, 'class_squares': 470, 'singles': 240, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 120, 'max_abs_span': 0, 'max_even_D': 358, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 0} 0.2s
+3803 FAIL row scheme: top absorption failed for D=420 {'M': 7329, 'top': 7600, 'classes': 173, 'rough': 1396, 'class_squares': 473, 'singles': 232, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 116, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 2} 0.2s
+3814 FAIL row scheme: top absorption failed for D=420 {'M': 7341, 'top': 7628, 'classes': 173, 'rough': 1400, 'class_squares': 472, 'singles': 232, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 116, 'max_abs_span': 0, 'max_even_D': 350, 'rough_diffs': 2, 'T_single': 30, 'T_pairs': 1} 0.1s
+3825 FAIL row scheme: top absorption failed for D=420 {'M': 7345, 'top': 7640, 'classes': 170, 'rough': 1399, 'class_squares': 473, 'singles': 225, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 113, 'max_abs_span': 0, 'max_even_D': 358, 'rough_diffs': 2, 'T_single': 19, 'T_pairs': 1} 0.1s
+3836 FAIL row scheme: top absorption failed for D=420 {'M': 7375, 'top': 7672, 'classes': 170, 'rough': 1405, 'class_squares': 478, 'singles': 217, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 110, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.2s
+3847 FAIL row scheme: top absorption failed for D=160 {'M': 7391, 'top': 7688, 'classes': 170, 'rough': 1407, 'class_squares': 478, 'singles': 219, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 111, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.2s
+3858 OK singles=232 odd_abs=0 even_pairs=117 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=3920 0.3s
+3869 FAIL row scheme: top absorption failed for D=420 {'M': 7449, 'top': 7728, 'classes': 169, 'rough': 1419, 'class_squares': 484, 'singles': 221, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 111, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.2s
+3880 FAIL row scheme: top absorption failed for D=420 {'M': 7461, 'top': 7760, 'classes': 170, 'rough': 1422, 'class_squares': 481, 'singles': 230, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 115, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 30, 'T_pairs': 1} 0.2s
+3891 FAIL row scheme: top absorption failed for D=420 {'M': 7491, 'top': 7776, 'classes': 170, 'rough': 1426, 'class_squares': 486, 'singles': 224, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 113, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 20, 'T_pairs': 2} 0.2s
+3902 FAIL row scheme: top absorption failed for D=220 {'M': 7511, 'top': 7804, 'classes': 168, 'rough': 1429, 'class_squares': 488, 'singles': 221, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 112, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.2s
+3913 FAIL row scheme: top absorption failed for D=240 {'M': 7526, 'top': 7816, 'classes': 168, 'rough': 1433, 'class_squares': 489, 'singles': 220, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 110, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 29, 'T_pairs': 0} 0.2s
+3924 OK singles=224 odd_abs=0 even_pairs=113 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=2484 0.2s
+3935 OK singles=222 odd_abs=0 even_pairs=112 abs_fallback=0 even_fallback=0 T_single=16 T_pairs=0 max_span=3920 0.1s
+3946 FAIL row scheme: top absorption failed for D=420 {'M': 7585, 'top': 7892, 'classes': 166, 'rough': 1445, 'class_squares': 494, 'singles': 211, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 106, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 31, 'T_pairs': 1} 0.1s
+3957 FAIL row scheme: top absorption failed for D=420 {'M': 7621, 'top': 7904, 'classes': 169, 'rough': 1453, 'class_squares': 493, 'singles': 235, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 118, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 2} 0.2s
+3968 FAIL row scheme: top absorption failed for D=420 {'M': 7645, 'top': 7936, 'classes': 168, 'rough': 1458, 'class_squares': 493, 'singles': 242, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 121, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.2s
+3979 FAIL row scheme: top absorption failed for D=420 {'M': 7645, 'top': 7952, 'classes': 165, 'rough': 1457, 'class_squares': 491, 'singles': 239, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 120, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.2s
+3990 OK singles=239 odd_abs=0 even_pairs=121 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=3920 0.2s
+4001 FAIL row scheme: top absorption failed for D=420 {'M': 7675, 'top': 7992, 'classes': 167, 'rough': 1462, 'class_squares': 493, 'singles': 236, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 119, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 20, 'T_pairs': 2} 0.2s
+4012 FAIL row scheme: top absorption failed for D=160 {'M': 7691, 'top': 8024, 'classes': 163, 'rough': 1464, 'class_squares': 500, 'singles': 210, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 106, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 26, 'T_pairs': 1} 0.1s
+4023 OK singles=217 odd_abs=0 even_pairs=110 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=2709 0.2s
+4034 OK singles=212 odd_abs=0 even_pairs=107 abs_fallback=0 even_fallback=0 T_single=20 T_pairs=0 max_span=2709 0.2s
+4045 FAIL row scheme: top absorption failed for D=188 {'M': 7781, 'top': 8080, 'classes': 169, 'rough': 1481, 'class_squares': 503, 'singles': 239, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 120, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 29, 'T_pairs': 0} 0.2s
+4056 FAIL row scheme: top absorption failed for D=420 {'M': 7781, 'top': 8112, 'classes': 162, 'rough': 1481, 'class_squares': 506, 'singles': 215, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 108, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 21, 'T_pairs': 2} 0.1s
+4067 FAIL row scheme: top absorption failed for D=420 {'M': 7811, 'top': 8128, 'classes': 165, 'rough': 1488, 'class_squares': 507, 'singles': 222, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 112, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 18, 'T_pairs': 1} 0.1s
+4078 FAIL row scheme: top absorption failed for D=420 {'M': 7819, 'top': 8156, 'classes': 164, 'rough': 1489, 'class_squares': 506, 'singles': 221, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 112, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.2s
+4089 FAIL row scheme: top absorption failed for D=420 {'M': 7821, 'top': 8168, 'classes': 161, 'rough': 1489, 'class_squares': 505, 'singles': 219, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 110, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 2} 0.2s
+4100 FAIL row scheme: top absorption failed for D=420 {'M': 7855, 'top': 8200, 'classes': 163, 'rough': 1496, 'class_squares': 503, 'singles': 242, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 122, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 26, 'T_pairs': 1} 0.2s
+4111 FAIL row scheme: top absorption failed for D=420 {'M': 7879, 'top': 8216, 'classes': 166, 'rough': 1500, 'class_squares': 505, 'singles': 242, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 122, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 18, 'T_pairs': 1} 0.3s
+4122 FAIL row scheme: top absorption failed for D=420 {'M': 7905, 'top': 8244, 'classes': 167, 'rough': 1505, 'class_squares': 505, 'singles': 251, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 126, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 29, 'T_pairs': 2} 0.2s
+4133 FAIL row scheme: top absorption failed for D=190 {'M': 7911, 'top': 8256, 'classes': 166, 'rough': 1507, 'class_squares': 507, 'singles': 239, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 121, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.2s
+4144 OK singles=222 odd_abs=0 even_pairs=112 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=6415 0.2s
+4155 OK singles=225 odd_abs=0 even_pairs=113 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=2709 0.2s
+4166 FAIL row scheme: top absorption failed for D=420 {'M': 7991, 'top': 8332, 'classes': 169, 'rough': 1521, 'class_squares': 518, 'singles': 225, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 114, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 29, 'T_pairs': 2} 0.2s
+4177 OK singles=214 odd_abs=0 even_pairs=108 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=2709 0.3s
+4188 OK singles=213 odd_abs=0 even_pairs=107 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=4022 0.2s
+4199 FAIL row scheme: top absorption failed for D=420 {'M': 8033, 'top': 8392, 'classes': 169, 'rough': 1530, 'class_squares': 520, 'singles': 218, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 109, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 2} 0.2s
+4210 FAIL row scheme: top absorption failed for D=420 {'M': 8059, 'top': 8420, 'classes': 169, 'rough': 1534, 'class_squares': 523, 'singles': 216, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 109, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 34, 'T_pairs': 1} 0.2s
+4221 FAIL row scheme: top absorption failed for D=420 {'M': 8091, 'top': 8432, 'classes': 172, 'rough': 1542, 'class_squares': 522, 'singles': 236, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 119, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.3s
+4232 FAIL row scheme: top absorption failed for D=420 {'M': 8107, 'top': 8464, 'classes': 173, 'rough': 1543, 'class_squares': 524, 'singles': 231, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 117, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.3s
+4243 FAIL row scheme: top absorption failed for D=420 {'M': 8119, 'top': 8480, 'classes': 172, 'rough': 1546, 'class_squares': 523, 'singles': 232, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 117, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 18, 'T_pairs': 1} 0.2s
+4254 FAIL row scheme: top absorption failed for D=420 {'M': 8141, 'top': 8508, 'classes': 171, 'rough': 1551, 'class_squares': 523, 'singles': 237, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 119, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 19, 'T_pairs': 1} 0.2s
+4265 OK singles=249 odd_abs=0 even_pairs=125 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=0 max_span=3773 0.2s
+4276 OK singles=244 odd_abs=0 even_pairs=122 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=6571 0.2s
+4287 FAIL row scheme: top absorption failed for D=420 {'M': 8209, 'top': 8568, 'classes': 168, 'rough': 1563, 'class_squares': 530, 'singles': 233, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 117, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.2s
+4298 OK singles=234 odd_abs=0 even_pairs=117 abs_fallback=0 even_fallback=0 T_single=30 T_pairs=1 max_span=4433 0.2s
+4309 OK singles=227 odd_abs=0 even_pairs=115 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=3834 0.2s
+4320 OK singles=233 odd_abs=0 even_pairs=118 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=3834 0.2s
+4331 OK singles=229 odd_abs=0 even_pairs=116 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=3834 0.2s
+4342 FAIL row scheme: top absorption failed for D=420 {'M': 8299, 'top': 8684, 'classes': 167, 'rough': 1581, 'class_squares': 534, 'singles': 233, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 118, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 19, 'T_pairs': 1} 0.3s
+4353 FAIL row scheme: top absorption failed for D=168 {'M': 8381, 'top': 8696, 'classes': 175, 'rough': 1599, 'class_squares': 550, 'singles': 225, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 113, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.3s
+4364 OK singles=230 odd_abs=0 even_pairs=115 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=3669 0.3s
+4375 OK singles=223 odd_abs=0 even_pairs=112 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=0 max_span=2592 0.3s
+4386 OK singles=235 odd_abs=0 even_pairs=119 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=0 max_span=2592 0.3s
+4397 OK singles=241 odd_abs=0 even_pairs=122 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=4453 0.3s
+4408 FAIL row scheme: top absorption failed for D=420 {'M': 8421, 'top': 8816, 'classes': 169, 'rough': 1605, 'class_squares': 539, 'singles': 247, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 124, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.2s
+4419 OK singles=234 odd_abs=0 even_pairs=118 abs_fallback=0 even_fallback=0 T_single=28 T_pairs=0 max_span=3276 0.2s
+4430 OK singles=239 odd_abs=0 even_pairs=121 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=4018 0.2s
+4441 FAIL row scheme: top absorption failed for D=208 {'M': 8531, 'top': 8872, 'classes': 174, 'rough': 1625, 'class_squares': 556, 'singles': 237, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 120, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 0} 0.2s
+4452 OK singles=244 odd_abs=0 even_pairs=123 abs_fallback=0 even_fallback=0 T_single=20 T_pairs=0 max_span=2853 0.2s
+4463 FAIL row scheme: top absorption failed for D=278 {'M': 8571, 'top': 8920, 'classes': 174, 'rough': 1633, 'class_squares': 557, 'singles': 241, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 122, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 21, 'T_pairs': 0} 0.1s
+4474 FAIL row scheme: top absorption failed for D=420 {'M': 8599, 'top': 8948, 'classes': 176, 'rough': 1638, 'class_squares': 561, 'singles': 236, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 119, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.1s
+4485 OK singles=229 odd_abs=0 even_pairs=115 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=4291 0.1s
+4496 OK singles=237 odd_abs=0 even_pairs=120 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=0 max_span=2730 0.2s
+4507 FAIL row scheme: top absorption failed for D=420 {'M': 8647, 'top': 9008, 'classes': 178, 'rough': 1646, 'class_squares': 561, 'singles': 244, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 123, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 26, 'T_pairs': 1} 0.1s
+4518 OK singles=247 odd_abs=0 even_pairs=124 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=4354 0.2s
+4529 OK singles=249 odd_abs=0 even_pairs=126 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=2730 0.2s
+4540 FAIL row scheme: top absorption failed for D=186 {'M': 8713, 'top': 9080, 'classes': 181, 'rough': 1659, 'class_squares': 565, 'singles': 249, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 125, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 31, 'T_pairs': 1} 0.1s
+4551 FAIL row scheme: top absorption failed for D=420 {'M': 8743, 'top': 9096, 'classes': 180, 'rough': 1664, 'class_squares': 567, 'singles': 254, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 128, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 30, 'T_pairs': 1} 0.2s
+4562 FAIL row scheme: top absorption failed for D=186 {'M': 8771, 'top': 9124, 'classes': 182, 'rough': 1669, 'class_squares': 568, 'singles': 261, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 132, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 33, 'T_pairs': 0} 0.2s
+4573 OK singles=243 odd_abs=0 even_pairs=123 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=2969 0.2s
+4584 OK singles=246 odd_abs=0 even_pairs=124 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=4018 0.2s
+4595 FAIL row scheme: top absorption failed for D=420 {'M': 8839, 'top': 9184, 'classes': 186, 'rough': 1683, 'class_squares': 572, 'singles': 267, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 135, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 19, 'T_pairs': 1} 0.2s
+4606 OK singles=249 odd_abs=0 even_pairs=126 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=5503 0.2s
+4617 FAIL row scheme: top absorption failed for D=420 {'M': 8863, 'top': 9224, 'classes': 182, 'rough': 1689, 'class_squares': 576, 'singles': 249, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 126, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 2} 0.2s
+4628 FAIL row scheme: top absorption failed for D=420 {'M': 8875, 'top': 9256, 'classes': 182, 'rough': 1692, 'class_squares': 573, 'singles': 258, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 130, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 20, 'T_pairs': 2} 0.2s
+4639 OK singles=229 odd_abs=0 even_pairs=116 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=0 max_span=2660 0.2s
+4650 FAIL row scheme: top absorption failed for D=420 {'M': 8923, 'top': 9300, 'classes': 181, 'rough': 1699, 'class_squares': 583, 'singles': 235, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 119, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 2} 0.2s
+4661 FAIL row scheme: top absorption failed for D=420 {'M': 8931, 'top': 9312, 'classes': 180, 'rough': 1702, 'class_squares': 583, 'singles': 232, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 117, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 26, 'T_pairs': 1} 0.2s
+4672 FAIL row scheme: top absorption failed for D=420 {'M': 8941, 'top': 9344, 'classes': 177, 'rough': 1702, 'class_squares': 584, 'singles': 226, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 113, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 20, 'T_pairs': 2} 0.2s
+4683 OK singles=248 odd_abs=0 even_pairs=125 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=4530 0.3s
+4694 FAIL row scheme: top absorption failed for D=420 {'M': 8995, 'top': 9388, 'classes': 179, 'rough': 1713, 'class_squares': 582, 'singles': 253, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 128, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 17, 'T_pairs': 2} 0.3s
+4705 FAIL row scheme: top absorption failed for D=420 {'M': 9011, 'top': 9400, 'classes': 180, 'rough': 1716, 'class_squares': 584, 'singles': 250, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 126, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 26, 'T_pairs': 1} 0.3s
+4716 FAIL row scheme: top absorption failed for D=420 {'M': 9021, 'top': 9432, 'classes': 178, 'rough': 1719, 'class_squares': 584, 'singles': 245, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 123, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 2} 0.2s
+4727 OK singles=237 odd_abs=0 even_pairs=120 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=3077 0.2s
+4738 FAIL row scheme: top absorption failed for D=420 {'M': 9071, 'top': 9476, 'classes': 179, 'rough': 1728, 'class_squares': 588, 'singles': 246, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 124, 'max_abs_span': 0, 'max_even_D': 480, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.2s
+4749 FAIL row scheme: top absorption failed for D=420 {'M': 9079, 'top': 9488, 'classes': 179, 'rough': 1729, 'class_squares': 589, 'singles': 241, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 122, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.2s
+4760 FAIL row scheme: top absorption failed for D=420 {'M': 9131, 'top': 9520, 'classes': 181, 'rough': 1738, 'class_squares': 593, 'singles': 256, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 129, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 18, 'T_pairs': 1} 0.2s
+4771 FAIL row scheme: top absorption failed for D=420 {'M': 9145, 'top': 9536, 'classes': 179, 'rough': 1742, 'class_squares': 590, 'singles': 266, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 133, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 26, 'T_pairs': 1} 0.2s
+4782 OK singles=253 odd_abs=0 even_pairs=128 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=0 max_span=2156 0.2s
+4793 FAIL row scheme: top absorption failed for D=420 {'M': 9175, 'top': 9576, 'classes': 178, 'rough': 1747, 'class_squares': 595, 'singles': 251, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 127, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.1s
+4804 OK singles=253 odd_abs=0 even_pairs=128 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=2240 0.2s
+4815 OK singles=243 odd_abs=0 even_pairs=123 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=2240 0.2s
+4826 FAIL row scheme: top absorption failed for D=420 {'M': 9249, 'top': 9652, 'classes': 177, 'rough': 1760, 'class_squares': 604, 'singles': 240, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 120, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.2s
+4837 OK singles=253 odd_abs=0 even_pairs=127 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=5137 0.3s
+4848 FAIL row scheme: top absorption failed for D=420 {'M': 9289, 'top': 9696, 'classes': 179, 'rough': 1770, 'class_squares': 604, 'singles': 250, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 125, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 20, 'T_pairs': 2} 0.2s
+4859 OK singles=250 odd_abs=0 even_pairs=125 abs_fallback=0 even_fallback=0 T_single=28 T_pairs=0 max_span=1971 0.2s
+4870 FAIL row scheme: top absorption failed for D=420 {'M': 9355, 'top': 9740, 'classes': 183, 'rough': 1782, 'class_squares': 615, 'singles': 236, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 119, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.2s
+4881 FAIL row scheme: top absorption failed for D=420 {'M': 9355, 'top': 9752, 'classes': 181, 'rough': 1782, 'class_squares': 614, 'singles': 232, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 117, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 28, 'T_pairs': 2} 0.2s
+4892 FAIL row scheme: top absorption failed for D=420 {'M': 9377, 'top': 9784, 'classes': 183, 'rough': 1785, 'class_squares': 616, 'singles': 231, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 116, 'max_abs_span': 0, 'max_even_D': 434, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.2s
+4903 OK singles=224 odd_abs=0 even_pairs=113 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=2619 0.2s
+4914 FAIL row scheme: top absorption failed for D=420 {'M': 9431, 'top': 9828, 'classes': 186, 'rough': 1797, 'class_squares': 618, 'singles': 241, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 122, 'max_abs_span': 0, 'max_even_D': 480, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.2s
+4925 OK singles=243 odd_abs=0 even_pairs=122 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=0 max_span=3220 0.2s
+4936 FAIL row scheme: top absorption failed for D=420 {'M': 9463, 'top': 9872, 'classes': 183, 'rough': 1801, 'class_squares': 622, 'singles': 233, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 118, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 31, 'T_pairs': 1} 0.2s
+4947 FAIL row scheme: top absorption failed for D=420 {'M': 9475, 'top': 9888, 'classes': 183, 'rough': 1804, 'class_squares': 616, 'singles': 254, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 128, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 2} 0.1s
+4958 OK singles=265 odd_abs=0 even_pairs=134 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=3592 0.2s
+4969 OK singles=270 odd_abs=0 even_pairs=136 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=2653 0.2s
+4980 FAIL row scheme: top absorption failed for D=420 {'M': 9583, 'top': 9960, 'classes': 190, 'rough': 1825, 'class_squares': 625, 'singles': 273, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 138, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.2s
+4991 FAIL row scheme: top absorption failed for D=420 {'M': 9591, 'top': 9976, 'classes': 188, 'rough': 1827, 'class_squares': 626, 'singles': 263, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 133, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 17, 'T_pairs': 2} 0.2s
+5002 FAIL row scheme: top absorption failed for D=420 {'M': 9607, 'top': 10004, 'classes': 186, 'rough': 1829, 'class_squares': 625, 'singles': 269, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 136, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 15, 'T_pairs': 1} 0.2s
+5013 FAIL row scheme: top absorption failed for D=420 {'M': 9621, 'top': 10016, 'classes': 188, 'rough': 1833, 'class_squares': 623, 'singles': 279, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 140, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.2s
+5024 FAIL row scheme: top absorption failed for D=420 {'M': 9643, 'top': 10048, 'classes': 188, 'rough': 1837, 'class_squares': 630, 'singles': 257, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 130, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 27, 'T_pairs': 1} 0.2s
+5035 FAIL row scheme: top absorption failed for D=420 {'M': 9679, 'top': 10064, 'classes': 190, 'rough': 1843, 'class_squares': 639, 'singles': 239, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 121, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 23, 'T_pairs': 1} 0.2s
+5046 OK singles=259 odd_abs=0 even_pairs=131 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=7941 0.2s
+5057 FAIL row scheme: top absorption failed for D=420 {'M': 9741, 'top': 10104, 'classes': 194, 'rough': 1857, 'class_squares': 641, 'singles': 259, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 130, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 35, 'T_pairs': 1} 0.2s
+5068 OK singles=256 odd_abs=0 even_pairs=128 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=7805 0.2s
+5079 FAIL row scheme: top absorption failed for D=420 {'M': 9781, 'top': 10152, 'classes': 189, 'rough': 1863, 'class_squares': 645, 'singles': 253, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 127, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 21, 'T_pairs': 2} 0.2s
+5090 OK singles=245 odd_abs=0 even_pairs=124 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=0 max_span=4018 0.2s
+5101 FAIL row scheme: top absorption failed for D=420 {'M': 9821, 'top': 10192, 'classes': 189, 'rough': 1872, 'class_squares': 646, 'singles': 260, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 130, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 24, 'T_pairs': 2} 0.2s
+5112 FAIL row scheme: top absorption failed for D=420 {'M': 9829, 'top': 10224, 'classes': 186, 'rough': 1872, 'class_squares': 645, 'singles': 260, 'M_shift': 0, 'odd_abs': 0, 'even_pairs': 130, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 28, 'T_pairs': 2} 0.2s
+5123 OK singles=245 odd_abs=0 even_pairs=124 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=4018 0.2s
+5134 OK singles=264 odd_abs=0 even_pairs=132 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=2592 0.2s
+5145 OK singles=257 odd_abs=0 even_pairs=129 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=2592 0.2s
+5156 FAIL row scheme: top absorption failed for D=420 {'M': 9891, 'top': 10312, 'classes': 182, 'rough': 1885, 'class_squares': 648, 'singles': 253, 'M_shift': 3, 'odd_abs': 0, 'even_pairs': 128, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 29, 'T_pairs': 2} 0.2s
+5167 FAIL row scheme: top absorption failed for D=420 {'M': 9919, 'top': 10328, 'classes': 184, 'rough': 1890, 'class_squares': 650, 'singles': 256, 'M_shift': 2, 'odd_abs': 0, 'even_pairs': 129, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 22, 'T_pairs': 1} 0.2s
+5178 OK singles=251 odd_abs=0 even_pairs=126 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=7775 0.2s
+5189 OK singles=241 odd_abs=0 even_pairs=122 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=3483 0.2s
+5200 FAIL row scheme: top absorption failed for D=420 {'M': 9981, 'top': 10400, 'classes': 181, 'rough': 1901, 'class_squares': 657, 'singles': 247, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 124, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 21, 'T_pairs': 2} 0.3s
+5211 OK singles=249 odd_abs=0 even_pairs=125 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=4013 0.2s
+5222 OK singles=246 odd_abs=0 even_pairs=123 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=2 max_span=3183 0.2s
+5233 OK singles=257 odd_abs=0 even_pairs=130 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=2940 0.3s
+5244 OK singles=243 odd_abs=0 even_pairs=123 abs_fallback=0 even_fallback=0 T_single=17 T_pairs=0 max_span=2592 0.3s
+5255 OK singles=241 odd_abs=0 even_pairs=122 abs_fallback=0 even_fallback=0 T_single=15 T_pairs=1 max_span=6795 0.4s
+5266 OK singles=237 odd_abs=0 even_pairs=120 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=2 max_span=6181 0.3s
+5277 OK singles=249 odd_abs=0 even_pairs=126 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=4724 0.2s
+5288 OK singles=254 odd_abs=0 even_pairs=127 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=3434 0.2s
+5299 OK singles=240 odd_abs=0 even_pairs=121 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=5224 0.2s
+5310 OK singles=257 odd_abs=0 even_pairs=129 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=3328 0.2s
+5321 OK singles=260 odd_abs=0 even_pairs=131 abs_fallback=0 even_fallback=0 T_single=20 T_pairs=2 max_span=3360 0.2s
+5332 OK singles=273 odd_abs=0 even_pairs=138 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=3360 0.2s
+5343 FAIL row scheme: top absorption failed for D=420 {'M': 10261, 'top': 10680, 'classes': 187, 'rough': 1955, 'class_squares': 675, 'singles': 257, 'M_shift': 1, 'odd_abs': 0, 'even_pairs': 129, 'max_abs_span': 0, 'max_even_D': 520, 'rough_diffs': 2, 'T_single': 25, 'T_pairs': 2} 0.2s
+5354 OK singles=260 odd_abs=0 even_pairs=131 abs_fallback=0 even_fallback=0 T_single=32 T_pairs=2 max_span=5488 0.4s
+5365 OK singles=252 odd_abs=0 even_pairs=126 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=5805 0.3s
+5376 OK singles=263 odd_abs=0 even_pairs=132 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=3328 0.3s
+5387 OK singles=258 odd_abs=0 even_pairs=130 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=5949 0.3s
+5398 OK singles=237 odd_abs=0 even_pairs=120 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=3360 0.3s
+5409 OK singles=237 odd_abs=0 even_pairs=120 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=3360 0.2s
+5420 OK singles=251 odd_abs=0 even_pairs=127 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=6157 0.2s
+5431 OK singles=245 odd_abs=0 even_pairs=124 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=7086 0.2s
+5442 OK singles=248 odd_abs=0 even_pairs=124 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=3360 0.3s
+5453 OK singles=235 odd_abs=0 even_pairs=119 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=4102 0.2s
+5464 OK singles=257 odd_abs=0 even_pairs=129 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=2 max_span=7147 0.3s
+5475 OK singles=246 odd_abs=0 even_pairs=124 abs_fallback=0 even_fallback=0 T_single=16 T_pairs=2 max_span=7620 0.3s
+5486 OK singles=233 odd_abs=0 even_pairs=118 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=5005 0.3s
+5497 OK singles=251 odd_abs=0 even_pairs=126 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=0 max_span=3360 0.2s
+5508 OK singles=241 odd_abs=0 even_pairs=121 abs_fallback=0 even_fallback=0 T_single=15 T_pairs=1 max_span=3360 0.3s
+5519 OK singles=238 odd_abs=0 even_pairs=120 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=3682 0.3s
+5530 OK singles=240 odd_abs=0 even_pairs=120 abs_fallback=0 even_fallback=0 T_single=20 T_pairs=0 max_span=3360 0.3s
+5541 OK singles=239 odd_abs=0 even_pairs=120 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=3360 0.3s
+5552 OK singles=253 odd_abs=0 even_pairs=128 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=5508 0.3s
+5563 OK singles=266 odd_abs=0 even_pairs=133 abs_fallback=0 even_fallback=0 T_single=20 T_pairs=0 max_span=3200 0.3s
+5574 OK singles=264 odd_abs=0 even_pairs=133 abs_fallback=0 even_fallback=0 T_single=20 T_pairs=2 max_span=6476 0.3s
+5585 OK singles=257 odd_abs=0 even_pairs=130 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=5508 0.3s
+5596 OK singles=250 odd_abs=0 even_pairs=126 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=4536 0.2s
+5607 OK singles=253 odd_abs=0 even_pairs=128 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=5869 0.2s
+5618 OK singles=263 odd_abs=0 even_pairs=132 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=2 max_span=8638 0.3s
+5629 OK singles=256 odd_abs=0 even_pairs=128 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=3726 0.3s
+5640 OK singles=257 odd_abs=0 even_pairs=129 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=4536 0.5s
+5651 OK singles=251 odd_abs=0 even_pairs=127 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=3570 0.6s
+5662 OK singles=269 odd_abs=0 even_pairs=136 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=2 max_span=3332 0.5s
+5673 OK singles=249 odd_abs=0 even_pairs=126 abs_fallback=0 even_fallback=0 T_single=17 T_pairs=0 max_span=4536 0.5s
+5684 OK singles=243 odd_abs=0 even_pairs=123 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=7544 0.5s
+5695 OK singles=246 odd_abs=0 even_pairs=123 abs_fallback=0 even_fallback=0 T_single=20 T_pairs=0 max_span=3402 0.4s
+5706 OK singles=251 odd_abs=0 even_pairs=127 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=2 max_span=8408 0.3s
+5717 OK singles=263 odd_abs=0 even_pairs=133 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=7686 0.2s
+5728 OK singles=261 odd_abs=0 even_pairs=132 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=4536 0.3s
+5739 OK singles=251 odd_abs=0 even_pairs=126 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=5281 0.2s
+5750 OK singles=243 odd_abs=0 even_pairs=123 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=4536 0.3s
+5761 OK singles=261 odd_abs=0 even_pairs=132 abs_fallback=0 even_fallback=0 T_single=31 T_pairs=1 max_span=8382 0.3s
+5772 OK singles=255 odd_abs=0 even_pairs=129 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=8408 0.3s
+5783 OK singles=241 odd_abs=0 even_pairs=121 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=4536 0.3s
+5794 OK singles=260 odd_abs=0 even_pairs=131 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=2 max_span=4536 0.4s
+5805 OK singles=256 odd_abs=0 even_pairs=128 abs_fallback=0 even_fallback=0 T_single=28 T_pairs=0 max_span=2660 0.4s
+5816 OK singles=256 odd_abs=0 even_pairs=129 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=2 max_span=8229 0.4s
+5827 OK singles=263 odd_abs=0 even_pairs=132 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=9489 0.4s
+5838 OK singles=258 odd_abs=0 even_pairs=130 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=2 max_span=6648 0.4s
+5849 OK singles=249 odd_abs=0 even_pairs=126 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=2 max_span=4942 0.4s
+5860 OK singles=268 odd_abs=0 even_pairs=135 abs_fallback=0 even_fallback=0 T_single=20 T_pairs=2 max_span=7110 0.3s
+5871 OK singles=246 odd_abs=0 even_pairs=123 abs_fallback=0 even_fallback=0 T_single=30 T_pairs=1 max_span=4361 0.3s
+5882 OK singles=271 odd_abs=0 even_pairs=137 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=3520 0.3s
+5893 OK singles=248 odd_abs=0 even_pairs=125 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=4361 0.2s
+5904 OK singles=271 odd_abs=0 even_pairs=137 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=2 max_span=7201 0.3s
+5915 OK singles=267 odd_abs=0 even_pairs=135 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=4212 0.3s
+5926 OK singles=262 odd_abs=0 even_pairs=132 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=2 max_span=5002 0.3s
+5937 OK singles=263 odd_abs=0 even_pairs=133 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=9590 0.3s
+5948 OK singles=253 odd_abs=0 even_pairs=127 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=5184 0.3s
+5959 OK singles=249 odd_abs=0 even_pairs=126 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=0 max_span=5184 0.3s
+5970 OK singles=271 odd_abs=0 even_pairs=136 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=4361 0.3s
+5981 OK singles=256 odd_abs=0 even_pairs=128 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=6427 0.3s
+5992 OK singles=260 odd_abs=0 even_pairs=131 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=9740 0.3s
+12000 OK singles=332 odd_abs=0 even_pairs=166 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=12657 0.6s
+12013 OK singles=332 odd_abs=0 even_pairs=167 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=10295 0.7s
+12026 OK singles=325 odd_abs=0 even_pairs=164 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=9000 0.8s
+12039 OK singles=322 odd_abs=0 even_pairs=161 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=12750 0.6s
+12052 OK singles=338 odd_abs=0 even_pairs=169 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=9000 0.6s
+12065 OK singles=338 odd_abs=0 even_pairs=170 abs_fallback=0 even_fallback=0 T_single=28 T_pairs=0 max_span=9000 0.5s
+12078 OK singles=319 odd_abs=0 even_pairs=160 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=9000 0.6s
+12091 OK singles=337 odd_abs=0 even_pairs=169 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=9000 0.6s
+12104 OK singles=338 odd_abs=0 even_pairs=169 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=9000 0.7s
+12117 OK singles=332 odd_abs=0 even_pairs=166 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=9000 0.7s
+12130 OK singles=336 odd_abs=0 even_pairs=168 abs_fallback=0 even_fallback=0 T_single=18 T_pairs=1 max_span=9000 0.5s
+12143 OK singles=339 odd_abs=0 even_pairs=170 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=9000 0.6s
+12156 OK singles=346 odd_abs=0 even_pairs=173 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=9000 0.6s
+12169 OK singles=327 odd_abs=0 even_pairs=164 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=9000 0.7s
+12182 OK singles=339 odd_abs=0 even_pairs=171 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=10719 0.8s
+12195 OK singles=338 odd_abs=0 even_pairs=169 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=10080 0.6s
+12208 OK singles=341 odd_abs=0 even_pairs=171 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=9000 0.7s
+12221 OK singles=323 odd_abs=0 even_pairs=163 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=10080 0.6s
+12234 OK singles=348 odd_abs=0 even_pairs=175 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=10080 0.5s
+12247 OK singles=330 odd_abs=0 even_pairs=166 abs_fallback=0 even_fallback=0 T_single=28 T_pairs=0 max_span=9800 0.6s
+12260 OK singles=333 odd_abs=0 even_pairs=168 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=9800 0.7s
+12273 OK singles=321 odd_abs=0 even_pairs=162 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=18991 0.7s
+12286 OK singles=342 odd_abs=0 even_pairs=171 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=9800 0.7s
+12299 OK singles=339 odd_abs=0 even_pairs=170 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=9800 0.7s
+12312 OK singles=336 odd_abs=0 even_pairs=168 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=17159 0.7s
+12325 OK singles=338 odd_abs=0 even_pairs=169 abs_fallback=0 even_fallback=0 T_single=18 T_pairs=1 max_span=9800 0.7s
+12338 OK singles=337 odd_abs=0 even_pairs=170 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=10080 0.7s
+12351 OK singles=337 odd_abs=0 even_pairs=170 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=9800 0.6s
+12364 OK singles=327 odd_abs=0 even_pairs=165 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=10080 0.5s
+12377 OK singles=339 odd_abs=0 even_pairs=171 abs_fallback=0 even_fallback=0 T_single=17 T_pairs=2 max_span=10080 0.5s
+12390 OK singles=341 odd_abs=0 even_pairs=171 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=10080 0.6s
+12403 OK singles=351 odd_abs=0 even_pairs=177 abs_fallback=0 even_fallback=0 T_single=17 T_pairs=2 max_span=19328 0.7s
+12416 OK singles=347 odd_abs=0 even_pairs=175 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=2 max_span=10080 0.6s
+12429 OK singles=351 odd_abs=0 even_pairs=177 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=10080 0.6s
+12442 OK singles=352 odd_abs=0 even_pairs=177 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=9800 0.7s
+12455 OK singles=350 odd_abs=0 even_pairs=176 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=12600 0.6s
+12468 OK singles=361 odd_abs=0 even_pairs=182 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=9800 0.7s
+12481 OK singles=356 odd_abs=0 even_pairs=179 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=2 max_span=9800 0.8s
+12494 OK singles=357 odd_abs=0 even_pairs=180 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=9800 0.7s
+12507 OK singles=359 odd_abs=0 even_pairs=181 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=9800 0.7s
+12520 OK singles=350 odd_abs=0 even_pairs=176 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=10080 0.7s
+12533 OK singles=360 odd_abs=0 even_pairs=181 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=10665 0.9s
+12546 OK singles=353 odd_abs=0 even_pairs=178 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=9975 0.9s
+12559 OK singles=375 odd_abs=0 even_pairs=189 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=10080 0.9s
+12572 OK singles=354 odd_abs=0 even_pairs=178 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=10080 0.9s
+12585 OK singles=369 odd_abs=0 even_pairs=186 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=12600 0.8s
+12598 OK singles=365 odd_abs=0 even_pairs=184 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=0 max_span=12600 0.6s
+12611 OK singles=376 odd_abs=0 even_pairs=188 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=2 max_span=16833 1.0s
+12624 OK singles=362 odd_abs=0 even_pairs=181 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=17133 1.3s
+12637 OK singles=366 odd_abs=0 even_pairs=183 abs_fallback=0 even_fallback=0 T_single=28 T_pairs=0 max_span=12600 1.2s
+12650 OK singles=359 odd_abs=0 even_pairs=180 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=14340 1.2s
+12663 OK singles=357 odd_abs=0 even_pairs=180 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=2 max_span=12600 1.1s
+12676 OK singles=340 odd_abs=0 even_pairs=171 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=12600 0.7s
+12689 OK singles=349 odd_abs=0 even_pairs=176 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=12600 0.6s
+12702 OK singles=342 odd_abs=0 even_pairs=171 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=12600 0.6s
+12715 OK singles=340 odd_abs=0 even_pairs=170 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=10080 0.7s
+12728 OK singles=346 odd_abs=0 even_pairs=173 abs_fallback=0 even_fallback=0 T_single=28 T_pairs=2 max_span=12600 0.5s
+12741 OK singles=330 odd_abs=0 even_pairs=165 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=10080 0.7s
+12754 OK singles=331 odd_abs=0 even_pairs=167 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=10080 0.7s
+12767 OK singles=340 odd_abs=0 even_pairs=171 abs_fallback=0 even_fallback=0 T_single=30 T_pairs=1 max_span=10080 0.7s
+12780 OK singles=349 odd_abs=0 even_pairs=175 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=12600 0.7s
+12793 OK singles=341 odd_abs=0 even_pairs=171 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=12600 0.7s
+12806 OK singles=344 odd_abs=0 even_pairs=173 abs_fallback=0 even_fallback=0 T_single=32 T_pairs=2 max_span=14550 0.7s
+12819 OK singles=328 odd_abs=0 even_pairs=165 abs_fallback=0 even_fallback=0 T_single=28 T_pairs=2 max_span=12600 0.6s
+12832 OK singles=319 odd_abs=0 even_pairs=160 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=20707 0.7s
+12845 OK singles=340 odd_abs=0 even_pairs=170 abs_fallback=0 even_fallback=0 T_single=20 T_pairs=2 max_span=18846 0.7s
+12858 OK singles=313 odd_abs=0 even_pairs=158 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=10240 0.7s
+12871 OK singles=344 odd_abs=0 even_pairs=173 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=2 max_span=12800 0.8s
+12884 OK singles=324 odd_abs=0 even_pairs=163 abs_fallback=0 even_fallback=0 T_single=20 T_pairs=0 max_span=12600 0.8s
+12897 OK singles=340 odd_abs=0 even_pairs=170 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=12800 0.6s
+12910 OK singles=335 odd_abs=0 even_pairs=168 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=14695 0.7s
+12923 OK singles=334 odd_abs=0 even_pairs=168 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=12800 0.6s
+12936 OK singles=333 odd_abs=0 even_pairs=168 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=0 max_span=10240 0.7s
+12949 OK singles=332 odd_abs=0 even_pairs=167 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=12600 0.7s
+12962 OK singles=320 odd_abs=0 even_pairs=161 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=14730 0.8s
+12975 OK singles=335 odd_abs=0 even_pairs=169 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=10368 0.6s
+12988 OK singles=340 odd_abs=0 even_pairs=171 abs_fallback=0 even_fallback=0 T_single=20 T_pairs=0 max_span=12800 0.5s
+13001 OK singles=339 odd_abs=0 even_pairs=170 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=2 max_span=20250 0.6s
+13014 OK singles=345 odd_abs=0 even_pairs=173 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=10511 0.5s
+13027 OK singles=341 odd_abs=0 even_pairs=172 abs_fallback=0 even_fallback=0 T_single=29 T_pairs=2 max_span=14821 0.6s
+13040 OK singles=347 odd_abs=0 even_pairs=175 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=10368 0.6s
+13053 OK singles=341 odd_abs=0 even_pairs=172 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=11343 0.7s
+13066 OK singles=327 odd_abs=0 even_pairs=165 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=13568 0.9s
+13079 OK singles=322 odd_abs=0 even_pairs=161 abs_fallback=0 even_fallback=0 T_single=20 T_pairs=0 max_span=13568 0.7s
+13092 OK singles=320 odd_abs=0 even_pairs=160 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=2 max_span=10716 0.6s
+13105 OK singles=321 odd_abs=0 even_pairs=162 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=10368 0.6s
+13118 OK singles=333 odd_abs=0 even_pairs=167 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=10368 0.8s
+13131 OK singles=313 odd_abs=0 even_pairs=158 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=10368 0.5s
+13144 OK singles=346 odd_abs=0 even_pairs=174 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=14903 0.5s
+13157 OK singles=328 odd_abs=0 even_pairs=165 abs_fallback=0 even_fallback=0 T_single=28 T_pairs=2 max_span=19710 0.6s
+13170 OK singles=330 odd_abs=0 even_pairs=166 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=13568 0.6s
+13183 OK singles=322 odd_abs=0 even_pairs=162 abs_fallback=0 even_fallback=0 T_single=28 T_pairs=0 max_span=13568 0.6s
+13196 OK singles=332 odd_abs=0 even_pairs=167 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=13568 0.9s
+13209 OK singles=319 odd_abs=0 even_pairs=161 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=14071 0.9s
+13222 OK singles=326 odd_abs=0 even_pairs=163 abs_fallback=0 even_fallback=0 T_single=26 T_pairs=1 max_span=13568 0.5s
+13235 OK singles=313 odd_abs=0 even_pairs=158 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=10368 0.6s
+13248 OK singles=329 odd_abs=0 even_pairs=165 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=10368 0.7s
+13261 OK singles=335 odd_abs=0 even_pairs=168 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=13568 0.5s
+13274 OK singles=327 odd_abs=0 even_pairs=165 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=10368 0.7s
+13287 OK singles=332 odd_abs=0 even_pairs=167 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=10368 0.7s
+13300 OK singles=346 odd_abs=0 even_pairs=174 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=13568 0.8s
+13313 OK singles=326 odd_abs=0 even_pairs=163 abs_fallback=0 even_fallback=0 T_single=20 T_pairs=2 max_span=12271 1.0s
+13326 OK singles=339 odd_abs=0 even_pairs=171 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=10368 0.9s
+13339 OK singles=335 odd_abs=0 even_pairs=168 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=10368 0.9s
+13352 OK singles=342 odd_abs=0 even_pairs=172 abs_fallback=0 even_fallback=0 T_single=28 T_pairs=2 max_span=10368 0.9s
+13365 OK singles=329 odd_abs=0 even_pairs=166 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=13568 0.7s
+13378 OK singles=326 odd_abs=0 even_pairs=163 abs_fallback=0 even_fallback=0 T_single=28 T_pairs=0 max_span=10368 0.6s
+13391 OK singles=323 odd_abs=0 even_pairs=162 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=10368 0.5s
+13404 OK singles=335 odd_abs=0 even_pairs=168 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=13568 0.7s
+13417 OK singles=347 odd_abs=0 even_pairs=175 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=2 max_span=10368 0.5s
+13430 OK singles=353 odd_abs=0 even_pairs=178 abs_fallback=0 even_fallback=0 T_single=15 T_pairs=1 max_span=11089 0.7s
+13443 OK singles=347 odd_abs=0 even_pairs=175 abs_fallback=0 even_fallback=0 T_single=19 T_pairs=1 max_span=17412 0.7s
+13456 OK singles=339 odd_abs=0 even_pairs=170 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=10368 0.8s
+13469 OK singles=349 odd_abs=0 even_pairs=175 abs_fallback=0 even_fallback=0 T_single=17 T_pairs=0 max_span=10368 0.6s
+13482 OK singles=345 odd_abs=0 even_pairs=173 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=2 max_span=10368 0.9s
+13495 OK singles=352 odd_abs=0 even_pairs=177 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=10368 0.7s
+13508 OK singles=336 odd_abs=0 even_pairs=169 abs_fallback=0 even_fallback=0 T_single=22 T_pairs=1 max_span=10368 0.7s
+13521 OK singles=339 odd_abs=0 even_pairs=171 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=2 max_span=14092 0.7s
+13534 OK singles=345 odd_abs=0 even_pairs=174 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=2 max_span=10368 0.6s
+13547 OK singles=343 odd_abs=0 even_pairs=172 abs_fallback=0 even_fallback=0 T_single=27 T_pairs=1 max_span=10477 0.7s
+13560 OK singles=341 odd_abs=0 even_pairs=171 abs_fallback=0 even_fallback=0 T_single=25 T_pairs=0 max_span=10368 0.6s
+13573 OK singles=338 odd_abs=0 even_pairs=170 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=0 max_span=10368 0.6s
+13586 OK singles=345 odd_abs=0 even_pairs=174 abs_fallback=0 even_fallback=0 T_single=23 T_pairs=1 max_span=11250 0.7s
+13599 OK singles=352 odd_abs=0 even_pairs=177 abs_fallback=0 even_fallback=0 T_single=28 T_pairs=2 max_span=12592 0.6s
+13612 OK singles=347 odd_abs=0 even_pairs=175 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=12750 0.7s
+13625 OK singles=349 odd_abs=0 even_pairs=176 abs_fallback=0 even_fallback=0 T_single=17 T_pairs=2 max_span=14269 0.7s
+13638 OK singles=357 odd_abs=0 even_pairs=180 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=10368 0.6s
+13651 OK singles=359 odd_abs=0 even_pairs=181 abs_fallback=0 even_fallback=0 T_single=21 T_pairs=0 max_span=12750 0.7s
+13664 OK singles=358 odd_abs=0 even_pairs=180 abs_fallback=0 even_fallback=0 T_single=24 T_pairs=2 max_span=11684 0.7s

@@ -461,15 +461,24 @@ def construct(n):
                 cnt[d] += 1
         return [(t, k) for t, k in gs if all(cnt[d] >= KMIN for d in dirs(t))]
     sc.TILING[0] = 'hybrid'
-    lo, hi = N // 4, N - len(top) - 80
-    while lo < hi:
-        mid = (lo + hi) // 2
-        if len(gadgets_upto(mid)) >= G:
-            hi = mid
-        else:
-            lo = mid + 1
-    A = lo
-    allg = sorted(gadgets_upto(A + A // 50), key=lambda tk: tk[0][3] * tk[1])
+    if KMIN == 0:   # fast path: one enumeration; A = max cell of the G-th smallest gadget
+        hi = N - len(top) - 80
+        every = sorted((tk for tk in sc.base_squares(hi) if not (tk[1] == 1 and tuple(tk[0]) in first)),
+                       key=lambda tk: tk[0][3] * tk[1])
+        if len(every) < G:
+            return None, "base short"
+        A = max(N // 4, every[G - 1][0][3] * every[G - 1][1])
+        allg = [tk for tk in every if tk[0][3] * tk[1] <= A + A // 50]
+    else:
+        lo, hi = N // 4, N - len(top) - 80
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if len(gadgets_upto(mid)) >= G:
+                hi = mid
+            else:
+                lo = mid + 1
+        A = lo
+        allg = sorted(gadgets_upto(A + A // 50), key=lambda tk: tk[0][3] * tk[1])
     bs = allg[:G]
     if len(bs) < G:
         return None, "base short"
