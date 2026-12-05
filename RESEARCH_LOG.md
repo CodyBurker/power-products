@@ -633,3 +633,8 @@ basis targets) and the counting lemmas, which are checked by scripts.
   (`research/scratch/sq/N03000.lean`, compiled with `lake env lean`).
 - Proof variant end to end: fails at n = 1000 (base short) and 1500–4000 (top absorption),
   succeeds at 6000, 8000, 12000 and 20000 (≈ 0.1–0.2 s each). Target N₀ ≈ 6000 (plan §2).
+- Fix: master commit with `Design.lean` failed the axiom audit of `scripts/check.sh` (its awk
+  dropped nested namespaces `V4`, `SqGadget`, giving unknown constants). I missed it because I
+  piped check.sh into `tail`, which hides the exit code. Fixed the audit to keep a namespace
+  stack; check.sh now passes with every Design theorem audited (standard axioms only). Always
+  test `check.sh` by its exit code.

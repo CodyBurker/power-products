@@ -33,9 +33,10 @@ AUDIT="$(mktemp --suffix=.lean)"; trap 'rm -f "$AUDIT"' EXIT
   for f in "${LIB[@]}"; do
     mod="${f%.lean}"; echo "import ${mod//\//.}"
   done
-  # Fully qualified theorem names: namespace + `theorem` declarations (single-level namespaces).
+  # Fully qualified theorem names: the stack of enclosing namespaces (sections add nothing) + name.
   for f in "${LIB[@]}"; do
-    awk '/^namespace /{ns=$2} /^end /{ns=""} /^(private )?theorem /{n=($1=="private")?$3:$2; if(ns!="") n=ns"."n; print "#print axioms " n}' "$f"
+    awk '/^namespace /{st[++d]=$2} /^(noncomputable )?section/{st[++d]=""} /^end( |$)/{if(d>0)d--}
+         /^(private )?theorem /{n=($1=="private")?$3:$2; p=""; for(i=1;i<=d;i++) if(st[i]!="") p=p st[i] "."; print "#print axioms " p n}' "$f"
   done
 } > "$AUDIT"
 OUT="$(lake env lean "$AUDIT")"
