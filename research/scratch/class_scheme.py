@@ -1,0 +1,222 @@
+"""Class scheme for the exponent partition (E'') — research prototype, designed to be provable.
+
+Key structural fact (square_architecture.md): below the top interval, E is a union of classes
+    E_s = s * { k 7-rough : A / max(tile(s)) < k <= A / s }     (s 7-smooth),
+i.e. each class is a dilated interval of 7-rough numbers (up to the finitely many core / swap
+modifications).  The class s = 1 is "the rough class".
+
+Scheme (every step is an explicit rule with a counting proof; no run-parity bookkeeping):
+  1. top interval I = [M, top] of consecutive integers in E (everything above the largest base).
+  2. each class s >= 2 (below M): sorted consecutive pairing (x_1, x_2), (x_3, x_4), ...;
+     an odd class leaves one singleton.  All these pairs are grouped GLOBALLY by difference,
+     consecutively in position order, two pairs of equal difference = one square.  At most one
+     pair per difference is left; it is dissolved into two singletons.
+  3. odd singletons y: absorber square {y, a, b, c} of unused rough numbers (y + c = a + b or
+     y + a = b + c).  even singletons: sorted, paired consecutively (e, e + D), each pair gets a
+     rough partner pair (o, o + D) (exists by CRT for every even D).
+  4. the rough class minus the absorber cells: in each row mod 210 pair consecutive remaining
+     cells (differences 210 * gap; a gap > 1 just means a larger difference — no parity
+     condition); group all rough pairs globally by difference.  Leftovers (<= 1 pair per
+     difference, the top cell of each odd row) go to T.
+  5. T is absorbed by I: T pairs (y, z) get partner pairs (t, t + z - y) in I, T singletons are
+     paired consecutively first; I minus the partner cells is cut into squares (interval with
+     isolated holes).
+Returns (squares, stats) or (None, reason).  Squares are (x, p, q) = {x, x+p, x+q, x+p+q}.
+"""
+from collections import defaultdict
+from math import gcd
+
+WIN = [630]
+
+
+def smooth_part(x):
+    s = 1
+    for p in (2, 3, 5, 7):
+        while x % p == 0:
+            x //= p
+            s *= p
+    return s
+
+
+def sq_of_pairs(a, b, d):
+    """Two disjoint pairs (a, a+d), (b, b+d), a < b, as a square (x, p, q)."""
+    if a > b:
+        a, b = b, a
+    if b > a + d:
+        return (a, d, b - a)
+    return (a, b - a, d)
+
+
+def group_global(pairs):
+    """pairs: list of (lo, d).  Group consecutive (by lo) pairs of equal d.  Returns
+    (squares, leftover pairs)."""
+    byd = defaultdict(list)
+    for lo, d in pairs:
+        byd[d].append(lo)
+    sq, left = [], []
+    for d, xs in byd.items():
+        xs.sort()
+        if len(xs) % 2:                     # one pair of difference d is left over: an
+            i = (hash(d) * 0x9E3779B1 >> 7) % (len(xs) // 2 + 1) * 2   # even index, spread
+            left.append((xs.pop(i), d))
+        for a, b in zip(xs[0::2], xs[1::2]):
+            sq.append(sq_of_pairs(a, b, d))
+    return sq, left
+
+
+SINGLE = ['spread']
+
+
+def class_scheme(E, greedy=None, single=None):
+    single = single or SINGLE[0]
+    E = sorted(E)
+    Es = set(E)
+    top = E[-1]
+    M = top
+    while M - 1 in Es:
+        M -= 1
+    st = {'M': M, 'top': top}
+    classes = defaultdict(list)
+    for x in E:
+        if x < M:
+            classes[smooth_part(x)].append(x)
+    rough = set(classes.pop(1, []))
+    st['classes'] = len(classes)
+    st['rough'] = len(rough)
+    squares, singles, pairs = [], [], []
+    # step 2: classes s >= 2
+    lo_all = min(min(xs) for xs in classes.values())
+    for ci, (s, xs) in enumerate(sorted(classes.items())):
+        xs.sort()
+        if len(xs) % 2:
+            if single == 'top':
+                i = len(xs) - 1
+            elif single == 'bottom':
+                i = 0
+            else:   # spread the singletons evenly over the low range (golden-ratio sequence)
+                tgt = lo_all + (M - lo_all) * ((ci * 0.6180339887) % 1)
+                i = min(range(0, len(xs), 2), key=lambda j: abs(xs[j] - tgt))
+            singles.append(xs.pop(i))
+        for a, b in zip(xs[0::2], xs[1::2]):
+            pairs.append((a, b - a))
+    sq, left = group_global(pairs)
+    squares += sq
+    for lo, d in left:
+        singles += [lo, lo + d]
+    st['class_squares'] = len(sq)
+    st['singles'] = len(singles)
+    # step 3: absorbers
+    yev = sorted(y for y in singles if y % 2 == 0)
+    if len(yev) % 2:
+        # #even(E) is even, so #even(I) is odd: move the bottom of I (M, or M and M + 1) down
+        ext = [M] if M % 2 == 0 else [M, M + 1]
+        singles += ext
+        M += len(ext)
+        st['M_shift'] = len(ext)
+    yodd = sorted(y for y in singles if y % 2)
+    yev = sorted(y for y in singles if y % 2 == 0)
+
+    rlo = min(rough)
+
+    def isolated(x):
+        # x is a free rough cell whose row neighbours are free: removing it makes a gap of 2 only
+        return x in rough and (x - 210 in rough or x - 210 < rlo) and (x + 210 in rough or
+                                                                     x + 210 >= M)
+    W = WIN[0]
+    maxspan = 0
+    for y in yodd:
+        best = None
+        for strict in (True, False):
+          cand = sorted(x for x in range(y - W, y + W + 1) if (isolated if strict else rough.__contains__)(x))
+          for a in cand:
+            for b in cand:
+                if b <= a:
+                    continue
+                for c in (a + b - y, y + a - b, y + b - a):
+                    # squares {y, c, a, b} with y + c = a + b, or y + b = a + c, or y + a = b + c
+                    if (isolated(c) if strict else c in rough) and c not in (a, b) and c < M \
+                            and abs(c - a) != 210 and abs(c - b) != 210 and abs(a - b) != 210:
+                        span = max(y, a, b, c) - min(y, a, b, c)
+                        if best is None or span < best[0]:
+                            best = (span, a, b, c)
+            if best and best[0] <= 2 * 210:
+                break
+          if best:
+              break
+          st['abs_fallback'] = st.get('abs_fallback', 0) + 1
+        if best is None:
+            return None, f"no odd absorber for {y} {st}"
+        span, a, b, c = best
+        maxspan = max(maxspan, span)
+        for x in (a, b, c):
+            rough.discard(x)
+        xs = sorted((y, a, b, c))
+        squares.append((xs[0], xs[1] - xs[0], xs[2] - xs[0]))
+    maxD = 0
+    epairs, rem = [], list(yev)
+    while rem:          # consecutive pairing, but never at distance 210 (the partner pair would
+        a_ = rem.pop(0)  # be two adjacent cells of one rough row)
+        k = next((k for k, b_ in enumerate(rem) if b_ - a_ != 210), 0)
+        epairs.append((a_, rem.pop(k)))
+    for e1, e2 in epairs:
+        D = e2 - e1
+        maxD = max(maxD, D)
+        near = sorted(range(e1 - 4 * W + 1, e1 + 4 * W, 2), key=lambda o: abs(o - e1))
+        o = next((o for o in near if isolated(o) and isolated(o + D) and o + D < M
+                  and D != 210), None)
+        if o is None:
+            st['even_fallback'] = st.get('even_fallback', 0) + 1
+            st.setdefault('efb', []).append((e1, D))
+            o = next((o for o in range(e1 + 1, e1 + 4 * W, 2) if o in rough and o + D in rough
+                      and o + D < M), None)
+        if o is None:
+            o = next((o for o in range(e1 - 1, e1 - 4 * W, -2) if o in rough and o + D in rough),
+                     None)
+        if o is None:
+            return None, f"no even partner for {(e1, e2)} {st}"
+        rough.discard(o)
+        rough.discard(o + D)
+        squares.append(sq_of_pairs(e1, o, D))
+    st.update(odd_abs=len(yodd), even_pairs=len(yev) // 2, max_abs_span=maxspan, max_even_D=maxD)
+    # step 4: rough rows
+    rows = defaultdict(list)
+    for x in rough:
+        rows[x % 210].append(x)
+    T, rpairs = [], []
+    for r, xs in rows.items():
+        xs.sort()
+        if len(xs) % 2:
+            T.append(xs.pop())
+        for a, b in zip(xs[0::2], xs[1::2]):
+            rpairs.append((a, b - a))
+    sq, left = group_global(rpairs)
+    squares += sq
+    st['rough_diffs'] = len({d for _, d in rpairs})
+    st['T_single'] = len(T)
+    st['T_pairs'] = len(left)
+    # step 5: top interval, Lemma H (research/scratch/holes_lemma.py)
+    from holes_lemma import interval_with_holes
+    T.sort()
+    lo = M
+    if len(T) % 2:
+        T.append(M)
+        lo = M + 1
+    h2 = len(T) // 2      # pair T[i] with T[i + h2]: differences >= 7 (needed by Lemma H)
+    tp = [(T[i], T[i + h2] - T[i]) for i in range(h2)] + left
+    if any(D < 7 for _, D in tp):
+        return None, f"T pair with difference < 7 {st}"
+    holes = []
+    for y, D in sorted(tp, key=lambda t: -t[1]):
+        t = next((t for t in range(lo + 3, top - 2 - D)
+                  if all(abs(t - h) >= 7 and abs(t + D - h) >= 7 for h in holes)), None)
+        if t is None:
+            return None, f"top absorption failed for D={D} {st}"
+        holes += [t, t + D]
+        squares.append(sq_of_pairs(y, t, D))
+    st['holes'] = len(holes)
+    try:
+        squares += interval_with_holes(lo, top, holes)
+    except AssertionError as e:
+        return None, f"Lemma H hypotheses fail: {e} {st}"
+    st['max_span'] = max(p + q for x, p, q in squares)
+    return squares, st

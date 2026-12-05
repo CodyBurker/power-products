@@ -491,9 +491,11 @@ def construct(n):
     E = set(range(1, N + 1)) - cells - C - top
     assert len(E) == 4 * G
     M = max(cells)
-    if PAIRING[0] == 'rows':
+    if PAIRING[0] in ('rows', 'class'):
         import row_scheme
-        sq, st = row_scheme.row_scheme(E, square_greedy)
+        import class_scheme
+        sq, st = (row_scheme.row_scheme if PAIRING[0] == 'rows'
+                  else class_scheme.class_scheme)(E, square_greedy)
         if sq is None:
             return None, f"row scheme: {st}"
         ROW_STATS[0] = st
