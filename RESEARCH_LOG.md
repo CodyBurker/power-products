@@ -131,6 +131,30 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   cover (pair columns, pack parallelograms, partition the complement into additive cubes,
   repair a small exceptional set with CP-SAT) and measure the exceptional set's size.
 
+## 2026-12-05 — n = 86: an insufficient-reserve guard, not a mathematical obstruction
+
+- **Claim.** `n = 86` is the only value in 41..225 with no stored solution, and the only failure in
+  `data/cube_sweep.csv` that rejects in 0.0 s (176, 206, 207, 212, 213, 217, 218 all run ≥ 60 s,
+  i.e. they hit the repair timeout). Branch `exp/n86-diagnosis`.
+- **Diagnosis (exact, reproduced).** `scripts/cube_construct.py` at n = 86, N = 172:
+  - `base_cubes(172, ·)` returns only **3** cubes for every reserve setting tested
+    (reserve = 0, 8, 16, 24, 32, 40 → K_target 10..5, cubes_available 3 in every case);
+  - therefore the repair must absorb `r = n − 8·3 = 62` numbers as bases;
+  - but only **61** numbers ≤ 172 are 7-smooth (and only 24 are 3-smooth), so `r = 62 > 61`;
+  - the guard `if r > len(smooth3): return None, len(bc), 2 * r` fires, and the construction is
+    abandoned **before any repair is attempted**. Hence 0.0 s and `leftover = 2r = 124`.
+- **Why only n = 86.** n = 85 gives r = 61, exactly the count, and passes; n = 87 yields a fourth
+  base cube, so r = 55 and it passes. n = 86 is the unique n in range that lands one above the
+  cliff of available smooth numbers.
+- **Consequence.** The failure says nothing about whether a solution for n = 86 exists, nor about
+  the difficulty of the covering problem there. The general `repair()` model needs no reserve, so
+  the abort is unnecessary: the 3-/7-smooth reserve is only needed by the *specialised*
+  `repair_smooth()` path.
+- **Fix under test.** Replace the bail-out with a fall-through to an empty reserve, letting
+  `repair()` (general CP-SAT, primes as balance equations) handle the entire 124-number leftover;
+  budget 900 s, versus the 60 s that produced the recorded "failure".
+- **Status.** Running. No solution for n = 86 is claimed yet, and none is stored.
+
 ## 2026-12-05 — Cube construction works for large n (n = 2000..3400 sampled)
 
 - **Tool.** `scripts/cube_construct.py`: 7-rough columns paired in order of size; each

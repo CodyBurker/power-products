@@ -247,7 +247,12 @@ def construct_parts(n: int, reserve: int = 16, timeout: float = 60):
                 break
     bc = base_cubes(N, 8 * K)
     if r > len(smooth3):
-        return None, len(bc), 2 * r
+        # Not enough 3-/7-smooth numbers exist to reserve r of them as repair bases. n = 86 is
+        # the first such case: base_cubes finds only 3 cubes at N = 172, so r = 86 - 24 = 62,
+        # while only 61 numbers <= 172 are 7-smooth. The specialised smooth repair is then
+        # impossible -- but the general repair does not need a reserve at all, so fall through
+        # with an empty reserve instead of abandoning the whole construction.
+        keep = set()
     used = {x for cb in bc for x in cb}
     rest = set(range(1, N + 1)) - used - keep
     ec = exponent_cubes(rest, len(bc))
