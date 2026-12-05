@@ -620,3 +620,16 @@ basis targets) and the counting lemmas, which are checked by scripts.
   certificate on [10⁵, m·10⁵) (`chain1_cover`, `chain2_cover`). Main: `oddT0_next`, `oddT0_two`,
   `evenT0_next`, `evenT0_two`. Integer t; real t follows via ⌊t⌋.
 - check.sh passes; standard axioms only.
+
+## 2026-12-05 — WP1: designs ⇒ solutions; first square-design certificate
+
+- `PowerProducts/Design.lean`: `Item` (lhs, rhs, smooth defects dl, dr as ℕ⁴ exponent vectors),
+  `items_defect`, `balanced_of_items`, `solution_of_items`. `SqGadget` (tile vectors t1 + t4 =
+  t2 + t3, multiplier k, exponent square, flip) with `SqGadget.valid`. Decidable certificate
+  form `solution_of_sqCert` (core balanced by `decide`, gadget checks, total defect,
+  `fastPermCheck`).
+- `scripts/square_lean.py N`: re-reads the square construction's output as `SqGadget`s. At
+  n = 3000 (greedy variant): 749 gadgets, kernel check 6.5 s, 67 KB
+  (`research/scratch/sq/N03000.lean`, compiled with `lake env lean`).
+- Proof variant end to end: fails at n = 1000 (base short) and 1500–4000 (top absorption),
+  succeeds at 6000, 8000, 12000 and 20000 (≈ 0.1–0.2 s each). Target N₀ ≈ 6000 (plan §2).

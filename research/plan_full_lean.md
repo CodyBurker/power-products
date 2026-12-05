@@ -38,6 +38,18 @@ Consequences:
    finite-range certificate. The Python-checked lemmas hold from 77170, but the construction
    itself works from about 6000 (class sweep) and the greedy variant from 1000.
 
+### Measurements for the finite range (2026-12-05)
+
+* The proof variant of the square construction (`ASSIGN = proof`, class scheme) succeeds from
+  about n = 6000. It fails at 1500–4000 at the top-absorption step. Python needs about 0.1 s per n.
+* A square-design certificate (`scripts/square_lean.py`, checked by `solution_of_sqCert`) at
+  n = 3000: 749 gadgets, **6.5 s** kernel check, 67 KB (≈ 22 bytes per n).
+* Hence for 1000 < n < 6000 (N₀ ≈ 6000): about 10 CPU-hours, and ≈ 400 MB as written. Planned
+  compaction: Lean recomputes the bases from A, and only (e, p, q, flip) per gadget is stored,
+  for about 50 MB.
+* The per-n hypotheses of the general theorem must be cheap: computed from the period tables in
+  O(#classes) kernel steps, not by running the construction. Target **N₀ ≈ 6000**.
+
 ## 3. Work packages
 
 Lean code that is verified goes in `PowerProducts/`, and experiments in `research/scratch/`. Every
