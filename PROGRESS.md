@@ -32,6 +32,7 @@ is `research/plan_full_lean.md`.
 | Gadgets: x = val(sv x)·rough x; gadget (tileOf(sv x), rough x); x ≤ cellMax x ≤ 6x; cells of a gadget share it (base set is a union of gadgets); (B2) non-base x ≤ A ⇒ A < 6x; fiber count #{x ≤ A : sv x = v} = Φ(A/val v); capacity lower bound G(A) ≥ Σ_{v∈L} Φ(A/val v) | PROVEN (standard axioms) | `PowerProducts/Gadget.lean` |
 | Lemma 0: the four cores (n mod 4) are balanced for every N ≥ 20 (`core_balanced`, symbolic in N); closed-form Φ for kernel use (`roughCountFast_eq`) | PROVEN (standard axioms) | `PowerProducts/Core.lean`, `PowerProducts/Rough.lean` |
 | Base selection: core gadgets excluded; `gcount r A` (non-core gadgets with max ≤ A) grows by ≤ 1 per step and is unbounded; `selA r G` (least A with ≥ G) has `gcount = G` exactly; `|baseSet r A| = 4·gcount r A` | PROVEN (standard axioms) | `PowerProducts/Base.lean` |
+| 7-rough sequence ρ(i) = 210⌊i/48⌋ + RES[i mod 48]: coprime, Φ(ρ(i)) = i+1, every rough number is some ρ(i), ρ(i+48) = ρ(i)+210, gaps ∈ {2,4,6,8,10} | PROVEN (standard axioms; residues kernel-checked) | `PowerProducts/RoughSeq.lean` |
 | Basic library: `prodPow` algebra (append, perm, `= List.prod`), `isPermOfRange_iff` (↔ `List.Perm` of `range' 1 m`), `Solution.ofPerm`, `Solution.swap`, `Solution.length` | PROVEN (standard axioms only) | `PowerProducts/Basic.lean` |
 | Cube gadget: multiplicative 3-cube of bases + additive 3-cube of exponents, sides by parity, is balanced (`cube_balanced`); balanced gadgets combine (`prodPow_flatMap_balanced`) | PROVEN (propext only) | `PowerProducts/Cube.lean`, `research/cube_gadgets.md` |
 | Cube-gadget construction (≈ 99% cubes + 32-number CP-SAT repair) solves n = 2000, 2200, …, 3400 | COMPUTATIONALLY VERIFIED | `scripts/cube_construct.py` |
@@ -50,7 +51,7 @@ superseded.
 | 0 | `Main.lean` skeleton: final theorem from three ranges (conditional until done) | TODO | — |
 | 1 | Design ⇒ `Solution n` (square gadgets, core, defect vector) | DONE: `Design.lean` (`solution_of_items`, `solution_of_sqCert`); n = 3000 certificate checks in 6.5 s | `ccr-3f092685-h6ymcu` |
 | 2 | Bases: tiling exact cover, Φ table and the 53/35 bound, T0 ratios, capacity | IN PROGRESS: Φ bound, T0 ratios, smooth–rough decomposition, tiling exact cover PROVEN; next: gadgets, base set, capacity | `ccr-3f092685-h6ymcu` |
-| 3 | Exponent partition: period tables, Lemma D, P, E1 counting (H done) | TODO | — |
+| 3 | Exponent partition: period tables, Lemma D, P, E1 counting (H done) | IN PROGRESS: ρ / RES / gap set PROVEN; T0 ratios PROVEN | — |
 | 4 | Balance: D'Hondt, Lemma N, W, parity rank, Z counting (C, R, Z* done) | TODO | — |
 | 5 | Lean interval checker + analytic tail | TODO | — |
 | 6 | Finite range 1000 < n < N₀ | TODO (needs R1) | — |

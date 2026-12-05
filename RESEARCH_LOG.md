@@ -658,3 +658,4 @@ basis targets) and the counting lemmas, which are checked by scripts.
 - `PowerProducts/Base.lean`: `coreCell`, `topCell`, `gcount`, `baseSet`, `card_baseSet`
   (4 cells per gadget), `gcount_succ_le`, `gcount_mono`, `gcount_ge_six`, `gcount_unbounded`,
   `selA`, `gcount_selA` (exactly G gadgets at the threshold).
+- `PowerProducts/RoughSeq.lean`: RES, `rho`, `rho_coprime`, `roughCount_rho`, `rho_of_coprime`, `rho_add_48`, `rho_gap` (GAPS = {2,4,6,8,10}), `rho_lt_succ`.
