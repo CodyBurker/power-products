@@ -18,3 +18,9 @@ Both `scripts/search.py` and `scripts/search_h1.py` use n^2 pairing booleans; n 
 ## Greedy Schur-triple partition of the T3 exponent set — ABANDONED (weak heuristic)
 
 Largest-first greedy fails for 287 of n = 3..300. Not evidence that a partition does not exist.
+
+## T3 with one Schur triple (a + b = c) per base triple — DISPROVEN for large n
+
+Counting: each Schur triple holds at most two exponents above N/2, but T3 leaves ≈ 0.75 n such
+exponents for ≈ n/3 triples. CP-SAT confirms infeasibility of the exponent exact cover for
+n = 100, 150, 200, 300 (`research/scratch/t3_schur_cpsat.py`). Works for n <= 60 only.

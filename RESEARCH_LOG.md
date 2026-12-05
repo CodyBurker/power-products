@@ -79,3 +79,20 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   multiples {1,2,3,4,6} admit no relation with distinct exponent magnitudes), so about
   19N/72 + 5N/18 ≈ 0.542 N numbers are forced to be exponents, more than N/2. Hence the 2-adic and
   3-adic balance must be global (across classes), as in H1. Recorded in failed approaches.
+
+## 2026-12-05 — T3 with Schur triples: works for small n, DISPROVEN for large n (counting)
+
+- **Experiments.** `research/scratch/t3_cpsat.py triple 3 40`: a T3 solution with a Schur triple
+  per base triple and global 2/3 balance exists for every n = 3..40 except n = 37 (timeout, not
+  infeasible). `research/scratch/t3_schur_cpsat.py` (exact cover of the exponent set by Schur
+  triples, class-1 bases free): feasible n = 37, 60; **INFEASIBLE n = 100, 150, 200, 300**
+  (CP-SAT proves it in < 1 s).
+- **Reason (paper argument).** A Schur triple a + b = c ≤ N has at most two elements above N/2.
+  T3 has about n/3 triples but leaves ≈ 0.75 n exponents above N/2 (n = 300: 225 > 2·97 + 2d).
+  So the per-triple version fails for all large n. **Lesson: the shape must let large exponents
+  cancel among themselves** — groups of 4+ elements such as {x, x+d, y, y+d}, which can all be
+  large. Per-class zero sums in T3 (classes m ≤ N/9 have 6 or 9 bases) have capacity ≈ 23N/54 ≈
+  0.43 N for large exponents against ≈ 0.375 N needed, so per-class T3 is not ruled out.
+- **Candidate next shape (T5, counting only).** m ≤ N/6: {m,2m,3m,4m,6m}; N/6 < m ≤ N/4:
+  {m,2m,3m,4m}; N/4 < m ≤ N/3: {m,2m,3m}; plus {8m,9m,12m} for m ≤ N/36. Asymptotically
+  5N/18 + N/9 + N/12 + N/36 = N/2 bases; groups of 4 and 5 can be all large.
