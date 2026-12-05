@@ -294,3 +294,11 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   So the bottleneck moved from the cube cover to the small final balancing step. Next ideas:
   try several greedy variants (different leftover sets; now in the script), or make the leftover
   an interval so a translation-invariant gadget closes it without a solver.
+- **3-smooth reserve (`KEEP3`) closes the repair.** With the 4-AP exponent rule (hard elements
+  paired first) the whole-tile reserve is no longer needed: keep only 3-smooth numbers as the
+  reserve (the other cells of their tiles go to the exponent side), so the final repair balances
+  only the primes 2 and 3. Results (verified exactly, `research/scratch/tiling_construct.py`
+  with `KEEP3[0] = True`, reserve 24–28): **n = 20000 (150 s), 22500 (1627 s), 30000 (2227 s)
+  solved**; n = 25000 hit the 3000 s limit (CPU shared with the sweep). So the tiling base rule
+  + 4-AP exponent rule + 2-prime repair works on every tested n from 12500 to 30000 except 25000
+  (not yet finished). The only solver left is the 2-prime repair on ~24–28 numbers.
