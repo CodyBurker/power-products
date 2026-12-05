@@ -594,3 +594,18 @@ basis targets) and the counting lemmas, which are checked by scripts.
   failure ≤ 77169 (last `FAIL 77169 -9`); (E1) holds for every n in [77170, 1.2·10⁶]. The grid
   check (4477 intervals) and tail check cover beyond. Log: `data/explicit/e1_scan_robust.log`.
 - Z scan at n ≈ 1.005·10⁶, last failure 70029. Class sweep (6000..) near 73000.
+
+## 2026-12-05 (morning) — computer-assisted proof complete; owner requires full Lean proof
+
+- Class sweep (`class_sweep.py`, 3 shards) covers every n in [6000, 77169]: 71170 OK lines, no
+  failure, no gap. Shards stopped past 77600 (overlap only). With the greedy sweep (1000..6000),
+  Lean ≤ 1000 and the lemmas from 77170, **every n ≥ 3 is covered by a computer-assisted proof**.
+- End-to-end review of `proof_draft.md` as a proof (sub-agent; `research/scratch/AUDIT_proof.md`):
+  no BUG. The ranges join: A(n) is monotone, A = 1.5·10⁶ is first reached at n = 786302, so the
+  per-n scans are needed only to 786302. There are 4 GAPs (the conclusion still holds) and 12 NITs.
+  The E1 margin at 77170–77173 is only 3.
+- **Owner: full Lean certification is mandatory.** New plan `research/plan_full_lean.md`.
+- Kernel throughput measured (`research/scratch/bench/kernel_throughput.lean`): 10⁵ `Nat`-recursion
+  steps take ≈ 4 s, 10⁵ list-fold steps ≈ 8 s, 2.1·10⁴ gcds ≈ 3 s. Hence the per-n scans cannot be
+  replayed in Lean, and stored certificates are feasible only up to N₀ ≈ 3000–5000. The critical
+  path is threshold reduction (R1) or cheaper certificates.

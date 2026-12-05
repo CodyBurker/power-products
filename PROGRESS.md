@@ -7,7 +7,13 @@ _Last updated: 2026-12-05 (research run 1 in progress)._
 
 ## Status of the main conjecture
 
-`PowerProductConjecture` (∀ n ≥ 3, `Nonempty (Solution n)`): **UNRESOLVED**.
+`PowerProductConjecture` (∀ n ≥ 3, `Nonempty (Solution n)`): **UNRESOLVED in Lean**.
+
+Milestone reached 2026-12-05: a **computer-assisted proof** (Python-checked, not Lean) covers every
+n ≥ 3. That is Lean certificates for n ≤ 1000, exact sweeps for 1000..77169 and the lemmas of
+`research/proof_draft.md` from 77170. An independent end-to-end review found no bug
+(`research/scratch/AUDIT_proof.md`). **The owner requires a full Lean proof**; the plan in force
+is `research/plan_full_lean.md`.
 
 ## Established
 
@@ -28,22 +34,20 @@ _Last updated: 2026-12-05 (research run 1 in progress)._
 
 ## Plan in force
 
-The owner adopted `research/plan_review.md` on 2026-12-05. It replaces the phase order in
-CHARTER.md §6–§9; the charter's integrity, git and documentation rules still apply.
+**`research/plan_full_lean.md`** (adopted 2026-12-05; full Lean certification is mandatory).
+The older table of `research/plan_review.md` steps is kept in the log; steps 0a–8 are done or
+superseded.
 
-| # | Step | Status | Owner / branch |
+| WP | Step | Status | Owner / branch |
 |---|---|---|---|
-| 0a | Faithfulness note: does `Solution n` match Friedman's statement? | IN PROGRESS | `ccr-3f092685-h6ymcu` |
-| 0b | Literature check beyond the original page (OEIS, later citations) | DONE: nothing found | `research/literature.md` |
-| 0c | Recount solutions for n = 3..9 against Hoffman's published counts | IN PROGRESS | `ccr-3f092685-h6ymcu` |
-| 1 | Constraint solver on the class zero-sum design formulation; sweep n = 3..~150 | PARTIAL: n ≤ 40 (CP-SAT stalls beyond); superseded by cube covers | `ccr-3f092685-h6ymcu` |
-| 2 | Lean `by decide` certificates for the sweep (core-only) | DONE for n ≤ 40 | `PowerProducts/Certificates/` |
-| 3 | **Main gate:** structured solutions, look for a pattern uniform in n or n mod M | IN PROGRESS: cube covers | `ccr-3f092685-h6ymcu` |
-| 4 | Lean reduction theorem: a design gives a `Solution n` | blocked on 3 | — |
-| 5 | Formalise the pattern: one infinite family, then all n | blocked on 3, 4 | — |
-| 6 | Independent check of Lemma (B): recompute Φ, G(A), Σ_τ 1/max τ = C/4, the analytic error vs 0.00145 N crossover | IN PROGRESS | `help/verify-capacity` (hermes sub-agent; runs outside this repo, lands on that branch) |
-| 7 | Independent check of Lemma (E1): per-period rough-pair counts, blocked cells ≤ 6i, the 15⌊(M−α−D)/210⌋ > 12i inequality | IN PROGRESS | `help/verify-e1` (hermes sub-agent; runs outside this repo, lands on that branch) |
-| 8 | Adjacent-literature memo, narrow: PTE equivalence, absorption/divisibility barriers, prior existence theorem | IN PROGRESS | `help/lit-memo` (hermes sub-agent; runs outside this repo, lands on that branch) |
+| 0 | `Main.lean` skeleton: final theorem from three ranges (conditional until done) | TODO | — |
+| 1 | Design ⇒ `Solution n` (square gadgets, core, defect vector) | TODO | `ccr-3f092685-h6ymcu` |
+| 2 | Bases: tiling exact cover, Φ table and the 53/35 bound, T0 ratios, capacity | TODO | `ccr-3f092685-h6ymcu` |
+| 3 | Exponent partition: period tables, Lemma D, P, E1 counting (H done) | TODO | — |
+| 4 | Balance: D'Hondt, Lemma N, W, parity rank, Z counting (C, R, Z* done) | TODO | — |
+| 5 | Lean interval checker + analytic tail | TODO | — |
+| 6 | Finite range 1000 < n < N₀ | TODO (needs R1) | — |
+| R1 | Threshold reduction (critical path; see plan §2) | TODO | `ccr-3f092685-h6ymcu` |
 
 When you take a step, write your branch name in the last column, commit and push **before**
 doing the work, so a concurrent agent does not duplicate it.

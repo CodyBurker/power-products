@@ -297,8 +297,7 @@ window lemma and Lemma P (Pd) (`AUDIT_tables.md`), with every fix applied and th
 the E1 scan to 1.2·10⁶.
 
 Remaining:
-* Z scan to 1.2·10⁶ and the class sweep to n = 77169 (both running).
-* An end-to-end logical review of this document as a proof (that the lemmas, as stated, chain
-  to "every n ≥ 77170 has a solution", with no case left out).
-* Optional: Lean versions of the counting lemmas (E1, Z, B), which would need verified period
-  tables and verified scans.
+* Fold in the end-to-end review `research/scratch/AUDIT_proof.md` (no BUG; 4 GAPs: Lemma S
+  crossing-pair gap 13, the proof of M ≤ A + 9, a "Lemma 0" for the cores, the analytic tail
+  written out). Class sweep done (6000..77169, all OK); E1 scan done; Z scan passed 1.1·10⁶.
+* **Mandatory** (owner, 2026-12-05): a full Lean proof; see `research/plan_full_lean.md`.
