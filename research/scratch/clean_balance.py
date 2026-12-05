@@ -27,6 +27,7 @@ import heapq
 from collections import defaultdict
 
 STATS = {}
+BIG = [5000]
 BASIS = ((1, 0, 0, 0), (0, 1, 0, 0), (-2, 0, 1, 0), (0, 2, 0, -1))
 
 
@@ -58,17 +59,31 @@ def assign_clean(info, squares):
         types[(u, v)].append(g)
         pop[u] += 1
         pop[v] += 1
-    heap = [(1 / len(gs), key) for key, gs in types.items()]
-    heapq.heapify(heap)
     filled = defaultdict(int)
     ones = defaultdict(int)
     out = [None] * G
-    for sq in sorted(squares, key=lambda s: (max(s[1], s[2]), s[1] + s[2])):
+    srt = sorted(squares, key=lambda s: (max(s[1], s[2]), s[1] + s[2]))
+    t0 = next((k for k in types if set(k) == {BASIS[0], BASIS[1]}), None)
+    nbig = sum(1 for s in srt if max(s[1], s[2]) > BIG[0]) if t0 else 0
+    if t0 and nbig > len(types[t0]) // 2:
+        nbig = 0
+    # squares with a coefficient > BIG go to the T0 type (directions e1, e2), from its END, so
+    # the proportional dealing below fills the T0 type from its start
+    big_slots = types[t0][len(types[t0]) - nbig:] if nbig else []
+    cap = {k: len(gs) - (nbig if k == t0 else 0) for k, gs in types.items()}
+    heap = [(1 / cap[k], k) for k in types if cap[k] > 0]
+    heapq.heapify(heap)
+    order = []
+    for sq in srt[:len(srt) - nbig]:
         _, key = heapq.heappop(heap)
         g = types[key][filled[key]]
         filled[key] += 1
-        if filled[key] < len(types[key]):
-            heapq.heappush(heap, ((filled[key] + 1) / len(types[key]), key))
+        if filled[key] < cap[key]:
+            heapq.heappush(heap, ((filled[key] + 1) / cap[key], key))
+        order.append((g, sq))
+    order += list(zip(big_slots, srt[len(srt) - nbig:]))
+    STATS['nbig'] = nbig
+    for g, sq in order:
         u, v = info[g]
         x, p, q = sq
         # p goes to v (dv) unless swapped; put the smaller coefficient on the rarer direction
@@ -149,6 +164,14 @@ def balance_clean(gads, swap):
         assert not any(parity_vec(D))
     if not all(b in D for b in BASIS):
         return None, "basis direction missing"
+    for b in BASIS:
+        tot, mg = 0, None
+        for c in sorted(c for c, _ in D[b]):
+            m = (tot + 1) / c
+            if c > 2 and (mg is None or m < mg[0]):
+                mg = (round(m, 2), c, tot)
+            tot += c
+        STATS['margin', b] = mg
     bad = {b: first_gap([c for c, _ in D[b]]) for b in BASIS}
     bad = {d: b for d, b in bad.items() if b}
     if bad:

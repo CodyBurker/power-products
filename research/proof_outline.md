@@ -69,7 +69,11 @@ exact range can be pushed to 10⁸ by the same sieve. Essentially DONE (write-up
 complete coefficient multisets, the parity vector is fixable by swapping (1,2)-blocks, and the
 basis targets (|t_b| ≤ Σ_δ residual_δ·|coord_b δ|) are ≤ S_b, signs with total zero exist.
 Needed for all n > 10⁵:
-* (Z1) basis completeness under the proportional sorted assignment: each basis direction gets
+* (Z1) basis completeness under the proportional sorted assignment (squares with a coefficient
+  > BIG = 5000 go to the T0 type (e1, e2)). **Measured margin** min over c > 2 of
+  (1 + Σ smaller coefficients)/c on each basis direction (`clean_balance.STATS`): ≥ 13 for
+  n = 2·10⁴ … 2·10⁵ (≥ 6.6 at n = 6000), growing with n (≥ 99 at 2·10⁵) — completeness only
+  needs ≥ 1, so the proof can afford crude estimates. Former text: each basis direction gets
   a proportional sample of the sorted coefficient sequence, which starts with ≈ |I|/4 blocks
   (1, 2) and grows slowly; the 1s are balanced across directions. OPEN (needs the distribution of
   square sizes from (E) — mostly ≤ 420 — and the type shares, which are fixed fractions).
