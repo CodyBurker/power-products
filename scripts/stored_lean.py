@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Emit Lean certificates `certified_n_N : Nonempty (Solution N)` from stored solutions
-data/cube_solutions/nNNNNN.json.gz (untrusted generator; the Lean kernel checks everything).
+data/cube_solutions/nNNNNN.json.gz and data/other_solutions/ (untrusted generator; the Lean kernel checks everything).
 
 Each certificate states the full lhs/rhs lists and checks
   * the permutation condition with `fastPermCheck` (bitmask, `isPermOfRange_of_fastPermCheck`),
@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from verify import check  # noqa: E402
 
 DATA = ROOT / "data" / "cube_solutions"
+OTHER = ROOT / "data" / "other_solutions"   # solutions from other methods (e.g. n = 86, H1 model)
 OUT = ROOT / "PowerProducts" / "Certificates" / "Stored"
 ELSEWHERE = set(range(3, 41)) | {200}
 
@@ -64,7 +65,7 @@ def main():
     ap.add_argument("--max", type=int, default=10 ** 9)
     a = ap.parse_args()
     sols = {}
-    for f in sorted(DATA.glob("n*.json.gz")):
+    for f in sorted(DATA.glob("n*.json.gz")) + sorted(OTHER.glob("n*.json.gz")):
         n = int(re.findall(r"\d+", f.name)[0])
         if n in ELSEWHERE or n > a.max:
             continue

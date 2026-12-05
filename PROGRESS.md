@@ -16,7 +16,7 @@ _Last updated: 2026-12-05 (research run 1 in progress)._
 | Specification compiles on Lean 4.36.0; checksum recorded | verified | `PowerProducts.lean`, `SHA256SUMS` |
 | `Nonempty (Solution n)` for n = 3, 4, 5, 6 | PROVEN (kernel `decide`, no axioms) | `PowerProducts.lean` |
 | `Nonempty (Solution n)` for n = 7..40 | PROVEN (kernel `decide`, no axioms; < 1 s each) | `PowerProducts/Certificates/` |
-| **`solution_of_le_85`: ∀ n, 3 ≤ n ≤ 85 → `Nonempty (Solution n)`**; plus certificates for most n ≤ 261 (missing: 86, 212, 213, 217, 218, 243, 244, 249, 251, 253, 255, 257, 258) | PROVEN (standard axioms; kernel `decide` on stored solutions) | `PowerProducts/Certificates/Range.lean`, `Stored/`, `scripts/stored_lean.py` |
+| **`solution_of_le_400`: ∀ n, 3 ≤ n ≤ 400 → `Nonempty (Solution n)`** (n = 86 from the H1 model, found on `exp/n86-diagnosis`; the rest cube construction) | PROVEN (standard axioms; kernel `decide` on stored solutions) | `PowerProducts/Certificates/Range.lean`, `Stored/`, `scripts/stored_lean.py` |
 | Basic library: `prodPow` algebra (append, perm, `= List.prod`), `isPermOfRange_iff` (↔ `List.Perm` of `range' 1 m`), `Solution.ofPerm`, `Solution.swap`, `Solution.length` | PROVEN (standard axioms only) | `PowerProducts/Basic.lean` |
 | Cube gadget: multiplicative 3-cube of bases + additive 3-cube of exponents, sides by parity, is balanced (`cube_balanced`); balanced gadgets combine (`prodPow_flatMap_balanced`) | PROVEN (propext only) | `PowerProducts/Cube.lean`, `research/cube_gadgets.md` |
 | Cube-gadget construction (≈ 99% cubes + 32-number CP-SAT repair) solves n = 2000, 2200, …, 3400 | COMPUTATIONALLY VERIFIED | `scripts/cube_construct.py` |

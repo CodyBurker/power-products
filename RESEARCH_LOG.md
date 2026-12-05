@@ -224,3 +224,10 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   So the top window of the exponent set carries a further obstruction not visible mod m; or the
   greedy part fixes too much. Unresolved. The flexible CP-SAT repair (16 small bases, 16 free
   exponents) remains the working method.
+
+## 2026-12-05 — PROVEN: the conjecture holds for 3 ≤ n ≤ 400 (`solution_of_le_400`)
+
+- All n = 41..400 now have stored, verified solutions (cube construction with column-1 cubes and
+  retries; n = 86 from the H1 CP-SAT model, found by the agent on `exp/n86-diagnosis`, copied to
+  `data/other_solutions/`). `scripts/stored_lean.py --max 400` + `lake build`: 359 certificates
+  in ~40 s; `scripts/check.sh` passes; axioms: propext, Classical.choice, Quot.sound.
