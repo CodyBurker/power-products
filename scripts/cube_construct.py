@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""Construct Power Products solutions from cube gadgets plus a small CP-SAT repair (untrusted).
+
+Pipeline for N = 2n (see research/cube_gadgets.md):
+  1. Grid: x = s*k with s 7-smooth (row) and k 7-rough (column). Column k has cells
+     {s 7-smooth : s*k <= N}. For each column type (N // k) a max packing of the row set by
+     parallelograms {s1,s2,s3,s4}, s1*s4 = s2*s3, is computed (CP-SAT, cached).
+  2. Base cubes: adjacent columns k < k' share the packing of the smaller row set; each
+     parallelogram P gives the multiplicative cube P*{k, k'} (8 bases), until about
+     n - 2*reserve bases are taken.
+  3. Exponent cubes: the remaining numbers (minus a reserve of small 7-smooth numbers kept
+     for the repair) are split greedily into additive cubes {e + i*a + j*b + l*c}. Exactly as
+     many exponent cubes as base cubes are kept.
+  4. Repair: every number not in a cube is solved by the direct CP-SAT model restricted to that
+     set (a balanced signed pairing of the leftover set).
+Each base cube is paired with an exponent cube; sides by corner parity (balanced by
+`cube_balanced`). The result is checked with scripts/verify.py.
+
+Usage: scripts/cube_construct.py N_FROM N_TO [--reserve R] [--timeout S] [--out FILE]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from itertools import combinations
+from pathlib import Path
+
+from ortools.sat.python import cp_model
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from verify import check, factor  # noqa: E402
+
+PS = (2, 3, 5, 7)
+
+
+def rough(k: int) -> bool:
+    return all(k % p for p in PS)
+
+
+def smooth_upto(X: int) -> list[int]:
+    out = [1]
+    for p in PS:
+        out = [a * p ** e for a in out for e in range(64) if a * p ** e <= X]
+    return sorted(set(out))
+
+
+_pack_cache: dict[int, list[tuple[int, int, int, int]]] = {}
+
+
+def packing(X: int) -> list[tuple[int, int, int, int]]:
+    """Max set of disjoint parallelograms (s1,s2,s3,s4) with s1*s4 = s2*s3 in smooth_upto(X).
+    Returned as cube-ready tuples (a, au, av, auv)."""
+    if X in _pack_cache:
+        return _pack_cache[X]
+    R = smooth_upto(X)
+    prod: dict[int, list[tuple[int, int]]] = {}
+    for i, j in combinations(range(len(R)), 2):
+        prod.setdefault(R[i] * R[j], []).append((i, j))
+    paras = []
+    for pairs in prod.values():
+        for (i, j), (k, l) in combinations(pairs, 2):
+            if len({i, j, k, l}) == 4:
+                # R[i]*R[j] == R[k]*R[l]: cube corners a=R[i], auv=R[j], au=R[k], av=R[l]
+                paras.append((R[i], R[k], R[l], R[j]))
+    res: list[tuple[int, int, int, int]] = []
+    if paras:
+        m = cp_model.CpModel()
+        x = [m.NewBoolVar('') for _ in paras]
+        use: dict[int, list] = {}
+        for v, q in zip(x, paras):
+            for s in q:
+                use.setdefault(s, []).append(v)
+        for vs in use.values():
+            m.Add(sum(vs) <= 1)
+        m.Maximize(sum(x))
+        sv = cp_model.CpSolver()
+        sv.parameters.max_time_in_seconds = 10
+        sv.parameters.num_workers = 4
+        sv.Solve(m)
+        res = [q for v, q in zip(x, paras) if sv.Value(v)]
+    _pack_cache[X] = res
+    return res
+
+
+def base_cubes(N: int, target: int):
+    """Pair adjacent 7-rough columns k1 < k2 (by size); every parallelogram of the packing of the
+    smaller column's row set, times {k1, k2}, is a multiplicative cube (8 bases)."""
+    cols = [k for k in range(11, N + 1) if rough(k) and N // k >= 4]
+    cubes = []
+    taken = 0
+    for c in range(0, len(cols) - 1, 2):
+        k1, k2 = cols[c], cols[c + 1]
+        for (a, au, av, auv) in packing(N // k2):
+            if taken + 8 > target:
+                return cubes
+            # corners (i,j,l): b = s(i,j) * k_l
+            cubes.append(tuple(s * k for k in (k1, k2) for s in (a, au, av, auv)))
+            taken += 8
+    return cubes
+
+
+def exponent_cubes(S: set[int], want: int, window: int = 64):
+    """Greedy: repeatedly take the smallest element e and look for an additive cube in S."""
+    S = set(S)
+    cubes = []
+    for e in sorted(S):
+        if len(cubes) >= want:
+            break
+        if e not in S:
+            continue
+        near = sorted(x - e for x in S if e < x <= e + window * 8)
+        found = None
+        for ia, a in enumerate(near):
+            if e + a not in S:
+                continue
+            for b in near[ia + 1:]:
+                if b == a or not (e + b in S and e + a + b in S):
+                    continue
+                for c in near:
+                    if c in (a, b) or c <= b:
+                        continue
+                    pts = [e + i * a + j * b + l * c for l in (0, 1) for j in (0, 1) for i in (0, 1)]
+                    if len(set(pts)) == 8 and all(p in S for p in pts):
+                        found = pts
+                        break
+                if found:
+                    break
+            if found:
+                break
+        if found:
+            for p in found:
+                S.discard(p)
+            cubes.append(tuple(found))
+    return cubes
+
+
+def repair(X: list[int], timeout: float, workers: int = 4):
+    """Direct CP-SAT model on an arbitrary even-size set X: balanced signed pairing."""
+    X = sorted(X)
+    m = cp_model.CpModel()
+    y = {(a, k): m.NewBoolVar('') for a in X for k in X if a != k}
+    for k in X:
+        m.AddExactlyOne([y[k, j] for j in X if j != k] + [y[a, k] for a in X if a != k])
+    c = {}
+    for a in X:
+        if a == 1:
+            continue
+        w = sum(k * y[a, k] for k in X if k != a)
+        s = m.NewBoolVar('')
+        c[a] = m.NewIntVar(-max(X), max(X), '')
+        m.Add(c[a] == w).OnlyEnforceIf(s)
+        m.Add(c[a] == -w).OnlyEnforceIf(s.Not())
+    primes = sorted({p for a in c for p in factor(a)})
+    for p in primes:
+        m.Add(sum(factor(a).get(p, 0) * c[a] for a in c if a % p == 0) == 0)
+    sv = cp_model.CpSolver()
+    sv.parameters.max_time_in_seconds = timeout
+    sv.parameters.num_workers = workers
+    st = sv.Solve(m)
+    if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return None
+    L, R = [], []
+    for (a, k), v in y.items():
+        if sv.Value(v):
+            (L if a == 1 or sv.Value(c[a]) > 0 else R).append((a, k))
+    return L, R
+
+
+def repair_smooth(bases: list[int], exps: list[int], timeout: float, workers: int = 4):
+    """Specialised repair: the given 3-smooth bases (1 allowed) take the given exponents
+    bijectively, with signs, so that the 2-adic and 3-adic sums vanish."""
+    if len(bases) != len(exps):
+        return None
+    m = cp_model.CpModel()
+    y = {(b, e): m.NewBoolVar('') for b in bases for e in exps}
+    for b in bases:
+        m.AddExactlyOne([y[b, e] for e in exps])
+    for e in exps:
+        m.AddExactlyOne([y[b, e] for b in bases])
+    c = {}
+    for b in bases:
+        w = sum(e * y[b, e] for e in exps)
+        s = m.NewBoolVar('')
+        c[b] = m.NewIntVar(-max(exps), max(exps), '')
+        m.Add(c[b] == w).OnlyEnforceIf(s)
+        m.Add(c[b] == -w).OnlyEnforceIf(s.Not())
+    for p in (2, 3):
+        m.Add(sum(factor(b).get(p, 0) * c[b] for b in bases if b > 1) == 0)
+    sv = cp_model.CpSolver()
+    sv.parameters.max_time_in_seconds = timeout
+    sv.parameters.num_workers = workers
+    st = sv.Solve(m)
+    if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return None
+    L, R = [], []
+    for (b, e), v in y.items():
+        if sv.Value(v):
+            (L if b == 1 or sv.Value(c[b]) > 0 else R).append((b, e))
+    return L, R
+
+
+def construct(n: int, reserve: int = 16, timeout: float = 60):
+    """reserve: minimum number of small 7-smooth numbers kept out of the cubes. The leftover set
+    is then (reserve numbers, used as bases) + (as many leftover exponents)."""
+    N = 2 * n
+    K = max(0, (n - reserve) // 8)                     # target number of cube pairs
+    # 3-smooth numbers only: then the repair only has to balance the primes 2 and 3
+    # (a reserve with 7 and 14 but not 21 is infeasible). Column 1 never enters base cubes.
+    smooth3 = [x for x in smooth_upto(N) if x % 5 and x % 7]
+    # leftover exponents are nearly equal (top of the range), so sum of ±v_p(b) must vanish:
+    # pick the reserve with even total 2-adic and 3-adic valuation.
+    r = n - 8 * K                                      # r in [reserve, reserve + 7]
+    keep = set(smooth3[:r])
+    v = lambda x, p: factor(x).get(p, 0)
+    if sum(v(x, 2) for x in keep) % 2 or sum(v(x, 3) for x in keep) % 2:
+        base = smooth3[:r - 1]
+        for cand in smooth3[r - 1:]:
+            t = base + [cand]
+            if sum(v(x, 2) for x in t) % 2 == 0 and sum(v(x, 3) for x in t) % 2 == 0:
+                keep = set(t)
+                break
+        else:
+            for i, j in combinations(range(r, len(smooth3)), 2):
+                t = smooth3[:r - 2] + [smooth3[i], smooth3[j]]
+                if sum(v(x, 2) for x in t) % 2 == 0 and sum(v(x, 3) for x in t) % 2 == 0:
+                    keep = set(t)
+                    break
+    bc = base_cubes(N, 8 * K)
+    used = {x for cb in bc for x in cb}
+    rest = set(range(1, N + 1)) - used - keep
+    ec = exponent_cubes(rest, len(bc))
+    bc = bc[:len(ec)]                                # pair base and exponent cubes one-to-one
+    used = {x for cb in bc for x in cb} | {x for cb in ec for x in cb}
+    X = sorted(set(range(1, N + 1)) - used)
+    rep = repair_smooth(sorted(keep), [x for x in X if x not in keep], timeout)
+    if rep is None:
+        rep = repair(X, timeout)
+    if rep is None:
+        return None, len(bc), len(X)
+    L, R = rep
+    for b, e in zip(bc, ec):
+        for idx in range(8):
+            i, j, l = idx & 1, (idx >> 1) & 1, (idx >> 2) & 1
+            (L if (i + j + l) % 2 == 0 else R).append((b[idx], e[idx]))
+    return (sorted(L), sorted(R)), len(bc), len(X)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("n_from", type=int)
+    ap.add_argument("n_to", type=int)
+    ap.add_argument("--step", type=int, default=1)
+    ap.add_argument("--reserve", type=int, default=16)
+    ap.add_argument("--timeout", type=float, default=60)
+    ap.add_argument("--out", default=None)
+    args = ap.parse_args()
+    out = Path(args.out) if args.out else None
+    data = json.loads(out.read_text()) if out and out.exists() else {"solutions": [], "failures": []}
+    have = {r["n"] for r in data["solutions"]}
+    for n in range(args.n_from, args.n_to + 1, args.step):
+        if n in have:
+            continue
+        t0 = time.time()
+        sol, k, x = construct(n, args.reserve, args.timeout)
+        dt = time.time() - t0
+        if sol is None:
+            print(f"n={n}: repair FAILED (cubes={k}, leftover={x}) {dt:.1f}s", flush=True)
+            data["failures"].append({"n": n, "method": "cube+repair", "cubes": k, "leftover": x})
+        else:
+            ok, msg = check(n, *sol, direct_limit=0)
+            print(f"n={n}: cubes={k} leftover={x} verify={msg} {dt:.1f}s", flush=True)
+            data["solutions"].append({"n": n, "lhs": sol[0], "rhs": sol[1], "method": "cube+repair",
+                                      "cubes": k, "leftover": x, "runtime_s": round(dt, 2),
+                                      "python_verified": ok, "lean_verified": False})
+        if out:
+            data["solutions"].sort(key=lambda r: r["n"])
+            out.write_text(json.dumps(data, separators=(",", ":")).replace('{"n"', '\n{"n"') + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

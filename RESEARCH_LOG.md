@@ -130,3 +130,21 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   So column-pure cube covers with 7-smooth rows have slack for large N. Next: build an actual
   cover (pair columns, pack parallelograms, partition the complement into additive cubes,
   repair a small exceptional set with CP-SAT) and measure the exceptional set's size.
+
+## 2026-12-05 — Cube construction works for large n (n = 2000..3400 sampled)
+
+- **Tool.** `scripts/cube_construct.py`: 7-rough columns paired in order of size; each
+  parallelogram of the smaller column's 7-smooth row set (max packing, CP-SAT) times the column
+  pair is a base cube; the rest (minus a reserve of small 3-smooth numbers) is split greedily
+  into additive cubes; base and exponent cubes are paired one-to-one; the leftover (reserve as
+  bases + equally many leftover exponents) is solved by a 2-equation CP-SAT model (primes 2, 3).
+- **Results.** n = 2000, 2200, …, 3400: full solutions, verified by `scripts/verify.py`
+  (exact prime-exponent comparison). ≈ 99% of all numbers lie in cube gadgets
+  (n = 3400: 423 cube pairs = 6768 numbers, leftover 32). n = 1600, 1800 fail: the base side
+  yields too few cubes there (leftover 64–96 needs more bases than the reserve holds).
+- **Parity lesson.** Leftover exponents are nearly equal (the top of 1..2n), so the reserve's
+  total 2-adic and 3-adic valuations must be even, or balance is impossible (first attempt failed
+  for exactly this reason: total v2 = 29).
+- **Meaning for the proof.** Strong evidence for the covering conjecture with a *bounded*
+  exceptional part (32 numbers) for large n. A proof would need (a) a uniform description of the
+  base cubes and exponent cubes and (b) a uniform solution of the exceptional part.
