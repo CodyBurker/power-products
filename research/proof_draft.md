@@ -205,7 +205,8 @@ multiset of coefficients it receives. With free signs, the defect is
    * (d5, e1) and types with no basis direction: alternate, per (type, max value);
    * a type with exactly one basis direction: the basis direction takes the larger.
 
-**Lemma C (completeness).** A multiset C is *complete* if, sorted, each c ≤ 1 + (sum of the
+**Lemma C (completeness)** — PROVEN (Lean): `PowerProducts/Complete.lean`, `complete_of_blocks`
+(with P = 210) and `Complete.exists_signed_sum`. A multiset C is *complete* if, sorted, each c ≤ 1 + (sum of the
 earlier ones). A complete C reaches every target t ≡ ΣC (mod 2) with |t| ≤ ΣC by signs. Suppose
 1 ∈ C, C has ≥ 210 elements in {1, 2}, and Σ_{c ∈ C, c ≤ 210} c ≥ max C − 1. Then C is complete.
 (In the construction: each basis direction gets ≥ PRE blocks, i.e. PRE coefficients in {1, 2}.
@@ -218,7 +219,7 @@ b ends with ≥ PRE/2 = 105 ≥ 5 ones, measured 319–539.)
 *Proof.* Elements ≤ 2 come after a 1. An element c ≤ 210 has ≥ 209 before it. An element
 c > 210 has every element ≤ 210 before it. ∎
 
-**Lemma R (residual of the signed greedy).** Process c₁ ≥ c₂ ≥ … descending from r = t ∈ {0, 1},
+**Lemma R (residual of the signed greedy)** — PROVEN (Lean): `signedGreedy_abs_le`. Process c₁ ≥ c₂ ≥ … descending from r = t ∈ {0, 1},
 subtracting c when r > 0 and adding it otherwise. The final |r| is
 ≤ max(1, max_i (c_i − Σ_{l>i} c_l)).
 *Proof.* Let D be that maximum. Induction on |r_j| ≤ D + Σ_{l>j} c_l, using |r_j| = ||r_{j−1}| − c_j|:

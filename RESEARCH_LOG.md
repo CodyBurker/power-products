@@ -564,3 +564,14 @@ replaces it in `proof_draft.md`. (P1) and (P2) are corrected: k₀ = ρ_{i0−1}
 ≤ A. `top_pair_index` now returns None for empty patterns; the spurious index it returned before
 could only over-count. The (Z) margin just above 70030 is razor-thin, so the combined threshold
 is stated as 77170 = E1, where (Z) has ≥ 3.5% slack.
+
+## 2026-12-05 (late night, 4) — Lemmas C and R formalised in Lean
+
+`PowerProducts/Complete.lean`, standard axioms only, passes `scripts/check.sh`:
+* `Complete.exists_sublist_sum`, `Complete.exists_signed_sum`: in a complete list, every target
+  of the right parity with |t| ≤ sum is a signed sum;
+* `complete_of_blocks`: Lemma C's criterion (a 1, ≥ P coefficients in {1, 2}, and coefficients
+  ≤ P summing to ≥ max − 1), for a decreasing list;
+* `signedGreedy_abs_le`: Lemma R. It needs no sorting, only the suffix condition.
+The balance step's pure combinatorics is now Lean-verified. Still on paper: Lemma H, Lemma Z*
+(unimodular basis targets) and the counting lemmas.
