@@ -655,3 +655,6 @@ basis targets) and the counting lemmas, which are checked by scripts.
 - `PowerProducts/Core.lean`: the cores of `cores.json` as exponent-vector entries; `core_balanced`
   (all four, every N ≥ 20; closes GAP 3 "Lemma 0" of `AUDIT_proof.md`). `Rough.lean`:
   `roughCountFast` (48⌊x/210⌋ + table) with `roughCountFast_eq`.
+- `PowerProducts/Base.lean`: `coreCell`, `topCell`, `gcount`, `baseSet`, `card_baseSet`
+  (4 cells per gadget), `gcount_succ_le`, `gcount_mono`, `gcount_ge_six`, `gcount_unbounded`,
+  `selA`, `gcount_selA` (exactly G gadgets at the threshold).

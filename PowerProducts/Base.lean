@@ -129,4 +129,53 @@ theorem card_baseSet (r A : ℕ) : (baseSet r A).card = 4 * gcount r A := by
   rw [Finset.sum_congr rfl hfib, Finset.sum_const, smul_eq_mul, mul_comm]
   rfl
 
+/-- The cells `6k`, `k` 7-rough and `k > 1`, are tops of the tile `{1, 2, 3, 6}` and never core
+cells; so `gcount r A ≥ Φ(A/6) − 1` and the count is unbounded. -/
+theorem gcount_ge_six (r A : ℕ) : roughCount (A / 6) ≤ gcount r A + 1 := by
+  classical
+  have hv : (tileOf (1, 1, 0, 0)).t4 = (1, 1, 0, 0) := by decide +kernel
+  have hval : V4.val (1, 1, 0, 0) = 6 := by decide
+  have h := card_fiber_sv A (1, 1, 0, 0)
+  rw [hval] at h
+  rw [← h]
+  have hsub : ((Finset.Icc 1 A).filter (fun x => sv x = (1, 1, 0, 0))) ⊆
+      insert 6 ((Finset.Icc 1 A).filter (fun x => topCell x ∧ ¬ coreCell r x)) := by
+    intro x hx
+    simp only [Finset.mem_filter, Finset.mem_Icc] at hx
+    obtain ⟨⟨h1, h2⟩, h3⟩ := hx
+    by_cases h6 : x = 6
+    · simp [h6]
+    · apply Finset.mem_insert_of_mem
+      simp only [Finset.mem_filter, Finset.mem_Icc]
+      refine ⟨⟨h1, h2⟩, by simp only [topCell, h3, hv], ?_⟩
+      rintro ⟨hk, -⟩
+      apply h6
+      have := val_sv_mul_rough (show 0 < x by omega)
+      rw [h3, hk, hval] at this
+      omega
+  exact (Finset.card_le_card hsub).trans (Finset.card_insert_le _ _)
+
+theorem gcount_unbounded (r G : ℕ) : ∃ A, G ≤ gcount r A := by
+  refine ⟨6 * (210 * (G + 1)), ?_⟩
+  have h := gcount_ge_six r (6 * (210 * (G + 1)))
+  rw [Nat.mul_div_cancel_left _ (by norm_num), show 210 * (G + 1) = 210 * (G + 1) + 0 from rfl,
+    roughCount_mul_add] at h
+  simp [roughCount] at h
+  omega
+
+/-- The selection threshold: the least `A` with at least `G` non-core gadgets of max cell ≤ A. -/
+noncomputable def selA (r G : ℕ) : ℕ := Nat.find (gcount_unbounded r G)
+
+theorem gcount_selA (r G : ℕ) : gcount r (selA r G) = G := by
+  have h1 : G ≤ gcount r (selA r G) := Nat.find_spec (gcount_unbounded r G)
+  have hmin : ∀ m < selA r G, ¬ G ≤ gcount r m := fun m hm => Nat.find_min (gcount_unbounded r G) hm
+  rcases Nat.eq_zero_or_pos (selA r G) with h0 | hpos
+  · have : gcount r 0 = 0 := by classical simp [gcount]
+    rw [h0, this] at h1 ⊢
+    omega
+  · have h2 := hmin (selA r G - 1) (by omega)
+    have h3 := gcount_succ_le r (selA r G - 1)
+    rw [Nat.sub_add_cancel hpos] at h3
+    omega
+
 end PowerProducts
