@@ -149,3 +149,27 @@ checked by an incremental kernel computation (O(n₁) steps instead of O(n₁²)
 row by row (one interval of 7-rough numbers per row s, error ≤ 24 each, ~|R_N| rows)
 put n₁ around 10⁵–10⁶ with crude constants, which is too large for per-n certificates but
 maybe within reach of (b).
+
+## Refined architecture: bases below A, a full top interval of exponents (2026-12-05, analysis)
+
+Choose A < N with column-pure base capacity(A) ≥ n (asymptotically A ≈ 0.88 N; at N = 12000
+about 0.93 N). Bases: cubes inside [1, A] only. Exponents E = (A, N] ∪ L, where L = cells of
+[1, A] not in base cubes:
+- columns k > A/X₀ (small column types) entirely: rows s ∈ R_{X₀}, one segment
+  s·(7-rough ∩ (A/X₀, A/s]) each, i.e. boundedly many row segments;
+- loss cells λ(A//k)·k of base columns (bounded per column; structured if λ is "stable").
+
+Three exact tools for the exponent side:
+1. **Top interval.** (A, N] is a full interval; any 8 consecutive integers form an additive
+   cube (8-term AP), so it is cut exactly once its size is ≡ 0 mod 8 (adjust A).
+2. **Row segments.** If k is 7-rough then so is 210m − k. Pairs (k, 210m − k) all have sum
+   210m, so any two of them form an additive parallelogram. The 48 rough residues of one
+   period pair up into 12 parallelograms P_j, and P_j ∪ (P_j + 210) is a cube: **two full
+   periods of 7-rough numbers (96 numbers) split exactly into 12 additive cubes**, in any row
+   (scaled by s). A row segment leaves only O(1) numbers at its two ends.
+3. **Absorption.** Leftover pairs (t, t + γ), (t′, t′ + γ) from L (equal difference, |t − t′|
+   small) plus 4 numbers of the top interval form a cube; single leftovers t ≥ 2A − N can be
+   absorbed by 7 top-interval numbers.
+What is missing for a proof: a packing table with stable loss sets λ(X), explicit end-of-row
+bookkeeping, and the count n₀ from which all inequalities hold. If n₀ comes out near 10⁵, per-n
+certificates below n₀ are too expensive (see the "two observations" section).
