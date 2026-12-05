@@ -17,7 +17,7 @@ push() {
   flock .git/agent.lock bash -c "git add $DIR $CSV && git commit -qm 'data: cube-construction solutions up to n = $1
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01H563APhxShmEAJZf6ZMGvQ' && for i in 1 2 3 4; do git push -q origin HEAD && git push -q origin HEAD:master && break; sleep \$((2**i)); done" \
+Claude-Session: https://claude.ai/code/session_01H563APhxShmEAJZf6ZMGvQ' && for i in 1 2 3 4; do git fetch -q origin master && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD && git push -q origin HEAD:master && break; sleep \$((2**i)); done" \
     && echo "pushed through n=$1"
 }
 for n in $1; do
