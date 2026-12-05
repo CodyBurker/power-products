@@ -1,11 +1,13 @@
 # Power Products: proof draft for all large n (computer-assisted)
 
-Status: DRAFT (2026-12-05, night). This document states the lemmas behind the construction of
+Status: DRAFT (2026-12-05, morning). This document states the lemmas behind the construction of
 `research/proof_outline.md` and proves the combinatorial ones. The counting inequalities are
-verified by the scripts named at each step. They hold exactly per n on [~6.5·10⁴, 1.2·10⁶],
-on A-intervals for A ∈ [1.5·10⁶, 10¹²], and analytically for A ≥ 10¹². An independent audit
-of the checkers is in progress (`research/scratch/AUDIT_checkers.md` once written). Nothing
-here is Lean-verified except the gadget identity (`PowerProducts/Square.lean`).
+verified by the scripts named at each step: exactly per n on [7.7·10⁴, 1.2·10⁶] (both scans
+done or finishing), on A-intervals for A ∈ [1.5·10⁶, 10¹²], and analytically for A ≥ 10¹².
+Two independent audits of the checkers and tables are in `research/scratch/AUDIT_checkers.md`
+and `AUDIT_tables.md`; all findings are acted on. Lean-verified: the gadget identity
+(`PowerProducts/Square.lean`), Lemmas C, R and Z* (`PowerProducts/Complete.lean`) and Lemma H
+(`PowerProducts/Holes.lean`).
 
 Notation: N = 2n. A square is a 4-set {x, x+p, x+q, x+p+q} with 1 ≤ p < q (written (x, p, q)).
 A number is 7-rough if it is coprime to 210, and 7-smooth if all its prime factors are ≤ 7.
@@ -290,7 +292,13 @@ other pair b satisfies b ≤ (the next g-pair of class s after a), and the span 
 
 ## 6. To do before calling this a proof
 
-* Finish the scans and the sweep, and fix the exact thresholds.
-* Act on the independent audit of the checkers.
-* Perturbation accounting: written as Lemma P (§2). (Pd) deserves an independent re-check.
-* Have the period tables (NXT, LAST, CNT) and the D'Hondt window lemma re-derived independently.
+Done: the audits of the checkers (`AUDIT_checkers.md`) and of the period tables, the D'Hondt
+window lemma and Lemma P (Pd) (`AUDIT_tables.md`), with every fix applied and the scans rerun;
+the E1 scan to 1.2·10⁶.
+
+Remaining:
+* Z scan to 1.2·10⁶ and the class sweep to n = 77169 (both running).
+* An end-to-end logical review of this document as a proof (that the lemmas, as stated, chain
+  to "every n ≥ 77170 has a solution", with no case left out).
+* Optional: Lean versions of the counting lemmas (E1, Z, B), which would need verified period
+  tables and verified scans.
