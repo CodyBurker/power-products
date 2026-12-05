@@ -48,6 +48,9 @@ is `research/plan_full_lean.md`.
 any size); finite range deferred. Design and Lean order: plan §5.**
 **M1 proof (mathematics): `research/asymptotic_proof.md`, no computation needed, A₀ ≈ 3·10¹¹;
 its §7 lists the Lean to-do pieces. Prototype `research/scratch/m1/construct_m1.py` verified.**
+**M1 Lean foundations PROVEN: `QGadget` (quadruple gadgets, defect formula, `solution_of_QGs`
+assembly), `Signs` (per-position signs from Lemma C), `Pairing` (consecutive pairing, grouping by
+key/difference into squares), `Psi` (box bound on smooth numbers, polylog ≤ linear).**
 The older table of `research/plan_review.md` steps is kept in the log; steps 0a–8 are done or
 superseded.
 

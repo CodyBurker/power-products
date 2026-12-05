@@ -703,3 +703,17 @@ basis targets) and the counting lemmas, which are checked by scripts.
   Ψ box bound, near rough cell, rows, top interval, abstract Lemma Z, threshold, assembly).
 - Prototype sweep: every n tested OK by the independent checker: 300000..531033 step 7001 and
   400001..400034 consecutively (68 values, sweeps then stopped to free CPU for Lean). No failures.
+
+## 2026-12-05 — M1 Lean foundations (four modules, check.sh passes)
+
+- `PowerProducts/QGadget.lean` (me): gadget with an exponent quadruple a+d=b+c, which covers all 8
+  orientations; `QG.valid`; `QG.defZ_eq` (defect ±((b−d)u + (c−d)v) in ℤ⁴);
+  `solution_of_QGs`: a balanced core plus valid QGs with total defect 0 whose numbers are a
+  permutation of 1..2n give `Solution n`. This is the final assembly interface for M1.
+- Sub-agents, each in a separate file:
+  - `Signs.lean`: `Complete.exists_signs`, and `exists_signs_of_blocks` (Lemma C with
+    per-position signs, no sorting);
+  - `Pairing.lean`: `pairUp`, `exists_key_pairs` (≤ 1 leftover per key), `exists_diff_squares`
+    (needs p.1 ≤ p.2; counterexample recorded in the file);
+  - `Psi.lean`: `card_smooth_le` (#smooth ≤ A is ≤ (log₂A+1)⁴) and `polylog_le_linear`.
+- Independent audit of `asymptotic_proof.md` still running.
