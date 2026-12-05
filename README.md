@@ -33,8 +33,9 @@ Verified so far (independent of the charter's research phases):
   depend on any axioms"* for each. No `sorry`, no `native_decide`.
 - The certificates check out under independent big-integer arithmetic, and each uses `1..2n`
   exactly once.
-- `certify_power_products.py` requires **sympy**; with an equivalent `factorint` it runs as
-  documented and finds verified solutions for `n = 3..8` (see `RESEARCH_LOG.md` once started).
+- `certify_power_products.py` requires **sympy** (pinned in `requirements.txt`, installed in `.venv`
+  here as sympy 1.14.0). As supplied it runs and certifies solutions for `n = 3..10`:
+  n=3 0.00s, n=4 0.01s, n=5 0.20s, n=6 0.00s, n=7 0.20s, n=8 4.1s, n=9 26s, n=10 124s.
 
 Known observations about the source material:
 
@@ -58,12 +59,13 @@ source ~/.elan/env
 lake exe cache get        # prebuilt Mathlib (~7 GB in .lake/); never build Mathlib from source
 lake build
 
-# Python (needs sympy)
-python3 -m pip install sympy
-python3 certify_power_products.py
+# Python (the certifier needs sympy; .venv is gitignored)
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python certify_power_products.py
 
 # All pre-commit checks: spec checksum, build, placeholder scan, axiom audit, Python certifier
-scripts/check.sh
+scripts/check.sh          # uses .venv/bin/python when present
 ```
 
 ## Scope

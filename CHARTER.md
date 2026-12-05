@@ -178,6 +178,26 @@ Authorization is still required to:
 Code that is not yet trustworthy belongs in `research/scratch/` (see §3) or on an experiment
 branch. Pushing it is encouraged; presenting it as a verified result is what is forbidden.
 
+### Concurrent agents — check the remote before doing any work
+
+More than one agent works on this repository. Remote state is authoritative and may change
+between sessions. **Before starting any work — not merely before pushing:**
+
+1. `git fetch --all --prune` first. Always. Then `git branch -r` and
+   `git log --oneline --all -n 20 --decorate` to see every branch and its commits.
+2. Inspect before duplicating: `git diff --stat master..origin/<branch>`,
+   `git ls-tree -r --name-only <ref>`. If another branch already covers the intended task, adopt
+   it or extend it rather than starting a parallel effort.
+3. Work on an existing branch that matches the task where one exists; otherwise create a clearly
+   named one. Keep `main`/`master` for reviewed, agreed state.
+4. Rebase onto the remote tip before pushing to a shared branch:
+   `git fetch origin && git rebase origin/<branch>`. Conflicts with another agent's commits are
+   expected — resolve them and preserve their work.
+5. Never force-push, and never rewrite a branch that another agent may have pushed to. Their
+   commits exist only there; a force-push erases them.
+6. Commit and push frequently. Unpushed work is invisible work, and invisible work gets
+   duplicated or lost.
+
 6. Phase 0: Validate the starting point
 
 Before attempting novel mathematical research:
