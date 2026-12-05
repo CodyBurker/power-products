@@ -454,3 +454,26 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
 - New `research/proof_outline.md`: ranges (≤ 1000 Lean; 1000–6000 greedy sweep; 6000–10⁵ class
   sweep) and the explicit lemmas (B), (E), (Z) still needed for n > 10⁵, with crude thresholds
   (absorber counting: N ≥ 10⁶ crude, ≈ 1.5·10⁵ with exact singleton counts).
+
+## 2026-12-05 (late night) — Lemmas (B), (E1), (Z1/Z2) made concrete
+
+- **(B)** `research/scratch/capacity_check.py`: G(A) = Σ_τ Φ(A/max τ) − t by a sieve of gadget max
+  cells gives the exact A(n) for every n ≤ 2·10⁶ in 0.5 s (matches the construction). Min |I|/N:
+  0.0427 on [6000, 10⁵], 0.0456 on [10⁵, 5·10⁵], 0.0460 beyond; analytic margin
+  (8/35)·0.965·C/4 = 0.12645 > 1/8.
+- **(E1)** proof variant of the class scheme (`class_scheme.PROOF`): top singletons, top leftover
+  pairs, isolated partners anywhere in [A/6, M − D). Counting lemma: ≥ 15⌊(M − α − D)/210⌋
+  candidates, ≤ 12 i killed before pair i. `singleton_count.py` computes the singleton positions
+  exactly from the class structure (period tables; 2 ms per n; |S| and D_max agree with the
+  construction) and `e1_scan.py` checks the inequality for every n: holds for all n ≥ 25 742
+  (scan to 10⁶ running, `data/explicit/e1_scan.log`). Analytic for A ≥ 1.9·10⁶ via
+  |S| ≤ 3Ψ(A,7), Ψ(x,7) ≤ (ln x + ln 210)⁴/(24 ln2 ln3 ln5 ln7), and the T0-min singletons
+  {s} (s ∈ (A/6, A]) meeting every [x, 1.103x] in both parities (finite check + scaling by 9 / 5),
+  giving D ≤ 0.21A.
+- **(Z)** `clean_balance.py` rules made provable: Z2 — two blocks first to ≤ 4 types whose
+  dv + du span F2⁴; A0 — 210 blocks each to (d7,e1), (d5,e1), (e1,e2); A2 — a basis direction
+  takes the larger coefficient; squares with a coefficient > 5000 go to (e1, e2). Completeness
+  ratios ≥ 9.8 (n = 6000), ≥ 18 (n ≥ 2·10⁴); 248/248 sampled n in [6000, 30000] verified.
+- Remaining for n > 10⁵ (see `research/proof_outline.md`): write-ups of the counting arguments
+  (routine), the analytic (Z1) counts, and accounting for the parity-swap gadget / core
+  perturbations in the exact per-n checks.
