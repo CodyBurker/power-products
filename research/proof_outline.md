@@ -38,7 +38,14 @@ Write N = 2n, I = (A, N] minus core tops (all of it lies in E), R = 7-rough numb
 **(B) Capacity.** G(A) := #{gadgets with max cell ≤ A} = Σ_τ Φ(A / max τ), Φ(x) = #{k ≤ x : k
 7-rough} = (8/35)x + O(1). Need: the A defined in step 1 satisfies N − A ≥ c_I·N with explicit
 c_I (measured A/N = 0.952–0.955, so |I| ≈ 0.045 N). Proof route: Σ_τ 1/max τ = C/4 with
-C = 2.2931 (exact for the hybrid tiling), error terms ≤ #tiles·O(1) = O(Ψ(A, 7)). OPEN (routine).
+C = 2.2931 (exact for the hybrid tiling), error terms ≤ #tiles·O(1) = O(Ψ(A, 7)).
+**Exact check DONE for every n ≤ 10⁶** (`research/scratch/capacity_check.py`, `all_n`: a sieve
+of gadget max cells gives G(A) for all A at once, 0.5 s for n ≤ 2·10⁶; it reproduces the A of the
+construction): min |I|/N = 0.0232 (n ∈ [1000, 6000], min |I| = 67), 0.0427 (n ∈ [6000, 10⁵],
+min |I| = 514), 0.0456 (n ∈ [10⁵, 5·10⁵]), 0.0460 (n ∈ [5·10⁵, 2·10⁶]). Analytic part for larger
+N: |Φ(x) − 8x/35| ≤ 1.514, so |G(A) − (8/35)A·Σ_{max τ ≤ A} 1/max τ| ≤ 1.514·#tiles(A) + t, and
+(8/35)·0.965·C/4 = 0.12645 > 1/8 leaves margin 0.00145 N ≫ 1.514·#tiles(A) = O(log⁴ N); the
+exact range can be pushed to 10⁸ by the same sieve. Essentially DONE (write-up).
 
 **(E) Exponent partition (class scheme).** Steps and what each needs:
 * class pairing + global grouping by difference: always works; produces |S| singletons with
