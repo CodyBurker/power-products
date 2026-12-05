@@ -17,7 +17,7 @@ are those of `CHARTER.md` and `AGENTS.md`.
 |---|---|---|
 | 3 ≤ n ≤ 1000 | stored certificates, kernel `decide` | **PROVEN** (`solution_of_le_1000`) |
 | 1000 < n < N₀ | finite certificates (F) | open |
-| n ≥ N₀ | general theorem (G): construction + counting lemmas, all in Lean | open |
+| n ≥ 2⁵⁶ + 10⁶ | general theorem (M1): `power_products_ge`, all in Lean | **PROVEN** (2026-12-05) |
 
 ## 2. Measured kernel budget (2026-12-05; decides the architecture)
 
@@ -107,6 +107,13 @@ Status values follow the charter: nothing counts as PROVEN until it compiles in 
 and passes `scripts/check.sh`.
 
 ## 5. Milestone M1 (owner, 2026-12-05): Lean theorem for all sufficiently large n
+
+**DONE 2026-12-05:** `PowerProducts/Large.lean`, `power_products_ge : ∀ n ≥ 2⁵⁶ + 10⁶`, and
+`power_products_large`. Next phase: the finite range 1000 < n < 2⁵⁶ + 10⁶. Per-n certificates are
+infeasible there (§2), so the gap must be closed by lowering the general theorem's threshold
+(R1) — first by sharpening M1's polylog constants (`power_products_of_polylog A₀` takes any A₀),
+then by exact accounting or a lower-threshold construction — down to N₀ ≈ 6000, where WP6
+certificates are feasible.
 
 Target: `theorem power_products_large : ∃ N₀, ∀ n ≥ N₀, Nonempty (Solution n)` with an explicit,
 possibly huge, N₀. Finite-range work (WP6, R1) is deferred unless it is a dependency.
