@@ -671,3 +671,23 @@ basis targets) and the counting lemmas, which are checked by scripts.
   all-basis gadgets signed by Lemmas C and Z*. This removes D'Hondt, Lemma N and the Lemma W
   bookkeeping from what must be formalized. Each step is to be validated in Python before it is
   formalized.
+
+## 2026-12-05 — Construction M1 (large n): prototype works end to end
+
+- R1 (sub-agent) final report: `research/scratch/r1/REPORT.md` (E1 to about 25100 with exact
+  accounting; (Z) is the obstacle below about 34000; route E1-a/c + Z-W proposed). Deferred
+  (finite range).
+- New construction **M1** for large n, designed for formalization
+  (`research/scratch/m1/construct_m1.py`). The simplifications are:
+  - classes in 96-index chunks;
+  - each singleton gets a nearby rough cell and a partner pair in the top interval, so there is
+    no Lemma D, no E1 counting and no parity pairing;
+  - rows are paired consecutively with any differences;
+  - the balance step is exact cancellation (same-type gadget pairs with equal-shape squares)
+    plus an absorber of all-basis gadgets that takes every irregular square, signed by Lemma C,
+    with parity fixed by ≤ 4 flips (one gadget of an odd-parity-weight type).
+- Densities (`gadget_types.py`): AB gadgets 0.0391A (e1,e2) + 0.0229A (d5,e1) + 0.0127A
+  (d7,e1) ≈ 0.075A, against about 0.048A row squares, which the absorber takes. N ≈ 1.048A.
+- Verified solutions (independent `verify.check`) for n = 400000..400006, including parity-swap
+  cases. Failures at 2·10⁵ come only from the room in the top interval (|S| ≈ 960 singletons ×
+  2 holes × spacing 7 against |I| ≈ 18400). Asymptotically |S| = O(Ψ(A)) is polylogarithmic.
