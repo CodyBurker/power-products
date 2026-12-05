@@ -46,6 +46,38 @@ gadget of the other cell parity (the *parity swap*).
   (`capacity_check.all_n`); analytically,
   G(A) = (8/35)·A·Σ_{max τ ≤ A} 1/max τ + O(#tiles).
 
+**Lemma P (perturbation accounting).** Call the configuration with no parity swap and
+M = A + 1 *ideal*. The actual E ∩ [1, M) differs from the ideal one in ≤ 15 *perturbed cells*,
+each in one class s·K_s or in the rough set (s = 1):
+* (P1) the removed gadget gives its 4 cells back to E. Its max cell is A, so each cell s·k₀ has
+  k₀ = A/max τ(s), the lowest k of K_s or just below it (a new bottom element of class s).
+* (P2) the new gadget (τ′, k′), max τ′·k′ > A, takes ≤ 4 cells out of E (only those ≤ A matter).
+* (P3) the ≤ 7 elements of E in (A, M) join the class of their smooth part, at the top
+  (they exceed every ideal element, all ≤ A).
+
+Consequences, each used by a checker:
+* (Pa) |S| ≤ |S_ideal| + 11·15 + 3 ≤ |S_ideal| + 198. A class s only produces differences s·g
+  with g in the 7-rough gap set {2, 4, 6, 8, 10}. Changing the class changes its own parity (one
+  singleton) and the parity of ≤ 5 difference multiplicities (≤ 2 singletons each). The other
+  classes' pairings are untouched (classes are paired independently, then merged per
+  difference). The + 3 is the parity padding of Step 2.
+* (Pb) T0-min singletons: no perturbed cell joins a class {s} with s a T0-min in (A/5, A]. For
+  (P3): x = s·k > A with k ≥ 7 gives x > 7A/5 ≥ M. For (P1): k₀ = 1 would mean max cell 6s > A,
+  and k₀ ≥ 7 gives 6s·k₀ > A. Only (P2) with k′ = 1 and τ′ = τ(s) deletes one. The other cells
+  2s, 3s, 6s of a T0 tile are not T0-mins, and a fixed tile contains no T0-min (> 1000). So the
+  swap deletes ≤ 1 T0-min singleton (Lemma D).
+* (Pc) rough cells: ≤ 15 rough cells change, so Σ_rows ⌊ℓ_r/2⌋ drops by ≤ 15 (Lemma W, `− 15`).
+* (Pd) big squares: a perturbed class may switch pairing phase above the perturbed cell. Its
+  squares are bounded by counting both phases of ≤ 16 classes. A phase switch changes the merged
+  list of each difference s·g at ≤ 5 places per cell, which shifts the pairing of the merged list
+  (2 squares per place, both phases): ≤ 15·5 + 5 = 80 extra (`z_check.nbig_bound`).
+* (Pe) E1 partners. Only rough perturbed cells matter: x and x ± 210 have the same gcd with 210,
+  so a non-rough change never touches a rough row. Each gadget has exactly one rough cell (the
+  one with smooth part 1, in the tile of 1), so (P1) and (P2) give ≤ 2 rough changes. (P3) only
+  adds free rough cells at the top of rows. That keeps isolation, and the ideal count already
+  treated those places as "outside". A rough change blocks ≤ 3 cells (itself and its two row
+  neighbours), each excluding ≤ 2 values of o: ≤ 2·3·2 = 12 per change, hence the `− 24`.
+
 ## 3. The exponent partition (E): class scheme (`class_scheme.py`, PROOF = True)
 
 M := the least m ≥ A + 1 such that m, …, m + 7 ∈ E (B3 and the sparsity of base cells above
@@ -212,5 +244,5 @@ other pair b satisfies b ≤ (the next g-pair of class s after a), and the span 
 
 * Finish the scans and the sweep, and fix the exact thresholds.
 * Act on the independent audit of the checkers.
-* Write the perturbation accounting (≤ 15 cells, ≤ 11 singletons each) in full.
+* Perturbation accounting: written as Lemma P (§2). (Pd) deserves an independent re-check.
 * Have the period tables (NXT, LAST, CNT) and the D'Hondt window lemma re-derived independently.
