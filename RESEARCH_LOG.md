@@ -302,3 +302,22 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   solved**; n = 25000 hit the 3000 s limit (CPU shared with the sweep). So the tiling base rule
   + 4-AP exponent rule + 2-prime repair works on every tested n from 12500 to 30000 except 25000
   (not yet finished). The only solver left is the 2-prime repair on ~24–28 numbers.
+
+## 2026-12-05 (night) — Square architecture: one global ℤ⁴ balance instead of cubes
+
+- **Idea.** A single-column square gadget (tile s, su, sv, suv in column k, exponents
+  e, e+p, e+q, e+p+q) has imbalance w = p·vec(v) + q·vec(u) ∈ ℤ⁴, independent of k and e. So
+  gadgets need not be paired into cubes; only the sum of all w (plus the reserve pairs) must be 0.
+  Exponent squares: any two disjoint pairs with the same difference. Under the tiling rule every
+  7-rough number in (A/6, N] is an exponent, so sorted consecutive pairing of E uses differences
+  ≤ 10 (Jacobsthal j(210) = 10).
+- **Lean (PROVEN, propext only):** `PowerProducts/Square.lean`: `square_defect`
+  (prodPow L · b^p c^q = prodPow R · d^(p+q)), `prodPow_append_defect`,
+  `prodPow_flatMap_defect`, `balanced_of_defect`; the cube is recovered as two squares.
+- **Prototype** `research/scratch/square_construct.py` (greedy orientation + final CP-SAT on the
+  last 48 gadgets and a 7-smooth reserve of ~24): **every n tried is solved and verified**:
+  n = 100..1900 (step 100), 2000..2015, 5000, each in 0.1–14 s (the cube construction needed
+  minutes and failed often). A 3-smooth reserve hits a parity obstruction (n = 2002 infeasible).
+- **Meaning.** The construction now has three explicit-ish pieces: tiling (base side), sorted
+  pairing (exponent side, explicit), and a single 4-dimensional balancing problem. The proof
+  blueprint and the open lemmas are in `research/square_architecture.md`; OPEN_QUESTIONS #00.

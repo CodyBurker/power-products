@@ -2,6 +2,17 @@
 
 Prioritised. Fields: usefulness / difficulty / depends on / evidence / status.
 
+00. **Square architecture (`research/square_architecture.md`) — current main line.**
+   Single-column square gadgets need only ONE global ℤ⁴ balance instead of pairing into cubes;
+   the gadget identity is PROVEN (`PowerProducts/Square.lean`); the prototype solves every n
+   tried (100..5000) in seconds. Open sub-questions, in order:
+   (a) **Balance lemma**: given the gadget vectors (16 orientations each) and a 7-smooth reserve,
+   is a zero total always reachable? Find a provable rule (bounded greedy + finite correction).
+   (b) **Explicit tiling** of the 7-smooth numbers into multiplicative parallelograms with
+   provable capacity > 1/2 (the greedy tiling gives 0.532 but is not provable as is).
+   (c) Exponent side: sorted pairing of E, differences ≤ 10 (Jacobsthal j(210) = 10) — write the
+   proof. Status: open, top priority.
+
 0. **Covering conjecture (CC, `research/cube_gadgets.md`).** Can 1..2n always be split into
    multiplicative 3-cubes (bases) and additive 3-cubes (exponents), up to bounded exceptions?
    Usefulness: decisive — a uniform cover gives a Lean-friendly proof (each cube is balanced by a
