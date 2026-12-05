@@ -888,3 +888,8 @@ basis targets) and the counting lemmas, which are checked by scripts.
   difference matching has no useful worst-case bound; the provable variant (rough partner pairs)
   needs A ≳ 5·10⁵ with crude bounds. Gate G1 reached: decision on (b) per-n light certificates vs
   sharper worst-case lemmas.
+- Idea M3 (class-free exponent partition): sort E, pair consecutive elements, group by gap
+  (gaps ≤ 10), join equal-gap pairs into squares. Measured at n = 2000..50000: 2–8 leftover pairs,
+  only 58–273 squares without an equal-shape twin, against 283–7117 AB gadgets
+  (`research/scratch/m2/gap_pairing.py`). Rough provable threshold n ≈ 3·10⁴ (√N bound on
+  irregular squares), floor ≈ 10⁴ (top-interval ladder). Details: `research/threshold_plan.md`.

@@ -85,3 +85,47 @@ count) of uncertain yield.
 
 (b) is the expensive part, and it shrinks only if the worst-case bounds of (a) get sharper
 (leftover bound, kill count). That is the research question for the next step.
+
+## Idea M3: class-free exponent partition (2026-12-05, measured, not yet prototyped end to end)
+
+Owner's preference: a parsimonious proof with a low floor; keep costly per-n checks minimal.
+
+Observation: the gap between "works" and "provable" comes from the class machinery on the
+exponent side (Ψ(A) classes, chunk leftovers, singletons, greedy matching). It may not be needed.
+
+**Partition.** Sort E, pair consecutive elements, group the pairs by gap g, join consecutive
+equal-gap pairs into squares of shape (g, q). E contains every rough number in (A/6, A] and all
+of (A, N − j], so gaps are ≤ 10 and at most one pair per gap value is left over
+(patched inside the top interval, which is a run of consecutive integers).
+
+Measured (`research/scratch/m2/gap_pairing.py`, log `gap_pairing.log`):
+
+| n | squares | leftover pairs | distinct shapes | squares not in an equal-shape pair | AB gadgets | Σq / N | q max |
+|---|---|---|---|---|---|---|---|
+| 2000 | 498 | 2 | 86 | 58 | 283 | 1.61 | 476 |
+| 5000 | 1246 | 6 | 139 | 106 | 715 | 1.90 | 982 |
+| 10000 | 2497 | 4 | 182 | 117 | 1428 | 1.79 | 1266 |
+| 20000 | 4996 | 6 | 258 | 174 | 2851 | 2.14 | 4914 |
+| 50000 | 12495 | 8 | 383 | 273 | 7117 | 2.15 | 9536 |
+
+So only ≈ 100–300 squares are irregular (M1/M2: ≈ 0.05A row squares plus hundreds of singletons),
+against thousands of absorber (AB) gadgets.
+
+**Balance.** Non-AB gadgets take equal-shape square pairs (exact cancellation, as now). The AB
+absorber takes the irregular squares. Its completeness ladder can be built inside the top interval
+I: a short doubling ladder of shapes (1, 2^j) (cost ≈ 4√|I| cells), then squares of shape (1, Q),
+Q ≈ |I|/2, giving coefficient sum ≈ |I|²/8. Needing ≈ N per basis direction gives |I|² ≳ 32N,
+i.e. n ≳ 10⁴ (|I| ≈ 0.047A).
+
+**Provable bounds (rough, to be checked):**
+- leftover pairs ≤ number of gap values ≤ 10: clean;
+- irregular squares: within one gap value they have distinct q with Σq ≤ N, so ≤ √(2N) each,
+  ≤ ≈ 14√N in total; needs 14√N + ladder ≤ #AB ≈ 0.074A, i.e. n ≳ 3·10⁴. The measured count is
+  10× smaller, so a sharper count would bring this to ≈ 10⁴;
+- no Ψ, no classes: conditions are closed-form in A, so no interval checker is needed.
+
+**Floor of this route:** ≈ 10⁴ (the top interval must supply long coefficients), unless another
+source of long coefficients is used. Lean impact: `layout`, `cancel_pairs`, `absorb`, Lemma C stay;
+Lemma E and the selection part of Lemma Z are replaced by simpler statements.
+
+Next (if approved): prototype M3 end to end in Python, then compute its exact provable threshold.
