@@ -9,8 +9,9 @@ it needs is now a concrete inequality between counts, checked as follows:
 * **exactly for every n** in [5·10⁴, 1.2·10⁶]: `e1_scan_robust.py`, `z_check.py`, `capacity_check.py`;
 * **on intervals covering every A** in [1.5·10⁶, 10¹²], i.e. every n from about 7.9·10⁵ to
   5·10¹¹: `grid_check.py`;
-* **analytically** beyond that, where every error term is polylogarithmic. This is not yet
-  written out in full.
+* **analytically** for every A ≥ 10¹² (`tail_check.py`). All relative error terms are
+  explicit and decreasing in A, and the inequalities hold at A₀ = 10¹², with
+  (Z) ratios 1.60–1.82 and the E1 margin 0.031A.
 
 Below the thresholds (n ≲ 6.5·10⁴) the class sweep verifies every n by direct computation.
 What remains OPEN is listed at the end.
@@ -41,8 +42,8 @@ Verified end to end, exact prime-exponent check, at n = 30000, 40000, 60000, 700
 | 1000 < n < 6000 | COMPUTATIONALLY VERIFIED (every n) | greedy pipeline, `data/explicit/sweep_greedy.log` |
 | 6000 ≤ n ≤ ~6.5·10⁴ | COMPUTATIONALLY VERIFIED as the class sweep proceeds (every n) | `data/explicit/class_all_{0,1,2}.log` |
 | ~6.5·10⁴ ≤ n ≤ 1.2·10⁶ | lemmas checked exactly for every n (scans running) | `data/explicit/{e1_scan_robust,z_scan}.log`, (B) exact |
-| ~7.9·10⁵ ≤ n ≤ ~5·10¹¹ | lemmas checked on A-intervals (running; no failure so far) | `data/explicit/grid_check.log` |
-| larger n | analytic (error terms polylog), write-up OPEN | see below |
+| ~7.9·10⁵ ≤ n ≤ ~4.8·10¹¹ | lemmas checked on A-intervals A ∈ [1.5·10⁶, 10¹²]: 4477 intervals, 0 failures | `data/explicit/grid_check.log` |
+| A ≥ 10¹² | lemmas analytic: explicit bounds, monotone relative errors, checked at A₀ | `tail_check.py`, `data/explicit/tail_check.log` |
 
 (Computational checks are exact: a permutation of 1..2n with equal prime exponent vectors, by
 unique factorisation. They are not Lean-verified. The lemma scans are exact integer
@@ -140,12 +141,14 @@ Asymptotically: shares and W are ∝ A with fixed constants, while nbig/G → 0 
 
 1. Let the running scans finish, then record the exact thresholds. The class sweep must reach
    the largest threshold (currently ≈ 6.5·10⁴).
-2. Write the analytic tail (n > 5·10¹¹) as explicit inequalities:
+2. The analytic tail is DONE as a script (`tail_check.py`; its docstring states the method).
+   It uses:
    * Ψ(x, 7) ≤ (ln x + ln 210)⁴/(24 ln2 ln3 ln5 ln7);
-   * Σ_{s>Y} 1/s ≤ ∫ Ψ(t)/t² dt;
-   * type shares from Σ_τ 1/max τ;
-   * T0-min gaps ≤ 0.104A (finite check plus scaling by 9 and 5).
-   Routine, but must be written.
+   * Σ_{s>Y} 1/s ≤ ∫_Y^∞ Ψ(t)/t² dt, in closed form;
+   * type shares from w_τ(10¹²) ≤ w_τ(A) ≤ c∞ = Σ_all 1/max τ;
+   * same-parity T0-min ratios ≤ 1.1023 (two-step ≤ 1.2003), checked on a base range and
+     closed under ×9 and ×4, hence D ≤ 0.401A.
+   It should be turned into a written paragraph per inequality.
 3. Have the scripts' bounds reviewed by an independent checker (steps 6–7, extend to (Z) and
    grid_check). In particular the perturbation slack (≤ 8 changed cells, ≤ 16 classes) is
    argued informally.
