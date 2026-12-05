@@ -65,6 +65,7 @@ def group_global(pairs):
 
 
 SINGLE = ['spread']
+ABSORB = ['pairs']   # 'pairs': all singletons paired + rough partner pairs; 'triple': odd ones by 3 cells
 
 
 def class_scheme(E, greedy=None, single=None):
@@ -107,14 +108,28 @@ def class_scheme(E, greedy=None, single=None):
     st['singles'] = len(singles)
     # step 3: absorbers
     yev = sorted(y for y in singles if y % 2 == 0)
-    if len(yev) % 2:
+    if ABSORB[0] == 'pairs':
+        # odd and even singletons are both paired: move the bottom of I down until both counts are
+        # even (|E| = 0 mod 4 and #odd(E) even make this possible with <= 3 elements)
+        ext = []
+        while (sum(1 for y in singles + ext if y % 2) % 2 or
+               sum(1 for y in singles + ext if y % 2 == 0) % 2):
+            ext.append(M + len(ext))
+        singles += ext
+        M += len(ext)
+        st['M_shift'] = len(ext)
+        yodd = []
+        yev = sorted(singles, key=lambda y: (y % 2, y))   # evens then odds, each sorted
+        yev = [y for y in yev if y % 2 == 0] + [y for y in yev if y % 2]
+    elif len(yev) % 2:
         # #even(E) is even, so #even(I) is odd: move the bottom of I (M, or M and M + 1) down
         ext = [M] if M % 2 == 0 else [M, M + 1]
         singles += ext
         M += len(ext)
         st['M_shift'] = len(ext)
-    yodd = sorted(y for y in singles if y % 2)
-    yev = sorted(y for y in singles if y % 2 == 0)
+    if ABSORB[0] != 'pairs':
+        yodd = sorted(y for y in singles if y % 2)
+        yev = sorted(y for y in singles if y % 2 == 0)
 
     rlo = min(rough)
 
@@ -156,19 +171,18 @@ def class_scheme(E, greedy=None, single=None):
     epairs, rem = [], list(yev)
     while rem:          # consecutive pairing, but never at distance 210 (the partner pair would
         a_ = rem.pop(0)  # be two adjacent cells of one rough row)
-        k = next((k for k, b_ in enumerate(rem) if b_ - a_ != 210), 0)
+        k = next((k for k, b_ in enumerate(rem) if b_ - a_ != 210 and (b_ - a_) % 2 == 0), 0)
         epairs.append((a_, rem.pop(k)))
     for e1, e2 in epairs:
         D = e2 - e1
         maxD = max(maxD, D)
-        near = sorted(range(e1 - 4 * W + 1, e1 + 4 * W, 2), key=lambda o: abs(o - e1))
+        near = sorted(range(e1 - 4 * W + 1 - e1 % 2, e1 + 4 * W, 2), key=lambda o: abs(o - e1))
         o = next((o for o in near if isolated(o) and isolated(o + D) and o + D < M
                   and D != 210), None)
         if o is None:
             st['even_fallback'] = st.get('even_fallback', 0) + 1
             st.setdefault('efb', []).append((e1, D))
-            o = next((o for o in range(e1 + 1, e1 + 4 * W, 2) if o in rough and o + D in rough
-                      and o + D < M), None)
+            o = next((o for o in near if o in rough and o + D in rough and o + D < M), None)
         if o is None:
             o = next((o for o in range(e1 - 1, e1 - 4 * W, -2) if o in rough and o + D in rough),
                      None)
