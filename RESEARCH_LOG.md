@@ -435,3 +435,22 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   singletons, and |I| ≥ ≈ 400 + 7·#holes.
 - Greedy sweep (`sweep_greedy.log`) stopped at n = 56053 (all OK) to free a core for the class
   sweeps.
+
+## 2026-12-05 (night, cont.) — Pair absorption, clean balance, proof outline
+
+- Class scheme `ABSORB = 'pairs'`: all singletons (odd and even) are paired by parity and each pair
+  gets one isolated rough partner pair (1 rough cell per singleton instead of 3); ≤ 3 elements
+  from the bottom of I fix both parities. No fallbacks for n = 6000..2·10⁵ (tests).
+- `explicit_construct.py`: A computed from one sorted enumeration (identical output, 5–10× faster
+  overall; n = 10⁵ in ≈ 1 s including the exact check).
+- `research/scratch/clean_balance.py` (`ASSIGN = 'clean'`): squares sorted by size are dealt to
+  gadget types in proportion to the type sizes; a coefficient 1 goes to the direction with fewer
+  1s; parity fixed by swapping (1,2)-blocks; non-basis directions keep their greedy residual,
+  the unimodular basis absorbs it exactly (Lemma Z*: only the 4 basis directions must be
+  complete). 197/197 sampled n in 6000..18000 and n = 5·10⁴, 10⁵, 2·10⁵ verified. Data at
+  n = 5·10⁴: 48 gadget types, 36 directions; only 9% of squares have both coefficients ≤ 2.
+- Full sweep of every n in 6000..10⁵ (class scheme, heuristic balance) running in 3 shards,
+  logs `data/explicit/class_all_*.log`, auto-committed.
+- New `research/proof_outline.md`: ranges (≤ 1000 Lean; 1000–6000 greedy sweep; 6000–10⁵ class
+  sweep) and the explicit lemmas (B), (E), (Z) still needed for n > 10⁵, with crude thresholds
+  (absorber counting: N ≥ 10⁶ crude, ≈ 1.5·10⁵ with exact singleton counts).

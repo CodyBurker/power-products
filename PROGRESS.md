@@ -45,6 +45,8 @@ doing the work, so a concurrent agent does not duplicate it.
 
 ## Next action
 
+**Proof map: `research/proof_outline.md`** (ranges, lemmas (B), (E), (Z) with status).
+
 **Main line: the square architecture, now fully solver-free** (`research/square_architecture.md`,
 section "Solver-free construction"; OPEN_QUESTIONS #00). One square gadget per (tile, column);
 the gadget identity and the defect calculus are PROVEN (`PowerProducts/Square.lean`). The
