@@ -45,6 +45,8 @@ BAD="$(echo "$OUT" | grep -oE '\[[^]]*\]' | tr -d '[],' | tr ' ' '\n' \
 [ -z "$BAD" ] || fail "non-standard axioms: $BAD"
 
 echo "== python certifier (untrusted)"
-timeout 300 python3 certify_power_products.py > /dev/null
+PY=python3
+[ -x .venv/bin/python ] && PY=.venv/bin/python
+timeout 300 "$PY" certify_power_products.py > /dev/null
 
 echo "ALL CHECKS PASSED"
