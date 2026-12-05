@@ -286,3 +286,11 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   difference, and a parity preference for the rest. Details and measurements in
   `research/cube_gadgets.md`, "Exponent side by equal-difference 4-APs". n = 12500, which failed
   before (5 cubes short), now succeeds (all 1559 cubes, leftover 28). Larger n being rerun.
+- **Rerun of the tiling construction with the 4-AP exponent rule** (n = 12500..30000, step 2500,
+  first version without restarts): solved n = 12500, 15000, 17500, 27500 (all verified exactly;
+  before: all failed). n = 20000, 22500, 25000, 30000 still fail, but now mostly in the final
+  repair: at n = 20000 with reserve 32 the greedy delivers all 2496 exponent cubes and the
+  32 leftover exponents cannot be matched to the 32 reserve bases (CP-SAT, no solution in 600 s).
+  So the bottleneck moved from the cube cover to the small final balancing step. Next ideas:
+  try several greedy variants (different leftover sets; now in the script), or make the leftover
+  an interval so a translation-invariant gadget closes it without a solver.
