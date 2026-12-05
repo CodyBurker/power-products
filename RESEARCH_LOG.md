@@ -110,3 +110,19 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
 - **Lean status.** PROVEN: `cube_balanced`, `prodPow_flatMap_balanced` in `PowerProducts/Cube.lean` (sub-agent, branch `lean/cube-gadget`, merged).
 - **Next.** (1) Lean proof of `cube_balanced`. (2) Computational search for cube coverings of
   1..2n (exact cover), to test the covering conjecture and look for a uniform pattern.
+
+## 2026-12-05 — Covering conjecture: how far do column-pure cube covers reach?
+
+- **Question.** Twin-column cubes need each base column's cells to be packed by parallelograms
+  {s1,s2,s3,s4} (s1·s4 = s2·s3). Upper bound on the base cells this can cover, vs N/2 needed.
+- **Rows = 3-smooth (columns coprime to 6).** Exact packing: 0.347 N (N = 600), 0.380 N
+  (N = 2000), 0.384 N (N = 3000). **Far short of 0.5 N** — so cube covers built from 2,3-rows alone
+  cannot work. Prime columns in (N/6, N/3] can never hold cube bases (their multiples
+  {p,2p,3p,4p} contain no parallelogram), and the columns m ≤ N/6 waste too many cells.
+- **Rows = P-smooth (columns P-rough), N = 3000** (`research/scratch/parallelogram_cover_p.py`,
+  CP-SAT packing per column type): P = 5: 0.473 N; **P = 7: 0.500 N**; P = 11: 0.489 N;
+  P = 13: 0.484 N. P = 7 is borderline. Still only an upper bound: it ignores the twin-column
+  pairing, exact counts and the exponent side.
+- **Status.** Column-pure covers with 3-smooth rows: DISPROVEN (computational bound, n ≤ 1500;
+  asymptotics not proven). With 7-smooth rows: open, borderline. Mixed shapes (cubes + H1-style
+  gadgets, or cross-column cubes) likely needed.
