@@ -1,0 +1,5 @@
+last n (step 29 grid) with 15*periods <= c*i, i=all singleton pairs, D=Dmax:
+  c=12: 25748
+  c= 8: 15250
+  c= 6: 9653
+  c= 4: None

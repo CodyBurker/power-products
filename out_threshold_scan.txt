@@ -1,0 +1,21 @@
+m_all: failures=330, last failure n=25702, first n after which all ok = 25755
+m_all_D2: failures=309, last failure n=24854, first n after which all ok = 24907
+m_even: failures=112, last failure n=15314, first n after which all ok = 15367
+
+largest 12i/(15*periods), i all singletons, D=2:
+  n=8106 A=15438 |S|=306 i=152 Dmax=750 ratio_D2=1.9934 ratio_Dmax=2.1333 m=-969
+  n=8053 A=15370 |S|=295 i=147 Dmax=750 ratio_D2=1.9600 ratio_Dmax=2.0632 m=-909
+  n=8159 A=15534 |S|=299 i=149 Dmax=750 ratio_D2=1.9541 ratio_Dmax=2.0552 m=-918
+  n=8742 A=16662 |S|=317 i=158 Dmax=750 ratio_D2=1.9152 ratio_Dmax=2.0387 m=-966
+  n=8477 A=16140 |S|=306 i=153 Dmax=686 ratio_D2=1.9125 ratio_Dmax=2.0400 m=-936
+  n=8530 A=16266 |S|=305 i=152 Dmax=686 ratio_D2=1.9000 ratio_Dmax=1.9934 m=-909
+
+some margins:
+  n=15000 |S|=366 i_all=182 i_even=130 Dmax=2170 m_all=-654 m_allD2=-489 m_even=75 worst_pair=(-477, 181, 2) ratioD2=1.288
+  n=20000 |S|=430 i_all=214 i_even=151 Dmax=1764 m_all=-438 m_allD2=-303 m_even=363 worst_pair=(-291, 213, 4) ratioD2=1.134
+  n=23761 |S|=443 i_all=221 i_even=162 Dmax=2170 m_all=-117 m_allD2=33 m_even=636 worst_pair=(45, 220, 4) ratioD2=0.988
+  n=24933 |S|=443 i_all=221 i_even=161 Dmax=1620 m_all=63 m_allD2=168 m_even=783 worst_pair=(180, 220, 2) ratioD2=0.940
+  n=25740 |S|=476 i_all=237 i_even=172 Dmax=1620 m_all=-54 m_allD2=66 m_even=741 worst_pair=(78, 236, 2) ratioD2=0.977
+  n=30000 |S|=485 i_all=242 i_even=181 Dmax=3640 m_all=231 m_allD2=486 m_even=1128 worst_pair=(498, 241, 2) ratioD2=0.857
+  n=40000 |S|=546 i_all=272 i_even=201 Dmax=3150 m_all=1041 m_allD2=1266 m_even=2013 worst_pair=(1278, 271, 2) ratioD2=0.721
+  n=60000 |S|=668 i_all=333 i_even=250 Dmax=4802 m_all=2469 m_allD2=2814 m_even=3600 worst_pair=(2826, 332, 2) ratioD2=0.587

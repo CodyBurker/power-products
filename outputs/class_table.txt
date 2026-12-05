@@ -1,0 +1,11 @@
+n=1000 A=1914 alpha=320 class_cells=550 (A-n=914) nclass=182 oddcls=48 odddiff=27 |S|=102 even_sing=59 pairs=29 worst(margin,i,D,lhs)=(-231, 28, 2, 105) OK=False
+n=3000 A=5810 alpha=969 class_cells=1703 (A-n=2810) nclass=278 oddcls=131 odddiff=48 |S|=227 even_sing=152 pairs=76 worst(margin,i,D,lhs)=(-555, 75, 2, 345) OK=False
+n=6000 A=11454 alpha=1910 class_cells=3272 (A-n=5454) nclass=353 oddcls=152 odddiff=54 |S|=260 even_sing=170 pairs=85 worst(margin,i,D,lhs)=(-333, 84, 2, 675) OK=False
+n=10000 A=19020 alpha=3171 class_cells=5398 (A-n=9020) nclass=419 oddcls=186 odddiff=64 |S|=314 even_sing=225 pairs=112 worst(margin,i,D,lhs)=(-207, 111, 8, 1125) OK=False
+n=15000 A=28539 alpha=4757 class_cells=8102 (A-n=13539) nclass=476 oddcls=224 odddiff=71 |S|=366 even_sing=261 pairs=130 worst(margin,i,D,lhs)=(147, 129, 2, 1695) OK=True
+n=20000 A=38088 alpha=6349 class_cells=10834 (A-n=18088) nclass=521 oddcls=230 odddiff=100 |S|=430 even_sing=303 pairs=151 worst(margin,i,D,lhs)=(465, 150, 4, 2265) OK=True
+n=25740 A=49030 alpha=8172 class_cells=13952 (A-n=23290) nclass=562 oddcls=244 odddiff=116 |S|=476 even_sing=345 pairs=172 worst(margin,i,D,lhs)=(858, 171, 2, 2910) OK=True
+n=30000 A=57190 alpha=9532 class_cells=16297 (A-n=27190) nclass=588 oddcls=259 odddiff=113 |S|=485 even_sing=362 pairs=181 worst(margin,i,D,lhs)=(1230, 180, 4, 3390) OK=True
+n=50000 A=95392 alpha=15899 class_cells=27221 (A-n=45392) nclass=683 oddcls=297 odddiff=154 |S|=605 even_sing=435 pairs=217 worst(margin,i,D,lhs)=(3078, 216, 4, 5670) OK=True
+n=100000 A=190734 alpha=31790 class_cells=54404 (A-n=90734) nclass=829 oddcls=354 odddiff=197 |S|=748 even_sing=545 pairs=272 worst(margin,i,D,lhs)=(8088, 271, 8, 11340) OK=True
+n=200000 A=381558 alpha=63594 class_cells=108880 (A-n=181558) nclass=995 oddcls=420 odddiff=254 |S|=928 even_sing=708 pairs=354 worst(margin,i,D,lhs)=(18474, 353, 2, 22710) OK=True

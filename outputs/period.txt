@@ -1,0 +1,127 @@
+D in 1..209, formula mismatches: 105
+  D=  1 brute=  0 formula= 15
+  D=  3 brute=  0 formula= 30
+  D=  5 brute=  0 formula= 20
+  D=  7 brute=  0 formula= 18
+  D=  9 brute=  0 formula= 30
+  D= 11 brute=  0 formula= 15
+  D= 13 brute=  0 formula= 15
+  D= 15 brute=  0 formula= 40
+  D= 17 brute=  0 formula= 15
+  D= 19 brute=  0 formula= 15
+  D= 21 brute=  0 formula= 36
+  D= 23 brute=  0 formula= 15
+  D= 25 brute=  0 formula= 20
+  D= 27 brute=  0 formula= 30
+  D= 29 brute=  0 formula= 15
+  D= 31 brute=  0 formula= 15
+  D= 33 brute=  0 formula= 30
+  D= 35 brute=  0 formula= 24
+  D= 37 brute=  0 formula= 15
+  D= 39 brute=  0 formula= 30
+  D= 41 brute=  0 formula= 15
+  D= 43 brute=  0 formula= 15
+  D= 45 brute=  0 formula= 40
+  D= 47 brute=  0 formula= 15
+  D= 49 brute=  0 formula= 18
+  D= 51 brute=  0 formula= 30
+  D= 53 brute=  0 formula= 15
+  D= 55 brute=  0 formula= 20
+  D= 57 brute=  0 formula= 30
+  D= 59 brute=  0 formula= 15
+  D= 61 brute=  0 formula= 15
+  D= 63 brute=  0 formula= 36
+  D= 65 brute=  0 formula= 20
+  D= 67 brute=  0 formula= 15
+  D= 69 brute=  0 formula= 30
+  D= 71 brute=  0 formula= 15
+  D= 73 brute=  0 formula= 15
+  D= 75 brute=  0 formula= 40
+  D= 77 brute=  0 formula= 18
+  D= 79 brute=  0 formula= 15
+  D= 81 brute=  0 formula= 30
+  D= 83 brute=  0 formula= 15
+  D= 85 brute=  0 formula= 20
+  D= 87 brute=  0 formula= 30
+  D= 89 brute=  0 formula= 15
+  D= 91 brute=  0 formula= 18
+  D= 93 brute=  0 formula= 30
+  D= 95 brute=  0 formula= 20
+  D= 97 brute=  0 formula= 15
+  D= 99 brute=  0 formula= 30
+  D=101 brute=  0 formula= 15
+  D=103 brute=  0 formula= 15
+  D=105 brute=  0 formula= 48
+  D=107 brute=  0 formula= 15
+  D=109 brute=  0 formula= 15
+  D=111 brute=  0 formula= 30
+  D=113 brute=  0 formula= 15
+  D=115 brute=  0 formula= 20
+  D=117 brute=  0 formula= 30
+  D=119 brute=  0 formula= 18
+  D=121 brute=  0 formula= 15
+  D=123 brute=  0 formula= 30
+  D=125 brute=  0 formula= 20
+  D=127 brute=  0 formula= 15
+  D=129 brute=  0 formula= 30
+  D=131 brute=  0 formula= 15
+  D=133 brute=  0 formula= 18
+  D=135 brute=  0 formula= 40
+  D=137 brute=  0 formula= 15
+  D=139 brute=  0 formula= 15
+  D=141 brute=  0 formula= 30
+  D=143 brute=  0 formula= 15
+  D=145 brute=  0 formula= 20
+  D=147 brute=  0 formula= 36
+  D=149 brute=  0 formula= 15
+  D=151 brute=  0 formula= 15
+  D=153 brute=  0 formula= 30
+  D=155 brute=  0 formula= 20
+  D=157 brute=  0 formula= 15
+  D=159 brute=  0 formula= 30
+  D=161 brute=  0 formula= 18
+  D=163 brute=  0 formula= 15
+  D=165 brute=  0 formula= 40
+  D=167 brute=  0 formula= 15
+  D=169 brute=  0 formula= 15
+  D=171 brute=  0 formula= 30
+  D=173 brute=  0 formula= 15
+  D=175 brute=  0 formula= 24
+  D=177 brute=  0 formula= 30
+  D=179 brute=  0 formula= 15
+  D=181 brute=  0 formula= 15
+  D=183 brute=  0 formula= 30
+  D=185 brute=  0 formula= 20
+  D=187 brute=  0 formula= 15
+  D=189 brute=  0 formula= 36
+  D=191 brute=  0 formula= 15
+  D=193 brute=  0 formula= 15
+  D=195 brute=  0 formula= 40
+  D=197 brute=  0 formula= 15
+  D=199 brute=  0 formula= 15
+  D=201 brute=  0 formula= 30
+  D=203 brute=  0 formula= 18
+  D=205 brute=  0 formula= 20
+  D=207 brute=  0 formula= 30
+  D=209 brute=  0 formula= 15
+even D: min brute = 15 at D = [2, 4, 8, 16, 22, 26, 32, 34, 38, 44, 46, 52, 58, 62, 64, 68, 74, 76, 82, 86, 88, 92, 94, 104, 106, 116, 118, 122, 124, 128, 134, 136, 142, 146, 148, 152, 158, 164, 166, 172, 176, 178, 184, 188, 194, 202, 206, 208]
+odd  D: max brute = 0 ; all odd brute counts: [0]
+all D: min brute = 0 at D = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 113, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163, 165, 167, 169, 171, 173, 175, 177, 179, 181, 183, 185, 187, 189, 191, 193, 195, 197, 199, 201, 203, 205, 207, 209]
+count of even D with brute==15: 48
+  they are exactly even D coprime to 3,5,7? True
+  smallest: [2, 4, 8, 16, 22, 26, 32, 34]
+
+D even divisible by selected primes:
+  D=  2 factors 3:False 5:False 7:False  brute= 15 formula= 15
+  D=  4 factors 3:False 5:False 7:False  brute= 15 formula= 15
+  D=  6 factors 3:True 5:False 7:False  brute= 30 formula= 30
+  D= 10 factors 3:False 5:True 7:False  brute= 20 formula= 20
+  D= 14 factors 3:False 5:False 7:True  brute= 18 formula= 18
+  D= 18 factors 3:True 5:False 7:False  brute= 30 formula= 30
+  D= 30 factors 3:True 5:True 7:False  brute= 40 formula= 40
+  D= 42 factors 3:True 5:False 7:True  brute= 36 formula= 36
+  D= 70 factors 3:False 5:True 7:True  brute= 24 formula= 24
+
+block-invariance check for D=2 and D=6 over offsets 0..209:
+  D=2: distinct 210-block counts = [15]
+  D=6: distinct 210-block counts = [30]

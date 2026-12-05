@@ -1,0 +1,5 @@
+violations of true_count >= 15*floor(...): 0
+tightest (slack, alpha, M, D, true, bound): (0, 320, 531, 210, 0, 0)
+D=2: 210-block counts = [15]
+D=6: 210-block counts = [30]
+D=210: 210-block counts = [48]

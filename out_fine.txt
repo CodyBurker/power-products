@@ -1,0 +1,14 @@
+all pairs, per-pair D, position order: last failure n=24928; first n with all n'>=n ok (dense)=24929
+all pairs, D=Dmax: last failure n=25772; first n with all n'>=n ok (dense)=25773
+even pairs, per-pair D: last failure n=None; first n with all n'>=n ok (dense)=23500
+
+n=25000 A=47664 |S|=453 i_all=226 i_even=167 Dmax=1620 all_pp=(135, 225, 6) all_max=3 ratioDmax=0.9989 ratioD2=0.9566
+n=25500 A=48590 |S|=466 i_all=233 i_even=170 Dmax=1620 all_pp=(96, 232, 4) all_max=-21 ratioDmax=1.0076 ratioD2=0.9708
+n=25700 A=48942 |S|=472 i_all=236 i_even=174 Dmax=1620 all_pp=(90, 235, 2) all_max=-42 ratioDmax=1.0151 ratioD2=0.9732
+n=25702 A=48954 |S|=473 i_all=236 i_even=172 Dmax=1620 all_pp=(90, 235, 6) all_max=-42 ratioDmax=1.0151 ratioD2=0.9732
+n=25740 A=49030 |S|=476 i_all=237 i_even=172 Dmax=1620 all_pp=(78, 236, 2) all_max=-54 ratioDmax=1.0194 ratioD2=0.9773
+n=25800 A=49175 |S|=464 i_all=231 i_even=172 Dmax=1620 all_pp=(165, 230, 2) all_max=33 ratioDmax=0.9882 ratioD2=0.9477
+n=26000 A=49554 |S|=443 i_all=221 i_even=161 Dmax=1620 all_pp=(300, 220, 4) all_max=168 ratioDmax=0.9404 ratioD2=0.9020
+n=26500 A=50472 |S|=433 i_all=216 i_even=162 Dmax=1710 all_pp=(420, 215, 2) all_max=288 ratioDmax=0.9000 ratioD2=0.8640
+
+tightest surviving point: n=25605 12i/(15p)=0.9989 i=231 Dmax=1620 margin=3
