@@ -85,9 +85,12 @@ def class_scheme(E, greedy=None, single=None, A=None):
         # proof variant: the top interval starts at A + 1 (past any non-element in its first 4
         # places); the few non-elements above (cells of the parity-swap gadget) are holes for
         # Lemma H
+        # 8 free places: after <= 3 parity elements and the possible T.append(M), every hole
+        # is still >= lo + 3 (Lemma H).  The <= 7 bypassed elements of E above A join the classes
+        # (counted in the perturbation slack of the (E1) check).
         M = A + 1
-        while any(x not in Es for x in range(M, M + 4)):
-            M = max(x for x in range(M, M + 4) if x not in Es) + 1
+        while any(x not in Es for x in range(M, M + 8)):
+            M = max(x for x in range(M, M + 8) if x not in Es) + 1
         pre_holes = [x for x in range(M, top + 1) if x not in Es]
     st = {'M': M, 'top': top, 'pre_holes': len(pre_holes)}
     classes = defaultdict(list)
