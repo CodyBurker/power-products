@@ -87,3 +87,41 @@ cubes. Upper bounds on column-pure covers: 3-smooth rows ≈ 0.38 N (insufficien
 5. **Counting lemmas** for 7-rough numbers in intervals (periodicity mod 210 suffices; no prime
    number theory needed). This is what makes a Lean proof plausible: everything is defined by
    divisibility by 2, 3, 5, 7 and sizes, never by primality.
+
+## Uniform proof architecture (2026-12-05, analysis; nothing here is PROVEN)
+
+**Asymptotic base capacity.** The column-pure capacity tends to 1 − (48/210)·c with
+c = Σ_X loss(X)/(X(X+1)) (see RESEARCH_LOG, "asymptotic base capacity"). Partial sum to X = 300:
+c = 1.886, limit ≈ 0.569 if loss(X) stays bounded (observed loss(X) = 2 at X = 10, 30, 100, 300).
+
+**Bounded loss is enough; a fixed loss set is not needed.** Let λ(X) ⊂ R_X be the uncovered rows
+of column type X. These cells go to the exponent side. Columns with the same X form an interval
+of k, so the cells s·k (s ∈ λ(X)) form row segments s·(7-rough ∩ (N/(X+1), N/X]). A segment
+with ≥ 8 terms in a residue class mod 210 yields additive cubes (8-term APs, difference 210·s).
+Only the X classes with fewer than about 8·48 columns (X ≳ √(N/1680)) leave a remainder,
+and their total is O(√N) cells. The same holds for column-pair mismatches (one cell per X class) and
+for count tuning (drop whole column classes). So the exponent side is "row segments + O(√N)
+scattered cells".
+
+**Absorbing scattered exponents.** A scattered exponent t can be put in an additive cube whose
+other 7 corners lie in dense exponent rows (rows 1, 2, … for k > N/6): a parallelepiped with one
+corner at t and 7 corners in [L, U] needs U ≥ 2L − t. Mod 2, the corners with |v| even have t's
+parity, so both odd and even dense rows are needed. Each absorption uses 7 dense cells.
+
+**Exceptional part without a solver.** n − 8c ≤ 7 pairs can be covered by fixed small gadgets:
+- (1, e): 1^e = 1, any exponent;
+- (s, 2e) | (s², e): s^(2e) = (s²)^e;
+- s^a (8s)^(a−d) = (2s)^(a+d) (4s)^(a−2d): bases s·{1,2,4,8}, exponents a 4-term AP.
+These make a construction with no CP-SAT repair possible in principle, if the exponent side can
+be cut exactly into cubes plus these shapes.
+
+**The real obstacle: the threshold n₀.** With the crude constants above (≈ 336 leftovers per
+row segment, √N scattered cells, 7 dense cells per absorption) the argument needs N in the
+millions or more before every inequality holds. A computer can't close that range with Lean
+certificates (≈ 2–8 s each, plus construction time). Yet the actual construction leaves only
+16–32 exceptional numbers at n ≈ 2000–10000. A proof therefore needs either
+(a) a sharp, explicit exponent-side rule whose leftover is provably bounded by a small constant, or
+(b) a different reduction for moderate n.
+Recommended next experiment: replace the greedy exponent cubes and the CP-SAT repair by an
+explicit rule (residue-class APs + absorption + the three small gadgets above) and measure for
+which n it succeeds. That rule is what a proof would formalise.
