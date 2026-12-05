@@ -87,6 +87,70 @@ def base_cubes_tiling(A, avoid=frozenset()):
     return cubes
 
 
+def exponent_cubes_ap(S, want, dmax=512, first=()):
+    """Exponent side by 4-APs: cut S into 4-term APs, then two APs with the same difference d
+    form the additive cube x + {0, d} + {0, 2d} + {0, y - x}.  Order: the elements in `first`
+    (hard ones: 7-smooth exponents, the top 8 numbers), then ascending.  An AP may contain the
+    current element at any position (so earlier leftovers are picked up); among feasible
+    differences prefer one with an odd AP count so far (completes a pair), then the smallest."""
+    S = set(S)
+    by_d = {}
+    first = [x for x in first if x in S]
+    # hard elements in pairs (x, y): one difference d with both APs x + id, y + id inside S
+    D = max(S) // 3 + 1
+    while len(first) >= 2:
+        x = first.pop(0)
+        if x not in S:
+            continue
+        for iy, y in enumerate(first):
+            if y not in S:
+                continue
+            hit = None
+            for d in range(1, D):
+                A1 = [x + i * d for i in range(4)]
+                A2 = [y + i * d for i in range(4)]
+                if not set(A1) & set(A2) and all(z in S for z in A1 + A2):
+                    hit = d
+                    break
+            if hit:
+                for z in A1 + A2:
+                    S.discard(z)
+                by_d.setdefault(hit, []).extend([x, y])
+                first.pop(iy)
+                break
+    nfirst = len(first)
+    order = first + sorted(S)
+    for t, x in enumerate(order):
+        if x not in S:
+            continue
+        best = None
+        for d in range(1, (max(S) // 3 + 1) if t < nfirst else dmax + 1):
+            for j in range(4):
+                x0 = x - j * d
+                if x0 >= 1 and all(x0 + i * d in S for i in range(4)):
+                    key = (len(by_d.get(d, ())) % 2 == 0, d)
+                    if best is None or key < best[0]:
+                        best = (key, x0, d)
+                    break
+            if best and best[0][0] is False:
+                break
+        if best is None:
+            continue
+        _, x0, d = best
+        for i in range(4):
+            S.discard(x0 + i * d)
+        by_d.setdefault(d, []).append(x0)
+    cubes = []
+    for d, xs in sorted(by_d.items()):
+        for x, y in zip(xs[0::2], xs[1::2]):
+            cubes.append(tuple(x + i * d + 2 * j * d + l * (y - x)
+                               for l in (0, 1) for j in (0, 1) for i in (0, 1)))
+    return cubes[:want]
+
+
+EXP = ['ap']
+
+
 def construct(n, reserve=32, timeout=60):
     """Reserve = r = n - 8K smallest 3-smooth numbers (parity-fixed, as in cube_construct); the
     column-1 tiles touching it are not used as bases (their other cells become exponents and
@@ -123,7 +187,13 @@ def construct(n, reserve=32, timeout=60):
     cells = [x for c in bc for x in c]
     assert len(cells) == len(set(cells)) and max(cells) <= N and not keep & set(cells)
     rest = set(range(1, N + 1)) - set(cells) - keep
-    ec = cc.exponent_cubes(rest, len(bc), window=128)
+    if EXP[0] == 'ap':
+        hard = sorted((x for x in rest if cc.factor(x) and x == cc.smooth_part(x)), reverse=True) \
+            if hasattr(cc, 'smooth_part') else sorted((x for x in rest if all(p in cc.PS for p in cc.factor(x))), reverse=True)
+        hard = [x for x in range(N, N - 64, -1)] + hard
+        ec = exponent_cubes_ap(rest, len(bc), first=hard)
+    else:
+        ec = cc.exponent_cubes(rest, len(bc), window=128)
     bc = bc[:len(ec)]
     used = {x for c in bc for x in c} | {x for c in ec for x in c}
     X = sorted(set(range(1, N + 1)) - used)
