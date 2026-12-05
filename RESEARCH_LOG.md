@@ -342,3 +342,22 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   principle: an exact-tiling check of 49 tiles (finite, decidable) + the T0 rule + a counting
   bound #rough(≤ X) ≥ (48/210)X − D. The exponent side is the explicit sorted pairing. What is
   left non-explicit is only the global ℤ⁴ balance (greedy orientations + a final CP-SAT).
+
+## 2026-12-05 (late night) — Solver-free square construction: cores, parity blocks, first runs
+
+- `research/scratch/explicit_construct.py`: every step an explicit rule (no CP-SAT per n).
+  Fixed **cores** (`core_search.py`, `data/tilings/cores.json`): the first t column-1 tiles +
+  j top exponents N−d, balanced identically in N, one per n mod 4 (j ≡ 2 mod 4 needed for odd
+  residues). **Invariant:** every additive square has 0, 2 or 4 odd elements, so #odd(E) must be
+  even; fixed by swapping the last gadget for one of opposite tile parity. **Parity blocks**:
+  an odd-q block of length q+1 toggles the count of difference q; an even-q block of length
+  q+2 ((0,2),(1,q+1),(3,4),…) toggles {2, q}; placed in the top interval, they make every
+  difference count even. Balance: 4 basis directions (e1, e2, (−2,0,1,0), (0,2,0,−1)), F2 parity
+  swaps, signed descending greedy per direction (complete-sequence lemma), least squares for
+  the targets.
+- **Results** (verified): n = 5000, 15000, 30000, 35000, 40000 solved with a parity-aware DP
+  pairing (every rare difference used an even number of times); 10000, 20000, 25000 fail.
+- **Failure mode:** squares built from two same-difference pairs far apart have **giant p**
+  (up to ~0.7 N); a basis direction whose other coefficients sum to less than such a p cannot
+  reach its target. Conclusion: a provable balance lemma needs **bounded p, q** (or giant squares
+  in identical, cancelling pairs). Next: partition E directly into squares of bounded span.

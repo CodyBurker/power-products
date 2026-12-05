@@ -41,6 +41,8 @@ def sub(a, b):
     return tuple(x - y for x, y in zip(a, b))
 
 
+BAL = ['vector']   # 'vector' (greedy on the Z^4 sum) or 'direction' (1D greedy per direction)
+DIRS = [0]
 TILING = ['greedy']   # 'greedy' (greedy_tiling.py) or 'hybrid' (data/tilings/hybrid_S1000.json + T0)
 _HYB = []
 
@@ -133,19 +135,41 @@ def construct(n, z=None, F=48, timeout=60):
             w = tuple(P * vv + Q * uu for uu, vv in zip(u, v))
             opts.append((w, x0, P, Q, 1))
             opts.append((tuple(-a for a in w), x0, P, Q, -1))
-        gad.append(((t, k), opts))
+        gad.append(((t, k), opts, (x, p, q, u, v)))
     # greedy orientation for all but the last F gadgets
     S = [0, 0, 0, 0]
     choice = []
-    for (tk, opts) in gad[:-F] if F else gad:
-        best = min(opts, key=lambda o: sum((S[r] + o[0][r]) ** 2 for r in range(4)))
-        for r in range(4):
-            S[r] += best[0][r]
-        choice.append(best)
+    head = gad[:-F] if F else gad
+    if BAL[0] == 'direction':
+        # coefficient p on direction vec(v), q on vec(u); per direction a descending greedy sign
+        from collections import defaultdict
+        slots = defaultdict(list)
+        for gi, (tk, opts, (x, p, q, u, v)) in enumerate(head):
+            slots[v].append((p, gi, 'v'))
+            slots[u].append((q, gi, 'u'))
+        sign = {}
+        for delta, lst in slots.items():
+            r = 0
+            for c, gi, wh in sorted(lst, reverse=True):
+                sg = -1 if r > 0 else 1
+                r += sg * c
+                sign[gi, wh] = sg
+            for i in range(4):
+                S[i] += r * delta[i]
+        for gi, (tk, opts, (x, p, q, u, v)) in enumerate(head):
+            P, Q = sign[gi, 'v'] * p, sign[gi, 'u'] * q
+            choice.append(next(o for o in opts if o[2] == P and o[3] == Q and o[4] == 1))
+        DIRS[0] = len(slots)
+    else:
+        for (tk, opts, _) in head:
+            best = min(opts, key=lambda o: sum((S[r] + o[0][r]) ** 2 for r in range(4)))
+            for r in range(4):
+                S[r] += best[0][r]
+            choice.append(best)
     tail = gad[-F:] if F else []
     # CP-SAT: orientations of the tail + reserve bijection Z <-> X with signs
     m = cp_model.CpModel()
-    o = [[m.NewBoolVar('') for _ in opts] for _, opts in tail]
+    o = [[m.NewBoolVar('') for _ in opts] for _, opts, _ in tail]
     for row in o:
         m.AddExactlyOne(row)
     Zs, Xs = sorted(Z), sorted(X)
@@ -162,7 +186,7 @@ def construct(n, z=None, F=48, timeout=60):
         m.Add(cz[b] == w_).OnlyEnforceIf(sg)
         m.Add(cz[b] == -w_).OnlyEnforceIf(sg.Not())
     for r in range(4):
-        m.Add(S[r] + sum(opt[0][r] * o[g][i] for g, (_, opts) in enumerate(tail)
+        m.Add(S[r] + sum(opt[0][r] * o[g][i] for g, (_, opts, _) in enumerate(tail)
                          for i, opt in enumerate(opts))
               + sum(vec(b)[r] * cz[b] for b in Zs) == 0)
     sv = cp_model.CpSolver()
@@ -171,10 +195,10 @@ def construct(n, z=None, F=48, timeout=60):
     st = sv.Solve(m)
     if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         return None, f"balance failed (A={A}, |S|={S}, X={len(X)})"
-    for g, (_, opts) in enumerate(tail):
+    for g, (_, opts, _) in enumerate(tail):
         choice.append(next(opts[i] for i in range(len(opts)) if sv.Value(o[g][i])))
     L, R = [], []
-    for ((t, k), _), (w, x0, P, Q, sgn) in zip(gad, choice):
+    for ((t, k), _, _), (w, x0, P, Q, sgn) in zip(gad, choice):
         for i in (0, 1):
             for j in (0, 1):
                 base = t[i + 2 * j] * k
