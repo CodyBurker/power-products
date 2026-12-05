@@ -661,3 +661,13 @@ basis targets) and the counting lemmas, which are checked by scripts.
 - `PowerProducts/RoughSeq.lean`: RES, `rho`, `rho_coprime`, `roughCount_rho`, `rho_of_coprime`, `rho_add_48`, `rho_gap` (GAPS = {2,4,6,8,10}), `rho_lt_succ`.
 - `PowerProducts/Classes.lean`: `roughCount_mono`, `rough_le_iff`, `nonbase_iff_index` ((B1): each class s·K_s is an interval of rough indices).
 - `PowerProducts/Squares.lean`: `pairsToSquares` with `pairsToSquares_isSq` (common difference ⇒ squares) and `pairsToSquares_flat` (cover exactly the pairs).
+
+## 2026-12-05 — Owner: milestone M1 = Lean proof for all sufficiently large n
+
+- Finite range deferred; R1 agent asked to wrap up. With N₀ free, every counting condition is
+  constant-factor linear vs polylog. Plan §5 records design M1: classes cut into 96-index
+  chunks (few square shapes), the same E1/rows/top-interval steps, and a new balance argument:
+  exact cancellation of same-type gadget pairs with identical-shape squares, plus an absorber of
+  all-basis gadgets signed by Lemmas C and Z*. This removes D'Hondt, Lemma N and the Lemma W
+  bookkeeping from what must be formalized. Each step is to be validated in Python before it is
+  formalized.

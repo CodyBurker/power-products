@@ -1,0 +1,13 @@
+6000 FAIL {'A': 11460, 'I': 540, 'blocks': 80, 'W': 364, 'nb': 463, 'R': 707, 'K': 48, 'basis_chain': [0.4, 0.2, 0.33, 0.06], 'basis_final_over_need': [1.33, 0.66, 1.31, 13.61], 'nonbasis_complete': '0/32', 'why': ['Z3 0 20252 > 15918', 'Z3 1 14468 > 7954', 'Z3 3 5792 > 3267']}
+12000 FAIL {'A': 22854, 'I': 1146, 'blocks': 235, 'W': 811, 'nb': 526, 'R': 1418, 'K': 48, 'basis_chain': [7.93, 4.4, 5.13, 1.6], 'basis_final_over_need': [2.03, 1.37, 1.79, 19.9], 'nonbasis_complete': '1/32', 'why': ['Z3 3 11552 > 9553']}
+18000 OK {'A': 34278, 'I': 1722, 'blocks': 382, 'W': 1274, 'nb': 585, 'R': 2130, 'K': 48, 'basis_chain': [10.0, 7.06, 7.39, 1.97], 'basis_final_over_need': [2.59, 1.83, 2.2, 24.4], 'nonbasis_complete': '2/32', 'why': []}
+24000 OK {'A': 45728, 'I': 2272, 'blocks': 506, 'W': 1731, 'nb': 641, 'R': 2835, 'K': 48, 'basis_chain': [10.0, 10.0, 10.0, 4.8], 'basis_final_over_need': [2.82, 2.01, 2.35, 26.96], 'nonbasis_complete': '6/32', 'why': []}
+30000 OK {'A': 57198, 'I': 2796, 'blocks': 649, 'W': 2203, 'nb': 710, 'R': 3542, 'K': 48, 'basis_chain': [10.0, 10.0, 10.0, 6.53], 'basis_final_over_need': [3.02, 2.17, 2.53, 29.66], 'nonbasis_complete': '7/32', 'why': []}
+36000 OK {'A': 68660, 'I': 3340, 'blocks': 785, 'W': 2676, 'nb': 724, 'R': 4248, 'K': 48, 'basis_chain': [10.0, 10.0, 10.0, 5.71], 'basis_final_over_need': [3.48, 2.54, 2.89, 34.13], 'nonbasis_complete': '7/32', 'why': []}
+42000 OK {'A': 80170, 'I': 3830, 'blocks': 911, 'W': 3162, 'nb': 775, 'R': 4959, 'K': 48, 'basis_chain': [10.0, 10.0, 10.0, 9.53], 'basis_final_over_need': [3.59, 2.64, 2.97, 34.54], 'nonbasis_complete': '7/32', 'why': []}
+48000 OK {'A': 91580, 'I': 4416, 'blocks': 1047, 'W': 3633, 'nb': 818, 'R': 5664, 'K': 48, 'basis_chain': [10.0, 10.0, 10.0, 8.23], 'basis_final_over_need': [3.76, 2.76, 3.1, 36.16], 'nonbasis_complete': '7/32', 'why': []}
+54000 OK {'A': 103030, 'I': 4962, 'blocks': 1187, 'W': 4096, 'nb': 895, 'R': 6373, 'K': 48, 'basis_chain': [10.0, 10.0, 10.0, 10.0], 'basis_final_over_need': [3.82, 2.81, 3.16, 37.29], 'nonbasis_complete': '9/32', 'why': []}
+60000 OK {'A': 114528, 'I': 5472, 'blocks': 1327, 'W': 4576, 'nb': 893, 'R': 7084, 'K': 48, 'basis_chain': [10.0, 10.0, 10.0, 10.0], 'basis_final_over_need': [4.15, 3.06, 3.41, 40.6], 'nonbasis_complete': '10/32', 'why': []}
+LASTFAIL 6000 60000 6000 12000
+
+[exited with code 0]

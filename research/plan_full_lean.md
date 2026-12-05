@@ -105,3 +105,56 @@ That way it survives a change of thresholds or constants.
 
 Status values follow the charter: nothing counts as PROVEN until it compiles in `PowerProducts/`
 and passes `scripts/check.sh`.
+
+## 5. Milestone M1 (owner, 2026-12-05): Lean theorem for all sufficiently large n
+
+Target: `theorem power_products_large : ∃ N₀, ∀ n ≥ N₀, Nonempty (Solution n)` with an explicit,
+possibly huge, N₀. Finite-range work (WP6, R1) is deferred unless it is a dependency.
+
+Since N₀ may be huge, every counting condition only has to hold asymptotically, with explicit
+polylog error terms against linear main terms. The number of classes is
+Ψ(A) ≤ (log₂ A + 1)⁴. That allows a **simplified construction designed for formalization**
+(design M1; to be validated in Python before formalizing each step):
+
+**(B) bases**: unchanged (tiling, gadgets by max cell, core, parity swap). Already largely in Lean.
+
+**(E) exponent squares**, aiming for few square *shapes* (p, q):
+1. Each class s ≥ 2, an interval of rough indices [i0, i1), is cut into chunks of 96 indices.
+   In a chunk, pair i ↔ i + 48 (difference 210s), and join pairs (i, i+48), (i+1, i+49) into a
+   square of shape (210s, s·g_i), g_i ∈ {2, …, 10}. Leftover ≤ 95 per class, so
+   |S| = O(Ψ(A)) = polylog.
+2. Parity padding from I, then pair S consecutively by parity. D ≤ 0.401A by Lemma D (T0 ratios,
+   PROVEN).
+3. E1 partners (o, o + D) from isolated rough cells (the rough class = rough numbers in (A/6, A]).
+   Capacity 15⌊(M − α − D)/210⌋ ≈ 0.03A against 12·polylog.
+4. Rough class minus partners: rows mod 210 → pairs of difference 210 (420 across a hole) →
+   squares of shape (210, Δ), Δ ≤ 210 mostly. Row tops (T cells) near M.
+5. Top interval I = (M, N − j] minus ≤ 3 holes: T partner pairs plus Lemma H (PROVEN); blocks of
+   shape (1, 2).
+
+**(Z) balance by exact cancellation plus an absorber** (replaces D'Hondt, Lemma N and Lemma W
+bookkeeping):
+* Two gadgets of the same type (u, v), given squares of the same shape with opposite
+  orientation, cancel exactly: their defects are ±(p·u + q·v).
+* All gadgets except an *absorber* W are grouped into such cancelling pairs. A non-absorber type
+  with an odd count leaves one gadget, which gets a block (defect ≤ 2 per direction). Shape
+  families with an odd count leave one square each (polylog many); these go to W.
+* W ⊂ all-basis (AB) types (e1,e2), (d5,e1), (d7,e1). It receives ≥ 210 blocks per basis
+  direction, about N/210 squares of shape (210, ·) for each of e1, e2, d5 (d7 receives only
+  small coefficients), and all irregular squares (E1 partners, T, Lemma H extras, odd-family
+  leftovers).
+* Signs on W: Lemma C (completeness: Σ small coefficients ≥ N > max) and Lemma Z* (PROVEN) cancel
+  the small leftover target. Parity: the three AB types have even-weight parity vectors (rank 3)
+  plus one type with an odd-weight vector (e.g. tile 21, 24, 28, 32), so ≤ 4 block orientations
+  fix parity.
+* Counting (constant-factor margins against polylog errors):
+  * #rough-row 210-squares ≈ 0.048A ≥ 3N/210 ≈ 0.03A;
+  * #AB gadgets ≈ 0.074A + T0 gadgets ≥ |W|;
+  * (d7, e1) gadgets are needed only for blocks.
+
+**Lean order for M1:**
+1. Z-large abstract lemma (cancelling pairs + absorber), on top of Lemmas C and Z*.
+2. E pieces: chunk scheme on index intervals; rows with isolated holes; E1 partner existence;
+   Lemma D; top interval (Lemma H + T partners).
+3. Explicit asymptotic counting (Ψ bound, Φ bounds, capacity), giving a concrete N₀.
+4. Assembly: `power_products_large`.

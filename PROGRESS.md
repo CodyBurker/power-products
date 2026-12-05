@@ -44,6 +44,8 @@ is `research/plan_full_lean.md`.
 ## Plan in force
 
 **`research/plan_full_lean.md`** (adopted 2026-12-05; full Lean certification is mandatory).
+**Current milestone M1 (owner, 2026-12-05): Lean theorem for all sufficiently large n (N₀ explicit,
+any size); finite range deferred. Design and Lean order: plan §5.**
 The older table of `research/plan_review.md` steps is kept in the log; steps 0a–8 are done or
 superseded.
 
