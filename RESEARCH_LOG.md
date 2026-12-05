@@ -575,3 +575,14 @@ is stated as 77170 = E1, where (Z) has ≥ 3.5% slack.
 * `signedGreedy_abs_le`: Lemma R. It needs no sorting, only the suffix condition.
 The balance step's pure combinatorics is now Lean-verified. Still on paper: Lemma H, Lemma Z*
 (unimodular basis targets) and the counting lemmas.
+
+## 2026-12-05 (late night, 5) — Lemma H formalised in Lean
+
+`PowerProducts/Holes.lean`, standard axioms only, `scripts/check.sh` passes. `holes_lemma`: if
+the holes in [lo, hi] are ≥ 7 apart and lie in [lo + 3, hi − 3], and [lo, hi] \ holes has size
+≡ 0 (mod 4) and an even number of odd elements, then [lo, hi] \ holes is, as a multiset,
+exactly the entries of a list of additive squares (a + d = b + c). The proof is a left-to-right
+induction carrying at most one pending pair (h − 1, h + 1). Two pending pairs form a square, and
+a pair still pending at the end contradicts the parity count. The square partition's pure
+combinatorics (Lemmas C, R, H) is now all Lean-verified. Still on paper: Lemma Z* (unimodular
+basis targets) and the counting lemmas, which are checked by scripts.

@@ -101,7 +101,7 @@ on [6000, 10⁵] and 0.046 beyond. Independent check claimed by step 6 (`help/ve
      in I. This path is never needed in practice but is now implemented and tested.
    * Partner pairs are placed in I with holes ≥ 7 apart. Each hole blocks ≤ 26 starts, there
      are ≤ 70 holes, and |I| ≥ 26·70 + 430 ✓.
-   * **Lemma H** (PROVEN, paper + `holes_lemma.py`) then cuts I minus the holes into squares.
+   * **Lemma H** (PROVEN, Lean: `PowerProducts/Holes.lean`) then cuts I minus the holes into squares.
      Its hypotheses |I \ H| ≡ 0 mod 4 and #odd even follow from the global invariants, because
      every square has an even number of odd elements.
 

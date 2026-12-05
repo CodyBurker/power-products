@@ -178,7 +178,7 @@ each T cell y gets a square {y, a, b, a + b − y} with a, b, a + b − y ∈ I 
 path are exclusive). Each existing hole excludes ≤ 26 values of
 t, so |I| ≥ 26·70 + 430 suffices.
 
-*Lemma H* (PROVEN; `holes_lemma.py` docstring). Let the holes H in [lo + 3, hi − 3] be pairwise
+*Lemma H* (PROVEN (Lean): `PowerProducts/Holes.lean`, `holes_lemma`; construction in `holes_lemma.py`). Let the holes H in [lo + 3, hi − 3] be pairwise
 ≥ 7 apart, with |I \ H| ≡ 0 (mod 4) and #odd(I \ H) even. Then I \ H is a disjoint union of
 squares. In it, all but ≤ 7 elements per hole lie in blocks {x, x+1, x+2, x+3}.
 The hypotheses hold because everything outside I is already in squares (Step 2 invariants).
