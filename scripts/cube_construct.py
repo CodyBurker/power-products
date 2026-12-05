@@ -259,6 +259,8 @@ def main() -> int:
     ap.add_argument("--reserve", type=int, default=16)
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--solutions-dir", default=None,
+                    help="write each verified solution to DIR/n<NNNNN>.json.gz")
     ap.add_argument("--csv", default=None, help="append one summary line per n (n,ok,cubes,leftover,seconds)")
     args = ap.parse_args()
     out = Path(args.out) if args.out else None
@@ -279,6 +281,14 @@ def main() -> int:
             data["solutions"].append({"n": n, "lhs": sol[0], "rhs": sol[1], "method": "cube+repair",
                                       "cubes": k, "leftover": x, "runtime_s": round(dt, 2),
                                       "python_verified": ok, "lean_verified": False})
+        if sol is not None and args.solutions_dir:
+            import gzip
+            d = Path(args.solutions_dir)
+            d.mkdir(parents=True, exist_ok=True)
+            rec = {"n": n, "lhs": sol[0], "rhs": sol[1], "method": "cube+repair", "cubes": k,
+                   "leftover": x, "python_verified": ok, "lean_verified": False}
+            with gzip.open(d / f"n{n:05d}.json.gz", "wt") as f:
+                json.dump(rec, f, separators=(",", ":"))
         if args.csv:
             with open(args.csv, "a") as f:
                 f.write(f"{n},{int(sol is not None)},{k},{x},{dt:.1f}\n")
