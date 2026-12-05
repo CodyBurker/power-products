@@ -150,6 +150,7 @@ def exponent_cubes_ap(S, want, dmax=512, first=()):
 
 EXP = ['ap']
 ROUNDS = [4]
+DMAXES = (512, 384, 768, 256)
 
 
 def construct(n, reserve=32, timeout=60):
@@ -189,25 +190,36 @@ def construct(n, reserve=32, timeout=60):
     assert len(cells) == len(set(cells)) and max(cells) <= N and not keep & set(cells)
     rest = set(range(1, N + 1)) - set(cells) - keep
     if EXP[0] == 'ap':
-        hard = sorted((x for x in rest if cc.factor(x) and x == cc.smooth_part(x)), reverse=True) \
-            if hasattr(cc, 'smooth_part') else sorted((x for x in rest if all(p in cc.PS for p in cc.factor(x))), reverse=True)
-        hard = [x for x in range(N, N - 64, -1)] + hard
-        # restart with the previous leftovers treated as hard elements (paired first)
-        for _ in range(ROUNDS[0]):
-            ec = exponent_cubes_ap(rest, 10 ** 9, first=hard)
-            if len(ec) >= len(bc):
+        hard0 = sorted((x for x in rest if all(p in cc.PS for p in cc.factor(x))), reverse=True)
+        hard0 = [x for x in range(N, N - 64, -1)] + hard0
+        rep = None
+        for dmax in DMAXES:   # different greedy runs give different leftover sets for the repair
+            hard = list(hard0)
+            # restart with the previous leftovers treated as hard elements (paired first)
+            for _ in range(ROUNDS[0]):
+                ec = exponent_cubes_ap(rest, 10 ** 9, dmax=dmax, first=hard)
+                if len(ec) >= len(bc):
+                    break
+                used_e = {x for c in ec for x in c}
+                hard = hard + [x for x in sorted(rest - used_e, reverse=True) if x not in hard]
+            ec = ec[:len(bc)]
+            if len(ec) < len(bc):
+                continue
+            used = {x for c in bc for x in c} | {x for c in ec for x in c}
+            X = sorted(set(range(1, N + 1)) - used)
+            rep = cc.repair_smooth(sorted(keep), [x for x in X if x not in keep], timeout)
+            if rep is not None:
                 break
-            used_e = {x for c in ec for x in c}
-            hard = hard + [x for x in sorted(rest - used_e, reverse=True) if x not in hard]
-        ec = ec[:len(bc)]
+        if rep is None:
+            return None, f"repair failed (A={A}, ec {len(ec)}/{K}, dmax tried {DMAXES})", len(ec), K
     else:
         ec = cc.exponent_cubes(rest, len(bc), window=128)
-    bc = bc[:len(ec)]
-    used = {x for c in bc for x in c} | {x for c in ec for x in c}
-    X = sorted(set(range(1, N + 1)) - used)
-    rep = cc.repair_smooth(sorted(keep), [x for x in X if x not in keep], timeout)
-    if rep is None:
-        return None, f"repair failed (A={A}, leftover {len(X)}, ec {len(ec)}/{K})", len(bc), K
+        bc = bc[:len(ec)]
+        used = {x for c in bc for x in c} | {x for c in ec for x in c}
+        X = sorted(set(range(1, N + 1)) - used)
+        rep = cc.repair_smooth(sorted(keep), [x for x in X if x not in keep], timeout)
+        if rep is None:
+            return None, f"repair failed (A={A}, leftover {len(X)}, ec {len(ec)}/{K})", len(bc), K
     L, R = rep
     L, R = list(L), list(R)
     for b, e in zip(bc, ec):
