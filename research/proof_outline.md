@@ -138,8 +138,8 @@ Lemmas:
   * Measured bound/G: 0.18 at n = 10⁵, 0.05 at 10⁶ (the true value is ~0.02); the room is 0.46 G.
 
 All of this is checked:
-* exactly for every n ≥ 59438 so far (`z_check.py`): the worst s210/N lower bound is ≥ 1.03
-  from n ≈ 6·10⁴, rising to 1.6;
+* exactly for every n ≥ 70030 so far (`z_check.py`, fixed checkers 2026-12-05; last failure
+  70029);
 * on intervals (`grid_check.py`).
 
 Asymptotically: shares and W are ∝ A with fixed constants, while nbig/G → 0 because

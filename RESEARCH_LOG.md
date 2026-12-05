@@ -549,3 +549,6 @@ The independent checker audit is in `research/scratch/AUDIT_checkers.md`.
    parity-rank-4 check; and cap/2 ≥ PRE + 2, plus a 1-per-direction argument in Lemma C. The
    holes count in Lemma H's text is corrected to ≤ 58 < 70.
 E1, Z and grid scans were restarted on the fixed checkers. Tail rerun: OK, unchanged margins.
+* Thresholds on the fixed checkers: (Z) last failure 70029, (E1) last failure 77169 (scans at
+  114k / 200k so far, no failures above). The grid rerun has 4477 intervals and 0 fails. The class
+  sweep (at ~38k) must reach 77169.

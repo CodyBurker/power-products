@@ -62,11 +62,11 @@ The proof for all n reduces to three lemmas (details and status in the blueprint
    exact per-n scan (robust to the parity swap) holds from n = 77170 (final slack 198); interval
    check to A = 10¹²; analytic tail beyond. Lemma H and the |T| < 8 fallback are PROVEN (paper).
 2. **(Z) balance** — `clean_balance.assign_proof` (one-basis orientation BUG fixed 2026-12-05,
-   see `research/scratch/AUDIT_checkers.md`); per-n checker `z_check.py` (threshold ~66–70k after
-   the row-loss fix, being re-measured); interval checker `grid_check.py`; `tail_check.py`.
+   see `research/scratch/AUDIT_checkers.md`); per-n checker `z_check.py` (fixed checkers: holds for every n
+   from 70030 up to the scan front; last failure 70029); interval checker `grid_check.py`; `tail_check.py`.
 3. **(B) capacity** — exact to 10⁶, analytic beyond (independent audit: sound, C exact, Φ error 53/35).
-OPEN: re-measure the thresholds (scans restarted on the fixed checkers); the class sweep must
-reach n = 77169; independent re-check of Lemma P (Pd); then merge to master. Draft proof text:
+OPEN: let the scans finish to 1.2·10⁶ (fixed checkers; grid rerun: 4477 intervals, 0 fails); the
+class sweep must reach n = 77169; independent re-check of Lemma P (Pd); then merge to master. Draft proof text:
 `research/proof_draft.md`.
 Then join to computation: n ≤ 1000 by certificates; the middle range by the explicit
 construction (fast; ideally a fast checker of the lemma hypotheses rather than full big-integer
