@@ -779,3 +779,9 @@ basis targets) and the counting lemmas, which are checked by scripts.
 - `PowerProducts/ClassDecomp.lean` (sub-agent): `smoothList`, `classRun`, `nonbase_perm`
   ({x ∈ [1, A] : A < cellMax x} is exactly the disjoint union of the class runs),
   `smoothList_length` (≤ (log₂A + 1)⁴ classes), `mem_classRun`, `sv_rough_smooth_mul`.
+
+## 2026-12-05 — M1 Lean: RunChunks
+
+- `PowerProducts/RunChunks.lean` (sub-agent): `run_chunks` — a class run with an arbitrary set D
+  of deleted numbers splits into chunk squares (q.2.1 = q.1 + s·g, g ∈ {2,4,6,8,10},
+  q.2.2.1 = q.1 + 210s) and ≤ 95(|D| + 1) leftovers; `run_chunks_aux` (bound per deleted index).

@@ -60,7 +60,8 @@ non-block squares, ≥ (hi−lo)/8 blocks), `AbsorbRich` (Lemma C wrapper for ri
 lists; parity fix with 3 absorber flips + the odd-weight X gadget), `Rows` (§3.3: rows of the
 rough class minus O paired and grouped into squares; ≤ |O|+1 leftover pairs, ≤ #rows T cells,
 #210-squares ≥ (|R| − #rows − 3|O| − 2)/4), `ClassDecomp` (non-base numbers ≤ A = disjoint union
-of class runs s·ρ_i, i ∈ [Φ(A/m_s), Φ(A/s)), over ≤ (log₂A+1)⁴ smooth s).**
+of class runs s·ρ_i, i ∈ [Φ(A/m_s), Φ(A/s)), over ≤ (log₂A+1)⁴ smooth s), `RunChunks` (a class run
+with deletions D = chunk squares of shape (s·g, 210s) + ≤ 95(|D|+1) leftovers).**
 **M1 audit (2026-12-05, `research/scratch/m1/AUDIT.md`): 4 BUG / 4 GAP / 6 NIT, all fixable,
 construction sound; fixes being applied to `asymptotic_proof.md`.**
 The older table of `research/plan_review.md` steps is kept in the log; steps 0a–8 are done or
