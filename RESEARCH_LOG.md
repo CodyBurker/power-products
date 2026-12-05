@@ -148,3 +148,18 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
 - **Meaning for the proof.** Strong evidence for the covering conjecture with a *bounded*
   exceptional part (32 numbers) for large n. A proof would need (a) a uniform description of the
   base cubes and exponent cubes and (b) a uniform solution of the exceptional part.
+
+## 2026-12-05 — Asymptotic base capacity of column-pure cube covers (partial)
+
+- **Exact form.** x = (7-smooth row) · (7-rough column k) uniquely, so the base capacity of
+  column-pure covers is N − Σ_k loss(N // k), with loss(X) = cells of the 7-smooth set R_X left
+  uncovered by the best parallelogram packing. As N → ∞ the fraction tends to
+  1 − (48/210)·c, c = Σ_X loss(X)/(X(X+1)); cube covers reach N/2 asymptotically iff c < 2.1875.
+  (Adjacent-column mismatch and odd column counts cost O(√N · polylog N), negligible.)
+- **Numbers** (`research/scratch/capacity_limit.py`, exact CP-SAT packings): partial sums
+  c(≤10) = 1.6805, c(≤30) = 1.8131, c(≤100) = 1.8708, c(≤300) = 1.8859 → capacity
+  0.616, 0.586, 0.572, **0.569** (tail X > 300 not included). loss(X) = 2 for every checked
+  X from 10 to 300 (|R_300| = 82).
+- **Tail.** The crude bound loss ≤ |R_X| is too weak (gives 0.4445). If loss(X) ≤ L for all
+  X > X₀ (as the data suggest, L = 2), the tail is ≤ L/X₀ = 0.007 and the limit is ≈ 0.568 —
+  comfortably above 0.5. A bounded-loss packing lemma would make this rigorous (CONJECTURED).
