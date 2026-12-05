@@ -71,7 +71,7 @@ PROOF = [False]   # proof variant: top singletons, top leftover pairs, isolated 
 ABSORB = ['pairs']   # 'pairs': all singletons paired + rough partner pairs; 'triple': odd ones by 3 cells
 
 
-def class_scheme(E, greedy=None, single=None):
+def class_scheme(E, greedy=None, single=None, A=None):
     single = 'top' if PROOF[0] else (single or SINGLE[0])
     E = sorted(E)
     Es = set(E)
@@ -79,7 +79,16 @@ def class_scheme(E, greedy=None, single=None):
     M = top
     while M - 1 in Es:
         M -= 1
-    st = {'M': M, 'top': top}
+    pre_holes = []
+    if PROOF[0] and A is not None:
+        # proof variant: the top interval starts at A + 1 (past any non-element in its first 4
+        # places); the few non-elements above (cells of the parity-swap gadget) are holes for
+        # Lemma H
+        M = A + 1
+        while any(x not in Es for x in range(M, M + 4)):
+            M = max(x for x in range(M, M + 4) if x not in Es) + 1
+        pre_holes = [x for x in range(M, top + 1) if x not in Es]
+    st = {'M': M, 'top': top, 'pre_holes': len(pre_holes)}
     classes = defaultdict(list)
     for x in E:
         if x < M:
@@ -228,7 +237,9 @@ def class_scheme(E, greedy=None, single=None):
     tp = [(T[i], T[i + h2] - T[i]) for i in range(h2)] + left
     if any(D < 7 for _, D in tp):
         return None, f"T pair with difference < 7 {st}"
-    holes = []
+    holes = list(pre_holes)
+    if any(b - a < 7 for a, b in zip(holes, holes[1:])) or (holes and holes[-1] > top - 3):
+        return None, f"pre-existing holes too close {pre_holes} {st}"
     for y, D in sorted(tp, key=lambda t: -t[1]):
         t = next((t for t in range(lo + 3, top - 2 - D)
                   if all(abs(t - h) >= 7 and abs(t + D - h) >= 7 for h in holes)), None)
@@ -237,6 +248,7 @@ def class_scheme(E, greedy=None, single=None):
         holes += [t, t + D]
         squares.append(sq_of_pairs(y, t, D))
     st['holes'] = len(holes)
+    holes.sort()
     try:
         squares += interval_with_holes(lo, top, holes)
     except AssertionError as e:

@@ -219,3 +219,36 @@ def e1_check(n, A, slack_S=8, slack_kill=24):
         if worst is None or avail < worst:
             worst = avail
     return worst > 0, worst, len(sing), Dmax
+
+
+def t0_gap_bound(A):
+    """Upper bound for the distance D of any singleton pair, robust to the parity-swap
+    perturbation.  The T0-mins s in (A/6, A] are size-1 classes {s}, hence singletons (the swap
+    can delete at most one of them: a gadget (T0 tile, k = 1) has max cell 6s ~ A, s ~ A/6).
+    Consecutive same-parity singletons are at most g apart, g = the largest gap between
+    consecutive same-parity T0-mins in (A/6, A] after deleting the lowest one (plus the distance
+    from the largest to A + 3); a pair may skip one element (D != 210 rule), so D <= 2g."""
+    from hybrid_tiling import t0_mins
+    xs = [x for x in t0_mins(A) if A / 6 < x <= A and x > S0_]
+    g = 0
+    for par in (0, 1):
+        ys = sorted(x for x in xs if x % 2 == par)[1:]
+        if not ys:
+            return None
+        ys = [A // 6] + ys + [A + 3]
+        g = max(g, max(b - a for a, b in zip(ys, ys[1:])))
+    return 2 * g
+
+
+S0_ = 1000
+
+
+def e1_check_robust(n, A, slack_S=121, slack_kill=24):
+    """(E1) with the perturbation slack of the parity swap: |S| <= |S_ideal| + slack_S and every
+    pair distance <= max(D_ideal, t0_gap_bound(A)).  Returns (ok, margin)."""
+    ok, m, S, Dmax = e1_check(n, A, slack_S, slack_kill)
+    Db = max(Dmax, t0_gap_bound(A) or 10 ** 12)
+    M, alpha = A + 1, A // 6 + 1
+    npairs = (S + slack_S + 3) // 2 + 1
+    margin = 15 * ((M - alpha - Db) // 210) - 12 * npairs - slack_kill
+    return margin > 0, margin

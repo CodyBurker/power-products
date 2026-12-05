@@ -503,8 +503,8 @@ def construct(n):
     if PAIRING[0] in ('rows', 'class'):
         import row_scheme
         import class_scheme
-        sq, st = (row_scheme.row_scheme if PAIRING[0] == 'rows'
-                  else class_scheme.class_scheme)(E, square_greedy)
+        sq, st = (row_scheme.row_scheme(E, square_greedy) if PAIRING[0] == 'rows'
+                  else class_scheme.class_scheme(E, square_greedy, A=A))
         if sq is None:
             return None, f"row scheme: {st}"
         ROW_STATS[0] = st
