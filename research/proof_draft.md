@@ -50,8 +50,11 @@ gadget of the other cell parity (the *parity swap*).
 M = A + 1 *ideal*. The actual E ∩ [1, M) differs from the ideal one in ≤ 15 *perturbed cells*,
 each in one class s·K_s or in the rough set (s = 1):
 * (P1) the removed gadget gives its 4 cells back to E. Its max cell is A, so each cell s·k₀ has
-  k₀ = A/max τ(s), the lowest k of K_s or just below it (a new bottom element of class s).
-* (P2) the new gadget (τ′, k′), max τ′·k′ > A, takes ≤ 4 cells out of E (only those ≤ A matter).
+  k₀ = A/max τ(s) = ρ_{i0−1}, the rough number just below K_s: a new bottom element of class s,
+  and the whole class switches phase. The max cell itself forms the new class {A}; the rough
+  cell, if any, is not in a class s ≥ 2. So ≤ 3 bottom insertions.
+* (P2) the new gadget (τ′, k′), max τ′·k′ > A, takes ≤ 3 cells ≤ A out of E (its max cell is
+  > A): ≤ 3 deletions.
 * (P3) the ≤ 7 elements of E in (A, M) join the class of their smooth part, at the top
   (they exceed every ideal element, all ≤ A).
 
@@ -72,10 +75,20 @@ Consequences, each used by a checker:
   span ≤ s·(distance to the next g-pair of the same class). That holds whatever the phase of the
   merged list of difference s·g, so a perturbation never matters through the merged lists. It
   matters only through the class's own pairing: above a perturbed cell the class may switch
-  phase. Hence (i) count the pairs of both phases for the ≤ 15 perturbed classes (the checker
-  takes the 16 largest such excesses). (ii) At each switch, for each of the 5 gaps, ≤ 1 pair
-  just below the switch has its next same-class g-pair in the other phase, at a distance that
-  neither period table bounds. That is ≤ 5 per cell, ≤ 80 in all (`z_check.nbig_bound`).
+  phase. (i) Count the pairs of both phases for the perturbed classes; the checker takes the 16
+  largest such excesses, and ≤ 13 classes are perturbed. (ii) Lower pairs whose span neither
+  the both-phase count nor the ideal-phase `last` test certifies (audit
+  `research/scratch/AUDIT_tables.md` item 1):
+  * a deletion: ≤ 5 last pairs below the switch (one per gap; the other phase may have no
+    g-pairs at all, e.g. odd parity has no gap 8 or 10), + 1 crossing pair (gap
+    GAP[j−1] + GAP[j], outside the 5 gaps), + ≤ 2 last pairs of the other phase at the class
+    top: ≤ 8;
+  * a bottom insertion: the new bottom pair (ρ_{i0−1}, ρ_{i0}), outside [i0, i1), + ≤ 2 last
+    pairs after the switch: ≤ 3;
+  * a top insertion: a possible new top pair + ≤ 1 last pair: ≤ 2.
+  Total ≤ 3·8 + 3·3 + 7·2 = 47 ≤ 80 (`z_check.nbig_bound`; `grid_check` counts both phases
+  and `last` for every class, plus 80). Empirically, at 60 real constructions (35 with a parity
+  swap) the total excess over the ideal-phase count is ≤ 27.
 * (Pe) E1 partners. Only rough perturbed cells matter: x and x ± 210 have the same gcd with 210,
   so a non-rough change never touches a rough row. Each gadget has exactly one rough cell (the
   one with smooth part 1, in the tile of 1), so (P1) and (P2) give ≤ 2 rough changes. (P3) only
@@ -245,7 +258,7 @@ pairs of the square are consecutive in the sorted list of pairs with difference 
 other pair b satisfies b ≤ (the next g-pair of class s after a), and the span is
 ≤ s·(next-distance in the 210-periodic pairing pattern). Hence:
 * #squares with max > X ≤ Σ_{classes s, gaps g} #{g-pairs with s·g > X or s·next > X};
-* plus the last pair of each (class, gap) with A − a > X;
+* plus the last pair of each (class, gap) with A + 8 − a > X (its other pair ends below M ≤ A + 9);
 * plus the perturbed classes (counted in both phases) and the O(|S|) partner, T, straddle and
   sparse rough squares (`z_check.nbig_bound`).
 
@@ -263,9 +276,12 @@ other pair b satisfies b ≤ (the next g-pair of class s after a), and the span 
 ## 5. Ranges
 
 * n ≤ 1000: Lean certificates.
-* 1000 < n ≤ ~6.5·10⁴: every n by direct exact computation (greedy and class sweeps).
-* Above: the inequalities of §3 and §4, checked as follows:
-  * exactly for every n up to 1.2·10⁶;
+* 1000 < n ≤ 77169: every n by direct exact computation (greedy sweep to 6000, class sweep
+  beyond).
+* n ≥ 77170 = max(Z threshold 70030, E1 threshold 77170): the inequalities of §3 and §4,
+  checked as follows (at 77170 the (Z) margin is ≥ 1.035 even with the big-square bound
+  raised by 90; just above 70030 it is only 1.00003, so (Z) is not relied on below 77170):
+  * exactly for every n from 77170 up to 1.2·10⁶;
   * on 4477 A-intervals covering A ∈ [1.5·10⁶, 10¹²], i.e. n up to about 4.8·10¹¹;
   * analytically for A ≥ 10¹²: relative error terms are explicit and decreasing; evaluated at
     10¹² with margins (Z) 1.60–1.82 and (E1) 0.031A.

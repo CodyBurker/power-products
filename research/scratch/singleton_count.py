@@ -140,7 +140,7 @@ for par in (0, 1):
 
 def top_pair_index(par, d, lo, hi):
     """Largest i in [lo, hi) with i = par (mod 2) and GAP[i mod 48] = d, or None."""
-    if hi <= lo:
+    if hi <= lo or LAST[par][d][95] == -1:   # empty pattern (e.g. odd parity, gap 8 or 10)
         return None
     x = hi - 1
     q, r = divmod(x, 96)

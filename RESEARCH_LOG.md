@@ -552,3 +552,15 @@ E1, Z and grid scans were restarted on the fixed checkers. Tail rerun: OK, uncha
 * Thresholds on the fixed checkers: (Z) last failure 70029, (E1) last failure 77169 (scans at
   114k / 200k so far, no failures above). The grid rerun has 4477 intervals and 0 fails. The class
   sweep (at ~38k) must reach 77169.
+
+## 2026-12-05 (late night, 3) — audit of the period tables and of Lemma P (Pd)
+
+`research/scratch/AUDIT_tables.md` (independent agent). No bug. The 210-periodic tables (RES,
+GAP, CNT, LAST, NXT, `_count_big`), `classes`, `singletons` and the tile cover all match a
+brute-force re-derivation. `nbig_bound` is a valid bound. The (Pd) *argument* had a gap: it
+missed deletion crossing pairs (gaps outside {2,…,10}), the bottom insertion at ρ_{i0−1}, new top
+pairs, and last pairs after a phase switch. The per-type tally 3·8 + 3·3 + 7·2 = 47 ≤ 80 now
+replaces it in `proof_draft.md`. (P1) and (P2) are corrected: k₀ = ρ_{i0−1}, and ≤ 3 deleted cells
+≤ A. `top_pair_index` now returns None for empty patterns; the spurious index it returned before
+could only over-count. The (Z) margin just above 70030 is razor-thin, so the combined threshold
+is stated as 77170 = E1, where (Z) has ≥ 3.5% slack.
