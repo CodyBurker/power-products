@@ -267,7 +267,7 @@ def balance_clean(gads, swap):
     return [(swap[g], out[g, 'v'], out[g, 'u']) for g in range(G)], "ok"
 
 
-XFRAC = [100]     # big threshold X = N // XFRAC
+XFRAC = [50]      # big threshold X = N // XFRAC (research/scratch/z_check.py CFG)
 
 
 def assign_proof(info, squares, N):
@@ -275,13 +275,14 @@ def assign_proof(info, squares, N):
       1. squares sorted by (max(p, q), p + q); blocks = squares with max <= 2 (the (1, 2) squares).
       2. Z2: two blocks for each of <= 4 types whose parity vectors span F2^4.
       3. A0: PRE blocks to each all-basis (AB) type: T0 = (e1, e2), (d5, e1), (d7, e1).
-      4. big squares (max > X = N // XFRAC) go to the AB types only, by D'Hondt on the AB types'
-         remaining capacities, into their LAST slots.
+      4. big squares (max > X = N // XFRAC) go to the AB types T0 and (d5, e1) only, by D'Hondt on
+         their remaining capacities, into their LAST slots.
       5. all other squares are dealt by D'Hondt on the remaining capacities cap' (pre-filled and
          big slots excluded): the next square goes to the type maximising cap' / (dealt + 1).
       6. orientation: blocks: the 1 goes to the direction with fewer 1s so far; (d7, e1): d7 takes
-         the larger coefficient; T0 and (d5, e1): the larger alternates, per (type, max(p, q));
-         one basis direction: it takes the larger; neither: the smaller to the rarer direction.
+         the larger coefficient; T0: e2 takes the larger in 2 of every 3 squares of each max value;
+         (d5, e1) and types without basis direction: the larger alternates, per (type, max(p, q));
+         one basis direction: it takes the larger.
     Lemma: basis directions are complete as soon as s210(b) := sum of b's coefficients <= 210 is
     >= N (all coefficients are < N); non-basis directions only get coefficients <= X, so their
     greedy residual is <= X and the basis targets are <= Lambda_b (X + 1) + 2."""
@@ -327,13 +328,15 @@ def assign_proof(info, squares, N):
     rest = [sq for i, sq in enumerate(srt) if i not in set(blocks[:bi])]
     nbig = sum(1 for sq in rest if max(sq[1], sq[2]) > X)
     small, big = rest[:len(rest) - nbig], rest[len(rest) - nbig:]
-    room = {k: cap[k] - filled[k] for k in AB}
+    e1, e2, d5, d7 = BASIS
+    route = [k for k in AB if set(k) in ({e1, e2}, {d5, e1})]
+    room = {k: cap[k] - filled[k] for k in route}
     if nbig > sum(room.values()):
-        raise ValueError(f"big squares {nbig} exceed AB room {sum(room.values())}")
+        raise ValueError(f"big squares {nbig} exceed routed room {sum(room.values())}")
     back = defaultdict(int)        # slots used from the back
     order = list(pre)
     for sq in big:
-        k = max(AB, key=lambda k: (room[k] / (back[k] + 1), str(k)))
+        k = max(route, key=lambda k: (room[k] / (back[k] + 1), str(k)))
         back[k] += 1
         order.append((types[k][cap[k] - back[k]], sq))
     capd = {k: cap[k] - filled[k] - back[k] for k in types}
@@ -349,7 +352,6 @@ def assign_proof(info, squares, N):
             heapq.heappush(heap, (-capd[k] / (dealt[k] + 1), str(k), k))
     STATS.update(nbig=nbig, X=X, room=sum(room.values()), t0_size=0,
                  type_sizes=sorted(((len(gs), k) for k, gs in types.items()), reverse=True))
-    e1, e2, d5, d7 = BASIS
     ones = defaultdict(int)
     alt = defaultdict(int)
     out = [None] * G
@@ -362,13 +364,17 @@ def assign_proof(info, squares, N):
             ones[v if small_on_v else u] += 1
         elif {u, v} == {d7, e1}:
             small_on_v = v == e1          # d7 takes the larger
-        elif u in B and v in B:
+        elif {u, v} == {e1, e2}:          # e2 takes the larger in 2 of every 3
+            c3 = alt[u, v, mx] % 3
+            alt[u, v, mx] += 1
+            small_on_v = (v == e1) == (c3 < 2)
+        elif u in B and v not in B:
+            small_on_v = False            # u (basis) takes the larger: the smaller goes to v
+        elif v in B and u not in B:
+            small_on_v = True
+        else:                             # (d5, e1) and non-basis types: alternate
             alt[u, v, mx] ^= 1
             small_on_v = bool(alt[u, v, mx])
-        elif u in B or v in B:
-            small_on_v = u in B
-        else:
-            small_on_v = pop[v] <= pop[u]
         out[g] = (sq, (p > q) == small_on_v and p != q)
     assert all(o is not None for o in out)
     return out
