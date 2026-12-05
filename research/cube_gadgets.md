@@ -125,3 +125,27 @@ certificates (≈ 2–8 s each, plus construction time). Yet the actual construc
 Recommended next experiment: replace the greedy exponent cubes and the CP-SAT repair by an
 explicit rule (residue-class APs + absorption + the three small gadgets above) and measure for
 which n it succeeds. That rule is what a proof would formalise.
+
+## Two observations for a formal all-n proof (2026-12-05, analysis)
+
+**1. Single-column parallelogram gadgets with a global balance (more flexible than cubes).**
+Take one column k, a row parallelogram (a, au, av, auv) and an additive parallelogram of
+exponents (e, e+α, e+β, e+α+β), with corners (a·k, e) and (auv·k, e+α+β) on the left and
+(au·k, e+α), (av·k, e+β) on the right. The log-imbalance (left − right) is exactly
+β·log u + α·log v. The column factor k cancels, and α, β may have either sign. So any family of such
+gadgets is balanced iff Σ (β·u + α·v) = 0 in ℤ⁴, the exponent vectors over the primes 2, 3, 5, 7.
+A cube is two such gadgets with opposite contributions (columns k, k′, same shape). The
+generalisation needs no column pairing and uses 4-element exponent sets, at the price of one
+global linear condition, which a small correction gadget can meet if the gadgets are chosen in
+nearly cancelling ±pairs.
+
+**2. N → N + 1 changes one column only.** Write N + 1 = s·k (s 7-smooth, k 7-rough). Going
+from N to N + 1 changes only column k, whose row set gains its new maximum s. So any
+construction defined column-by-column from a fixed packing table packing(X) changes locally
+with N, and its base count can be tracked incrementally. For a formal proof this suggests
+(a) a construction given as a Lean function of n with a general correctness proof,
+(b) the counting inequality "capacity ≥ n" proved for n ≥ n₁ analytically, with n < n₁
+checked by an incremental kernel computation (O(n₁) steps instead of O(n₁²)). Error terms
+row by row (one interval of 7-rough numbers per row s, error ≤ 24 each, ~|R_N| rows)
+put n₁ around 10⁵–10⁶ with crude constants, which is too large for per-n certificates but
+maybe within reach of (b).
