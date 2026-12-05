@@ -269,3 +269,7 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
 - **Meaning.** The base side of a uniform construction can be an explicit rule with margin from
   N ≈ 8000 on. What remains non-uniform is the exponent side (greedy + repair) and the
   provability of the tiling for all smooth numbers.
+- **Follow-up (same day): fails above n = 10000.** Sample n = 12500, 15000, …, 30000 (step 2500):
+  all fail on the exponent side. Greedy additive cubes fall 0–5 cubes short, and the shortfall
+  grows with n (5 at n = 30000), so the CP-SAT repair (reserves 24..64) cannot balance. The base
+  side always met its target. The greedy exponent step, not the tiling, is the bottleneck at large n.
