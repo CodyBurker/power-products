@@ -877,3 +877,9 @@ basis targets) and the counting lemmas, which are checked by scripts.
   Independent check OK for every sampled n = 32000..120000 (step 4000). Failures: 24000, 28000
   (Lemma C blocks in Z), 20000 (a row leftover pair with d ≈ |I|). Next: dyadic completeness (C*)
   instead of 210 blocks per absorber family.
+- M2 prototype, continued: (i) dyadic chains in the absorber — 4 blocks per AB type plus, per basis
+  direction, a chain of medium squares whose small coefficient is ≤ (sum so far) + 1 until the sum
+  reaches 210 (Lemma C criterion), replacing 220 blocks per type; (ii) row leftover pairs with a
+  difference too large for the top interval are sent back to the singleton matching. Construction
+  now verified at n = 8000, 10000, 14000..28000, 40000, 100000 (and 32000..120000 step 4000).
+  Below 8000 it fails (no free rough cell near the top). Sweep 8000..60000 step 53 started.

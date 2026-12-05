@@ -35,7 +35,8 @@ from verify import check  # noqa: E402
 
 BASIS = {'e1': (1, 0, 0, 0), 'e2': (0, 1, 0, 0), 'd5': (-2, 0, 1, 0), 'd7': (0, 2, 0, -1)}
 BNAMES = ['e1', 'e2', 'd5', 'd7']
-CHUNK, HALF, NBLK = 96, 48, 220
+import os
+CHUNK, HALF, NBLK = 96, 48, int(os.environ.get("NBLK", "4"))
 
 
 def smooth_part(x):
@@ -181,74 +182,86 @@ def construct(n, stats=None):
     DMAX = (hi - lo) // 8
     if stats is not None:
         stats.update(A=A, N=N, S=len(S), I=hi - lo + 1, R=len(R), classes=len(classes))
-    used = set()
-    pend = []
-    Rset = set(R)
-    DLIM = 4 * DMAX
-    openp = {}          # difference -> unmatched pair (a) waiting for a twin
-    nmatch = 0
-    for e in sorted(S):
-        cands = []
-        for d in range(7, DLIM + 1):
-            for o in (e + d, e - d):
-                if o in Rset and o not in used and A // 6 < o <= A:
-                    cands.append((d, o))
-            if len(cands) >= 12:
-                break
-        assert cands, (e, 'no near rough')
-        pick = next(((d, o) for d, o in cands if d in openp), cands[0])
-        if pick[0] > DMAX and pick[0] not in openp:
-            pick = next(((d, o) for d, o in cands if d <= DMAX), pick)
-        d, o = pick
-        used.add(o)
-        a = min(e, o)
-        if d in openp:
-            b = openp.pop(d)
-            x, y = min(a, b), max(a, b)
-            squares.append((x, d, y - x, 'spair'))
-            nmatch += 1
-        else:
-            openp[d] = a
-    for d, a in openp.items():
-        pend.append((a, d))
-    if stats is not None:
-        stats.update(smatch=nmatch, sopen=len(openp))
-    rows = defaultdict(list)
-    for x in sorted(R):
-        if x not in used:
-            rows[x % 210].append(x)
-    T, bydiff = [], defaultdict(list)
-    for r, xs in rows.items():
-        for i in range(0, len(xs) - 1, 2):
-            bydiff[xs[i + 1] - xs[i]].append(xs[i])
-        if len(xs) % 2:
-            T.append(xs[-1])
-    nlp = 0
-    for d, xs in bydiff.items():
-        xs.sort()
-        if len(xs) % 2:
-            y = xs.pop()
-            pend.append((y, d))
-            nlp += 1
-        for a, b in zip(xs[0::2], xs[1::2]):
-            squares.append((a, d, b - a, 'row210' if d == 210 else 'row'))
-    if stats is not None:
-        stats.update(T=len(T), LP=nlp, holes=len(H.h), ndiff=len(bydiff))
-    T.sort()
-    if len(T) % 2:
-        y = T.pop(0)          # the lowest odd row top keeps a triple
-        a, b = H.triple(y)
-        squares.append((y, a - y, b - y, 'T'))
-    tp = defaultdict(list)
-    h = len(T) // 2
-    for y1, y2 in zip(T[:h], T[h:]):
-        tp[y2 - y1].append(y1)
-    for d, xs in tp.items():
-        xs.sort()
-        if len(xs) % 2:
-            pend.append((xs.pop(), d))
-        for a, b in zip(xs[0::2], xs[1::2]):
-            squares.append((a, b - a, d, 'Tpair'))
+    sq0 = len(squares)
+    for attempt in range(8):
+        del squares[sq0:]
+        used = set()
+        pend = []
+        Rset = set(R)
+        DLIM = int(os.environ.get("DLIMF", "4")) * DMAX
+        openp = {}          # difference -> unmatched pair (a) waiting for a twin
+        nmatch = 0
+        for e in sorted(S):
+            cands = []
+            for d in range(7, DLIM + 1):
+                for o in (e + d, e - d):
+                    if o in Rset and o not in used and A // 6 < o <= A:
+                        cands.append((d, o))
+                if len(cands) >= 12:
+                    break
+            assert cands, (e, 'no near rough')
+            pick = next(((d, o) for d, o in cands if d in openp), cands[0])
+            if pick[0] > DMAX and pick[0] not in openp:
+                pick = next(((d, o) for d, o in cands if d <= DMAX), pick)
+            d, o = pick
+            used.add(o)
+            a = min(e, o)
+            if d in openp:
+                b = openp.pop(d)
+                x, y = min(a, b), max(a, b)
+                squares.append((x, d, y - x, 'spair'))
+                nmatch += 1
+            else:
+                openp[d] = a
+        for d, a in openp.items():
+            pend.append((a, d))
+        if stats is not None:
+            stats.update(smatch=nmatch, sopen=len(openp))
+        rows = defaultdict(list)
+        for x in sorted(R):
+            if x not in used:
+                rows[x % 210].append(x)
+        T, bydiff = [], defaultdict(list)
+        for r, xs in rows.items():
+            for i in range(0, len(xs) - 1, 2):
+                bydiff[xs[i + 1] - xs[i]].append(xs[i])
+            if len(xs) % 2:
+                T.append(xs[-1])
+        nlp = 0
+        for d, xs in bydiff.items():
+            xs.sort()
+            if len(xs) % 2:
+                y = xs.pop()
+                pend.append((y, d))
+                nlp += 1
+            for a, b in zip(xs[0::2], xs[1::2]):
+                squares.append((a, d, b - a, 'row210' if d == 210 else 'row'))
+        if stats is not None:
+            stats.update(T=len(T), LP=nlp, holes=len(H.h), ndiff=len(bydiff))
+        T.sort()
+        if len(T) % 2:
+            y = T.pop(0)          # the lowest odd row top keeps a triple
+            a, b = H.triple(y)
+            squares.append((y, a - y, b - y, 'T'))
+        tp = defaultdict(list)
+        h = len(T) // 2
+        for y1, y2 in zip(T[:h], T[h:]):
+            tp[y2 - y1].append(y1)
+        for d, xs in tp.items():
+            xs.sort()
+            if len(xs) % 2:
+                pend.append((xs.pop(), d))
+            for a, b in zip(xs[0::2], xs[1::2]):
+                squares.append((a, b - a, d, 'Tpair'))
+        big = [(y, d) for y, d in pend if d > hi - lo - 20 or d < 7]
+        if not big:
+            break
+        for y, d in big:
+            for z in (y, y + d):
+                R.discard(z)
+                S.append(z)
+    else:
+        raise RuntimeError("big pending pairs persist")
     if stats is not None:
         stats.update(pendD=sorted(d for _, d in pend))
     for y, d in sorted(pend, key=lambda p: -p[1]):
@@ -299,8 +312,9 @@ def construct(n, stats=None):
     cnt = {k: len(bytype.get(k, [])) for k in ('e1e2', 'd5e1', 'd7e1')}
     total = len(Wsq) + len(Wb)
     w = {}
+    CH = int(os.environ.get("CH", "16"))
     for k in ('d5e1', 'd7e1'):
-        w[k] = NBLK + K210 + (NBLK + K210 + cnt[k]) % 2
+        w[k] = NBLK + K210 + CH + (NBLK + K210 + CH + cnt[k]) % 2
     w['e1e2'] = total - w['d5e1'] - w['d7e1']
     assert (w['e1e2'] - cnt['e1e2']) % 2 == 0, "parity of W count"
     for k in ('d5e1', 'd7e1'):
@@ -326,6 +340,33 @@ def construct(n, stats=None):
     for k in ('e1e2', 'd5e1', 'd7e1'):
         for i in range(NBLK):
             put(gl[k].pop(), Wb.pop(), as_basis(gt[gl[k][-1]][0])[0], 1 + i % 2)
+    # dyadic chains: medium squares whose small coefficient goes to the given direction,
+    # each small coefficient <= (sum so far) + 1, until the sum reaches 210
+    def dsum(d):
+        tot = 0
+        for g, sq, cu, cv in plan:
+            u, v = gt[g]
+            if as_basis(u)[0] == d:
+                tot += cu
+            if as_basis(v)[0] == d:
+                tot += cv
+        return tot
+    chain = {}
+    for k, d in (('d7e1', 'd7'), ('d5e1', 'd5'), ('e1e2', 'e2'), ('e1e2', 'e1')):
+        acc = dsum(d)
+        chain[d] = 0
+        while acc < 209:
+            best = None
+            for j, sq in enumerate(other):
+                m = min(sq[1], sq[2])
+                if m <= acc + 1 and (best is None or m > min(other[best][1], other[best][2])):
+                    best = j
+            assert best is not None, ("no chain square", d, acc)
+            sq = other.pop(best)
+            m = min(sq[1], sq[2])
+            put(gl[k].pop(), sq, d, m)
+            acc += m
+            chain[d] += 1
     for k, d in (('d5e1', 'd5'), ('d7e1', 'd7'), ('e1e2', 'e2'), ('e1e2', 'e1')):
         for _ in range(K210):
             put(gl[k].pop(), r210.pop(), d, 210)

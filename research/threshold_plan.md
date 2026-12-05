@@ -26,13 +26,14 @@ parts at small n and their fixes:
 |---|---|---|---|
 | singletons need 2 holes each in the top interval I (|S| ≈ 300–800 vs |I| ≈ 0.047A) | n ≈ 2·10⁵ | **difference matching**: each singleton e takes a near rough o(e), preferring a difference d for which an unmatched pair is open; two pairs of equal d form a square, no holes. Only ≤ #distinct-d open pairs need I | DONE (prototype): sopen ≈ 10–50 of |S| ≈ 500–800 |
 | odd row tops T need triples high in I | n ≈ 2·10⁴ | pair T cells at half shift, group by difference like the singletons | DONE (prototype) |
-| row leftover pairs with d = 210m large (> |I|) | n ≈ 2·10⁴ | open | — |
-| Lemma C needs 210 blocks per absorber family (≈ 900 blocks ≈ I/8 ⇒ A ≳ 1.6·10⁵ in the Lean lemma; prototype NBLK = 220 fails below n ≈ 3·10⁴) | n ≈ 3·10⁴ | **dyadic completeness** (Lemma C*: 1 ∈ C and Σ_{c ≤ 2^j} c ≥ 2^{j+1} − 1 ⇒ complete), with small coefficients from small-class chunk squares instead of blocks | next |
+| row leftover pairs with d = 210m large (> |I|) | n ≈ 2·10⁴ | send both cells back to the singleton matching (retry loop) | DONE (prototype) |
+| Lemma C needs 210 blocks per absorber family (≈ 900 blocks ≈ I/8 ⇒ A ≳ 1.6·10⁵ in the Lean lemma; prototype NBLK = 220 fails below n ≈ 3·10⁴) | n ≈ 3·10⁴ | **dyadic completeness** (Lemma C*: 1 ∈ C and Σ_{c ≤ 2^j} c ≥ 2^{j+1} − 1 ⇒ complete), with small coefficients from small-class chunk squares instead of blocks | DONE (prototype): 4 blocks + a doubling chain of ≤ ~10 medium squares per direction |
 | absorber AB counts: K + overhead ≤ Φ(A/18) ≈ 0.0127A vs K ≈ 0.0095A | margin 0.0032A | removing the +210 overhead (C*) | with C* |
 
-Prototype: `research/scratch/m2/construct_m2.py` (copy of M1's with the two fixes). Independent
-check (`verify.check`) OK for every sampled n = 32000, 36000, …, 120000 (step 4000).
-Failures: 24000, 28000 (blocks in Z), 20000 (a row leftover pair with d = 1904 ≈ |I|).
+Prototype: `research/scratch/m2/construct_m2.py` (copy of M1's with these fixes). Independent
+check (`verify.check`) OK at n = 8000, 10000, 14000, …, 22000, 24000, 28000, 40000, 100000 and every
+n = 32000..120000 step 4000. Fails at 3000–6000 (no free rough cell near the top / partner pair).
+Sweep 8000..60000 step 53: `research/scratch/m2/sweep_8k_60k.log`.
 
 ## Gates (cost-conscious; stop at each)
 
