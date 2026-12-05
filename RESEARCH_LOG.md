@@ -171,6 +171,17 @@ All statements here are elementary arguments written down by hand: CONJECTURED u
   numbers are necessarily left to the repair at n = 86, and the repair is then solving close to the
   entire instance rather than a small exceptional part. That, not the guard, is the real reason
   n = 86 is the outlier in the sweep.
+- **A solution for n = 86 exists — COMPUTATIONALLY VERIFIED.** The H1 model
+  (`scripts/search_h1.py 86 86 --timeout 900`) returns a solution in ~9 minutes: 39 + 47 = 86 pairs,
+  every number 1..172 exactly once, both sides equal by exact prime-exponent comparison. Re-verified
+  here with an independent implementation (not `scripts/verify.py`). Stored at
+  `research/n86/n00086.json.gz` (method `cpsat-h1`) together with the raw model output in
+  `research/n86/h1_model_output.json`. It is deliberately **not** written into `data/cube_solutions/`,
+  since it is not a cube-construction solution; whoever owns the data layout can relocate it.
+- **Conclusion for n = 86.** The value is not a counterexample, not hard for the problem, and not a
+  gap in the mathematics: it is the one n in 41..291 where this cube construction has too few base
+  cubes to leave a small leftover. The `ok=0` row at 86 in `cube_sweep.csv` should be read as "this
+  construction did not apply", not as "no solution".
 
 ## 2026-12-05 — Cube construction works for large n (n = 2000..3400 sampled)
 
