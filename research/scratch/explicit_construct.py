@@ -212,6 +212,44 @@ def square_dp(E):
     return out, None
 
 
+def square_greedy(E, KS=(60, 400, 3000)):
+    """Partition E into additive squares of small span: repeatedly take the smallest remaining a
+    and the square {a < b < c < d}, a + d = b + c, of remaining elements with the smallest d
+    (search among the next K remaining elements, K increasing).  Returns (squares, None) with
+    squares (x, p, q) = (a, b - a, c - a), or (None, stuck element)."""
+    alive = sorted(E)
+    S = set(alive)
+    out = []
+    for i, a in enumerate(alive):
+        if a not in S:
+            continue
+        best = None
+        for K in KS:
+            nxt = []
+            j = i + 1
+            while j < len(alive) and len(nxt) < K:
+                if alive[j] in S:
+                    nxt.append(alive[j])
+                j += 1
+            for bi, b in enumerate(nxt):
+                if best and b >= best[3]:
+                    break
+                for c in nxt[bi + 1:]:
+                    d = b + c - a
+                    if best and d >= best[3]:
+                        break
+                    if d > c and d in S:
+                        best = (a, b, c, d)
+                        break
+            if best:
+                break
+        if best is None:
+            return None, a
+        S.difference_update(best)
+        out.append((a, best[1] - a, best[2] - a))
+    return out, None
+
+
 def squares_from_pairs(pairs):
     by_q = defaultdict(list)
     for a, b in pairs:
@@ -248,7 +286,8 @@ def balance(gads):
             if need <= 0:
                 break
             dv, du, p, q = gads[g]
-            if wh == 'v' and q == 1 and not swap[g]:
+            other = p if wh == 'u' else q     # coefficient this direction gets after a swap
+            if c != 1 and other == 1 and not swap[g]:
                 swap[g] = True
                 need -= 1
     # (a) parity: r = sum_delta (S_delta mod 2) delta must be 0 mod 2
@@ -400,7 +439,11 @@ def construct(n):
     nodd = sum(1 for x in range(1, N + 1) if x % 2 and x not in cells and x not in C and x not in top)
     if nodd % 2:   # global invariant: #odd(E) even.  Swap the last gadget for one of other parity.
         last = bs[-1]
-        alt = next((g for g in allg[G:] if oddt(g[0]) != oddt(last[0])), None)
+        pool = allg[G:] + sorted(set(map(lambda tk: (tuple(tk[0]), tk[1]),
+                                          gadgets_upto(N - len(top) - 4))) -
+                                 set(map(lambda tk: (tuple(tk[0]), tk[1]), allg)),
+                                 key=lambda tk: tk[0][3] * tk[1])
+        alt = next((g for g in pool if oddt(g[0]) != oddt(last[0])), None)
         if alt is None:
             return None, "odd-parity swap impossible"
         bs = bs[:-1] + [alt]
@@ -409,8 +452,8 @@ def construct(n):
     E = set(range(1, N + 1)) - cells - C - top
     assert len(E) == 4 * G
     M = max(cells)
-    if PAIRING[0] == 'sqdp':
-        sq, stuck = square_dp(E)
+    if PAIRING[0] in ('sqdp', 'greedy'):
+        sq, stuck = (square_dp if PAIRING[0] == 'sqdp' else square_greedy)(E)
         if sq is None:
             return None, f"square dp stuck at {stuck}"
     else:
