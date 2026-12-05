@@ -137,6 +137,8 @@ attained, at D = 2, and that the 12i over-count is valid.)
 * For x ≥ 10⁵, same-parity T0-mins have consecutive ratios ≤ 1.1023 and two-step ratios
   ≤ 1.2003. This is a finite check on [10⁵, 9·10⁵] (odd) and [10⁵, 5·10⁵] (even); the sets are
   closed under ×9 (and ×4). Hence g ≤ 0.2004A and D ≤ 0.401A. ∎
+  Exact check, with the induction written out: `t0_ratio_check.py` (sup ratios 1.10229 and
+  1.20027 odd, 1.0889 and 1.1062 even; log `data/explicit/t0_ratio_check.log`).
 
 Check: `singleton_count.e1_check_robust` (exact per n, slack for the perturbations),
 `grid_check.py`, `tail_check.py`.

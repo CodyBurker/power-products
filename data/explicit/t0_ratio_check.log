@@ -1,0 +1,3 @@
+odd : sup ratio next 1.10229 (<= 1.1023: True), two-step 1.20027 (<= 1.2003: True)
+even: sup ratio next 1.08889 (<= 1.1023: True), two-step 1.10617 (<= 1.2003: True)
+T0 RATIO CLAIM PROVEN (for all t >= 1e5)
