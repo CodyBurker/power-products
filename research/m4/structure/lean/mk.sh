@@ -7,7 +7,7 @@ OUT="${1:-/tmp/claude-0/s/745849741750/scratchpad/w1build}"
 mkdir -p "$OUT"
 export PATH="$HOME/.elan/bin:$PATH"
 cd /home/user/power-products
-for m in LayoutW1 W1Interfaces; do
+for m in LayoutW1 W1Interfaces TwinW1; do
   lake env bash -c "LEAN_PATH=\"\$LEAN_PATH:$OUT\" lean -R '$HERE' -o '$OUT/$m.olean' '$HERE/$m.lean'" >/dev/null
 done
 lake env bash -c "LEAN_PATH=\"\$LEAN_PATH:$OUT\" lean -R '$HERE' '$HERE/W1Closed.lean'"

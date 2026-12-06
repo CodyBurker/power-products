@@ -41,16 +41,18 @@ _Updated 2026-12-06._
 - H1 negative (w0/twins): nothing provable below ≈ 2700–3500. Phase 1 (n ≈ 3198–3400) is the
   realistic provable target; phase 2 is dropped unless a new idea appears.
 
-## Handover state (keep current) — 2026-12-06 late
-PROVEN (lean/, build with lean/mk.sh; W1Interfaces.lean alone compiles with `lake env lean`):
-- `w1_5214` / `w1_5214_m3table` (W1Closed.lean): n ≥ 5214 from LadPick (H3), TwinCount, NumW, ZSpecW.
-- `layoutW_5214`, `layoutW_3198` (pinned LayoutW1.lean, w0/layout c86f46d).
-- XSpecW now also gets `hi ≤ 2|E| + 26` (derived in w1_of_specs); LadSpec also gets that and
-  `4|SQ ++ SQW| + 204 = |E|`.
-IN PROGRESS (W1Interfaces.lean, end of file): `r1_twin`, `TwinCountQ`, `prem_closed` (premise
-`twinlessNB Rest + 91 ≤ |Rest|` in closed form for all A ≥ 10010, needs |Lad| ≤ 95).
-NEXT: `ladSpecQ_of : LadPick (ℓ ≤ 95) → TwinCountQ → LadSpec` (twinlessNB Rest ≤ twin_bound Σk + 3 +
-15 (windows) + r1_twin m, via filter-subset of oddKeys); then `w1_5214Q` in W1Closed with Stage-1's
-`M4ZQ.lemmaZ_q_m3 : ZSpecW twQ 221 105 93` (m4/lean a1fa62b, bridge by Iff.rfl) and their TwinCountQ
-(TB ≈ 484 at 10010; with ℓ ≤ 95: TB + ℓ ≤ 721 OK). Remaining open after that: LadPick (H3).
-Second priority: Fill for the 210 route (plan in w0_proof.md §12).
+## Handover state (keep current) — 2026-12-06, after w1_5214_closed
+PROVEN (lean/, build with lean/mk.sh: compiles LayoutW1, W1Interfaces, TwinW1 to scratch oleans,
+then checks W1Closed; 0 errors, 0 warnings, standard axioms only):
+- **`w1_5214_closed (ℓ) (hℓ : ℓ ≤ 95) (hP : LadPick 10010 (fun _ => ℓ)) : ∀ n ≥ 5214, Nonempty (Solution n)`**
+  (W1Closed.lean). n ≥ 6698 comes from `power_products_ge_6698` (PowerProducts.M4). 5214 ≤ n < 6698 uses
+  `w1_of_partsLU` with `layoutW_5214`, Stage 1's `M4W.twinCountQ` (pinned TwinW1.lean, m4/lean 876be0c),
+  `M4ZQ.lemmaZ_q_m3`, `numWU_q` (TBq ≤ 523 on A ≤ 12821 via `TBq_le`, `sidK_le`, `kTab`), and
+  `A_le_of_count` (n < 6698 ⇒ A ≤ 12821, via gcF 12822 = 1679).
+- **The only open hypothesis is `LadPick 10010 (fun _ => ℓ)` with ℓ ≤ 95** (H3's pool ladder gives |Lad| = 33).
+OPEN / NEXT:
+1. LadPick: H3 says LadPick from GSet alone is FALSE. It needs (Erun) (H3, in progress) and (Etop)
+   (layout agent: `W1L.top_seed_of_EFacts`, w0/layout aec7ba0). Plan: re-cut the seed and uppers out of
+   P = SQ.filter (p = 1). Bridge needed: every E-cell of (A, B] outside the Atop gap-2 pair and the ≤ 1
+   leftover gap-1 LP pair lies in cells(P). Then add (Erun)/(Etop) to LadPick (or derive them from EFacts).
+2. Fill for the 210 route (w0_proof.md §12, fill_runs.py).
