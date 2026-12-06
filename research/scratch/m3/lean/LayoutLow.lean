@@ -189,4 +189,75 @@ theorem gcount_add_coreT (r A : ℕ) (hA : 20 ≤ A) : gcount r A + coreT r = ga
   rw [this, List.toFinset_card_of_nodup hnd, hlen]
   omega
 
+
+/-! ## L3: an upper bound for `gcount` from non-base fibres -/
+
+/-- The fibre of `s` above `A`: cells `x ≤ A` with smooth part `s` whose gadget reaches above `A`. -/
+theorem fiber_nonbase_card (A : ℕ) (s : V4) :
+    roughCount (A / V4.val s) - roughCount (A / V4.val (tileOf s).t4) ≤
+      ((Finset.Icc 1 A).filter (fun x => sv x = s ∧ A < cellMax x)).card := by
+  classical
+  have hsplit := Finset.card_filter_add_card_filter_not
+    (s := (Finset.Icc 1 A).filter (fun x => sv x = s)) (p := fun x => A < cellMax x)
+  rw [Finset.filter_filter, Finset.filter_filter, card_fiber_sv] at hsplit
+  have hY : ((Finset.Icc 1 A).filter (fun x => sv x = s ∧ ¬ A < cellMax x)).card ≤
+      roughCount (A / V4.val (tileOf s).t4) := by
+    rw [← card_fiber_sv]
+    apply Finset.card_le_card_of_injOn cellMax
+    · intro x hx
+      simp only [Finset.coe_filter, Finset.mem_Icc, Set.mem_setOf_eq] at hx
+      obtain ⟨⟨h1, -⟩, hs, hA⟩ := hx
+      have hx0 : 0 < x := by omega
+      simp only [Finset.coe_filter, Finset.mem_Icc, Set.mem_setOf_eq]
+      refine ⟨⟨cellMax_pos hx0, by omega⟩, ?_⟩
+      rw [← hs]
+      exact (sv_rough_of_eq (rough_coprime hx0) rfl).1
+    · intro x hx y hy hxy
+      simp only [Finset.coe_filter, Finset.mem_Icc, Set.mem_setOf_eq] at hx hy
+      have hx0 : 0 < x := by omega
+      have hy0 : 0 < y := by omega
+      simp only [cellMax, hx.2.1, hy.2.1] at hxy
+      have hk : rough x = rough y :=
+        Nat.eq_of_mul_eq_mul_left (V4.val_pos _) hxy
+      rw [← val_sv_mul_rough hx0, ← val_sv_mul_rough hy0, hx.2.1, hy.2.1, hk]
+  omega
+
+/-- **L3.** For a duplicate-free list `S` of exponent vectors (`m_s` the top of the tile of `s`):
+`4 gcount r A + Σ_{s ∈ S} (Φ(⌊A/s⌋) − Φ(⌊A/m_s⌋)) ≤ A`. -/
+theorem gcount_upper (r A : ℕ) (S : List V4) (hS : S.Nodup) :
+    4 * gcount r A + (S.map (fun s => roughCount (A / V4.val s) -
+      roughCount (A / V4.val (tileOf s).t4))).sum ≤ A := by
+  classical
+  let X : V4 → Finset ℕ := fun s => (Finset.Icc 1 A).filter (fun x => sv x = s ∧ A < cellMax x)
+  have hsum : (S.map (fun s => roughCount (A / V4.val s) -
+      roughCount (A / V4.val (tileOf s).t4))).sum ≤ ∑ s ∈ S.toFinset, (X s).card := by
+    rw [List.sum_toFinset _ hS]
+    apply List.sum_le_sum
+    intro s _
+    exact fiber_nonbase_card A s
+  have hdisj : Set.PairwiseDisjoint (↑S.toFinset) X := by
+    intro s _ t _ hst
+    simp only [Function.onFun]
+    rw [Finset.disjoint_left]
+    intro x hx hx'
+    simp only [X, Finset.mem_filter] at hx hx'
+    exact hst (hx.2.1.symm.trans hx'.2.1)
+  have hU : Disjoint (S.toFinset.biUnion X) (baseSet r A) := by
+    rw [Finset.disjoint_left]
+    intro x hx hb
+    simp only [Finset.mem_biUnion, X, Finset.mem_filter] at hx
+    obtain ⟨s, -, -, -, hc⟩ := hx
+    simp only [baseSet, Finset.mem_filter] at hb
+    omega
+  have hsub : S.toFinset.biUnion X ∪ baseSet r A ⊆ Finset.Icc 1 A := by
+    intro x hx
+    rcases Finset.mem_union.1 hx with hx | hx
+    · simp only [Finset.mem_biUnion, X, Finset.mem_filter] at hx
+      obtain ⟨s, -, h, -⟩ := hx; exact h
+    · simp only [baseSet, Finset.mem_filter] at hx; exact hx.1
+  have hc := Finset.card_le_card hsub
+  rw [Finset.card_union_of_disjoint hU, Finset.card_biUnion hdisj, card_baseSet] at hc
+  simp only [Nat.card_Icc, Nat.add_sub_cancel] at hc
+  omega
+
 end PowerProducts
