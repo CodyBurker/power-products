@@ -85,15 +85,24 @@ Margin #AB - 6 - pool - 5 with ACTUAL counts (GAPMAX = 10): n = 1000: +2, 1500: 
   ~0.016 A - 10, i.e. ~21 at A = 1925, ~52 at A = 3882 — thinner than any realistic provable loss
   at n <= 2000.
 
-### Experimental evidence (CHECKED, `data/bf_sweep_610_3500_s3.log`, every 3rd n)
-Design BF + W0 back end (`construct_w.construct_k`): solutions verified by `scripts/verify.py`.
-Margin #AB - 6 - #pool (count form; subtract 5 more for the chunk shapes):
-n in [610,1000): min -11, mean +2; [1000,1500): min +3, mean +16; [1500,2000): min +13, mean +26;
-[2000,2500): min +6, mean +24. True twinlessNB 34-104 (far below the count bound).
-Failures: parity fix (`[12, 14]`-type: two pool pairs with gap > 10) at a few n (943-949,
-1210-1225, 1759, ...): the local fixer is limited to gap 10; not investigated further.
+### Experimental evidence (CHECKED, `data/bf_sweep_610_3500_s3.log` + `data/bf_sweep_refix.log`)
+Design BF + W0 back end (`construct_w.construct_k`): **every tested n (every 3rd n in
+[610, 3500], 964 values) gives a solution accepted by `scripts/verify.py`** (135 of them only after
+the parity fixer was allowed pairs with gap <= 20; `bf_sweep_refix.log`).
+Count-form margin #AB - 6 - #pool - 5 (the (T_BF) condition with ACTUAL B, C):
+| n range | min | mean | max true twinlessNB | max #squares with p > 10 |
+|---|---|---|---|---|
+| [610, 1000) | -16 | -2.7 | 58 | 2 |
+| [1000, 1500) | -2 | +11.4 | 71 | 2 |
+| [1500, 2000) | +8 | +20.4 | 93 | 3 |
+| [2000, 2500) | -6 | +17.9 | 104 | 3 |
+| [2500, 3000) | -11 | +15.4 | 117 | 4 |
+| [3000, 3500] | 0 | +28.7 | 130 | 4 |
+Negative at 99 of 964 n, the largest 2641. So even with exact counts the count bound is not
+uniformly enough below n ~ 2650, and I1(a) (<= 1 square with p > 10) fails at ~35 % of n
+(up to 4 such squares: rough pairs across a cut, gap 12-20).
 Blocks: lowest block at ~0.52 A, max spacing 49 / 73 / 120 at n = 1000 / 2000 / 3000; pool gap-1
-squares (ladder material) 40 / 90 / 126.
+squares (ladder material) 40 / 90 / 126. True twinlessNB 34-130: ~2.5x below the count bound.
 
 ## Conclusion (for the lead)
 * H1's original goal (periodic chunks so that the Sidon/quad population is small) does not work

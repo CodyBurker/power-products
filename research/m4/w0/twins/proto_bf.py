@@ -125,7 +125,10 @@ def bf_squares(E, A):
     pairs += pre_pairs if OPT['chunk'] else []
     gmax = max(b - a for a, b in pairs)
     pairs.sort()
-    pairs, fixes = _fix_parity(pairs, max(GAPMAX, 10))
+    try:
+        pairs, fixes = _fix_parity(pairs, max(GAPMAX, 10))
+    except RuntimeError:
+        pairs, fixes = _fix_parity(pairs, 20)
     groups = defaultdict(list)
     for a, b in pairs:
         groups[b - a].append(a)
