@@ -347,8 +347,8 @@ Side conditions, verified:
 gap squares have min = g ≤ 10 (Lemma 6(b)), window squares and blocks min 1–2, ladder min 1.
 Its shape (g_b, t − a) is unique (no other square has min g_b ≥ 11), so it is twinless and in W;
 it may be given to **any** family. Every W square of family b contributes ≥ 1 to b, and family b
-has ≥ Φ(⌊A/18⌋) − 2 ≥ 299 gadgets for A ≥ 16000 (AB3, the smallest), so
-Σ O_b ≥ (#family b) − 11 − 1 ≥ 287 ≥ 8. **No fallback is needed.** In Lean the hypothesis is
+has ≥ Φ(⌊A/18⌋) − 2 ≥ 202 gadgets for A ≥ 16000 (AB3, the smallest; CHECKED), so
+Σ O_b ≥ (#family b) − 11 − 1 ≥ 190 ≥ 8. **No fallback is needed.** In Lean the hypothesis is
 `20 + 1 ≤ #family_b` for the family that receives x\* (we may simply require it of all three:
 `21 ≤ c(AB_k)`; it is implied by (Tg)).
 (b) *Parity adjustments.* The flips act only on the 3 reserved flip blocks (one per family) and
@@ -575,7 +575,7 @@ grid points; the bound A + 100 is attained only for τB), (ii) the −t core lem
 These are CONJ in effect; not evaluated.
 
 The prototype v2 (`proof/construct_m3_v2.py`: J = 4 fixed, filler 50, PATCH 108, B ≥ Atop)
-works for every n ∈ [5970, 9494] tested so far (CHECKED with `verify.check`, log
+works for every n ∈ [5970, 10000+] tested so far (CHECKED with `verify.check`, log
 `proof/sweep_v2_4000_12000.log`, still running at the time of writing; failures below 5970 are
 all "designed region does not fit").
 
