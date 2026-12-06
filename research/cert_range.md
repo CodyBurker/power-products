@@ -399,3 +399,5 @@ _Appended as blocks are produced; each entry is committed with the block._
 * Batch 3450..3474: Lean-certified, aggregate ok, M_lean=3474 (07:48Z)
 
 * Batch 4125..4149: Lean-certified, aggregate ok, M_lean=3499 (07:52Z)
+
+* Batch 3475..3499: Lean-certified, aggregate ok, M_lean=3499 (07:52Z)
