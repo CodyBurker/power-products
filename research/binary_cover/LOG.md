@@ -1,0 +1,19 @@
+# binary_cover — LOG (branch `exp/binary-cover`, agent X: exact-cover engine)
+
+Check: `export PATH=$HOME/.elan/bin:$PATH; lake --dir /home/user/power-products env lean <ABS>/research/binary_cover/Cover.lean`
+(prints `#print axioms` for every main theorem; all are `[propext, Classical.choice, Quot.sound]`).
+
+## 2026-12-06 20:45 UTC — Parts 1–2 (generic criteria, pieces, O2)
+
+- LEAN `Cover.lean`, `isPermOfRange_of_nodup_mem`: nodup + (`x ∈ xs ↔ 1 ≤ x ≤ m`) ⇒
+  `isPermOfRange xs m = true`. Axioms: propext, Classical.choice, Quot.sound. Reuses
+  `PowerProducts.isPermOfRange_iff` (master, `PowerProducts/Basic.lean`).
+- LEAN `isPermOfRange_of_cover` / `valid_of_cover`: counting version (length ≤ m and every
+  x ∈ [1, m] occurs; no nodup, no disjointness). Same axioms.
+- LEAN `isPermOfRange_congr`, `isPermOfRange_of_perm`, `flattenPairs_perm_fst_snd`,
+  `mem_flattenPairs_append`, `valid_of_bases_exps`. Same axioms.
+- LEAN `Piece` (cells, P, mem, nodup), `Piece.union`, `Piece.congr`, `Piece.reorder`,
+  `Piece.ofList`; `perm_of_pieces` (arbitrary nodup target), `isPermOfRange_of_pieces`,
+  `valid_of_pieces`. Same axioms.
+- LEAN `O2_exactCover_proof`: obligation O2 of `research/binary_final/Obligations.lean`
+  (commit c5e6c24), statement copied verbatim. Same axioms.
