@@ -294,15 +294,12 @@ theorem val_ge_pows (v : V4) : 2 ^ v.1 ≤ V4.val v ∧ 3 ^ v.2.1 ≤ V4.val v �
   have h3 : 0 < 3 ^ b := by positivity
   have h5 : 0 < 5 ^ c := by positivity
   have h7 : 0 < 7 ^ d := by positivity
+  have hp : 0 < 2 ^ a * 3 ^ b * 5 ^ c * 7 ^ d := by positivity
   simp only [V4.val]
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · calc 2 ^ a ≤ 2 ^ a * 3 ^ b * 5 ^ c * 7 ^ d := by
-          rw [mul_assoc, mul_assoc]; exact Nat.le_mul_of_pos_right _ (by positivity)
-  · calc 3 ^ b ≤ 2 ^ a * 3 ^ b * 5 ^ c * 7 ^ d := by
-          rw [mul_comm (2 ^ a), mul_assoc, mul_assoc]; exact Nat.le_mul_of_pos_right _ (by positivity)
-  · calc 5 ^ c ≤ 2 ^ a * 3 ^ b * 5 ^ c * 7 ^ d := by
-          rw [mul_comm _ (5 ^ c), mul_assoc]; exact Nat.le_mul_of_pos_right _ (by positivity)
-  · exact Nat.le_mul_of_pos_left _ (by positivity)
+  exact ⟨Nat.le_of_dvd hp ⟨3 ^ b * 5 ^ c * 7 ^ d, by ring⟩,
+    Nat.le_of_dvd hp ⟨2 ^ a * 5 ^ c * 7 ^ d, by ring⟩,
+    Nat.le_of_dvd hp ⟨2 ^ a * 3 ^ b * 7 ^ d, by ring⟩,
+    Nat.le_of_dvd hp ⟨2 ^ a * 3 ^ b * 5 ^ c, by ring⟩⟩
 
 theorem mem_topsBox {v : V4} (hv : V4.val v ≤ 40000) (ht : (tileOf v).t4 = v) : v ∈ topsBox := by
   obtain ⟨g2, g3, g5, g7⟩ := val_ge_pows v
@@ -348,7 +345,9 @@ theorem gadgetCount_eq_gcF {A : ℕ} (hA : A ≤ 40000) : gadgetCount A = gcF A 
         topsBox.toFinset.biUnion (fun v => (Finset.Icc 1 A).filter (fun x => sv x = v)) := by
       intro x hx
       simp only [Finset.mem_filter, Finset.mem_Icc] at hx
-      obtain ⟨⟨h1, h2⟩, ht⟩ := hx
+      have h1 := hx.1.1
+      have h2 := hx.1.2
+      have ht := hx.2
       simp only [Finset.mem_biUnion, List.mem_toFinset, Finset.mem_filter, Finset.mem_Icc]
       refine ⟨sv x, mem_topsBox ?_ ht, ⟨h1, h2⟩, rfl⟩
       have e := val_sv_mul_rough (show 0 < x by omega)
