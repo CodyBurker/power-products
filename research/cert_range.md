@@ -80,26 +80,37 @@ no new support lemmas were needed in `PowerProducts/`.
 
 ## 3. Measurements (Step 1 gate)
 
-Source size of the emitted module, and kernel cost of `lake env lean Certs/N<nnnnn>.lean`
-(`/usr/bin/time -v`; the machine is currently shared, so wall times are not representative;
-**user time** is the kernel/elaboration work).
+Source size of the emitted module, and kernel cost of `lake env lean Certs/N<nnnnn>.lean` after
+`lake build PowerProductsCerts` (so the oleans of `Certs/Decode` and `PowerProducts.CubeCert`
+exist; `/usr/bin/time -f '%U %S %e %M'`, cold source, warm oleans).  **user** is the
+kernel/elaboration work; `wall` is inflated by the shared machine.  maxRSS is about 1.9 GB at
+n = 1500 and 2.9 GB at n = 10000.
 
-| n | gadgets | runs | repaired | source bytes | bytes/unit n | wall | user |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1000 | 114 | 37 | 49+39 | 2 688 | 2.69 | 2:37 | 0.94 s |
-| 1500 | 183 | 57 | 18+18 | 3 389 | 2.26 | pending | pending |
-| 3000 | 373 | 102 | 9+7 | 5 889 | 1.96 | pending | pending |
-| 6000 | pending | pending | pending | pending | pending | pending | pending |
-| 10000 | 1247 | 276 | 13+11 | 18 442 | 1.84 | pending | pending |
+| n | gadgets | runs | repaired | source bytes | bytes/unit n | wall | user | maxRSS |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1000 | 114 | 37 | 49+39 | 2 688 | 2.69 | 2:37¹ | 0.94 s¹ | — |
+| 1500 | 183 | 57 | 18+18 | 3 389 | 2.26 | 3.93 s | 2.88 s | 1.9 GB |
+| 3000 | 373 | 102 | 9+7 | 5 889 | 1.96 | 4.95 s | 3.86 s | 2.1 GB |
+| 6000 | 748 | 178 | 9+7 | 11 020 | 1.84 | 7.73 s | 6.47 s | 2.4 GB |
+| 10000 | 1247 | 276 | 13+11 | 17 981 | 1.80 | 12.00 s | 10.35 s | 2.9 GB |
 
-At `n = 1000` the old full-list format cost 7.9 KB (7.9 B/unit); the compact format is 2.7 B/unit
-(boosted by fixed boilerplate) and 1.84 B/unit at `n = 10000`.
+¹ n = 1000 was a scratch measurement under heavy load; its `wall` is not comparable.  The four
+timed rows above were taken on an otherwise idle machine.
 
-**Projected total for 1001 .. 10000.**  Fitting the measured source bytes of the existing
-`N1000, N2000, N3400, N5000, N7500, N10000` compact encodings gives
-`bytes ≈ 1.78·n + 330` (the encoding fit without boilerplate was `1.78·n - 330`).  Summing over
-`1001..10000` (Σn = 49 495 000) gives **≈ 85–90 MB**, plus ~2–3 MB of decoder/range modules:
-safely below the 100 MB gate.  The old format projected to ~350 MB.
+At `n = 1000` the old full-list format cost 7.9 KB (7.9 B/unit); the compact format is 2.26 B/unit
+at n = 1500 and 1.80 B/unit at n = 10000.  All five modules compile and
+`#print axioms certified_n_*` gives `[propext, Classical.choice, Quot.sound]`;
+`scripts/check_certs.sh` passes on the four new ones.
+
+**Projected total for 1001 .. 10000.**  Least-squares fit of the four measured sizes:
+`bytes ≈ 1.719·n + 762`.  Summing over `n = 1001..10000` (Σn = 49 504 500) gives
+**≈ 92 MB**, plus ~2–3 MB of decoder/range modules: below the 100 MB gate, but with only ~8 %
+headroom.  The old format projected to ~350 MB.
+
+**Kernel time projection.**  Fit `user ≈ 1.34 s + 0.89 s per 1000 n`; summing gives
+**≈ 15.6 CPU-hours** for the 9000 certificates (the earlier 8 h estimate was optimistic by
+about 2×).  Peak memory is < 3 GB per certificate.  The Python construction dominates the
+wall-clock cost anyway.
 
 ## 4. Range theorems in blocks
 
@@ -123,3 +134,7 @@ _Appended as blocks are produced; each entry is committed with the block._
 * 2026-12-06: Step 1 gate: decoder, `scripts/cube_pack.py`, separate library,
   `scripts/check_certs.sh`; compact certificates for 1000 (scratch check), 1500, 3000, 10000
   generated and Python-verified.  Highest contiguously certified `M`: 1000 (inherited).
+* 2026-12-06: gate closed: `N06000` added; all four anchor certificates (1500, 3000, 6000,
+  10000) built in `PowerProductsCerts` and audited (standard axioms only).  Measured 1.80–2.26
+  B/unit of n and ≈ 1.3 s + 0.89 s/1000 n of kernel user time; projection ≈ 92 MB and
+  ≈ 15.6 CPU-hours for the full range.  `scripts/check_certs.sh` passes in ~4 s.
