@@ -3,17 +3,18 @@ import PowerProducts.Layout
 /-!
 # Lemma B (`layout`) below 42000, with the sharp size facts for M3 (scratch)
 
-* `layout_of_lin`: the conclusion of `layout` from `6700 ≤ n` and the single size hypothesis
-  `103 A ≤ 100 (2n − j)` for `A = selA r G` (the only step of `layout` that used `42000 ≤ n`).
+* `layout_m3` (node L0 of `research/m3_proof.md` §6.2): the conclusion of `layout` without
+  `103 A ≤ 100 (N − j)`, from `20 < A` and the room `A + 200 < 2n − j` for `A = selA r G`.
 -/
 
 namespace PowerProducts
 
 open Classical in
-/-- `layout` with `42000 ≤ n` replaced by `6700 ≤ n` and the size inequality for `A = selA r G`. -/
-theorem layout_of_lin (n : ℕ) (hn : 6700 ≤ n)
-    (hlinN : 103 * selA (n % 4) ((n - ((coreL (n % 4)).length + (coreR (n % 4)).length)) / 4) ≤
-      100 * (2 * n - coreJ (n % 4))) :
+/-- `layout` without `103 A ≤ 100 (N − j)`, from `20 < A` and the room `A + 200 < 2n − j`. -/
+theorem layout_m3 (n : ℕ)
+    (h20 : 20 < selA (n % 4) ((n - ((coreL (n % 4)).length + (coreR (n % 4)).length)) / 4))
+    (hroom : selA (n % 4) ((n - ((coreL (n % 4)).length + (coreR (n % 4)).length)) / 4) + 200 <
+      2 * n - coreJ (n % 4)) :
     ∃ (r A : ℕ) (gads : List (Tile × ℕ)) (Del Add : List ℕ),
       let N := 2 * n
       let cl := (coreL r).map (CoreEntry.pair N)
@@ -38,8 +39,7 @@ theorem layout_of_lin (n : ℕ) (hn : 6700 ≤ n)
         ((Finset.Icc 1 A).filter (fun x => topCell x ∧ ¬ coreCell r x ∧ tileOf (sv x) = τ)).card ∧
         gads.countP (fun g => g.1 = τ) ≤
         ((Finset.Icc 1 A).filter (fun x => topCell x ∧ ¬ coreCell r x ∧ tileOf (sv x) = τ)).card + 1) ∧
-      4 * gads.length ≤ A ∧ A + 200 < N - coreJ r ∧ N ≤ 2 * A + 26 ∧
-      103 * A ≤ 100 * (N - coreJ r) ∧ n ≤ A + 16 := by
+      4 * gads.length ≤ A ∧ A + 200 < N - coreJ r ∧ N ≤ 2 * A + 26 ∧ n ≤ A + 16 := by
   set r := n % 4 with hr
   have hr4 : r < 4 := Nat.mod_lt _ (by norm_num)
   obtain ⟨hcl, hcm, hc13⟩ := core_length hr4
@@ -52,12 +52,17 @@ theorem layout_of_lin (n : ℕ) (hn : 6700 ≤ n)
   set A := selA r G with hAdef
   have hgc : gcount r A = G := gcount_selA r G
   have h4G : 4 * G ≤ A := hgc ▸ baseSet_card_le r A
-  have hG1 : 1 ≤ G := by omega
+  have hG1 : 1 ≤ G := by
+    by_contra h0
+    have hG0 : G = 0 := by omega
+    have : selA r 0 = 0 := (Nat.find_eq_zero (gcount_unbounded r 0)).2 (Nat.zero_le _)
+    rw [← hG0] at this
+    omega
   obtain ⟨hA1, hAtop, hAcore⟩ := selA_top (r := r) hG1
   have hj := coreJ_le r
-  have hAN : A + 200 < 2 * n - coreJ r := by omega
+  have hAN : A + 200 < 2 * n - coreJ r := hroom
   have hNA : 2 * n ≤ 2 * A + 26 := by omega
-  have hA20 : 20 < A := by omega
+  have hA20 : 20 < A := h20
   -- parity of the unswapped exponent set
   let E1 := (smoothList A).flatMap (classRun A)
   let E3 := List.range' (A + 1) (2 * n - coreJ r - A)
@@ -72,7 +77,7 @@ theorem layout_of_lin (n : ℕ) (hn : 6700 ≤ n)
     have hpi := parity_id A N (coreJ r) [] [] List.nodup_nil (by simp) (by omega) odd
     simp only [List.countP_nil, add_zero] at hpi
     refine ⟨rfl, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, by simp, ?_, g12, g13,
-      by omega, hAN, hNA, hlinN, by omega⟩
+      by omega, hAN, hNA, by omega⟩
     show (E.countP odd) % 2 = 0
     rw [hpi]; exact hpar
   · -- parity swap
@@ -104,7 +109,7 @@ theorem layout_of_lin (n : ℕ) (hn : 6700 ≤ n)
     have hpi := parity_id A N (coreJ r) (gadNums τ' k') Add hDn
       (fun y hy => by obtain ⟨a, -, b, c, -⟩ := hDel' y hy; exact ⟨a, b, c⟩) (by omega) odd
     refine ⟨rfl, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, hDel', ?_, g12, g13,
-      by omega, hAN, hNA, hlinN, by omega⟩
+      by omega, hAN, hNA, by omega⟩
     show (E.countP odd) % 2 = 0
     have h2 : E.countP odd + (gadNums τ' k').countP odd =
         E1.countP odd + E3.countP odd + Add.countP odd := hpi
@@ -139,7 +144,7 @@ theorem phiIE_period (q r : ℕ) (hr : r < 210) : phiIE (r + 210 * q) = phiIE r 
 theorem phiIE_eq (x : ℕ) : phiIE x = roughCount x := by
   have hx : x = x % 210 + 210 * (x / 210) := (Nat.mod_add_div x 210).symm
   have hr := Nat.mod_lt x (show 210 > 0 by norm_num)
-  rw [hx, phiIE_period _ _ hr, phiIE_small _ hr, add_comm, roughCount_mul_add]
+  rw [hx, phiIE_period _ _ hr, phiIE_small _ hr, add_comm (x % 210), roughCount_mul_add, add_comm]
 
 /-! ## The core tops: `gcount r A + coreT r = gadgetCount A` for `A ≥ 20` -/
 
