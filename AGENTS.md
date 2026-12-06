@@ -28,8 +28,12 @@ next agent has only what is on GitHub. Therefore:
   `git fetch origin && git merge origin/master && scripts/check.sh && git push origin HEAD:master`.
   Fast-forward or merge only; never force-push, never rewrite.
 - Session or task branches hold work in progress; experiments go on `exp/<topic>`. Push them all.
-- Sub-agents share one working tree: give each a disjoint set of files, and have one agent do
-  the commits.
+- Sub-agents share one working tree: give each a disjoint set of files. **Each sub-agent commits
+  and pushes its own files itself** (owner, 2026-12-06), at least every 15–20 minutes and after
+  every meaningful result, with
+  `flock .git/agent.lock bash -c 'git add <its dir> && git commit -m "…" -- <its dir> && git push origin HEAD:<session branch>'`.
+  Sub-agents push only to the session branch, never to `master`; the supervising agent merges to
+  `master` after `scripts/check.sh`. Put this in every sub-agent brief.
 
 ## Environment
 
