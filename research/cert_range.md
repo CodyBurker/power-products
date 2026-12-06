@@ -166,3 +166,5 @@ _Appended as blocks are produced; each entry is committed with the block._
 * Block 1201..1300: lean-certified. Highest contiguous Lean-certified n = 1300 (01:46Z)
 
 * Block 1001..1100: recovered from stored solutions, kernel-checked individually and as `solution_of_range_1001_1100`, 235s.
+
+* Block 1301..1400: lean-certified. Highest contiguous Lean-certified n = 1400 (01:47Z)
