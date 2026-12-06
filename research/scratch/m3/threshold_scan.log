@@ -1,0 +1,4 @@
+lean refined scan 20000 150000 largest failing A: 27833 binding there: ['mR']
+lean crude scan 20000 150000 largest failing A: 32171 binding there: ['mT']
+sharp refined scan 12000 150000 largest failing A: 16919 binding there: ['mT']
+sharp crude scan 20000 150000 largest failing A: 30989 binding there: ['mT']
