@@ -39,3 +39,10 @@ modules import earlier ones). One Lean process at a time.
   exception NEED = 12179, so `RoomOK`/`Dbar` stay unchanged.
 * Room grid: 47 intervals on [12810, 16121] (`room_grid.py`), report said 45. Pointwise check
   fails last at 12809 (confirms A0 = 12810). `gc(12809) = 1675` ⇒ n ≤ 6697 for A ≤ 12809 (all r).
+
+## Status update (latest)
+
+All nodes are PROVEN. `M4/Main.lean`: `power_products_ge_6698` (standard axioms). W1 deliverables:
+`M4ZQ.lemmaZ_q`, `M4ZQ.lemmaZ_q_m3` (ZSpecW twQ), `M4W.twinCountQ` (TwinCount with the >= 45
+twin-pairs premise), `M4W.twinless_W1`. See STATUS.md for details and what remains open.
+Compile times: about 7-17 s per module (warm), about 3 min cold.
