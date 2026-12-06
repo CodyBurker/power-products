@@ -93,6 +93,39 @@ data: see §5.
   (b) D1 from `EFacts` + `NbPair`; (c) D2: residue table (`decide` over 2520) + `sv` bridge
   (`sv_rough_smooth_mul`, `mem_flatMap_classRun`); (d) numeric: flg ≥ NEED on the W1 range.
 
+## 6. LadPick / pool form (lead's exact target, 2026-12-06)
+
+**LadPick as stated (only `GSet`) is false in the worst case.** `GSet` gives below Atop only the
+gap facts (no rough number skipped, gaps ≤ 10). E = {rough numbers in [⌈A/6⌉, A]} ∪ (sparse
+filler in (A, Atop], gaps ≤ 10) ∪ (Atop, hi] satisfies `GSet`; with hi = A + 412, Atop = A + 100,
+B = hi − 312 = A + 100 there is no gap-1 neighbour pair at all in E ∩ [1, B] (rough numbers are
+odd), so SQ has no gap-1 square and |Lad| ≥ 33 is impossible. Extra hypotheses are needed; both
+hold for the real layout (explicit `expList`, `EFacts`, `SWBlock`):
+* (Etop) ∀ x, A < x → x ≤ hi → x ≠ Atop → x ∈ E (in `EFacts`);
+* (Erun) every window [z, z + 127) ⊂ (A/2, A] holds x, x+1, x+2 ∈ E (PROVEN table part:
+  `FLD.two_runs`, two disjoint 3-runs per 127-window among `good` numbers; OPEN bridge:
+  good x ∧ A < 2x ∧ x ≤ A ∧ x ∉ Del ⇒ x ∈ expList, and Del ∩ (A/2, A] has ≤ 1 cell per 127-window).
+
+**Design for the pool lemma (PAPER; worst-case arithmetic CHECKED `fl_worst.py`).**
+Seed = an exact *nest* on a hole-free stretch of 2m + 4 pair starts p0, p0 + 2, …, p0 + 4m + 6
+(44 cells for m = 9): two blocks (Q = 2, 2) and nested rungs Q = 2, 6, …, 4m − 2: with ZSpec's 1
+the list is complete with sum S0 = 5 + 2m² (m = 9: 167). Then ONE FL stage (`FL.fl_stage`) with
+c = A, δ = 127, Xlo = ⌊(A+1)/2⌋ + 254, R2 = 12 uppers in [A + 2, A + 2R2 + 5], Tcap from
+`fl_worst.stage`, reaching ΣQ ≥ hi − 1 − ⌈A/6⌉ with hi ≤ 2A + 26 for every A ∈ [6091, 16122]
+(fails below; 12 rungs suffice on the whole range). Then pad Lad to exactly 33 with consecutive
+re-matched leftover pairs (any p = 1 square of E has Q ≤ hi − 1 − ⌈A/6⌉ ≤ ΣQ + 1).
+**|Lad| = 33 constant (l = 33)**: 11 seed + 12 float + 10 padding.
+Where the stretch comes from:
+* 412-route with room 412 + 48 = 460 (B ≥ A + 148): (A + 100, B] ⊂ (Atop, B] is hole-free, its
+  gap-1 neighbour pairs have starts at spacing exactly 2 (≥ 23 of them); uppers in (A, A + 30]
+  need (Etop). Real data: hi − A ≥ 460 for every n ≥ 5450 (n ≤ 8462 checked).
+* With room 432 (B ≥ A + 120): seed nest m = 3 (20 cells, S0 = 23) + fine FL stage in the top run
+  (δ = 5, R1 = 5) + coarse stage: CHECKED worst case for A ∈ [10010, 16122]; real hi − A ≥ 432
+  for n ≥ 5290.
+* 412 exactly / 210-route: the top run cannot hold a seed of the needed size in the worst case
+  (scan `seed_top`: fails); the seed (S0 ≥ ~150, or ≥ 23 with a fine stage) must come from
+  outside P (e.g. explicit blocks/nest in the lead's explicit region, ≤ 44 cells).
+
 ## 5. Log
 * 2026-12-06: natural-multiset adversary (§1); FL stage lemma proven; FL2 worst-case thresholds;
   real-data sweep started.
