@@ -18,4 +18,4 @@ globs = ["PowerProducts", "PowerProducts.+"]
 # Separate library so that `lake build` / scripts/check.sh stay fast.
 [[lean_lib]]
 name = "PowerProductsCerts"
-globs = ["Certs", "Certs.+"]
+globs = ["Certs.+"]

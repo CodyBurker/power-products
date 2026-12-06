@@ -171,7 +171,7 @@ def lean_module(data) -> str:
         "import Certs.Decode\n\n"
         "set_option maxRecDepth 100000\n\n"
         "namespace PowerProducts\n\n"
-        f"def cubes_n_{n} : List CubeParams :=\n"
+        f"noncomputable def cubes_n_{n} : List CubeParams :=\n"
         f"  packedCubes {hexlit(d['runs_val'])} {d['cw']} {d['nr']} "
         f"{hexlit(d['g_val'])} {d['w0']} {d['w1']} {d['w2']} "
         f"{d['wa']} {d['wb']} {d['wg']} {d['K']} {hexlit(d['e_val'])} {d['ew']} {d['dw']}\n\n"

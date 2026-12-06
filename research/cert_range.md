@@ -3,6 +3,20 @@
 _2026-12-06, branch `cert/finite-range`. Status: Step 1 (gate) design + measurements;
 per-n certificates being produced in blocks._
 
+Update 2026-12-06 (after host reboot): the first check run exposed two build defects that the
+previous session had not seen, both now fixed and `scripts/check_certs.sh` passes end to end
+(`ALL CERT CHECKS PASSED`, three certificates audited, 17.6 s wall):
+
+* `lakefile.toml` had `globs = ["Certs", "Certs.+"]`, so Lake looked for a root module
+  `Certs.lean` and failed.  It is now `globs = ["Certs.+"]` (no root module exists).
+* `Certs/N10000.lean` was emitted as a computable `def` depending on the `noncomputable`
+  `packedCubes`, and code generation rejected it.  The generator now emits
+  `noncomputable def cubes_n_N`, and `N10000.lean` was rewritten in that form (one-word change
+  of the existing artifact; new files get it from the generator).
+* This Lake version has no `-j` flag (`lake build -j2` → "unknown short option"); builds use
+  the default scheduler.  With Mathlib cached, the whole `PowerProductsCerts` build is 15–25 s.
+
+
 This file records the compact layout, the separate build target, the measured size and kernel
 cost, and the progress of the block production. `PowerProducts.lean` is untouched; every result
 marked **certified** below has been checked by the Lean kernel in the `Certs` library.
