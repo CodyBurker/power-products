@@ -79,7 +79,7 @@ def K_closed(g, s):
     return k
 
 
-SMALLS = [v for v in smooth_vecs(400)]          # s <= 400 for the nonbase upper bound
+SMALLS = [(val(v), mtop(v)) for v in smooth_vecs(400)]   # s <= 400 for the nonbase upper bound
 
 
 def cdiv(a, b):
@@ -94,8 +94,7 @@ def hi_bounds(A, opt):
         lo = int(slope * A - Fraction(8 * 49 * 61, 35) - 16)
         # 4 gcount <= A - sum_S (Phi(A/s) - Phi(A/m_s)) with 35 Phi(x) >= 8x - 53, 35 Phi(x) <= 8x + 53
         nb = Fraction(0)
-        for v in SMALLS:
-            s, m = val(v), mtop(v)
+        for s, m in SMALLS:
             term = Fraction(8 * (A // s) - 53, 35) - Fraction(8 * (A // m) + 53, 35)
             if term > 0:
                 nb += term
@@ -108,12 +107,68 @@ def hi_bounds(A, opt):
     raise ValueError(opt)
 
 
-def conditions(A, opt, closed=False):
+# ---------------------------------------------------------------- closed forms (Lemma 9(d), Lemma 5(c))
+from math import sqrt  # noqa: E402
+S0_CLOSED = 13000        # closed form of K_g used for span >= S0_CLOSED (i.e. A >= 15500)
+KAPPA = Fraction(10078, 1000)       # >= sum_g sqrt(d_g / 105) (checked below)
+GAMMA_G = {}
+for _g in range(1, 11):
+    _d, _b = DSZ[_g], beta(_g)
+    GAMMA_G[_g] = (_b + _b * _b / (2 * sqrt(420 * _d * S0_CLOSED))) / 210
+GAMMA = Fraction(int(sum(GAMMA_G.values()) * 1000) + 1, 1000)   # rounded up
+assert float(KAPPA) >= sum(sqrt(DSZ[g] / 105) for g in DSZ)
+REGIMES = [(0, 364, 419, 14), (12179, 476, 12179, 42), (71289539, 23884, 71289539, 5894),
+           (2540247988308659, 142555196, 2540247988308659, 35638722)]
+
+
+def btw_closed(span):
+    """B_tw <= floor(KAPPA (rho + 1) / 100 + GAMMA) + 19, rho = isqrt(10^4 span)."""
+    assert span >= S0_CLOSED
+    rho = isqrt(10 ** 4 * span)
+    return int(KAPPA * (rho + 1) / 100 + GAMMA) + C_EXTRA
+
+
+def ladder_closed(NEED):
+    """(D, nsq) upper bounds: in regime k (S_k < NEED <= next S), the least rung has
+    j <= ceil((NEED - S_k) / c_k) (Lemma 5(c)); regime 0 is bounded by its max rung."""
+    if NEED <= 12179:
+        return 476, 42
+    for lo, c, S, nsq in reversed(REGIMES):
+        if NEED > lo:
+            j = cdiv(NEED - S, c)
+            return c + 4 * j, nsq + j
+
+
+def supply_lo(A):
+    """sum_v (Phi(A div v) - 2) with 35 Phi(x) >= 8x - 53 (roughCount_bound)."""
+    return sum(cdiv(8 * (A // v) - 53, 35) - 2 for v in (6, 10, 18))
+
+
+def conditions_form(A, opt):
+    """The conditions exactly as the Lean closed forms state them (one isqrt)."""
     hi_lo, hi_hi = hi_bounds(A, opt)
     a6 = cdiv(A, 6)
     span = A + 101 - a6
-    Kf = K_closed if closed else K_exact
-    btw = sum(Kf(g, span) for g in range(1, 11)) + C_EXTRA
+    NEED = hi_hi - a6
+    D, nsq = ladder_closed(NEED)
+    btw = btw_closed(span)
+    sup = supply_lo(A)
+    m = dict(A=A, hi_lo=hi_lo, hi_hi=hi_hi, Btw=btw, nsq=nsq, D=D, supply=sup,
+             T=sup - btw - nsq - 3, R=hi_lo - A - 100 - D,
+             Tg=min(cdiv(8 * (A // 6) - 53, 35) - 2 - TB[1], cdiv(8 * (A // 10) - 53, 35) - 2 - TB[2],
+                    cdiv(8 * (A // 18) - 53, 35) - 2 - TB[3], NEED - TB[0]),
+             O=nsq - 1 - 37 if NEED > 12179 else -1)
+    m['ok'] = all(m[k] >= 0 for k in ('T', 'R', 'Tg', 'O'))
+    return m
+
+
+def conditions(A, opt, closed=False):
+    if closed:
+        return conditions_form(A, opt)
+    hi_lo, hi_hi = hi_bounds(A, opt)
+    a6 = cdiv(A, 6)
+    span = A + 101 - a6
+    btw = sum(K_exact(g, span) for g in range(1, 11)) + C_EXTRA
     NEED = hi_hi - a6
     D, nsq, S, _ = ladder(NEED, J)
     sup = sum(Phi(A // v) - 2 for v in (6, 10, 18))

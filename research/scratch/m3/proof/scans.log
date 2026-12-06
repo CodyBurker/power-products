@@ -1,0 +1,2 @@
+exact closed scan 15500 400000 largest failing A: 16739 ['T'] {'A': 16739, 'hi_lo': 17376, 'hi_hi': 17560, 'Btw': 1173, 'nsq': 48, 'D': 500, 'supply': 1222, 'T': -2, 'R': 37, 'Tg': 116, 'O': 10, 'ok': False}
+lean closed scan 15500 400000 largest failing A: 52075 ['R'] {'A': 52075, 'hi_lo': 53354, 'hi_hi': 104176, 'Btw': 2080, 'nsq': 218, 'D': 1180, 'supply': 3826, 'T': 1525, 'R': -1, 'Tg': 565, 'O': 180, 'ok': False}
