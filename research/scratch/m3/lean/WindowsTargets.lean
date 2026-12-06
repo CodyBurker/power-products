@@ -316,4 +316,30 @@ theorem patch_core (gs : List ℕ) (hcfg : cfgOk gs = true)
     · obtain ⟨y, rfl⟩ := mem_blocks _ _ q hq
       exact ⟨y, 2, by simp, Or.inl rfl⟩
 
+/-! ## W: the patch lemma for leftover pairs (Lemma 7) -/
+
+/-- The position of the partner pair of gap `g` in a list of absolute partner pairs. -/
+def lkPos (PP : List (ℕ × ℕ)) (g : ℕ) : ℕ := ((PP.find? (fun p => p.2 == g)).map Prod.fst).getD 0
+
+theorem lkPos_of_mem : ∀ (PP : List (ℕ × ℕ)), (PP.map Prod.snd).Nodup →
+    ∀ p ∈ PP, lkPos PP p.2 = p.1
+  | [], _, p, hp => by simp at hp
+  | q :: PP, hnd, p, hp => by
+    simp only [List.map_cons, List.nodup_cons] at hnd
+    rcases List.mem_cons.1 hp with rfl | hp
+    · simp [lkPos]
+    · have hne : q.2 ≠ p.2 := fun h => hnd.1 (h ▸ List.mem_map_of_mem hp)
+      have ih := lkPos_of_mem PP hnd.2 p hp
+      unfold lkPos at ih ⊢
+      rw [List.find?_cons_of_neg (by simpa using hne)]
+      exact ih
+
+theorem match_perm (K : List ℕ) (PP : List (ℕ × ℕ)) (hnd : (PP.map Prod.snd).Nodup)
+    (hK : (PP.map Prod.snd).Perm K) : (K.map (fun g => (lkPos PP g, g))).Perm PP := by
+  have e : (PP.map Prod.snd).map (fun g => (lkPos PP g, g)) = PP := by
+    rw [List.map_map]
+    conv_rhs => rw [← List.map_id PP]
+    exact List.map_congr_left (fun p hp => by simp [lkPos_of_mem PP hnd p hp])
+  have h := hK.symm.map (fun g => (lkPos PP g, g))
+  rwa [e] at h
 end PowerProducts
