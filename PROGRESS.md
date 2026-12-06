@@ -3,11 +3,18 @@
 **Read this first.** Then `research/plan_review.md` (the plan in force) and the tail of
 `RESEARCH_LOG.md`. Keep this file short and current; history belongs in the log.
 
-_Last updated: 2026-12-06 (M3 complete in Lean: `power_products_ge_8462`; remaining gap 1000 < n < 8462)._
+_Last updated: 2026-12-06 (M4 stage 1 in Lean: `power_products_ge_6698`; remaining gap 1000 < n < 6698)._
 
 ## Status of the main conjecture
 
 `PowerProductConjecture` (∀ n ≥ 3, `Nonempty (Solution n)`): **UNRESOLVED in Lean**.
+
+**General threshold now 6698, Lean-certified (2026-12-06): `power_products_ge_6698 : ∀ n ≥ 6698,
+Nonempty (Solution n)` is PROVEN in Lean** (`PowerProducts/M4.lean`, modules `PowerProducts/M4/*.lean`;
+M4 stage 1 = construction M3 plus zero-sum quads; axioms propext, Classical.choice, Quot.sound only;
+`scripts/check.sh` passes). With `solution_of_le_1000`, **the only gap left is 1000 < n < 6698**.
+Threshold history: 2⁵⁶ + 10⁶ (M1) → 2⁵⁶ + 42000 → 8462 (M3) → 6698 (M4 stage 1). M3's
+`power_products_ge_8462` stays in the library as the regression baseline.
 
 **Milestone M3 reached 2026-12-06: `power_products_ge_8462 : ∀ n ≥ 8462, Nonempty (Solution n)` is
 PROVEN in Lean** (`PowerProducts/M3.lean`; construction M3, `research/m3_proof.md`, audited;
@@ -178,7 +185,8 @@ See `git log -1 master`. This file is updated in the same commit as the work it 
 ## M4 / W1 handoff (2026-12-06, session credits nearly exhausted)
 
 Goal: lower the general Lean threshold below 8462. M3 (`power_products_ge_8462`) stays the
-verified fallback. Nothing below is on `master` yet; all of it is pushed to the branches named.
+verified fallback. **Stage 1 is on `master` since 2026-12-06: `power_products_ge_6698`
+(`PowerProducts/M4.lean`, from `m4/lean` a1fa62b).** The rest below is on the branches named.
 
 | Node | Branch / files | State |
 |------|----------------|-------|

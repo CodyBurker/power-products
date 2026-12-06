@@ -12,14 +12,15 @@ Power Products conjecture: for every n ≥ 3, split 1..2n into n pairs (a, b) on
 
 - Lean proves `Nonempty (Solution n)` for 3 ≤ n ≤ 1000 (`solution_of_le_1000`,
   `PowerProducts/Certificates/Range.lean`, one kernel-checked certificate per n) and for
-  **n ≥ 8462** (`power_products_ge_8462`, `PowerProducts/M3.lean`, proven 2026-12-06).
-- So the range **1001 ≤ n ≤ 8461** is the only gap left for the full conjecture. Per-n certificates
+  **n ≥ 6698** (`power_products_ge_6698`, `PowerProducts/M4.lean`, proven 2026-12-06; it supersedes
+  `power_products_ge_8462` of `PowerProducts/M3.lean`).
+- So the range **1001 ≤ n ≤ 6697** is the only gap left for the full conjecture. Per-n certificates
   for it are your job; it is now on the critical path.
 
 ## Your task
 
 Extend the Lean-certified range upward from n = 1001, working in ascending order, up to
-n = 8461 (inclusive). Nothing above 8461 is needed.
+n = 6697 (inclusive). Nothing above 6697 is needed.
 
 Existing pipeline (read these before changing anything):
 - `scripts/cube_construct.py` builds a solution for a given n (cube gadgets plus a small CP-SAT
@@ -30,16 +31,16 @@ Existing pipeline (read these before changing anything):
   `research/lean_big_certificates.md` and `PowerProducts/CubeCert.lean`). Measured cost: about
   1.6 s + 0.6 s per 1000 n of kernel time and about 7 bytes of Lean source per unit of n, per
   certificate. `scripts/stored_lean.py` is the older full-list format used up to 1000.
-- Projected totals for 1001..8461 in the current format: about 6 CPU-hours and about 250 MB of
+- Projected totals for 1001..6697 in the current format: about 6 CPU-hours and about 250 MB of
   Lean source. The CPU time is acceptable. The size is not acceptable for git.
 
 ### Step 1 (gate, do this first and report before mass production)
 
 Design and measure a compact, resumable layout:
-1. **Size.** Bring the stored data to roughly ≤ 100 MB in total for 1001..8461, for example by
+1. **Size.** Bring the stored data to roughly ≤ 100 MB in total for 1001..6697, for example by
    having Lean recompute what is deterministic (bases from the gadget parameters), delta or
    run-length encoding of regular gadget families, or packing parameters into big literals.
-   Measure bytes per n and kernel seconds per n at n = 1500, 3000, 6000, 8461.
+   Measure bytes per n and kernel seconds per n at n = 1500, 3000, 6000, 6697.
 2. **Separate build target.** Put the new certificate modules in their own Lake library
    (for example `PowerProductsCerts`, directory `Certs/`), not under the `PowerProducts` glob, so
    that `scripts/check.sh` stays fast. Add `scripts/check_certs.sh` that builds that library and

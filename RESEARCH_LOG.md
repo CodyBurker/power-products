@@ -1099,3 +1099,17 @@ TwinCount, NumW and ZSpecW (m4/structure 6188c67). Stage-1 twin bound TB(10010) 
 premise (twinlessNB Rest + 91 ≤ |Rest|) that W1 discharges from gadget counts (margin 217). H1's
 negative result: nothing worst-case provable below n ≈ 3400. Fill below A for room 210 via
 5-runs of class-run cells in E (≥ 67 per 5%-interval, 55 needed). See the handoff table in PROGRESS.md.
+
+## 2026-12-06 — M4 stage 1 in the library: Lean proves the conjecture for every n ≥ 6698
+
+- Copied from `m4/lean` a1fa62b (`research/m4/lean/M4/*.lean`, unchanged except imports
+  `M4.X` → `PowerProducts.M4.X`) into `PowerProducts/M4/`: `Quads`, `Interfaces`, `Ladder`,
+  `Layout`, `XSpec`, `Twin`, `TwQ`, `LemmaZ4`; the headline in `PowerProducts/M4.lean`:
+  **`power_products_ge_6698 (n) (hn : 6698 ≤ n) : Nonempty (Solution n)`**
+  = `M4I.m4_of_specs layoutSpec4 xSpec4 twinSpec4 twQSpec lemmaZ_q_m3`. No namespace clashes
+  (`M4Q`, `M4I`, `M4L`, `M4Lay`, `M4X`, `M4T`, `M4Z`, `M4ZQ` are new). Picked up by the
+  `PowerProducts.+` glob. `scripts/check.sh` passes; axioms propext, Classical.choice, Quot.sound.
+- Threshold history: 2⁵⁶ + 10⁶ (M1) → 2⁵⁶ + 42000 → 8462 (M3) → 6698 (M4 stage 1).
+  `PowerProducts/M3.lean` is unchanged (regression baseline).
+- Remaining for the full conjecture: per-n certificates for 1001 ≤ n ≤ 6697
+  (`research/local_agent_cert_prompt.md` updated) and the final `Main.lean`.
