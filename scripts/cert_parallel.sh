@@ -17,7 +17,7 @@ BRANCH=$(git rev-parse --abbrev-ref HEAD)
 
 gen() {
   local lo=$1 hi=$2
-  "$PY" scripts/cert_block.py "$lo" "$hi" --timeout 300 > "$Q/gen_${lo}_${hi}.log" 2>&1
+  "$PY" scripts/cert_block.py "$lo" "$hi" --timeout ${CERT_TIMEOUT:-120} > "$Q/gen_${lo}_${hi}.log" 2>&1
   echo $? > "$Q/done_${lo}_${hi}"
 }
 
