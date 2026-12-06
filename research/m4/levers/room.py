@@ -88,6 +88,44 @@ def margin(A, F, opt):
     return min(no_swap, sw)
 
 
+def grid(a0, a1, F=200, opt='w100'):
+    """Greedy interval certificate on [a0, a1]: [a, b] is OK if for the worst A in it
+    hlo(a) - Atop_max(b) - D(NEED_max(b)) >= 0, NEED_max(b) = 8 gc(b) - 8 - ceil(a/6)
+    (gc, k' monotone in A).  opt 'w100': Atop <= b + 100, P = 108 (Lean RoomOK);
+    'split': both swap cases with constants (tauA: +60, P 108; tauB: +100, P 68; no swap P 68);
+    'exact': both swap cases with A' = m * (least rough > b/m)."""
+    out, a = [], a0
+    while a <= a1:
+        b, good = a, None
+        while b <= a1:
+            hlo = 8 * gc(a) - 16
+            NEED = 8 * gc(b) - 8 - cdiv(a, 6)
+            if opt == 'w100':
+                ok = hlo - (b + 100) - lad(NEED, F + 108)[0] >= 0
+            else:
+                DA, DB = lad(NEED, F + 108)[0], lad(NEED, F + 68)[0]
+                if opt == 'split':
+                    ApA, ApB = b + 60, b + 100
+                else:
+                    ApA, ApB = 6 * next_rough_above((b, 6)), 10 * next_rough_above((b, 10))
+                ok = min(hlo - b - DB, hlo - ApA - DA, hlo - ApB - DB) >= 0
+            if not ok:
+                break
+            good = b
+            b += 1
+        if good is None:
+            return out, a          # failure at a
+        out.append((a, good))
+        a = good + 1
+    return out, None
+
+
+if __name__ == '__main__' and sys.argv[1] == 'grid':
+    for a0, opt in ((12810, 'w100'), (11736, 'split'), (10810, 'exact')):
+        iv, f = grid(a0, 16200, 200, opt)
+        print(opt, a0, 'intervals', len(iv), 'fails at', f, iv[:4], iv[-2:])
+    sys.exit()
+
 if __name__ == '__main__':
     lo, hi, F = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
     for opt in ('w100', 'split', 'exact'):
