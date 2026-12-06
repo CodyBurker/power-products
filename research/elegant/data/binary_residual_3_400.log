@@ -69,3 +69,5 @@
 71 ok(bigint)
 72 ok(bigint)
 73 ok(bigint)
+74 FAIL residual CP-SAT: UNKNOWN
+75 FAIL residual CP-SAT: UNKNOWN
