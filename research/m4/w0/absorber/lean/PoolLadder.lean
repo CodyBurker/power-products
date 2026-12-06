@@ -152,6 +152,147 @@ theorem seed_pairs_ok (p0 : ℕ) : ∀ p ∈ seedPairs p0, p.1 + 2 ≤ p.2 := by
 
 /-! ## The pool lemma -/
 
+theorem length_ends : ∀ l : List (ℕ × ℕ), (ends l).length = 2 * l.length
+  | [] => rfl
+  | p :: l => by
+    have := length_ends l
+    simp only [ends, List.flatMap_cons, List.length_append, List.length_cons, List.length_nil] at this ⊢
+    omega
+
+/-- **Pool lemma, abstract seed.** `SP`: seed squares (as start pairs) with complete coefficient
+list `acc ~ 1 :: Q(SP)`; then one floating-ladder stage on `U` and the dense lower starts, then
+`npad` re-matched padding squares; `R1` = consecutive re-matching of the rest. -/
+theorem pool_ladder_gen (P U : List ℕ) (SP : List (ℕ × ℕ)) (acc : List ℕ)
+    (lo hi c δ Xlo Tcap H npad : ℕ)
+    (hP : P.Pairwise (fun a b => a + 2 ≤ b)) (hPev : P.length % 2 = 0)
+    (hPc : ∀ a ∈ P, lo ≤ a ∧ a + 1 ≤ hi)
+    (hSPok : ∀ p ∈ SP, p.1 + 2 ≤ p.2) (hSPnd : (ends SP).Nodup)
+    (hSPP : ∀ a ∈ ends SP, a ∈ P ∧ c < a)
+    (hacc : acc.Perm (1 :: SP.map (fun p => p.2 - p.1))) (hacC : Complete acc)
+    (hUP : ∀ u ∈ U, u ∈ P) (hUd : U.Pairwise (· > ·))
+    (hUr : ∀ u ∈ U, c + 2 ≤ u ∧ u ≤ c + H) (hUs : ∀ u ∈ U, u ∉ ends SP)
+    (hD : ∀ X, Xlo ≤ X → X ≤ c → ∃ y, y ∈ P ∧ y ≤ X ∧ X < y + δ)
+    (hδ : 1 ≤ δ) (hT : 2 ≤ Tcap) (hH2 : 2 ≤ H) (hH : H + δ ≤ acc.sum + 2)
+    (hroom : Xlo + U.length * (δ + 1) + Tcap ≤ c + δ + 3)
+    (hnum : hi ≤ flg δ Tcap U.length acc.sum + lo)
+    (hcnt : 2 * SP.length + 2 * U.length + 2 * npad ≤ P.length) :
+    ∃ Lad R1 : List Quad,
+      ((Lad ++ R1).flatMap sqList).Perm (cells P) ∧
+      (∀ q ∈ Lad ++ R1, SqN q ∧ q.2.1 = q.1 + 1) ∧
+      R1.Pairwise (fun s t => s.2.2.2 < t.1) ∧
+      Lad.length = SP.length + U.length + npad ∧
+      (∃ C : List ℕ, C.Perm (1 :: Lad.map sqQ) ∧ Complete C) ∧
+      flg δ Tcap U.length acc.sum ≤ (Lad.map sqQ).sum + 1 := by
+  have hroom' : Xlo + U.length * (δ + 1) + 1 ≤ c + 2 + δ := by
+    generalize U.length * (δ + 1) = M at hroom ⊢; omega
+  obtain ⟨ys, hyl, hyP, hyd, hyprev, hC, hS⟩ :=
+    fl_stage (fun y => y ∈ P) δ Xlo c Tcap hδ hT hD U acc (c + 2) (c + H) hUd
+      (fun u hu => hUr u hu) hacC (by omega) (by omega) le_rfl hroom hroom'
+  have hPnd : P.Nodup := hP.imp (by intro a b h; omega)
+  have hUnd : U.Nodup := hUd.imp (by intro a b h; omega)
+  have hynd : ys.Nodup := hyd.imp (by intro a b h; omega)
+  set Ul := ends SP ++ U ++ ys with hUl
+  have hUlnd : Ul.Nodup := by
+    rw [hUl, List.nodup_append, List.nodup_append]
+    refine ⟨⟨hSPnd, hUnd, ?_⟩, hynd, ?_⟩
+    · intro a ha b hb hab
+      exact hUs b hb (hab ▸ ha)
+    · intro a ha b hb hab
+      have hy := (hyP b hb).2.2
+      rcases List.mem_append.1 ha with ha | ha
+      · have := (hSPP a ha).2; omega
+      · have := (hUr a ha).1; omega
+  have hsub : ∀ a ∈ Ul, a ∈ P := by
+    intro a ha
+    rcases List.mem_append.1 ha with ha | ha
+    · rcases List.mem_append.1 ha with ha | ha
+      · exact (hSPP a ha).1
+      · exact hUP a ha
+    · exact (hyP a ha).1
+  set Rm := P.filter (fun a => !decide (a ∈ Ul)) with hRm
+  have hperm : (Ul ++ Rm).Perm P := by
+    have hF : (P.filter (fun a => decide (a ∈ Ul))).Perm Ul := by
+      rw [List.perm_ext_iff_of_nodup (hPnd.filter _) hUlnd]
+      intro a
+      simp only [List.mem_filter, decide_eq_true_eq]
+      exact ⟨fun h => h.2, fun h => ⟨hsub a h, h⟩⟩
+    exact (hF.symm.append_right Rm).trans (List.filter_append_perm _ P)
+  have hRs : Rm.Pairwise (fun a b => a + 2 ≤ b) := hP.sublist List.filter_sublist
+  have hRP : ∀ a ∈ Rm, a ∈ P := fun a ha => List.mem_of_mem_filter ha
+  have hRl : Rm.length + 2 * SP.length + 2 * U.length = P.length := by
+    have := hperm.length_eq
+    simp only [List.length_append, hUl, length_ends, hyl] at this
+    omega
+  set pad := Rm.take (2 * npad) with hpad
+  set rest := Rm.drop (2 * npad) with hrest
+  have hpadl : pad.length = 2 * npad := by rw [hpad, List.length_take]; omega
+  have hrestl : rest.length % 2 = 0 := by rw [hrest, List.length_drop]; omega
+  have hpads := chunk2_sorted pad (hRs.sublist (List.take_sublist _ _))
+  have hrests := chunk2_sorted rest (hRs.sublist (List.drop_sublist _ _))
+  set rp := List.zip ys U with hrp
+  have hrpok : ∀ p ∈ rp, p.1 + 2 ≤ p.2 := by
+    intro p hp
+    have h1 := (hyP _ (List.of_mem_zip hp).1).2.2
+    have h2 := (hUr _ (List.of_mem_zip hp).2).1
+    omega
+  refine ⟨(SP ++ rp ++ chunk2 pad).map mkSq, (chunk2 rest).map mkSq, ?_, ?_, ?_, ?_, ?_⟩
+  · -- cells
+    rw [← List.map_append, flatMap_mkSq]
+    unfold cells
+    apply List.Perm.flatMap_right
+    rw [ends_append, ends_append, ends_append, ends_chunk2 pad (by omega),
+      ends_chunk2 rest hrestl, List.append_assoc (ends _ ++ ends _), List.take_append_drop]
+    refine List.Perm.trans ?_ hperm
+    rw [hUl]
+    simp only [List.append_assoc]
+    refine List.Perm.append_left _ ?_
+    rw [← List.append_assoc]
+    exact ((ends_zip ys U hyl).trans List.perm_append_comm).append_right Rm
+  · intro q hq
+    simp only [← List.map_append, List.mem_map] at hq
+    obtain ⟨p, hp, rfl⟩ := hq
+    have : p.1 + 2 ≤ p.2 := by
+      simp only [List.mem_append] at hp
+      rcases hp with ((hp | hp) | hp) | hp
+      · exact hSPok p hp
+      · exact hrpok p hp
+      · exact hpads.1 p hp
+      · exact hrests.1 p hp
+    exact ⟨(mkSq_good this).1, (mkSq_good this).2.1⟩
+  · rw [List.pairwise_map]
+    exact hrests.2.imp (by intro p q h; simp only [mkSq]; omega)
+  · simp [hrp, hyl, length_chunk2, hpadl]; omega
+  · -- coefficients
+    have hQ : ((SP ++ rp ++ chunk2 pad).map mkSq).map sqQ =
+        SP.map (fun p => p.2 - p.1) ++ rp.map (fun p => p.2 - p.1) ++
+          (chunk2 pad).map (fun p => p.2 - p.1) := by
+      rw [List.map_map, List.map_append, List.map_append]
+      rfl
+    have hRQ : (rungQ U ys).Perm (rp.map (fun p => p.2 - p.1)) := by
+      rw [hrp, zip_sub, rungQ]; exact List.reverse_perm _
+    have hpadQ : ∀ x ∈ (chunk2 pad).map (fun p => p.2 - p.1), x ≤ hi - 1 - lo := by
+      intro x hx
+      obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hx
+      have hm := mem_chunk2 pad p hp
+      have h1 := hPc _ (hRP _ (List.mem_of_mem_take hm.1))
+      have h2 := hPc _ (hRP _ (List.mem_of_mem_take hm.2))
+      omega
+    have hC' := complete_prepend (hi - 1 - lo) _ _ hpadQ (by omega) hC
+    have hperm2 : ((chunk2 pad).map (fun p => p.2 - p.1) ++ (rungQ U ys ++ acc)).Perm
+        (1 :: ((SP ++ rp ++ chunk2 pad).map mkSq).map sqQ) := by
+      rw [hQ]
+      refine ((hRQ.append hacc).append_left _).trans ?_
+      rw [List.perm_iff_count]
+      intro a
+      simp only [List.count_append, List.count_cons, List.count_nil]
+      omega
+    refine ⟨⟨_, hperm2, hC'⟩, ?_⟩
+    have hs := hperm2.sum_eq
+    simp only [List.sum_append, List.sum_cons] at hs
+    rw [List.sum_append] at hS
+    omega
+
+/-- **Pool lemma with the m = 9 nest seed** (22 starts `p0 + 2i`, 11 squares, `acc` sum 167). -/
 theorem pool_ladder (P U : List ℕ) (lo hi c δ Xlo Tcap H p0 npad : ℕ)
     (hP : P.Pairwise (fun a b => a + 2 ≤ b)) (hPev : P.length % 2 = 0)
     (hPc : ∀ a ∈ P, lo ≤ a ∧ a + 1 ≤ hi)
@@ -170,123 +311,27 @@ theorem pool_ladder (P U : List ℕ) (lo hi c δ Xlo Tcap H p0 npad : ℕ)
       Lad.length = 11 + U.length + npad ∧
       (∃ C : List ℕ, C.Perm (1 :: Lad.map sqQ) ∧ Complete C) ∧
       flg δ Tcap U.length 167 ≤ (Lad.map sqQ).sum + 1 := by
-  have hroom' : Xlo + U.length * (δ + 1) + 1 ≤ c + 2 + δ := by
-    generalize U.length * (δ + 1) = M at hroom ⊢; omega
-  obtain ⟨ys, hyl, hyP, hyd, hyprev, hC, hS⟩ :=
-    fl_stage (fun y => y ∈ P) δ Xlo c Tcap hδ hT hD U seedAcc (c + 2) (c + H) hUd
-      (fun u hu => hUr u hu) seedAcc_complete (by rw [seedAcc_sum]; omega)
-      (by rw [seedAcc_sum]; omega) le_rfl hroom hroom'
-  rw [seedAcc_sum] at hS
-  -- the used starts
   have hmS : ∀ x, x ∈ seedStarts p0 ↔ ∃ i < 22, p0 + 2 * i = x := by
     intro x; simp [seedStarts]
-  have hPnd : P.Nodup := hP.imp (by intro a b h; omega)
   have hsnd : (seedStarts p0).Nodup :=
     List.Nodup.map (fun a b h => by simp at h; omega) List.nodup_range
-  have hUnd : U.Nodup := hUd.imp (by intro a b h; omega)
-  have hynd : ys.Nodup := hyd.imp (by intro a b h; omega)
-  set Ul := seedStarts p0 ++ U ++ ys with hUl
-  have hUlnd : Ul.Nodup := by
-    rw [hUl, List.nodup_append, List.nodup_append]
-    refine ⟨⟨hsnd, hUnd, ?_⟩, hynd, ?_⟩
-    · intro a ha b hb hab
-      obtain ⟨i, hi, rfl⟩ := (hmS a).1 ha
-      exact hUs b hb i hi hab.symm
-    · intro a ha b hb hab
-      have hy := (hyP b hb).2.2
-      rcases List.mem_append.1 ha with ha | ha
-      · obtain ⟨i, hi, rfl⟩ := (hmS a).1 ha; omega
-      · have := (hUr a ha).1; omega
-  have hsub : ∀ a ∈ Ul, a ∈ P := by
-    intro a ha
-    rcases List.mem_append.1 ha with ha | ha
-    · rcases List.mem_append.1 ha with ha | ha
-      · obtain ⟨i, hi, rfl⟩ := (hmS a).1 ha; exact hseed i hi
-      · exact hUP a ha
-    · exact (hyP a ha).1
-  set Rm := P.filter (fun a => !decide (a ∈ Ul)) with hRm
-  have hperm : (Ul ++ Rm).Perm P := by
-    have hF : (P.filter (fun a => decide (a ∈ Ul))).Perm Ul := by
-      rw [List.perm_ext_iff_of_nodup (hPnd.filter _) hUlnd]
-      intro a
-      simp only [List.mem_filter, decide_eq_true_eq]
-      exact ⟨fun h => h.2, fun h => ⟨hsub a h, h⟩⟩
-    exact (hF.symm.append_right Rm).trans (List.filter_append_perm _ P)
-  have hRs : Rm.Pairwise (fun a b => a + 2 ≤ b) := hP.sublist List.filter_sublist
-  have hRP : ∀ a ∈ Rm, a ∈ P := fun a ha => List.mem_of_mem_filter ha
-  have hRl : Rm.length + 22 + 2 * U.length = P.length := by
-    have := hperm.length_eq
-    simp only [List.length_append, hUl, seedStarts, List.length_map, List.length_range, hyl] at this
-    omega
-  set pad := Rm.take (2 * npad) with hpad
-  set rest := Rm.drop (2 * npad) with hrest
-  have hpadl : pad.length = 2 * npad := by rw [hpad, List.length_take]; omega
-  have hrestl : rest.length % 2 = 0 := by rw [hrest, List.length_drop]; omega
-  have hpads := chunk2_sorted pad (hRs.sublist (List.take_sublist _ _))
-  have hrests := chunk2_sorted rest (hRs.sublist (List.drop_sublist _ _))
-  set rp := List.zip ys U with hrp
-  have hrpok : ∀ p ∈ rp, p.1 + 2 ≤ p.2 := by
-    intro p hp
-    have h1 := (hyP _ (List.of_mem_zip hp).1).2.2
-    have h2 := (hUr _ (List.of_mem_zip hp).2).1
-    omega
-  refine ⟨(seedPairs p0 ++ rp ++ chunk2 pad).map mkSq, (chunk2 rest).map mkSq, ?_, ?_, ?_, ?_,
-    ?_⟩
-  · -- cells
-    rw [← List.map_append, flatMap_mkSq]
-    unfold cells
-    apply List.Perm.flatMap_right
-    rw [ends_append, ends_append, ends_append, ends_chunk2 pad (by omega),
-      ends_chunk2 rest hrestl, List.append_assoc (ends _ ++ ends _), List.take_append_drop]
-    refine List.Perm.trans ?_ hperm
-    rw [hUl, List.append_assoc (seedStarts p0)]
-    exact List.Perm.append_right _ ((seed_ends p0).append
-      ((ends_zip ys U hyl).trans List.perm_append_comm))
-  · intro q hq
-    simp only [← List.map_append, List.mem_map] at hq
-    obtain ⟨p, hp, rfl⟩ := hq
-    have : p.1 + 2 ≤ p.2 := by
-      simp only [List.mem_append] at hp
-      rcases hp with ((hp | hp) | hp) | hp
-      · exact seed_pairs_ok p0 p hp
-      · exact hrpok p hp
-      · exact hpads.1 p hp
-      · exact hrests.1 p hp
-    exact ⟨(mkSq_good this).1, (mkSq_good this).2.1⟩
-  · rw [List.pairwise_map]
-    exact hrests.2.imp (by intro p q h; simp only [mkSq]; omega)
-  · simp [hrp, hyl, length_chunk2, hpadl, seedPairs, seedIdx]
-    omega
-  · -- coefficients
-    have hQ : ((seedPairs p0 ++ rp ++ chunk2 pad).map mkSq).map sqQ =
-        [2, 2, 2, 6, 10, 14, 18, 22, 26, 30, 34] ++ rp.map (fun p => p.2 - p.1) ++
-          (chunk2 pad).map (fun p => p.2 - p.1) := by
-      rw [List.map_map, List.map_append, List.map_append, ← seed_Q p0]
-      rfl
-    have hRQ : (rungQ U ys).Perm (rp.map (fun p => p.2 - p.1)) := by
-      rw [hrp, zip_sub, rungQ]; exact List.reverse_perm _
-    have hpadQ : ∀ x ∈ (chunk2 pad).map (fun p => p.2 - p.1), x ≤ hi - 1 - lo := by
-      intro x hx
-      obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hx
-      have hm := mem_chunk2 pad p hp
-      have h1 := hPc _ (hRP _ (List.mem_of_mem_take hm.1))
-      have h2 := hPc _ (hRP _ (List.mem_of_mem_take hm.2))
-      omega
-    have hC' := complete_prepend (hi - 1 - lo) _ _ hpadQ (by omega) hC
-    have hperm2 : ((chunk2 pad).map (fun p => p.2 - p.1) ++ (rungQ U ys ++ seedAcc)).Perm
-        (1 :: ((seedPairs p0 ++ rp ++ chunk2 pad).map mkSq).map sqQ) := by
-      rw [hQ]
-      have hA : seedAcc.Perm (1 :: [2, 2, 2, 6, 10, 14, 18, 22, 26, 30, 34]) := by decide
-      refine ((hRQ.append hA).append_left _).trans ?_
-      rw [List.perm_iff_count]
-      intro a
-      simp only [List.count_append, List.count_cons, List.count_nil]
-      omega
-    refine ⟨⟨_, hperm2, hC'⟩, ?_⟩
-    have hs := hperm2.sum_eq
-    simp only [List.sum_append, List.sum_cons] at hs
-    rw [List.sum_append] at hS
-    omega
+  have hE := seed_ends p0
+  have hlen : (seedPairs p0).length = 11 := by simp [seedPairs, seedIdx]
+  have hacc : seedAcc.Perm (1 :: (seedPairs p0).map (fun p => p.2 - p.1)) := by
+    rw [seed_Q]; decide
+  have h := pool_ladder_gen P U (seedPairs p0) seedAcc lo hi c δ Xlo Tcap H npad hP hPev hPc
+    (seed_pairs_ok p0) (hE.nodup_iff.2 hsnd)
+    (fun a ha => by
+      obtain ⟨i, hi, rfl⟩ := (hmS a).1 (hE.mem_iff.1 ha)
+      exact ⟨hseed i hi, by omega⟩)
+    hacc seedAcc_complete hUP hUd hUr
+    (fun u hu hm => by
+      obtain ⟨i, hi, he⟩ := (hmS u).1 (hE.mem_iff.1 hm)
+      exact hUs u hu i hi he.symm)
+    hD hδ hT hH2 (by rw [seedAcc_sum]; omega) hroom (by rw [seedAcc_sum]; exact hnum)
+    (by rw [hlen]; omega)
+  rw [hlen, seedAcc_sum] at h
+  exact h
 
 end PL
 end PowerProducts
