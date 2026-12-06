@@ -14,7 +14,7 @@ gadget `Del` (all `≤ A + 100`) below `hi = 2n − j`. Here:
 * Part 1: `layout_gen_w` = `layout_gen` with `A + 200 < hi` weakened to `A < hi` plus
   "every cell of `Del` is `≤ hi`" (copies of `count_logic`, `layout_perm`, `parity_id`).
 * Part 2: `expList_facts_w` = `expList_facts` with `500 ≤ A`, `A + 200 < N − j` weakened to
-  `20 < A`, `A < N − j` (same conclusion).
+  `400 ≤ A`, `A < N − j` (same conclusion).
 * Part 3: grids (monotone, `decide +kernel`) for the size facts below 16122.
 * Part 4: the object `layout_w1` for `n ≥ 1110`.
 -/
@@ -232,5 +232,279 @@ theorem layout_gen_w (n r A : ℕ) (sw : Bool) (Del Add : List ℕ) (extra : Lis
       · simp only [Bool.false_eq_true, ite_false] at h; omega
       · simp only [ite_true] at h; split_ifs at h <;> omega
 
+/-! ## Part 2: node E with `20 < A`, `A < N − j` -/
+
+/-- **Node E** (`expList_facts` of `LayoutM3.lean`, same conclusion) from `20 < A` and `A < N − j`
+instead of `500 ≤ A` and `A + 200 < N − j` (`400 ≤ A` is needed for `8 k ≤ A` in a `τB` swap). -/
+theorem expList_facts_w {A N j Atop : ℕ} {Del Add : List ℕ} (hA : 400 ≤ A) (hN : A < N - j)
+    (hAdd : ∀ x ∈ Add, 0 < x ∧ A ≤ 6 * x ∧ x ≤ A)
+    (hsw : (Del = [] ∧ Add = [] ∧ Atop = A) ∨
+          ∃ τ', (τ' = tauA ∨ τ' = tauB) ∧ Del = gadNums τ' (swapK τ' A) ∧
+            Add = gadNums (tileOf (sv A)) (rough A) ∧ A ∈ Add ∧
+            Atop = V4.val τ'.t4 * swapK τ' A ∧ A < Atop ∧ Atop ≤ A + 100 ∧
+            Nat.Coprime (swapK τ' A) 210 ∧
+            A / V4.val τ'.t4 < swapK τ' A ∧ swapK τ' A ≤ A / V4.val τ'.t4 + 10 ∧
+            (∀ y, A / V4.val τ'.t4 < y → y < swapK τ' A → ¬ Nat.Coprime y 210) ∧
+            ((τ' = tauA ∧ Del = [swapK τ' A, 2 * swapK τ' A, 3 * swapK τ' A, 6 * swapK τ' A]) ∨
+              (τ' = tauB ∧
+                Del = [4 * swapK τ' A, 5 * swapK τ' A, 8 * swapK τ' A, 10 * swapK τ' A]))) :
+    ∃ kh : ℕ,
+      (kh = 0 ∨ (Nat.Coprime kh 210 ∧ A < 6 * kh ∧ kh ≤ A ∧ kh ∈ Del ∧ Atop = 6 * kh ∧
+        Del = [kh, 2 * kh, 3 * kh, 6 * kh])) ∧
+      A ≤ Atop ∧ Atop ≤ A + 100 ∧ (A < Atop → ¬ Nat.Coprime Atop 210) ∧
+      (∀ x ∈ expList A N j Del Add, 0 < x ∧ A ≤ 6 * x ∧ x ≤ N - j) ∧
+      (∀ x, A < x → x ≤ N - j → x ≠ Atop → x ∈ expList A N j Del Add) ∧
+      (∀ x, Nat.Coprime x 210 → A < 6 * x → x ≤ A → x ≠ kh → x ∈ expList A N j Del Add) ∧
+      (Del ≠ [] → A ∈ expList A N j Del Add) ∧
+      (∀ a ∈ expList A N j Del Add, ∀ b ∈ expList A N j Del Add, a < b →
+        (∀ y, a < y → y < b → y ∉ expList A N j Del Add) →
+        (∀ y, a < y → y < b → Nat.Coprime y 210 → y = kh) ∧
+        (b ≤ a + 10 ∨ (a < kh ∧ kh < b ∧ b ≤ a + 20))) := by
+  -- the data of the swap
+  obtain ⟨kh, hkh, hAtop1, hAtop2, hAtopR, hDelAbove, hDelRough, hAE⟩ :
+      ∃ kh : ℕ,
+        (kh = 0 ∨ (Nat.Coprime kh 210 ∧ A < 6 * kh ∧ kh ≤ A ∧ kh ∈ Del ∧ Atop = 6 * kh ∧
+          Del = [kh, 2 * kh, 3 * kh, 6 * kh])) ∧
+        A ≤ Atop ∧ Atop ≤ A + 100 ∧ (A < Atop → ¬ Nat.Coprime Atop 210) ∧
+        (∀ x ∈ Del, A < x → x = Atop) ∧ (∀ x ∈ Del, Nat.Coprime x 210 → x = kh) ∧
+        (Del ≠ [] → A ∈ Add) := by
+    rcases hsw with ⟨h1, h2, h3⟩ | ⟨τ', -, -, -, hAA, h1, h2, h3, hkc, -, hk10, -, hc⟩
+    · refine ⟨0, Or.inl rfl, by omega, by omega, by omega, by simp [h1], by simp [h1],
+        fun h => absurd h1 h⟩
+    · set k := swapK τ' A
+      have hk0 : 0 < k := coprime_pos hkc
+      rcases hc with ⟨hτ, hD⟩ | ⟨hτ, hD⟩
+      · have hm : Atop = 6 * k := by rw [h1, hτ, tauA_val]
+        have hk6 : k ≤ A / 6 + 10 := by rw [hτ, tauA_val] at hk10; exact hk10
+        have hA6 : A / 6 * 6 ≤ A := Nat.div_mul_le_self A 6
+        refine ⟨k, Or.inr ⟨hkc, by omega, by omega, by rw [hD]; simp, hm, hD⟩, by omega, h3, ?_,
+          ?_, ?_, fun _ => hAA⟩
+        · intro _; rw [hm]; exact not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨3 * k, by ring⟩
+        · intro x hx hxA
+          rw [hD] at hx
+          simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+          omega
+        · intro x hx hxc
+          rw [hD] at hx
+          simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+          rcases hx with rfl | rfl | rfl | rfl
+          · rfl
+          · exact absurd hxc (not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨k, rfl⟩)
+          · exact absurd hxc (not_coprime_of_dvd (p := 3) (by norm_num) (by norm_num) ⟨k, rfl⟩)
+          · exact absurd hxc (not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨3 * k, by ring⟩)
+      · have hm : Atop = 10 * k := by rw [h1, hτ, tauB_val]
+        refine ⟨0, Or.inl rfl, by omega, h3, ?_, ?_, ?_, fun _ => hAA⟩
+        · intro _; rw [hm]; exact not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨5 * k, by ring⟩
+        · intro x hx hxA
+          rw [hD] at hx
+          simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+          omega
+        · intro x hx hxc
+          rw [hD] at hx
+          simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+          exfalso
+          rcases hx with rfl | rfl | rfl | rfl
+          · exact not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨2 * k, by ring⟩ hxc
+          · exact not_coprime_of_dvd (p := 5) (by norm_num) (by norm_num) ⟨k, rfl⟩ hxc
+          · exact not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨4 * k, by ring⟩ hxc
+          · exact not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨5 * k, by ring⟩ hxc
+  -- Lemma 1
+  have L1 : ∀ x ∈ expList A N j Del Add, 0 < x ∧ A ≤ 6 * x ∧ x ≤ N - j := by
+    intro x hx
+    rcases mem_expList.1 hx with ⟨⟨h1, h2, h3⟩, -⟩ | h | ⟨⟨h1, h2⟩, -⟩
+    · exact ⟨h1, (nonbase_gt h1 h3).le, by omega⟩
+    · obtain ⟨a, b, c⟩ := hAdd x h; exact ⟨a, b, by omega⟩
+    · exact ⟨by omega, by omega, h2⟩
+  -- Lemma 2 (a)
+  have L2a : ∀ x, A < x → x ≤ N - j → x ≠ Atop → x ∈ expList A N j Del Add := by
+    intro x h1 h2 h3
+    exact mem_expList.2 (Or.inr (Or.inr ⟨⟨h1, h2⟩, fun hd => h3 (hDelAbove x hd h1)⟩))
+  -- Lemma 2 (b)
+  have L2b : ∀ x, Nat.Coprime x 210 → A < 6 * x → x ≤ A → x ≠ kh → x ∈ expList A N j Del Add := by
+    intro x hc h1 h2 h3
+    refine mem_expList.2 (Or.inl ⟨⟨coprime_pos hc, h2, by rw [cellMax_rough hc]; exact h1⟩, ?_⟩)
+    exact fun hd => h3 (hDelRough x hd hc)
+  have LA : Del ≠ [] → A ∈ expList A N j Del Add := fun h =>
+    mem_expList.2 (Or.inr (Or.inl (hAE h)))
+  refine ⟨kh, hkh, hAtop1, hAtop2, hAtopR, L1, L2a, L2b, LA, ?_⟩
+  -- Lemmas 3, 3′
+  intro a ha b hb hab hcons
+  have G1 : ∀ y, a < y → y < b → Nat.Coprime y 210 → y = kh := by
+    intro y h1 h2 hc
+    by_contra hne
+    have hy := hcons y h1 h2
+    obtain ⟨-, ha6, -⟩ := L1 a ha
+    obtain ⟨-, -, hbhi⟩ := L1 b hb
+    by_cases hyA : y ≤ A
+    · exact hy (L2b y hc (by omega) hyA hne)
+    · by_cases hyt : y = Atop
+      · exact hAtopR (by omega) (hyt ▸ hc)
+      · exact hy (L2a y (by omega) (by omega) hyt)
+  refine ⟨G1, ?_⟩
+  have ha1 : 1 ≤ a := (L1 a ha).1
+  obtain ⟨r1, r2⟩ := next_rough ha1
+  set ρ1 := rho (roughCount a)
+  by_cases hb1 : b ≤ ρ1
+  · left; omega
+  · have e1 := G1 ρ1 r1 (by omega) (rho_coprime _)
+    obtain ⟨s1, s2⟩ := next_rough (show 1 ≤ ρ1 by omega)
+    set ρ2 := rho (roughCount ρ1)
+    by_cases hb2 : b ≤ ρ2
+    · right; exact ⟨by omega, by omega, by omega⟩
+    · have e2 := G1 ρ2 (by omega) (by omega) (rho_coprime _)
+      omega
+
+/-! ## Part 3: room grids below 16122 (top cells only) -/
+
+/-- A top cell raises the gadget count by one. -/
+theorem gadgetCount_top_step {B : ℕ} (ht : topCell (B + 1)) :
+    gadgetCount B + 1 = gadgetCount (B + 1) := by
+  classical
+  unfold gadgetCount
+  rw [← Finset.insert_Icc_right_eq_Icc_add_one (by omega : 1 ≤ B + 1), Finset.filter_insert,
+    if_pos (show (tileOf (sv (B + 1))).t4 = sv (B + 1) from ht), Finset.card_insert_of_notMem]
+  simp
+
+/-- No top cell in `[a, b]` if the count does not move (exact counts, `b ≤ 40000`). -/
+theorem no_top_of_gcF {a b A : ℕ} (hb : b ≤ 40000) (h : gcF b = gcF (a - 1)) (ha : 1 ≤ a)
+    (haA : a ≤ A) (hAb : A ≤ b) : ¬ topCell A := by
+  intro ht
+  obtain ⟨B, rfl⟩ : ∃ B, A = B + 1 := ⟨A - 1, by omega⟩
+  have e := gadgetCount_top_step ht
+  have m1 := gadgetCount_mono (show a - 1 ≤ B by omega)
+  have m2 := gadgetCount_mono hAb
+  rw [gadgetCount_eq_gcF (by omega)] at m1
+  rw [gadgetCount_eq_gcF hb] at m2
+  omega
+
+/-- One interval `[a, b]` of a room grid with margin `d`: no top cell in it, or
+`b + d + 16 < 8 G(a)`. -/
+def ivT (d a b : ℕ) : Bool :=
+  decide (1 ≤ a) && decide (a ≤ b) && decide (b ≤ 40000) &&
+    (decide (gcF b = gcF (a - 1)) || decide (b + d + 16 < 8 * gcF a))
+
+def tChk (d top : ℕ) : List ℕ → Bool
+  | [] => true
+  | [a] => ivT d a top
+  | a :: b :: l => ivT d a (b - 1) && tChk d top (b :: l)
+
+theorem ivT_sound {d a b A : ℕ} (hiv : ivT d a b = true) (ht : topCell A) (haA : a ≤ A)
+    (hAb : A ≤ b) : A + d + 16 < 8 * gadgetCount A := by
+  simp only [ivT, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hiv
+  obtain ⟨⟨⟨h1, -⟩, hb⟩, h | h⟩ := hiv
+  · exact absurd ht (no_top_of_gcF hb h h1 haA hAb)
+  · have ga := gadgetCount_mono haA
+    rw [gadgetCount_eq_gcF (by omega)] at ga
+    omega
+
+theorem tChk_sound {d top : ℕ} : ∀ (l : List ℕ) (a : ℕ), tChk d top (a :: l) = true →
+    ∀ A, topCell A → a ≤ A → A ≤ top → A + d + 16 < 8 * gadgetCount A := by
+  intro l
+  induction l with
+  | nil =>
+    intro a hc A ht haA hA
+    exact ivT_sound hc ht haA hA
+  | cons b l ih =>
+    intro a hc A ht haA hA
+    simp only [tChk, Bool.and_eq_true] at hc
+    by_cases hAb : A < b
+    · exact ivT_sound hc.1 ht haA (by omega)
+    · exact ih b hc.2 A ht (by omega) hA
+
+/-- `hi = 2n − j = 8 gcount + 4 coreT` and `gcount + coreT = G(A)`: `hi + 16 ≥ 8 G(A)`. -/
+theorem hi_ge_count {n r A : ℕ} (hr : r = n % 4) (hA : 20 ≤ A)
+    (hc : (coreL r).length + (coreR r).length + 4 * gcount r A = n) :
+    2 * n - coreJ r + 4 * coreT r = 8 * gadgetCount A ∧
+      8 * gadgetCount A ≤ 2 * n - coreJ r + 16 := by
+  have hh := hi_eq hr hc
+  have e := gcount_add_coreT r A hA
+  have ht := coreT_le r
+  omega
+
+/-- **A from n.** If `4 G(a) < n + 3` then `a < A`. -/
+theorem A_gt_of_n {n r A a : ℕ} (hr : r = n % 4)
+    (hc : (coreL r).length + (coreR r).length + 4 * gcount r A = n) (ha : 20 ≤ a)
+    (ha' : a ≤ 40000) (hn : 4 * gcF a < n + 3) : a < A := by
+  by_contra h
+  have hm := gcount_mono r (show A ≤ a by omega)
+  have e := gcount_add_coreT r a ha
+  rw [gadgetCount_eq_gcF ha'] at e
+  have hr4 : r < 4 := by omega
+  obtain ⟨c0, c1, c2, c3⟩ := core_vals
+  interval_cases r <;> omega
+
+/-! ### Phase 1: `A + 210 ≤ hi` for `n ≥ 3198` -/
+
+/-- Grid for margin 209 on `[6177, 16121]` (`grids.py 209 6177`, 83 intervals). -/
+def pts209 : List ℕ := [6177, 6180, 6183, 6186, 6191, 6199, 6215, 6220, 6223, 6231, 6239, 6247,
+  6263, 6279, 6287, 6295, 6311, 6335, 6336, 6343, 6359, 6367, 6375, 6391, 6407, 6415, 6439, 6471,
+  6511, 6559, 6607, 6647, 6679, 6719, 6759, 6807, 6863, 6919, 6967, 6991, 7023, 7071, 7127, 7167,
+  7207, 7247, 7287, 7343, 7423, 7503, 7583, 7671, 7783, 7903, 8031, 8175, 8327, 8495, 8631, 8783,
+  8935, 9119, 9295, 9495, 9695, 9863, 10063, 10295, 10527, 10783, 11055, 11359, 11671, 12007,
+  12375, 12719, 13095, 13503, 13943, 14415, 14895, 15407, 15935]
+
+theorem pts209_ok : tChk 209 16121 pts209 = true := by decide +kernel
+
+theorem gcF_6176 : gcF 6176 = 800 ∧ gcF 6179 = 800 := by decide +kernel
+
+/-- Every `n ≥ 3198` with a top cell `A` of the right count: `6180 ≤ A`, `A + 210 ≤ hi`. -/
+theorem room210 {n r A : ℕ} (hn : 3198 ≤ n) (hr : r = n % 4)
+    (hc : (coreL r).length + (coreR r).length + 4 * gcount r A = n) (ht : topCell A) :
+    6180 ≤ A ∧ A + 210 ≤ 2 * n - coreJ r := by
+  obtain ⟨g1, g2⟩ := gcF_6176
+  have h1 : 6176 < A := A_gt_of_n hr hc (by norm_num) (by norm_num) (by omega)
+  have h2 : 6180 ≤ A := by
+    by_contra h
+    exact no_top_of_gcF (a := 6177) (b := 6179) (by norm_num) (by rw [g2]; exact g1.symm)
+      (by norm_num) (by omega) (by omega) ht
+  refine ⟨h2, ?_⟩
+  obtain ⟨-, hge⟩ := hi_ge_count hr (by omega) hc
+  rcases Nat.lt_or_ge A 16122 with h | h
+  · have := tChk_sound _ _ pts209_ok A ht (by omega) (by omega)
+    omega
+  · have hh := hi_eq hr hc
+    have hroom := room_all r A h
+    unfold RoomOK Dbar at hroom
+    omega
+
+/-- Verbatim copy of `W1.LayoutW` (`research/m4/structure/lean/W1Interfaces.lean`, 908e909). -/
+def LayoutW (n₁ A₀ : ℕ) : Prop :=
+  ∀ n, n₁ ≤ n → ∃ (r A : ℕ) (gads : List (Tile × ℕ)) (Del Add : List ℕ) (Atop kh : ℕ),
+    A₀ ≤ A ∧ A + 210 ≤ 2 * n - coreJ r ∧ M3I.SWBlock r A Del Add Atop ∧
+    M3I.EFacts A (2 * n - coreJ r) Del (expList A (2 * n) (coreJ r) Del Add) Atop kh ∧
+    M3I.LayoutBody n r A gads Del Add
+
+/-- **I4, phase 1.** `LayoutW 3198 6180`. -/
+theorem layoutW_3198 : LayoutW 3198 6180 := by
+  intro n hn
+  set r := n % 4 with hr
+  set c := (coreL r).length + (coreR r).length with hcdef
+  have hr4 : r < 4 := Nat.mod_lt _ (by norm_num)
+  obtain ⟨-, -, hc13⟩ := core_length hr4
+  have hcm := (core_length hr4).2.1
+  set G := (n - c) / 4 with hG
+  have hnG : c + 4 * G = n := by
+    have : n % 4 = r := rfl
+    omega
+  have hgc : gcount r (selA r G) = G := gcount_selA r G
+  have hG1 : 1 ≤ G := by omega
+  obtain ⟨-, htop0, -⟩ := selA_top (r := r) hG1
+  obtain ⟨hA0, hroom0⟩ := room210 hn rfl (by rw [hgc]; exact hnG) htop0
+  have e1 : selA (n % 4) ((n - ((coreL (n % 4)).length + (coreR (n % 4)).length)) / 4) =
+      selA r G := rfl
+  have e2 : coreJ (n % 4) = coreJ r := rfl
+  obtain ⟨r', A, gads, Del, Add, Atop, hsw, h⟩ :=
+    layout_m3s n (by rw [e1]; omega) (by rw [e1, e2]; omega)
+  have h' := h
+  dsimp only at h'
+  obtain ⟨hr', -, -, -, hlen, -, -, -, -, -, hAddm, -, -, -, hg, -, -, hAN, -, -⟩ := h'
+  obtain ⟨hA, hroom⟩ := room210 hn hr' (by rw [← hg]; exact hlen) hsw.1.2.1
+  obtain ⟨kh, hE⟩ := expList_facts (A := A) (N := 2 * n) (j := coreJ r') (Del := Del)
+    (by omega) hAN
+    (fun x hx => ⟨(hAddm x hx).1, (hAddm x hx).2.2.2.1, (hAddm x hx).2.2.2.2⟩) hsw.2
+  exact ⟨r', A, gads, Del, Add, Atop, kh, hA, hroom, hsw, hE, h⟩
+
 end W1L
 end PowerProducts
+
+#print axioms PowerProducts.W1L.layoutW_3198
