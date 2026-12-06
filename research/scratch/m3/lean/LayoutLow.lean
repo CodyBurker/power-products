@@ -1,10 +1,22 @@
 import PowerProducts.Layout
 
 /-!
-# Lemma B (`layout`) below 42000, with the sharp size facts for M3 (scratch)
+# Lemma B (`layout`) for M3 from n ≥ 8462, with the layout facts of `research/m3_proof.md` §3
 
-* `layout_m3` (node L0 of `research/m3_proof.md` §6.2): the conclusion of `layout` without
-  `103 A ≤ 100 (N − j)`, from `20 < A` and the room `A + 200 < 2n − j` for `A = selA r G`.
+Nodes of `research/m3_proof.md` §6.2:
+* L0 `layout_m3`: the conclusion of `layout` without `103 A ≤ 100 (N − j)`, from `20 < A` and the
+  room `A + 200 < 2n − j` for `A = selA r G` (proof = the proof of `layout`).
+* L1 `gcount_add_coreT`: `gcount r A + coreT r = gadgetCount A` for `A ≥ 20` (exact core term).
+* L3 `gcount_upper`: `4 gcount r A + Σ_{s∈S} (Φ(A/s) − Φ(A/m_s)) ≤ A` for any duplicate-free `S`;
+  F5 `hi_upper`: `100000 hi ≤ 107346 A + 34200000` (the 50-vector list `S_L3`).
+* exact count `gadgetCount_eq_gcF`: `gadgetCount A = Σ_{t ∈ topsNat} Φ(⌊A/t⌋)` for `A ≤ 40000`
+  (all 99 tops ≤ 40000, enumerated by the kernel over an exponent box; `phiIE` is Φ by
+  inclusion–exclusion, `phiIE_eq`).
+* G-R `room_all`: `RoomOK A hi` (`D̄(hi − ⌈A/6⌉) + A + 100 ≤ hi`, `D̄` the regime-1 ladder bound)
+  for every `A ≥ 16122`: 44 monotone intervals on [16122, 40000] (`roomPts`), `gcount_linear`
+  above 40000.
+* F7 `A_ge_of_count`: `n ≥ 8462 ⇒ A ≥ 16122` (one exact count, `gcF 16121 = 2116`).
+* `layout_low`: one existential for `n ≥ 8462` with all of the above about the same `A`.
 -/
 
 namespace PowerProducts
