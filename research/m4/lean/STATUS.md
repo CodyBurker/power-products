@@ -15,15 +15,15 @@ Branch `m4/lean`. To build one module: `research/m4/lean/mk.sh <Name>` (compiles
 - `M4/TwQ.lean`: `twQSpec`, `quadRem_spec`.
 - `M4/Layout.lean`: `layoutSpec4` (47 room intervals).
 - `M4/XSpec.lean`: `xSpec4`.
+- `M4/LemmaZ4.lean`: `lemmaZ_q c₁ c₂ c₃ (hTg : TargetSpecT c₁ c₂ c₃) (22 ≤ c₁) (21 ≤ c₂) (21 ≤ c₃) :
+  ZSpecW twQ c₁ c₂ c₃` and `lemmaZ_q_m3 : ZSpecW twQ 221 105 93`. Also generic: `shape_extract`,
+  `lift_shapes`, `oddNB_in_QL`, `quad_of_shapes`, `gad_split4`.
+- `M4/Main.lean`: **`power_products_ge_6698 (n) (hn : 6698 ≤ n) : Nonempty (Solution n)`**.
+  Axioms: propext, Classical.choice, Quot.sound.
 
 ## Open / in progress
 
-1. `M4/LemmaZ4.lean`: `lemmaZ_q c₁ c₂ c₃ (TargetSpecT) (22≤c₁) (21≤c₂) (21≤c₃) : ZSpecW twQ c₁ c₂ c₃`
-   and `lemmaZ_q_m3 : ZSpecW twQ 221 105 93`. It is written; the first compile is running. Check
-   the compile and fix errors.
-2. `M4/Main.lean`: `power_products_ge_6698 := m4_of_specs layoutSpec4 xSpec4 twinSpec4 twQSpec
-   lemmaZ_q_m3`. Trivial once item 1 compiles.
-3. TwinCountQ for W1 at A₀ = 10010 (coordinator's priority 2). W1's `TwinCount A₀ tw TB`
+1. TwinCountQ for W1 at A₀ = 10010 (coordinator's priority 2). W1's `TwinCount A₀ tw TB`
    cannot hold for `tw = twQ` as stated: `twQ` uses quads only when `Rest` has ≥ 45 twin pairs
    (`twinlessNB Rest + 91 ≤ |Rest|`). This is unavoidable in Z: if the quads outnumber the
    gadget pair-pairs, up to 45 leftover non-AB key pairs need twin pairs. TwinCount's hypotheses

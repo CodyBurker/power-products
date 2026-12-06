@@ -87,7 +87,9 @@ theorem lift_shapes (QL : List Quad) (K : Finset (ℤ × ℤ)) (hK : ∀ z ∈ K
   have e : (ish (sq y.1), ish (sq y.2.1), ish (sq y.2.2.1), ish (sq y.2.2.2)) = y := by
     rw [(hsq _ (m _ (by simp))).2, (hsq _ (m _ (by simp))).2, (hsq _ (m _ (by simp))).2,
       (hsq _ (m _ (by simp))).2]
-  exact e ▸ hy
+  show (ish (sq y.1), ish (sq y.2.1), ish (sq y.2.2.1), ish (sq y.2.2.2)) ∈ Qz
+  rw [e]
+  exact hy
 
 /-- Every odd non-block shape of `Rest` is the shape of a leftover of the shape pairing. -/
 theorem oddNB_in_QL (F' Rest : List Quad) (hF : ∀ q ∈ F', IsBlk q) (hR : ∀ q ∈ Rest, SqN q)
@@ -96,7 +98,8 @@ theorem oddNB_in_QL (F' Rest : List Quad) (hF : ∀ q ∈ F', IsBlk q) (hR : ∀
   intro z hz
   have hodd := mem_oddKeys.1 hz
   have hz12 : z ≠ (1, 2) := by
-    obtain ⟨q, hq, rfl⟩ := List.mem_map.1 (List.count_pos_iff.1 (by omega))
+    obtain ⟨q, hq, rfl⟩ := List.mem_map.1
+      (List.mem_toFinset.1 (Finset.mem_filter.1 (show z ∈ oddKeys _ from hz)).1)
     obtain ⟨hqR, hnb⟩ := List.mem_filter.1 hq
     intro h
     have hnb' : ¬ IsBlk q := by simpa [nonBlk] using hnb
@@ -114,11 +117,10 @@ theorem oddNB_in_QL (F' Rest : List Quad) (hF : ∀ q ∈ F', IsBlk q) (hR : ∀
         have hb : IsBlk q := by simpa [nonBlk] using (List.mem_filter.1 hq).2
         exact hz12 (hqz ▸ blk_ish hb))
     have e3 := hp.count_eq z
-    rw [List.map_append, List.count_append] at e3
-    rw [List.map_append, List.count_append]
+    simp only [List.map_append, List.count_append] at e3 ⊢
     omega
   have c2 := (hU.map ish).count_eq z
-  rw [List.map_append, List.count_append] at c2
+  simp only [List.map_append, List.count_append] at c2 c1
   have c3 : ((flatP QP).map ish).count z % 2 = 0 := count_pairs_even ish z QP hkey
   have : 0 < (QL.map ish).count z := by omega
   obtain ⟨q, hq, hqz⟩ := List.mem_map.1 (List.count_pos_iff.1 this)
@@ -318,7 +320,8 @@ theorem lemmaZ_q (c₁ c₂ c₃ : ℕ) (hTg : TargetSpecT c₁ c₂ c₃) (hc�
   have lP := hPperm.length_eq
   simp only [List.length_append, flatP_len] at lP
   obtain ⟨PPu, PPr, rfl, lPPu, lPPr⟩ := lz_splitAt PP (min Qz.length PP.length) (by omega)
-  obtain ⟨QQu, QQr, rfl, lQQu, lQQr⟩ := lz_splitAt QQ (min Qz.length PP.length) (by omega)
+  obtain ⟨QQu, QQr, rfl, lQQu, lQQr⟩ := lz_splitAt QQ PPu.length (by
+    simp only [List.length_append] at lPPu; omega)
   have mGP1 : ∀ p ∈ flatP PPr ++ PL, p ∈ GP1 := by
     intro p h
     refine hPperm.symm.subset ?_
@@ -336,10 +339,8 @@ theorem lemmaZ_q (c₁ c₂ c₃ : ℕ) (hTg : TargetSpecT c₁ c₂ c₃) (hc�
   simp only [List.length_append, flatQ_len] at hQLl
   have hkey : (flatP PPr ++ PL).length ≤ QP.length := by
     rw [lGP']
-    by_cases hc : Qz.length ≤ PP.length
-    · have e : min Qz.length (PPu ++ PPr).length = Qz.length := by
-        simp only [List.length_append] at hc ⊢; omega
-      simp only [List.length_append] at lPPu lP e
+    by_cases hc : Qz.length ≤ (PPu ++ PPr).length
+    · simp only [List.length_append] at lPPu lP hc
       omega
     · have hne : Qz ≠ [] := by
         intro h; rw [h] at hc; simp at hc
@@ -364,8 +365,7 @@ theorem lemmaZ_q (c₁ c₂ c₃ : ℕ) (hTg : TargetSpecT c₁ c₂ c₃) (hc�
   obtain ⟨gsQ, okQ, sumQ, permQ⟩ := cancel_quads PPu QQu (by omega)
     (fun p hp => by
       have hp' : p ∈ PPu ++ PPr := List.mem_append_left _ hp
-      have k := hPkey p hp'
-      simp only at k
+      have k : p.1.1.1.typ = p.2.1.1.typ := hPkey p hp'
       obtain ⟨a1, a2, a3⟩ := tGP p.1 (mPP p hp').1
       obtain ⟨b1, b2, b3⟩ := tGP p.2 (mPP p hp').2
       exact ⟨a1, a2, b1, b2, a3.symm, k.symm, (b3.symm.trans k.symm)⟩)
@@ -431,8 +431,8 @@ theorem lemmaZ_q (c₁ c₂ c₃ : ℕ) (hTg : TargetSpecT c₁ c₂ c₃) (hc�
     have e : (((Gl ++ [s2]).zip FX).map (fun p => dX p false)).sum + dX (s1, bx) f4 =
         ((Gl.map (fun g => (g.1.typ, false))).map (fun y => defX y.1 y.2)).sum +
           defX typStar false + defX typStar f4 := by
-      rw [sum_dX_zip _ _ (by simp; omega) (fun q h => (pFill q (by simp [h])).2.1),
-        dX_blk (s1, bx) (pFill bx (by simp)).2.1 f4]
+      rw [M3I.sum_dX_zip _ _ (by simp; omega) (fun q h => (pFill q (by simp [h])).2.1),
+        M3I.dX_blk (s1, bx) (pFill bx (by simp)).2.1 f4]
       simp [List.map_map, st1, st2, Function.comp_def]
     obtain ⟨b0, b1', b2', b3'⟩ := hTg (Gl.map (fun g => (g.1.typ, false))) false f4
       (by simpa [List.map_map, Function.comp_def] using ndGl)
@@ -526,7 +526,7 @@ theorem lemmaZ_q (c₁ c₂ c₃ : ℕ) (hTg : TargetSpecT c₁ c₂ c₃) (hc�
     have q2 := smS_perm hPU
     have q3 := congrArg smS hO
     have q4 := congrArg smS hO'
-    have q5 := gmS_perm hPperm
+    have q5 := gmS_perm (flatP_perm hPperm)
     simp only [pmS_cons, pmS_nil, gmS_append, gmS_cons, gmS_nil, smS_append, smS_cons,
       flatP_append, add_zero] at eG q1 q2 q3 q4 q5 ⊢
     rw [eG]
