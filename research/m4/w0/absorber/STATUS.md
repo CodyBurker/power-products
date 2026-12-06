@@ -34,17 +34,15 @@ Top priority: the pool-form ladder lemma (LadPick from a pool `P` of gap-1 pairs
   `pool_ladder_A9` for the pool of gap-1 square pair starts). Pieces: `good_mem_expList`,
   `run_in_window`, `run_nb`, `nb_classify` (gap-1 NbPair ⇒ gap-1 square pair or leftover `(y,1)`),
   `density_of_runs` (the leftover is below every gap-1 square; a lower 3-run exists).
+  `del_sparse` (SWBlock, A ≥ 1280 ⇒ Del sparse) and **`erun_sw`** (same conclusion from
+  `GSet (expList …)`, `A ≤ B`, `SWBlock r A Del Add Atop`, `A ≥ 1280`). (Erun) is CLOSED.
 
 ## OPEN (for the lead / next agent)
-- `del_sparse`: SWBlock ⇒ Del sparse (Del = k·{1,2,3,6} or k·{4,5,8,10}, k = swapK > A/10).
-- Deriving the pool hypotheses from the layout (density bridges):
-  (Erun) `∀ X ∈ [⌊(A+1)/2⌋+254, A]`, a gap-1 pair start of `P` in `(X−127, X]` — table part PROVEN
-  (`FLD.two_runs`), bridge good x ⇒ x ∈ expList and Del sparsity OPEN;
-  (Etop) 26-start hole-free seed stretch above A and `5+m` uppers in `[A+2, A+122]`: needs
+- (Etop) (layout agent) 26-start hole-free seed stretch above A and `5+m` uppers in `[A+2, A+122]`: needs
   `(A, A+122+52+…] \ {Atop}` ⊂ E with the gap-1 NbPair parity (top run).  The LadPick statement
   with only `GSet` is FALSE (counterexample in notes.md §6).
 - Seed placement for the exact 412 / 210 rooms: seed + uppers need ≈ 122 + 52 integers of hole-free
   top run above A (notes.md §6 room discussion).
 
 ## Next step
-Density bridges (Erun) / (Etop) in Lean, or hand `pool_ladder_A` to the lead for LadPick.
+Lead: compose `erun_sw` (hD) + (Etop) + `pool_ladder_A9`/`pool_ladder_A` into LadPick.

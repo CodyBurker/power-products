@@ -139,6 +139,16 @@ Hypotheses still to derive from the layout: (Erun) density of P-starts in (A/2, 
 for X ≥ ⌊(A+1)/2⌋ + 254; (Etop) a hole-free 22/26-start seed stretch above A and 5 + m upper starts
 in [A+2, A+42] (A+122) — see §6 for the room discussion.
 
+## 8. (Erun) PROVEN (`lean/ERun.lean`, 2026-12-06)
+
+`ER.erun_sw`: GSet on `E = expList A N j Del Add`, `A ≤ B`, `SWBlock`, `A ≥ 1280` ⇒ every
+`(X − 127, X]`, `⌊(A+1)/2⌋ + 254 ≤ X ≤ A`, holds a pair start of a gap-1 square of SQ.  Route:
+good x ∈ (A/2, A] has cellMax ≥ 2x > A, so x ∈ class runs (`good_mem_expList`); Del cells are
+≥ swapK ≥ 129 apart, so one of the two disjoint 3-runs per window (`FLD.two_runs`) survives;
+a 3-run gives a gap-1 NbPair (`run_nb`, index parity); a gap-1 NbPair is a gap-1 square pair or
+the gap-1 leftover (`nb_classify`), and the leftover lies below every gap-1 square (GPInv clause
+6) while the window 127 lower also holds a gap-1 NbPair (hence the 2δ = 254 margin).
+
 ## 5. Log
 * 2026-12-06: natural-multiset adversary (§1); FL stage lemma proven; FL2 worst-case thresholds;
   real-data sweep started.

@@ -200,7 +200,37 @@ theorem erun {N j : ℕ} {Del Add : List ℕ}
       ∃ y, (∃ s ∈ SQ, qgap s = 1 ∧ (s.1 = y ∨ s.2.2.1 = y)) ∧ y ≤ X ∧ X < y + 127 :=
   density_of_runs G hAB (fun _ hz hzA => run_in_window hDel hz hzA)
 
+/-! ## (2) `Del` is sparse -/
+
+theorem tau_t4 : V4.val tauA.t4 = 6 ∧ V4.val tauB.t4 = 10 := by decide +kernel
+
+/-- The deleted cells of the swap gadget are `≥ 128` apart once `A ≥ 1280`. -/
+theorem del_sparse {r A : ℕ} {Del Add : List ℕ} {Atop : ℕ} (h : SWBlock r A Del Add Atop)
+    (hA : 1280 ≤ A) : ∀ a ∈ Del, ∀ b ∈ Del, a < b → a + 128 ≤ b := by
+  obtain ⟨-, h⟩ := h
+  rcases h with ⟨rfl, -⟩ | ⟨τ', -, -, -, -, -, -, -, -, hk, -, -, hD⟩
+  · simp
+  · obtain ⟨t6, t10⟩ := tau_t4
+    rcases hD with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · rw [t6] at hk
+      intro a ha b hb hab
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at ha hb
+      rcases ha with rfl | rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl | rfl <;> omega
+    · rw [t10] at hk
+      intro a ha b hb hab
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at ha hb
+      rcases ha with rfl | rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl | rfl <;> omega
+
+/-- **(Erun) from the layout's swap structure** (`A ≥ 1280`). -/
+theorem erun_sw {N j r : ℕ} {Del Add : List ℕ}
+    (G : GSet (expList A N j Del Add) L A hi Atop kh B SQ LP) (hAB : A ≤ B)
+    (hsw : SWBlock r A Del Add Atop) (hA : 1280 ≤ A) :
+    ∀ X, (A + 1) / 2 + 254 ≤ X → X ≤ A →
+      ∃ y, (∃ s ∈ SQ, qgap s = 1 ∧ (s.1 = y ∨ s.2.2.1 = y)) ∧ y ≤ X ∧ X < y + 127 :=
+  erun G hAB (del_sparse hsw hA)
+
 end ER
 end PowerProducts
 
 #print axioms PowerProducts.ER.erun
+#print axioms PowerProducts.ER.erun_sw
