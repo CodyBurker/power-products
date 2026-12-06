@@ -1,0 +1,64 @@
+# L2 log: residue classes of the binary design
+
+Branch `exp/binary-residues`, directory `research/binary_residues/`.
+Labels: CONJ, TESTED (range), PAPER, LEAN (file, theorem, axioms).
+Check: `cd /home/user/power-products && lake env lean <ABS>/research/binary_residues/Residues.lean`.
+
+## 2026-12-06 20:35 UTC — analysis of the four classes (PAPER)
+
+N = 2n, column k (odd) = {k·2^i ≤ N}, B₀ = cells of the columns with ≥ 3 cells = {x : 4·odd(x) ≤ N},
+|B₀| = n + δ, δ = 0, −1, +1, 0 for n ≡ 0, 1, 2, 3 (mod 4) (E1's R1; LEAN on `exp/paper`,
+`BaseCount.lean`, `card_B0_mod4`).
+
+* **What is forced.** Under (Z) a column with ≤ 2 cells carries no base, so the bases lie in B₀.
+  Lowering the base count is free (column 1 is exempt from (Z): any of its cells may become an
+  exponent). Raising it needs a base y outside B₀: odd(y) = k > N/4, column k has ≤ 2 cells and
+  cannot satisfy (Z) alone, so k must be multiplicatively dependent on the odd parts of other
+  bases. Hence no base set makes the four classes uniform inside the scheme:
+  n ≡ 0, 3: B₀; n ≡ 2: B₀ \ {1}; n ≡ 1: B₀ ∪ {one outside base}.
+* **Alternatives examined for n ≡ 1** (PAPER):
+  - two cells {k, 2k} of a short column: f(k) = −f(2k) means the same exponent twice. Dead.
+  - {k, 2k, 3k}, k odd in (N/4, N/3]: +3 bases, a 3-adic ghost into column 3 remains. Worse.
+  - E1's 3j: +1 base, two ghost columns (3 and j), 7 special exponents e, e+2, …, e+18, a
+    defect to absorb.
+  - 3^m (m = ⌊log₃N⌋): one ghost column, but the multiplier m depends on N. Ugly.
+  - exact triples up to powers of 2, e.g. (8k)^{2e}(27k)^{e} = (12k)^{3e}: +1 base, two columns
+    lose a cell.
+  - **square pair (a²)^e = a^{2e}**: a odd, N/4 < a² ≤ N; +1 base a², partner = cell 0 of column
+    a; exponents e (odd, N/4 < e ≤ N/2) and 2e. Exact identity: defect 0, no flip, no ghost
+    sums, one column one cell shorter. 2 bases + 2 exponents is the minimum possible (a single
+    pair cannot balance). **Chosen.**
+* **Best instance**: a = 3b, e = 3b², b odd, 3N/4 < 9b² ≤ N. Then {9b² | 3b², 6b²} is E1's T1
+  triple {3a' | a', 2a'} at a' = 3b². Its top becomes the extra base and its other two members
+  are the gadget's exponents: T1 stays homogeneous, no hole in the exponent set; the only change
+  of demand is that column 3b has one cell fewer. b exists for N ≥ 2003.
+
+Reported to main; adopted (interface v2 of `research/binary_final/Obligations.lean`:
+`isBase … || (n % 4 == 1 && x == j * j)`, `colStart = 1` on column j, exponents `[e, 2e]`,
+`ghost : j ∈ colKeys n ∧ 2n < 4(j·j) ∧ j·j ≤ 2n`).
+
+## 2026-12-06 21:10 UTC — Lean: gadget and choice function (LEAN)
+
+`Residues.lean` (axioms of every theorem below: propext, Classical.choice, Quot.sound; `sqItem_valid`
+propext only):
+* `oddPart_of_odd`, `oddPart_even`, `oddPart_two_mul`, `oddPart_mul_two_pow`, `exists_oddPart_mul`,
+  `oddPart_le`.
+* `mul_pow_le_iff`: 0 < k ≤ 2n → (k·2^i ≤ 2n ↔ i < colLen n k).
+* `isExp n x` (x odd ∧ n < 2x, or x ≡ 2 mod 4 ∧ n < x) and `base_iff_not_isExp`:
+  1 ≤ x ≤ 2n → (4·oddPart x ≤ 2n ↔ isExp n x = false).
+* `sq_gadget`: prodPow [(j*j, e)] = prodPow [(j, 2*e)]; `sqItem j e := ⟨[(j*j, e)], [(j, 2*e)], 0, 0⟩`,
+  `sqItem_valid`, `sqItem_size` (= 0), `sqItem_valid'` (cell written `j * 2^0`).
+* `bOf n` = largest odd b with 9b² ≤ 2n (via `Nat.sqrt (2n/9)`), `jOf n = 3·bOf n`,
+  `eOf n = 3·(bOf n)²`. `#eval`: bOf 4096 = 29, jOf = 87, eOf = 2523.
+* `bOf_spec` (n ≥ 4096): b odd, b ≥ 29, 9b² ≤ 2n, 3·(2n) < 4·9b².
+* `gadget_spec` (n ≥ 4096): jOf n ∈ colKeys n, odd; j² ≤ 2n < 4j²; e odd, 2n < 4e, 3e ≤ 2n;
+  j² = 3e; 2n < 4·oddPart(j²).
+* `ghost_field`: the v2 `LayoutOK.ghost` conjunction for `L.j = jOf n`.
+* `gadget_exps`: isExp n e, isExp n (2e), isExp n (j²), all three distinct, 1 ≤ e, 2e ≤ 2n.
+* `colLen_jOf`: 7 ≤ colLen n (jOf n).
+
+Dropped by instruction of main (owned elsewhere): O1_baseEnum and `length_expList` (X,
+`exp/binary-cover`), base count (P, `exp/paper` `card_B0_mod4`).
+
+Dead ends: `decide` cannot evaluate `Nat.sqrt` in the kernel (`bOf 4096 = 29` by `decide` fails);
+use `#eval`, or `Nat.eq_sqrt` if a kernel proof of a specific value is ever needed.
