@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from cube_pack import emit, construct_parts, cube_params  # noqa: E402
 from stored_lean import cert as stored_cert  # noqa: E402
+import w0_square  # noqa: E402  (W0 -> square-design certificates)
 from verify import check as verify_solution  # noqa: E402
 
 
@@ -29,9 +30,19 @@ def construct_emit(n: int, out_dir: Path, timeout: float) -> bool:
     out = out_dir / f"N{n:05d}.lean"
     if out.exists() and out.stat().st_size > 0:
         return True
-    # Prefer an already-stored, exactly verified solution when one exists: the full-list
-    # certificate is checked by the kernel just like the packed one, and this avoids re-solving
-    # hard instances (e.g. n = 1800) from scratch.
+    # Preferred: W0 output as a square-design certificate.  Lean checks the core product, every
+    # gadget's tile relation, the total defect over primes 2,3,5,7 and the permutation — no
+    # enormous full-product arithmetic, so it stays ~10-20 s per certificate even at n = 5397.
+    try:
+        L, R, cL, cR, gadgets = w0_square.build(n)
+        ok, reason = verify_solution(n, L, R, 0)
+        if not ok:
+            raise RuntimeError(reason)
+        out.write_text(w0_square.lean(n, cL, cR, gadgets))
+        return True
+    except Exception:
+        pass
+    # Otherwise: an already-stored, exactly verified solution (full-list certificate).
     stored = ROOT / "data" / "cube_solutions" / f"n{n:05d}.json.gz"
     if stored.exists():
         d = json.load(gzip.open(stored))
