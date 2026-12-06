@@ -486,4 +486,86 @@ theorem A_ge_of_count {n r A : ℕ} (hr : r = n % 4) (hn : 8462 ≤ n)
   obtain ⟨c0, c1, c2, c3⟩ := core_vals
   interval_cases r <;> omega
 
+/-! ## F5: `hi ≤ 1.07346 A + 342` from L3 with the 50 vectors `S_L3` of `research/m3_proof.md` -/
+
+theorem roughCount_div_le (A m : ℕ) (hm : 0 < m) :
+    (roughCount (A / m) : ℚ) ≤ 8 * (A : ℚ) / (35 * m) + 53 / 35 := by
+  have h1 := (roughCount_bound (A / m)).2.1
+  have h1' : 35 * (roughCount (A / m) : ℚ) ≤ 8 * ((A / m : ℕ) : ℚ) + 53 := by exact_mod_cast h1
+  have h2 : ((A / m : ℕ) : ℚ) ≤ (A : ℚ) / m := Nat.cast_div_le
+  have : 8 * (A : ℚ) / (35 * m) = 8 / 35 * ((A : ℚ) / m) := by field_simp
+  rw [this]; linarith
+
+theorem cast_tsub_ge (a b : ℕ) : (a : ℚ) - b ≤ ((a - b : ℕ) : ℚ) := by
+  rcases le_total b a with h | h
+  · rw [Nat.cast_sub h]
+  · rw [Nat.sub_eq_zero_of_le h]; simp only [Nat.cast_zero, sub_nonpos]; exact_mod_cast h
+
+theorem sum_lin_L3 (L : List (ℕ × ℕ)) (hL : ∀ p ∈ L, 0 < p.1 ∧ 0 < p.2) (A : ℕ) :
+    8 * (A : ℚ) / 35 * (L.map (fun p => (1 : ℚ) / p.1 - 1 / p.2)).sum - 114 / 35 * L.length ≤
+      (((L.map (fun p => roughCount (A / p.1) - roughCount (A / p.2))).sum : ℕ) : ℚ) := by
+  induction L with
+  | nil => simp
+  | cons p L ih =>
+    simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.cast_add, Nat.cast_one]
+    have hp := hL p (by simp)
+    have ih' := ih (fun q hq => hL q (by simp [hq]))
+    have a1 := roughCount_div_ge A p.1 hp.1
+    have a2 := roughCount_div_le A p.2 hp.2
+    have a3 := cast_tsub_ge (roughCount (A / p.1)) (roughCount (A / p.2))
+    have e1 : 8 * (A : ℚ) / (35 * p.1) = 8 * (A : ℚ) / 35 * (1 / p.1) := by
+      have : (0 : ℚ) < p.1 := by exact_mod_cast hp.1
+      field_simp
+    have e2 : 8 * (A : ℚ) / (35 * p.2) = 8 * (A : ℚ) / 35 * (1 / p.2) := by
+      have : (0 : ℚ) < p.2 := by exact_mod_cast hp.2
+      field_simp
+    rw [e1] at a1; rw [e2] at a2
+    nlinarith
+
+/-- `S_L3`: smooth `s ≤ 400` with `1/s − 1/m_s > 1425/1600000` (`threshold_final.py`). -/
+def sL3 : List V4 := [(0, 0, 0, 0), (1, 0, 0, 0), (0, 1, 0, 0), (2, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1),
+  (3, 0, 0, 0), (0, 2, 0, 0), (2, 1, 0, 0), (1, 0, 0, 1), (0, 1, 1, 0), (4, 0, 0, 0), (0, 1, 0, 1),
+  (3, 1, 0, 0), (0, 0, 2, 0), (0, 3, 0, 0), (2, 0, 0, 1), (1, 1, 1, 0), (0, 0, 1, 1), (2, 2, 0, 0),
+  (3, 0, 1, 0), (0, 2, 1, 0), (4, 1, 0, 0), (0, 0, 0, 2), (1, 0, 2, 0), (1, 3, 0, 0), (3, 0, 0, 1),
+  (0, 2, 0, 1), (6, 0, 0, 0), (0, 1, 2, 0), (4, 0, 1, 0), (0, 4, 0, 0), (2, 1, 0, 1), (1, 0, 0, 2),
+  (2, 0, 2, 0), (0, 1, 1, 1), (4, 0, 0, 1), (3, 1, 1, 0), (0, 0, 3, 0), (1, 2, 0, 1), (7, 0, 0, 0),
+  (0, 3, 1, 0), (2, 0, 1, 1), (0, 1, 0, 2), (5, 0, 1, 0), (1, 4, 0, 0), (3, 0, 2, 0), (0, 5, 0, 0),
+  (0, 0, 1, 2), (1, 0, 3, 0)]
+
+/-- `(s, m_s)` for `s ∈ S_L3`. -/
+def sL3vals : List (ℕ × ℕ) := [(1, 6), (2, 6), (3, 6), (4, 10), (5, 10), (7, 18), (8, 10), (9, 18),
+  (12, 20), (14, 18), (15, 20), (16, 20), (21, 32), (24, 32), (25, 42), (27, 60), (28, 32), (30, 42),
+  (35, 42), (36, 60), (40, 70), (45, 60), (48, 72), (49, 108), (50, 70), (54, 72), (56, 70),
+  (63, 108), (64, 72), (75, 96), (80, 96), (81, 175), (84, 108), (98, 144), (100, 150), (105, 175),
+  (112, 144), (120, 150), (125, 150), (126, 144), (128, 210), (135, 175), (140, 210), (147, 216),
+  (160, 189), (162, 216), (200, 252), (243, 392), (245, 350), (250, 350)]
+
+theorem sL3_facts : sL3.map (fun s => (V4.val s, V4.val (tileOf s).t4)) = sL3vals ∧ sL3.Nodup ∧
+    (∀ p ∈ sL3vals, 0 < p.1 ∧ 0 < p.2) := by
+  decide +kernel
+
+theorem sL3_sum : (sL3vals.map (fun p => (1 : ℚ) / p.1 - 1 / p.2)).sum = 386133229 / 190512000 := by
+  norm_num [sL3vals]
+
+/-- **F5.** `hi = 8 gcount + 4 coreT ≤ 1.07346 A + 342` for every `A`. -/
+theorem hi_upper (r A : ℕ) : 100000 * (8 * gcount r A + 4 * coreT r) ≤ 107346 * A + 34200000 := by
+  obtain ⟨hv, hnd, hpos⟩ := sL3_facts
+  have h := gcount_upper r A sL3 hnd
+  have e : (sL3.map (fun s => roughCount (A / V4.val s) - roughCount (A / V4.val (tileOf s).t4))) =
+      sL3vals.map (fun p => roughCount (A / p.1) - roughCount (A / p.2)) := by
+    rw [← hv, List.map_map]; rfl
+  rw [e] at h
+  have hlin := sum_lin_L3 sL3vals hpos A
+  rw [sL3_sum] at hlin
+  have hlen : sL3vals.length = 50 := rfl
+  rw [hlen] at hlin
+  have ht := coreT_le r
+  have h' : (4 * gcount r A : ℚ) + ((sL3vals.map
+      (fun p => roughCount (A / p.1) - roughCount (A / p.2))).sum : ℕ) ≤ A := by exact_mod_cast h
+  have ht' : (coreT r : ℚ) ≤ 4 := by exact_mod_cast ht.2
+  have : (100000 * (8 * gcount r A + 4 * coreT r) : ℚ) ≤ 107346 * A + 34200000 := by
+    have hA : (0 : ℚ) ≤ A := by positivity
+    linarith
+  exact_mod_cast this
+
 end PowerProducts

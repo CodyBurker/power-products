@@ -42,10 +42,8 @@ theorem card_filter_Ico_eq_cnt (P : ℕ → Prop) [DecidablePred P] (t : ℕ) :
     rw [show t + (L + 1) = (t + L).succ by omega, Nat.Ico_succ_right_eq_insert_Ico (by omega),
       Finset.filter_insert, cnt, ← card_filter_Ico_eq_cnt P t L]
     by_cases h : P (t + L)
-    · rw [ite_cond_eq_true _ _ (eq_true h), Finset.card_insert_of_notMem (by simp)]
-      simp [h]
-    · rw [ite_cond_eq_false _ _ (eq_false h)]
-      simp [h]
+    · simp [h, Finset.card_insert_of_notMem]
+    · simp [h]
 
 theorem cnt_add (p : ℕ → Bool) (t L₁ : ℕ) :
     ∀ L₂, cnt p t (L₁ + L₂) = cnt p t L₁ + cnt p (t + L₁) L₂
@@ -478,6 +476,12 @@ theorem twinless_D_exact (g : ℕ) (h1 : 1 ≤ g) (h10 : g ≤ 10) (lo hi : ℕ)
     exact PD_iff_mask g x h1 h10
   rwa [he] at h
 
+/-- Example (the exact bound is cheap to evaluate): at `A₀ = 16122` the span is `s = 13536`, and
+for `g = 6` no `146` hulls fit: `K_6(13536) ≤ 145` (the lag form only gives `≤ 148`). -/
+example : 13536 < 146 * (2 * 6 + 2) +
+    excAux (fun x => (maskD 6).testBit (x % 210)) (6 + 1) 146 13536 0 0 := by
+  decide +kernel
+
 /-! ## Node C: odd-key subadditivity (Lemma 8) -/
 
 section OddKeys
@@ -552,5 +556,16 @@ theorem length_eq_card_oddKeys (f : α → β) (l : List α) (P : List (α × α
   rw [this, List.toFinset_card_of_nodup hnd, List.length_map]
 
 end OddKeys
+
+#print axioms lag_twinless_bound
+#print axioms lag_twinless_bound_int
+#print axioms exact_twinless_bound
+#print axioms lagWindow_D
+#print axioms table_D
+#print axioms twinless_D_lag
+#print axioms twinless_D_lag_int
+#print axioms twinless_D_exact
+#print axioms card_oddKeys_flatten_le
+#print axioms length_eq_card_oddKeys
 
 end PowerProducts
