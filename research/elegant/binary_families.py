@@ -128,6 +128,38 @@ def construct(n, seed=0, release=6, timeout=30.0):
         if not placed:
             raise Fail("double 5-gadget window")
     left5 = fives[2*J2:]
+    # double 7-gadgets: minus {x,x+2,x+8,x+10} plus {y,y+4,v};  minus {x+4,x+6,x+12,x+14}
+    # plus {y+2,y+6,v+12}; v = 16m+2 = 4x+16-2y.  x_j = x0+16j, m_j = m0+j, y_j = y0+24j.
+    J7 = len(sevens) // 2
+    if J7 > 0:
+        oddsO = sorted(x for x in avail - held if x % 2 and 2*x > N)
+        done7 = False
+        for x0 in oddsO[:200]:
+            for m0 in range(N // 32, N // 16 + 1):
+                y0 = (4*x0 + 16 - (16*m0 + 2))
+                if y0 % 2:
+                    continue
+                y0 //= 2
+                ok = True
+                usedq = set()
+                for j in range(J7):
+                    x = x0 + 16*j; m = m0 + j; y = y0 + 24*j; v = 16*m + 2
+                    els = [x + d for d in range(0, 16, 2)] + [y, y+2, y+4, y+6, v, v+12]
+                    if any(e not in avail or e in held or e in usedq or e > N or 2*e <= N for e in els):
+                        ok = False
+                        break
+                    usedq.update(els)
+                if ok:
+                    for j in range(J7):
+                        x = x0 + 16*j; m = m0 + j; y = y0 + 24*j; v = 16*m + 2
+                        add(sevens[2*j], [y, y+4, v], [x, x+2, x+8, x+10])
+                        add(sevens[2*j+1], [y+2, y+6, v+12], [x+4, x+6, x+12, x+14])
+                    done7 = True
+                    break
+            if done7:
+                break
+        if done7:
+            sevens = sevens[2*J7:]
     # 6-groups: 4 consecutive available odds (from the bottom of what is left) + pair (w, w+4)
     for k in sixes:
         oo = sorted(x for x in avail - held if x % 2 and 2*x > N)
@@ -206,10 +238,11 @@ def construct(n, seed=0, release=6, timeout=30.0):
     total = sum(repair_units.values()) + c1 + (1 if extra else 0)
     assert total == len(W) == len(avail), (total, len(W), len(avail))
     # randomized repair (fast path; n = 1 mod 4 special units go to CP-SAT)
-    if not extra:
+    if True:
         pre = {u: sum(groups.get(u, ([], []))[0]) - sum(groups.get(u, ([], []))[1])
                for u in repair_units}
-        res = random_repair(W, dict(repair_units), pre, rng)
+        res = random_repair(W, dict(repair_units), pre, rng,
+                            special=[u for u in special if u in repair_units] if extra else None)
         if res is not None:
             for u, (p, mm) in res.items():
                 add(u, p, mm)
@@ -256,14 +289,23 @@ def construct(n, seed=0, release=6, timeout=30.0):
     return f, extra, len(W)
 
 
-def random_repair(W, size, pre, rng, rounds=300, tries=3000):
+def random_repair(W, size, pre, rng, rounds=300, tries=3000, special=None):
     """assign zero-sum signed groups of the given sizes (sum + pre = 0) from W; the rest is free.
     Units with small size and the most constrained first; random choices, restarts."""
     order = sorted(size, key=lambda u: (size[u] != 3, -size[u]))
+    pre0 = pre
     for _ in range(rounds):
         rem = set(W)
         out = {}
         ok = True
+        pre = dict(pre0)
+        if special:
+            ey = rng.choice(sorted(rem))
+            sg = rng.choice((1, -1))
+            rem.discard(ey)
+            out['y'] = ([ey], []) if sg > 0 else ([], [ey])
+            for u in special:
+                pre[u] += sg * ey
         for u in order:
             sz = size[u]
             found = None
@@ -271,7 +313,7 @@ def random_repair(W, size, pre, rng, rounds=300, tries=3000):
             for _t in range(tries):
                 if sz > len(rem):
                     break
-                if sz == 3:
+                if sz == 3 and pre[u] == 0:
                     a = rng.choice(lst[:max(3, len(lst) // 2)])
                     b = rng.choice(lst)
                     c = a + b
