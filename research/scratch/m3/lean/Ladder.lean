@@ -1,6 +1,8 @@
 import PowerProducts.LayoutLow
 import PowerProducts.Twinless
 import PowerProducts.Holes
+import PowerProducts.AbsorbAll
+import PowerProducts.M3Interfaces
 
 /-!
 # Node N: the designed ladder (`research/m3_proof.md` §2.2, Lemmas 4–5; audit R7, R11)
@@ -213,92 +215,119 @@ theorem nest_state {c S j : ℕ} (h : StateOK c S) (hQ : c + 2 * j ≤ S + 1) (h
   obtain ⟨L, hL⟩ := h (b + 2 * j)
   exact ⟨_, nest_step hL hQ hc⟩
 
-/-- The least rung that reaches `NEED`: some `1 ≤ j ≤ jm` with
-`S + (j−1)(c + 2(j−1)) < NEED ≤ S + j (c + 2j)`. -/
-theorem least_rung (c S jm NEED : ℕ) (hlt : S < NEED) (hbig : NEED ≤ S + jm * (c + 2 * jm)) :
-    ∃ j, 1 ≤ j ∧ j ≤ jm ∧ S + (j - 1) * (c + 2 * (j - 1)) < NEED ∧
-      NEED ≤ S + j * (c + 2 * j) := by
-  have hex : ∃ j, NEED ≤ S + j * (c + 2 * j) := ⟨jm, hbig⟩
+/-- The least rung that reaches the target `T`: some `1 ≤ j ≤ jm` with
+`S + (j−1)(c + 2(j−1)) < T ≤ S + j (c + 2j)`. -/
+theorem least_rung (c S jm T : ℕ) (hlt : S < T) (hbig : T ≤ S + jm * (c + 2 * jm)) :
+    ∃ j, 1 ≤ j ∧ j ≤ jm ∧ S + (j - 1) * (c + 2 * (j - 1)) < T ∧
+      T ≤ S + j * (c + 2 * j) := by
+  have hex : ∃ j, T ≤ S + j * (c + 2 * j) := ⟨jm, hbig⟩
   classical
-  refine ⟨Nat.find hex, ?_, Nat.find_min' hex hbig, ?_, Nat.find_spec hex⟩
-  · by_contra h0
+  have hpos : 0 < Nat.find hex := by
+    by_contra h0
     have h := Nat.find_spec hex
     rw [show Nat.find hex = 0 by omega] at h
     omega
-  · have hpos : 0 < Nat.find hex := by
-      by_contra h0
-      have h := Nat.find_spec hex
-      rw [show Nat.find hex = 0 by omega] at h
-      omega
-    have := Nat.find_min hex (show Nat.find hex - 1 < Nat.find hex by omega)
-    omega
+  refine ⟨Nat.find hex, hpos, Nat.find_min' hex hbig, ?_, Nat.find_spec hex⟩
+  have := Nat.find_min hex (show Nat.find hex - 1 < Nat.find hex by omega)
+  omega
 
 theorem Dbar_ge (x : ℕ) : 476 ≤ Dbar x := by unfold Dbar; omega
 
-/-- The states after the first max rung. -/
-def Inv (c S : ℕ) : Prop := c % 4 = 0 ∧ 476 ≤ c ∧ 12179 + 119 * (c - 476) ≤ S
-
-/-- **Lemma 5 from a state with the invariant.** -/
+/-- **Lemma 5 from a state after the first max rung.** Invariant: `c ≡ 0 (mod 4)`, `476 ≤ c`,
+`12179 + 119 (c − 476) ≤ S ≤ NEED` and `12179 + 119 (c − 476) < NEED`. Target: e1 sum `S' ≥ NEED + 1`
+(so the `Q`'s alone sum to `≥ NEED`). -/
 theorem ladder_from_state (NEED : ℕ) :
-    ∀ (k c S : ℕ), NEED - S = k → StateOK c S → Inv c S → S < NEED →
-      ∃ D S', StateOK D S' ∧ NEED ≤ S' ∧ D ≤ Dbar NEED ∧ 480 ≤ D := by
+    ∀ (k c S : ℕ), NEED + 1 - S = k → StateOK c S → c % 4 = 0 → 476 ≤ c →
+      12179 + 119 * (c - 476) ≤ S → 12179 + 119 * (c - 476) < NEED → S ≤ NEED →
+      ∃ D S', StateOK D S' ∧ NEED + 1 ≤ S' ∧ D ≤ Dbar NEED ∧ 480 ≤ D := by
   intro k
   induction k using Nat.strong_induction_on with
   | _ k ih =>
-  intro c S hk hst hinv hlt
-  obtain ⟨h4, hc, hS⟩ := hinv
-  set jm := (S + 1 - c) / 2 with hjm
+  intro c S hk hst h4 hc hS hSN hle
+  obtain ⟨u, hu⟩ : ∃ u, c = 476 + 4 * u := ⟨(c - 476) / 4, by omega⟩
+  have h119 : 119 * (c - 476) = 476 * u := by omega
+  rw [h119] at hS hSN
+  obtain ⟨jm, hjm⟩ : ∃ jm, jm = (S + 1 - c) / 2 := ⟨_, rfl⟩
   have hjm1 : 1 ≤ jm := by omega
   have hjmQ : c + 2 * jm ≤ S + 1 := by omega
-  by_cases hbig : NEED ≤ S + jm * (c + 2 * jm)
-  · obtain ⟨j, hj1, hjj, hprev, hreach⟩ := least_rung c S jm NEED hlt hbig
+  by_cases hbig : NEED + 1 ≤ S + jm * (c + 2 * jm)
+  · obtain ⟨j, hj1, hjj, hprev, hreach⟩ := least_rung c S jm (NEED + 1) (by omega) hbig
     refine ⟨c + 4 * j, S + j * (c + 2 * j), nest_state hst (by omega) (by omega), hreach, ?_,
       by omega⟩
     -- c + 4 j ≤ 476 + 4 ⌈(NEED − 12179)/476⌉
-    have hm : 476 * (j - 1) ≤ (j - 1) * (c + 2 * (j - 1)) := by
-      rw [mul_comm]; exact Nat.mul_le_mul_left (j - 1) (show 476 ≤ c + 2 * (j - 1) by omega)
-    obtain ⟨u, hu⟩ : ∃ u, c = 476 + 4 * u := ⟨(c - 476) / 4, by omega⟩
+    have hnum : 12179 + 476 * (u + j - 1) + 1 ≤ NEED := by
+      rcases Nat.lt_or_ge j 2 with hj | hj
+      · rw [show u + j - 1 = u by omega]; omega
+      · have hm : 476 * (j - 1) + 1 ≤ (j - 1) * (c + 2 * (j - 1)) := by
+          have h1 : (j - 1) * (c + 2 * (j - 1)) = (j - 1) * c + (j - 1) * (2 * (j - 1)) := by ring
+          have h2 : 476 * (j - 1) ≤ (j - 1) * c := by
+            rw [mul_comm]; exact Nat.mul_le_mul_left (j - 1) hc
+          have h3 : 1 ≤ (j - 1) * (2 * (j - 1)) := Nat.one_le_iff_ne_zero.2
+            (Nat.mul_ne_zero (by omega) (by omega))
+          omega
+        have : 476 * (u + j - 1) = 476 * u + 476 * (j - 1) := by
+          rw [show u + j - 1 = u + (j - 1) by omega]; ring
+        omega
     have hdiv : u + j ≤ (NEED - 12179 + 475) / 476 := by
       rw [Nat.le_div_iff_mul_le (by norm_num)]
-      subst hu
-      have : 119 * (476 + 4 * u - 476) = 476 * u := by omega
+      have : 476 * (u + j - 1) + 476 = (u + j) * 476 := by
+        rw [show u + j = (u + j - 1) + 1 by omega]; ring_nf; omega
       omega
     unfold Dbar
     omega
   · push Not at hbig
-    have hm : 476 * jm ≤ jm * (c + 2 * jm) := by
-      rw [mul_comm]; exact Nat.mul_le_mul_left jm (show 476 ≤ c + 2 * jm by omega)
-    have hpos : 0 < jm * (c + 2 * jm) := Nat.mul_pos (by omega) (by omega)
-    have hlt' : NEED - (S + jm * (c + 2 * jm)) < k := by omega
+    have hm : 476 * jm < jm * (c + 2 * jm) := by
+      rw [mul_comm]; exact Nat.mul_lt_mul_of_pos_left (show 476 < c + 2 * jm by omega) (by omega)
+    have hlt' : NEED + 1 - (S + jm * (c + 2 * jm)) < k := by omega
     have i1 : (c + 4 * jm) % 4 = 0 := by omega
     have i2 : 476 ≤ c + 4 * jm := by omega
+    have i0 : 119 * (c + 4 * jm - 476) = 476 * u + 476 * jm := by
+      rw [hu, show 476 + 4 * u + 4 * jm - 476 = 4 * u + 4 * jm by omega]; ring
     have i3 : 12179 + 119 * (c + 4 * jm - 476) ≤ S + jm * (c + 2 * jm) := by
-      calc 12179 + 119 * (c + 4 * jm - 476) = (12179 + 119 * (c - 476)) + 476 * jm := by omega
-        _ ≤ S + jm * (c + 2 * jm) := Nat.add_le_add hS hm
-    exact ih (NEED - (S + jm * (c + 2 * jm))) hlt' (c + 4 * jm) (S + jm * (c + 2 * jm)) rfl
-      (nest_state hst hjmQ (by omega)) ⟨i1, i2, i3⟩ hbig
+      rw [i0]; omega
+    have i4 : 12179 + 119 * (c + 4 * jm - 476) < NEED := by
+      rw [i0]; omega
+    exact ih _ hlt' (c + 4 * jm) (S + jm * (c + 2 * jm)) rfl
+      (nest_state hst hjmQ (by omega)) i1 i2 i3 i4 (by omega)
 
-/-- **Lemma 5 (ladder), all NEED.** For every `NEED` and every base `b` there is a designed
-segment at `[b, b + D)` with complete e1 coefficients of sum `S ≥ NEED`, `D ≤ Dbar NEED`, and
-`nsq ≥ 43` (equivalently `480 ≤ D`) as soon as `NEED > 12179`. -/
-theorem ladder_exists (NEED b : ℕ) :
-    ∃ D S L, LadAt b D S L ∧ NEED ≤ S ∧ D ≤ Dbar NEED ∧ (12179 < NEED → 480 ≤ D) := by
-  suffices h : ∃ D S, StateOK D S ∧ NEED ≤ S ∧ D ≤ Dbar NEED ∧ (12179 < NEED → 480 ≤ D) by
-    obtain ⟨D, S, hst, h1, h2, h3⟩ := h
-    obtain ⟨L, hL⟩ := hst b
-    exact ⟨D, S, L, hL, h1, h2, h3⟩
+/-- **Lemma 5 (ladder), every NEED except 12179.** For every base `b` there is a designed segment
+at `[b, b + D)` with complete e1 coefficients of sum `S ≥ NEED + 1` (the `Q`'s alone sum to
+`≥ NEED`), `D ≤ Dbar NEED`, and `nsq ≥ 43` (equivalently `480 ≤ D`) as soon as `NEED > 12179`.
+At `NEED = 12179` no ladder of this design has `ΣQ ≥ NEED` and `D ≤ Dbar NEED = 476` (the 42 squares
+of `D = 476` give `ΣQ ≤ 12178`); `ladder_exists_weak` covers it with `S ≥ NEED`. -/
+theorem ladder_state_exists (NEED : ℕ) (hN : NEED ≠ 12179) :
+    ∃ D S, StateOK D S ∧ NEED + 1 ≤ S ∧ D ≤ Dbar NEED ∧ (12179 < NEED → 480 ≤ D) := by
   have hcore : StateOK 364 419 := fun b => ⟨_, coreLad_at b⟩
   have hD := Dbar_ge NEED
-  by_cases h0 : NEED ≤ 419
+  by_cases h0 : NEED + 1 ≤ 419
   · exact ⟨364, 419, hcore, h0, by omega, fun h => by omega⟩
-  by_cases h1 : NEED ≤ 12179
-  · obtain ⟨j, hj1, hjj, -, hreach⟩ := least_rung 364 419 28 NEED (by omega) (by norm_num; omega)
+  by_cases h1 : NEED + 1 ≤ 12179
+  · obtain ⟨j, hj1, hjj, -, hreach⟩ :=
+      least_rung 364 419 28 (NEED + 1) (by omega) (by norm_num; omega)
     exact ⟨364 + 4 * j, 419 + j * (364 + 2 * j), nest_state hcore (by omega) (by omega), hreach,
       by omega, fun h => by omega⟩
   · have h1st : StateOK 476 12179 := nest_state (j := 28) hcore (by norm_num) (by norm_num)
     obtain ⟨D, S, hst, hS, hDb, h480⟩ :=
-      ladder_from_state NEED _ 476 12179 rfl h1st ⟨by norm_num, le_rfl, by norm_num⟩ (by omega)
+      ladder_from_state NEED _ 476 12179 rfl h1st (by norm_num) le_rfl (by norm_num)
+        (by omega) (by omega)
     exact ⟨D, S, hst, hS, hDb, fun _ => h480⟩
+
+theorem ladder_exists (NEED b : ℕ) (hN : NEED ≠ 12179) :
+    ∃ D S L, LadAt b D S L ∧ NEED + 1 ≤ S ∧ D ≤ Dbar NEED ∧ (12179 < NEED → 480 ≤ D) := by
+  obtain ⟨D, S, hst, h1, h2, h3⟩ := ladder_state_exists NEED hN
+  obtain ⟨L, hL⟩ := hst b
+  exact ⟨D, S, L, hL, h1, h2, h3⟩
+
+/-- The weak form (`S ≥ NEED`, the 1 of rung 0 included) for every `NEED`. -/
+theorem ladder_exists_weak (NEED b : ℕ) :
+    ∃ D S L, LadAt b D S L ∧ NEED ≤ S ∧ D ≤ Dbar NEED ∧ (12179 < NEED → 480 ≤ D) := by
+  by_cases hN : NEED = 12179
+  · subst hN
+    obtain ⟨L, hL⟩ := nest_state (j := 28) (fun b => ⟨_, coreLad_at b⟩) (by norm_num)
+      (by norm_num) b
+    exact ⟨_, _, L, hL, by norm_num, by unfold Dbar; norm_num, fun h => by omega⟩
+  · obtain ⟨D, S, L, hL, h1, h2, h3⟩ := ladder_exists NEED b hN
+    exact ⟨D, S, L, hL, by omega, h2, h3⟩
 
 /-- `n̄sq(NEED) = 42 + ⌈(NEED − 12179)/476⌉` (Lemma 5(c), regime 1); `Dbar = 308 + 4 n̄sq`. -/
 def nsqBar (x : ℕ) : ℕ := 42 + (x - 12179 + 475) / 476
@@ -315,20 +344,18 @@ theorem nsqBar_mono {x y : ℕ} (h : x ≤ y) : nsqBar x ≤ nsqBar y := by
   rw [Dbar_eq_nsqBar, Dbar_eq_nsqBar] at this
   omega
 
-/-- **Lemma 5 with R7 (monotone comparison).** For `NEED ≤ NEED'`: a ladder for `NEED` at base
-`b` with `D ≤ Dbar NEED'`, `nsq ≤ nsqBar NEED'`, `D = 308 + 4 nsq`, `NEED ≤ S`, and
+/-- **Lemma 5 with R7 (monotone comparison).** For `NEED ≤ NEED'` (`NEED ≠ 12179`): a ladder for
+`NEED` at base `b` with `D = 308 + 4 nsq ≤ Dbar NEED'`, `nsq ≤ nsqBar NEED'`, `ΣQ ≥ NEED`, and
 `nsq ≥ 43` when `NEED > 12179`. -/
-theorem ladder_exists_mono (NEED NEED' b : ℕ) (hN : NEED ≤ NEED') :
-    ∃ S L, LadAt b (308 + 4 * L.nsq) S L ∧ NEED ≤ S ∧ 308 + 4 * L.nsq ≤ Dbar NEED' ∧
+theorem ladder_exists_mono (NEED NEED' b : ℕ) (hN : NEED ≤ NEED') (h12 : NEED ≠ 12179) :
+    ∃ S L, LadAt b (308 + 4 * L.nsq) S L ∧ NEED + 1 ≤ S ∧ 308 + 4 * L.nsq ≤ Dbar NEED' ∧
       L.nsq ≤ nsqBar NEED' ∧ (12179 < NEED → 43 ≤ L.nsq) := by
-  obtain ⟨D, S, L, hL, hS, hD, h480⟩ := ladder_exists NEED b
+  obtain ⟨D, S, L, hL, hS, hD, h480⟩ := ladder_exists NEED b h12
   have hDe := hL.D_eq
   have hm := Dbar_mono hN
   have e := Dbar_eq_nsqBar NEED'
   refine ⟨S, L, hDe ▸ hL, hS, by omega, by omega, fun h => by have := h480 h; omega⟩
 
-/-- Facts of a ladder used downstream (Lemmas 10, 11, (O)): every cell lies in `[b, b + D)`, the
-cells are distinct, the squares are squares, and the ones are available. -/
 theorem LadAt.cells_mem {b D S : ℕ} {L : Lad} (h : LadAt b D S L) :
     ∀ x ∈ L.cells, b ≤ x ∧ x < b + D := by
   intro x hx
@@ -339,9 +366,64 @@ theorem LadAt.cells_mem {b D S : ℕ} {L : Lad} (h : LadAt b D S L) :
 theorem LadAt.cells_nodup {b D S : ℕ} {L : Lad} (h : LadAt b D S L) : L.cells.Nodup :=
   h.1.nodup_iff.2 List.nodup_range'
 
+/-! ## Adapter to `M3I.LadderSpec` (`PowerProducts/M3Interfaces.lean`) -/
+
+/-- The Quad form of a ladder. -/
+theorem ladderAt_of_LadAt {NEED B D S : ℕ} {L : Lad} (hL : LadAt (B + 1) D S L)
+    (hS : NEED + 1 ≤ S) (hD : D ≤ Dbar NEED) (h480 : 12179 < NEED → 480 ≤ D) :
+    M3I.LadderAt NEED D B (blkQuad L.r0) (L.sq.map rungQuad) (L.fill.map blkQuad) L.patch := by
+  obtain ⟨hp, hf, hC, hsum, hDe, h2⟩ := hL
+  have hQ : (L.sq.map rungQuad).map M3I.sqQ = L.sq.map Prod.snd := by
+    simp only [List.map_map]
+    apply List.map_congr_left
+    intro s _
+    simp [M3I.sqQ, rungQuad]
+  have hDb := Dbar_eq_nsqBar NEED
+  refine ⟨?_, ?_, ?_, ?_, by simpa using hf, ?_, ?_, ?_, ?_⟩
+  · convert hp using 1
+    simp [Lad.cells, List.flatMap_map, List.flatMap_append, sqList_blkQuad, sqList_rungQuad]
+  · simp [IsBlk, blkQuad, IsSq]; omega
+  · intro q hq
+    obtain ⟨s, hs, rfl⟩ := List.mem_map.1 hq
+    have := h2 s hs
+    simp [M3I.SqN, rungQuad, IsSq]; omega
+  · intro q hq
+    obtain ⟨x, -, rfl⟩ := List.mem_map.1 hq
+    simp [IsBlk, blkQuad, IsSq]; omega
+  · simp only [List.length_map, M3I.nsqBarI]; unfold nsqBar at hDb; omega
+  · intro h; have := h480 h; simp only [List.length_map]; omega
+  · rw [hQ]; unfold Lad.coeffs at hsum; rw [List.sum_append] at hsum; simp at hsum; omega
+  · refine ⟨L.coeffs, ?_, hC⟩
+    rw [hQ, Lad.coeffs]
+    exact List.perm_append_comm
+
+/-- **`M3I.LadderSpec` for every `NEED ≠ 12179`.** (At `NEED = 12179` the spec's `ΣQ ≥ NEED` with
+`D ≤ Dbar NEED = 476` is not met by this design; consumers only use `NEED > 12179`.) -/
+theorem ladderSpec_ne (NEED : ℕ) (hN : NEED ≠ 12179) :
+    ∃ D, D % 4 = 0 ∧ D ≤ Dbar NEED ∧
+      ∀ B, ∃ (blk0 : Quad) (Lad Fill : List Quad) (P0 : ℕ), M3I.LadderAt NEED D B blk0 Lad Fill P0 := by
+  obtain ⟨D, S, hst, hS, hD, h480⟩ := ladder_state_exists NEED hN
+  obtain ⟨L0, hL0⟩ := hst 0
+  refine ⟨D, by have := hL0.2.2.2.2.1; omega, hD, fun B => ?_⟩
+  obtain ⟨L, hL⟩ := hst (B + 1)
+  exact ⟨_, _, _, _, ladderAt_of_LadAt hL hS hD h480⟩
+
+/-- `M3I.LadderSpec` restricted to `NEED > 12179` (all NEED the consumers use). -/
+theorem ladderSpec_gt : ∀ NEED, 12179 < NEED → ∃ D, D % 4 = 0 ∧ D ≤ Dbar NEED ∧
+    ∀ B, ∃ (blk0 : Quad) (Lad Fill : List Quad) (P0 : ℕ), M3I.LadderAt NEED D B blk0 Lad Fill P0 :=
+  fun NEED h => ladderSpec_ne NEED (by omega)
+
+/- Mismatch with `M3I.LadderSpec`: at `NEED = 12179` this design cannot meet `ΣQ ≥ NEED` with
+`D ≤ Dbar 12179 = 476` (42 squares, `ΣQ ≤ 12178`). We do not claim the negation of the spec (some
+other design might); the spec should read `∀ NEED, 12179 < NEED → …` (what the consumers use) or
+`NEED ≤ ΣQ + 1` (what the document's Lemma 10 needs). -/
+example : Dbar 12179 = 476 := by decide
+
 #print axioms coreLad_at
 #print axioms nest_step
 #print axioms ladder_exists
 #print axioms ladder_exists_mono
+#print axioms ladderSpec_ne
+#print axioms ladderSpec_gt
 
 end PowerProducts
