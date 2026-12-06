@@ -55,3 +55,29 @@ small-n computation and obstructions.
   designs with S = {2}.
 * CONJ: the exceptional O(log² N) cells can always be absorbed by class 1 plus exponent swaps
   inside twin octets (2-D balance).
+
+## 2026-12-06 — end-to-end tests of the twin quad design (WRAP-UP)
+
+* TESTED (`twin_full.py`, CP-SAT only for the exceptional block; `data/twin_full_400_3000.log`,
+  partial, N = 400..~1070 even): 281 OK, 55 FAIL. Every OK solution is checked: permutation of
+  1..N, class sums, v2/v3 balance, and big-integer products for N ≤ 1200. Every FAIL is
+  "no feasible T", the count condition C ≤ Ψ', 2C ≥ L + Ψ' with C ≡ n (mod 8). It is a
+  bookkeeping failure, not a balance failure.
+* TESTED (`twin_absorb.py`, **no solver**, following E5's direction-split absorber;
+  `data/twin_absorb_1000_6000_partial.log`, N = 1000..1148 even): 52 OK, 23 FAIL, all "count".
+  Single runs are also OK at N = 2000, 5000, 10^4, 3·10^4 and 10^5. Structure:
+  - regular part: twin octets, plus double twins, which pair non-parallelogram units with equal
+    quad and equal s and have defect 0;
+  - exceptional block: class 1 + leftovers + mixed units (two half-octets). Mixed 3-smooth
+    bases get greedy sides. The pure powers 2^i and 3^j are flippable single-axis terms.
+  - coins: every axis-aligned exponent swap inside a class of an octet unit (4 per unit). The
+    split of non-parallelogram quads is chosen so that both pairs share a coordinate.
+  - per axis, a signed greedy over coins and terms, as in E5's `absorber`. Parity and mod-4 are
+    fixed by re-pairing two class-1 exponents (≤ 400 trials).
+* OPEN: the count failures. C must lie in a window of width (Ψ' − L)/2, but moves in steps of 8.
+  Fix ideas: single-class quad units (step 4); more class-1 cells absorbed into columns
+  ({1,5,7,11}·s); cross-column quads for leftovers (columns s and s/2 have dominoes with the
+  same difference 2s).
+* PAPER (sketch): asymptotically the coin capacity is about Ψ(N)·N/c per axis, while the
+  exceptional defect is about N log N. So E5's precondition should hold for large N. Not yet
+  written as a proof.

@@ -1,0 +1,352 @@
+400 OK {'N': 400, 'T': 176, 'C': 24, 'units': 22, 'mixed': 2, 'leftovers': 17, 'spare_octets': 0, 'Psi': 31, 'c1_exps': 7, 'nonpara': 14, 'doubletwin': 10, 'free_nonpara': 2}
+402 OK {'N': 402, 'T': 176, 'C': 25, 'units': 22, 'mixed': 3, 'leftovers': 11, 'spare_octets': 1, 'Psi': 31, 'c1_exps': 6, 'nonpara': 14, 'doubletwin': 10, 'free_nonpara': 1}
+404 OK {'N': 404, 'T': 176, 'C': 26, 'units': 22, 'mixed': 3, 'leftovers': 13, 'spare_octets': 1, 'Psi': 31, 'c1_exps': 5, 'nonpara': 14, 'doubletwin': 10, 'free_nonpara': 1}
+406 OK {'N': 406, 'T': 176, 'C': 27, 'units': 22, 'mixed': 3, 'leftovers': 15, 'spare_octets': 1, 'Psi': 31, 'c1_exps': 4, 'nonpara': 14, 'doubletwin': 10, 'free_nonpara': 1}
+408 OK {'N': 408, 'T': 176, 'C': 28, 'units': 22, 'mixed': 3, 'leftovers': 17, 'spare_octets': 1, 'Psi': 31, 'c1_exps': 3, 'nonpara': 14, 'doubletwin': 10, 'free_nonpara': 1}
+410 OK {'N': 410, 'T': 176, 'C': 29, 'units': 22, 'mixed': 3, 'leftovers': 11, 'spare_octets': 2, 'Psi': 31, 'c1_exps': 2, 'nonpara': 14, 'doubletwin': 10, 'free_nonpara': 1}
+412 OK {'N': 412, 'T': 176, 'C': 30, 'units': 22, 'mixed': 3, 'leftovers': 13, 'spare_octets': 2, 'Psi': 31, 'c1_exps': 1, 'nonpara': 14, 'doubletwin': 10, 'free_nonpara': 1}
+414 OK {'N': 414, 'T': 176, 'C': 31, 'units': 22, 'mixed': 3, 'leftovers': 15, 'spare_octets': 2, 'Psi': 31, 'c1_exps': 0, 'nonpara': 14, 'doubletwin': 10, 'free_nonpara': 1}
+416 OK {'N': 416, 'T': 184, 'C': 24, 'units': 23, 'mixed': 4, 'leftovers': 17, 'spare_octets': 0, 'Psi': 31, 'c1_exps': 7, 'nonpara': 15, 'doubletwin': 10, 'free_nonpara': 1}
+418 OK {'N': 418, 'T': 184, 'C': 25, 'units': 23, 'mixed': 3, 'leftovers': 19, 'spare_octets': 0, 'Psi': 31, 'c1_exps': 6, 'nonpara': 15, 'doubletwin': 12, 'free_nonpara': 0}
+420 OK {'N': 420, 'T': 184, 'C': 26, 'units': 23, 'mixed': 3, 'leftovers': 21, 'spare_octets': 0, 'Psi': 31, 'c1_exps': 5, 'nonpara': 15, 'doubletwin': 12, 'free_nonpara': 0}
+422 OK {'N': 422, 'T': 184, 'C': 27, 'units': 23, 'mixed': 3, 'leftovers': 15, 'spare_octets': 1, 'Psi': 31, 'c1_exps': 4, 'nonpara': 15, 'doubletwin': 12, 'free_nonpara': 0}
+424 OK {'N': 424, 'T': 184, 'C': 28, 'units': 23, 'mixed': 3, 'leftovers': 17, 'spare_octets': 1, 'Psi': 31, 'c1_exps': 3, 'nonpara': 15, 'doubletwin': 12, 'free_nonpara': 0}
+426 OK {'N': 426, 'T': 184, 'C': 29, 'units': 23, 'mixed': 3, 'leftovers': 19, 'spare_octets': 1, 'Psi': 31, 'c1_exps': 2, 'nonpara': 15, 'doubletwin': 12, 'free_nonpara': 0}
+428 OK {'N': 428, 'T': 184, 'C': 30, 'units': 23, 'mixed': 2, 'leftovers': 21, 'spare_octets': 1, 'Psi': 31, 'c1_exps': 1, 'nonpara': 15, 'doubletwin': 12, 'free_nonpara': 1}
+430 OK {'N': 430, 'T': 184, 'C': 31, 'units': 23, 'mixed': 2, 'leftovers': 23, 'spare_octets': 1, 'Psi': 31, 'c1_exps': 0, 'nonpara': 15, 'doubletwin': 12, 'free_nonpara': 1}
+432 OK {'N': 432, 'T': 184, 'C': 32, 'units': 23, 'mixed': 2, 'leftovers': 24, 'spare_octets': 1, 'Psi': 32, 'c1_exps': 0, 'nonpara': 15, 'doubletwin': 12, 'free_nonpara': 1}
+434 FAIL no feasible T
+436 OK {'N': 436, 'T': 192, 'C': 26, 'units': 24, 'mixed': 2, 'leftovers': 20, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 6, 'nonpara': 16, 'doubletwin': 12, 'free_nonpara': 2}
+438 OK {'N': 438, 'T': 192, 'C': 27, 'units': 24, 'mixed': 2, 'leftovers': 22, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 5, 'nonpara': 16, 'doubletwin': 12, 'free_nonpara': 2}
+440 OK {'N': 440, 'T': 192, 'C': 28, 'units': 24, 'mixed': 2, 'leftovers': 16, 'spare_octets': 1, 'Psi': 32, 'c1_exps': 4, 'nonpara': 16, 'doubletwin': 12, 'free_nonpara': 2}
+442 OK {'N': 442, 'T': 192, 'C': 29, 'units': 24, 'mixed': 2, 'leftovers': 18, 'spare_octets': 1, 'Psi': 32, 'c1_exps': 3, 'nonpara': 16, 'doubletwin': 12, 'free_nonpara': 2}
+444 OK {'N': 444, 'T': 192, 'C': 30, 'units': 24, 'mixed': 3, 'leftovers': 20, 'spare_octets': 1, 'Psi': 32, 'c1_exps': 2, 'nonpara': 15, 'doubletwin': 10, 'free_nonpara': 2}
+446 OK {'N': 446, 'T': 200, 'C': 23, 'units': 25, 'mixed': 3, 'leftovers': 14, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 9, 'nonpara': 16, 'doubletwin': 12, 'free_nonpara': 1}
+448 OK {'N': 448, 'T': 200, 'C': 24, 'units': 25, 'mixed': 3, 'leftovers': 16, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 8, 'nonpara': 16, 'doubletwin': 12, 'free_nonpara': 1}
+450 OK {'N': 450, 'T': 200, 'C': 25, 'units': 25, 'mixed': 3, 'leftovers': 18, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 7, 'nonpara': 16, 'doubletwin': 12, 'free_nonpara': 1}
+452 OK {'N': 452, 'T': 200, 'C': 26, 'units': 25, 'mixed': 3, 'leftovers': 20, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 6, 'nonpara': 16, 'doubletwin': 12, 'free_nonpara': 1}
+454 OK {'N': 454, 'T': 200, 'C': 27, 'units': 25, 'mixed': 3, 'leftovers': 22, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 5, 'nonpara': 16, 'doubletwin': 12, 'free_nonpara': 1}
+456 OK {'N': 456, 'T': 200, 'C': 28, 'units': 25, 'mixed': 3, 'leftovers': 24, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 4, 'nonpara': 16, 'doubletwin': 12, 'free_nonpara': 1}
+458 OK {'N': 458, 'T': 200, 'C': 29, 'units': 25, 'mixed': 3, 'leftovers': 18, 'spare_octets': 1, 'Psi': 32, 'c1_exps': 3, 'nonpara': 16, 'doubletwin': 12, 'free_nonpara': 1}
+460 OK {'N': 460, 'T': 200, 'C': 30, 'units': 25, 'mixed': 3, 'leftovers': 20, 'spare_octets': 1, 'Psi': 32, 'c1_exps': 2, 'nonpara': 16, 'doubletwin': 12, 'free_nonpara': 1}
+462 OK {'N': 462, 'T': 200, 'C': 31, 'units': 25, 'mixed': 3, 'leftovers': 22, 'spare_octets': 1, 'Psi': 32, 'c1_exps': 1, 'nonpara': 16, 'doubletwin': 12, 'free_nonpara': 1}
+464 OK {'N': 464, 'T': 208, 'C': 24, 'units': 26, 'mixed': 3, 'leftovers': 16, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 8, 'nonpara': 17, 'doubletwin': 12, 'free_nonpara': 2}
+466 OK {'N': 466, 'T': 208, 'C': 25, 'units': 26, 'mixed': 3, 'leftovers': 18, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 7, 'nonpara': 17, 'doubletwin': 12, 'free_nonpara': 2}
+468 OK {'N': 468, 'T': 208, 'C': 26, 'units': 26, 'mixed': 3, 'leftovers': 20, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 6, 'nonpara': 17, 'doubletwin': 12, 'free_nonpara': 2}
+470 OK {'N': 470, 'T': 208, 'C': 27, 'units': 26, 'mixed': 3, 'leftovers': 22, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 5, 'nonpara': 17, 'doubletwin': 12, 'free_nonpara': 2}
+472 OK {'N': 472, 'T': 208, 'C': 28, 'units': 26, 'mixed': 3, 'leftovers': 24, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 4, 'nonpara': 17, 'doubletwin': 12, 'free_nonpara': 2}
+474 OK {'N': 474, 'T': 208, 'C': 29, 'units': 26, 'mixed': 3, 'leftovers': 26, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 3, 'nonpara': 17, 'doubletwin': 12, 'free_nonpara': 2}
+476 OK {'N': 476, 'T': 208, 'C': 30, 'units': 26, 'mixed': 4, 'leftovers': 20, 'spare_octets': 1, 'Psi': 32, 'c1_exps': 2, 'nonpara': 17, 'doubletwin': 12, 'free_nonpara': 1}
+478 OK {'N': 478, 'T': 208, 'C': 31, 'units': 26, 'mixed': 4, 'leftovers': 22, 'spare_octets': 1, 'Psi': 32, 'c1_exps': 1, 'nonpara': 17, 'doubletwin': 12, 'free_nonpara': 1}
+480 OK {'N': 480, 'T': 208, 'C': 32, 'units': 26, 'mixed': 4, 'leftovers': 24, 'spare_octets': 1, 'Psi': 32, 'c1_exps': 0, 'nonpara': 17, 'doubletwin': 12, 'free_nonpara': 1}
+482 FAIL no feasible T
+484 OK {'N': 484, 'T': 216, 'C': 26, 'units': 27, 'mixed': 4, 'leftovers': 20, 'spare_octets': 0, 'Psi': 32, 'c1_exps': 6, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 0}
+486 OK {'N': 486, 'T': 216, 'C': 27, 'units': 27, 'mixed': 4, 'leftovers': 21, 'spare_octets': 0, 'Psi': 33, 'c1_exps': 6, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 0}
+488 OK {'N': 488, 'T': 216, 'C': 28, 'units': 27, 'mixed': 3, 'leftovers': 23, 'spare_octets': 0, 'Psi': 33, 'c1_exps': 5, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 1}
+490 OK {'N': 490, 'T': 216, 'C': 29, 'units': 27, 'mixed': 3, 'leftovers': 25, 'spare_octets': 0, 'Psi': 33, 'c1_exps': 4, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 1}
+492 OK {'N': 492, 'T': 216, 'C': 30, 'units': 27, 'mixed': 3, 'leftovers': 27, 'spare_octets': 0, 'Psi': 33, 'c1_exps': 3, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 1}
+494 OK {'N': 494, 'T': 216, 'C': 31, 'units': 27, 'mixed': 3, 'leftovers': 21, 'spare_octets': 1, 'Psi': 33, 'c1_exps': 2, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 1}
+496 OK {'N': 496, 'T': 216, 'C': 32, 'units': 27, 'mixed': 3, 'leftovers': 23, 'spare_octets': 1, 'Psi': 33, 'c1_exps': 1, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 1}
+498 OK {'N': 498, 'T': 216, 'C': 33, 'units': 27, 'mixed': 3, 'leftovers': 25, 'spare_octets': 1, 'Psi': 33, 'c1_exps': 0, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 1}
+500 FAIL no feasible T
+502 FAIL no feasible T
+504 FAIL no feasible T
+506 FAIL no feasible T
+508 OK {'N': 508, 'T': 224, 'C': 30, 'units': 28, 'mixed': 3, 'leftovers': 27, 'spare_octets': 0, 'Psi': 33, 'c1_exps': 3, 'nonpara': 19, 'doubletwin': 14, 'free_nonpara': 2}
+510 OK {'N': 510, 'T': 224, 'C': 31, 'units': 28, 'mixed': 2, 'leftovers': 29, 'spare_octets': 0, 'Psi': 33, 'c1_exps': 2, 'nonpara': 19, 'doubletwin': 16, 'free_nonpara': 1}
+512 OK {'N': 512, 'T': 224, 'C': 32, 'units': 28, 'mixed': 3, 'leftovers': 22, 'spare_octets': 1, 'Psi': 34, 'c1_exps': 2, 'nonpara': 19, 'doubletwin': 14, 'free_nonpara': 2}
+514 OK {'N': 514, 'T': 224, 'C': 33, 'units': 28, 'mixed': 2, 'leftovers': 24, 'spare_octets': 1, 'Psi': 34, 'c1_exps': 1, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 2}
+516 OK {'N': 516, 'T': 224, 'C': 34, 'units': 28, 'mixed': 2, 'leftovers': 26, 'spare_octets': 1, 'Psi': 34, 'c1_exps': 0, 'nonpara': 17, 'doubletwin': 14, 'free_nonpara': 1}
+518 OK {'N': 518, 'T': 232, 'C': 27, 'units': 29, 'mixed': 3, 'leftovers': 20, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 7, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 1}
+520 OK {'N': 520, 'T': 232, 'C': 28, 'units': 29, 'mixed': 3, 'leftovers': 22, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 6, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 1}
+522 OK {'N': 522, 'T': 232, 'C': 29, 'units': 29, 'mixed': 3, 'leftovers': 24, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 5, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 1}
+524 OK {'N': 524, 'T': 232, 'C': 30, 'units': 29, 'mixed': 3, 'leftovers': 26, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 4, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 1}
+526 OK {'N': 526, 'T': 232, 'C': 31, 'units': 29, 'mixed': 3, 'leftovers': 28, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 3, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 1}
+528 OK {'N': 528, 'T': 232, 'C': 32, 'units': 29, 'mixed': 3, 'leftovers': 30, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 2, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 1}
+530 OK {'N': 530, 'T': 232, 'C': 33, 'units': 29, 'mixed': 4, 'leftovers': 24, 'spare_octets': 1, 'Psi': 34, 'c1_exps': 1, 'nonpara': 18, 'doubletwin': 12, 'free_nonpara': 2}
+532 OK {'N': 532, 'T': 232, 'C': 34, 'units': 29, 'mixed': 3, 'leftovers': 26, 'spare_octets': 1, 'Psi': 34, 'c1_exps': 0, 'nonpara': 18, 'doubletwin': 14, 'free_nonpara': 1}
+534 FAIL no feasible T
+536 OK {'N': 536, 'T': 240, 'C': 28, 'units': 30, 'mixed': 3, 'leftovers': 22, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 6, 'nonpara': 19, 'doubletwin': 16, 'free_nonpara': 0}
+538 OK {'N': 538, 'T': 240, 'C': 29, 'units': 30, 'mixed': 3, 'leftovers': 24, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 5, 'nonpara': 19, 'doubletwin': 16, 'free_nonpara': 0}
+540 OK {'N': 540, 'T': 240, 'C': 30, 'units': 30, 'mixed': 3, 'leftovers': 26, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 4, 'nonpara': 19, 'doubletwin': 16, 'free_nonpara': 0}
+542 OK {'N': 542, 'T': 240, 'C': 31, 'units': 30, 'mixed': 3, 'leftovers': 28, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 3, 'nonpara': 19, 'doubletwin': 16, 'free_nonpara': 0}
+544 OK {'N': 544, 'T': 240, 'C': 32, 'units': 30, 'mixed': 3, 'leftovers': 30, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 2, 'nonpara': 19, 'doubletwin': 16, 'free_nonpara': 0}
+546 OK {'N': 546, 'T': 240, 'C': 33, 'units': 30, 'mixed': 3, 'leftovers': 24, 'spare_octets': 1, 'Psi': 34, 'c1_exps': 1, 'nonpara': 19, 'doubletwin': 16, 'free_nonpara': 0}
+548 OK {'N': 548, 'T': 240, 'C': 34, 'units': 30, 'mixed': 2, 'leftovers': 26, 'spare_octets': 1, 'Psi': 34, 'c1_exps': 0, 'nonpara': 19, 'doubletwin': 16, 'free_nonpara': 1}
+550 FAIL no feasible T
+552 FAIL no feasible T
+554 OK {'N': 554, 'T': 248, 'C': 29, 'units': 31, 'mixed': 2, 'leftovers': 24, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 5, 'nonpara': 20, 'doubletwin': 16, 'free_nonpara': 2}
+556 OK {'N': 556, 'T': 248, 'C': 30, 'units': 31, 'mixed': 2, 'leftovers': 26, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 4, 'nonpara': 20, 'doubletwin': 16, 'free_nonpara': 2}
+558 OK {'N': 558, 'T': 248, 'C': 31, 'units': 31, 'mixed': 3, 'leftovers': 20, 'spare_octets': 1, 'Psi': 34, 'c1_exps': 3, 'nonpara': 20, 'doubletwin': 16, 'free_nonpara': 1}
+560 OK {'N': 560, 'T': 248, 'C': 32, 'units': 31, 'mixed': 3, 'leftovers': 22, 'spare_octets': 1, 'Psi': 34, 'c1_exps': 2, 'nonpara': 20, 'doubletwin': 16, 'free_nonpara': 1}
+562 OK {'N': 562, 'T': 248, 'C': 33, 'units': 31, 'mixed': 3, 'leftovers': 24, 'spare_octets': 1, 'Psi': 34, 'c1_exps': 1, 'nonpara': 20, 'doubletwin': 16, 'free_nonpara': 1}
+564 OK {'N': 564, 'T': 248, 'C': 34, 'units': 31, 'mixed': 3, 'leftovers': 26, 'spare_octets': 1, 'Psi': 34, 'c1_exps': 0, 'nonpara': 20, 'doubletwin': 16, 'free_nonpara': 1}
+566 OK {'N': 566, 'T': 256, 'C': 27, 'units': 32, 'mixed': 3, 'leftovers': 20, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 7, 'nonpara': 21, 'doubletwin': 18, 'free_nonpara': 0}
+568 OK {'N': 568, 'T': 256, 'C': 28, 'units': 32, 'mixed': 3, 'leftovers': 22, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 6, 'nonpara': 21, 'doubletwin': 18, 'free_nonpara': 0}
+570 OK {'N': 570, 'T': 256, 'C': 29, 'units': 32, 'mixed': 3, 'leftovers': 24, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 5, 'nonpara': 21, 'doubletwin': 18, 'free_nonpara': 0}
+572 OK {'N': 572, 'T': 256, 'C': 30, 'units': 32, 'mixed': 3, 'leftovers': 26, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 4, 'nonpara': 21, 'doubletwin': 18, 'free_nonpara': 0}
+574 OK {'N': 574, 'T': 256, 'C': 31, 'units': 32, 'mixed': 3, 'leftovers': 28, 'spare_octets': 0, 'Psi': 34, 'c1_exps': 3, 'nonpara': 21, 'doubletwin': 18, 'free_nonpara': 0}
+576 OK {'N': 576, 'T': 256, 'C': 32, 'units': 32, 'mixed': 3, 'leftovers': 29, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 3, 'nonpara': 21, 'doubletwin': 18, 'free_nonpara': 0}
+578 OK {'N': 578, 'T': 256, 'C': 33, 'units': 32, 'mixed': 3, 'leftovers': 31, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 2, 'nonpara': 21, 'doubletwin': 18, 'free_nonpara': 0}
+580 OK {'N': 580, 'T': 256, 'C': 34, 'units': 32, 'mixed': 3, 'leftovers': 33, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 1, 'nonpara': 21, 'doubletwin': 18, 'free_nonpara': 0}
+582 OK {'N': 582, 'T': 256, 'C': 35, 'units': 32, 'mixed': 3, 'leftovers': 35, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 0, 'nonpara': 21, 'doubletwin': 18, 'free_nonpara': 0}
+584 FAIL no feasible T
+586 FAIL no feasible T
+588 OK {'N': 588, 'T': 264, 'C': 30, 'units': 33, 'mixed': 3, 'leftovers': 25, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 5, 'nonpara': 21, 'doubletwin': 16, 'free_nonpara': 2}
+590 OK {'N': 590, 'T': 264, 'C': 31, 'units': 33, 'mixed': 2, 'leftovers': 27, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 4, 'nonpara': 21, 'doubletwin': 16, 'free_nonpara': 3}
+592 OK {'N': 592, 'T': 264, 'C': 32, 'units': 33, 'mixed': 2, 'leftovers': 29, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 3, 'nonpara': 21, 'doubletwin': 16, 'free_nonpara': 3}
+594 OK {'N': 594, 'T': 264, 'C': 33, 'units': 33, 'mixed': 2, 'leftovers': 31, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 2, 'nonpara': 21, 'doubletwin': 16, 'free_nonpara': 3}
+596 OK {'N': 596, 'T': 264, 'C': 34, 'units': 33, 'mixed': 3, 'leftovers': 25, 'spare_octets': 1, 'Psi': 35, 'c1_exps': 1, 'nonpara': 21, 'doubletwin': 16, 'free_nonpara': 2}
+598 OK {'N': 598, 'T': 264, 'C': 35, 'units': 33, 'mixed': 2, 'leftovers': 27, 'spare_octets': 1, 'Psi': 35, 'c1_exps': 0, 'nonpara': 21, 'doubletwin': 16, 'free_nonpara': 3}
+600 FAIL no feasible T
+602 OK {'N': 602, 'T': 272, 'C': 29, 'units': 34, 'mixed': 3, 'leftovers': 23, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 6, 'nonpara': 22, 'doubletwin': 18, 'free_nonpara': 1}
+604 OK {'N': 604, 'T': 272, 'C': 30, 'units': 34, 'mixed': 3, 'leftovers': 25, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 5, 'nonpara': 22, 'doubletwin': 18, 'free_nonpara': 1}
+606 OK {'N': 606, 'T': 272, 'C': 31, 'units': 34, 'mixed': 3, 'leftovers': 27, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 4, 'nonpara': 22, 'doubletwin': 18, 'free_nonpara': 1}
+608 OK {'N': 608, 'T': 272, 'C': 32, 'units': 34, 'mixed': 3, 'leftovers': 29, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 3, 'nonpara': 22, 'doubletwin': 18, 'free_nonpara': 1}
+610 OK {'N': 610, 'T': 272, 'C': 33, 'units': 34, 'mixed': 3, 'leftovers': 31, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 2, 'nonpara': 22, 'doubletwin': 18, 'free_nonpara': 1}
+612 OK {'N': 612, 'T': 272, 'C': 34, 'units': 34, 'mixed': 3, 'leftovers': 33, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 1, 'nonpara': 22, 'doubletwin': 18, 'free_nonpara': 1}
+614 OK {'N': 614, 'T': 272, 'C': 35, 'units': 34, 'mixed': 3, 'leftovers': 27, 'spare_octets': 1, 'Psi': 35, 'c1_exps': 0, 'nonpara': 22, 'doubletwin': 18, 'free_nonpara': 1}
+616 FAIL no feasible T
+618 FAIL no feasible T
+620 OK {'N': 620, 'T': 280, 'C': 30, 'units': 35, 'mixed': 3, 'leftovers': 25, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 5, 'nonpara': 23, 'doubletwin': 18, 'free_nonpara': 2}
+622 OK {'N': 622, 'T': 280, 'C': 31, 'units': 35, 'mixed': 3, 'leftovers': 27, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 4, 'nonpara': 23, 'doubletwin': 18, 'free_nonpara': 2}
+624 OK {'N': 624, 'T': 280, 'C': 32, 'units': 35, 'mixed': 3, 'leftovers': 29, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 3, 'nonpara': 23, 'doubletwin': 18, 'free_nonpara': 2}
+626 OK {'N': 626, 'T': 280, 'C': 33, 'units': 35, 'mixed': 3, 'leftovers': 31, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 2, 'nonpara': 23, 'doubletwin': 18, 'free_nonpara': 2}
+628 OK {'N': 628, 'T': 280, 'C': 34, 'units': 35, 'mixed': 3, 'leftovers': 33, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 1, 'nonpara': 23, 'doubletwin': 18, 'free_nonpara': 2}
+630 OK {'N': 630, 'T': 280, 'C': 35, 'units': 35, 'mixed': 3, 'leftovers': 35, 'spare_octets': 0, 'Psi': 35, 'c1_exps': 0, 'nonpara': 23, 'doubletwin': 18, 'free_nonpara': 2}
+632 FAIL no feasible T
+634 FAIL no feasible T
+636 FAIL no feasible T
+638 FAIL no feasible T
+640 FAIL no feasible T
+642 FAIL no feasible T
+644 FAIL no feasible T
+646 FAIL no feasible T
+648 FAIL no feasible T
+650 FAIL no feasible T
+652 FAIL no feasible T
+654 FAIL no feasible T
+656 FAIL no feasible T
+658 OK {'N': 658, 'T': 296, 'C': 33, 'units': 37, 'mixed': 3, 'leftovers': 30, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 3, 'nonpara': 25, 'doubletwin': 20, 'free_nonpara': 2}
+660 OK {'N': 660, 'T': 296, 'C': 34, 'units': 37, 'mixed': 3, 'leftovers': 32, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 2, 'nonpara': 24, 'doubletwin': 20, 'free_nonpara': 1}
+662 OK {'N': 662, 'T': 296, 'C': 35, 'units': 37, 'mixed': 3, 'leftovers': 34, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 1, 'nonpara': 24, 'doubletwin': 20, 'free_nonpara': 1}
+664 OK {'N': 664, 'T': 296, 'C': 36, 'units': 37, 'mixed': 3, 'leftovers': 36, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 0, 'nonpara': 24, 'doubletwin': 20, 'free_nonpara': 1}
+666 FAIL no feasible T
+668 FAIL no feasible T
+670 FAIL no feasible T
+672 FAIL no feasible T
+674 OK {'N': 674, 'T': 304, 'C': 33, 'units': 38, 'mixed': 2, 'leftovers': 30, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 3, 'nonpara': 24, 'doubletwin': 20, 'free_nonpara': 2}
+676 OK {'N': 676, 'T': 312, 'C': 26, 'units': 39, 'mixed': 2, 'leftovers': 16, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 10, 'nonpara': 24, 'doubletwin': 20, 'free_nonpara': 2}
+678 OK {'N': 678, 'T': 312, 'C': 27, 'units': 39, 'mixed': 2, 'leftovers': 18, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 9, 'nonpara': 24, 'doubletwin': 20, 'free_nonpara': 2}
+680 OK {'N': 680, 'T': 312, 'C': 28, 'units': 39, 'mixed': 2, 'leftovers': 20, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 8, 'nonpara': 24, 'doubletwin': 20, 'free_nonpara': 2}
+682 OK {'N': 682, 'T': 312, 'C': 29, 'units': 39, 'mixed': 2, 'leftovers': 22, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 7, 'nonpara': 24, 'doubletwin': 20, 'free_nonpara': 2}
+684 OK {'N': 684, 'T': 312, 'C': 30, 'units': 39, 'mixed': 2, 'leftovers': 24, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 6, 'nonpara': 24, 'doubletwin': 20, 'free_nonpara': 2}
+686 OK {'N': 686, 'T': 312, 'C': 31, 'units': 39, 'mixed': 3, 'leftovers': 18, 'spare_octets': 1, 'Psi': 36, 'c1_exps': 5, 'nonpara': 24, 'doubletwin': 18, 'free_nonpara': 3}
+688 OK {'N': 688, 'T': 312, 'C': 32, 'units': 39, 'mixed': 3, 'leftovers': 20, 'spare_octets': 1, 'Psi': 36, 'c1_exps': 4, 'nonpara': 24, 'doubletwin': 18, 'free_nonpara': 3}
+690 OK {'N': 690, 'T': 312, 'C': 33, 'units': 39, 'mixed': 4, 'leftovers': 14, 'spare_octets': 2, 'Psi': 36, 'c1_exps': 3, 'nonpara': 24, 'doubletwin': 18, 'free_nonpara': 2}
+692 OK {'N': 692, 'T': 320, 'C': 26, 'units': 40, 'mixed': 4, 'leftovers': 16, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 10, 'nonpara': 25, 'doubletwin': 20, 'free_nonpara': 1}
+694 OK {'N': 694, 'T': 320, 'C': 27, 'units': 40, 'mixed': 4, 'leftovers': 18, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 9, 'nonpara': 25, 'doubletwin': 20, 'free_nonpara': 1}
+696 OK {'N': 696, 'T': 320, 'C': 28, 'units': 40, 'mixed': 4, 'leftovers': 20, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 8, 'nonpara': 25, 'doubletwin': 20, 'free_nonpara': 1}
+698 OK {'N': 698, 'T': 320, 'C': 29, 'units': 40, 'mixed': 4, 'leftovers': 22, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 7, 'nonpara': 25, 'doubletwin': 20, 'free_nonpara': 1}
+700 OK {'N': 700, 'T': 320, 'C': 30, 'units': 40, 'mixed': 3, 'leftovers': 24, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 6, 'nonpara': 25, 'doubletwin': 20, 'free_nonpara': 2}
+702 OK {'N': 702, 'T': 320, 'C': 31, 'units': 40, 'mixed': 3, 'leftovers': 18, 'spare_octets': 1, 'Psi': 36, 'c1_exps': 5, 'nonpara': 24, 'doubletwin': 18, 'free_nonpara': 3}
+704 OK {'N': 704, 'T': 320, 'C': 32, 'units': 40, 'mixed': 3, 'leftovers': 20, 'spare_octets': 1, 'Psi': 36, 'c1_exps': 4, 'nonpara': 24, 'doubletwin': 18, 'free_nonpara': 3}
+706 OK {'N': 706, 'T': 320, 'C': 33, 'units': 40, 'mixed': 3, 'leftovers': 22, 'spare_octets': 1, 'Psi': 36, 'c1_exps': 3, 'nonpara': 24, 'doubletwin': 18, 'free_nonpara': 3}
+708 OK {'N': 708, 'T': 320, 'C': 34, 'units': 40, 'mixed': 3, 'leftovers': 24, 'spare_octets': 1, 'Psi': 36, 'c1_exps': 2, 'nonpara': 24, 'doubletwin': 18, 'free_nonpara': 3}
+710 OK {'N': 710, 'T': 328, 'C': 27, 'units': 41, 'mixed': 3, 'leftovers': 18, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 9, 'nonpara': 25, 'doubletwin': 20, 'free_nonpara': 2}
+712 OK {'N': 712, 'T': 328, 'C': 28, 'units': 41, 'mixed': 2, 'leftovers': 20, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 8, 'nonpara': 25, 'doubletwin': 22, 'free_nonpara': 1}
+714 OK {'N': 714, 'T': 328, 'C': 29, 'units': 41, 'mixed': 2, 'leftovers': 22, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 7, 'nonpara': 25, 'doubletwin': 22, 'free_nonpara': 1}
+716 OK {'N': 716, 'T': 328, 'C': 30, 'units': 41, 'mixed': 3, 'leftovers': 16, 'spare_octets': 1, 'Psi': 36, 'c1_exps': 6, 'nonpara': 25, 'doubletwin': 20, 'free_nonpara': 2}
+718 OK {'N': 718, 'T': 328, 'C': 31, 'units': 41, 'mixed': 3, 'leftovers': 18, 'spare_octets': 1, 'Psi': 36, 'c1_exps': 5, 'nonpara': 25, 'doubletwin': 20, 'free_nonpara': 2}
+720 OK {'N': 720, 'T': 328, 'C': 32, 'units': 41, 'mixed': 3, 'leftovers': 20, 'spare_octets': 1, 'Psi': 36, 'c1_exps': 4, 'nonpara': 25, 'doubletwin': 20, 'free_nonpara': 2}
+722 OK {'N': 722, 'T': 328, 'C': 33, 'units': 41, 'mixed': 3, 'leftovers': 22, 'spare_octets': 1, 'Psi': 36, 'c1_exps': 3, 'nonpara': 25, 'doubletwin': 20, 'free_nonpara': 2}
+724 OK {'N': 724, 'T': 336, 'C': 26, 'units': 42, 'mixed': 3, 'leftovers': 16, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 10, 'nonpara': 26, 'doubletwin': 20, 'free_nonpara': 3}
+726 OK {'N': 726, 'T': 336, 'C': 27, 'units': 42, 'mixed': 3, 'leftovers': 18, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 9, 'nonpara': 26, 'doubletwin': 20, 'free_nonpara': 3}
+728 OK {'N': 728, 'T': 336, 'C': 28, 'units': 42, 'mixed': 3, 'leftovers': 20, 'spare_octets': 0, 'Psi': 36, 'c1_exps': 8, 'nonpara': 26, 'doubletwin': 20, 'free_nonpara': 3}
+730 OK {'N': 730, 'T': 336, 'C': 29, 'units': 42, 'mixed': 3, 'leftovers': 21, 'spare_octets': 0, 'Psi': 37, 'c1_exps': 8, 'nonpara': 26, 'doubletwin': 20, 'free_nonpara': 3}
+732 OK {'N': 732, 'T': 336, 'C': 30, 'units': 42, 'mixed': 3, 'leftovers': 23, 'spare_octets': 0, 'Psi': 37, 'c1_exps': 7, 'nonpara': 25, 'doubletwin': 20, 'free_nonpara': 2}
+734 OK {'N': 734, 'T': 336, 'C': 31, 'units': 42, 'mixed': 2, 'leftovers': 25, 'spare_octets': 0, 'Psi': 37, 'c1_exps': 6, 'nonpara': 25, 'doubletwin': 22, 'free_nonpara': 1}
+736 OK {'N': 736, 'T': 336, 'C': 32, 'units': 42, 'mixed': 2, 'leftovers': 27, 'spare_octets': 0, 'Psi': 37, 'c1_exps': 5, 'nonpara': 25, 'doubletwin': 22, 'free_nonpara': 1}
+738 OK {'N': 738, 'T': 336, 'C': 33, 'units': 42, 'mixed': 2, 'leftovers': 29, 'spare_octets': 0, 'Psi': 37, 'c1_exps': 4, 'nonpara': 25, 'doubletwin': 22, 'free_nonpara': 1}
+740 OK {'N': 740, 'T': 336, 'C': 34, 'units': 42, 'mixed': 3, 'leftovers': 23, 'spare_octets': 1, 'Psi': 37, 'c1_exps': 3, 'nonpara': 25, 'doubletwin': 20, 'free_nonpara': 2}
+742 OK {'N': 742, 'T': 336, 'C': 35, 'units': 42, 'mixed': 2, 'leftovers': 25, 'spare_octets': 1, 'Psi': 37, 'c1_exps': 2, 'nonpara': 25, 'doubletwin': 22, 'free_nonpara': 1}
+744 OK {'N': 744, 'T': 336, 'C': 36, 'units': 42, 'mixed': 2, 'leftovers': 27, 'spare_octets': 1, 'Psi': 37, 'c1_exps': 1, 'nonpara': 25, 'doubletwin': 22, 'free_nonpara': 1}
+746 OK {'N': 746, 'T': 344, 'C': 29, 'units': 43, 'mixed': 3, 'leftovers': 21, 'spare_octets': 0, 'Psi': 37, 'c1_exps': 8, 'nonpara': 26, 'doubletwin': 22, 'free_nonpara': 1}
+748 OK {'N': 748, 'T': 344, 'C': 30, 'units': 43, 'mixed': 3, 'leftovers': 23, 'spare_octets': 0, 'Psi': 37, 'c1_exps': 7, 'nonpara': 26, 'doubletwin': 22, 'free_nonpara': 1}
+750 OK {'N': 750, 'T': 344, 'C': 31, 'units': 43, 'mixed': 3, 'leftovers': 25, 'spare_octets': 0, 'Psi': 37, 'c1_exps': 6, 'nonpara': 26, 'doubletwin': 22, 'free_nonpara': 1}
+752 OK {'N': 752, 'T': 344, 'C': 32, 'units': 43, 'mixed': 3, 'leftovers': 27, 'spare_octets': 0, 'Psi': 37, 'c1_exps': 5, 'nonpara': 26, 'doubletwin': 22, 'free_nonpara': 1}
+754 OK {'N': 754, 'T': 344, 'C': 33, 'units': 43, 'mixed': 3, 'leftovers': 29, 'spare_octets': 0, 'Psi': 37, 'c1_exps': 4, 'nonpara': 26, 'doubletwin': 22, 'free_nonpara': 1}
+756 OK {'N': 756, 'T': 344, 'C': 34, 'units': 43, 'mixed': 3, 'leftovers': 31, 'spare_octets': 0, 'Psi': 37, 'c1_exps': 3, 'nonpara': 26, 'doubletwin': 22, 'free_nonpara': 1}
+758 OK {'N': 758, 'T': 344, 'C': 35, 'units': 43, 'mixed': 2, 'leftovers': 33, 'spare_octets': 0, 'Psi': 37, 'c1_exps': 2, 'nonpara': 26, 'doubletwin': 24, 'free_nonpara': 0}
+760 OK {'N': 760, 'T': 344, 'C': 36, 'units': 43, 'mixed': 2, 'leftovers': 27, 'spare_octets': 1, 'Psi': 37, 'c1_exps': 1, 'nonpara': 26, 'doubletwin': 24, 'free_nonpara': 0}
+762 OK {'N': 762, 'T': 344, 'C': 37, 'units': 43, 'mixed': 2, 'leftovers': 29, 'spare_octets': 1, 'Psi': 37, 'c1_exps': 0, 'nonpara': 26, 'doubletwin': 24, 'free_nonpara': 0}
+764 FAIL no feasible T
+766 OK {'N': 766, 'T': 352, 'C': 31, 'units': 44, 'mixed': 2, 'leftovers': 25, 'spare_octets': 0, 'Psi': 37, 'c1_exps': 6, 'nonpara': 27, 'doubletwin': 24, 'free_nonpara': 1}
+768 OK {'N': 768, 'T': 352, 'C': 32, 'units': 44, 'mixed': 2, 'leftovers': 26, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 6, 'nonpara': 27, 'doubletwin': 24, 'free_nonpara': 1}
+770 OK {'N': 770, 'T': 352, 'C': 33, 'units': 44, 'mixed': 2, 'leftovers': 28, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 5, 'nonpara': 27, 'doubletwin': 24, 'free_nonpara': 1}
+772 OK {'N': 772, 'T': 352, 'C': 34, 'units': 44, 'mixed': 2, 'leftovers': 30, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 4, 'nonpara': 27, 'doubletwin': 24, 'free_nonpara': 1}
+774 OK {'N': 774, 'T': 352, 'C': 35, 'units': 44, 'mixed': 2, 'leftovers': 32, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 3, 'nonpara': 27, 'doubletwin': 24, 'free_nonpara': 1}
+776 OK {'N': 776, 'T': 352, 'C': 36, 'units': 44, 'mixed': 3, 'leftovers': 26, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 2, 'nonpara': 27, 'doubletwin': 22, 'free_nonpara': 2}
+778 OK {'N': 778, 'T': 352, 'C': 37, 'units': 44, 'mixed': 2, 'leftovers': 28, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 1, 'nonpara': 27, 'doubletwin': 24, 'free_nonpara': 1}
+780 OK {'N': 780, 'T': 352, 'C': 38, 'units': 44, 'mixed': 2, 'leftovers': 30, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 0, 'nonpara': 27, 'doubletwin': 24, 'free_nonpara': 1}
+782 OK {'N': 782, 'T': 360, 'C': 31, 'units': 45, 'mixed': 3, 'leftovers': 24, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 7, 'nonpara': 28, 'doubletwin': 24, 'free_nonpara': 1}
+784 OK {'N': 784, 'T': 360, 'C': 32, 'units': 45, 'mixed': 2, 'leftovers': 26, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 6, 'nonpara': 28, 'doubletwin': 26, 'free_nonpara': 0}
+786 OK {'N': 786, 'T': 360, 'C': 33, 'units': 45, 'mixed': 2, 'leftovers': 28, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 5, 'nonpara': 28, 'doubletwin': 26, 'free_nonpara': 0}
+788 OK {'N': 788, 'T': 360, 'C': 34, 'units': 45, 'mixed': 2, 'leftovers': 30, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 4, 'nonpara': 28, 'doubletwin': 26, 'free_nonpara': 0}
+790 OK {'N': 790, 'T': 360, 'C': 35, 'units': 45, 'mixed': 2, 'leftovers': 32, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 3, 'nonpara': 28, 'doubletwin': 26, 'free_nonpara': 0}
+792 OK {'N': 792, 'T': 360, 'C': 36, 'units': 45, 'mixed': 2, 'leftovers': 34, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 2, 'nonpara': 28, 'doubletwin': 26, 'free_nonpara': 0}
+794 OK {'N': 794, 'T': 360, 'C': 37, 'units': 45, 'mixed': 2, 'leftovers': 28, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 1, 'nonpara': 28, 'doubletwin': 26, 'free_nonpara': 0}
+796 OK {'N': 796, 'T': 360, 'C': 38, 'units': 45, 'mixed': 2, 'leftovers': 22, 'spare_octets': 2, 'Psi': 38, 'c1_exps': 0, 'nonpara': 28, 'doubletwin': 26, 'free_nonpara': 0}
+798 OK {'N': 798, 'T': 368, 'C': 31, 'units': 46, 'mixed': 2, 'leftovers': 24, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 7, 'nonpara': 29, 'doubletwin': 26, 'free_nonpara': 1}
+800 OK {'N': 800, 'T': 368, 'C': 32, 'units': 46, 'mixed': 2, 'leftovers': 18, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 6, 'nonpara': 29, 'doubletwin': 26, 'free_nonpara': 1}
+802 OK {'N': 802, 'T': 368, 'C': 33, 'units': 46, 'mixed': 2, 'leftovers': 20, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 5, 'nonpara': 29, 'doubletwin': 26, 'free_nonpara': 1}
+804 OK {'N': 804, 'T': 368, 'C': 34, 'units': 46, 'mixed': 2, 'leftovers': 30, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 4, 'nonpara': 28, 'doubletwin': 24, 'free_nonpara': 2}
+806 OK {'N': 806, 'T': 368, 'C': 35, 'units': 46, 'mixed': 3, 'leftovers': 24, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 3, 'nonpara': 28, 'doubletwin': 22, 'free_nonpara': 3}
+808 OK {'N': 808, 'T': 368, 'C': 36, 'units': 46, 'mixed': 3, 'leftovers': 26, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 2, 'nonpara': 28, 'doubletwin': 22, 'free_nonpara': 3}
+810 OK {'N': 810, 'T': 368, 'C': 37, 'units': 46, 'mixed': 3, 'leftovers': 28, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 1, 'nonpara': 28, 'doubletwin': 22, 'free_nonpara': 3}
+812 OK {'N': 812, 'T': 368, 'C': 38, 'units': 46, 'mixed': 3, 'leftovers': 30, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 0, 'nonpara': 28, 'doubletwin': 22, 'free_nonpara': 3}
+814 OK {'N': 814, 'T': 376, 'C': 31, 'units': 47, 'mixed': 3, 'leftovers': 24, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 7, 'nonpara': 29, 'doubletwin': 24, 'free_nonpara': 2}
+816 OK {'N': 816, 'T': 376, 'C': 32, 'units': 47, 'mixed': 3, 'leftovers': 26, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 6, 'nonpara': 29, 'doubletwin': 24, 'free_nonpara': 2}
+818 OK {'N': 818, 'T': 376, 'C': 33, 'units': 47, 'mixed': 3, 'leftovers': 28, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 5, 'nonpara': 29, 'doubletwin': 24, 'free_nonpara': 2}
+820 OK {'N': 820, 'T': 376, 'C': 34, 'units': 47, 'mixed': 2, 'leftovers': 30, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 4, 'nonpara': 29, 'doubletwin': 26, 'free_nonpara': 1}
+822 OK {'N': 822, 'T': 376, 'C': 35, 'units': 47, 'mixed': 2, 'leftovers': 32, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 3, 'nonpara': 29, 'doubletwin': 26, 'free_nonpara': 1}
+824 OK {'N': 824, 'T': 376, 'C': 36, 'units': 47, 'mixed': 2, 'leftovers': 26, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 2, 'nonpara': 29, 'doubletwin': 26, 'free_nonpara': 1}
+826 OK {'N': 826, 'T': 376, 'C': 37, 'units': 47, 'mixed': 2, 'leftovers': 28, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 1, 'nonpara': 29, 'doubletwin': 26, 'free_nonpara': 1}
+828 OK {'N': 828, 'T': 376, 'C': 38, 'units': 47, 'mixed': 2, 'leftovers': 30, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 0, 'nonpara': 29, 'doubletwin': 26, 'free_nonpara': 1}
+830 OK {'N': 830, 'T': 384, 'C': 31, 'units': 48, 'mixed': 3, 'leftovers': 24, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 7, 'nonpara': 30, 'doubletwin': 24, 'free_nonpara': 3}
+832 OK {'N': 832, 'T': 384, 'C': 32, 'units': 48, 'mixed': 2, 'leftovers': 26, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 6, 'nonpara': 30, 'doubletwin': 26, 'free_nonpara': 2}
+834 OK {'N': 834, 'T': 384, 'C': 33, 'units': 48, 'mixed': 2, 'leftovers': 20, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 5, 'nonpara': 30, 'doubletwin': 26, 'free_nonpara': 2}
+836 OK {'N': 836, 'T': 384, 'C': 34, 'units': 48, 'mixed': 2, 'leftovers': 22, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 4, 'nonpara': 30, 'doubletwin': 26, 'free_nonpara': 2}
+838 OK {'N': 838, 'T': 384, 'C': 35, 'units': 48, 'mixed': 2, 'leftovers': 24, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 3, 'nonpara': 29, 'doubletwin': 26, 'free_nonpara': 1}
+840 OK {'N': 840, 'T': 384, 'C': 36, 'units': 48, 'mixed': 2, 'leftovers': 26, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 2, 'nonpara': 29, 'doubletwin': 26, 'free_nonpara': 1}
+842 OK {'N': 842, 'T': 392, 'C': 29, 'units': 49, 'mixed': 2, 'leftovers': 20, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 9, 'nonpara': 30, 'doubletwin': 26, 'free_nonpara': 2}
+844 OK {'N': 844, 'T': 392, 'C': 30, 'units': 49, 'mixed': 2, 'leftovers': 22, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 8, 'nonpara': 30, 'doubletwin': 26, 'free_nonpara': 2}
+846 OK {'N': 846, 'T': 392, 'C': 31, 'units': 49, 'mixed': 2, 'leftovers': 24, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 7, 'nonpara': 30, 'doubletwin': 26, 'free_nonpara': 2}
+848 OK {'N': 848, 'T': 392, 'C': 32, 'units': 49, 'mixed': 2, 'leftovers': 26, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 6, 'nonpara': 30, 'doubletwin': 26, 'free_nonpara': 2}
+850 OK {'N': 850, 'T': 392, 'C': 33, 'units': 49, 'mixed': 2, 'leftovers': 28, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 5, 'nonpara': 30, 'doubletwin': 26, 'free_nonpara': 2}
+852 OK {'N': 852, 'T': 392, 'C': 34, 'units': 49, 'mixed': 2, 'leftovers': 30, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 4, 'nonpara': 30, 'doubletwin': 26, 'free_nonpara': 2}
+854 OK {'N': 854, 'T': 392, 'C': 35, 'units': 49, 'mixed': 2, 'leftovers': 24, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 3, 'nonpara': 30, 'doubletwin': 26, 'free_nonpara': 2}
+856 OK {'N': 856, 'T': 392, 'C': 36, 'units': 49, 'mixed': 2, 'leftovers': 26, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 2, 'nonpara': 30, 'doubletwin': 26, 'free_nonpara': 2}
+858 OK {'N': 858, 'T': 392, 'C': 37, 'units': 49, 'mixed': 2, 'leftovers': 28, 'spare_octets': 1, 'Psi': 38, 'c1_exps': 1, 'nonpara': 30, 'doubletwin': 26, 'free_nonpara': 2}
+860 OK {'N': 860, 'T': 400, 'C': 30, 'units': 50, 'mixed': 2, 'leftovers': 22, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 8, 'nonpara': 31, 'doubletwin': 28, 'free_nonpara': 1}
+862 OK {'N': 862, 'T': 400, 'C': 31, 'units': 50, 'mixed': 2, 'leftovers': 24, 'spare_octets': 0, 'Psi': 38, 'c1_exps': 7, 'nonpara': 31, 'doubletwin': 28, 'free_nonpara': 1}
+864 OK {'N': 864, 'T': 400, 'C': 32, 'units': 50, 'mixed': 2, 'leftovers': 25, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 7, 'nonpara': 31, 'doubletwin': 28, 'free_nonpara': 1}
+866 OK {'N': 866, 'T': 400, 'C': 33, 'units': 50, 'mixed': 2, 'leftovers': 27, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 6, 'nonpara': 31, 'doubletwin': 28, 'free_nonpara': 1}
+868 OK {'N': 868, 'T': 400, 'C': 34, 'units': 50, 'mixed': 2, 'leftovers': 29, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 5, 'nonpara': 31, 'doubletwin': 28, 'free_nonpara': 1}
+870 OK {'N': 870, 'T': 400, 'C': 35, 'units': 50, 'mixed': 2, 'leftovers': 31, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 4, 'nonpara': 31, 'doubletwin': 28, 'free_nonpara': 1}
+872 OK {'N': 872, 'T': 400, 'C': 36, 'units': 50, 'mixed': 2, 'leftovers': 33, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 3, 'nonpara': 31, 'doubletwin': 28, 'free_nonpara': 1}
+874 OK {'N': 874, 'T': 400, 'C': 37, 'units': 50, 'mixed': 2, 'leftovers': 35, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 2, 'nonpara': 31, 'doubletwin': 28, 'free_nonpara': 1}
+876 OK {'N': 876, 'T': 400, 'C': 38, 'units': 50, 'mixed': 4, 'leftovers': 21, 'spare_octets': 2, 'Psi': 39, 'c1_exps': 1, 'nonpara': 30, 'doubletwin': 24, 'free_nonpara': 2}
+878 OK {'N': 878, 'T': 408, 'C': 31, 'units': 51, 'mixed': 3, 'leftovers': 23, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 8, 'nonpara': 31, 'doubletwin': 26, 'free_nonpara': 2}
+880 OK {'N': 880, 'T': 408, 'C': 32, 'units': 51, 'mixed': 2, 'leftovers': 25, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 7, 'nonpara': 31, 'doubletwin': 26, 'free_nonpara': 3}
+882 OK {'N': 882, 'T': 408, 'C': 33, 'units': 51, 'mixed': 2, 'leftovers': 27, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 6, 'nonpara': 31, 'doubletwin': 26, 'free_nonpara': 3}
+884 OK {'N': 884, 'T': 408, 'C': 34, 'units': 51, 'mixed': 2, 'leftovers': 21, 'spare_octets': 1, 'Psi': 39, 'c1_exps': 5, 'nonpara': 31, 'doubletwin': 26, 'free_nonpara': 3}
+886 OK {'N': 886, 'T': 408, 'C': 35, 'units': 51, 'mixed': 2, 'leftovers': 23, 'spare_octets': 1, 'Psi': 39, 'c1_exps': 4, 'nonpara': 31, 'doubletwin': 26, 'free_nonpara': 3}
+888 OK {'N': 888, 'T': 408, 'C': 36, 'units': 51, 'mixed': 2, 'leftovers': 25, 'spare_octets': 1, 'Psi': 39, 'c1_exps': 3, 'nonpara': 31, 'doubletwin': 26, 'free_nonpara': 3}
+890 OK {'N': 890, 'T': 416, 'C': 29, 'units': 52, 'mixed': 2, 'leftovers': 19, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 10, 'nonpara': 32, 'doubletwin': 28, 'free_nonpara': 2}
+892 OK {'N': 892, 'T': 416, 'C': 30, 'units': 52, 'mixed': 2, 'leftovers': 21, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 9, 'nonpara': 32, 'doubletwin': 28, 'free_nonpara': 2}
+894 OK {'N': 894, 'T': 416, 'C': 31, 'units': 52, 'mixed': 2, 'leftovers': 23, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 8, 'nonpara': 32, 'doubletwin': 28, 'free_nonpara': 2}
+896 OK {'N': 896, 'T': 416, 'C': 32, 'units': 52, 'mixed': 2, 'leftovers': 25, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 7, 'nonpara': 32, 'doubletwin': 28, 'free_nonpara': 2}
+898 OK {'N': 898, 'T': 416, 'C': 33, 'units': 52, 'mixed': 2, 'leftovers': 27, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 6, 'nonpara': 32, 'doubletwin': 28, 'free_nonpara': 2}
+900 OK {'N': 900, 'T': 416, 'C': 34, 'units': 52, 'mixed': 2, 'leftovers': 29, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 5, 'nonpara': 32, 'doubletwin': 28, 'free_nonpara': 2}
+902 OK {'N': 902, 'T': 416, 'C': 35, 'units': 52, 'mixed': 3, 'leftovers': 23, 'spare_octets': 1, 'Psi': 39, 'c1_exps': 4, 'nonpara': 32, 'doubletwin': 28, 'free_nonpara': 1}
+904 OK {'N': 904, 'T': 416, 'C': 36, 'units': 52, 'mixed': 3, 'leftovers': 25, 'spare_octets': 1, 'Psi': 39, 'c1_exps': 3, 'nonpara': 32, 'doubletwin': 28, 'free_nonpara': 1}
+906 OK {'N': 906, 'T': 416, 'C': 37, 'units': 52, 'mixed': 3, 'leftovers': 27, 'spare_octets': 1, 'Psi': 39, 'c1_exps': 2, 'nonpara': 32, 'doubletwin': 28, 'free_nonpara': 1}
+908 OK {'N': 908, 'T': 424, 'C': 30, 'units': 53, 'mixed': 3, 'leftovers': 21, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 9, 'nonpara': 33, 'doubletwin': 28, 'free_nonpara': 2}
+910 OK {'N': 910, 'T': 424, 'C': 31, 'units': 53, 'mixed': 3, 'leftovers': 23, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 8, 'nonpara': 33, 'doubletwin': 28, 'free_nonpara': 2}
+912 OK {'N': 912, 'T': 424, 'C': 32, 'units': 53, 'mixed': 3, 'leftovers': 25, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 7, 'nonpara': 33, 'doubletwin': 28, 'free_nonpara': 2}
+914 OK {'N': 914, 'T': 424, 'C': 33, 'units': 53, 'mixed': 3, 'leftovers': 27, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 6, 'nonpara': 33, 'doubletwin': 28, 'free_nonpara': 2}
+916 OK {'N': 916, 'T': 424, 'C': 34, 'units': 53, 'mixed': 3, 'leftovers': 29, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 5, 'nonpara': 33, 'doubletwin': 28, 'free_nonpara': 2}
+918 OK {'N': 918, 'T': 424, 'C': 35, 'units': 53, 'mixed': 3, 'leftovers': 31, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 4, 'nonpara': 33, 'doubletwin': 28, 'free_nonpara': 2}
+920 OK {'N': 920, 'T': 424, 'C': 36, 'units': 53, 'mixed': 2, 'leftovers': 33, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 3, 'nonpara': 33, 'doubletwin': 28, 'free_nonpara': 3}
+922 OK {'N': 922, 'T': 424, 'C': 37, 'units': 53, 'mixed': 3, 'leftovers': 27, 'spare_octets': 1, 'Psi': 39, 'c1_exps': 2, 'nonpara': 33, 'doubletwin': 28, 'free_nonpara': 2}
+924 OK {'N': 924, 'T': 424, 'C': 38, 'units': 53, 'mixed': 3, 'leftovers': 29, 'spare_octets': 1, 'Psi': 39, 'c1_exps': 1, 'nonpara': 33, 'doubletwin': 28, 'free_nonpara': 2}
+926 OK {'N': 926, 'T': 424, 'C': 39, 'units': 53, 'mixed': 2, 'leftovers': 31, 'spare_octets': 1, 'Psi': 39, 'c1_exps': 0, 'nonpara': 33, 'doubletwin': 28, 'free_nonpara': 3}
+928 FAIL no feasible T
+930 FAIL no feasible T
+932 FAIL no feasible T
+934 FAIL no feasible T
+936 FAIL no feasible T
+938 OK {'N': 938, 'T': 432, 'C': 37, 'units': 54, 'mixed': 2, 'leftovers': 35, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 2, 'nonpara': 34, 'doubletwin': 30, 'free_nonpara': 2}
+940 OK {'N': 940, 'T': 432, 'C': 38, 'units': 54, 'mixed': 3, 'leftovers': 29, 'spare_octets': 1, 'Psi': 39, 'c1_exps': 1, 'nonpara': 34, 'doubletwin': 30, 'free_nonpara': 1}
+942 OK {'N': 942, 'T': 432, 'C': 39, 'units': 54, 'mixed': 3, 'leftovers': 31, 'spare_octets': 1, 'Psi': 39, 'c1_exps': 0, 'nonpara': 34, 'doubletwin': 30, 'free_nonpara': 1}
+944 FAIL no feasible T
+946 FAIL no feasible T
+948 OK {'N': 948, 'T': 440, 'C': 34, 'units': 55, 'mixed': 3, 'leftovers': 29, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 5, 'nonpara': 34, 'doubletwin': 30, 'free_nonpara': 1}
+950 OK {'N': 950, 'T': 440, 'C': 35, 'units': 55, 'mixed': 2, 'leftovers': 31, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 4, 'nonpara': 34, 'doubletwin': 30, 'free_nonpara': 2}
+952 OK {'N': 952, 'T': 440, 'C': 36, 'units': 55, 'mixed': 2, 'leftovers': 33, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 3, 'nonpara': 34, 'doubletwin': 30, 'free_nonpara': 2}
+954 OK {'N': 954, 'T': 440, 'C': 37, 'units': 55, 'mixed': 2, 'leftovers': 35, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 2, 'nonpara': 34, 'doubletwin': 30, 'free_nonpara': 2}
+956 OK {'N': 956, 'T': 440, 'C': 38, 'units': 55, 'mixed': 2, 'leftovers': 37, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 1, 'nonpara': 34, 'doubletwin': 30, 'free_nonpara': 2}
+958 OK {'N': 958, 'T': 440, 'C': 39, 'units': 55, 'mixed': 2, 'leftovers': 39, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 0, 'nonpara': 34, 'doubletwin': 30, 'free_nonpara': 2}
+960 FAIL no feasible T
+962 FAIL no feasible T
+964 FAIL no feasible T
+966 FAIL no feasible T
+968 OK {'N': 968, 'T': 448, 'C': 36, 'units': 56, 'mixed': 3, 'leftovers': 33, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 3, 'nonpara': 35, 'doubletwin': 32, 'free_nonpara': 0}
+970 OK {'N': 970, 'T': 448, 'C': 37, 'units': 56, 'mixed': 3, 'leftovers': 35, 'spare_octets': 0, 'Psi': 39, 'c1_exps': 2, 'nonpara': 35, 'doubletwin': 32, 'free_nonpara': 0}
+972 OK {'N': 972, 'T': 448, 'C': 38, 'units': 56, 'mixed': 3, 'leftovers': 36, 'spare_octets': 0, 'Psi': 40, 'c1_exps': 2, 'nonpara': 35, 'doubletwin': 32, 'free_nonpara': 0}
+974 OK {'N': 974, 'T': 448, 'C': 39, 'units': 56, 'mixed': 3, 'leftovers': 38, 'spare_octets': 0, 'Psi': 40, 'c1_exps': 1, 'nonpara': 35, 'doubletwin': 32, 'free_nonpara': 0}
+976 OK {'N': 976, 'T': 448, 'C': 40, 'units': 56, 'mixed': 3, 'leftovers': 40, 'spare_octets': 0, 'Psi': 40, 'c1_exps': 0, 'nonpara': 35, 'doubletwin': 32, 'free_nonpara': 0}
+978 FAIL no feasible T
+980 FAIL no feasible T
+982 FAIL no feasible T
+984 FAIL no feasible T
+986 OK {'N': 986, 'T': 456, 'C': 37, 'units': 57, 'mixed': 3, 'leftovers': 34, 'spare_octets': 0, 'Psi': 40, 'c1_exps': 3, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+988 OK {'N': 988, 'T': 456, 'C': 38, 'units': 57, 'mixed': 3, 'leftovers': 36, 'spare_octets': 0, 'Psi': 40, 'c1_exps': 2, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+990 OK {'N': 990, 'T': 456, 'C': 39, 'units': 57, 'mixed': 3, 'leftovers': 30, 'spare_octets': 1, 'Psi': 40, 'c1_exps': 1, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+992 OK {'N': 992, 'T': 456, 'C': 40, 'units': 57, 'mixed': 3, 'leftovers': 32, 'spare_octets': 1, 'Psi': 40, 'c1_exps': 0, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+994 FAIL no feasible T
+996 FAIL no feasible T
+998 OK {'N': 998, 'T': 464, 'C': 35, 'units': 58, 'mixed': 3, 'leftovers': 30, 'spare_octets': 0, 'Psi': 40, 'c1_exps': 5, 'nonpara': 37, 'doubletwin': 34, 'free_nonpara': 0}
+1000 OK {'N': 1000, 'T': 464, 'C': 36, 'units': 58, 'mixed': 4, 'leftovers': 32, 'spare_octets': 0, 'Psi': 40, 'c1_exps': 4, 'nonpara': 36, 'doubletwin': 30, 'free_nonpara': 2}
+1002 OK {'N': 1002, 'T': 464, 'C': 37, 'units': 58, 'mixed': 4, 'leftovers': 34, 'spare_octets': 0, 'Psi': 40, 'c1_exps': 3, 'nonpara': 36, 'doubletwin': 30, 'free_nonpara': 2}
+1004 OK {'N': 1004, 'T': 464, 'C': 38, 'units': 58, 'mixed': 4, 'leftovers': 36, 'spare_octets': 0, 'Psi': 40, 'c1_exps': 2, 'nonpara': 36, 'doubletwin': 30, 'free_nonpara': 2}
+1006 OK {'N': 1006, 'T': 464, 'C': 39, 'units': 58, 'mixed': 4, 'leftovers': 38, 'spare_octets': 0, 'Psi': 40, 'c1_exps': 1, 'nonpara': 36, 'doubletwin': 30, 'free_nonpara': 2}
+1008 OK {'N': 1008, 'T': 464, 'C': 40, 'units': 58, 'mixed': 4, 'leftovers': 40, 'spare_octets': 0, 'Psi': 40, 'c1_exps': 0, 'nonpara': 36, 'doubletwin': 30, 'free_nonpara': 2}
+1010 FAIL no feasible T
+1012 FAIL no feasible T
+1014 FAIL no feasible T
+1016 OK {'N': 1016, 'T': 472, 'C': 36, 'units': 59, 'mixed': 3, 'leftovers': 32, 'spare_octets': 0, 'Psi': 40, 'c1_exps': 4, 'nonpara': 37, 'doubletwin': 32, 'free_nonpara': 2}
+1018 OK {'N': 1018, 'T': 472, 'C': 37, 'units': 59, 'mixed': 3, 'leftovers': 34, 'spare_octets': 0, 'Psi': 40, 'c1_exps': 3, 'nonpara': 37, 'doubletwin': 32, 'free_nonpara': 2}
+1020 OK {'N': 1020, 'T': 472, 'C': 38, 'units': 59, 'mixed': 3, 'leftovers': 28, 'spare_octets': 1, 'Psi': 40, 'c1_exps': 2, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+1022 OK {'N': 1022, 'T': 472, 'C': 39, 'units': 59, 'mixed': 3, 'leftovers': 30, 'spare_octets': 1, 'Psi': 40, 'c1_exps': 1, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+1024 OK {'N': 1024, 'T': 472, 'C': 40, 'units': 59, 'mixed': 3, 'leftovers': 31, 'spare_octets': 1, 'Psi': 41, 'c1_exps': 1, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+1026 OK {'N': 1026, 'T': 480, 'C': 33, 'units': 60, 'mixed': 3, 'leftovers': 25, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 8, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+1028 OK {'N': 1028, 'T': 480, 'C': 34, 'units': 60, 'mixed': 3, 'leftovers': 27, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 7, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+1030 OK {'N': 1030, 'T': 480, 'C': 35, 'units': 60, 'mixed': 3, 'leftovers': 29, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 6, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+1032 OK {'N': 1032, 'T': 480, 'C': 36, 'units': 60, 'mixed': 3, 'leftovers': 31, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 5, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+1034 OK {'N': 1034, 'T': 480, 'C': 37, 'units': 60, 'mixed': 3, 'leftovers': 25, 'spare_octets': 1, 'Psi': 41, 'c1_exps': 4, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+1036 OK {'N': 1036, 'T': 480, 'C': 38, 'units': 60, 'mixed': 3, 'leftovers': 27, 'spare_octets': 1, 'Psi': 41, 'c1_exps': 3, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+1038 OK {'N': 1038, 'T': 480, 'C': 39, 'units': 60, 'mixed': 3, 'leftovers': 29, 'spare_octets': 1, 'Psi': 41, 'c1_exps': 2, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+1040 OK {'N': 1040, 'T': 480, 'C': 40, 'units': 60, 'mixed': 3, 'leftovers': 31, 'spare_octets': 1, 'Psi': 41, 'c1_exps': 1, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+1042 OK {'N': 1042, 'T': 480, 'C': 41, 'units': 60, 'mixed': 3, 'leftovers': 33, 'spare_octets': 1, 'Psi': 41, 'c1_exps': 0, 'nonpara': 36, 'doubletwin': 32, 'free_nonpara': 1}
+1044 FAIL no feasible T
+1046 OK {'N': 1046, 'T': 488, 'C': 35, 'units': 61, 'mixed': 3, 'leftovers': 29, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 6, 'nonpara': 37, 'doubletwin': 32, 'free_nonpara': 2}
+1048 OK {'N': 1048, 'T': 488, 'C': 36, 'units': 61, 'mixed': 3, 'leftovers': 31, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 5, 'nonpara': 37, 'doubletwin': 32, 'free_nonpara': 2}
+1050 OK {'N': 1050, 'T': 488, 'C': 37, 'units': 61, 'mixed': 3, 'leftovers': 33, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 4, 'nonpara': 37, 'doubletwin': 32, 'free_nonpara': 2}
+1052 OK {'N': 1052, 'T': 488, 'C': 38, 'units': 61, 'mixed': 3, 'leftovers': 35, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 3, 'nonpara': 37, 'doubletwin': 32, 'free_nonpara': 2}
+1054 OK {'N': 1054, 'T': 488, 'C': 39, 'units': 61, 'mixed': 3, 'leftovers': 37, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 2, 'nonpara': 37, 'doubletwin': 32, 'free_nonpara': 2}
+1056 OK {'N': 1056, 'T': 488, 'C': 40, 'units': 61, 'mixed': 3, 'leftovers': 39, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 1, 'nonpara': 37, 'doubletwin': 32, 'free_nonpara': 2}
+1058 OK {'N': 1058, 'T': 488, 'C': 41, 'units': 61, 'mixed': 3, 'leftovers': 41, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 0, 'nonpara': 37, 'doubletwin': 32, 'free_nonpara': 2}
+1060 FAIL no feasible T
+1062 FAIL no feasible T
+1064 OK {'N': 1064, 'T': 496, 'C': 36, 'units': 62, 'mixed': 3, 'leftovers': 31, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 5, 'nonpara': 38, 'doubletwin': 34, 'free_nonpara': 1}
+1066 OK {'N': 1066, 'T': 496, 'C': 37, 'units': 62, 'mixed': 3, 'leftovers': 33, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 4, 'nonpara': 38, 'doubletwin': 34, 'free_nonpara': 1}
+1068 OK {'N': 1068, 'T': 496, 'C': 38, 'units': 62, 'mixed': 3, 'leftovers': 35, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 3, 'nonpara': 38, 'doubletwin': 34, 'free_nonpara': 1}
+1070 OK {'N': 1070, 'T': 496, 'C': 39, 'units': 62, 'mixed': 2, 'leftovers': 37, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 2, 'nonpara': 38, 'doubletwin': 34, 'free_nonpara': 2}
+1072 OK {'N': 1072, 'T': 496, 'C': 40, 'units': 62, 'mixed': 2, 'leftovers': 39, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 1, 'nonpara': 38, 'doubletwin': 34, 'free_nonpara': 2}
+1074 OK {'N': 1074, 'T': 496, 'C': 41, 'units': 62, 'mixed': 2, 'leftovers': 41, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 0, 'nonpara': 38, 'doubletwin': 34, 'free_nonpara': 2}
+1076 FAIL no feasible T
+1078 FAIL no feasible T
+1080 FAIL no feasible T
+1082 FAIL no feasible T
+1084 FAIL no feasible T
+1086 OK {'N': 1086, 'T': 504, 'C': 39, 'units': 63, 'mixed': 2, 'leftovers': 37, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 2, 'nonpara': 39, 'doubletwin': 34, 'free_nonpara': 3}
+1088 OK {'N': 1088, 'T': 504, 'C': 40, 'units': 63, 'mixed': 2, 'leftovers': 39, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 1, 'nonpara': 39, 'doubletwin': 34, 'free_nonpara': 3}
+1090 OK {'N': 1090, 'T': 504, 'C': 41, 'units': 63, 'mixed': 3, 'leftovers': 33, 'spare_octets': 1, 'Psi': 41, 'c1_exps': 0, 'nonpara': 39, 'doubletwin': 34, 'free_nonpara': 2}
+1092 FAIL no feasible T
+1094 FAIL no feasible T
+1096 FAIL no feasible T
+1098 FAIL no feasible T
+1100 OK {'N': 1100, 'T': 512, 'C': 38, 'units': 64, 'mixed': 2, 'leftovers': 35, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 3, 'nonpara': 39, 'doubletwin': 34, 'free_nonpara': 3}
+1102 OK {'N': 1102, 'T': 512, 'C': 39, 'units': 64, 'mixed': 2, 'leftovers': 37, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 2, 'nonpara': 39, 'doubletwin': 34, 'free_nonpara': 3}
