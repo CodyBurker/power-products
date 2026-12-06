@@ -205,3 +205,13 @@ Numbers: (T) for W1 at A₀ = 10010 holds when TB + LB ≤ 721 (constant form); 
 LB ≤ 251; real ladders use ≤ 45. Each branch's STATUS.md says what is proven and the next step.
 Once all nodes close: integrate into `PowerProducts/` and prove `power_products_ge_5214`; run
 `scripts/check.sh`; audit; lower the certificate target in research/local_agent_cert_prompt.md.
+
+## Final integration (in progress, 2026-12-06)
+
+Branch `integrate/final` = master 825cfca + `cert/finite-range` 68e38cf (merge cb8a8d2) + final
+module `PowerProductsFinal.lean` (`power_products_proven : PowerProductConjecture`, library
+`PowerProductsFinal`) and `scripts/check_final.sh` (commit 0dcbde0). A clean build of 0dcbde0 in a
+fresh clone is running (`lake exe cache get && lake build PowerProductsFinal`); halfway at 15:51
+UTC with no errors and peak memory 9.3 GB with 4 parallel Lean processes. Remaining: finish the clean
+build, run scripts/check.sh, check_certs.sh, check_final.sh, write FINAL_PROOF.md, update README /
+RESEARCH_LOG, merge to master. Not yet declared certified.
