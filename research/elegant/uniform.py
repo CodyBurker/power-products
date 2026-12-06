@@ -91,8 +91,8 @@ def build(n, verbose=False):
         elif L == 5:
             dem[k] = ['F']
         else:
-            head = {0: [], 1: ['F'], 2: ['H'], 3: ['T']}[r]
-            dem[k] = head + ['Q'] * ((L - 5 * (r == 1) - 6 * (r == 2) - 3 * (r == 3)) // 4)
+            head = {0: [], 1: ['T', 'H'], 2: ['H'], 3: ['T']}[r]
+            dem[k] = head + ['Q'] * ((L - 9 * (r == 1) - 6 * (r == 2) - 3 * (r == 3)) // 4)
     need = defaultdict(int)
     for k in dem:
         for g in dem[k]:
@@ -108,10 +108,10 @@ def build(n, verbose=False):
     # --- T2 (long dominoes in S2)
     S2 = [s for s in range(1, N + 1, 2) if 3 * s > N and 2 * s <= N and s in free]
     m = len(S2)
-    h = m // 2
+    t2need = max(0, need['T'] - len(T1))
+    h = m - t2need          # largest admissible gap: T2 sums sit as high as possible
     if h % 2:
         h -= 1
-    t2need = max(0, need['T'] - len(T1))
     if t2need > h:
         raise Fail(f"not enough triples: need {need['T']}, have {len(T1)}+{h}")
     vlow = None
@@ -123,6 +123,23 @@ def build(n, verbose=False):
             vlow = s + s2
     if vlow is None:
         vlow = 2 * S2[0] + 2 * h if S2 else 3 * N // 4
+    # --- coin squares for the 2-adic absorber (E5), at the bottom of V ∩ (2N/3, N]:
+    # (1,3)-square {x, x+1, x+3, x+4} (coin 1) and (1,4)-square {x+7, x+8, x+11, x+12} (coin 2),
+    # x ≡ 2 mod 4: four consecutive V's x..x+12 and the odds x+1, x+3, x+7, x+11.
+    COINX = None
+    x = 2 * N // 3 + 1
+    while x % 4 != 2:
+        x += 1
+    for x in range(x, x + 400, 4):
+        if all(x + d in free for d in (0, 1, 3, 4, 7, 8, 11, 12)):
+            COINX = x
+            break
+    if COINX is None:
+        raise Fail("no coin window")
+    x = COINX
+    take([x, x + 1, x + 3, x + 4, x + 7, x + 8, x + 11, x + 12])
+    groups.append(('Q', [x + 4, x], [x + 3, x + 1]))
+    groups.append(('Q', [x + 12, x + 7], [x + 11, x + 8]))
     # --- F (fives)
     J = need['F']
     if J:
@@ -152,6 +169,9 @@ def build(n, verbose=False):
             raise Fail("no ghost run")
         take([e, e + 2, e + 4, e + 6, e + 8, e + 10, e + 18])
         special.update(e=e)
+    # --- coin squares for the 2-adic absorber (E5): (1,3)-square at x = 2 mod 4 (coin 1) and
+    # (1,4)-square at x+7 (coin 2): {x,x+1,x+3,x+4}, {x+7,x+8,x+11,x+12}; x+5, x+9 stay free.
+    coins = {'x': COINX}
     # --- dominoes from the rest
     rest = sorted(free)
     used = set()
@@ -175,18 +195,33 @@ def build(n, verbose=False):
         a, b = D2.pop(), D2.pop()
         c = D4.pop()
         groups.append(('H', [a + 2, b + 2, c], [a, b, c + 4]))
+    # quads: pair dominoes i, i+2 inside blocks of four consecutive dominoes of a run (coin 4)
     quads = []
     for D, d in ((D2, 2), (D4, 4)):
-        while len(D) >= 2:
-            a, b = D.pop(), D.pop()
+        D.sort()
+        rem = []
+        i = 0
+        while i < len(D):
+            blk = D[i:i + 4]
+            if len(blk) == 4 and all(blk[t + 1] - blk[t] == 2 * d for t in range(3)):
+                for p, q in ((blk[0], blk[2]), (blk[1], blk[3])):
+                    quads.append(('Q', [p, q + d], [p + d, q]))
+                i += 4
+            else:
+                rem.append(D[i])
+                i += 1
+        while len(rem) >= 2:
+            a, b = rem.pop(), rem.pop()
             quads.append(('Q', [a, b + d], [a + d, b]))
+        D[:] = rem
+    quads.sort(key=lambda g: -abs(g[1][1] - g[2][1] - g[1][0] + g[2][0]))
     junk = list(single) + [x for a in D2 for x in (a, a + 2)] + [x for a in D4 for x in (a, a + 4)]
-    if len(quads) < need['Q']:
-        raise Fail(f"junk too large: {len(junk) + 4 * (need['Q'] - len(quads))} vs L1")
-    while len(quads) > need['Q']:
+    if len(quads) + 2 < need['Q']:
+        raise Fail(f"junk too large: {len(junk) + 4 * (need['Q'] - 2 - len(quads))} vs L1")
+    while len(quads) + 2 > need['Q']:
         _, P, M = quads.pop()
         junk += P + M
-    groups += quads
+    groups = quads[:0] + groups + quads
     L1 = len(cols[1])
     if len(junk) != L1:
         raise Fail(f"count mismatch junk {len(junk)} L1 {L1}")
@@ -200,7 +235,7 @@ def build(n, verbose=False):
     if any(pools[t] for t in pools):
         raise Fail("leftover groups " + str({t: len(pools[t]) for t in pools}))
     info = dict(N=N, L1=L1, natjunk=len(single) + 2 * (len(D2) + len(D4)), extra=extra,
-                special=special, need=dict(need), T1=len(T1), h=h)
+                special=special, need=dict(need), T1=len(T1), h=h, coins=coins)
     return cols, assign, junk, extra, special, info
 
 

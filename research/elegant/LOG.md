@@ -35,3 +35,20 @@ Families (`uniform.py`), no search at all:
 TESTED: all column sums (Z) hold, exact permutation, for every n in [70, 1600] and 150 random
 n in [1600, 40000]; no search, no repair window. Failures only for small n (10..69: 25 values).
 Natural junk ≤ 11 (needs ≤ L1). (D) not yet balanced (next step).
+
+## 2026-12-06 — (D) through the E5 absorber (TESTED)
+
+E5 (`exp/elegant-absorber`, `Absorber1D.lean`, LEAN) proves: if the 2-adic defect sizes of the
+flippable items, sorted ascending, form a *complete* sequence (each ≤ 1 + sum of the smaller) and
+the total parity is right, whole-item flips reach any target (`absorber`, `binary_absorber`).
+Adopted in `absorb.py` (items = whole columns and the single cells of column 1):
+- coin 1: (1,3)-square {x, x+1, x+3, x+4}, coin 2: (1,4)-square {x+7, x+8, x+11, x+12}, x ≡ 2 mod 4,
+  placed at the bottom of V ∩ (2N/3, N] (E5 `sq13_coin1`, `sq14_coin2`);
+- coin 4: quads are made from dominoes i and i+2 of a run ((a,a+2),(a+8,a+10) or V analogue),
+  which have a placement of defect 4; fives have a placement of defect 0
+  (x, y, v, y+4, x+2 on offsets 0..4);
+- parity switch: one T1 column {3a | a, 2a} has placements of defect a and 4a.
+Design changes: T2 gap h = m − t2 (sums as high as possible, more room for the five run);
+L ≡ 1 (mod 4), L ≥ 9 columns now take triple + 6-group + quads (fewer fives).
+TESTED: exact permutation, all column sums, **D = 0**, complete defect sequence, for every
+n in [401, 1500] (and most n ≥ 116); failures only for n ≤ 400 (coin window / room at small N).
