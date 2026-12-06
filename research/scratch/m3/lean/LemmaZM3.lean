@@ -1,7 +1,5 @@
-import PowerProducts.LayoutLow
-import PowerProducts.TwinlessLag
-import PowerProducts.GapPairing
-import PowerProducts.Large
+import PowerProducts.M3Interfaces
+import PowerProducts.M3Specs
 import PowerProducts.LemmaZ
 import PowerProducts.GadCounts
 import PowerProducts.Twinless
@@ -9,8 +7,9 @@ import PowerProducts.Twinless
 /-!
 # Node Z of M3: the balance lemma `lemmaZ_m3` (`research/m3_proof.md` §2.6)
 
-Scratch file (not part of the Lake library). Proves `M3I.ZSpec` from `M3I.TargetSpec`
-(the target table, node T, proven elsewhere; here only its statement is used).
+Scratch file (not part of the Lake library). Proves `M3I.ZSpec` (definitions from
+`PowerProducts/M3Interfaces.lean`), using the target table `targetSpec : M3I.TargetSpec`
+(`PowerProducts/M3Specs.lean`).
 
 Reused library lemmas: `exists_key_pairs`, `lz_extract`, `lz_keypair_count`, `lz_nodup_len`,
 `lz_splitAt`, `lz_consAt`, `flatP*`, `gmS`/`smS`/`pmS` (LemmaZ.lean), `cancel_pairs`,
@@ -23,73 +22,7 @@ Reused library lemmas: `exists_key_pairs`, `lz_extract`, `lz_keypair_count`, `lz
 namespace PowerProducts
 namespace M3I
 
-/-! ## Copied verbatim from `research/scratch/m3/lean/Interfaces.lean` (deduplicate at
-integration) -/
 
-/-- Min side `p` of a square `(x, x+p, x+Q, x+p+Q)`. -/
-def sqP (q : Quad) : ℕ := q.2.1 - q.1
-
-/-- Max side `Q` of a square `(x, x+p, x+Q, x+p+Q)`. -/
-def sqQ (q : Quad) : ℕ := q.2.2.1 - q.1
-
-/-- A strictly normalised square: `x < x + p < x + Q` (implies `NormSq`). Every square of M3 is
-of this form (blocks `(1,2)`, ladder `(1,Q)`, gap squares `(g,q)` with `g < q`, windows). -/
-def SqN (q : Quad) : Prop := IsSq q ∧ q.1 < q.2.1 ∧ q.2.1 < q.2.2.1
-
-theorem SqN.normSq {q : Quad} (h : SqN q) : NormSq q := ⟨h.1, h.2.1.le, (h.2.1.trans h.2.2).le⟩
-
-/-- Non-block test (`Bool`). -/
-def nonBlk (q : Quad) : Bool := !decide (IsBlk q)
-
-/-- The twinless count of the non-block squares of a list: shapes of odd multiplicity. All blocks
-form one more shape, counted separately (+1) by the consumer. -/
-def twinlessNB (Rest : List Quad) : ℕ := (oddKeys ((Rest.filter nonBlk).map ish)).card
-
-/-- Defect of an X gadget of type `T` with a block in orientation `sw` (signs `+, +`), as in
-`plus_gadgets` with `ish = (1, 2)`. -/
-def defX (T : (Fin 4 → ℤ) × (Fin 4 → ℤ)) (sw : Bool) : Fin 4 → ℤ :=
-  if sw then T.1 + (2 : ℤ) • T.2 else (2 : ℤ) • T.1 + T.2
-
-/-- **T (Lemma 12).** At most 45 non-AB types; the singles `X` (at most one gadget per non-AB
-type, plus two star gadgets, any orientations) have `|basisCoord (−R) b| ≤ (310, 221, 105, 93)`. -/
-def TargetSpec : Prop :=
-  (tyAll.filter (fun T => T ≠ typAB1 ∧ T ≠ typAB2 ∧ T ≠ typAB3)).card ≤ 45 ∧
-  ∀ (Y : List (((Fin 4 → ℤ) × (Fin 4 → ℤ)) × Bool)) (s1 s2 : Bool),
-    (Y.map Prod.fst).Nodup →
-    (∀ y ∈ Y, y.1 ∈ tyAll ∧ y.1 ≠ typAB1 ∧ y.1 ≠ typAB2 ∧ y.1 ≠ typAB3) →
-    |basisCoord (-((Y.map (fun y => defX y.1 y.2)).sum + defX typStar s1 + defX typStar s2)) 0|
-        ≤ 310 ∧
-    |basisCoord (-((Y.map (fun y => defX y.1 y.2)).sum + defX typStar s1 + defX typStar s2)) 1|
-        ≤ 221 ∧
-    |basisCoord (-((Y.map (fun y => defX y.1 y.2)).sum + defX typStar s1 + defX typStar s2)) 2|
-        ≤ 105 ∧
-    |basisCoord (-((Y.map (fun y => defX y.1 y.2)).sum + defX typStar s1 + defX typStar s2)) 3|
-        ≤ 93
-
-/-- Gadget count of a type. -/
-def cntTy (gads : List (Tile × ℕ)) (T : (Fin 4 → ℤ) × (Fin 4 → ℤ)) : ℕ :=
-  gads.countP (fun g => decide (g.1.typ = T))
-
-/-- **Z (`lemmaZ_m3`, Lemmas 8–12).** (Copied verbatim.) -/
-def ZSpec : Prop :=
-  ∀ (gads : List (Tile × ℕ)) (blk0 : Quad) (Lad Fill Rest : List Quad),
-    (∀ g ∈ gads, GOk g ∧ g.1.typ ∈ tyAll) →
-    (∀ q ∈ blk0 :: (Lad ++ Fill ++ Rest), SqN q) →
-    IsBlk blk0 → (∀ q ∈ Lad, q.2.1 = q.1 + 1) → (∀ q ∈ Fill, IsBlk q) → 50 ≤ Fill.length →
-    33 ≤ Lad.length →
-    (∃ C : List ℕ, C.Perm (1 :: Lad.map sqQ) ∧ Complete C) →
-    310 ≤ (Lad.map sqQ).sum →
-    (∀ q ∈ Rest, 1 ≤ sqP q ∧ sqP q ≤ 20 ∧ sqQ q ≤ (Lad.map sqQ).sum + 1) →
-    (Rest.filter (fun q => 10 < sqP q)).length ≤ 1 →
-    gads.length = 1 + Lad.length + Fill.length + Rest.length →
-    2 ≤ cntTy gads typStar →
-    221 ≤ cntTy gads typAB1 → 105 ≤ cntTy gads typAB2 → 93 ≤ cntTy gads typAB3 →
-    twinlessNB Rest + Lad.length + 5 ≤ cntTy gads typAB1 + cntTy gads typAB2 + cntTy gads typAB3 →
-    ∃ gs : List QG, (∀ g ∈ gs, g.Ok) ∧ (gs.map QG.defZ).sum = 0 ∧
-      (gs.flatMap QG.nums).Perm
-        (gads.flatMap (fun g => gadNums g.1 g.2) ++ (blk0 :: (Lad ++ Fill ++ Rest)).flatMap sqList)
-
-/-! ## End of copied block -/
 
 /-! ## Lemma 11: small coefficient lists are complete -/
 
@@ -158,8 +91,299 @@ theorem signs_small (l : List ℕ) (h1 : ∀ x ∈ l, 1 ≤ x ∧ x ≤ 20)
 
 /-! ## The absorber of M3 -/
 
-/-- **Absorber of M3** (Lemmas 10–12). -/
-theorem absorb_m3 : True := trivial
+theorem map_zip_snd {G : List (Tile × ℕ)} {Q : List Quad} (h : G.length = Q.length)
+    (f : Quad → ℕ) : (G.zip Q).map (fun p : GS => f p.2) = Q.map f := by
+  have : (G.zip Q).map (fun p : GS => f p.2) = ((G.zip Q).map Prod.snd).map f := by
+    rw [List.map_map]; rfl
+  rw [this, List.map_snd_zip h.ge]
+
+theorem mkW_zip_cu_false {G : List (Tile × ℕ)} {Q : List Quad} (h : G.length = Q.length) :
+    (mkW (G.zip Q) false).map WE.cu = Q.map sqQ := by
+  rw [mkW_cu]; exact map_zip_snd h sqQ
+
+theorem mkW_zip_cv_false {G : List (Tile × ℕ)} {Q : List Quad} (h : G.length = Q.length) :
+    (mkW (G.zip Q) false).map WE.cv = Q.map sqP := by
+  rw [mkW_cv]; exact map_zip_snd h sqP
+
+theorem mkW_zip_cu_true {G : List (Tile × ℕ)} {Q : List Quad} (h : G.length = Q.length) :
+    (mkW (G.zip Q) true).map WE.cu = Q.map sqP := by
+  rw [mkW_cu]; exact map_zip_snd h sqP
+
+theorem mkW_zip_cv_true {G : List (Tile × ℕ)} {Q : List Quad} (h : G.length = Q.length) :
+    (mkW (G.zip Q) true).map WE.cv = Q.map sqQ := by
+  rw [mkW_cv]; exact map_zip_snd h sqQ
+
+theorem mkW_blk_cu (p : GS) (h : IsBlk p.2) (f : Bool) :
+    (mkW [p] f).map WE.cu = [if f then 1 else 2] := by
+  obtain ⟨-, h1, h2⟩ := h
+  cases f <;> simp [mkW, WE.cu, h1, h2]
+
+theorem mkW_blk_cv (p : GS) (h : IsBlk p.2) (f : Bool) :
+    (mkW [p] f).map WE.cv = [if f then 2 else 1] := by
+  obtain ⟨-, h1, h2⟩ := h
+  cases f <;> simp [mkW, WE.cv, h1, h2]
+
+theorem mkW_zip_ok {G : List (Tile × ℕ)} {Q : List Quad} {U V : Fin 4 → ℤ}
+    (hG : ∀ g ∈ G, GOk g ∧ g.1.typ = (U, V)) (hQ : ∀ q ∈ Q, NormSq q) (sw : Bool) :
+    ∀ e ∈ mkW (G.zip Q) sw, e.Ok ∧ e.HasType U V :=
+  mkW_ok (fun p hp => by
+    have := List.of_mem_zip hp
+    exact ⟨(hG _ this.1).1, (hG _ this.1).2, hQ _ this.2⟩) sw
+
+theorem blk_normSq {q : Quad} (h : IsBlk q) : NormSq q := ⟨h.1, by have := h.2.1; omega,
+  by have := h.2.2; omega⟩
+
+/-- **Absorber of M3** (Lemmas 10–12, `research/m3_proof.md` §2.6). Singles `xs :: X` with
+blocks (signs `+,+`; `xs` a star gadget carrying the parity flip `f4`), flip blocks `b1, b2, b3`,
+the rung-0 block `r0` (family AB1, e1 coefficient 1), and the gadget lists `G1, G2, G3` of the three
+AB types with squares `Q1, Q2, Q3` (e1 coefficient = max side, other coefficient = min side). -/
+theorem absorb_m3 (X : List GS) (xs b1 b2 b3 r0 : GS) (G1 G2 G3 : List (Tile × ℕ))
+    (Q1 Q2 Q3 : List Quad) (T : Fin 4 → ℤ)
+    (hX : ∀ p ∈ xs :: X, GOk p.1 ∧ IsBlk p.2)
+    (hxs : xs.1.1.typ = typStar)
+    (hb1 : GOk b1.1 ∧ b1.1.1.typ = typAB1 ∧ IsBlk b1.2)
+    (hr0 : GOk r0.1 ∧ r0.1.1.typ = typAB1 ∧ IsBlk r0.2)
+    (hb2 : GOk b2.1 ∧ b2.1.1.typ = typAB2 ∧ IsBlk b2.2)
+    (hb3 : GOk b3.1 ∧ b3.1.1.typ = typAB3 ∧ IsBlk b3.2)
+    (hG1 : ∀ g ∈ G1, GOk g ∧ g.1.typ = typAB1) (hG2 : ∀ g ∈ G2, GOk g ∧ g.1.typ = typAB2)
+    (hG3 : ∀ g ∈ G3, GOk g ∧ g.1.typ = typAB3)
+    (hl1 : G1.length = Q1.length) (hl2 : G2.length = Q2.length) (hl3 : G3.length = Q3.length)
+    (hQ : ∀ q ∈ Q1 ++ Q2 ++ Q3, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20)
+    (hbig : ((Q1 ++ Q2 ++ Q3).map sqP).countP (fun x => 10 < x) ≤ 1)
+    (ho1 : 11 ≤ (Q1.map sqP).count 1) (ho2 : 11 ≤ (Q2.map sqP).count 1)
+    (ho3 : 11 ≤ (Q3.map sqP).count 1)
+    (hn1 : 20 ≤ Q1.length) (hn2 : 20 ≤ Q2.length) (hn3 : 20 ≤ Q3.length)
+    (hE1 : ∃ C D : List ℕ, Complete C ∧ 1 ≤ C.sum ∧ (∀ x ∈ D, x ≤ C.sum + 1) ∧
+      (1 :: (Q1 ++ Q2 ++ Q3).map sqQ).Perm (C ++ D))
+    (hT : ∀ f4 : Bool, ∀ b,
+      |basisCoord (-((X.map (fun p => dX p false)).sum + dX xs f4)) b| ≤ T b)
+    (hT0 : T 0 ≤ 1 + ((Q1 ++ Q2 ++ Q3).map sqQ).sum)
+    (hT1 : T 1 ≤ Q1.length + 3) (hT2 : T 2 ≤ Q2.length + 1) (hT3 : T 3 ≤ Q3.length + 1) :
+    ∃ gs : List QG, (∀ g ∈ gs, g.Ok) ∧ (gs.map QG.defZ).sum = 0 ∧
+      ((gs.flatMap QG.nums : List ℕ) : Multiset ℕ) =
+        pmS (xs :: X) + pmS [b1, r0, b2, b3] + gmS (G1 ++ G2 ++ G3) + smS (Q1 ++ Q2 ++ Q3) := by
+  set R1 := mkW [r0] true ++ mkW (G1.zip Q1) false with hR1
+  set R2 := mkW (G2.zip Q2) true with hR2
+  set R3 := mkW (G3.zip Q3) true with hR3
+  set R0 : Fin 4 → ℤ := (X.map (fun p => dX p false)).sum with hR0
+  obtain ⟨f1, f2, f3, f4, p0, p1, p2, p3⟩ := parity_fix (basisCoord (-R0) 0) (basisCoord (-R0) 1)
+    (basisCoord (-R0) 2) (basisCoord (-R0) 3)
+    ((R1.map WE.cu).sum + (R2.map WE.cv).sum + (R3.map WE.cv).sum) (R1.map WE.cv).sum
+    (R2.map WE.cu).sum (R3.map WE.cu).sum
+  -- the singles
+  set Y : List ((Tile × ℕ) × Quad × Bool) :=
+    X.map (fun p => (p.1, p.2, false)) ++ [(xs.1, xs.2, f4)] with hY
+  obtain ⟨gsX, okX, sumX, permX⟩ := plus_gadgets Y (by
+    intro y hy
+    simp only [hY, List.mem_append, List.mem_map, List.mem_singleton] at hy
+    rcases hy with ⟨p, hp, rfl⟩ | rfl
+    · exact ⟨(hX p (by simp [hp])).1, (hX p (by simp [hp])).2.1⟩
+    · exact ⟨(hX xs (by simp)).1, (hX xs (by simp)).2.1⟩)
+  set R : Fin 4 → ℤ := R0 + dX xs f4 with hRdef
+  have hsumY : (Y.map (fun x => (if x.2.2 then (ish x.2.1).1 else (ish x.2.1).2) • x.1.1.typ.1 +
+      (if x.2.2 then (ish x.2.1).2 else (ish x.2.1).1) • x.1.1.typ.2)).sum = R := by
+    simp only [hY, List.map_append, List.map_map, List.sum_append, List.map_cons, List.map_nil,
+      List.sum_cons, List.sum_nil, add_zero, hRdef, hR0]
+    rfl
+  have ht : ∀ b, |basisCoord (-R) b| ≤ T b := hT f4
+  have hd : ∀ b, basisCoord (-R) b = basisCoord (-R0) b -
+      (if f4 then (![7, -4, 0, 1] : Fin 4 → ℤ) else ![8, -5, 0, 2]) b := by
+    have hx := (hX xs (by simp)).2
+    intro b
+    simp only [hRdef, dX, blk_ish hx, hxs, typStar]
+    cases f4 <;> fin_cases b <;> simp [basisCoord, Matrix.vecHead, Matrix.vecTail] <;> ring
+  -- the absorber
+  set W1 := mkW [b1] f1 ++ R1 with hW1d
+  set W2 := mkW [b2] f2 ++ R2 with hW2d
+  set W3 := mkW [b3] f3 ++ R3 with hW3d
+  -- parities
+  have par0 : basisCoord (-R) 0 ≡
+      (((W1.map WE.cu ++ W2.map WE.cv ++ W3.map WE.cv).sum : ℕ) : ℤ) [ZMOD 2] := by
+    unfold Int.ModEq
+    rw [hd 0]
+    simp only [hW1d, hW2d, hW3d, List.map_append, List.sum_append, blk_cu b1 hb1.2.2,
+      blk_cv b2 hb2.2.2, blk_cv b3 hb3.2.2]
+    push_cast
+    cases f1 <;> cases f2 <;> cases f3 <;> cases f4 <;> simp at p0 ⊢ <;> omega
+  have par1 : basisCoord (-R) 1 ≡ (((W1.map WE.cv).sum : ℕ) : ℤ) [ZMOD 2] := by
+    unfold Int.ModEq
+    rw [hd 1]
+    simp only [hW1d, List.map_append, List.sum_append, blk_cv b1 hb1.2.2]
+    push_cast
+    cases f1 <;> cases f4 <;> simp at p1 ⊢ <;> omega
+  have par2 : basisCoord (-R) 2 ≡ (((W2.map WE.cu).sum : ℕ) : ℤ) [ZMOD 2] := by
+    unfold Int.ModEq
+    rw [hd 2]
+    simp only [hW2d, List.map_append, List.sum_append, blk_cu b2 hb2.2.2]
+    push_cast
+    cases f2 <;> cases f4 <;> simp at p2 ⊢ <;> omega
+  have par3 : basisCoord (-R) 3 ≡ (((W3.map WE.cu).sum : ℕ) : ℤ) [ZMOD 2] := by
+    unfold Int.ModEq
+    rw [hd 3]
+    simp only [hW3d, List.map_append, List.sum_append, blk_cu b3 hb3.2.2]
+    push_cast
+    cases f3 <;> cases f4 <;> simp at p3 ⊢ <;> omega
+  -- explicit coefficient lists
+  have hr0cu : (mkW [r0] true).map WE.cu = [1] := by
+    rw [mkW_blk_cu r0 hr0.2.2]; rfl
+  have hr0cv : (mkW [r0] true).map WE.cv = [2] := by
+    rw [mkW_blk_cv r0 hr0.2.2]; rfl
+  have eW1u : W1.map WE.cu = [if f1 then 1 else 2] ++ ([1] ++ Q1.map sqQ) := by
+    rw [hW1d, hR1, List.map_append, List.map_append, mkW_blk_cu b1 hb1.2.2, hr0cu,
+      mkW_zip_cu_false hl1]
+  have eW1v : W1.map WE.cv = [if f1 then 2 else 1] ++ ([2] ++ Q1.map sqP) := by
+    rw [hW1d, hR1, List.map_append, List.map_append, mkW_blk_cv b1 hb1.2.2, hr0cv,
+      mkW_zip_cv_false hl1]
+  have eW2u : W2.map WE.cu = [if f2 then 1 else 2] ++ Q2.map sqP := by
+    rw [hW2d, hR2, List.map_append, mkW_blk_cu b2 hb2.2.2, mkW_zip_cu_true hl2]
+  have eW2v : W2.map WE.cv = [if f2 then 2 else 1] ++ Q2.map sqQ := by
+    rw [hW2d, hR2, List.map_append, mkW_blk_cv b2 hb2.2.2, mkW_zip_cv_true hl2]
+  have eW3u : W3.map WE.cu = [if f3 then 1 else 2] ++ Q3.map sqP := by
+    rw [hW3d, hR3, List.map_append, mkW_blk_cu b3 hb3.2.2, mkW_zip_cu_true hl3]
+  have eW3v : W3.map WE.cv = [if f3 then 2 else 1] ++ Q3.map sqQ := by
+    rw [hW3d, hR3, List.map_append, mkW_blk_cv b3 hb3.2.2, mkW_zip_cv_true hl3]
+  have hQ1 : ∀ q ∈ Q1, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20 := fun q h => hQ q (by simp [h])
+  have hQ2 : ∀ q ∈ Q2, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20 := fun q h => hQ q (by simp [h])
+  have hQ3 : ∀ q ∈ Q3, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20 := fun q h => hQ q (by simp [h])
+  have hbig' : (Q1.map sqP).countP (fun x => 10 < x) + (Q2.map sqP).countP (fun x => 10 < x) +
+      (Q3.map sqP).countP (fun x => 10 < x) ≤ 1 := by
+    simpa only [List.map_append, List.countP_append] using hbig
+  -- direction 0 (e1)
+  have sg0 : ∃ s : List Bool, s.length = (W1.map WE.cu ++ W2.map WE.cv ++ W3.map WE.cv).length ∧
+      sgnSum s (W1.map WE.cu ++ W2.map WE.cv ++ W3.map WE.cv) = basisCoord (-R) 0 := by
+    obtain ⟨C, D, hC, hC1, hD, hCD⟩ := hE1
+    have hP : (W1.map WE.cu ++ W2.map WE.cv ++ W3.map WE.cv).Perm
+        ((D ++ [if f1 then 1 else 2, if f2 then 2 else 1, if f3 then 2 else 1]) ++ C) := by
+      rw [eW1u, eW2v, eW3v]
+      refine List.perm_iff_count.2 (fun a => ?_)
+      have := hCD.count_eq a
+      simp only [List.map_append, List.count_append, List.count_cons, List.count_nil] at this ⊢
+      omega
+    refine signs_of_perm_complete hP (complete_append_of_le hC ?_) _ ?_ par0
+    · intro x hx
+      rcases List.mem_append.1 hx with hx | hx
+      · exact hD x hx
+      · simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+        rcases hx with rfl | rfl | rfl <;> split_ifs <;> omega
+    · refine (ht 0).trans (hT0.trans ?_)
+      rw [eW1u, eW2v, eW3v]
+      simp only [List.map_append, List.sum_append, List.sum_cons, List.sum_nil]
+      push_cast
+      split_ifs <;> omega
+  have sg1 : ∃ s : List Bool, s.length = (W1.map WE.cv).length ∧
+      sgnSum s (W1.map WE.cv) = basisCoord (-R) 1 := by
+    have hm : ∀ x ∈ W1.map WE.cv, 1 ≤ x ∧ x ≤ 20 := by
+      rw [eW1v]
+      intro x hx
+      simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false, List.mem_map] at hx
+      rcases hx with rfl | rfl | ⟨q, hq, rfl⟩
+      · split_ifs <;> omega
+      · omega
+      · exact (hQ1 q hq).2
+    refine signs_small _ hm ?_ ?_ ?_ _ ?_ par1
+    · rw [eW1v]; simp only [List.countP_append]; have h := hbig'; split_ifs <;> simp at h ⊢ <;> omega
+    · rw [eW1v]; simp only [List.count_append]; omega
+    · rw [eW1v]; simp; omega
+    · refine (ht 1).trans (hT1.trans ?_)
+      have := length_le_sum_of_pos (Q1.map sqP) (fun x hx => by
+        obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hx; exact (hQ1 q hq).2.1)
+      have hn : Q1.length + 3 ≤ (W1.map WE.cv).sum := by
+        rw [eW1v]
+        simp only [List.length_map, List.sum_append, List.sum_cons, List.sum_nil] at this ⊢
+        split_ifs <;> omega
+      exact_mod_cast hn
+  have sg2 : ∃ s : List Bool, s.length = (W2.map WE.cu).length ∧
+      sgnSum s (W2.map WE.cu) = basisCoord (-R) 2 := by
+    have hm : ∀ x ∈ W2.map WE.cu, 1 ≤ x ∧ x ≤ 20 := by
+      rw [eW2u]
+      intro x hx
+      simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false, List.mem_map] at hx
+      rcases hx with rfl | ⟨q, hq, rfl⟩
+      · split_ifs <;> omega
+      · exact (hQ2 q hq).2
+    refine signs_small _ hm ?_ ?_ ?_ _ ?_ par2
+    · rw [eW2u]; simp only [List.countP_append]; have h := hbig'; split_ifs <;> simp at h ⊢ <;> omega
+    · rw [eW2u]; simp only [List.count_append]; omega
+    · rw [eW2u]; simp; omega
+    · refine (ht 2).trans (hT2.trans ?_)
+      have := length_le_sum_of_pos (Q2.map sqP) (fun x hx => by
+        obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hx; exact (hQ2 q hq).2.1)
+      have hn : Q2.length + 1 ≤ (W2.map WE.cu).sum := by
+        rw [eW2u]
+        simp only [List.length_map, List.sum_append, List.sum_cons, List.sum_nil] at this ⊢
+        split_ifs <;> omega
+      exact_mod_cast hn
+  have sg3 : ∃ s : List Bool, s.length = (W3.map WE.cu).length ∧
+      sgnSum s (W3.map WE.cu) = basisCoord (-R) 3 := by
+    have hm : ∀ x ∈ W3.map WE.cu, 1 ≤ x ∧ x ≤ 20 := by
+      rw [eW3u]
+      intro x hx
+      simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false, List.mem_map] at hx
+      rcases hx with rfl | ⟨q, hq, rfl⟩
+      · split_ifs <;> omega
+      · exact (hQ3 q hq).2
+    refine signs_small _ hm ?_ ?_ ?_ _ ?_ par3
+    · rw [eW3u]; simp only [List.countP_append]; have h := hbig'; split_ifs <;> simp at h ⊢ <;> omega
+    · rw [eW3u]; simp only [List.count_append]; omega
+    · rw [eW3u]; simp; omega
+    · refine (ht 3).trans (hT3.trans ?_)
+      have := length_le_sum_of_pos (Q3.map sqP) (fun x hx => by
+        obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hx; exact (hQ3 q hq).2.1)
+      have hn : Q3.length + 1 ≤ (W3.map WE.cu).sum := by
+        rw [eW3u]
+        simp only [List.length_map, List.sum_append, List.sum_cons, List.sum_nil] at this ⊢
+        split_ifs <;> omega
+      exact_mod_cast hn
+  -- types
+  have ty1 : ∀ e ∈ W1, e.Ok ∧ e.HasType (basisVec 0) (basisVec 1) := by
+    intro e he
+    simp only [hW1d, hR1, List.mem_append] at he
+    rcases he with h | h | h
+    · exact mkW_ok (fun p hp => by
+        simp only [List.mem_singleton] at hp; subst hp
+        exact ⟨hb1.1, hb1.2.1, blk_normSq hb1.2.2⟩) _ e h
+    · exact mkW_ok (fun p hp => by
+        simp only [List.mem_singleton] at hp; subst hp
+        exact ⟨hr0.1, hr0.2.1, blk_normSq hr0.2.2⟩) _ e h
+    · exact mkW_zip_ok hG1 (fun q hq => (hQ1 q hq).1.normSq) _ e h
+  have ty2 : ∀ e ∈ W2, e.Ok ∧ e.HasType (basisVec 2) (basisVec 0) := by
+    intro e he
+    simp only [hW2d, hR2, List.mem_append] at he
+    rcases he with h | h
+    · exact mkW_ok (fun p hp => by
+        simp only [List.mem_singleton] at hp; subst hp
+        exact ⟨hb2.1, hb2.2.1, blk_normSq hb2.2.2⟩) _ e h
+    · exact mkW_zip_ok hG2 (fun q hq => (hQ2 q hq).1.normSq) _ e h
+  have ty3 : ∀ e ∈ W3, e.Ok ∧ e.HasType (basisVec 3) (basisVec 0) := by
+    intro e he
+    simp only [hW3d, hR3, List.mem_append] at he
+    rcases he with h | h
+    · exact mkW_ok (fun p hp => by
+        simp only [List.mem_singleton] at hp; subst hp
+        exact ⟨hb3.1, hb3.2.1, blk_normSq hb3.2.2⟩) _ e h
+    · exact mkW_zip_ok hG3 (fun q hq => (hQ3 q hq).1.normSq) _ e h
+  obtain ⟨gsW, okW, sumW, permW⟩ := absorb W1 W2 W3 ty1 ty2 ty3 R sg0 sg1 sg2 sg3
+  refine ⟨gsX ++ gsW, ?_, ?_, ?_⟩
+  · intro g hg
+    rcases List.mem_append.1 hg with hg | hg
+    exacts [okX g hg, okW g hg]
+  · rw [List.map_append, List.sum_append, sumX, hsumY, add_comm]; exact sumW
+  · rw [List.flatMap_append, ← Multiset.coe_add, Multiset.coe_eq_coe.2 permX,
+      Multiset.coe_eq_coe.2 permW]
+    simp only [hY, hW1d, hW2d, hW3d, hR1, hR2, hR3, List.flatMap_append, mkW_flat,
+      List.flatMap_map, List.flatMap_cons, List.flatMap_nil, List.append_nil]
+    have hp : pnums = fun a => gadNums a.1.1 a.1.2 ++ sqList a.2 := rfl
+    have e1 := pmS_zip G1 Q1 hl1
+    have e2 := pmS_zip G2 Q2 hl2
+    have e3 := pmS_zip G3 Q3 hl3
+    simp only [pmS, gmS, smS, hp, List.flatMap_append, List.flatMap_cons, List.flatMap_nil,
+      List.append_nil, ← Multiset.coe_add] at e1 e2 e3 ⊢
+    refine Multiset.ext.2 fun a => ?_
+    have c1 := congrArg (Multiset.count a) e1
+    have c2 := congrArg (Multiset.count a) e2
+    have c3 := congrArg (Multiset.count a) e3
+    simp only [Multiset.count_add] at c1 c2 c3 ⊢
+    omega
 
 /-! ## Lemma Z of M3 -/
 
