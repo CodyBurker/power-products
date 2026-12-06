@@ -31,7 +31,12 @@ print(" ".join("Certs."+m.rsplit("/",1)[-1][:-5] for m in d["modules"]))' 2>/dev
 
   LEAN=0; AUDIT=skipped
   if [ -n "${MODS:-}" ]; then
-    if lake build -j "$JOBS" $MODS >/tmp/w0build_${lo}.log 2>&1 && scripts/check_certs.sh $MODS >/tmp/w0audit_${lo}.log 2>&1; then
+    BUILD_OK=1
+    : > /tmp/w0build_${lo}.log
+    for m in $MODS; do
+      lake build "$m" >>/tmp/w0build_${lo}.log 2>&1 || BUILD_OK=0
+    done
+    if [ "$BUILD_OK" -eq 1 ] && scripts/check_certs.sh $MODS >/tmp/w0audit_${lo}.log 2>&1; then
       LEAN=1; AUDIT=ok
     else
       AUDIT=FAILED; echo "$lo..$hi" >> data/cert_range_failures.txt
