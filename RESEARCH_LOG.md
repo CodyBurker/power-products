@@ -1113,3 +1113,20 @@ negative result: nothing worst-case provable below n ≈ 3400. Fill below A for 
   `PowerProducts/M3.lean` is unchanged (regression baseline).
 - Remaining for the full conjecture: per-n certificates for 1001 ≤ n ≤ 6697
   (`research/local_agent_cert_prompt.md` updated) and the final `Main.lean`.
+
+## 2026-12-06 — W1 in the library: Lean proves the conjecture for every n ≥ 5398
+
+- Copied from `m4/structure` 4e49d07 (`research/m4/structure/lean/`) into `PowerProducts/W1/`:
+  pinned copies `LayoutW1`, `TwinW1`, `RunTable`, `ERun`, `FloatLadder`, `PoolLadder` and the W1
+  chain `W1Interfaces`, `W1U`, `LadW1`, `W1Closed`, `W1Final`. Changes: imports renamed to
+  `PowerProducts.W1.*`, `#print axioms` lines dropped, one comment updated; proofs unchanged.
+  `CellsP` and `TopSeed` are not imported. None of the pinned copies duplicates a library module
+  (namespaces `W1L`, `M4W`, `FLD`, `ER`, `FL`, `PL`, `W1` are new), so no renaming was needed.
+- Headline `PowerProducts/W1.lean`: **`power_products_ge_5398 (n) (hn : 5398 ≤ n) : Nonempty
+  (Solution n)`** = `W1.power_products_ge_5398` (W1 for 5398 ≤ n < 6698 with
+  `LayoutW 5398 10332 457`, `ladPickU_33`, `M4W.twinCountQ`, `numWU_q`, `lemmaZ_q_m3`;
+  `power_products_ge_6698` above). Picked up by the `PowerProducts.+` glob. `scripts/check.sh`
+  passes; axioms propext, Classical.choice, Quot.sound.
+- Threshold history: … → 8462 (M3) → 6698 (M4 stage 1) → 5398 (W1). M3.lean and M4.lean unchanged.
+- Remaining for the full conjecture: per-n certificates for 1001 ≤ n ≤ 5397
+  (`research/local_agent_cert_prompt.md` updated) and the final `Main.lean`.

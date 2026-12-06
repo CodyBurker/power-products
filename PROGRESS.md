@@ -3,18 +3,19 @@
 **Read this first.** Then `research/plan_review.md` (the plan in force) and the tail of
 `RESEARCH_LOG.md`. Keep this file short and current; history belongs in the log.
 
-_Last updated: 2026-12-06 (M4 stage 1 in Lean: `power_products_ge_6698`; remaining gap 1000 < n < 6698)._
+_Last updated: 2026-12-06 (W1 in Lean: `power_products_ge_5398`; remaining gap 1000 < n < 5398)._
 
 ## Status of the main conjecture
 
 `PowerProductConjecture` (∀ n ≥ 3, `Nonempty (Solution n)`): **UNRESOLVED in Lean**.
 
-**General threshold now 6698, Lean-certified (2026-12-06): `power_products_ge_6698 : ∀ n ≥ 6698,
-Nonempty (Solution n)` is PROVEN in Lean** (`PowerProducts/M4.lean`, modules `PowerProducts/M4/*.lean`;
-M4 stage 1 = construction M3 plus zero-sum quads; axioms propext, Classical.choice, Quot.sound only;
-`scripts/check.sh` passes). With `solution_of_le_1000`, **the only gap left is 1000 < n < 6698**.
-Threshold history: 2⁵⁶ + 10⁶ (M1) → 2⁵⁶ + 42000 → 8462 (M3) → 6698 (M4 stage 1). M3's
-`power_products_ge_8462` stays in the library as the regression baseline.
+**General threshold now 5398, Lean-certified (2026-12-06): `power_products_ge_5398 : ∀ n ≥ 5398,
+Nonempty (Solution n)` is PROVEN in Lean** (`PowerProducts/W1.lean`, modules `PowerProducts/W1/*.lean`;
+W1 route for 5398 ≤ n < 6698, M4 stage 1 above; axioms propext, Classical.choice, Quot.sound only;
+`scripts/check.sh` passes). With `solution_of_le_1000`, **the only gap left is 1000 < n < 5398**.
+Threshold history: 2⁵⁶ + 10⁶ (M1) → 2⁵⁶ + 42000 → 8462 (M3) → 6698 (M4 stage 1) → 5398 (W1).
+`power_products_ge_8462` (M3.lean) and `power_products_ge_6698` (M4.lean) stay in the library as
+regression baselines.
 
 **Milestone M3 reached 2026-12-06: `power_products_ge_8462 : ∀ n ≥ 8462, Nonempty (Solution n)` is
 PROVEN in Lean** (`PowerProducts/M3.lean`; construction M3, `research/m3_proof.md`, audited;
@@ -186,15 +187,17 @@ See `git log -1 master`. This file is updated in the same commit as the work it 
 
 Goal: lower the general Lean threshold below 8462. M3 (`power_products_ge_8462`) stays the
 verified fallback. **Stage 1 is on `master` since 2026-12-06: `power_products_ge_6698`
-(`PowerProducts/M4.lean`, from `m4/lean` a1fa62b).** The rest below is on the branches named.
+(`PowerProducts/M4.lean`, from `m4/lean` a1fa62b).** **W1 is on `master` since 2026-12-06:
+`power_products_ge_5398` (`PowerProducts/W1.lean`, from `m4/structure` 4e49d07); the rows below are
+DONE for the 5398 route** (room 457 at A₀ = 10332; the 5214 / 3198 routes remain open further work).
 
 | Node | Branch / files | State |
 |------|----------------|-------|
-| W1 composition, room 412 route | `m4/structure`, research/m4/structure/lean/W1Closed.lean (`w1_5214`, `w1_5214_m3table`) | proven, conditional on LadPick, TwinCount(Q), NumW, ZSpecW |
-| Layout `LayoutW 5214 10010 412`, `LayoutW 3198 6180 210` | `w0/layout`, research/m4/w0/layout/LayoutW1.lean | proven (both sharp) |
-| LadPick (ladder; pool form wanted, A₀ = 10010 first) | `w0/absorber` (H3) | open, top priority |
-| TwinCountQ (premise twinlessNB Rest + 91 ≤ |Rest|) + LemmaZ4 (ZSpecW twQ) | `m4/lean`, research/m4/lean/ (tb_check.py: TB(10010) = 470) | in progress; xSpec4 proven |
-| TwinCountQ premise from gadget count over A ∈ [10010, 16121] | `m4/structure` | open (margin 217 at 10010) |
+| W1 composition, room 412 route | `m4/structure`, research/m4/structure/lean/W1Closed.lean (`w1_5214`, `w1_5214_m3table`) | DONE (W1Final, in library as PowerProducts/W1/) |
+| Layout `LayoutW 5214 10010 412`, `LayoutW 3198 6180 210` | `w0/layout`, research/m4/w0/layout/LayoutW1.lean | proven (both sharp); `LayoutW 5398 10332 457` DONE in library |
+| LadPick (ladder; pool form wanted, A₀ = 10010 first) | `w0/absorber` (H3) | DONE (`ladPickU_33`, pool_ladder_A9) |
+| TwinCountQ (premise twinlessNB Rest + 91 ≤ |Rest|) + LemmaZ4 (ZSpecW twQ) | `m4/lean`, research/m4/lean/ (tb_check.py: TB(10010) = 470) | DONE (`M4W.twinCountQ`, `lemmaZ_q_m3`) |
+| TwinCountQ premise from gadget count over A ∈ [10010, 16121] | `m4/structure` | DONE for the 5398 route (`numWU_q`) |
 | Fill below A for room 210 (n ≥ 3198) | `m4/structure`, plan in w0_proof.md §11 | Lean steps 1–3 started |
 | Greedy X lemma (H2) | `w0/lean-small` | lower priority |
 
