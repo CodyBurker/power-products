@@ -49,3 +49,12 @@ N → 2N needs only (i) one rebalancing per set bit of N, (ii) boundary patterns
 N ≢ 0 (mod 8) and for 2N + 2, (iii) the 2-adic balance. Next: make (i) combinatorial by
 working with small zero-sum *atoms* (sizes 3, 4, 5) packed into columns — splitting doubles
 atom counts, and rebalancing becomes swapping atoms of sizes differing by 1.
+
+## 2026-12-06 — S1, S2 in Lean
+
+**LEAN** `research/elegant_induction/Split.lean` (checked with `lake env lean`, whole file):
+* `split_mem`, `split_surj`, `split_inj` (S1): for `N % 8 = 0`, `(x, ±) ↦ 2x ± d(x)` maps E(N)
+  into E(2N), onto E(2N), injectively (E(N) given by its explicit description `inE`).
+* `group_split` (S2): zero-sum signed family of numbers odd or ≡ 2 (mod 4) ⇒ ∃ ε = ±1 with both
+  halves zero-sum (via `signs_one_two`, `balanced_signs`; parity argument in ZMod 2 / ZMod 4).
+* `#print axioms` for all four: [propext, Classical.choice, Quot.sound].
