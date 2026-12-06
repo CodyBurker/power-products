@@ -3,7 +3,7 @@
 Goal: Lean theorem `∀ n ≥ n0, Nonempty (Solution n)` (n0 = 4096) by the binary design.
 Labels: LEAN (file, theorem, axioms only propext/Classical.choice/Quot.sound), PAPER, TESTED, CONJ.
 
-Interface **v2** (2026-12-06): for n ≡ 1 (mod 4) the extra base is `j·j` (square gadget
+Interface **v3** (2026-12-06): the coin bank is a chain of levels (`LevelChain`, `levelTotal`, proven sufficient by `smaller_of_levels`); `DesignOK` now carries the completeness condition directly. Interface v2: for n ≡ 1 (mod 4) the extra base is `j·j` (square gadget
 `(j²)^e = j^(2e)`, defect 0, cell 0 of column j), replacing the v1 `3j` ghost.
 
 ## Files
@@ -41,8 +41,8 @@ Interface **v2** (2026-12-06): for n ≡ 1 (mod 4) the extra base is `j·j` (squ
 | ghost | n≡1 (4): j ∈ colKeys n, 2n < 4 j², j² ≤ 2n | arithmetic | OPEN (L2 proves existence of j = 3b) |
 | zero | every group zero-sum | identities | OPEN (family lemmas here / L1 Atoms) |
 | cover | exponents used ~ expList n j | exact cover + junk ≤ L1 | OPEN — the hard one |
-| bank1/bank2/bank4/bankW/wRange | defects 1, 2; ≥ m fours; ≥ t copies of w, 4 < w ≤ 4m+4 | absorber (counting) | OPEN |
-| maxBound | every defect ≤ 4m + 4 + t·w | absorber (crude bound) | OPEN |
+| bank1/bank2/bank4/lvDistinct/bankLv/chain (v3) | defects 1, 2; ≥ m fours; levels (c_i, w_i) distinct values, ≥ c_i copies of w_i, `LevelChain (4m+4) levels`: 4 < w_i ≤ 4m+4+Σ_{j<i} c_j w_j | absorber (counting) | OPEN. Intended: m ≥ 1, levels [(#F, 8) (fives in order (x+2,y,v,y+4,x), `BinaryFinal.five8_ok`), (t2, 2h) (T2)] |
+| maxBound | every defect ≤ 4m + 4 + levelTotal levels | absorber (crude bound) | OPEN |
 | parity | Σ defects even | absorber | OPEN |
 
 Defect conventions: `gDefect g = Σ_right pos·e − Σ_left pos·e` from position 0; for a zero-sum

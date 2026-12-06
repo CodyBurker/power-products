@@ -749,6 +749,15 @@ theorem five_ok (k i x u : ℕ) : colOK (five k i x u) ∧ defect (five k i x u)
   refine ⟨Or.inr (by simp [five, eSum]; ring), ?_⟩
   simp [five, defect, iSumCol]; push_cast; ring
 
+/-- The five in the order `(x+2, y, v, y+4, x)`: defect `−8` identically (a coin 8). -/
+def five8 (k i x u : ℕ) : Col :=
+  (k, [(i, x + 2, false), (i + 1, x + u, true), (i + 2, 2 * u + 2, false), (i + 3, x + u + 4, true),
+    (i + 4, x, false)])
+
+theorem five8_ok (k i x u : ℕ) : colOK (five8 k i x u) ∧ defect (five8 k i x u) = -8 := by
+  refine ⟨Or.inr (by simp [five8, eSum]; ring), ?_⟩
+  simp [five8, defect, iSumCol]; push_cast; ring
+
 theorem quad_ok (k i p d w : ℕ) :
     colOK (quad k i p d w) ∧ defect (quad k i p d w) = (w : ℤ) - 2 * d := by
   refine ⟨Or.inr (by simp [quad, eSum]; ring), ?_⟩
@@ -794,7 +803,7 @@ theorem e1_ghost_valid (j e : ℕ) :
 
 /-- The obligations for one design: column groups `gs`, extra items `xs` (the ghost), the
 extra-base parameter `j`, and a coin bank `(m, t, w)`. -/
-structure DesignOK (n j : ℕ) (gs : List Col) (xs : List Item2) (m t w : ℕ) : Prop where
+structure DesignOK (n j : ℕ) (gs : List Col) (xs : List Item2) : Prop where
   /-- (Z) every column group is zero-sum (or lies in column 1) -/
   zeroSum : ∀ c ∈ gs, colOK c
   /-- the extra items are balanced up to their 2-adic defect -/
@@ -803,27 +812,20 @@ structure DesignOK (n j : ℕ) (gs : List Col) (xs : List Item2) (m t w : ℕ) :
   tiling : (gs.flatMap cells ++ xs.flatMap itemBases).Perm (baseList n j)
   /-- (E) the groups' exponents are exactly the non-bases -/
   cover : (gs.flatMap exps ++ xs.flatMap itemExps).Perm (expList n j)
-  /-- (C) coin bank: defects 1 and 2, `m` defects 4, `t` defects `w` -/
-  coin1 : 1 ∈ sizes gs xs
-  coin2 : 2 ∈ sizes gs xs
-  coin4 : m ≤ (sizes gs xs).count 4
-  coinW : t ≤ (sizes gs xs).count w
-  wRange : 4 < w ∧ w ≤ 4 * m + 4
-  /-- (C) every defect is covered by the bank -/
-  maxBound : ∀ d ∈ sizes gs xs, d ≤ 4 * m + 4 + t * w
+  /-- (C) completeness: every defect is at most one more than the sum of the strictly smaller
+  defects (see `smaller_of_bank` and, in `ComposePart.lean`, `smaller_of_levels`) -/
+  smaller : ∀ d ∈ sizes gs xs, d ≤ 1 + ((sizes gs xs).filter (fun x => decide (x < d))).sum
   /-- (P) the total defect is even -/
   parity : Even (sizes gs xs).sum
 
 /-- The obligations for `n`. -/
 def Obligations (n : ℕ) : Prop :=
-  ∃ (j : ℕ) (gs : List Col) (xs : List Item2) (m t w : ℕ), DesignOK n j gs xs m t w
+  ∃ (j : ℕ) (gs : List Col) (xs : List Item2), DesignOK n j gs xs
 
 /-- **Conditional end-to-end theorem.** A design meeting the obligations yields a solution. -/
 theorem binary_solution (n : ℕ) (H : Obligations n) : Nonempty (Solution n) := by
-  obtain ⟨j, gs, xs, m, t, w, h⟩ := H
-  have hsm := smaller_of_bank (sizes gs xs) m t w h.coin1 h.coin2 h.coin4 h.coinW h.wRange.1
-    h.wRange.2 h.maxBound
-  obtain ⟨o, ho, hc⟩ := complete_of_smaller _ _ rfl hsm
+  obtain ⟨j, gs, xs, h⟩ := H
+  obtain ⟨o, ho, hc⟩ := complete_of_smaller _ _ rfl h.smaller
   refine solution_of_items2 n (items gs xs) ?_ ?_ o [] ?_ hc (by simp) ?_
   · intro i hi
     simp only [items, List.mem_append, List.mem_map] at hi
@@ -848,6 +850,7 @@ end PowerProducts.BinaryFinal
 #print axioms PowerProducts.BinaryFinal.t1B_ok
 #print axioms PowerProducts.BinaryFinal.tri_ok
 #print axioms PowerProducts.BinaryFinal.five_ok
+#print axioms PowerProducts.BinaryFinal.five8_ok
 #print axioms PowerProducts.BinaryFinal.quad_ok
 #print axioms PowerProducts.BinaryFinal.six_ok
 #print axioms PowerProducts.BinaryFinal.cell1_ok
@@ -873,8 +876,8 @@ Obligations (see HANDOFF.md for owners/status):
   covering, concatenate to a permutation of the target.
 * `LayoutOK n L`  (construction-specific, one per construction): fields
   `len` (counting), `ghost` (arithmetic, square gadget), `zero` (identities), `cover` (exact cover of the
-  exponents), `bank1`/`bank2`/`bank4`/`bankW`/`wRange`/`maxBound` (absorber hypotheses),
-  `parity` (absorber hypothesis).
+  exponents), `bank1`/`bank2`/`bank4`/`lvDistinct`/`bankLv`/`chain`/`maxBound` (absorber
+  hypotheses, interface v3: a chain of coin levels), `parity` (absorber hypothesis).
 * `Composition` (proved by the interface owner): `O1_baseEnum → ∀ n L, LayoutOK n L → Solution n`.
 * `E1Layout` (to be defined) + `∀ n ≥ n0, LayoutOK n (e1Layout n)`: split per field.
 -/
@@ -954,6 +957,15 @@ def layoutSizes (n : ℕ) (L : Layout) : List ℕ :=
   (colKeys n).flatMap (fun k => (L.groups k).map (fun g => (gDefect g).natAbs)) ++
     junkSizes (start1 n) L.junk
 
+/-- Coin levels `(count, value)`: each value exceeds 4 and is at most the running bank `S`
+(initially `4m + 4`), which then grows by `count · value`. -/
+def LevelChain : ℕ → List (ℕ × ℕ) → Prop
+  | _, [] => True
+  | S, (c, w) :: l => 4 < w ∧ w ≤ S ∧ LevelChain (S + c * w) l
+
+/-- `Σ count · value` over the levels -/
+def levelTotal (levels : List (ℕ × ℕ)) : ℕ := (levels.map (fun p => p.1 * p.2)).sum
+
 /-! ## Construction-independent obligations -/
 
 /-- **O1** (pure arithmetic). The cells `k·2^i` (`k ∈ colKeys n`, `i < colLen n k`) and the
@@ -976,7 +988,7 @@ def O2_exactCover : Prop :=
 
 /-! ## Construction-specific obligations: `LayoutOK n L` -/
 
-structure LayoutOK (n : ℕ) (L : Layout) (m t w : ℕ) : Prop where
+structure LayoutOK (n : ℕ) (L : Layout) (m : ℕ) (levels : List (ℕ × ℕ)) : Prop where
   /-- **len** (counting): each column is filled exactly; column 1 too -/
   len : (∀ k ∈ colKeys n, colStart n L k + ((L.groups k).map List.length).sum = colLen n k) ∧
     start1 n + L.junk.length = colLen n 1
@@ -987,20 +999,23 @@ structure LayoutOK (n : ℕ) (L : Layout) (m t w : ℕ) : Prop where
   zero : ∀ k ∈ colKeys n, ∀ g ∈ L.groups k, ZeroSum g
   /-- **cover** (exact cover): the exponents used are exactly `expList n L.j` -/
   cover : (layoutExps n L).Perm (expList n L.j)
-  /-- **bank** (absorber): defects 1 and 2, `m` defects 4, `t` defects `w` -/
+  /-- **bank** (absorber): defects 1 and 2, `m` defects 4, and for each level `(c, w)` at least
+  `c` defects `w`; level values distinct; the levels form a chain from `4m + 4` -/
   bank1 : 1 ∈ layoutSizes n L
   bank2 : 2 ∈ layoutSizes n L
   bank4 : m ≤ (layoutSizes n L).count 4
-  bankW : t ≤ (layoutSizes n L).count w
-  wRange : 4 < w ∧ w ≤ 4 * m + 4
-  /-- **maxBound** (absorber): every defect is at most `4m + 4 + t·w` -/
-  maxBound : ∀ d ∈ layoutSizes n L, d ≤ 4 * m + 4 + t * w
+  lvDistinct : (levels.map Prod.snd).Nodup
+  bankLv : ∀ q ∈ levels, q.1 ≤ (layoutSizes n L).count q.2
+  chain : LevelChain (4 * m + 4) levels
+  /-- **maxBound** (absorber): every defect is at most `4m + 4 + Σ c·w` -/
+  maxBound : ∀ d ∈ layoutSizes n L, d ≤ 4 * m + 4 + levelTotal levels
   /-- **parity** (absorber): the total defect is even -/
   parity : Even (layoutSizes n L).sum
 
 /-- **Composition** (interface owner): O1 and a layout meeting the obligations give a solution. -/
 def Composition : Prop :=
-  O1_baseEnum → ∀ (n : ℕ) (L : Layout) (m t w : ℕ), 2 ≤ n → LayoutOK n L m t w →
+  O1_baseEnum → ∀ (n : ℕ) (L : Layout) (m : ℕ) (levels : List (ℕ × ℕ)), 2 ≤ n →
+    LayoutOK n L m levels →
     Nonempty (Solution n)
 
 /-- the target threshold -/
@@ -1011,10 +1026,11 @@ def BinaryTheorem : Prop := ∀ n : ℕ, n0 ≤ n → Nonempty (Solution n)
 
 /-- How the pieces combine (trivial; recorded for the record). -/
 theorem binaryTheorem_of (hc : Composition) (h1 : O1_baseEnum)
-    (hL : ∀ n, n0 ≤ n → ∃ (L : Layout) (m t w : ℕ), LayoutOK n L m t w) : BinaryTheorem := by
+    (hL : ∀ n, n0 ≤ n → ∃ (L : Layout) (m : ℕ) (levels : List (ℕ × ℕ)), LayoutOK n L m levels) :
+    BinaryTheorem := by
   intro n hn
-  obtain ⟨L, m, t, w, h⟩ := hL n hn
-  exact hc h1 n L m t w (by unfold n0 at hn; omega) h
+  obtain ⟨L, m, levels, h⟩ := hL n hn
+  exact hc h1 n L m levels (by unfold n0 at hn; omega) h
 
 end PowerProducts.BinaryObligations
 
@@ -1334,9 +1350,136 @@ theorem baseList_two (n j : ℕ) (h2 : n % 4 = 2) (hn : 2 ≤ n) :
     simp [isBase, a]
     intros; omega
 
+/-! ## Coin levels (interface v3) ⇒ completeness condition -/
+
+theorem chain_gt : ∀ (levels : List (ℕ × ℕ)) (S : ℕ), LevelChain S levels → ∀ q ∈ levels, 4 < q.2
+  | [], _, _ => by simp
+  | (c, w) :: l, S, hc => by
+      obtain ⟨hw, -, hl⟩ := hc
+      intro q hq
+      rcases List.mem_cons.1 hq with rfl | hq
+      · exact hw
+      · exact chain_gt l _ hl q hq
+
+theorem chain_bound : ∀ (levels : List (ℕ × ℕ)) (S d : ℕ), LevelChain S levels →
+    d ≤ S + levelTotal levels →
+    d ≤ S + ((levels.filter (fun q => decide (q.2 < d))).map (fun q => q.1 * q.2)).sum
+  | [], S, d, _, h => by simpa [levelTotal] using h
+  | (c, w) :: l, S, d, hc, h => by
+      obtain ⟨-, hwS, hl⟩ := hc
+      unfold levelTotal at h
+      simp only [List.map_cons, List.sum_cons] at h
+      by_cases hwd : w < d
+      · have := chain_bound l (S + c * w) d hl (by unfold levelTotal; omega)
+        simp only [List.filter_cons, hwd, decide_true, ite_true, List.map_cons, List.sum_cons]
+        omega
+      · omega
+
+/-- the multiset of a list of levels -/
+def lvList (L : List (ℕ × ℕ)) : List ℕ := L.flatMap (fun q => List.replicate q.1 q.2)
+
+theorem lvList_sum : ∀ L : List (ℕ × ℕ), (lvList L).sum = (L.map (fun q => q.1 * q.2)).sum
+  | [] => rfl
+  | q :: L => by
+      have := lvList_sum L
+      simp only [lvList, List.flatMap_cons, List.sum_append, List.sum_replicate, smul_eq_mul,
+        List.map_cons, List.sum_cons] at this ⊢
+      rw [this]
+
+theorem lvList_count_not : ∀ (L : List (ℕ × ℕ)) (x : ℕ), x ∉ L.map Prod.snd →
+    (lvList L).count x = 0
+  | [], _, _ => rfl
+  | q :: L, x, hx => by
+      simp only [List.map_cons, List.mem_cons, not_or] at hx
+      have := lvList_count_not L x hx.2
+      simp only [lvList, List.flatMap_cons, List.count_append, List.count_replicate] at this ⊢
+      rw [this]
+      have hne : q.2 ≠ x := fun h => hx.1 h.symm
+      simp [hne]
+
+theorem lvList_count_mem : ∀ (L : List (ℕ × ℕ)), (L.map Prod.snd).Nodup →
+    ∀ q ∈ L, (lvList L).count q.2 = q.1
+  | [], _, q, hq => by simp at hq
+  | p :: L, hd, q, hq => by
+      simp only [List.map_cons, List.nodup_cons] at hd
+      simp only [lvList, List.flatMap_cons, List.count_append, List.count_replicate]
+      rcases List.mem_cons.1 hq with rfl | hq
+      · have := lvList_count_not L q.2 hd.1
+        simp only [lvList] at this
+        simp [this]
+      · have h1 := lvList_count_mem L hd.2 q hq
+        simp only [lvList] at h1
+        have hne : (p.2 == q.2) = false := by
+          simp only [beq_eq_false_iff_ne]
+          intro h
+          exact hd.1 (h ▸ List.mem_map_of_mem hq)
+        simp [hne, h1]
+
+/-- **Coin levels ⇒ completeness condition.** -/
+theorem smaller_of_levels (l : List ℕ) (m : ℕ) (levels : List (ℕ × ℕ))
+    (h1 : 1 ∈ l) (h2 : 2 ∈ l) (h4 : m ≤ l.count 4) (hd : (levels.map Prod.snd).Nodup)
+    (hlv : ∀ q ∈ levels, q.1 ≤ l.count q.2) (hch : LevelChain (4 * m + 4) levels)
+    (hmax : ∀ d ∈ l, d ≤ 4 * m + 4 + levelTotal levels) :
+    ∀ d ∈ l, d ≤ 1 + (l.filter (fun x => decide (x < d))).sum := by
+  have c1 : 1 ≤ l.count 1 := List.count_pos_iff.2 h1
+  have c2 : 1 ≤ l.count 2 := List.count_pos_iff.2 h2
+  have hgt := chain_gt levels _ hch
+  intro d hdl
+  by_cases hd1 : d ≤ 1
+  · omega
+  by_cases hd2 : d = 2
+  · have := BinaryFinal.sum_le_filter l [1] d (by
+      intro x hx; simp at hx; subst hx; refine ⟨by omega, ?_⟩; simpa using c1)
+    simp at this; omega
+  by_cases hd4 : d ≤ 4
+  · have := BinaryFinal.sum_le_filter l [1, 2] d (by
+      intro x hx; simp at hx
+      rcases hx with rfl | rfl
+      · exact ⟨by omega, by simpa using c1⟩
+      · exact ⟨by omega, by simpa using c2⟩)
+    simp at this; omega
+  set F := levels.filter (fun q => decide (q.2 < d)) with hF
+  have hFsub : F.Sublist levels := List.filter_sublist
+  have hFd : (F.map Prod.snd).Nodup := hd.sublist (hFsub.map Prod.snd)
+  have hFgt : ∀ q ∈ F, 4 < q.2 := fun q hq => hgt q (hFsub.subset hq)
+  have hFlt : ∀ q ∈ F, q.2 < d := fun q hq => by
+    simp only [hF, List.mem_filter, decide_eq_true_eq] at hq; exact hq.2
+  have hlow : ∀ x, x ≤ 4 → (lvList F).count x = 0 := fun x hx =>
+    lvList_count_not F x (by
+      intro hm
+      obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hm
+      have := hFgt q hq; omega)
+  have hsum := BinaryFinal.sum_le_filter l ([1, 2] ++ List.replicate m 4 ++ lvList F) d (by
+    intro x hx
+    simp only [List.mem_append, List.mem_cons, List.mem_replicate, List.not_mem_nil,
+      or_false] at hx
+    rcases hx with ((rfl | rfl) | ⟨-, rfl⟩) | hx
+    · refine ⟨by omega, ?_⟩
+      simp [List.count_replicate, hlow 1 (by omega)]; omega
+    · refine ⟨by omega, ?_⟩
+      simp [List.count_replicate, hlow 2 (by omega)]; omega
+    · refine ⟨by omega, ?_⟩
+      simp [List.count_replicate, hlow 4 (by omega)]; omega
+    · obtain ⟨q, hq, hxq⟩ := List.mem_flatMap.1 hx
+      rw [List.eq_of_mem_replicate hxq]
+      have hq4 := hFgt q hq
+      refine ⟨hFlt q hq, ?_⟩
+      have a1 : (1 == q.2) = false := by simp; omega
+      have a2 : (2 == q.2) = false := by simp; omega
+      have a4 : (4 == q.2) = false := by simp; omega
+      simp only [List.count_append, List.count_cons, List.count_nil, List.count_replicate,
+        a1, a2, a4, lvList_count_mem F hFd q hq]
+      simp
+      exact hlv q (hFsub.subset hq))
+  simp only [List.sum_append, List.sum_cons, List.sum_nil, List.sum_replicate, smul_eq_mul,
+    lvList_sum] at hsum
+  have hb := chain_bound levels (4 * m + 4) d hch (hmax d hdl)
+  rw [← hF] at hb
+  omega
+
 /-- **The composition theorem.** -/
 theorem composition : Composition := by
-  intro hO1 n L m t w hn h
+  intro hO1 n L m levels hn h
   set K := colKeys n with hK
   set gs := layoutCols n L
   set xs := layoutXs n L
@@ -1356,8 +1499,8 @@ theorem composition : Composition := by
     congr 2
     unfold layoutXs
     split_ifs <;> simp [ghostItem_size]
-  refine BinaryFinal.binary_solution n ⟨L.j, gs, xs, m, t, w, ?_⟩
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine BinaryFinal.binary_solution n ⟨L.j, gs, xs, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- zeroSum
     intro c hc
     simp only [gs, layoutCols, List.mem_append, List.mem_flatMap] at hc
@@ -1472,12 +1615,12 @@ theorem composition : Composition := by
       simp [ghostItem, BinaryFinal.itemExps, hK]
     · have hxs : xs.flatMap BinaryFinal.itemExps = [] := by simp [xs, layoutXs, h1]
       rw [hxs, if_neg h1]
-  · rw [hsizes]; exact List.mem_append_left _ h.bank1
-  · rw [hsizes]; exact List.mem_append_left _ h.bank2
-  · rw [hsizes, List.count_append]; exact le_add_right h.bank4
-  · rw [hsizes, List.count_append]; exact le_add_right h.bankW
-  · exact h.wRange
-  · rw [hsizes]
+  · -- completeness, from the chain of coin levels
+    rw [hsizes]
+    apply smaller_of_levels _ m levels (List.mem_append_left _ h.bank1)
+      (List.mem_append_left _ h.bank2)
+      (by rw [List.count_append]; exact le_add_right h.bank4) h.lvDistinct
+      (fun q hq => by rw [List.count_append]; exact le_add_right (h.bankLv q hq)) h.chain
     intro d hd
     rcases List.mem_append.1 hd with hd | hd
     · exact h.maxBound d hd
@@ -1526,7 +1669,7 @@ def partSizes (n : ℕ) (P : Partition) : List ℕ :=
 /-- **Top-level obligation** (construction-independent): a signed zero-sum partition of the
 exponent set whose size multiset matches the column lengths, with the absorber's numeric
 conditions on the defects. -/
-structure PartitionOK (n : ℕ) (P : Partition) (m t w : ℕ) : Prop where
+structure PartitionOK (n : ℕ) (P : Partition) (m : ℕ) (levels : List (ℕ × ℕ)) : Prop where
   /-- (counting) the demands fill each column; the junk fills column 1 -/
   len : (∀ k ∈ colKeys n, colStart n P.frame k + (P.demand k).sum = colLen n k) ∧
     start1 n + P.junk.length = colLen n 1
@@ -1541,9 +1684,10 @@ structure PartitionOK (n : ℕ) (P : Partition) (m t w : ℕ) : Prop where
   bank1 : 1 ∈ partSizes n P
   bank2 : 2 ∈ partSizes n P
   bank4 : m ≤ (partSizes n P).count 4
-  bankW : t ≤ (partSizes n P).count w
-  wRange : 4 < w ∧ w ≤ 4 * m + 4
-  maxBound : ∀ d ∈ partSizes n P, d ≤ 4 * m + 4 + t * w
+  lvDistinct : (levels.map Prod.snd).Nodup
+  bankLv : ∀ q ∈ levels, q.1 ≤ (partSizes n P).count q.2
+  chain : LevelChain (4 * m + 4) levels
+  maxBound : ∀ d ∈ partSizes n P, d ≤ 4 * m + 4 + levelTotal levels
   parity : Even (partSizes n P).sum
 
 /-- Extract groups of prescribed lengths `d` from `G`. -/
@@ -1596,8 +1740,8 @@ theorem flatMap_map_eq {α β γ : Type*} (K : List α) (A : α → List β) (f 
   | cons k K ih => simp [ih]
 
 /-- **PartitionOK ⇒ LayoutOK.** -/
-theorem layout_of_partition (n : ℕ) (P : Partition) (m t w : ℕ) (h : PartitionOK n P m t w) :
-    ∃ L : Layout, LayoutOK n L m t w := by
+theorem layout_of_partition (n : ℕ) (P : Partition) (m : ℕ) (levels : List (ℕ × ℕ))
+    (h : PartitionOK n P m levels) : ∃ L : Layout, LayoutOK n L m levels := by
   obtain ⟨A, hA, hAp⟩ := assign_groups (colKeys n) P.demand P.groups (colKeys_nodup n)
     h.sizesMatch.symm.symm
   let L : Layout := ⟨A, P.junk, P.j, P.e⟩
@@ -1617,24 +1761,25 @@ theorem layout_of_partition (n : ℕ) (P : Partition) (m t w : ℕ) (h : Partiti
   have hmem : ∀ k ∈ colKeys n, ∀ g ∈ A k, g ∈ P.groups := fun k hk g hg =>
     hAp.subset (List.mem_flatMap.2 ⟨k, hk, hg⟩)
   refine ⟨L, ⟨?_, h.len.2⟩, h.ghost, ?_, hex.trans h.cover, hsz.symm.subset h.bank1,
-    hsz.symm.subset h.bank2, ?_, ?_, h.wRange, ?_, ?_⟩
+    hsz.symm.subset h.bank2, ?_, h.lvDistinct, ?_, h.chain, ?_, ?_⟩
   · intro k hk
     rw [hstart, ← h.len.1 k hk, ← hA k hk]; try rfl
   · exact fun k hk g hg => h.zero g (hmem k hk g hg)
   · rw [hsz.count_eq]; exact h.bank4
-  · rw [hsz.count_eq]; exact h.bankW
+  · intro q hq; rw [hsz.count_eq]; exact h.bankLv q hq
   · exact fun d hd => h.maxBound d (hsz.subset hd)
   · rw [hsz.sum_eq]; exact h.parity
 
 /-- **Final conditional theorem (multiset form).** -/
 theorem binary_of_partition (h1 : O1_baseEnum)
-    (hP : ∀ n, n0 ≤ n → ∃ (P : Partition) (m t w : ℕ), PartitionOK n P m t w) :
+    (hP : ∀ n, n0 ≤ n → ∃ (P : Partition) (m : ℕ) (levels : List (ℕ × ℕ)),
+      PartitionOK n P m levels) :
     BinaryTheorem := by
   apply binaryTheorem_of composition h1
   intro n hn
-  obtain ⟨P, m, t, w, h⟩ := hP n hn
-  obtain ⟨L, hL⟩ := layout_of_partition n P m t w h
-  exact ⟨L, m, t, w, hL⟩
+  obtain ⟨P, m, levels, h⟩ := hP n hn
+  obtain ⟨L, hL⟩ := layout_of_partition n P m levels h
+  exact ⟨L, m, levels, hL⟩
 
 end PowerProducts.BinaryObligations
 

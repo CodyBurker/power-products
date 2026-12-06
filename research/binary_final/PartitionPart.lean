@@ -35,7 +35,7 @@ def partSizes (n : ℕ) (P : Partition) : List ℕ :=
 /-- **Top-level obligation** (construction-independent): a signed zero-sum partition of the
 exponent set whose size multiset matches the column lengths, with the absorber's numeric
 conditions on the defects. -/
-structure PartitionOK (n : ℕ) (P : Partition) (m t w : ℕ) : Prop where
+structure PartitionOK (n : ℕ) (P : Partition) (m : ℕ) (levels : List (ℕ × ℕ)) : Prop where
   /-- (counting) the demands fill each column; the junk fills column 1 -/
   len : (∀ k ∈ colKeys n, colStart n P.frame k + (P.demand k).sum = colLen n k) ∧
     start1 n + P.junk.length = colLen n 1
@@ -50,9 +50,10 @@ structure PartitionOK (n : ℕ) (P : Partition) (m t w : ℕ) : Prop where
   bank1 : 1 ∈ partSizes n P
   bank2 : 2 ∈ partSizes n P
   bank4 : m ≤ (partSizes n P).count 4
-  bankW : t ≤ (partSizes n P).count w
-  wRange : 4 < w ∧ w ≤ 4 * m + 4
-  maxBound : ∀ d ∈ partSizes n P, d ≤ 4 * m + 4 + t * w
+  lvDistinct : (levels.map Prod.snd).Nodup
+  bankLv : ∀ q ∈ levels, q.1 ≤ (partSizes n P).count q.2
+  chain : LevelChain (4 * m + 4) levels
+  maxBound : ∀ d ∈ partSizes n P, d ≤ 4 * m + 4 + levelTotal levels
   parity : Even (partSizes n P).sum
 
 /-- Extract groups of prescribed lengths `d` from `G`. -/
@@ -105,8 +106,8 @@ theorem flatMap_map_eq {α β γ : Type*} (K : List α) (A : α → List β) (f 
   | cons k K ih => simp [ih]
 
 /-- **PartitionOK ⇒ LayoutOK.** -/
-theorem layout_of_partition (n : ℕ) (P : Partition) (m t w : ℕ) (h : PartitionOK n P m t w) :
-    ∃ L : Layout, LayoutOK n L m t w := by
+theorem layout_of_partition (n : ℕ) (P : Partition) (m : ℕ) (levels : List (ℕ × ℕ))
+    (h : PartitionOK n P m levels) : ∃ L : Layout, LayoutOK n L m levels := by
   obtain ⟨A, hA, hAp⟩ := assign_groups (colKeys n) P.demand P.groups (colKeys_nodup n)
     h.sizesMatch.symm.symm
   let L : Layout := ⟨A, P.junk, P.j, P.e⟩
@@ -126,24 +127,25 @@ theorem layout_of_partition (n : ℕ) (P : Partition) (m t w : ℕ) (h : Partiti
   have hmem : ∀ k ∈ colKeys n, ∀ g ∈ A k, g ∈ P.groups := fun k hk g hg =>
     hAp.subset (List.mem_flatMap.2 ⟨k, hk, hg⟩)
   refine ⟨L, ⟨?_, h.len.2⟩, h.ghost, ?_, hex.trans h.cover, hsz.symm.subset h.bank1,
-    hsz.symm.subset h.bank2, ?_, ?_, h.wRange, ?_, ?_⟩
+    hsz.symm.subset h.bank2, ?_, h.lvDistinct, ?_, h.chain, ?_, ?_⟩
   · intro k hk
     rw [hstart, ← h.len.1 k hk, ← hA k hk]; try rfl
   · exact fun k hk g hg => h.zero g (hmem k hk g hg)
   · rw [hsz.count_eq]; exact h.bank4
-  · rw [hsz.count_eq]; exact h.bankW
+  · intro q hq; rw [hsz.count_eq]; exact h.bankLv q hq
   · exact fun d hd => h.maxBound d (hsz.subset hd)
   · rw [hsz.sum_eq]; exact h.parity
 
 /-- **Final conditional theorem (multiset form).** -/
 theorem binary_of_partition (h1 : O1_baseEnum)
-    (hP : ∀ n, n0 ≤ n → ∃ (P : Partition) (m t w : ℕ), PartitionOK n P m t w) :
+    (hP : ∀ n, n0 ≤ n → ∃ (P : Partition) (m : ℕ) (levels : List (ℕ × ℕ)),
+      PartitionOK n P m levels) :
     BinaryTheorem := by
   apply binaryTheorem_of composition h1
   intro n hn
-  obtain ⟨P, m, t, w, h⟩ := hP n hn
-  obtain ⟨L, hL⟩ := layout_of_partition n P m t w h
-  exact ⟨L, m, t, w, hL⟩
+  obtain ⟨P, m, levels, h⟩ := hP n hn
+  obtain ⟨L, hL⟩ := layout_of_partition n P m levels h
+  exact ⟨L, m, levels, hL⟩
 
 end PowerProducts.BinaryObligations
 

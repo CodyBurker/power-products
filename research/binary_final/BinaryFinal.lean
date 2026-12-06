@@ -749,6 +749,15 @@ theorem five_ok (k i x u : ℕ) : colOK (five k i x u) ∧ defect (five k i x u)
   refine ⟨Or.inr (by simp [five, eSum]; ring), ?_⟩
   simp [five, defect, iSumCol]; push_cast; ring
 
+/-- The five in the order `(x+2, y, v, y+4, x)`: defect `−8` identically (a coin 8). -/
+def five8 (k i x u : ℕ) : Col :=
+  (k, [(i, x + 2, false), (i + 1, x + u, true), (i + 2, 2 * u + 2, false), (i + 3, x + u + 4, true),
+    (i + 4, x, false)])
+
+theorem five8_ok (k i x u : ℕ) : colOK (five8 k i x u) ∧ defect (five8 k i x u) = -8 := by
+  refine ⟨Or.inr (by simp [five8, eSum]; ring), ?_⟩
+  simp [five8, defect, iSumCol]; push_cast; ring
+
 theorem quad_ok (k i p d w : ℕ) :
     colOK (quad k i p d w) ∧ defect (quad k i p d w) = (w : ℤ) - 2 * d := by
   refine ⟨Or.inr (by simp [quad, eSum]; ring), ?_⟩
@@ -794,7 +803,7 @@ theorem e1_ghost_valid (j e : ℕ) :
 
 /-- The obligations for one design: column groups `gs`, extra items `xs` (the ghost), the
 extra-base parameter `j`, and a coin bank `(m, t, w)`. -/
-structure DesignOK (n j : ℕ) (gs : List Col) (xs : List Item2) (m t w : ℕ) : Prop where
+structure DesignOK (n j : ℕ) (gs : List Col) (xs : List Item2) : Prop where
   /-- (Z) every column group is zero-sum (or lies in column 1) -/
   zeroSum : ∀ c ∈ gs, colOK c
   /-- the extra items are balanced up to their 2-adic defect -/
@@ -803,27 +812,20 @@ structure DesignOK (n j : ℕ) (gs : List Col) (xs : List Item2) (m t w : ℕ) :
   tiling : (gs.flatMap cells ++ xs.flatMap itemBases).Perm (baseList n j)
   /-- (E) the groups' exponents are exactly the non-bases -/
   cover : (gs.flatMap exps ++ xs.flatMap itemExps).Perm (expList n j)
-  /-- (C) coin bank: defects 1 and 2, `m` defects 4, `t` defects `w` -/
-  coin1 : 1 ∈ sizes gs xs
-  coin2 : 2 ∈ sizes gs xs
-  coin4 : m ≤ (sizes gs xs).count 4
-  coinW : t ≤ (sizes gs xs).count w
-  wRange : 4 < w ∧ w ≤ 4 * m + 4
-  /-- (C) every defect is covered by the bank -/
-  maxBound : ∀ d ∈ sizes gs xs, d ≤ 4 * m + 4 + t * w
+  /-- (C) completeness: every defect is at most one more than the sum of the strictly smaller
+  defects (see `smaller_of_bank` and, in `ComposePart.lean`, `smaller_of_levels`) -/
+  smaller : ∀ d ∈ sizes gs xs, d ≤ 1 + ((sizes gs xs).filter (fun x => decide (x < d))).sum
   /-- (P) the total defect is even -/
   parity : Even (sizes gs xs).sum
 
 /-- The obligations for `n`. -/
 def Obligations (n : ℕ) : Prop :=
-  ∃ (j : ℕ) (gs : List Col) (xs : List Item2) (m t w : ℕ), DesignOK n j gs xs m t w
+  ∃ (j : ℕ) (gs : List Col) (xs : List Item2), DesignOK n j gs xs
 
 /-- **Conditional end-to-end theorem.** A design meeting the obligations yields a solution. -/
 theorem binary_solution (n : ℕ) (H : Obligations n) : Nonempty (Solution n) := by
-  obtain ⟨j, gs, xs, m, t, w, h⟩ := H
-  have hsm := smaller_of_bank (sizes gs xs) m t w h.coin1 h.coin2 h.coin4 h.coinW h.wRange.1
-    h.wRange.2 h.maxBound
-  obtain ⟨o, ho, hc⟩ := complete_of_smaller _ _ rfl hsm
+  obtain ⟨j, gs, xs, h⟩ := H
+  obtain ⟨o, ho, hc⟩ := complete_of_smaller _ _ rfl h.smaller
   refine solution_of_items2 n (items gs xs) ?_ ?_ o [] ?_ hc (by simp) ?_
   · intro i hi
     simp only [items, List.mem_append, List.mem_map] at hi
@@ -848,6 +850,7 @@ end PowerProducts.BinaryFinal
 #print axioms PowerProducts.BinaryFinal.t1B_ok
 #print axioms PowerProducts.BinaryFinal.tri_ok
 #print axioms PowerProducts.BinaryFinal.five_ok
+#print axioms PowerProducts.BinaryFinal.five8_ok
 #print axioms PowerProducts.BinaryFinal.quad_ok
 #print axioms PowerProducts.BinaryFinal.six_ok
 #print axioms PowerProducts.BinaryFinal.cell1_ok

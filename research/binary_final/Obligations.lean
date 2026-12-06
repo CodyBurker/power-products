@@ -22,8 +22,8 @@ Obligations (see HANDOFF.md for owners/status):
   covering, concatenate to a permutation of the target.
 * `LayoutOK n L`  (construction-specific, one per construction): fields
   `len` (counting), `ghost` (arithmetic, square gadget), `zero` (identities), `cover` (exact cover of the
-  exponents), `bank1`/`bank2`/`bank4`/`bankW`/`wRange`/`maxBound` (absorber hypotheses),
-  `parity` (absorber hypothesis).
+  exponents), `bank1`/`bank2`/`bank4`/`lvDistinct`/`bankLv`/`chain`/`maxBound` (absorber
+  hypotheses, interface v3: a chain of coin levels), `parity` (absorber hypothesis).
 * `Composition` (proved by the interface owner): `O1_baseEnum → ∀ n L, LayoutOK n L → Solution n`.
 * `E1Layout` (to be defined) + `∀ n ≥ n0, LayoutOK n (e1Layout n)`: split per field.
 -/
@@ -103,6 +103,15 @@ def layoutSizes (n : ℕ) (L : Layout) : List ℕ :=
   (colKeys n).flatMap (fun k => (L.groups k).map (fun g => (gDefect g).natAbs)) ++
     junkSizes (start1 n) L.junk
 
+/-- Coin levels `(count, value)`: each value exceeds 4 and is at most the running bank `S`
+(initially `4m + 4`), which then grows by `count · value`. -/
+def LevelChain : ℕ → List (ℕ × ℕ) → Prop
+  | _, [] => True
+  | S, (c, w) :: l => 4 < w ∧ w ≤ S ∧ LevelChain (S + c * w) l
+
+/-- `Σ count · value` over the levels -/
+def levelTotal (levels : List (ℕ × ℕ)) : ℕ := (levels.map (fun p => p.1 * p.2)).sum
+
 /-! ## Construction-independent obligations -/
 
 /-- **O1** (pure arithmetic). The cells `k·2^i` (`k ∈ colKeys n`, `i < colLen n k`) and the
@@ -125,7 +134,7 @@ def O2_exactCover : Prop :=
 
 /-! ## Construction-specific obligations: `LayoutOK n L` -/
 
-structure LayoutOK (n : ℕ) (L : Layout) (m t w : ℕ) : Prop where
+structure LayoutOK (n : ℕ) (L : Layout) (m : ℕ) (levels : List (ℕ × ℕ)) : Prop where
   /-- **len** (counting): each column is filled exactly; column 1 too -/
   len : (∀ k ∈ colKeys n, colStart n L k + ((L.groups k).map List.length).sum = colLen n k) ∧
     start1 n + L.junk.length = colLen n 1
@@ -136,20 +145,23 @@ structure LayoutOK (n : ℕ) (L : Layout) (m t w : ℕ) : Prop where
   zero : ∀ k ∈ colKeys n, ∀ g ∈ L.groups k, ZeroSum g
   /-- **cover** (exact cover): the exponents used are exactly `expList n L.j` -/
   cover : (layoutExps n L).Perm (expList n L.j)
-  /-- **bank** (absorber): defects 1 and 2, `m` defects 4, `t` defects `w` -/
+  /-- **bank** (absorber): defects 1 and 2, `m` defects 4, and for each level `(c, w)` at least
+  `c` defects `w`; level values distinct; the levels form a chain from `4m + 4` -/
   bank1 : 1 ∈ layoutSizes n L
   bank2 : 2 ∈ layoutSizes n L
   bank4 : m ≤ (layoutSizes n L).count 4
-  bankW : t ≤ (layoutSizes n L).count w
-  wRange : 4 < w ∧ w ≤ 4 * m + 4
-  /-- **maxBound** (absorber): every defect is at most `4m + 4 + t·w` -/
-  maxBound : ∀ d ∈ layoutSizes n L, d ≤ 4 * m + 4 + t * w
+  lvDistinct : (levels.map Prod.snd).Nodup
+  bankLv : ∀ q ∈ levels, q.1 ≤ (layoutSizes n L).count q.2
+  chain : LevelChain (4 * m + 4) levels
+  /-- **maxBound** (absorber): every defect is at most `4m + 4 + Σ c·w` -/
+  maxBound : ∀ d ∈ layoutSizes n L, d ≤ 4 * m + 4 + levelTotal levels
   /-- **parity** (absorber): the total defect is even -/
   parity : Even (layoutSizes n L).sum
 
 /-- **Composition** (interface owner): O1 and a layout meeting the obligations give a solution. -/
 def Composition : Prop :=
-  O1_baseEnum → ∀ (n : ℕ) (L : Layout) (m t w : ℕ), 2 ≤ n → LayoutOK n L m t w →
+  O1_baseEnum → ∀ (n : ℕ) (L : Layout) (m : ℕ) (levels : List (ℕ × ℕ)), 2 ≤ n →
+    LayoutOK n L m levels →
     Nonempty (Solution n)
 
 /-- the target threshold -/
@@ -160,9 +172,10 @@ def BinaryTheorem : Prop := ∀ n : ℕ, n0 ≤ n → Nonempty (Solution n)
 
 /-- How the pieces combine (trivial; recorded for the record). -/
 theorem binaryTheorem_of (hc : Composition) (h1 : O1_baseEnum)
-    (hL : ∀ n, n0 ≤ n → ∃ (L : Layout) (m t w : ℕ), LayoutOK n L m t w) : BinaryTheorem := by
+    (hL : ∀ n, n0 ≤ n → ∃ (L : Layout) (m : ℕ) (levels : List (ℕ × ℕ)), LayoutOK n L m levels) :
+    BinaryTheorem := by
   intro n hn
-  obtain ⟨L, m, t, w, h⟩ := hL n hn
-  exact hc h1 n L m t w (by unfold n0 at hn; omega) h
+  obtain ⟨L, m, levels, h⟩ := hL n hn
+  exact hc h1 n L m levels (by unfold n0 at hn; omega) h
 
 end PowerProducts.BinaryObligations
