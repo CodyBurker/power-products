@@ -54,7 +54,7 @@ n ∈ 478–485, 594–605, 607, 609 — the Python `StopIteration` set (the Pyt
 | A + 210 ≤ hi | 3198 | 3278 | **3198 (PROVEN)** |
 | A + 250 < hi | 3758 | 3762 | |
 | A + 300 < hi | 3970 | 3974 | |
-| swap fits (Atop ≤ hi) | 610 | 1110 (both τA and τB fit for all A ≥ 2140) | 1110 (A = 2118 is a τB-type top where τB does not fit; no swap happens there at n = 1106–1109, but proving that needs the per-n parity) |
+| swap fits (Atop ≤ hi) | 610 | 1110 (both τA and τB fit for all A ≥ 2140) | 1110 (at A = 2118 (Add tile τA, so a swap would use τB) τB does not fit; no swap happens there at n = 1106–1109, but proving that needs the per-n parity) |
 
 Upper bound on hi: `hi_upper` (library, every A): `100000 hi ≤ 107346 A + 34200000`. Data:
 `hi ≤ 8 G(A) − 8 ≤ 1.072 A` for every A in [1000, 40000] (not yet in Lean).
