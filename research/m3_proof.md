@@ -429,7 +429,7 @@ keeps Σ O_b ≥ 8). The X flip changes the target t, not any C_b. **11 ones sur
 (c) *Other uses of C1 = 21.* The REPORT proposed C1 = 21 only in `lemmaZ_m3` (§6 there) "to cover
 the gap-20 case cleanly". This document never uses 21: the ones condition is **(O) nsq − 1 ≥ 33**
 (rung 0 excluded, 3 × 11 ladder squares), the family-size condition is 11 + 1 + 1 ≤ #AB_b
-(ladder ones, flip, x\*), implied by (Tg). Since NEED > 12179 for every A ≥ 16000, nsq ≥ 43
+(ladder ones, flip, x\*; 14 for AB1, which also takes rung 0, R9), implied by (Tg). Since NEED > 12179 for every A ≥ 16000, nsq ≥ 43
 (Lemma 5, regime 1), so (O) holds with margin ≥ 9.
 
 *Old vs new.* With C1 = 21 the absorber needs 63 one-squares; the design has nsq ≈ 47 near the

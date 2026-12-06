@@ -3,7 +3,7 @@
 **Read this first.** Then `research/plan_review.md` (the plan in force) and the tail of
 `RESEARCH_LOG.md`. Keep this file short and current; history belongs in the log.
 
-_Last updated: 2026-12-05 (research run 1 in progress)._
+_Last updated: 2026-12-06 (M3 audit repaired; interfaces written)._
 
 ## Status of the main conjecture
 
@@ -44,7 +44,8 @@ is `research/plan_full_lean.md`.
 | M3 pieces: `gap_pairing`, `gap_pairing_bound` (sorted even list → equal-gap squares + ≤ 1 leftover pair per gap, ordered hulls); `twinless_count_bound`, `hull_packing`, `two_mul_sqrt_le`, `complete_append_of_le`, `exists_signs_append_of_le` | PROVEN (standard axioms) | `PowerProducts/GapPairing.lean`, `PowerProducts/Twinless.lean` |
 | **Layout for M3 from n ≥ 8462: `layout_low (n) (hn : 8462 ≤ n)`** — one existential with `16122 ≤ A`, exact identity `2n − coreJ r + 4·coreT r = 8·gadgetCount A`, `RoomOK A (2n − coreJ r)`, `100000·(2n − coreJ r) ≤ 107346·A + 34200000`, and `layout`'s conclusion without `103A ≤ 100(N − j)`; ingredients `layout_m3`, `gcount_add_coreT`, `gcount_upper`, `hi_upper`, `gadgetCount_eq_gcF` (exact count for A ≤ 40000, 99 tops), `room_all` (44 grid intervals on [16122, 40000], `gcount_linear` above), `A_ge_of_count` | PROVEN (standard axioms) | `PowerProducts/LayoutLow.lean` |
 | M3 twinless count, lag and exact variants: `LagWindow`, `lag_twinless_bound`, `lag_twinless_bound_int`, `lagWindow_D` (D_g, g = 1..10; tables by `table_D`), `exact_twinless_bound`, `twinless_D_exact`; odd-key subadditivity `card_oddKeys_flatten_le`, `length_eq_card_oddKeys` | PROVEN (standard axioms) | `PowerProducts/TwinlessLag.lean` |
-| M3 paper proof: all n ≥ 8462 (A ≥ 16122), given layout facts for small n | CONJECTURED (paper proof written, numerically CHECKED for A ≤ 400000; audit running; layout prerequisite now n ≥ 8462 in Lean, `layout_low`) | `research/m3_proof.md`, `research/audit_m3/` |
+| M3 paper proof: all n ≥ 8462 (A ≥ 16122) | CONJECTURED (paper proof, numerically CHECKED for A ≤ 400000; **audited 2026-12-06: no fatal error, 237/237 independent end-to-end checks in [8462, 60000], n₀ = 8462 reproduced; repaired for R1–R11**; layout facts PROVEN, `layout_low`) | `research/m3_proof.md` (section "Changes after audit"), `research/audit_m3/findings.md` |
+| M3 Lean interfaces: a `Spec` (Prop) per remaining node (L0+E, N, W, T, X, G-T, F, Z) and the composition `m3_of_specs : LayoutM3eSpec → XSpec → TwinSpec → ZSpec → ∀ n ≥ 8462, Nonempty (Solution n)` | composition PROVEN in scratch (standard axioms); specs open: X, Z, G-T, F (TwinHigh), adapters N/W/T; L0+E matches `layout_m3e` (scratch) | `research/scratch/m3/lean/Interfaces.lean`, `research/m3_proof.md` §6 |
 | Basic library: `prodPow` algebra (append, perm, `= List.prod`), `isPermOfRange_iff` (↔ `List.Perm` of `range' 1 m`), `Solution.ofPerm`, `Solution.swap`, `Solution.length` | PROVEN (standard axioms only) | `PowerProducts/Basic.lean` |
 | Cube gadget: multiplicative 3-cube of bases + additive 3-cube of exponents, sides by parity, is balanced (`cube_balanced`); balanced gadgets combine (`prodPow_flatMap_balanced`) | PROVEN (propext only) | `PowerProducts/Cube.lean`, `research/cube_gadgets.md` |
 | Cube-gadget construction (≈ 99% cubes + 32-number CP-SAT repair) solves n = 2000, 2200, …, 3400 | COMPUTATIONALLY VERIFIED | `scripts/cube_construct.py` |

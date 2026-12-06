@@ -981,3 +981,27 @@ basis targets) and the counting lemmas, which are checked by scripts.
 - Integration: files moved unchanged except the TwinlessLag header ("Scratch formalisation" →
   "Formalisation"); no name clashes. `scripts/check.sh` passes. Build time (single file,
   `lake env lean`, 4 cores): LayoutLow ≈ 29 s, TwinlessLag ≈ 64 s.
+
+## 2026-12-06 — M3 audit result, document repaired, Lean interfaces (sub-agent)
+
+- **Audit of `research/m3_proof.md`** (`research/audit_m3/findings.md`, independent sub-agent):
+  no fatal error. 237/237 independent end-to-end checks (own verifier) in [8462, 60000];
+  n₀ = 8462 reproduced (A(8461) = 16098, A(8462) = 16122); repairs R1–R11 (4 REPAIR statements/
+  plans, the rest minor).
+- **Document repaired** (all of R1–R11, list in its new section "Changes after audit"): L0
+  states the swap structure (R1, A ∈ Add, fixes R2); Lemma 6 uses `gp_aux` (R3); the "exact
+  layout" figures were a fixed-tops-only bound: true room margin at A₀ is 202, (R) fails last at
+  12761, so D2 could reach n ≈ 6700 (re-decided: still not included) (R4); exact K_g needed on
+  [16122, 16817], lag alone gives 16570 / n₀ = 8690 (R5); exact n₀ via `A_ge_of_count`, not L3
+  (R6); ladder bounds D̄, n̄sq valid for every NEED and monotone, regimes 2–3 dropped (R7);
+  numeric slips (R8); small items (R9); anchored lag windows, E = e + 210 − d (R10); §3 now
+  reports the layout facts as PROVEN (`layout_low`), §6 rewritten (R11).
+- **New finding:** the count "≤ 2 non-block squares above Atop" (twinless constant 19) needs
+  clause 6 of `gp_aux` (leftover below all squares of its gap); the corollary `gap_pairing`
+  drops it and would give 20, losing A₀ = 16122 (margin 0 there). Also a name clash for the
+  library move: `oddKeys` in scratch `WindowsTargets.lean` vs `TwinlessLag.lean`.
+- **Lean interfaces** `research/scratch/m3/lean/Interfaces.lean` (compiles, no sorry, standard
+  axioms): `LayoutM3eSpec` (checked to be exactly the type of scratch `layout_m3e`),
+  `LadderSpec`, `WindowSpec`, `TargetSpec`, `XSpec`, `TwinLowSpec`, `TwinHighSpec`, `ZSpec`;
+  `NumSpec` and the composition `m3_of_specs : LayoutM3eSpec → XSpec → TwinSpec → ZSpec →
+  ∀ n ≥ 8462, Nonempty (Solution n)` are PROVEN. Threshold unchanged: n ≥ 8462 (fallback 8818).
