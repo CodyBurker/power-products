@@ -52,4 +52,33 @@ How to use in a W0 `absorb`: replace `plus_gadgets` by `signed_gadgets` for the 
 signs from `targetSpecG*` after `parity_fix`, and use `basisCoord_signed_parity` to transfer the
 parities. Not done here (that is the lead's W0 absorber, which needs its own statement).
 
+### ZSpecW with greedy signs (requested by coordinator, interface `W1.ZSpecW`, commit 908e909) — PROVEN
+
+Same file, whole file ≈ 14 s, axioms propext, Classical.choice, Quot.sound.
+
+* `ZSpecW` is a verbatim copy of `W1.ZSpecW` (`research/m4/structure/lean/W1Interfaces.lean`), in
+  namespace `PowerProducts.W0` (scratch files cannot import each other; when merging, delete the
+  copy and use `W1.ZSpecW` — the statements are identical).
+* `zSpecW_greedy3 : ZSpecW twinlessNB 44 43 44` (greedy in (e2, d5, d7)).
+* `zSpecW_greedy2 : ZSpecW twinlessNB 221 25 26` (greedy in (d5, d7); e2 keeps M3's 221).
+* General: `zSpecW_of_tsig (c₁ c₂ c₃) (hc : 22 ≤ c₁ ∧ 21 ≤ c₂ ∧ 21 ≤ c₃)
+  (hts : TSig ![310, c₁, c₂, c₃]) : ZSpecW twinlessNB c₁ c₂ c₃` — a copy of `lemmaZ_m3` whose
+  target step uses `TSig` instead of `targetSpec` (the lower bounds 22/21/21 are what the
+  list splits of `lemmaZ_m3` need: 11 ladder ones + 9 more per family, flip/rung-0 gadgets).
+* `TSig T`: for X types `Y` (distinct non-AB, orientation `false` as in `lemmaZ_m3`) there are
+  signs `e` (one per item of `Y ++ [star s2]`) such that for BOTH orientations `f4` of the star
+  `xs`, `|basisCoord (−sgnDefX (e ++ [true]) (xItems Y false f4)) b| ≤ T b`. Needed because
+  `absorb_m3` picks `f4` by `parity_fix` after X is fixed. Proof: greedy with `f4 = false`,
+  global sign flip so that `xs` has `+`, then `f4 = true` moves `basisCoord` by
+  `(−1, 1, 0, −1)` (`star_diff`). Hence 43 → 44 on e2 and d7 (3-d), 25 → 26 on d7 (2-d).
+  `tsig3 : TSig ![310, 44, 43, 44]`, `tsig2 : TSig ![310, 221, 25, 26]`, generic `tsig_of`.
+* Signs realised without touching `absorb_m3`: a single with sign `−` is a single with sign `+`
+  on the reversed tile `tileRev τ = (t4, t3, t2, t1)` (same cells, `tileRev_rel`,
+  `tileRev_typ : typ = (−u, −v)`, `gadNums_rev`). `sgf s g`, `dX_sgf`, `sum_dX_sgf`, `pmS_sgf`.
+  So `absorb_m3` is used as a black box with X := `(zipWith sgf e (Gl ++ [s2])).zip FX`.
+  (`signed_gadgets` remains available as the alternative QG-level construction.)
+* For the quad version (Stage-1 agent, `m4/lean`): the target step is isolated in `TSig`; a ZSpec
+  variant with quads can take `hts : TSig T` the same way (copy the `hTX` block and the
+  `List.zipWith sgf e …` X list of `zSpecW_of_tsig`).
+
 ## 2. Parity-fix lemma for gap groups — see below (in progress)
