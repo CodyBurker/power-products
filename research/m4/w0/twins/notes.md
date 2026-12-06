@@ -65,3 +65,41 @@ Scaling (CHECKED n in [1000, 3000]): B ~ 0.0525 A, G - #AB ~ 0.0556 A, C ~ 0.004
 (theoretical max for C: (8/35)(A/3)/4 ~ 0.019 A, lost to cuts, each cut costs ~12 squares).
 Margin #AB - 6 - pool - 5 with ACTUAL counts (GAPMAX = 10): n = 1000: +2, 1500: +24,
 2000: +17, 2500: +13, 3000: +29 (sweep in `data/bf_sweep_600_3500_s3.log`).
+
+### Provability of (T_BF) — status PAPER/CHECKED, threshold NOT established
+* The twinless bound itself is trivial (Lean: `card_oddKeys` <= length; reuse
+  `card_oddKeys_flatten_le`). Everything moves into lower bounds for B and C.
+* **B (blocks).** E ∩ (A/2, A] = {x : cellMax(x) > A} (+ <= 4 swap cells) depends on A only.
+  Interval certificate: for A in [A1, A2], F = {x in (A2/2, A1] : cellMax(x) > A2} ⊂ E and
+  carry-scan blocks >= sum_runs floor((r - 1)/4) - 4 (`blocks_cert.py`). This loses 15-20 % of the
+  blocks (A = 1925: 71 + top ~18 = 89 provable vs 107 actual; A = 3882: 168 vs 203) — more than
+  the whole margin. A tight bound needs the exact carry-scan count per A (per-A kernel
+  computation over |E ∩ (A/2, A]| ~ A/2 cells, for every A of the range): effectively a per-A
+  certificate.
+* **C (translate squares).** Each *cut* (a non-rough element of S paired with a rough number)
+  flips the phase of the consecutive rough pairing and kills ~12 translate squares; the provable
+  per-cut loss is ~37. Cuts come from non-rough elements of (A/3, A/2] whose N_S-neighbour gap
+  exceeds 10 (class 2 = 2·rough has gaps 2g in {4,...,20}). With the p <= 20 relaxation
+  (GAPMAX = 20: needs ZSpec with >= 19 ones per family) cuts drop to the singletons, and C ~ 0.012 A.
+* Asymptotics: B ~ 0.0525 A, G - #AB ~ 0.0556 A, C <= 0.019 A: (T_BF) has ideal margin
+  ~0.016 A - 10, i.e. ~21 at A = 1925, ~52 at A = 3882 — thinner than any realistic provable loss
+  at n <= 2000.
+
+### Experimental evidence (CHECKED, `data/bf_sweep_610_3500_s3.log`, every 3rd n)
+Design BF + W0 back end (`construct_w.construct_k`): solutions verified by `scripts/verify.py`.
+Margin #AB - 6 - #pool (count form; subtract 5 more for the chunk shapes):
+n in [610,1000): min -11, mean +2; [1000,1500): min +3, mean +16; [1500,2000): min +13, mean +26;
+[2000,2500): min +6, mean +24. True twinlessNB 34-104 (far below the count bound).
+Failures: parity fix (`[12, 14]`-type: two pool pairs with gap > 10) at a few n (943-949,
+1210-1225, 1759, ...): the local fixer is limited to gap 10; not investigated further.
+Blocks: lowest block at ~0.52 A, max spacing 49 / 73 / 120 at n = 1000 / 2000 / 3000; pool gap-1
+squares (ladder material) 40 / 90 / 126.
+
+## Conclusion (for the lead)
+* H1's original goal (periodic chunks so that the Sidon/quad population is small) does not work
+  below A ~ 4000: chunks cannot shrink the span, and quads are capacity-bound there.
+* The useful reformulation is **(T_BF): blocks + translate squares >= |X| + 2 NP + 10** with the
+  trivial count bound for everything else. It holds with the ACTUAL counts from n ~ 1000 (thin
+  margin) but has no clean worst-case proof at n <= 2000: interval certificates for B lose more
+  than the margin, and C needs the p <= 20 relaxation. A provable version needs per-A exact block
+  counts (A-only data, but one kernel run per A), i.e. it is a certificate route, not a lemma.

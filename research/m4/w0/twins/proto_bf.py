@@ -148,7 +148,11 @@ def bf_squares(E, A):
 
 
 def run(n):
-    L = nt.layout(n)
+    try:
+        L = nt.layout(n)
+    except StopIteration:
+        print(n, 'FAIL layout (no parity-swap gadget in the Python layout)', flush=True)
+        return False, None
     orig = w.make_squares
     w.make_squares = lambda E: bf_squares(E, L['A'])
     try:
