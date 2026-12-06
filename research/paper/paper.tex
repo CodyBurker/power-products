@@ -19,12 +19,14 @@
 \newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-\newtheorem*{formal}{Formalisation}
 
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\PP}{\Pi}
 \newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+% visible Lean reference at the end of a statement
+\newcommand{\leanref}[1]{\par\noindent{\footnotesize\upshape[Lean: #1]}}
 \newcommand{\ep}{e_{+}}
 \newcommand{\emi}{e_{-}}
 \newcommand{\wpl}{w_{+}}
@@ -89,8 +91,8 @@ soon as these form a complete sequence with even sum (Section~\ref{sec:balance})
 remaining task is purely additive: to distribute the numbers that are not bases over the
 columns so that every group has sum zero (Section~\ref{sec:partition}, not included).
 
-\emph{The role of Lean.} Each numbered statement below is followed by a reference to the Lean
-theorem that states it. The proofs printed here are ordinary proofs of the same statements;
+\emph{The role of Lean.} Each numbered result below ends with the name of the Lean theorem
+that states it; files and branches are given in Section~\ref{sec:formal}. The proofs printed here are ordinary proofs of the same statements;
 Section~\ref{sec:formal} lists exactly what has been checked and what has not.
 
 \section{Reduction to columns}\label{sec:reduction}
@@ -111,6 +113,7 @@ every $k\ne 1$ and $w(P)=w(M)$, then
 \[
   \prod_{(k,i,e)\in P}(k\cdot 2^{i})^{e}=\prod_{(k,i,e)\in M}(k\cdot 2^{i})^{e}.
 \]
+\leanref{\lean{column\_design\_balanced}}
 \end{lemma}
 
 \begin{proof}
@@ -147,6 +150,7 @@ $G$ is balanced, then
 \[
   \PP(G^{+})\cdot 2^{\wmi(G)}=\PP(G^{-})\cdot 2^{\wpl(G)} .
 \]
+\leanref{\lean{prodPow\_colSide}, \lean{colItem\_valid}}
 \end{lemma}
 
 \begin{proof}
@@ -165,6 +169,7 @@ the lists $G_{j}^{\pm}$. If
 \end{equation}
 then $\PP(P^{+})=\PP(P^{-})$. If in addition the bases and exponents of all entries are the
 numbers $1,\dots,2n$, each exactly once, then $(P^{+},P^{-})$ is a solution for $n$.
+\leanref{\lean{designOK\_balanced}; also \lean{balanced\_of\_items2}}
 \end{proposition}
 
 \begin{proof}
@@ -183,16 +188,17 @@ $\wpl(G)=15=\wmi(G)$; it is the solution $8^{5}\cdot 1^{7}=2^{3}\cdot 4^{6}$.
 \end{example}
 
 \subsection*{The base set}
-In a balanced group with $k\ne 1$ whose exponents are distinct positive integers there are at
-least three entries. This suggests taking as bases the numbers in columns with at least three
-elements,
+A balanced group with $k\ne 1$ and distinct positive exponents has at least three entries.
+This observation is only a motivation (it is not formalised and not used): it suggests taking
+as bases the numbers in columns with at least three elements,
 \[
   B_{0}(n)=\{\,x\in\{1,\dots,N\}: 4\cdot(\text{odd part of }x)\le N\,\},\qquad N=2n .
 \]
 A solution needs exactly $n$ bases. The next lemma shows that $B_{0}(n)$ has the right size
 precisely when $n\equiv 0,3\pmod 4$ and misses it by one otherwise.
 
-% EVIDENCE: see LEAN_MAP.md (row "Lemma 1.6"); PAPER proof below; TESTED n <= 20000.
+% EVIDENCE: LEAN (exp/paper, research/paper/BaseCount.lean,
+%           PowerProducts.Paper.not_inB0_iff, card_B0, card_B0_mod4).
 \begin{lemma}[count of the base set]\label{lem:count}
 For every $n\ge 1$,
 \[
@@ -201,6 +207,7 @@ For every $n\ge 1$,
 \]
 The complement of $B_{0}(n)$ in $\{1,\dots,N\}$ consists of the odd $x$ with $2x>n$ and the
 $x\equiv 2\pmod 4$ with $x>n$.
+\leanref{\lean{card\_B0\_mod4}, \lean{card\_B0}, \lean{not\_inB0\_iff}}
 \end{lemma}
 
 \begin{proof}
@@ -218,8 +225,9 @@ For $n=4q+r$, $0\le r\le 3$, we have $\lfloor (n+1)/2\rfloor=2q,\,2q+1,\,2q+1,\,
 $2\lfloor (n+2)/4\rfloor=2q,\,2q,\,2q+2,\,2q+2$, whence $\varepsilon(n)=0,-1,+1,0$.
 \end{proof}
 
-Thus for $n\equiv 2\pmod 4$ one element of $B_{0}(n)$ has to serve as an exponent, and for
-$n\equiv 1\pmod 4$ one base has to be taken outside $B_{0}(n)$. The second case leaves the
+Thus, if the bases are to be the elements of $B_{0}(n)$, then for $n\equiv 2\pmod 4$ one
+element of $B_{0}(n)$ has to serve as an exponent, and for $n\equiv 1\pmod 4$ one base has to be
+taken outside $B_{0}(n)$. The second case leaves the
 framework of Proposition~\ref{prop:reduction}, because a base outside $B_{0}(n)$ lies in a
 column with at most two elements. The next lemma is the corresponding variant of the reduction:
 one extra base $3j$ is allowed, and its exponent is charged to the columns of $3$ and of~$j$.
@@ -235,6 +243,7 @@ $\sum_{t}\wpl(G_{t})=\sum_{t}\wmi(G_{t})$, then
   \PP(P^{+})\cdot(3j)^{e}=\PP(P^{-}) ,
 \]
 where $P^{\pm}$ is the concatenation of the lists $G_{t}^{\pm}$.
+\leanref{\lean{designOK1\_balanced}}
 \end{lemma}
 
 \begin{proof}
@@ -249,7 +258,7 @@ $k_{t}$ (if $j=3$ the single factor is $3^{2e}$).
 
 \noindent\fbox{\parbox{0.97\linewidth}{\textbf{Not included in this draft.}
 This section will construct, for every $n\ge n_{0}$, a family of column groups satisfying
-Hypothesis~\ref{hyp:design} below. No such statement is claimed here. The section will be
+Definition~\ref{hyp:design} below. No such statement is claimed here. The section will be
 written from the Lean theorem once it exists; the statements it needs are listed, with empty
 Lean references, in \texttt{LEAN\_MAP.md}.}}
 
@@ -278,16 +287,17 @@ $c_{t}\le 1+\sum_{u<t}c_{u}$ for $t=1,\dots,p$. A \emph{signed sum} of the seque
 $\sum_{t}\epsilon_{t}c_{t}$ with $\epsilon_{t}\in\{+1,-1\}$.
 \end{definition}
 
-The set of signed sums does not depend on the order of the sequence. The following lemma is
-the signed form of Brown's criterion for complete sequences~\cite{brown}: with
-$S=\sum_{t}c_{t}$, a number $t$ is a signed sum if and only if $(S+t)/2$ is a sum of a
-subsequence.
+The set of signed sums does not depend on the order of the sequence
+(\lean{Reach.perm}). Since $\sum_{t}\epsilon_{t}c_{t}=2\sum_{\epsilon_{t}=+1}c_{t}-S$ with
+$S=\sum_{t}c_{t}$, the following lemma is a signed form of Brown's criterion for complete
+sequences~\cite{brown}; we give the direct proof, which is the one formalised.
 
 % EVIDENCE: LEAN (exp/elegant-absorber, Absorber1D.lean, complete_reach; order
 %           independence = Reach.perm).
 \begin{lemma}\label{lem:complete}
 Let $c_{1},\dots,c_{p}$ be complete with sum $S$. Every integer $t$ with $|t|\le S$ and
 $t\equiv S\pmod 2$ is a signed sum of $c_{1},\dots,c_{p}$.
+\leanref{\lean{complete\_reach}}
 \end{lemma}
 
 \begin{proof}
@@ -306,6 +316,7 @@ numbers with $d_{l}\le S_{C}+1$ for all $l$ and sum $S_{D}$. Every integer $t$ w
 $|t|\le S_{C}+S_{D}$ and $t\equiv S_{C}+S_{D}\pmod 2$ is a signed sum of
 $c_{1},\dots,c_{p},d_{1},\dots,d_{q}$. In particular $0$ is a signed sum if $S_{C}+S_{D}$ is
 even.
+\leanref{\lean{absorber}, \lean{absorber\_zero}}
 \end{corollary}
 
 \begin{proof}
@@ -313,14 +324,12 @@ The sequence $c_{1},\dots,c_{p},d_{1},\dots,d_{q}$ is complete, since
 $d_{l}\le S_{C}+1\le 1+S_{C}+\sum_{u<l}d_{u}$. Apply Lemma~\ref{lem:complete}.
 \end{proof}
 
-The hypotheses cannot be dropped: every signed sum is congruent to the total modulo~$2$, and
-the sequence $1,3$ has signed sums $\pm2,\pm4$ only.
-
 % EVIDENCE: LEAN (Absorber1D.lean, binary_absorber; general form solution_of_items2).
 \begin{proposition}[absorber for column groups]\label{prop:absorber}
 If $n$ admits a binary design $G_{1},\dots,G_{r}$ in the sense of
 Definition~\ref{hyp:design}, then there is a solution for $n$. It is obtained from
 $G_{1},\dots,G_{r}$ by flipping some of the groups.
+\leanref{\lean{binary\_absorber}; general form \lean{solution\_of\_items2}}
 \end{proposition}
 
 \begin{proof}
@@ -336,6 +345,7 @@ Proposition~\ref{prop:reduction} they form a solution for $n$.
 Let $G_{1},\dots,G_{r}$ satisfy (U) and (Z) of Definition~\ref{hyp:design}. Suppose that one
 group has size $1$, one has size $2$, $K$ further groups have size $4$, every remaining group
 has size at most $4K+4$, and the sum of all sizes is even. Then there is a solution for $n$.
+\leanref{\lean{binary\_absorber\_124}}
 \end{corollary}
 
 \begin{proof}
@@ -350,6 +360,7 @@ For column groups $G_{1},\dots,G_{r}$,
 \]
 and the right-hand side is the sum of $i\cdot e$ over all entries $(i,e,s)$ of all groups.
 Hence condition (P) depends only on the pairs and not on the sides.
+\leanref{\lean{even\_sizes\_iff}}
 \end{lemma}
 
 \begin{proof}
@@ -374,6 +385,7 @@ Let $k,i,a,x\in\N$. The following column groups are balanced.
   $\bigl(k,[(i,x+1,-),(i+1,x+5,+),(i+2,x,+),(i+3,x+4,-)]\bigr)$ have size $7$ ($\delta=7$).
   The two arrangements have sizes of different parity.
 \end{enumerate}
+\leanref{\lean{triple\_ok}, \lean{sq13\_coin1}, \lean{sq14\_coin2}, \lean{sq14\_coin7}}
 \end{example}
 
 \section{Small cases}\label{sec:small}
@@ -381,6 +393,7 @@ Let $k,i,a,x\in\N$. The following column groups are balanced.
 % EVIDENCE: LEAN (master, Certs/UpTo.lean, PowerProducts.solution_of_le_5397).
 \begin{proposition}\label{prop:small}
 For every $n$ with $3\le n\le 5397$ there is a solution for $n$.
+\leanref{\lean{solution\_of\_le\_5397}}
 \end{proposition}
 
 \begin{proof}
@@ -393,27 +406,33 @@ $n_{0}\le 5398$.
 
 \section{Formal verification}\label{sec:formal}
 
-All formal statements are in Lean~4 (version 4.36.0) with Mathlib (tag \texttt{v4.36.0}), in
-the repository of this project. The specification is the file \texttt{PowerProducts.lean}: a
+All formal statements are in Lean~4 (version 4.36.0) with Mathlib (tag \file{v4.36.0}), in
+the repository of this project. The specification is the file \file{PowerProducts.lean}: a
 structure \lean{Solution n} with two lists of pairs, a proof that the flattened list of their
 entries is a permutation of $1,\dots,2n$, and a proof that the two values of $\PP$ agree; the
-conjecture is \lean{$\forall$ n $\ge$ 3, Nonempty (Solution n)}. Every theorem cited below
-depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}; no
-\lean{sorry} and no \lean{native\_decide} is used.
+conjecture is the statement that \lean{Solution n} is nonempty for all $n\ge 3$. Every
+theorem cited below depends on no axioms other than \lean{propext}, \lean{Classical.choice}
+and \lean{Quot.sound}; in particular no \lean{sorry} and no \lean{native\_decide} is used.
 
 \emph{Checked.}
 \begin{itemize}
 \item The main theorem, by the earlier and longer proof (\lean{power\_products\_proven}, branch
-  \texttt{master}); it does not use anything from this note.
-\item Lemma~\ref{lem:column} (\lean{column\_design\_balanced}) and Lemma~\ref{lem:extra}
-  (\lean{designOK1\_balanced}), file \texttt{Binary.lean}, branch \texttt{exp/elegant-proof}.
-\item Lemma~\ref{lem:group}, Proposition~\ref{prop:reduction},
+  \file{master}); it does not use anything from this note.
+\item Lemma~\ref{lem:column} (\lean{column\_design\_balanced}),
+  Proposition~\ref{prop:reduction} (\lean{designOK\_balanced}) and Lemma~\ref{lem:extra}
+  (\lean{designOK1\_balanced}), file \file{research/elegant/Binary.lean}, branch
+  \file{exp/elegant-proof}.
+\item Lemma~\ref{lem:group},
   Lemma~\ref{lem:complete}, Corollary~\ref{cor:absorber}, Proposition~\ref{prop:absorber},
   Corollary~\ref{cor:124}, Lemma~\ref{lem:parity} and Example~\ref{ex:coins}, file
-  \texttt{Absorber1D.lean}, branch \texttt{exp/elegant-absorber}. In particular
+  \file{research/elegant_absorber/Absorber1D.lean}, branch \file{exp/elegant-absorber}. In particular
   \lean{binary\_absorber} states: a list of column groups that satisfies (U), (Z), (C) and (P)
   yields an inhabitant of \lean{Solution n}.
-\item Proposition~\ref{prop:small} (\lean{solution\_of\_le\_5397}, branch \texttt{master}).
+\item Lemma~\ref{lem:count}, file \file{research/paper/BaseCount.lean}, branch
+  \file{exp/paper} (theorems \lean{not\_inB0\_iff}, \lean{card\_B0} and
+  \lean{card\_B0\_mod4}).
+\item Proposition~\ref{prop:small} (\lean{solution\_of\_le\_5397}, file
+  \file{Certs/UpTo.lean}, branch \file{master}).
 \end{itemize}
 
 \emph{Not checked.}
@@ -423,12 +442,14 @@ depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quo
 \item The assembly of such a theorem with \lean{binary\_absorber} and
   \lean{solution\_of\_le\_5397} into a second proof of the main theorem.
 \item Lemma~\ref{lem:extra} is not yet combined with the absorber: \lean{binary\_absorber}
-  admits balanced column groups only, so a design that uses the extra base needs one further
-  (routine) formal step.
+  admits balanced column groups only, so a design that uses the extra base needs a further
+  formal step.
 \end{itemize}
-The status of Lemma~\ref{lem:count} is recorded in \texttt{LEAN\_MAP.md}; the lemma motivates
-the choice of bases and is not used in any formal proof, since condition (U) is verified
-directly.
+Lemma~\ref{lem:count} motivates the choice of bases; no other formal statement depends on it,
+since condition (U) is verified directly. The files \file{Binary.lean},
+\file{Absorber1D.lean} and \file{BaseCount.lean} are scratch files outside the verified
+library of the repository and are checked one by one; the complete correspondence between the
+numbered statements and Lean is the table \file{research/paper/LEAN_MAP.md}.
 
 \begin{thebibliography}{9}
 \bibitem{brown} J.~L. Brown, Jr., \emph{Note on complete sequences of integers}, Amer. Math.
