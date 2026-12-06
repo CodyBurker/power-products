@@ -350,3 +350,4 @@
 1098 FAIL no feasible T
 1100 OK {'N': 1100, 'T': 512, 'C': 38, 'units': 64, 'mixed': 2, 'leftovers': 35, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 3, 'nonpara': 39, 'doubletwin': 34, 'free_nonpara': 3}
 1102 OK {'N': 1102, 'T': 512, 'C': 39, 'units': 64, 'mixed': 2, 'leftovers': 37, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 2, 'nonpara': 39, 'doubletwin': 34, 'free_nonpara': 3}
+1104 OK {'N': 1104, 'T': 512, 'C': 40, 'units': 64, 'mixed': 2, 'leftovers': 39, 'spare_octets': 0, 'Psi': 41, 'c1_exps': 1, 'nonpara': 39, 'doubletwin': 34, 'free_nonpara': 3}
