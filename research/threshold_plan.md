@@ -170,3 +170,20 @@ so this item is on the critical path.
 **Update 2026-12-06:** done. `layout_low (n) (hn : 8462 ≤ n)` in `PowerProducts/LayoutLow.lean`
 (grid route: exact count to A = 40000, 44 monotone room intervals on [16122, 40000],
 `gcount_linear` above). The layout prerequisite is now n ≥ 8462 in Lean and no longer binds.
+
+## Threshold choice for the Lean theorem (2026-12-06)
+
+Owner asked whether to accept n ≥ 8690 (A ≥ 16570, where the lag bound alone gives (T)) if that
+simplifies formalisation. Checked (`research/scratch/m3/proof/n_of_A.py`): A = 16570 ↔ n₀ = 8690;
+the closed form for (T) (κ, Γ, one integer square root) starts at A = 16818 ↔ n₀ = 8818.
+
+| target | (T) on the low end | new Lean for (T) beyond the closed form |
+|---|---|---|
+| n ≥ 8462 (A ≥ 16122) | exact K_g (`twinless_D_exact`, already PROVEN), 4 `decide` intervals | node G-T, ≈ 40 lines |
+| n ≥ 8690 (A ≥ 16570) | lag K_g (`twinless_D_lag`, PROVEN), still a grid on [16570, 16817] | same size as G-T |
+| n ≥ 8818 (A ≥ 16818) | closed form only | none |
+
+Decision: 8690 removes nothing (the grid on [16570, 16817] remains, only the bound used in it
+changes). Only 8818 removes node G-T, and that saves ≈ 40 lines of `decide`, because the exact bound
+is already in the library. Target stays **n ≥ 8462**; fallback is n ≥ 8818 (one constant) if G-T
+turns out awkward. The finite certificate range (to 10 000) covers either choice.
