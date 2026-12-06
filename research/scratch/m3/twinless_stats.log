@@ -1,0 +1,66 @@
+n=5200 A=9980 span=8317 twinless=100 (by tag {'patch': 4, 'gap': 95, 'win': 1}) bound refined=901 crude=1212  ratio=9.0
+   g= 1 measured=  16 maxq=   457 sumq=   1110 (0.133 span)  K_refined= 125 K_crude= 125
+   g= 2 measured=  21 maxq=    86 sumq=    573 (0.069 span)  K_refined= 123 K_crude= 123
+   g= 3 measured=  26 maxq=   523 sumq=   2090 (0.251 span)  K_refined= 121 K_crude= 121
+   g= 4 measured=  11 maxq=   490 sumq=   1320 (0.159 span)  K_refined= 119 K_crude= 119
+   g= 5 measured=  11 maxq=   540 sumq=   1546 (0.186 span)  K_refined= 117 K_crude= 117
+   g= 6 measured=   9 maxq=   368 sumq=    742 (0.089 span)  K_refined= 112 K_crude= 116
+   g= 7 measured=   0 maxq=     0 sumq=      0 (0.000 span)  K_refined=  56 K_crude= 114
+   g= 8 measured=   4 maxq=   420 sumq=    840 (0.101 span)  K_refined=  44 K_crude= 112
+   g= 9 measured=   0 maxq=     0 sumq=      0 (0.000 span)  K_refined=  24 K_crude= 110
+   g=10 measured=   2 maxq=   198 sumq=    198 (0.024 span)  K_refined=  14 K_crude= 109
+n=10000 A=19030 span=15859 twinless=121 (by tag {'patch': 4, 'gap': 115, 'win': 1, 'pblk': 1}) bound refined=1249 crude=1701  ratio=10.3
+   g= 1 measured=  26 maxq=   868 sumq=   1574 (0.099 span)  K_refined= 174 K_crude= 174
+   g= 2 measured=  19 maxq=    78 sumq=    561 (0.035 span)  K_refined= 172 K_crude= 172
+   g= 3 measured=  29 maxq=  1266 sumq=   3911 (0.247 span)  K_refined= 170 K_crude= 170
+   g= 4 measured=  20 maxq=   554 sumq=   3577 (0.226 span)  K_refined= 168 K_crude= 168
+   g= 5 measured=  11 maxq=   870 sumq=   1752 (0.110 span)  K_refined= 166 K_crude= 166
+   g= 6 measured=  11 maxq=   524 sumq=   1161 (0.073 span)  K_refined= 158 K_crude= 165
+   g= 7 measured=   1 maxq=     0 sumq=      0 (0.000 span)  K_refined=  79 K_crude= 163
+   g= 8 measured=   2 maxq=   210 sumq=    396 (0.025 span)  K_refined=  62 K_crude= 161
+   g= 9 measured=   1 maxq=    13 sumq=     13 (0.001 span)  K_refined=  34 K_crude= 159
+   g=10 measured=   1 maxq=  1248 sumq=   1248 (0.079 span)  K_refined=  20 K_crude= 157
+n=20000 A=38090 span=31742 twinless=181 (by tag {'patch': 6, 'gap': 173, 'win': 1, 'pblk': 1}) bound refined=1777 crude=2439  ratio=9.8
+   g= 1 measured=  35 maxq=   928 sumq=   3543 (0.112 span)  K_refined= 248 K_crude= 248
+   g= 2 measured=  21 maxq=   120 sumq=    782 (0.025 span)  K_refined= 246 K_crude= 246
+   g= 3 measured=  51 maxq=  1890 sumq=   8407 (0.265 span)  K_refined= 244 K_crude= 244
+   g= 4 measured=  27 maxq=  4914 sumq=  10909 (0.344 span)  K_refined= 242 K_crude= 242
+   g= 5 measured=  19 maxq=  2048 sumq=   3719 (0.117 span)  K_refined= 240 K_crude= 240
+   g= 6 measured=  17 maxq=   502 sumq=   2023 (0.064 span)  K_refined= 228 K_crude= 238
+   g= 7 measured=   1 maxq=  3571 sumq=   3571 (0.113 span)  K_refined= 114 K_crude= 236
+   g= 8 measured=   5 maxq=  1470 sumq=   2286 (0.072 span)  K_refined=  90 K_crude= 235
+   g= 9 measured=   2 maxq=    13 sumq=     13 (0.000 span)  K_refined=  50 K_crude= 233
+   g=10 measured=   3 maxq=  1260 sumq=   2088 (0.066 span)  K_refined=  29 K_crude= 231
+n=50000 A=95394 span=79572 twinless=262 (by tag {'patch': 8, 'gap': 251, 'win': 2, 'pblk': 1}) bound refined=2823 crude=3907  ratio=10.8
+   g= 1 measured=  47 maxq=  1133 sumq=   8500 (0.107 span)  K_refined= 395 K_crude= 395
+   g= 2 measured=  31 maxq=    90 sumq=    957 (0.012 span)  K_refined= 393 K_crude= 393
+   g= 3 measured=  73 maxq=  2640 sumq=  18069 (0.227 span)  K_refined= 391 K_crude= 391
+   g= 4 measured=  50 maxq=  1744 sumq=  15735 (0.198 span)  K_refined= 389 K_crude= 389
+   g= 5 measured=  23 maxq=  1980 sumq=   5591 (0.070 span)  K_refined= 387 K_crude= 387
+   g= 6 measured=  19 maxq=   788 sumq=   3093 (0.039 span)  K_refined= 368 K_crude= 385
+   g= 7 measured=   1 maxq=  1665 sumq=   1665 (0.021 span)  K_refined= 183 K_crude= 383
+   g= 8 measured=   9 maxq=   816 sumq=   3288 (0.041 span)  K_refined= 144 K_crude= 381
+   g= 9 measured=   4 maxq=  6709 sumq=   9216 (0.116 span)  K_refined=  80 K_crude= 379
+   g=10 measured=   5 maxq=   630 sumq=   1878 (0.024 span)  K_refined=  47 K_crude= 378
+n=100000 A=190740 span=158951 twinless=326 (by tag {'patch': 6, 'gap': 318, 'win': 2}) bound refined=3998 crude=5556  ratio=12.3
+   g= 1 measured=  60 maxq=  1260 sumq=  16671 (0.105 span)  K_refined= 560 K_crude= 560
+   g= 2 measured=  33 maxq=   118 sumq=   1058 (0.007 span)  K_refined= 558 K_crude= 558
+   g= 3 measured=  99 maxq=  3180 sumq=  37310 (0.235 span)  K_refined= 556 K_crude= 556
+   g= 4 measured=  59 maxq= 16800 sumq=  35950 (0.226 span)  K_refined= 554 K_crude= 554
+   g= 5 measured=  32 maxq=  7775 sumq=  27112 (0.171 span)  K_refined= 552 K_crude= 552
+   g= 6 measured=  20 maxq=  1178 sumq=   5819 (0.037 span)  K_refined= 526 K_crude= 550
+   g= 7 measured=   5 maxq=  4215 sumq=   8391 (0.053 span)  K_refined= 261 K_crude= 548
+   g= 8 measured=   7 maxq=  1236 sumq=   3966 (0.025 span)  K_refined= 205 K_crude= 546
+   g= 9 measured=   7 maxq= 17849 sumq=  30421 (0.191 span)  K_refined= 114 K_crude= 544
+   g=10 measured=   4 maxq=  1458 sumq=   2916 (0.018 span)  K_refined=  66 K_crude= 542
+n=200000 A=381564 span=317997 twinless=478 (by tag {'patch': 4, 'gap': 474}) bound refined=5665 crude=7896  ratio=11.9
+   g= 1 measured=  94 maxq=  1805 sumq=  27869 (0.088 span)  K_refined= 794 K_crude= 794
+   g= 2 measured=  32 maxq=   120 sumq=   1427 (0.004 span)  K_refined= 792 K_crude= 792
+   g= 3 measured= 151 maxq=  4200 sumq=  85831 (0.270 span)  K_refined= 790 K_crude= 790
+   g= 4 measured=  89 maxq= 28000 sumq=  68662 (0.216 span)  K_refined= 788 K_crude= 788
+   g= 5 measured=  51 maxq= 41160 sumq=  93643 (0.294 span)  K_refined= 786 K_crude= 786
+   g= 6 measured=  30 maxq=  1178 sumq=   9065 (0.029 span)  K_refined= 748 K_crude= 784
+   g= 7 measured=   5 maxq= 32869 sumq=  92533 (0.291 span)  K_refined= 372 K_crude= 782
+   g= 8 measured=  10 maxq=   816 sumq=   3966 (0.012 span)  K_refined= 292 K_crude= 780
+   g= 9 measured=   9 maxq=  5449 sumq=  14664 (0.046 span)  K_refined= 163 K_crude= 778
+   g=10 measured=   7 maxq=  1668 sumq=   4584 (0.014 span)  K_refined=  94 K_crude= 776

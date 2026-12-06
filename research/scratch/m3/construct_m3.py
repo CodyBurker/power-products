@@ -132,7 +132,7 @@ def construct(n, stats=None):
     cL, cR = Lay['cL'], Lay['cR']
     st = stats if stats is not None else {}
     minE = min(E)
-    st.update(A=A, N=N, I=hi - A, swap=Atop != A, minE_over_A6=round(minE / (A / 6), 4))
+    st.update(A=A, N=N, I=hi - A, Atop=Atop, swap=Atop != A, minE_over_A6=round(minE / (A / 6), 4))
     assert 6 * minE >= A, "min E < A/6"
     # ---- gadget types and X (depend on the bases only)
     def dirs(t):
@@ -271,6 +271,10 @@ def construct(n, stats=None):
     st.update(G=G, nonAB_pairs=len(gpairs), X=len(X), AB=nAB,
               AB_fam={k: len(v) for k, v in W_by.items()}, twinless=len(twinless),
               twinless_by_gap=dict(sorted(tw_by_gap.items())),
+              tw_gap_maxq={g: max(max(s[1], s[2]) for s in twinless if s[3] == 'gap' and min(s[1], s[2]) == g)
+                           for g in sorted({min(s[1], s[2]) for s in twinless if s[3] == 'gap'})},
+              tw_gap_sumq={g: sum(max(s[1], s[2]) for s in twinless if s[3] == 'gap' and min(s[1], s[2]) == g)
+                           for g in sorted({min(s[1], s[2]) for s in twinless if s[3] == 'gap'})},
               twinless_by_tag=dict(Counter(s[3] for s in twinless)), ladder_sq=len(lad),
               twin_pairs=len(twins), margin_twins=len(twins) - len(gpairs),
               margin_AB=nAB - len(twinless) - len(lad) - NFLIP)
