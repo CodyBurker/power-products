@@ -64,7 +64,7 @@ theorem filter_len_le_of_imp3 {α : Type*} (P Q1 Q2 Q3 : α → Bool) :
     have ih := filter_len_le_of_imp3 P Q1 Q2 Q3 l (fun a ha => h a (List.mem_cons_of_mem _ ha))
     have hx := h x List.mem_cons_self
     simp only [List.filter_cons]
-    split_ifs <;> simp only [List.length_cons] <;> first | omega | (exfalso; tauto)
+    split_ifs <;> (try simp only [List.length_cons]) <;> first | omega | (exfalso; tauto)
 
 theorem countP_split {α : Type*} (p q : α → Bool) :
     ∀ (l : List α), l.countP p = l.countP (fun x => p x && q x) + l.countP (fun x => p x && !q x)
