@@ -254,3 +254,14 @@ All in `lean/W1Interfaces.lean` + `lean/W1Closed.lean` (build: `lean/mk.sh`), st
 Open for phase 1a: `LayoutW n₁ A₀ 412` (layout agent: `room_of_grid` with d = 412), `LadPick` (H3),
 `TwinCount` + `ZSpecW tw …` with the quad twin count (Stage-1 agent), then one `numW_const`/`numW_of`
 instance. Open for phase 1 at 3198: `ReshapeSpec` (Fill below A).
+
+## 10. H1 result (branch `w0/twins`, `research/m4/w0/twins/notes.md`) — negative for phase 2
+
+Periodic chunking does not help at A ≤ ~4000: span-based bounds do not shrink, ≥ 40% of E lies in
+short classes, and quads are capacity-bound until A ≈ 6100 in W0 form (H = 12 at A = 2000). H1's
+design BF (carry-scan blocks above A/2, translate squares (g, 210) in (A/6, A/2], pool) restates (T)
+as B + C ≥ |X| + 2·NP + 10 with the trivial twinless bound. It works on every 3rd n in [610, 3500]
+(CHECKED), but its margin is thin (≈ 0.016A ideal; negative at 99 n with exact counts), and provable
+block counts lose 15–20%. H1's estimate: nothing provable below ≈ 2700–3500, i.e. no better than quads
+(≈ 3400). **Decision (coordinator, 2026-12-06): phase 1 (n ≈ 3198–3400) is W1's realistic provable
+target. Phase 2 (n ≈ 1000) is dropped unless a genuinely new idea appears.**

@@ -38,3 +38,5 @@ _Updated 2026-12-06._
 - `ladSpec_of` (LadPick + TwinCount ⇒ LadSpec), `w1_of_partsL`, `numW_of`, `numW_const` PROVEN.
 - Open: LadPick (H3), TwinCount + ZSpecW for quads (Stage-1), LayoutW with room 412 (layout agent).
 - Provable threshold still 8462 until those close; phase-1a target n ≈ 5300, phase 1 (Fill below A) 3198.
+- H1 negative (w0/twins): nothing provable below ≈ 2700–3500. Phase 1 (n ≈ 3198–3400) is the
+  realistic provable target; phase 2 is dropped unless a new idea appears.
