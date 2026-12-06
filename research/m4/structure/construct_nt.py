@@ -86,6 +86,70 @@ def pair_E(E, maxgap=30):
                 fixes += 1
             i -= 1
     if odd:
+        # second stage: two disjoint windows whose toggles combine to a subset of `odd`
+        cands = []
+        for w in (2, 3):
+            for i in range(len(pairs) - w, -1, -1):
+                if any(j in used for j in range(i, i + w)):
+                    continue
+                old_ = Counter(b - a for a, b in pairs[i:i + w])
+                xs = sorted(z for pr in pairs[i:i + w] for z in pr)
+                for m in matchings(xs):
+                    new_ = Counter(b - a for a, b in m)
+                    if max(new_) > maxgap:
+                        continue
+                    tog = frozenset(g for g in set(old_) | set(new_) if (old_[g] + new_[g]) % 2)
+                    if tog:
+                        cands.append((i, w, tog, m))
+                if len(cands) > 4000:
+                    break
+        bytog = {}
+        for c in cands:
+            bytog.setdefault(c[2], c)
+        found = None
+        tl = list(bytog.values())
+        for x in range(len(tl)):
+            for y in range(x + 1, len(tl)):
+                c1, c2 = tl[x], tl[y]
+                if c1[0] + c1[1] <= c2[0] or c2[0] + c2[1] <= c1[0]:
+                    t = c1[2] ^ c2[2]
+                    if t and t <= odd:
+                        found = (c1, c2)
+                        break
+            if found:
+                break
+        if found:
+            for i, w, tog, m in sorted(found, key=lambda c: -c[0]):
+                pairs[i:i + w] = m
+                odd ^= tog
+                fixes += 1
+        if odd:
+            return pair_E_retry(pairs, odd, used, fixes, maxgap)
+    return pairs, fixes
+
+
+def pair_E_retry(pairs, odd, used, fixes, maxgap):
+    """Repeat single-window fixes on the updated pairing (toggles may now fit)."""
+    for _ in range(6):
+        if not odd:
+            break
+        for w in (2, 3):
+            for i in range(len(pairs) - w, -1, -1):
+                if not odd:
+                    break
+                old = Counter(b - a for a, b in pairs[i:i + w])
+                xs = sorted(z for pr in pairs[i:i + w] for z in pr)
+                for m in matchings(xs):
+                    new = Counter(b - a for a, b in m)
+                    if max(new) > maxgap:
+                        continue
+                    tog = {g for g in set(old) | set(new) if (old[g] + new[g]) % 2}
+                    if tog and tog <= odd:
+                        pairs[i:i + w] = m
+                        odd ^= tog
+                        fixes += 1
+                        break
+    if odd:
         raise RuntimeError(f"parity fix failed: {sorted(odd)}")
     return pairs, fixes
 

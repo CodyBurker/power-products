@@ -41,6 +41,18 @@ def make_squares(E):
 
 def construct(n, st, Lay=None):
     Lay = Lay or nt.layout(n)
+    last = None
+    for k1 in (6, 12, 24, 48, 10**6):
+        try:
+            return construct_k(n, st, Lay, k1)
+        except RuntimeError as e:
+            last = e
+            if 'not complete' not in str(e):
+                raise
+    raise last
+
+
+def construct_k(n, st, Lay, K1):
     A, G, bs, E, hi = Lay['A'], Lay['G'], Lay['bs'], Lay['E'], Lay['hi']
     st.update(A=A, hi_A=hi - A, G=G)
     squares, fixes = make_squares(E)
@@ -97,7 +109,7 @@ def construct(n, st, Lay=None):
     info = [[g, s, 0] for g, s in zip(order, absq)]
     k1 = 0
     for it in info:
-        if k1 < K1 and (it[1][1], it[1][2]) == (1, 2):
+        if k1 < K1 and it[1][1] == 1 and it[1][2] <= 3:
             it[2] = 1
             k1 += 1
 

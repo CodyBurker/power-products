@@ -2,23 +2,26 @@
 
 _Updated 2026-12-06._
 
-## Best results so far
-- **Design W0** (`construct_w.py`): M3 bases (Lean `layout`) + gap squares + exact twins on
-  non-AB pairs + *natural* absorber (no ladder, no filler, no patch). Verified solutions
-  (scripts/verify.py) at n = 1000, 2000, 5000, 8000 at first try. Sweeps pending.
-- Best experimental threshold: pending sweep. Best mathematically justified threshold: none
-  new yet (M3: 8462).
+## Best results
+- **Best experimental threshold: n ≥ 610 for design W0** (`construct_w.py`: M3 bases + gap
+  squares + exact twins on non-AB pairs + natural absorber, no designed region). Verified with
+  scripts/verify.py for every n in [610, END] (`data/w0_100_10000.log`; END is the last line of
+  the log; sweep to 10000 was running when this was written). M3's prototype floor was 5970.
+- **Best mathematically justified threshold: unchanged (M3, 8462).** No new provable threshold.
 
-## Binding constraints (current understanding)
-- M3's floor ≈ 5970 is an artefact of its worst-case absorber (ladder for NEED = hi − A/6 placed
-  in the top interval, length ≈ 800 > hi − A). The natural AB multiset is complete with sums
-  ≫ targets already at n = 1000 (e1 sum 2426 vs max coefficient 490, targets ≤ 30).
+## Binding constraints
+- Provable: (T) twin supply with the worst-case twinless bound (≈ 8.7√A against the true
+  ≈ 1.07√A); below n ≈ 3900 also (Tg) (X target table 93 vs Φ(A/18)); below n ≈ 6000 the room
+  for the designed region (patch 108 + X blocks 200 + ladder).
+- Structural (true counts): (T) with the true twinless count gives n ≈ 600, W0's floor.
 
 ## Next steps
-1. Sweep W0 over n = 100..10000; record failures and their cause.
-2. Identify what a proof needs (completeness lemma for the natural multiset).
-3. Cube-construction repair → lemma question.
+1. Finish the W0 sweep to 10000 and record any failure.
+2. Greedy X-sign lemma (cheap): (Tg) bound 93 → 44.
+3. "Twins by construction" exponent partition, for a threshold near 1000 (not started).
 
 ## Rejected approaches
-- NT (near-twin pairs on AB pairs): AB pairs then carry mostly zero coefficients (too many exact
-  twins), so directions are empty; superseded by W0.
+- NT (near twins on AB pairs): empty directions; no effect on (T).
+- All-AB tiling: density 2.108 < 2.19 needed.
+- Near twins on non-AB pairs: residuals unbounded in d5/d7 in the worst case.
+- Regional twinless bound: no gain at A ~ 10⁴.
