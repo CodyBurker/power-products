@@ -227,3 +227,30 @@ other gap-1 pairs re-matched consecutively; blk0 + 50 Fill from the resulting bl
 * 2026-12-06: `lean/W1Interfaces.lean`: ZSpecW, LayoutW (I4), XSpecW, NumW; `w1_of_specs` and `zSpecW_m3` compile (propext, Classical.choice, Quot.sound).
 * 2026-12-06: `xSpecW_of`, `w1_of_parts` proven; W1 reduced to LayoutW, ReshapeSpec, NumW, ZSpecW.
 * 2026-12-06: w1_check sweep [3198, 4600] all pass; phase-1 target n₁ = 3830 (M3 Z) / 3198 (greedy X).
+
+## 9. Lean status update (2026-12-06, commits 23daa9c, 7a4bde5)
+
+All in `lean/W1Interfaces.lean` + `lean/W1Closed.lean` (build: `lean/mk.sh`), standard axioms only.
+* Room is now a parameter: `LayoutW n₁ A₀ R`, `XSpecW A₀ R …` (old = R 210).
+* **I4 CLOSED for R = 210**: `W1.layoutW_3198 : LayoutW 3198 6180 210` (from the layout agent's
+  `W1L.layoutW_3198`, pinned copy `lean/LayoutW1.lean`, f8bcdbc); `w1_3198 : ReshapeSpec 6180 … →
+  NumW 6180 … → ZSpecW … → ∀ n ≥ 3198, Solution n`. `LayoutW.mono` (room monotone).
+* **Phase 1a route (Fill CLOSED)**: `xSpecW_ofF : WindowSpec → LadSpec → XSpecW A₀ 412` — cut at
+  B = hi − 312; the 204 cells (B, B+204] ⊂ E (they lie above Atop) are blk0 + 50 Fill blocks
+  (`fillBlocks`, `blocks_cells`), windows at B + 205. Needs room A + 412 ≤ hi (CHECKED: hi − A ≥
+  424 for every n ≥ 5282; 412 a little lower). Fill from blocks *below* A (keeps room 210) remains
+  the phase-1b improvement (needs class-run membership in the X interface; see below).
+* **`ladSpec_of : LadPick A₀ LB → TwinCount A₀ tw TB → LadSpec A₀ tw TB LB`** PROVEN.
+  - `LadPick` (H3, the exact target): from GSet with B + 312 = hi: `Lad`, `R1` with
+    cells(Lad ++ R1) ~ cells(SQ.filter (p = 1)), all SqN with p = 1, R1 hulls ordered disjoint,
+    33 ≤ |Lad| ≤ LB A, `1 :: Q` complete, 310 ≤ ΣQ, **hi ≤ ΣQ + 1 + ⌈A/6⌉**.
+  - `TwinCount` (explicit hypothesis; quads): tw(SQ.filter (p ≠ 1) ++ SQW ++ R1) ≤ TB A for every
+    such R1.
+* `w1_of_partsL : LayoutW n₁ A₀ 412 → LadPick → TwinCount → NumW → ZSpecW → ∀ n ≥ n₁, …` PROVEN.
+* **NumW CLOSED as a reduction**: `numW_of` (targets checked at A₀ by `roughCount_bound`, (T) as
+  35(TB A + LB A + 11) + 159 ≤ 8(A/6 + A/10 + A/18)); `numW_const` for constant TB, LB (all at A₀).
+  M3 table (221, 105, 93) passes from A₀ = 7614.
+
+Open for phase 1a: `LayoutW n₁ A₀ 412` (layout agent: `room_of_grid` with d = 412), `LadPick` (H3),
+`TwinCount` + `ZSpecW tw …` with the quad twin count (Stage-1 agent), then one `numW_const`/`numW_of`
+instance. Open for phase 1 at 3198: `ReshapeSpec` (Fill below A).

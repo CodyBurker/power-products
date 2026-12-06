@@ -31,3 +31,10 @@ _Updated 2026-12-06._
 - All-AB tiling: density 2.108 < 2.19 needed.
 - Near twins on non-AB pairs: residuals unbounded in d5/d7 in the worst case.
 - Regional twinless bound: no gain at A ~ 10⁴.
+
+## Update 2026-12-06 (Lean)
+- Layout node I4 CLOSED (room 210, n ≥ 3198): `lean/W1Closed.lean` (`layoutW_3198`, `w1_3198`).
+- Fill CLOSED on the phase-1a route (blocks in the top interval, room 412): `xSpecW_ofF`.
+- `ladSpec_of` (LadPick + TwinCount ⇒ LadSpec), `w1_of_partsL`, `numW_of`, `numW_const` PROVEN.
+- Open: LadPick (H3), TwinCount + ZSpecW for quads (Stage-1), LayoutW with room 412 (layout agent).
+- Provable threshold still 8462 until those close; phase-1a target n ≈ 5300, phase 1 (Fill below A) 3198.
