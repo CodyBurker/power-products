@@ -21,7 +21,7 @@ from the repository root): `common.py` (shared, re-uses `research/scratch/m3/pro
 | **Stage 2a**: + room certificate with the exact swap top A′ = m·k′ (no design change) | 11410 | **5970** | ARGUED |
 | **Stage 2b**: + patch 68 when no gap > 10 (only the τA swap can create the gap ≤ 20) | 10810 | **5654** | ARGUED |
 | Stage 2c: + per-A refinements (big gap possible for only 198 of 7200 A; per-A bound on \|X\|) | 10512 | 5494 | ARGUED (per-A data) |
-| modified construction v3 (quads + patch split, exact Atop) | — | every n ≥ 5534 tested (§3) | EXPERIMENTAL |
+| modified construction v3 (quads + patch split, exact Atop) | — | every n in [5534, 12000] | EXPERIMENTAL |
 | floor of the family (room: X filler 200 + patch + ladder must fit into (Atop, hi]) | ≈ 10500 | ≈ 5500 | ARGUED |
 
 Main findings:
@@ -198,10 +198,46 @@ exact Atop as in v2 (B ≥ Atop); every n is verified by `scripts/verify.py` `ch
 1..2n and equal prime exponent vectors of both sides). Sweep `sweep_v3.py 4800 12000` →
 `sweep_v3_4800_12000.log` (result in §3.1).
 
-### 3.1 Result
+### 3.1 Result (EXPERIMENTAL)
 
-(filled in when the sweep has finished)
+* **Every n in [5534, 12000] passes** (6467 consecutive values, each verified exactly). All 416
+  failures in [4800, 5533] are "designed region does not fit" (room); 318 values below 5534 pass
+  sporadically. The last failure, n = 5533 (A = 10580, patch 108 because of a gap > 10), is exactly
+  the worst case predicted by the per-A room analysis (§2.2 row "big gap possible": A0 = 10584,
+  n0 = 5534), so the room model is sharp.
+* (T) has a huge real margin everywhere: absorber margin ≥ 596 among the passing n; twinless
+  squares 160 at most before the quads, 67 at most after; 9–28 quads placed per n.
+* For comparison, the unchanged v2 construction fails below n = 5970, matching stage 2a
+  (A0 = 11410, n0 = 5970).
 
 ## 4. Recommendation
 
-(filled in at the end)
+**Stage 1 (≤ 6700): lever b1 + extension of the existing certificates; n0 = 6698 (A0 = 12810).**
+New Lean ≈ 1050 lines: b1 ≈ 800 (weak-Sidon bound — done in scratch, ≈ 130 lines; quad extraction;
+`cancel_quads`; `XSpec` exports the per-family odd q-lists; `LemmaZM3` places quads; numeric (T) on
+[12810, 16121] by a few intervals), plus ≈ 250 of routine extensions: `LadderSpec` regime 0
+(NEED ≤ 12179) and `34 ≤ |Lad|`; `room_all` with ≈ 45 intervals on [12810, 16122] and
+`A_ge_of_count` at 12810 (`layout_low` for n ≥ 6698); the constants 16122/8462 in the specs.
+The M3 theorem stays as the regression baseline (old `TwinSpec` implies the new (T) for
+A ≥ 16122, so the high range is untouched). Ratio ≈ 1764 in n per ≈ 1050 lines.
+
+**Stage 2 (floor of the family): exact swap top, then patch split; n0 = 5970, then 5654.**
+2a: `RoomOK` with Atop = m·swapK τ′ A instead of A + 100 (≈ 50 monotone intervals), ≈ 120 lines,
+−728 in n: the best ratio of all levers. 2b: patch 68 when all gaps ≤ 10 (second ladder core
+c0 = 324, `WindowSpec` bound under "no big gap", case split in `XSpec`), ≈ 300 lines, −316 in n.
+Per-A refinements (big-gap possible, |X|) would give 5494 but need non-monotone per-A data: not
+recommended.
+
+**Floor of this family: ≈ n 5500 (A ≈ 10500).** The resource that runs out is the top interval
+(Atop, hi] of consecutive integers, of length hi − A ≈ 0.046A, which must hold the designed region:
+the e1 ladder (≈ √(8·NEED) on its own) wrapped around the 50 filler blocks (|X| ≤ 47 plus 3 flips,
+200 integers) and the patch (68–108). Twin supply, targets, ones and family sizes all have slack
+there once quads are used. Going below needs X blocks from outside the designed region (with them
+the room floor is ≈ n 4030 and (Tg) binds at n 3830), or a different design.
+
+**Open risks.** (i) `LemmaZM3` bookkeeping for quads (pair-pairs of one type out of
+`exists_key_pairs`, interaction with the star extraction): moderate. (ii) `XSpec` must expose the
+odd-shape q-lists per family together with `HullFit`; the mixing with non-regular squares (patch,
+window, straddling) is handled by Lemma 8 (subadditivity) exactly as today. (iii) Stage 2b re-derives
+the `Ladder.lean` constants for a second core. (iv) The (R) margins near A0 are small (6 at 12810),
+so the room grid needs short intervals there (greedy count 45, already included).
