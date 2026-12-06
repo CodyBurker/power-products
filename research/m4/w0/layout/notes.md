@@ -59,7 +59,28 @@ n ∈ 478–485, 594–605, 607, 609 — the Python `StopIteration` set (the Pyt
 Upper bound on hi: `hi_upper` (library, every A): `100000 hi ≤ 107346 A + 34200000`. Data:
 `hi ≤ 8 G(A) − 8 ≤ 1.072 A` for every A in [1000, 40000] (not yet in Lean).
 
-## Next
+## Phase 2: without the room condition (PROVEN)
 
-Phase 2: the object without the room condition (`LayoutBody` with `A + 200 < hi` replaced by
-`A < hi`, plus `Atop ≤ hi`) for n ≥ 1110 from `layout_gen_w` + `expList_facts_w` + a swap-fit grid.
+* `W1L.LayoutBodyW n r A gads Del Add` = `M3I.LayoutBody` with `A + 200 < N − coreJ r` replaced
+  by `A < N − coreJ r` (all other 19 conjuncts identical).
+  `layoutBody_of_W : LayoutBodyW … → A + 200 < hi → LayoutBody …` (PROVEN).
+* `W1L.LayoutW0 n₁ A₀ := ∀ n ≥ n₁, ∃ r A gads Del Add Atop kh, A₀ ≤ A ∧ Atop ≤ hi ∧
+  SWBlock r A Del Add Atop ∧ EFacts A hi Del (expList …) Atop kh ∧ LayoutBodyW n r A gads Del Add`.
+* **PROVEN `layoutW0_1110 : LayoutW0 1110 2140`** (axioms standard). Pieces: `layout_w_s`
+  (copy of `layout_m3s` over `layout_gen_w`; hypotheses `20 < A`, `A < hi`, both swap gadgets
+  `m·swapK τ A ≤ hi`), `expList_facts_w`, `fit1110` (A ≥ 2140 from `gcF 2139 = 278`; swap-fit grid
+  `sChk 16121 swPts`, 67 intervals with rough witnesses `z6 > b/6`, `z10 > b/10`, `decide +kernel`;
+  `room_all` above 16121).
+* What limits 1110: the grid needs *both* τA and τB to fit (the Lean rule picks τ' from the Add
+  tile's parity, which the grid does not compute). τB = 10·k' fails to fit at the top cells
+  A ∈ {1130, 1140, 1146, 1158, 1176, 1310, 1312, 1570, 1990, 2020, 2110, 2118}. For 1990, 2020, 2110
+  the Add tile has an odd number of odd cells (τ' = τA, fits). A = 2118 (n = 1106–1109) is a
+  τA-tile top where τB would be chosen; there no swap happens (data), and at n = 1106, 1108 τB
+  would fit anyway; n = 1107, 1109 need the parity of E, i.e. a per-n computation. So going to
+  1001 needs (i) per-A facts "τ' = τA" at 1990, 2020, 2110 (`tileOf (sv A)` by decide) and (ii) a
+  per-n parity certificate at n = 1107, 1109 (or per-n certificates for 1001–1109).
+* Generic tools for the lead: `room_of_grid` (any margin d ≤ 559 from a `tChk d 16121` grid made
+  by `grids.py d a0`), `A_gt_of_n` (`4·gcF a < n + 3 ⇒ a < A`), `hi_ge_count`
+  (`hi + 4 coreT = 8 G(A)`, `8 G(A) ≤ hi + 16`), `no_top_of_gcF`.
+
+Kernel cost of the whole file: ≈ 23 s user (≈ 2 min wall on the shared machine).
