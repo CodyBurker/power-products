@@ -134,4 +134,121 @@ theorem dblWin_chk : ∀ c ∈ dblKeys, (dblWin c.1 c.2).chk = true ∧
     (∀ s ∈ (dblWin c.1 c.2).sqs, s.2.1 = 1 ∧ (s.2.2 = 2 ∨ s.2.2 = 3)) ∧
     (dblWin c.1 c.2).L ∈ [8, 12, 16, 20, 24] := by decide +kernel
 
+/-! ## W: placing windows side by side -/
+
+/-- Place the windows `Ws` from `w` upward: absolute partner pairs and squares. -/
+def place : ℕ → List Win → List (ℕ × ℕ) × List Quad
+  | _, [] => ([], [])
+  | w, W :: Ws => (W.parts.map (prAt w) ++ (place (w + W.L) Ws).1,
+      W.sqs.map (rsqAt w) ++ (place (w + W.L) Ws).2)
+
+/-- Total length of a list of windows. -/
+def winsLen (Ws : List Win) : ℕ := (Ws.map Win.L).sum
+
+/-- Translation: a window checked at offset 0 is correct at every offset `w`. -/
+theorem win_at_perm (W : Win) (w : ℕ) (h : W.cells.Perm (List.range W.L)) :
+    ((W.sqs.map (rsqAt w)).flatMap sqList ++ (W.parts.map (prAt w)).flatMap pcells).Perm
+      (List.range' w W.L) := by
+  have e1 : (W.sqs.map (rsqAt w)).flatMap sqList = (W.sqs.flatMap rsqCells).map (w + ·) := by
+    simp only [List.flatMap_map, List.map_flatMap, sqList_rsqAt]
+  have e2 : (W.parts.map (prAt w)).flatMap pcells = (W.parts.flatMap pcells).map (w + ·) := by
+    simp only [List.flatMap_map, List.map_flatMap, pcells_prAt]
+  rw [e1, e2, ← List.map_append, List.range'_eq_map_range]
+  exact h.map _
+
+theorem perm_swap_mid {α : Type*} (A1 A2 B1 B2 : List α) :
+    ((A1 ++ A2) ++ (B1 ++ B2)).Perm ((A1 ++ B1) ++ (A2 ++ B2)) := by
+  rw [← Multiset.coe_eq_coe]; simp only [← Multiset.coe_add]; abel
+
+theorem place_perm : ∀ (Ws : List Win) (w : ℕ), (∀ W ∈ Ws, W.cells.Perm (List.range W.L)) →
+    ((place w Ws).2.flatMap sqList ++ (place w Ws).1.flatMap pcells).Perm
+      (List.range' w (winsLen Ws))
+  | [], w, _ => by simp [place, winsLen]
+  | W :: Ws, w, h => by
+    have h1 := win_at_perm W w (h W (by simp))
+    have h2 := place_perm Ws (w + W.L) (fun V hV => h V (by simp [hV]))
+    have e : List.range' w (winsLen (W :: Ws)) =
+        List.range' w W.L ++ List.range' (w + W.L) (winsLen Ws) := by
+      have := (List.range'_append (s := w) (m := W.L) (n := winsLen Ws) (step := 1))
+      simp only [one_mul] at this
+      rw [this]; simp [winsLen]
+    rw [e]
+    simp only [place, List.flatMap_append]
+    exact (perm_swap_mid _ _ _ _).trans (h1.append h2)
+
+theorem mem_place_sq : ∀ (Ws : List Win) (w : ℕ) (q : Quad), q ∈ (place w Ws).2 →
+    ∃ W ∈ Ws, ∃ s ∈ W.sqs, ∃ w', q = rsqAt w' s
+  | [], w, q, hq => by simp [place] at hq
+  | W :: Ws, w, q, hq => by
+    simp only [place, List.mem_append, List.mem_map] at hq
+    rcases hq with ⟨s, hs, rfl⟩ | hq
+    · exact ⟨W, by simp, s, hs, w, rfl⟩
+    · obtain ⟨V, hV, s, hs, w', rfl⟩ := mem_place_sq Ws (w + W.L) q hq
+      exact ⟨V, by simp [hV], s, hs, w', rfl⟩
+
+theorem place_parts_snd : ∀ (Ws : List Win) (w : ℕ),
+    (place w Ws).1.map Prod.snd = Ws.flatMap (fun W => W.parts.map Prod.snd)
+  | [], w => by simp [place]
+  | W :: Ws, w => by
+    simp only [place, List.map_append, List.map_map, List.flatMap_cons, place_parts_snd Ws]
+    rfl
+
+theorem mem_blocks : ∀ (s m : ℕ) (q : Quad), q ∈ blocks s m → ∃ y, q = (y, y + 1, y + 2, y + 3)
+  | _, 0, q, hq => by simp [blocks] at hq
+  | s, m + 1, q, hq => by
+    simp only [blocks, List.mem_cons] at hq
+    rcases hq with rfl | hq
+    · exact ⟨s, rfl⟩
+    · exact mem_blocks (s + 4) m q hq
+
+/-! ## W: the patch for a set of leftover gaps -/
+
+/-- Neighbour couples `(l₀, l₁), (l₂, l₃), …`. -/
+def couples : List ℕ → List (ℕ × ℕ)
+  | a :: b :: l => (a, b) :: couples l
+  | _ => []
+
+theorem couples_flat : ∀ l : List ℕ, l.length % 2 = 0 →
+    (couples l).flatMap (fun c => [c.1, c.2]) = l
+  | [], _ => rfl
+  | [a], h => by simp at h
+  | a :: b :: l, h => by
+    simp only [couples, List.flatMap_cons, couples_flat l (by simp at h; omega)]; rfl
+
+/-- The odd gaps. -/
+def oddsOf (gs : List ℕ) : List ℕ := gs.filter (fun g => g % 2 == 1)
+
+/-- The even gaps. -/
+def evensOf (gs : List ℕ) : List ℕ := gs.filter (fun g => !(g % 2 == 1))
+
+/-- The windows of a gap list: an odd window for each odd gap, a double window for each couple
+of consecutive even gaps (in the given order; for sorted gaps this is the coupling of Lemma 7). -/
+def patchWins (gs : List ℕ) : List Win :=
+  (oddsOf gs).map oddWin ++ (couples (evensOf gs)).map (fun c => dblWin c.1 c.2)
+
+/-- The length used by the windows of a gap list. -/
+def patchLen (gs : List ℕ) : ℕ := winsLen (patchWins gs)
+
+/-- The size of the patch region. -/
+def PATCH : ℕ := 108
+
+/-- The finite check for one gap list: if both parities are even, the windows exist in the table
+and fit into `PATCH` integers with a rest `≡ 0 (mod 4)`. -/
+def cfgOk (gs : List ℕ) : Bool :=
+  !((oddsOf gs).length % 2 == 0 && (evensOf gs).length % 2 == 0) ||
+    (decide (patchLen gs ≤ PATCH) && patchLen gs % 4 == 0 &&
+      (oddsOf gs).all (fun g => decide (g ∈ oddKeys)) &&
+      (couples (evensOf gs)).all (fun c => decide (c ∈ dblKeys)))
+
+/-- The possible gaps above 10: none, or one value in `11..20`. -/
+def hiOpts : List (List ℕ) := [] :: (List.range' 11 10).map (fun b => [b])
+
+/-- **Worst case, kernel-checked:** every sorted leftover gap list `lo ++ hi` (`lo ⊆ 1..10`, at most
+one gap in `11..20`) with even numbers of odd and even gaps fits into 108 integers. -/
+theorem cfg_all : ((List.range' 1 10).sublists.all fun lo => hiOpts.all fun hi => cfgOk (lo ++ hi))
+    = true := by decide +kernel
+
+/-- The worst case 108 is attained: odd gaps `1, 3, 5, 7, 9, 19`, even gaps `2, 4, 6, 8`. -/
+theorem patchLen_worst : patchLen [1, 2, 3, 4, 5, 6, 7, 8, 9, 19] = 108 := by decide +kernel
+
 end PowerProducts
