@@ -251,4 +251,69 @@ theorem cfg_all : ((List.range' 1 10).sublists.all fun lo => hiOpts.all fun hi =
 /-- The worst case 108 is attained: odd gaps `1, 3, 5, 7, 9, 19`, even gaps `2, 4, 6, 8`. -/
 theorem patchLen_worst : patchLen [1, 2, 3, 4, 5, 6, 7, 8, 9, 19] = 108 := by decide +kernel
 
+theorem dblWin_parts (a b : ℕ) : (dblWin a b).parts = [(0, a), (1, b)] := by
+  unfold dblWin; split <;> rfl
+
+theorem perm_swap_end {α : Type*} (A B C : List α) : ((A ++ B) ++ C).Perm ((A ++ C) ++ B) := by
+  rw [← Multiset.coe_eq_coe]; simp only [← Multiset.coe_add]; abel
+
+/-- **The patch for one gap list**, at any offset `w`: windows from `w` upward, then blocks, filling
+exactly `[w, w + 108)`; the partner pairs carry exactly the gaps `gs`; every square is
+`(x, x+1, x+d, x+d+1)` with `d ∈ {2, 3}` or `d` an odd gap of `gs`. -/
+theorem patch_core (gs : List ℕ) (hcfg : cfgOk gs = true)
+    (ho : (oddsOf gs).length % 2 = 0) (he : (evensOf gs).length % 2 = 0) (w : ℕ) :
+    ∃ (PP : List (ℕ × ℕ)) (SQW : List Quad),
+      (SQW.flatMap sqList ++ PP.flatMap pcells).Perm (List.range' w PATCH) ∧
+      (PP.map Prod.snd).Perm gs ∧
+      (∀ q ∈ SQW, ∃ x d, q = (x, x + 1, x + d, x + d + 1) ∧
+        (d = 2 ∨ d = 3 ∨ (d % 2 = 1 ∧ d ∈ gs))) := by
+  have hc : patchLen gs ≤ PATCH ∧ patchLen gs % 4 = 0 ∧ (∀ g ∈ oddsOf gs, g ∈ oddKeys) ∧
+      ∀ c ∈ couples (evensOf gs), c ∈ dblKeys := by
+    simpa [cfgOk, ho, he, and_assoc] using hcfg
+  obtain ⟨hL, h4, hok, hdk⟩ := hc
+  have hP : PATCH = 108 := rfl
+  have hW : ∀ W ∈ patchWins gs, W.cells.Perm (List.range W.L) := by
+    intro W hW
+    simp only [patchWins, List.mem_append, List.mem_map] at hW
+    rcases hW with ⟨g, hg, rfl⟩ | ⟨c, hc, rfl⟩
+    · exact Win.perm_of_chk (oddWin_chk g (hok g hg))
+    · exact Win.perm_of_chk (dblWin_chk c (hdk c hc)).1
+  refine ⟨(place w (patchWins gs)).1,
+    (place w (patchWins gs)).2 ++ blocks (w + patchLen gs) ((PATCH - patchLen gs) / 4), ?_, ?_, ?_⟩
+  · have hp := place_perm (patchWins gs) w hW
+    have hb := blocks_flat (w + patchLen gs) ((PATCH - patchLen gs) / 4)
+    have e4 : 4 * ((PATCH - patchLen gs) / 4) = PATCH - patchLen gs := by
+      omega
+    rw [e4] at hb
+    have e : List.range' w PATCH = List.range' w (patchLen gs) ++
+        List.range' (w + patchLen gs) (PATCH - patchLen gs) := by
+      have := List.range'_append (s := w) (m := patchLen gs) (n := PATCH - patchLen gs) (step := 1)
+      simp only [one_mul] at this
+      rw [this]; congr 1; omega
+    rw [e, List.flatMap_append, hb]
+    exact (perm_swap_end _ _ _).trans (hp.append_right _)
+  · rw [place_parts_snd]
+    have e1 : (patchWins gs).flatMap (fun W => W.parts.map Prod.snd) =
+        (oddsOf gs).flatMap (fun g => [g]) ++ (couples (evensOf gs)).flatMap (fun c => [c.1, c.2]) := by
+      simp [patchWins, List.flatMap_map, oddWin, dblWin_parts]
+    rw [e1, couples_flat _ he, List.flatMap_singleton']
+    exact List.filter_append_perm _ _
+  · intro q hq
+    rcases List.mem_append.1 hq with hq | hq
+    · obtain ⟨W, hW, s, hs, w', rfl⟩ := mem_place_sq _ _ q hq
+      simp only [patchWins, List.mem_append, List.mem_map] at hW
+      rcases hW with ⟨g, hg, rfl⟩ | ⟨c, hc, rfl⟩
+      · simp only [oddWin, List.mem_map, List.mem_range] at hs
+        obtain ⟨i, -, rfl⟩ := hs
+        have hg' := List.mem_filter.1 hg
+        refine ⟨w' + (2 * i + 1), g, ?_, Or.inr (Or.inr ⟨?_, hg'.1⟩)⟩
+        · simp only [rsqAt, Prod.mk.injEq, true_and]; omega
+        · simpa using hg'.2
+      · obtain ⟨h1, h2⟩ := (dblWin_chk c (hdk c hc)).2.1 s hs
+        refine ⟨w' + s.1, s.2.2, ?_, ?_⟩
+        · simp only [rsqAt, Prod.mk.injEq, h1, true_and]; omega
+        · omega
+    · obtain ⟨y, rfl⟩ := mem_blocks _ _ q hq
+      exact ⟨y, 2, by simp, Or.inl rfl⟩
+
 end PowerProducts
