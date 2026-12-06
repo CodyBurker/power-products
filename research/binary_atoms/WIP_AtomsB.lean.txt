@@ -1,0 +1,343 @@
+/-! ## B. Atoms: zero-sum identity and exact defect
+
+Convention (as in the interface): a group lists (exponent, side) in position order, `true` = left;
+`gDefect = Σ_right pos·e − Σ_left pos·e`. Orders agree with the `Col` families of
+`BinaryFinal.lean` (`t1A`, `t1B`, `tri`, `five`, `quad`, `six`) where those exist. -/
+
+/-- tactic for the zero-sum identity of an explicit atom -/
+macro "atom_zero" : tactic =>
+  `(tactic| (simp only [ZeroSum, lhsSum_cons_true, lhsSum_cons_false, rhsSum_cons_true,
+      rhsSum_cons_false, lhsSum_nil, rhsSum_nil]; ring))
+
+/-- tactic for the defect of an explicit atom -/
+macro "atom_defect" : tactic =>
+  `(tactic| (simp only [gDefect, defectAt_cons_true, defectAt_cons_false, defectAt_nil];
+      push_cast; ring))
+
+/-! ### Triples -/
+
+/-- general triple `{a, b | a + b}` in the order `(a, a+b, b)`: defect `b − a` -/
+def gTriG (a b : ℕ) : SignedGroup := [(a, false), (a + b, true), (b, false)]
+
+/-- the same in the order `(a, b, a+b)`: defect `−(2a + b)` -/
+def gTriG' (a b : ℕ) : SignedGroup := [(a, false), (b, false), (a + b, true)]
+
+theorem gTriG_zero (a b : ℕ) : ZeroSum (gTriG a b) := by unfold gTriG; atom_zero
+
+theorem gTriG_defect (a b : ℕ) : gDefect (gTriG a b) = (b : ℤ) - a := by
+  unfold gTriG; atom_defect
+
+theorem gTriG'_zero (a b : ℕ) : ZeroSum (gTriG' a b) := by unfold gTriG'; atom_zero
+
+theorem gTriG'_defect (a b : ℕ) : gDefect (gTriG' a b) = -(2 * (a : ℤ) + b) := by
+  unfold gTriG'; atom_defect
+
+/-- `T1 = {3a | a, 2a}` in the order `(a, 3a, 2a)`: defect `a` -/
+def gT1A (a : ℕ) : SignedGroup := [(a, false), (3 * a, true), (2 * a, false)]
+
+/-- `T1` in the order `(a, 2a, 3a)`: defect `−4a` (parity switch) -/
+def gT1B (a : ℕ) : SignedGroup := [(a, false), (2 * a, false), (3 * a, true)]
+
+/-- `T1` in the order `(2a, a, 3a)`: defect `−5a` -/
+def gT1C (a : ℕ) : SignedGroup := [(2 * a, false), (a, false), (3 * a, true)]
+
+theorem gT1A_zero (a : ℕ) : ZeroSum (gT1A a) := by unfold gT1A; atom_zero
+theorem gT1B_zero (a : ℕ) : ZeroSum (gT1B a) := by unfold gT1B; atom_zero
+theorem gT1C_zero (a : ℕ) : ZeroSum (gT1C a) := by unfold gT1C; atom_zero
+
+theorem gT1A_defect (a : ℕ) : gDefect (gT1A a) = a := by unfold gT1A; atom_defect
+theorem gT1B_defect (a : ℕ) : gDefect (gT1B a) = -(4 * (a : ℤ)) := by unfold gT1B; atom_defect
+theorem gT1C_defect (a : ℕ) : gDefect (gT1C a) = -(5 * (a : ℤ)) := by unfold gT1C; atom_defect
+
+theorem gT1A_size (a : ℕ) : (gDefect (gT1A a)).natAbs = a := by rw [gT1A_defect]; simp
+theorem gT1B_size (a : ℕ) : (gDefect (gT1B a)).natAbs = 4 * a := by rw [gT1B_defect]; omega
+theorem gT1C_size (a : ℕ) : (gDefect (gT1C a)).natAbs = 5 * a := by rw [gT1C_defect]; omega
+
+theorem gT1_exps (a : ℕ) : ((gT1B a).map Prod.fst).Perm ((gT1A a).map Prod.fst) := by
+  simp only [gT1A, gT1B, List.map_cons, List.map_nil]
+  exact (List.Perm.swap _ _ _).cons _
+
+/-- `T2 = {s + s' | s, s'}` with `s' = s + u`, order `(s, s+s', s')`: defect `u` -/
+def gTri (s u : ℕ) : SignedGroup := [(s, false), (2 * s + u, true), (s + u, false)]
+
+theorem gTri_zero (s u : ℕ) : ZeroSum (gTri s u) := by unfold gTri; atom_zero
+theorem gTri_defect (s u : ℕ) : gDefect (gTri s u) = u := by unfold gTri; atom_defect
+theorem gTri_size (s u : ℕ) : (gDefect (gTri s u)).natAbs = u := by rw [gTri_defect]; simp
+
+/-! ### Squares / quads
+
+The square `{p, p+d, p+w, p+w+d}` (two dominoes of difference `d` at distance `w`; sides
+`{p, p+w+d}` against `{p+d, p+w}`) has four placements on four consecutive positions whose defect
+does not depend on `p`: `w − 2d`, `d − 2w`, `−(w + 2d)`, `−(2w + d)`. -/
+
+/-- order `(p+d, p, p+w+d, p+w)`: defect `w − 2d` -/
+def gQuad (p d w : ℕ) : SignedGroup :=
+  [(p + d, false), (p, true), (p + w + d, true), (p + w, false)]
+
+/-- order `(p+w, p, p+w+d, p+d)`: defect `d − 2w` -/
+def gQuadB (p d w : ℕ) : SignedGroup :=
+  [(p + w, false), (p, true), (p + w + d, true), (p + d, false)]
+
+/-- order `(p, p+d, p+w, p+w+d)`: defect `−(w + 2d)` -/
+def gQuadC (p d w : ℕ) : SignedGroup :=
+  [(p, true), (p + d, false), (p + w, false), (p + w + d, true)]
+
+/-- order `(p, p+w, p+d, p+w+d)`: defect `−(2w + d)` -/
+def gQuadD (p d w : ℕ) : SignedGroup :=
+  [(p, true), (p + w, false), (p + d, false), (p + w + d, true)]
+
+theorem gQuad_zero (p d w : ℕ) : ZeroSum (gQuad p d w) := by unfold gQuad; atom_zero
+theorem gQuadB_zero (p d w : ℕ) : ZeroSum (gQuadB p d w) := by unfold gQuadB; atom_zero
+theorem gQuadC_zero (p d w : ℕ) : ZeroSum (gQuadC p d w) := by unfold gQuadC; atom_zero
+theorem gQuadD_zero (p d w : ℕ) : ZeroSum (gQuadD p d w) := by unfold gQuadD; atom_zero
+
+theorem gQuad_defect (p d w : ℕ) : gDefect (gQuad p d w) = (w : ℤ) - 2 * d := by
+  unfold gQuad; atom_defect
+theorem gQuadB_defect (p d w : ℕ) : gDefect (gQuadB p d w) = (d : ℤ) - 2 * w := by
+  unfold gQuadB; atom_defect
+theorem gQuadC_defect (p d w : ℕ) : gDefect (gQuadC p d w) = -((w : ℤ) + 2 * d) := by
+  unfold gQuadC; atom_defect
+theorem gQuadD_defect (p d w : ℕ) : gDefect (gQuadD p d w) = -(2 * (w : ℤ) + d) := by
+  unfold gQuadD; atom_defect
+
+/-- the exponents of the square, in increasing order -/
+def sqExps (p d w : ℕ) : List ℕ := [p, p + d, p + w, p + w + d]
+
+theorem gQuad_exps (p d w : ℕ) : ((gQuad p d w).map Prod.fst).Perm (sqExps p d w) := by
+  simp only [gQuad, sqExps, List.map_cons, List.map_nil]
+  exact (List.Perm.swap _ _ _).trans ((List.Perm.swap _ _ _).cons _ |>.cons _)
+
+theorem gQuadB_exps (p d w : ℕ) : ((gQuadB p d w).map Prod.fst).Perm (sqExps p d w) := by
+  simp only [gQuadB, sqExps]
+  rw [List.perm_iff_count]; intro x
+  simp only [List.map_cons, List.map_nil, List.count_cons, List.count_nil]; omega
+
+theorem gQuadC_exps (p d w : ℕ) : ((gQuadC p d w).map Prod.fst).Perm (sqExps p d w) :=
+  List.Perm.refl _
+
+theorem gQuadD_exps (p d w : ℕ) : ((gQuadD p d w).map Prod.fst).Perm (sqExps p d w) := by
+  simp only [gQuadD, sqExps, List.map_cons, List.map_nil]
+  exact (List.Perm.swap _ _ _).cons _
+
+/-- **Coin values of a square.** Each of the sizes `|w − 2d|`, `|2w − d|`, `w + 2d`, `2w + d` is
+realised by a zero-sum placement of the same four exponents on four consecutive positions. -/
+theorem quad_choice (p d w v : ℕ)
+    (hv : v = ((w : ℤ) - 2 * d).natAbs ∨ v = ((d : ℤ) - 2 * w).natAbs ∨ v = w + 2 * d ∨
+      v = 2 * w + d) :
+    ∃ g : SignedGroup, ZeroSum g ∧ g.length = 4 ∧ (g.map Prod.fst).Perm (sqExps p d w) ∧
+      (gDefect g).natAbs = v := by
+  rcases hv with rfl | rfl | rfl | rfl
+  · exact ⟨_, gQuad_zero p d w, rfl, gQuad_exps p d w, by rw [gQuad_defect]⟩
+  · exact ⟨_, gQuadB_zero p d w, rfl, gQuadB_exps p d w, by rw [gQuadB_defect]⟩
+  · exact ⟨_, gQuadC_zero p d w, rfl, gQuadC_exps p d w, by rw [gQuadC_defect]; omega⟩
+  · exact ⟨_, gQuadD_zero p d w, rfl, gQuadD_exps p d w, by rw [gQuadD_defect]; omega⟩
+
+/-- Two adjacent dominoes of an arithmetic progression of step `d` (`w = 2d`):
+coins `0, 3d, 4d, 5d`. -/
+theorem quad_choice_adjacent (p d v : ℕ) (hv : v = 0 ∨ v = 3 * d ∨ v = 4 * d ∨ v = 5 * d) :
+    ∃ g : SignedGroup, ZeroSum g ∧ g.length = 4 ∧ (g.map Prod.fst).Perm (sqExps p d (2 * d)) ∧
+      (gDefect g).natAbs = v := by
+  apply quad_choice
+  rcases hv with rfl | rfl | rfl | rfl
+  · left; push_cast; omega
+  · right; left; push_cast; omega
+  · right; right; left; ring
+  · right; right; right; ring
+
+/-- Dominoes number `i` and `i + 2` of the progression (`w = 4d`): coins `2d, 7d, 6d, 9d`. -/
+theorem quad_choice_skip (p d v : ℕ) (hv : v = 2 * d ∨ v = 7 * d ∨ v = 6 * d ∨ v = 9 * d) :
+    ∃ g : SignedGroup, ZeroSum g ∧ g.length = 4 ∧ (g.map Prod.fst).Perm (sqExps p d (4 * d)) ∧
+      (gDefect g).natAbs = v := by
+  apply quad_choice
+  rcases hv with rfl | rfl | rfl | rfl
+  · left; push_cast; omega
+  · right; left; push_cast; omega
+  · right; right; left; ring
+  · right; right; right; ring
+
+/-- **K quads, prescribed coins.** For a list of squares `(p, d, w)` and a list of prescribed
+values, each one admissible for its square, there are placements realising exactly these
+values. -/
+theorem quads_choice : ∀ (qs : List (ℕ × ℕ × ℕ)) (vs : List ℕ),
+    List.Forall₂ (fun q v => v = ((q.2.2 : ℤ) - 2 * q.2.1).natAbs ∨
+      v = ((q.2.1 : ℤ) - 2 * q.2.2).natAbs ∨ v = q.2.2 + 2 * q.2.1 ∨ v = 2 * q.2.2 + q.2.1)
+      qs vs →
+    ∃ gs : List SignedGroup, List.Forall₂ (fun q g => ZeroSum g ∧ g.length = 4 ∧
+        (g.map Prod.fst).Perm (sqExps q.1 q.2.1 q.2.2)) qs gs ∧
+      gs.map (fun g => (gDefect g).natAbs) = vs
+  | _, _, List.Forall₂.nil => ⟨[], List.Forall₂.nil, rfl⟩
+  | (p, d, w) :: _, v :: _, List.Forall₂.cons h hs => by
+      obtain ⟨g, h1, h2, h3, h4⟩ := quad_choice p d w v h
+      obtain ⟨gs, hg, hv⟩ := quads_choice _ _ hs
+      exact ⟨g :: gs, List.Forall₂.cons ⟨h1, h2, h3⟩ hg, by rw [List.map_cons, h4, hv]⟩
+
+/-! Coin squares of E5: the `(1,3)`-square is `gQuad x 1 3` (defect 1), the `(1,4)`-square is
+`gQuad x 1 4` (defect 2) or `gQuadB x 1 4` (defect −7). -/
+
+theorem sq13_size (x : ℕ) : (gDefect (gQuad x 1 3)).natAbs = 1 := by rw [gQuad_defect]; rfl
+theorem sq14_size (x : ℕ) : (gDefect (gQuad x 1 4)).natAbs = 2 := by rw [gQuad_defect]; rfl
+theorem sq14B_size (x : ℕ) : (gDefect (gQuadB x 1 4)).natAbs = 7 := by rw [gQuadB_defect]; rfl
+/-- block quad of E1 (dominoes `i`, `i+2` of the odd numbers): defect 4 -/
+theorem quad28_size (p : ℕ) : (gDefect (gQuad p 2 8)).natAbs = 4 := by rw [gQuad_defect]; rfl
+/-- the `V` analogue (difference 4, distance 12): defect 4 -/
+theorem quad412_size (p : ℕ) : (gDefect (gQuad p 4 12)).natAbs = 4 := by rw [gQuad_defect]; rfl
+/-- adjacent dominoes: defect 0 -/
+theorem quad24_size (p : ℕ) : (gDefect (gQuad p 2 4)).natAbs = 0 := by rw [gQuad_defect]; rfl
+/-- adjacent dominoes, other placement: defect 8 -/
+theorem quadC24_size (p : ℕ) : (gDefect (gQuadC p 2 4)).natAbs = 8 := by rw [gQuadC_defect]; rfl
+
+/-! ### Fives
+
+`F = {y, y+4 | x, x+2, v}`, `y = x + u`, `v = 2u + 2`. With `v` in the middle and each domino
+symmetric about it the defect does not depend on `x, u`: `0, −8, −6, −10`. -/
+
+/-- order `(x, y, v, y+4, x+2)`: defect 0 -/
+def gFive (x u : ℕ) : SignedGroup :=
+  [(x, false), (x + u, true), (2 * u + 2, false), (x + u + 4, true), (x + 2, false)]
+
+/-- order `(x+2, y, v, y+4, x)`: defect `−8` -/
+def gFive8 (x u : ℕ) : SignedGroup :=
+  [(x + 2, false), (x + u, true), (2 * u + 2, false), (x + u + 4, true), (x, false)]
+
+/-- order `(y, x, v, x+2, y+4)`: defect `−6` -/
+def gFive6 (x u : ℕ) : SignedGroup :=
+  [(x + u, true), (x, false), (2 * u + 2, false), (x + 2, false), (x + u + 4, true)]
+
+/-- order `(y, x+2, v, x, y+4)`: defect `−10` -/
+def gFive10 (x u : ℕ) : SignedGroup :=
+  [(x + u, true), (x + 2, false), (2 * u + 2, false), (x, false), (x + u + 4, true)]
+
+theorem gFive_zero (x u : ℕ) : ZeroSum (gFive x u) := by unfold gFive; atom_zero
+theorem gFive8_zero (x u : ℕ) : ZeroSum (gFive8 x u) := by unfold gFive8; atom_zero
+theorem gFive6_zero (x u : ℕ) : ZeroSum (gFive6 x u) := by unfold gFive6; atom_zero
+theorem gFive10_zero (x u : ℕ) : ZeroSum (gFive10 x u) := by unfold gFive10; atom_zero
+
+theorem gFive_defect (x u : ℕ) : gDefect (gFive x u) = 0 := by unfold gFive; atom_defect
+theorem gFive8_defect (x u : ℕ) : gDefect (gFive8 x u) = -8 := by unfold gFive8; atom_defect
+theorem gFive6_defect (x u : ℕ) : gDefect (gFive6 x u) = -6 := by unfold gFive6; atom_defect
+theorem gFive10_defect (x u : ℕ) : gDefect (gFive10 x u) = -10 := by unfold gFive10; atom_defect
+
+theorem gFive_size (x u : ℕ) : (gDefect (gFive x u)).natAbs = 0 := by rw [gFive_defect]; rfl
+theorem gFive8_size (x u : ℕ) : (gDefect (gFive8 x u)).natAbs = 8 := by rw [gFive8_defect]; rfl
+theorem gFive6_size (x u : ℕ) : (gDefect (gFive6 x u)).natAbs = 6 := by rw [gFive6_defect]; rfl
+theorem gFive10_size (x u : ℕ) : (gDefect (gFive10 x u)).natAbs = 10 := by
+  rw [gFive10_defect]; rfl
+
+/-- the exponents of a five -/
+def fiveExps (x u : ℕ) : List ℕ := [x, x + 2, x + u, x + u + 4, 2 * u + 2]
+
+theorem gFive_exps (x u : ℕ) : ((gFive x u).map Prod.fst).Perm (fiveExps x u) := by
+  simp only [gFive, fiveExps]
+  rw [List.perm_iff_count]; intro z
+  simp only [List.map_cons, List.map_nil, List.count_cons, List.count_nil]; omega
+
+theorem gFive8_exps (x u : ℕ) : ((gFive8 x u).map Prod.fst).Perm (fiveExps x u) := by
+  simp only [gFive8, fiveExps]
+  rw [List.perm_iff_count]; intro z
+  simp only [List.map_cons, List.map_nil, List.count_cons, List.count_nil]; omega
+
+theorem gFive6_exps (x u : ℕ) : ((gFive6 x u).map Prod.fst).Perm (fiveExps x u) := by
+  simp only [gFive6, fiveExps]
+  rw [List.perm_iff_count]; intro z
+  simp only [List.map_cons, List.map_nil, List.count_cons, List.count_nil]; omega
+
+theorem gFive10_exps (x u : ℕ) : ((gFive10 x u).map Prod.fst).Perm (fiveExps x u) := by
+  simp only [gFive10, fiveExps]
+  rw [List.perm_iff_count]; intro z
+  simp only [List.map_cons, List.map_nil, List.count_cons, List.count_nil]; omega
+
+/-- E2's double gadget D5 is two fives: `A5 x m = {y, y+4 | x, x+2, 16m+2}` (`y = x + 8m`) is
+`gFive x (8m)` and `B5 x m = {y+2, y+6 | x+4, x+6, 16m−2}` is `gFive (x+4) (8m−2)`. -/
+theorem d5_exps (x m : ℕ) :
+    fiveExps x (8 * (m + 1)) = [x, x + 2, x + 8 * (m + 1), x + 8 * (m + 1) + 4, 16 * (m + 1) + 2] ∧
+    fiveExps (x + 4) (8 * m + 6) =
+      [x + 4, x + 6, x + 8 * (m + 1) + 2, x + 8 * (m + 1) + 6, 16 * (m + 1) - 2] := by
+  constructor
+  · simp only [fiveExps]; congr 4; ring
+  · simp only [fiveExps]
+    have h1 : x + 4 + 2 = x + 6 := by ring
+    have h2 : x + 4 + (8 * m + 6) = x + 8 * (m + 1) + 2 := by ring
+    have h3 : x + 4 + (8 * m + 6) + 4 = x + 8 * (m + 1) + 6 := by ring
+    have h4 : 2 * (8 * m + 6) + 2 = 16 * (m + 1) - 2 := by omega
+    rw [h1, h2, h3, h4]
+
+/-! ### The near-triple five `{a, 2a, x+2 | 3a+2, x}` -/
+
+/-- order `(2a, 3a+2, a, x, x+2)`: defect `a − x − 6` -/
+def gNearA (a x : ℕ) : SignedGroup :=
+  [(2 * a, true), (3 * a + 2, false), (a, true), (x, false), (x + 2, true)]
+
+/-- order `(a, 3a+2, 2a, x+2, x)`: defect `x − a − 4` -/
+def gNearB (a x : ℕ) : SignedGroup :=
+  [(a, true), (3 * a + 2, false), (2 * a, true), (x + 2, true), (x, false)]
+
+/-- order `(2a, 3a+2, a, x+2, x)`: defect `a + x − 4` -/
+def gNearC (a x : ℕ) : SignedGroup :=
+  [(2 * a, true), (3 * a + 2, false), (a, true), (x + 2, true), (x, false)]
+
+theorem gNearA_zero (a x : ℕ) : ZeroSum (gNearA a x) := by unfold gNearA; atom_zero
+theorem gNearB_zero (a x : ℕ) : ZeroSum (gNearB a x) := by unfold gNearB; atom_zero
+theorem gNearC_zero (a x : ℕ) : ZeroSum (gNearC a x) := by unfold gNearC; atom_zero
+
+theorem gNearA_defect (a x : ℕ) : gDefect (gNearA a x) = (a : ℤ) - x - 6 := by
+  unfold gNearA; atom_defect
+theorem gNearB_defect (a x : ℕ) : gDefect (gNearB a x) = (x : ℤ) - a - 4 := by
+  unfold gNearB; atom_defect
+theorem gNearC_defect (a x : ℕ) : gDefect (gNearC a x) = (a : ℤ) + x - 4 := by
+  unfold gNearC; atom_defect
+
+/-! ### Six: two difference-2 dominoes and one difference-4 domino -/
+
+/-- `{a+2, b+2, c | a, b, c+4}` in the order `(a+2, a, b, b+2, c+4, c)`: defect `a − b − c + 10`
+(as `six` in `BinaryFinal.lean`) -/
+def gSix (a b c : ℕ) : SignedGroup :=
+  [(a + 2, true), (a, false), (b, false), (b + 2, true), (c + 4, false), (c, true)]
+
+/-- the same in the order `(a, a+2, b, b+2, c+4, c)`: defect `−(a + b) + c + 12`
+(small when `c ≈ a + b`) -/
+def gSixB (a b c : ℕ) : SignedGroup :=
+  [(a, false), (a + 2, true), (b, false), (b + 2, true), (c + 4, false), (c, true)]
+
+theorem gSix_zero (a b c : ℕ) : ZeroSum (gSix a b c) := by unfold gSix; atom_zero
+theorem gSixB_zero (a b c : ℕ) : ZeroSum (gSixB a b c) := by unfold gSixB; atom_zero
+
+theorem gSix_defect (a b c : ℕ) : gDefect (gSix a b c) = (a : ℤ) - b - c + 10 := by
+  unfold gSix; atom_defect
+theorem gSixB_defect (a b c : ℕ) : gDefect (gSixB a b c) = -((a : ℤ) + b) + c + 12 := by
+  unfold gSixB; atom_defect
+
+/-! ### E2's sevens (double gadget D7)
+
+`A7 = {y, y+2, z+2 | x, x+2, z, 2u+2}` and `B7 = {y, y+2, z | x, x+2, z+2, 2u−2}`, `y = x + u`
+(E2: `A7 x m z` is `gSevenA x (8m) z`; `B7 x m z` is `gSevenB (x+4) (8m−1) (z+4)`). -/
+
+/-- order `(y, x, 2u+2, z, z+2, y+2, x+2)`: defect `2x − u − z − 2` -/
+def gSevenA (x u z : ℕ) : SignedGroup :=
+  [(x + u, true), (x, false), (2 * u + 2, false), (z, false), (z + 2, true), (x + u + 2, true),
+    (x + 2, false)]
+
+/-- `B7` with `y = x + u' + 1`: order `(y, x+2, 2u', z+2, z, y+2, x)`: defect `2x − u' − z − 7` -/
+def gSevenB (x u' z : ℕ) : SignedGroup :=
+  [(x + u' + 1, true), (x + 2, false), (2 * u', false), (z + 2, false), (z, true),
+    (x + u' + 3, true), (x, false)]
+
+theorem gSevenA_zero (x u z : ℕ) : ZeroSum (gSevenA x u z) := by unfold gSevenA; atom_zero
+theorem gSevenB_zero (x u' z : ℕ) : ZeroSum (gSevenB x u' z) := by unfold gSevenB; atom_zero
+
+theorem gSevenA_defect (x u z : ℕ) : gDefect (gSevenA x u z) = 2 * (x : ℤ) - u - z - 2 := by
+  unfold gSevenA; atom_defect
+theorem gSevenB_defect (x u' z : ℕ) : gDefect (gSevenB x u' z) = 2 * (x : ℤ) - u' - z - 7 := by
+  unfold gSevenB; atom_defect
+
+/-! ### Triple on non-consecutive cells: `T1` with defect 0
+
+Placed as one group together with a filler `f` between its cells, `T1` on the cells
+`0, 1, 3` in the order `(2a, 3a, ·, a)` has defect 0: `(8k)^a · k^(2a) = (2k)^(3a)`. With any
+zero-sum atom in between this is `gDefect_append`; the pure statement: -/
+theorem t1_gap_defect (a : ℕ) (f : ℕ × Bool) :
+    gDefect [(2 * a, false), (3 * a, true), f, (a, false)] =
+      gDefect [(0, false), (0, false), f, (0, false)] := by
+  obtain ⟨e, b⟩ := f
+  cases b <;>
+    (simp only [gDefect, defectAt_cons_true, defectAt_cons_false, defectAt_nil]; push_cast; ring)
+
