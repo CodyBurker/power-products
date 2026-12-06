@@ -10,3 +10,4 @@ n=1001..1100: range theorem FAILED
 n=1001..1010: Lean check FAILED (see /tmp/cert_block_build.log, /tmp/cert_block_audit.log)
 1794..1818
 3596..3620
+1819..1843
