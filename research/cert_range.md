@@ -170,3 +170,5 @@ _Appended as blocks are produced; each entry is committed with the block._
 * Block 1301..1400: lean-certified. Highest contiguous Lean-certified n = 1400 (01:47Z)
 
 * Block 1401..1500: lean-certified. Highest contiguous Lean-certified n = 1500 (01:48Z)
+
+* Block 1501..1600: lean-certified. Highest contiguous Lean-certified n = 1600 (01:49Z)
