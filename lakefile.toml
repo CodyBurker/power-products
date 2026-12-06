@@ -19,3 +19,9 @@ globs = ["PowerProducts", "PowerProducts.+"]
 [[lean_lib]]
 name = "PowerProductsCerts"
 globs = ["Certs.+"]
+
+# The final theorem `PowerProducts.power_products_proven : PowerProductConjecture`.
+# Depends on both libraries above; build with `lake build PowerProductsFinal`.
+[[lean_lib]]
+name = "PowerProductsFinal"
+roots = ["PowerProductsFinal"]
