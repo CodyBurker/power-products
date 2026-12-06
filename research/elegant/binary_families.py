@@ -346,11 +346,14 @@ if __name__ == "__main__":
     step = int(sys.argv[3]) if len(sys.argv) > 3 else 1
     fails = []
     for n in range(lo, hi + 1, step):
-        try:
-            f, extra, w = construct(n)
-            r = verify(n, f, extra) + " window=%d" % w
-        except (Fail, AssertionError) as e:
-            r = "FAIL " + str(e)
+        r = "FAIL"
+        for seed in range(4):
+            try:
+                f, extra, w = construct(n, seed=seed, timeout=10.0)
+                r = verify(n, f, extra) + " window=%d seed=%d" % (w, seed)
+                break
+            except (Fail, AssertionError) as e:
+                r = "FAIL " + str(e)
         if not r.startswith("ok"):
             fails.append(n)
         print(n, r, flush=True)

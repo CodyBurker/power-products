@@ -57,6 +57,24 @@ AP exponents in the twisted order (the solution space of Σf = 0, Σ i f = 0 is 
 the AP family fills it); the other sign patterns give the families (c+2d, 2c+3d, c, d) for
 (−,+,−,−) and (2d−c, 2c−3d, c, d) for (−,−,+,−).
 
+## R7. Binary designs from explicit families + a small repair window — TESTED
+
+`binary_families.py`: L = 3 local triples, double 5-gadgets, double 7-gadgets, 6-groups,
+domino 4-blocks (all explicit, `proof_draft.md` §3), then a randomized repair (CP-SAT fallback)
+on a window of leftover elements, then the 2-adic balance by local search. Every solution is
+checked: permutation of 1..2n, all column sums zero (with the 3j fix), 2-adic sum zero; for
+n ≤ 400 also by big-integer evaluation of both products.
+Sweep n = 10..1500 (`data/families_10_1500.log`, seed 0): ≈ 97–98% solved at the first seed;
+the failures are repair timeouts and are retried with other seeds (`data/families_retry.log`).
+Window size grows slowly (34 at n = 34, about 60–110 for n ≈ 500–1500). What remains in it is
+boundary material (both ends of the L = 3 range, ends of the family runs), an odd leftover 5- or
+7-group, and L = 4 columns whose blocks are short.
+
+Double 7-gadget (PAPER, checked in code): with v = 16m + 2 = 4x + 16 − 2y,
+   {y, y+4, v | x, x+2, x+8, x+10}  and  {y+2, y+6, v+12 | x+4, x+6, x+12, x+14};
+x_j = x₀ + 16j, m_j = m₀ + j, y_j = y₀ + 24j tile an 8-odd run, 4-odd runs spaced 24 apart and a
+run of consecutive V elements.
+
 ## Negative results / obstructions
 
 **N1 (PAPER).** A zero-sum signed group of odd size whose elements lie in a window of ratio < 2
