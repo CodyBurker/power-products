@@ -60,5 +60,38 @@ propext only):
 Dropped by instruction of main (owned elsewhere): O1_baseEnum and `length_expList` (X,
 `exp/binary-cover`), base count (P, `exp/paper` `card_B0_mod4`).
 
+## 2026-12-06 ~21:45 UTC — second root; Demand.lean started; QUOTA PAUSE
+
+* LEAN `Residues.lean` (checked clean): `pOf n` (Design L's root, largest odd p with p² ≤ 5N/8),
+  `pOf_spec`, `ghost_field_pOf`; general `ghost_field_of` (any odd j ≥ 3 with 4j ≤ N,
+  N/4 < j² ≤ N) and `isExp_pair` (odd e in (N/4, N/2] ⇒ e, 2e are exponents). Standard axioms.
+* `Demand.lean` (new; task from main: demand side of `PartitionOK`, exp/binary-final 1fa1262):
+  - §2 LEAN (checked, standard axioms): `ruleE1` (uniform.py: 3→[3], 4→[4], 5→[5]; L ≥ 6 by
+    L mod 4: 0 quads; 1 → 3, 6, quads; 2 → 6, quads; 3 → 3, quads), `ruleL` (Design L: head
+    4, 5, 6, 3 by L mod 4, then quads), `ruleE1_sum`, `ruleL_sum`, `ruleE1_mem`, `ruleL_mem`,
+    `cStart n j k` (= `colStart n P.frame k`), `freeLen`, `demandOf`, `demandE1`, `demandL`,
+    `len_of_rule`, `len_demandE1`, `len_demandL` (hypothesis: n % 4 = 1 → 4 ≤ colLen n j).
+  - §1 census **NOT YET LEAN**: `census`, `census_ge`, `census_three` elaborated except for one
+    error in the helper `div_pow_le_half` (wrong named argument of `Nat.div_le_div_left`). A fix
+    (`(a := 2 * n)` plus rewriting `2 ^ 2`) was committed WITHOUT a re-check because of the pause.
+
+## RESUME (after 01:10 UTC)
+
+1. Re-check `Demand.lean`:
+   `cd /home/user/power-products && lake env lean <ABS>/research/binary_residues/Demand.lean`;
+   repair `div_pow_le_half` if needed (goal: 3 ≤ L → 2n / 2^(L−1) ≤ n / 2). The three census
+   theorems must then print standard axioms (no `sorryAx`).
+2. §3 demand multiset (not started), for `dem := demandE1 n j`:
+   `(colKeys n).flatMap dem ~ replicate c3 3 ++ replicate c4 4 ++ replicate c5 5 ++ replicate c6 6`
+   with `c_a := ((colKeys n).flatMap dem).count a` (generic lemma: a list with entries in
+   {3,4,5,6} is a permutation of its replicate form; entries by `ruleE1_mem`); then the fibre
+   formula `c_a = Σ_{L ≤ log₂(2n)+1} #{k : freeLen n j k = L} · count a (rule L)` via `census`
+   (class n ≡ 1: one column moves from fibre colLen n j to colLen n j − 1); linear bounds from
+   the exact tail count `census_ge` (#{L ≥ L0} = (N/2^(L0−1) + 1)/2 − 1), e.g. for ruleE1:
+   census(3) ≤ c3 ≤ census(3) + #{L ≥ 7}.
+3. If the design freeze changed the column rule, only the rule definition changes (§1 is
+   rule-independent). If E1L (exp/binary-e1layout) defined its own demand function, adopt it.
+4. Report to main when §1 and §2 are LEAN.
+
 Dead ends: `decide` cannot evaluate `Nat.sqrt` in the kernel (`bOf 4096 = 29` by `decide` fails);
 use `#eval`, or `Nat.eq_sqrt` if a kernel proof of a specific value is ever needed.
