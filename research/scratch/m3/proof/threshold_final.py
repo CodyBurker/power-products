@@ -79,7 +79,11 @@ def K_closed(g, s):
     return k
 
 
-SMALLS = [(val(v), mtop(v)) for v in smooth_vecs(400)]   # s <= 400 for the nonbase upper bound
+SMALLS = [(val(v), mtop(v)) for v in smooth_vecs(400)]
+# the fixed list S of Lemma L3: smooth s <= 400 with (1/s - 1/m_s) > 14.25/16000 (pays at A >= 16000)
+S_L3 = [(s_, m_) for s_, m_ in SMALLS if Fraction(1, s_) - Fraction(1, m_) > Fraction(1425, 1600000)]
+HI_SLOPE = 2 - Fraction(16, 35) * sum(Fraction(1, s_) - Fraction(1, m_) for s_, m_ in S_L3)
+HI_ICPT = 16 + Fraction(228, 35) * len(S_L3)
 
 
 def cdiv(a, b):
@@ -92,13 +96,10 @@ def hi_bounds(A, opt):
     if opt == 'tiles':
         slope = Fraction(64, 35) * sum(Fraction(1, v) for v in FIXED_TOPS)
         lo = int(slope * A - Fraction(8 * 49 * 61, 35) - 16)
-        # 4 gcount <= A - sum_S (Phi(A/s) - Phi(A/m_s)) with 35 Phi(x) >= 8x - 53, 35 Phi(x) <= 8x + 53
-        nb = Fraction(0)
-        for s, m in SMALLS:
-            term = Fraction(8 * (A // s) - 53, 35) - Fraction(8 * (A // m) + 53, 35)
-            if term > 0:
-                nb += term
-        hi_hi = int(2 * (A - nb) + 16)
+        # Lemma L3: 4 gcount <= A - sum_{s in S} (Phi(A div s) - Phi(A div m_s)); with
+        # 35 Phi(A div s) >= 8A/s - 61 and 35 Phi(A div m) <= 8A/m + 53 this is linear in A:
+        # hi = 4 coreT + 8 gcount <= 16 + 2A - 2 sum_S ((8A/35)(1/s - 1/m_s) - 114/35)
+        hi_hi = int(HI_SLOPE * A + HI_ICPT)
         return lo, min(hi_hi, 2 * A + 26)
     if opt == 'exact':
         lo = 8 * sum(Phi(A // v) for v in FIXED_TOPS) - 16
