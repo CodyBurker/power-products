@@ -1,4 +1,5 @@
 import PowerProducts.LayoutLow
+import PowerProducts.ExpPartition
 
 /-!
 # L0 with the swap structure (audit item R1): `layout_m3x`
@@ -263,6 +264,161 @@ theorem layout_m3x (n : ℕ) (hn : 8462 ≤ n) :
   exact key r' A hr' (by rw [← hg]; exact hlen)
 
 
+/-! ## Node E: Lemmas 1, 2, 3, 3′ of `research/m3_proof.md` §2.1 -/
+
+theorem cellMax_rough {x : ℕ} (hx : Nat.Coprime x 210) : cellMax x = 6 * x := by
+  obtain ⟨e1, e2⟩ := sv_rough_of_eq (x := x) (v := ((0, 0, 0, 0) : V4)) hx (by simp [V4.val])
+  have h6 : V4.val (tileOf ((0, 0, 0, 0) : V4)).t4 = 6 := by decide +kernel
+  rw [cellMax, e1, e2, h6]
+
+theorem coprime_pos {x : ℕ} (hx : Nat.Coprime x 210) : 0 < x := by
+  rcases Nat.eq_zero_or_pos x with h | h
+  · rw [h] at hx; norm_num at hx
+  · exact h
+
+theorem not_coprime_of_dvd {x p : ℕ} (hp : p ∣ 210) (hp1 : 1 < p) (hx : p ∣ x) :
+    ¬ Nat.Coprime x 210 := by
+  intro hc
+  have := (Nat.Coprime.coprime_dvd_left hx hc).eq_one_of_dvd hp
+  omega
+
+theorem mem_expList {A N j : ℕ} {Del Add : List ℕ} {x : ℕ} :
+    x ∈ expList A N j Del Add ↔
+      ((1 ≤ x ∧ x ≤ A ∧ A < cellMax x) ∧ x ∉ Del) ∨ x ∈ Add ∨
+        ((A < x ∧ x ≤ N - j) ∧ x ∉ Del) := by
+  simp only [expList, List.mem_append, List.mem_filter, mem_flatMap_classRun, List.mem_range',
+    decide_eq_true_eq]
+  constructor
+  · rintro ((h | h) | ⟨⟨i, hi, rfl⟩, hd⟩)
+    · exact Or.inl h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr ⟨⟨by omega, by omega⟩, hd⟩)
+  · rintro (h | h | ⟨⟨h1, h2⟩, hd⟩)
+    · exact Or.inl (Or.inl h)
+    · exact Or.inl (Or.inr h)
+    · exact Or.inr ⟨⟨x - (A + 1), by omega, by omega⟩, hd⟩
+
+/-- **Node E** (Lemmas 1, 2, 3, 3′). `kh` is the only possibly missing rough number of
+`(A/6, A]` (`kh = k'` for a swap with `τA`, else `kh = 0`). Consecutive elements `a < b` of `E`
+have no rough number strictly between them other than `kh`, and `b − a ≤ 10`, or
+`b − a ≤ 20` with `a < kh < b`. -/
+theorem expList_facts {A N j Atop : ℕ} {Del Add : List ℕ} (hA : 500 ≤ A) (hN : A + 200 < N - j)
+    (hAdd : ∀ x ∈ Add, 0 < x ∧ A ≤ 6 * x ∧ x ≤ A)
+    (hsw : (Del = [] ∧ Add = [] ∧ Atop = A) ∨
+          ∃ τ', (τ' = tauA ∨ τ' = tauB) ∧ Del = gadNums τ' (swapK τ' A) ∧
+            Add = gadNums (tileOf (sv A)) (rough A) ∧ A ∈ Add ∧
+            Atop = V4.val τ'.t4 * swapK τ' A ∧ A < Atop ∧ Atop ≤ A + 100 ∧
+            Nat.Coprime (swapK τ' A) 210 ∧
+            A / V4.val τ'.t4 < swapK τ' A ∧ swapK τ' A ≤ A / V4.val τ'.t4 + 10 ∧
+            (∀ y, A / V4.val τ'.t4 < y → y < swapK τ' A → ¬ Nat.Coprime y 210) ∧
+            ((τ' = tauA ∧ Del = [swapK τ' A, 2 * swapK τ' A, 3 * swapK τ' A, 6 * swapK τ' A]) ∨
+              (τ' = tauB ∧
+                Del = [4 * swapK τ' A, 5 * swapK τ' A, 8 * swapK τ' A, 10 * swapK τ' A]))) :
+    ∃ kh : ℕ,
+      (kh = 0 ∨ (Nat.Coprime kh 210 ∧ A < 6 * kh ∧ kh ≤ A ∧ kh ∈ Del ∧ Atop = 6 * kh ∧
+        Del = [kh, 2 * kh, 3 * kh, 6 * kh])) ∧
+      A ≤ Atop ∧ Atop ≤ A + 100 ∧ (A < Atop → ¬ Nat.Coprime Atop 210) ∧
+      (∀ x ∈ expList A N j Del Add, 0 < x ∧ A ≤ 6 * x ∧ x ≤ N - j) ∧
+      (∀ x, A < x → x ≤ N - j → x ≠ Atop → x ∈ expList A N j Del Add) ∧
+      (∀ x, Nat.Coprime x 210 → A < 6 * x → x ≤ A → x ≠ kh → x ∈ expList A N j Del Add) ∧
+      (Del ≠ [] → A ∈ expList A N j Del Add) ∧
+      (∀ a ∈ expList A N j Del Add, ∀ b ∈ expList A N j Del Add, a < b →
+        (∀ y, a < y → y < b → y ∉ expList A N j Del Add) →
+        (∀ y, a < y → y < b → Nat.Coprime y 210 → y = kh) ∧
+        (b ≤ a + 10 ∨ (a < kh ∧ kh < b ∧ b ≤ a + 20))) := by
+  -- the data of the swap
+  obtain ⟨kh, hkh, hAtop1, hAtop2, hAtopR, hDelAbove, hDelRough, hAE⟩ :
+      ∃ kh : ℕ,
+        (kh = 0 ∨ (Nat.Coprime kh 210 ∧ A < 6 * kh ∧ kh ≤ A ∧ kh ∈ Del ∧ Atop = 6 * kh ∧
+          Del = [kh, 2 * kh, 3 * kh, 6 * kh])) ∧
+        A ≤ Atop ∧ Atop ≤ A + 100 ∧ (A < Atop → ¬ Nat.Coprime Atop 210) ∧
+        (∀ x ∈ Del, A < x → x = Atop) ∧ (∀ x ∈ Del, Nat.Coprime x 210 → x = kh) ∧
+        (Del ≠ [] → A ∈ Add) := by
+    rcases hsw with ⟨h1, h2, h3⟩ | ⟨τ', -, -, -, hAA, h1, h2, h3, hkc, -, -, -, hc⟩
+    · refine ⟨0, Or.inl rfl, by omega, by omega, by omega, by simp [h1], by simp [h1],
+        fun h => absurd h1 h⟩
+    · set k := swapK τ' A
+      have hk0 : 0 < k := coprime_pos hkc
+      rcases hc with ⟨hτ, hD⟩ | ⟨hτ, hD⟩
+      · have hm : Atop = 6 * k := by rw [h1, hτ, tauA_val]
+        refine ⟨k, Or.inr ⟨hkc, by omega, by omega, by rw [hD]; simp, hm, hD⟩, by omega, h3, ?_,
+          ?_, ?_, fun _ => hAA⟩
+        · intro _; rw [hm]; exact not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨3 * k, by ring⟩
+        · intro x hx hxA
+          rw [hD] at hx
+          simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+          omega
+        · intro x hx hxc
+          rw [hD] at hx
+          simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+          rcases hx with rfl | rfl | rfl | rfl
+          · rfl
+          · exact absurd hxc (not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨k, rfl⟩)
+          · exact absurd hxc (not_coprime_of_dvd (p := 3) (by norm_num) (by norm_num) ⟨k, rfl⟩)
+          · exact absurd hxc (not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨3 * k, by ring⟩)
+      · have hm : Atop = 10 * k := by rw [h1, hτ, tauB_val]
+        refine ⟨0, Or.inl rfl, by omega, h3, ?_, ?_, ?_, fun _ => hAA⟩
+        · intro _; rw [hm]; exact not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨5 * k, by ring⟩
+        · intro x hx hxA
+          rw [hD] at hx
+          simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+          omega
+        · intro x hx hxc
+          rw [hD] at hx
+          simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+          exfalso
+          rcases hx with rfl | rfl | rfl | rfl
+          · exact not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨2 * k, by ring⟩ hxc
+          · exact not_coprime_of_dvd (p := 5) (by norm_num) (by norm_num) ⟨k, rfl⟩ hxc
+          · exact not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨4 * k, by ring⟩ hxc
+          · exact not_coprime_of_dvd (p := 2) (by norm_num) (by norm_num) ⟨5 * k, by ring⟩ hxc
+  -- Lemma 1
+  have L1 : ∀ x ∈ expList A N j Del Add, 0 < x ∧ A ≤ 6 * x ∧ x ≤ N - j := by
+    intro x hx
+    rcases mem_expList.1 hx with ⟨⟨h1, h2, h3⟩, -⟩ | h | ⟨⟨h1, h2⟩, -⟩
+    · exact ⟨h1, (nonbase_gt h1 h3).le, by omega⟩
+    · obtain ⟨a, b, c⟩ := hAdd x h; exact ⟨a, b, by omega⟩
+    · exact ⟨by omega, by omega, h2⟩
+  -- Lemma 2 (a)
+  have L2a : ∀ x, A < x → x ≤ N - j → x ≠ Atop → x ∈ expList A N j Del Add := by
+    intro x h1 h2 h3
+    exact mem_expList.2 (Or.inr (Or.inr ⟨⟨h1, h2⟩, fun hd => h3 (hDelAbove x hd h1)⟩))
+  -- Lemma 2 (b)
+  have L2b : ∀ x, Nat.Coprime x 210 → A < 6 * x → x ≤ A → x ≠ kh → x ∈ expList A N j Del Add := by
+    intro x hc h1 h2 h3
+    refine mem_expList.2 (Or.inl ⟨⟨coprime_pos hc, h2, by rw [cellMax_rough hc]; exact h1⟩, ?_⟩)
+    exact fun hd => h3 (hDelRough x hd hc)
+  have LA : Del ≠ [] → A ∈ expList A N j Del Add := fun h =>
+    mem_expList.2 (Or.inr (Or.inl (hAE h)))
+  refine ⟨kh, hkh, hAtop1, hAtop2, hAtopR, L1, L2a, L2b, LA, ?_⟩
+  -- Lemmas 3, 3′
+  intro a ha b hb hab hcons
+  have G1 : ∀ y, a < y → y < b → Nat.Coprime y 210 → y = kh := by
+    intro y h1 h2 hc
+    by_contra hne
+    have hy := hcons y h1 h2
+    obtain ⟨-, ha6, -⟩ := L1 a ha
+    obtain ⟨-, -, hbhi⟩ := L1 b hb
+    by_cases hyA : y ≤ A
+    · exact hy (L2b y hc (by omega) hyA hne)
+    · by_cases hyt : y = Atop
+      · exact hAtopR (by omega) (hyt ▸ hc)
+      · exact hy (L2a y (by omega) (by omega) hyt)
+  refine ⟨G1, ?_⟩
+  have ha1 : 1 ≤ a := (L1 a ha).1
+  obtain ⟨r1, r2⟩ := next_rough ha1
+  set ρ1 := rho (roughCount a)
+  by_cases hb1 : b ≤ ρ1
+  · left; omega
+  · have e1 := G1 ρ1 r1 (by omega) (rho_coprime _)
+    obtain ⟨s1, s2⟩ := next_rough (show 1 ≤ ρ1 by omega)
+    set ρ2 := rho (roughCount ρ1)
+    by_cases hb2 : b ≤ ρ2
+    · right; exact ⟨by omega, by omega, by omega⟩
+    · have e2 := G1 ρ2 (by omega) (by omega) (rho_coprime _)
+      omega
+
 #print axioms layout_m3x
+#print axioms expList_facts
 
 end PowerProducts
