@@ -897,3 +897,13 @@ basis targets) and the counting lemmas, which are checked by scripts.
   (construction, sweeps, provable-threshold report). Prompt for the owner's local background agent
   (certificates 1001..10000 on branch `cert/finite-range`, compact format, separate Lake library):
   `research/local_agent_cert_prompt.md`.
+
+## 2026-12-06 — M3 prototype: works from n = 5198, provable from n ≈ 8909
+
+- Sub-agent report saved as `research/scratch/m3/REPORT.md` (supervisor spot-checked the sweep
+  tallies, the threshold scan and four fresh runs). M3 = base layout unchanged; exponents sorted,
+  paired consecutively, grouped by gap; leftover pairs patched by fixed windows in the top
+  interval; a nested ladder in the top interval makes the e1 multiset complete with sum ≥ every
+  coefficient; all AB gadgets absorb; non-AB pairs take equal-shape twins.
+- CHECKED: every n in [5198, 14000]; samples to 198901. Provable (paper): n ≥ 8909 with sharper
+  layout facts, n ≥ 27850 with today's Lean layout facts. Gate G1 passed; G2 (Lean) started.

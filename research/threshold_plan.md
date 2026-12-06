@@ -129,3 +129,21 @@ source of long coefficients is used. Lean impact: `layout`, `cancel_pairs`, `abs
 Lemma E and the selection part of Lemma Z are replaced by simpler statements.
 
 Next (if approved): prototype M3 end to end in Python, then compute its exact provable threshold.
+
+## M3 prototype result (2026-12-06): gate G1 passed
+
+Full report: `research/scratch/m3/REPORT.md`. Construction `research/scratch/m3/construct_m3.py`.
+
+- Works (independent check) for **every n in [5198, 14000]** and every sampled n up to 198901.
+  Below 5198 the designed region does not fit in the top interval (floor of this family ≈ 5000).
+- **Provable threshold n ≥ 8909** (A ≥ 16920) with the refined twin bound (mod-210 residues) and
+  sharper layout facts; n ≥ 27850 with only the layout facts Lean has today. Binding: twin supply.
+  A design extension D2 (half-AB pairs, not implemented) is estimated at n ≈ 6700.
+- Conditions are closed-form in A (Φ bounds and one integer square root); no Ψ, no interval checker
+  for the construction itself. The sharper layout facts may need a small monotone grid check,
+  because the Φ error terms of ≈ 50 tiles are not negligible at A ≈ 17000 (to be settled in the
+  proof document).
+- Correction: E can have one gap in 11..20 (missing swap cell); handled.
+
+**G2 (Lean) started:** proof document `research/m3_proof.md` (then an independent audit), and the
+statement-stable Lean pieces (gap pairing, twinless counting) by sub-agents.
