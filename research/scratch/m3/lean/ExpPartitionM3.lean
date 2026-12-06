@@ -4,11 +4,11 @@ import PowerProducts.M3Specs
 /-!
 # Node X: `exp_partition_m3` (`research/m3_proof.md` §2.2–§2.5, Lemmas 4–9)
 
-Scratch file. Proves `M3I.XSpec` from the ladder spec (and the window spec, now proven as
-`windowSpec` in `PowerProducts/M3Specs.lean`):
+Scratch file. Proves `M3I.XSpec` from the ladder and window specs (both proven in
+`PowerProducts/M3Specs.lean`):
 
 * `xSpec_of (hL : M3I.LadderSpec) (hW : M3I.WindowSpec) : M3I.XSpec`
-* `xSpec_of_ladder (hL : M3I.LadderSpec) : M3I.XSpec`
+* `xSpec : M3I.XSpec` (with `ladderSpec`, `windowSpec` of `PowerProducts/M3Specs.lean`)
 
 Proof (as in the document): `B := hi − D` with `D` the ladder length (`LadderSpec`; `RoomOK`
 gives `B ≥ A + 100 ≥ Atop`); `L` := the elements of `E` up to `B`, in increasing order;
@@ -626,14 +626,159 @@ end GapPairing
 
 end XP
 
-theorem xSpec_of (hL : LadderSpec) (hW : WindowSpec) : XSpec := by
-  sorry
+namespace XP
 
-/-- With the proven window spec (`windowSpec`, `PowerProducts/M3Specs.lean`). -/
-theorem xSpec_of_ladder (hL : LadderSpec) : XSpec := xSpec_of hL windowSpec
+theorem length_flat_pcells : ∀ (LP : List (ℕ × ℕ)), (LP.flatMap pcells).length = 2 * LP.length
+  | [] => by simp
+  | p :: LP => by
+    rw [List.flatMap_cons, List.length_append, length_flat_pcells LP]
+    simp [pcells]; ring
+
+theorem len_filter_parity : ∀ (LP : List (ℕ × ℕ)),
+    (LP.filter (fun p => p.2 % 2 = 1)).length + (LP.filter (fun p => p.2 % 2 = 0)).length =
+      LP.length
+  | [] => by simp
+  | p :: LP => by
+    have ih := len_filter_parity LP
+    simp only [List.filter_cons, List.length_cons]
+    split_ifs <;> simp_all <;> omega
+
+theorem blk_sqn {q : Quad} (h : IsBlk q) : SqN q := ⟨h.1, by have := h.2; omega, by
+  have := h.2; omega⟩
+
+end XP
+
+/-- **Node X (`exp_partition_m3`)** from the ladder and window specs. -/
+theorem xSpec_of (hL : LadderSpec) (hW : WindowSpec) : XSpec := by
+  intro A hi Atop kh Del E hA hhi hroom hEnd hE4 hEodd hEF
+  obtain ⟨-, hAAt, hAt100, -, hEmem, hEtop, -, -, hEgap⟩ := hEF
+  have hNEED : 12179 < hi - (A + 5) / 6 := by omega
+  obtain ⟨D, hD4, hDle, hLad⟩ := hL (hi - (A + 5) / 6) hNEED
+  have hroom' := hroom
+  unfold RoomOK at hroom'
+  obtain ⟨blk0, Lad, Fill, P0, hLperm, hb0, hLadsq, hFill, hFl, hnsq, h42, hNEEDsum, hC⟩ :=
+    hLad (hi - D)
+  set B := hi - D with hBdef
+  have hBA : A + 100 ≤ B := by omega
+  have hDhi : D ≤ hi := by omega
+  have hEtop' : ∀ x, Atop < x → x ≤ hi → x ∈ E := fun x h1 h2 => hEtop x (by omega) h2 (by omega)
+  have hlo : ∀ x ∈ E, (A + 5) / 6 ≤ x := fun x hx => by have := hEmem x hx; omega
+  -- `L` = the elements of `E` up to `B`, increasing
+  set L := (List.range (B + 1)).filter (fun x => decide (x ∈ E)) with hLdef
+  have hLmem : ∀ x, x ∈ L ↔ x ∈ E ∧ x ≤ B := by
+    intro x
+    rw [hLdef, List.mem_filter, List.mem_range, decide_eq_true_eq]
+    constructor
+    · rintro ⟨h1, h2⟩; exact ⟨h2, by omega⟩
+    · rintro ⟨h1, h2⟩; exact ⟨by omega, h1⟩
+  have hLsort : L.Pairwise (· < ·) := List.pairwise_lt_range.sublist List.filter_sublist
+  have hLnd : L.Nodup := hLsort.imp (fun h => Nat.ne_of_lt h)
+  have hnd2 : (L ++ List.range' (B + 1) D).Nodup := by
+    refine List.nodup_append.2 ⟨hLnd, List.nodup_range', ?_⟩
+    intro a ha b hb
+    rw [hLmem] at ha
+    rw [List.mem_range'_1] at hb
+    omega
+  have hEperm : E.Perm (L ++ List.range' (B + 1) D) := by
+    rw [List.perm_ext_iff_of_nodup hEnd hnd2]
+    intro x
+    rw [List.mem_append, hLmem, List.mem_range'_1]
+    constructor
+    · intro hx
+      have := hEmem x hx
+      by_cases hxB : x ≤ B
+      · exact Or.inl ⟨hx, hxB⟩
+      · right; omega
+    · rintro (h | h)
+      · exact h.1
+      · exact hEtop' x (by omega) (by omega)
+  have hlen := hEperm.length_eq
+  rw [List.length_append, List.length_range'] at hlen
+  have hLlen : L.length % 4 = 0 := by omega
+  have hodd := hEperm.countP_eq (fun x => decide (x % 2 = 1))
+  rw [List.countP_append] at hodd
+  have hc := XP.countP_odd_range' (B + 1) (D / 2)
+  rw [show 2 * (D / 2) = D by omega] at hc
+  have hLodd : L.countP (fun x => decide (x % 2 = 1)) % 2 = 0 := by omega
+  -- gap pairing
+  obtain ⟨SQ, LP, hGP⟩ := gp_aux L hLsort (by omega)
+  have G : XP.GSet E L A hi Atop kh B SQ LP :=
+    ⟨hLmem, hLsort, hEtop', by omega, by omega, hlo, hEgap, hGP⟩
+  have hcnt := hGP.1.countP_eq (fun x => decide (x % 2 = 1))
+  rw [List.countP_append] at hcnt
+  have hsqodd := XP.countP_odd_flat_sq SQ (fun q hq => (G.sq_bounds hq).1.1)
+  have hlpodd := XP.countP_odd_pcells LP
+  have hLPodd : (LP.filter (fun p => p.2 % 2 = 1)).length % 2 = 0 := by omega
+  have hlen2 := hGP.1.length_eq
+  rw [List.length_append, length_flat_sq, XP.length_flat_pcells] at hlen2
+  have hpar := XP.len_filter_parity LP
+  have hLPev : (LP.filter (fun p => p.2 % 2 = 0)).length % 2 = 0 := by omega
+  -- windows
+  have hP0 : B + 1 ≤ P0 := by
+    have : P0 ∈ List.range' (B + 1) D :=
+      hLperm.subset (List.mem_append_right _ (by simp))
+    rw [List.mem_range'_1] at this
+    omega
+  obtain ⟨hlpb, hbig⟩ := G.lp_bounds
+  have hLPin : ∀ p ∈ LP, 1 ≤ p.2 ∧ p.2 ≤ 20 ∧ p.1 + p.2 < P0 := fun p hp =>
+    ⟨(hlpb p hp).1, (hlpb p hp).2, by have := (G.lp_info hp).2.2; omega⟩
+  obtain ⟨SQW, hWperm, hWsq, hWbig, hWcard⟩ := hW LP P0 hGP.2.2.2.1 hLPin hbig hLPodd hLPev
+  have hLP10 := XP.LP_length_le LP hGP.2.2.2.1 hlpb hbig hLPodd hLPev
+  obtain ⟨k, hk, htw⟩ := G.twin_bound
+  -- the partition
+  have hperm : ((blk0 :: (Lad ++ Fill ++ (SQ ++ SQW))).flatMap sqList).Perm E := by
+    refine List.Perm.trans ?_ hEperm.symm
+    rw [List.perm_iff_count]
+    intro z
+    have c1 := List.perm_iff_count.1 hGP.1 z
+    have c2 := List.perm_iff_count.1 hLperm z
+    have c3 := List.perm_iff_count.1 hWperm z
+    simp only [List.flatMap_cons, List.flatMap_append, List.count_append] at c1 c2 c3 ⊢
+    omega
+  have hcellE : ∀ q ∈ SQ ++ SQW, ∀ c ∈ sqList q, c ∈ E := by
+    intro q hq c hc
+    exact hperm.subset (List.mem_flatMap.2 ⟨q, by simp [hq], hc⟩)
+  refine ⟨blk0, Lad, Fill, SQ ++ SQW, hperm, ?_, hb0, fun q hq => (hLadsq q hq).2, hFill, hFl,
+    h42 hNEED, hnsq, hNEEDsum, hC, ?_, ?_, k, hk, ?_⟩
+  · intro q hq
+    simp only [List.mem_cons, List.mem_append] at hq
+    rcases hq with rfl | (hq | hq) | (hq | hq)
+    · exact XP.blk_sqn hb0
+    · exact (hLadsq q hq).1
+    · exact XP.blk_sqn (hFill q hq)
+    · exact (G.sq_bounds hq).1
+    · exact (hWsq q hq).1
+  · intro q hq
+    have hsq : SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20 := by
+      rcases List.mem_append.1 hq with hq' | hq'
+      · have := G.sq_bounds hq'; exact ⟨this.1, this.2.1, by omega⟩
+      · exact hWsq q hq'
+    have h1 := hlo _ (hcellE q hq q.1 (by simp [sqList]))
+    have h2 := hEmem _ (hcellE q hq q.2.2.2 (by simp [sqList]))
+    obtain ⟨⟨hsq1, hsq2, hsq3⟩, hp1, hp2⟩ := hsq
+    simp only [IsSq] at hsq1
+    simp only [sqQ]
+    omega
+  · rw [List.filter_append, List.length_append]
+    have : SQ.filter (fun q => 10 < sqP q) = [] := by
+      rw [List.filter_eq_nil_iff]
+      intro q hq
+      have := (G.sq_bounds hq).2.2
+      simp only [decide_eq_true_eq]; omega
+    rw [this]
+    simpa using hWbig
+  · unfold twinlessNB
+    rw [List.filter_append, List.map_append]
+    refine (card_oddKeys_append_le _ _).trans ?_
+    have := (XP.card_oddKeys_le_toFinset ((SQW.filter nonBlk).map ish)).trans hWcard
+    omega
+
+/-- **Node X proven:** `M3I.XSpec` from the proven ladder and window specs
+(`ladderSpec`, `windowSpec`, `PowerProducts/M3Specs.lean`). -/
+theorem xSpec : XSpec := xSpec_of ladderSpec windowSpec
 
 end M3I
 end PowerProducts
 
 #print axioms PowerProducts.M3I.xSpec_of
-#print axioms PowerProducts.M3I.xSpec_of_ladder
+#print axioms PowerProducts.M3I.xSpec
