@@ -47,6 +47,35 @@ def smooth_upto(X: int) -> list[int]:
 
 
 _pack_cache: dict[int, list[tuple[int, int, int, int]]] = {}
+_PACK_DB = Path(__file__).resolve().parent.parent / "data" / "packing_cache.sqlite"
+
+
+def _pack_db_get(X: int):
+    """Persistent packing cache (untrusted accelerator; the packing is a pure function of X).
+    Sharing it between blocks makes consecutive n cheap, since their column types overlap."""
+    try:
+        import sqlite3
+        con = sqlite3.connect(_PACK_DB, timeout=30)
+        row = con.execute("select data from packing where x = ?", (X,)).fetchone()
+        con.close()
+        if row is not None:
+            return [tuple(q) for q in json.loads(row[0])]
+    except Exception:
+        return None
+    return None
+
+
+def _pack_db_put(X: int, res) -> None:
+    try:
+        import sqlite3
+        _PACK_DB.parent.mkdir(parents=True, exist_ok=True)
+        con = sqlite3.connect(_PACK_DB, timeout=30)
+        con.execute("create table if not exists packing (x integer primary key, data text)")
+        con.execute("insert or replace into packing values (?, ?)", (X, json.dumps(res)))
+        con.commit()
+        con.close()
+    except Exception:
+        pass
 
 
 def packing(X: int) -> list[tuple[int, int, int, int]]:
@@ -54,6 +83,10 @@ def packing(X: int) -> list[tuple[int, int, int, int]]:
     Returned as cube-ready tuples (a, au, av, auv)."""
     if X in _pack_cache:
         return _pack_cache[X]
+    cached = _pack_db_get(X)
+    if cached is not None:
+        _pack_cache[X] = cached
+        return cached
     R = smooth_upto(X)
     prod: dict[int, list[tuple[int, int]]] = {}
     for i, j in combinations(range(len(R)), 2):
@@ -81,6 +114,7 @@ def packing(X: int) -> list[tuple[int, int, int, int]]:
         sv.Solve(m)
         res = [q for v, q in zip(x, paras) if sv.Value(v)]
     _pack_cache[X] = res
+    _pack_db_put(X, res)
     return res
 
 
