@@ -428,6 +428,43 @@ theorem O1_baseEnum_proof : O1_baseEnum := by
     · rw [lt_colLen (by omega) (by omega), ← hi]
       omega
 
+/-! ## Part E: the exponent list in linear form -/
+
+/-- **Linear form of `isBase`** for `x ≤ 2n`. -/
+theorem isBase_iff {n j x : ℕ} (hx : x ≤ 2 * n) : isBase n j x = true ↔
+    (((x % 2 = 1 → 2 * x ≤ n) ∧ (x % 4 = 2 → x ≤ n)) ∧ ¬ (n % 4 = 2 ∧ x = 1)) ∨
+      (n % 4 = 1 ∧ x = 3 * j) := by
+  simp [isBase, four_oddPart_le_iff hx]
+  omega
+
+/-- **Linear form of the exponent list.** `x` is an exponent iff `1 ≤ x ≤ 2n` and
+(`x` odd with `2x > n`, or `x ≡ 2 (mod 4)` with `x > n`, or `x = 1` when `n ≡ 2 (mod 4)`), and
+`x` is not the extra base `3j` when `n ≡ 1 (mod 4)`. All conditions are `omega`-decidable. -/
+theorem mem_expList {n j x : ℕ} : x ∈ expList n j ↔
+    1 ≤ x ∧ x ≤ 2 * n ∧
+      ((x % 2 = 1 ∧ n < 2 * x) ∨ (x % 4 = 2 ∧ n < x) ∨ (n % 4 = 2 ∧ x = 1)) ∧
+      ¬ (n % 4 = 1 ∧ x = 3 * j) := by
+  unfold expList
+  rw [List.mem_filter, List.mem_range'_1, Bool.not_eq_true', ← Bool.not_eq_true]
+  by_cases hx : x ≤ 2 * n
+  · rw [isBase_iff hx]
+    omega
+  · constructor
+    · rintro ⟨⟨_, _⟩, _⟩; omega
+    · rintro ⟨_, _, _⟩; omega
+
+theorem nodup_expList (n j : ℕ) : (expList n j).Nodup := List.Nodup.filter _ List.nodup_range'
+
+open Piece in
+/-- **Pieces ⇒ the `cover` field of `LayoutOK`** (up to the order of the cells): pairwise disjoint
+pieces whose predicates cover exactly the exponents, in linear form. -/
+theorem perm_expList_of_pieces {n j : ℕ} {ps : List Piece} (hd : PairwiseDisjoint ps)
+    (hcov : ∀ x, (1 ≤ x ∧ x ≤ 2 * n ∧
+      ((x % 2 = 1 ∧ n < 2 * x) ∨ (x % 4 = 2 ∧ n < x) ∨ (n % 4 = 2 ∧ x = 1)) ∧
+      ¬ (n % 4 = 1 ∧ x = 3 * j)) ↔ ∃ p ∈ ps, p.P x) :
+    (allCells ps).Perm (expList n j) :=
+  perm_of_pieces (nodup_expList n j) hd (fun x => mem_expList.trans (hcov x))
+
 end PowerProducts.Cover
 
 section Axioms
@@ -442,4 +479,6 @@ open PowerProducts.Cover
 #print axioms O2_exactCover_proof
 #print axioms O1_baseEnum_proof
 #print axioms four_oddPart_le_iff
+#print axioms mem_expList
+#print axioms perm_expList_of_pieces
 end Axioms

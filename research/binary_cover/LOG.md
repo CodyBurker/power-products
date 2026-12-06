@@ -28,3 +28,11 @@ Check: `export PATH=$HOME/.elan/bin:$PATH; lake --dir /home/user/power-products 
 - LEAN `four_oddPart_le_iff`: for `x ≤ N`, `4·oddPart x ≤ N ↔ (x odd → 4x ≤ N) ∧ (x ≡ 2 mod 4 →
   2x ≤ N)` (the base set in `omega` form); helpers `oddPart_mul_two_pow`, `oddPart_spec`,
   `mem_colKeys`, `nodup_colKeys`, `lt_colLen`.
+
+## 2026-12-06 21:15 UTC — exponent list in linear form
+
+- LEAN `Cover.lean`, `mem_expList`: `x ∈ expList n j ↔ 1 ≤ x ∧ x ≤ 2n ∧ ((x%2=1 ∧ n < 2x) ∨
+  (x%4=2 ∧ n < x) ∨ (n%4=2 ∧ x=1)) ∧ ¬(n%4=1 ∧ x=3j)`. Axioms: propext, Classical.choice, Quot.sound.
+- LEAN `isBase_iff` (linear form of `isBase` for x ≤ 2n), `nodup_expList`,
+  `perm_expList_of_pieces` (pairwise disjoint pieces covering the linear description ⇒
+  `(allCells ps).Perm (expList n j)`). Same axioms.
