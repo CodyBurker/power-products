@@ -6,25 +6,27 @@ import PowerProducts.Large
 /-!
 # M3: precise interfaces of the remaining nodes (audit item R11)
 
-Scratch file (not part of the Lake library). Each `…Spec` below is a *definition of a `Prop`*:
-the exact statement a node of `research/m3_proof.md` §6.2 has to prove. Nothing here is assumed;
-there is no `sorry` and no `axiom`. The composition `m3_of_specs` is a real theorem: if the specs
-hold, every `n ≥ 8462` has a solution. So the remaining work is exactly "prove each spec".
+Library module (moved from `research/scratch/m3/lean/Interfaces.lean` on 2026-12-06). Each
+`…Spec` below is a *definition of a `Prop`*: the exact statement a node of `research/m3_proof.md`
+§6.2 has to prove. Nothing here is assumed; there are no proof placeholders and no axioms. The
+composition `m3_of_specs` is a real theorem: if the specs hold, every `n ≥ 8462` has a solution.
+So the remaining work is exactly "prove each spec".
 
 Node → spec (document section; library lemmas it is meant to reuse):
 
 * L0+E `LayoutM3eSpec` (§3.1, §2.1, R1) — statement of `layout_m3e`
-  (`research/scratch/m3/lean/LayoutM3.lean`, PROVEN in scratch, commit 28cd1cf); built on
+  (`PowerProducts/LayoutM3.lean`; `layoutM3eSpec` in `PowerProducts/M3Specs.lean`, PROVEN); built on
   `layout_low`, `layout_m3`, `swap_facts`, `mem_gadget_top`, `mem_classRun_one`, `rho_gap`.
   The library-only part (`layout_low`) is checked against `LowFacts`/`LayoutBody` below
   (`layout_low_fits`).
 * N `LadderSpec` (§2.2, Lemmas 4–5, R7) — Quad form of `ladder_exists_mono`
   (`research/scratch/m3/lean/Ladder.lean`); reuses `Complete`, `complete_cons`.
 * W `WindowSpec` (§2.4, Lemma 7, R9) — the patch with the leftovers joined in; from
-  `patch_core` (`research/scratch/m3/lean/WindowsTargets.lean`) plus the joining step
-  (`pairs_same_diff_isSq`).
+  `patch_lemma` (`PowerProducts/WindowsTargets.lean`); `windowSpec` in `PowerProducts/M3Specs.lean`,
+  PROVEN.
 * T `TargetSpec` (§2.6, Lemma 12) — the target table (310, 221, 105, 93) and `#non-AB types ≤ 45`
-  (`target_bound` of WindowsTargets.lean, in progress).
+  (`target_bound_ty` of `PowerProducts/WindowsTargets.lean`); `targetSpec` in
+  `PowerProducts/M3Specs.lean`, PROVEN.
 * X `XSpec` (§2.2–§2.5, `exp_partition_m3`) — the squares of `E`; consumes the `EFacts` block,
   `sorted_gaps` (LayoutM3.lean), `gp_aux` (GapPairing.lean, **with its clause 6**: the leftover of
   a gap lies below all squares of that gap), `LadderSpec`, `WindowSpec`,
@@ -40,10 +42,9 @@ Node → spec (document section; library lemmas it is meant to reuse):
   `TargetSpec`.
 * M `m3_of_specs` (§2.7) — PROVEN below from the specs, like `power_products_of_polylog`.
 
-Fit check (2026-12-06): a temporary file concatenating LayoutM3.lean and this file accepts
-`example : M3I.LayoutM3eSpec := layout_m3e` and rejects the negative control with `layout_m3x`.
-Name note: `M3I.nsqBarI` = `nsqBar` of Ladder.lean; WindowsTargets.lean's `oddKeys : List ℕ`
-clashes with `PowerProducts.oddKeys` (TwinlessLag.lean) and must be renamed before a library move.
+Fit check: `PowerProducts/M3Specs.lean` proves `LayoutM3eSpec`, `WindowSpec` and `TargetSpec`
+against these very definitions (`layoutM3eSpec`, `windowSpec`, `targetSpec`).
+Name note: `M3I.nsqBarI` = `nsqBar` of `research/scratch/m3/lean/Ladder.lean`.
 
 Already PROVEN in the library and used as is: K (`TwinlessLag.lean`), C (`card_oddKeys_*`),
 P (`gp_aux`, `gap_pairing_bound`), L1/L3/G-R/F7 (`LayoutLow.lean`).
@@ -162,7 +163,8 @@ def EFacts (A hi : ℕ) (Del E : List ℕ) (Atop kh : ℕ) : Prop :=
       (∀ y, a < y → y < b → Nat.Coprime y 210 → y = kh) ∧
       (b ≤ a + 10 ∨ (a < kh ∧ kh < b ∧ b ≤ a + 20)))
 
-/-- **L0 + E (R1, node E).** Statement of `layout_m3e` (LayoutM3.lean, PROVEN in scratch). -/
+/-- **L0 + E (R1, node E).** Statement of `layout_m3e` (`PowerProducts/LayoutM3.lean`); PROVEN as
+`layoutM3eSpec` (`PowerProducts/M3Specs.lean`). -/
 def LayoutM3eSpec : Prop :=
   ∀ n, 8462 ≤ n → ∃ (r A : ℕ) (gads : List (Tile × ℕ)) (Del Add : List ℕ) (Atop kh : ℕ),
     LowFacts n r A ∧ SWBlock r A Del Add Atop ∧

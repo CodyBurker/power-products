@@ -1005,3 +1005,30 @@ basis targets) and the counting lemmas, which are checked by scripts.
   `LadderSpec`, `WindowSpec`, `TargetSpec`, `XSpec`, `TwinLowSpec`, `TwinHighSpec`, `ZSpec`;
   `NumSpec` and the composition `m3_of_specs : LayoutM3eSpec → XSpec → TwinSpec → ZSpec →
   ∀ n ≥ 8462, Nonempty (Solution n)` are PROVEN. Threshold unchanged: n ≥ 8462 (fallback 8818).
+
+## 2026-12-06 — M3 interfaces, LayoutM3 (L0+E) and WindowsTargets (W, T) moved into the library
+
+- **Moved** (`git mv`, proofs unchanged): `research/scratch/m3/lean/Interfaces.lean` →
+  `PowerProducts/M3Interfaces.lean` (namespace `PowerProducts.M3I`),
+  `research/scratch/m3/lean/LayoutM3.lean` → `PowerProducts/LayoutM3.lean` (`layout_m3x`,
+  `layout_m3e`, `expList_facts`, `sorted_gaps`), `research/scratch/m3/lean/WindowsTargets.lean` →
+  `PowerProducts/WindowsTargets.lean` (nodes W and T). Header comments updated (no longer
+  scratch); one comment in M3Interfaces reworded because the placeholder scan of `check.sh` matches
+  the word for a proof placeholder even inside a doc comment. No name clashes with the library
+  (the earlier `oddKeys` clash was already gone).
+- **Deduplication:** the verbatim copy of `sqP`, `SqN`, `nonBlk`, `WindowSpec`, `defX`,
+  `TargetSpec` in namespace `WTI` is deleted. New file `PowerProducts/M3Specs.lean` (imports
+  M3Interfaces, LayoutM3, WindowsTargets; acyclic) proves the interface statements directly:
+  `layoutM3eSpec : M3I.LayoutM3eSpec := layout_m3e`, `windowSpec : M3I.WindowSpec`,
+  `targetSpec : M3I.TargetSpec` (proofs as before with `WTI.` → `M3I.`; `defX_eq_sDef` moved
+  along). All standard axioms; `scripts/check.sh` passes.
+- **Consequence:** `M3I.m3_of_specs` is PROVEN in the library, so the M3 theorem
+  (`∀ n ≥ 8462, Nonempty (Solution n)`) now reduces to `M3I.XSpec`, `M3I.ZSpec` and
+  `M3I.TwinSpec` (= G-T `TwinLowSpec` + closed form `TwinHighSpec`, via `twinSpec_of`), with
+  `LadderSpec`, `WindowSpec` (proven), `TargetSpec` (proven) as inputs of X / Z.
+- **W/T facts now in the library:** 35 double + 10 odd windows (kernel-checked once at offset 0,
+  translated); worst-case patch 108 attained at gaps [1..9, 19] (`patchLen_worst`), 2816
+  configurations checked (`cfg_all`); target table (310, 221, 105, 93) over the 45 non-AB types
+  from the 46 non-AB fixed tiles (`tile_type_facts`, `tgt_table`, `target_bound_ty`).
+- Build time of the four modules (`lake build`, 4 cores): M3Interfaces ≈ 9 s, LayoutM3 ≈ 11 s,
+  WindowsTargets ≈ 21 s, M3Specs ≈ 5 s (≈ 46 s total, ≈ 33 s wall).

@@ -2,7 +2,11 @@ import PowerProducts.GapPairing
 import PowerProducts.GadCounts
 
 /-!
-# Nodes W and T of `research/m3_proof.md` §6.2 (scratch, not part of the library)
+# Nodes W and T of `research/m3_proof.md` §6.2
+
+Library module (moved from `research/scratch/m3/lean/WindowsTargets.lean` on 2026-12-06). The
+interface statements `M3I.WindowSpec` and `M3I.TargetSpec` (`PowerProducts/M3Interfaces.lean`)
+are proved from `patch_lemma` and `target_bound_ty` in `PowerProducts/M3Specs.lean`.
 
 **W (Lemma 7, §2.4).** Windows for leftover pairs, as kernel-checked data, and the patch region
 of `PATCH = 108` consecutive integers.
@@ -580,141 +584,10 @@ theorem target_bound (s1 s2 : GS × Bool) (Yl : List (GS × Bool))
     rw [this]; abel
   rw [e]; exact h
 
-/-! ## The interface statements of `Interfaces.lean` (verbatim copies, namespace `WTI`)
-
-`research/scratch/m3/lean/Interfaces.lean` is a scratch file and cannot be imported; its
-definitions used by `WindowSpec` and `TargetSpec` are copied here verbatim (namespace `M3I`
-replaced by `WTI`), and both specs are proved: `windowSpec`, `targetSpec`. -/
-
-namespace WTI
-
-def sqP (q : Quad) : ℕ := q.2.1 - q.1
-
-def SqN (q : Quad) : Prop := IsSq q ∧ q.1 < q.2.1 ∧ q.2.1 < q.2.2.1
-
-def nonBlk (q : Quad) : Bool := !decide (IsBlk q)
-
-def WindowSpec : Prop :=
-  ∀ (LP : List (ℕ × ℕ)) (P0 : ℕ),
-    (LP.map Prod.snd).Nodup → (∀ p ∈ LP, 1 ≤ p.2 ∧ p.2 ≤ 20 ∧ p.1 + p.2 < P0) →
-    (LP.filter (fun p => 10 < p.2)).length ≤ 1 →
-    (LP.filter (fun p => p.2 % 2 = 1)).length % 2 = 0 →
-    (LP.filter (fun p => p.2 % 2 = 0)).length % 2 = 0 →
-    ∃ SQ : List Quad, (SQ.flatMap sqList).Perm (LP.flatMap pcells ++ List.range' P0 108) ∧
-      (∀ q ∈ SQ, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20) ∧
-      (SQ.filter (fun q => 10 < sqP q)).length ≤ 1 ∧
-      ((SQ.filter nonBlk).map ish).toFinset.card ≤ LP.length + 5
-
-def defX (T : (Fin 4 → ℤ) × (Fin 4 → ℤ)) (sw : Bool) : Fin 4 → ℤ :=
-  if sw then T.1 + (2 : ℤ) • T.2 else (2 : ℤ) • T.1 + T.2
-
-def TargetSpec : Prop :=
-  (tyAll.filter (fun T => T ≠ typAB1 ∧ T ≠ typAB2 ∧ T ≠ typAB3)).card ≤ 45 ∧
-  ∀ (Y : List (((Fin 4 → ℤ) × (Fin 4 → ℤ)) × Bool)) (s1 s2 : Bool),
-    (Y.map Prod.fst).Nodup →
-    (∀ y ∈ Y, y.1 ∈ tyAll ∧ y.1 ≠ typAB1 ∧ y.1 ≠ typAB2 ∧ y.1 ≠ typAB3) →
-    |basisCoord (-((Y.map (fun y => defX y.1 y.2)).sum + defX typStar s1 + defX typStar s2)) 0|
-        ≤ 310 ∧
-    |basisCoord (-((Y.map (fun y => defX y.1 y.2)).sum + defX typStar s1 + defX typStar s2)) 1|
-        ≤ 221 ∧
-    |basisCoord (-((Y.map (fun y => defX y.1 y.2)).sum + defX typStar s1 + defX typStar s2)) 2|
-        ≤ 105 ∧
-    |basisCoord (-((Y.map (fun y => defX y.1 y.2)).sum + defX typStar s1 + defX typStar s2)) 3|
-        ≤ 93
-
-end WTI
-
-/-- **`WindowSpec` of `Interfaces.lean` holds** (from `patch_lemma`). -/
-theorem windowSpec : WTI.WindowSpec := by
-  intro LP P0 hnd hg hbig hodd hev
-  have hg' : ∀ p ∈ LP, 0 < p.2 ∧ p.2 ≤ 20 := fun p hp => ⟨(hg p hp).1, (hg p hp).2.1⟩
-  rw [← List.countP_eq_length_filter] at hbig hodd hev
-  obtain ⟨pos, SQW, hcov, hpos, hsh⟩ := patch_lemma LP P0 hnd hg' hbig hodd hev
-  set SQP := LP.map (fun p => ((p.1, p.1 + p.2, pos p.2, pos p.2 + p.2) : Quad)) with hSQP
-  have hP : PATCH = 108 := rfl
-  refine ⟨SQP ++ SQW, ?_, ?_, ?_, ?_⟩
-  · rw [List.flatMap_append]; exact hcov
-  · intro q hq
-    rcases List.mem_append.1 hq with hq | hq
-    · obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hq
-      have := hg p hp; have := hpos p hp
-      simp only [WTI.SqN, WTI.sqP, IsSq]; omega
-    · obtain ⟨x, d, rfl, -, -, hd2, -⟩ := hsh q hq
-      simp only [WTI.SqN, WTI.sqP, IsSq]; omega
-  · rw [← List.countP_eq_length_filter, List.countP_append]
-    have h0 : SQW.countP (fun q => 10 < WTI.sqP q) = 0 := List.countP_eq_zero.2 (fun q hq => by
-      obtain ⟨x, d, rfl, -⟩ := hsh q hq; simp [WTI.sqP])
-    have h1 : SQP.countP (fun q => 10 < WTI.sqP q) = LP.countP (fun p => 10 < p.2) := by
-      rw [hSQP, List.countP_map]
-      exact List.countP_congr (fun p _ => by simp [WTI.sqP])
-    omega
-  · set S : Finset (ℤ × ℤ) := (({3, 5, 7, 9} : Finset ℕ) ∪
-      ((LP.map Prod.snd).filter (fun g => 10 < g)).toFinset).image (fun d : ℕ => ((1 : ℤ), (d : ℤ)))
-    have hsub : ((SQP ++ SQW).filter WTI.nonBlk |>.map ish).toFinset ⊆ (SQP.map ish).toFinset ∪ S := by
-      intro z hz
-      simp only [List.mem_toFinset, List.mem_map, List.mem_filter, List.mem_append] at hz
-      obtain ⟨q, ⟨hq | hq, hnb⟩, rfl⟩ := hz
-      · exact Finset.mem_union_left _ (List.mem_toFinset.2 (List.mem_map_of_mem hq))
-      · refine Finset.mem_union_right _ ?_
-        obtain ⟨x, d, rfl, -, -, hd2, hd⟩ := hsh q hq
-        have hd3 : d ≠ 2 := by
-          rintro rfl
-          simp [WTI.nonBlk, IsBlk, IsSq] at hnb; omega
-        have hish : ish (x, x + 1, x + d, x + d + 1) = ((1 : ℤ), (d : ℤ)) := by
-          simp only [ish, Prod.mk.injEq]; push_cast; constructor <;> ring
-        rw [hish]
-        refine Finset.mem_image.2 ⟨d, ?_, rfl⟩
-        rcases hd with hd | hd | ⟨hd1, hd2'⟩
-        · exact absurd hd hd3
-        · simp [hd]
-        · rcases Nat.lt_or_ge 10 d with h10 | h10
-          · exact Finset.mem_union_right _ (List.mem_toFinset.2 (List.mem_filter.2 ⟨hd2', by simpa using h10⟩))
-          · refine Finset.mem_union_left _ ?_
-            simp only [Finset.mem_insert, Finset.mem_singleton]; omega
-    have hS : S.card ≤ 5 := by
-      refine Finset.card_image_le.trans ((Finset.card_union_le _ _).trans ?_)
-      have h4 : ({3, 5, 7, 9} : Finset ℕ).card = 4 := rfl
-      have hf := List.toFinset_card_le ((LP.map Prod.snd).filter (fun g => 10 < g))
-      rw [← List.countP_eq_length_filter, List.countP_map] at hf
-      have : (LP.countP ((fun g => decide (10 < g)) ∘ Prod.snd)) = LP.countP (fun p => 10 < p.2) := rfl
-      omega
-    have hP' : (SQP.map ish).toFinset.card ≤ LP.length := by
-      have := List.toFinset_card_le (SQP.map ish); simpa [hSQP] using this
-    exact (Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans (by omega))
-
-theorem defX_eq_sDef (T : (Fin 4 → ℤ) × (Fin 4 → ℤ)) (sw : Bool) : WTI.defX T sw = sDef T sw := by
-  cases sw <;> simp [WTI.defX, sDef]
-
-/-- **`TargetSpec` of `Interfaces.lean` holds** (from `target_bound_ty`, `tile_type_facts`). -/
-theorem targetSpec : WTI.TargetSpec := by
-  have hmem : ∀ T ∈ tyAll, T ≠ typAB1 → T ≠ typAB2 → T ≠ typAB3 → T ∈ nonABTypes := by
-    intro T hT h1 h2 h3
-    rcases Finset.mem_insert.1 hT with rfl | hT
-    · exact absurd rfl h1
-    · obtain ⟨τ, hτ, rfl⟩ := List.mem_map.1 (List.mem_toFinset.1 hT)
-      exact mem_nonABTypes (Or.inl hτ) (by simp [isAB, h1, h2, h3])
-  refine ⟨?_, ?_⟩
-  · calc (tyAll.filter (fun T => T ≠ typAB1 ∧ T ≠ typAB2 ∧ T ≠ typAB3)).card
-        ≤ nonABTypes.toFinset.card := Finset.card_le_card (fun T hT => by
-          obtain ⟨hT, h1, h2, h3⟩ := Finset.mem_filter.1 hT
-          exact List.mem_toFinset.2 (hmem T hT h1 h2 h3))
-      _ ≤ nonABTypes.length := List.toFinset_card_le _
-      _ = 45 := tile_type_facts.2.2.2.2.2.1
-  · intro Y s1 s2 hnd hY
-    have e : (Y.map (fun y => WTI.defX y.1 y.2)).sum + WTI.defX typStar s1 + WTI.defX typStar s2 =
-        (Y.map (fun y => sDef y.1 y.2)).sum + sDef typStar s1 + sDef typStar s2 := by
-      simp only [defX_eq_sDef]
-    have key := fun b => target_bound_ty Y s1 s2
-      (fun y hy => hmem y.1 (hY y hy).1 (hY y hy).2.1 (hY y hy).2.2.1 (hY y hy).2.2.2) hnd b
-    rw [e]
-    exact ⟨key 0, key 1, key 2, key 3⟩
-
 #print axioms patch_lemma
 #print axioms target_bound
 #print axioms cfg_all
 #print axioms tgt_table
-#print axioms windowSpec
-#print axioms targetSpec
 #print axioms target_bound_ty
 
 end PowerProducts
