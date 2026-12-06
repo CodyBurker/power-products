@@ -1,0 +1,445 @@
+% paper.tex -- source of truth for the "binary design" note.
+% STATUS: DRAFT.  Sections 1, 3, 4 are Lean-checked statements with human proofs.
+%         Section 2 (the zero-sum partition) is NOT written; it awaits a Lean theorem.
+% Every numbered statement carries a comment "EVIDENCE:" with its level
+%   LEAN (branch, file, theorem) | PAPER | TESTED.
+% The table research/paper/LEAN_MAP.md maps every numbered statement to Lean.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{maintheorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{formal}{Formalisation}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\Pi}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\ep}{e_{+}}
+\newcommand{\emi}{e_{-}}
+\newcommand{\wpl}{w_{+}}
+\newcommand{\wmi}{w_{-}}
+
+\begin{document}
+
+\title[Power products: the binary design]{Friedman's power products and a binary design\\[2pt]
+{\normalsize\normalfont Draft: Section~2 awaits formalisation}}
+\date{6 December 2026 (draft)}
+
+\begin{abstract}
+Friedman asked whether, for every $n\ge 3$, the integers $1,\dots,2n$ can be split into $n$
+ordered pairs $(a,b)$, distributed over two sides, so that the two products $\prod a^{b}$ are
+equal. We describe a proof strategy that uses only the prime~$2$: bases are arranged in columns
+$k\cdot 2^{i}$, the exponents in each column are required to cancel, and the remaining power
+of~$2$ is balanced by a one-dimensional absorber. This draft contains the parts whose
+statements are checked in Lean~4: the reduction, the count of the base set, the absorber, and
+the cases $n\le 5397$. The combinatorial core, a zero-sum partition of the exponents, is not
+included and is not claimed here.
+\end{abstract}
+
+\maketitle
+
+\noindent\fbox{\parbox{0.97\linewidth}{\textbf{Status of this draft.}
+Sections~\ref{sec:reduction}, \ref{sec:balance} and~\ref{sec:small} state results that are
+kernel-checked in Lean~4 (references after each statement and in
+Section~\ref{sec:formal}). Section~\ref{sec:partition} is a placeholder: it records the
+hypothesis that the construction has to deliver and proves nothing. Until that section is
+formalised, the new argument of this note establishes only the conditional
+Proposition~\ref{prop:absorber}.}}
+
+\section*{Introduction}
+
+For a finite list $P$ of pairs of positive integers put $\PP(P)=\prod_{(a,b)\in P}a^{b}$.
+A \emph{solution for $n$} is a pair of lists $(P^{+},P^{-})$ such that the $2n$ numbers
+occurring in the pairs of $P^{+}$ and $P^{-}$ are exactly $1,\dots,2n$, each once, and
+$\PP(P^{+})=\PP(P^{-})$. For example $4^{3}=2^{6}\cdot 1^{5}$ is a solution for $n=3$ and
+$8^{5}\cdot 1^{7}=2^{3}\cdot 4^{6}$ is one for $n=4$. Friedman~\cite{friedman} posed the
+problem in December 2000, listed solutions for $3\le n\le 22$ found by several
+correspondents, and asked whether a solution exists for every $n\ge 3$.
+
+% EVIDENCE: LEAN (master, PowerProductsFinal.lean, PowerProducts.power_products_proven);
+%           that proof is the long one and is independent of this note.
+\begin{maintheorem}
+For every integer $n\ge 3$ there is a solution for $n$.
+\end{maintheorem}
+
+This theorem has a complete formal proof in Lean~4 \cite{lean4,mathlib}
+(\lean{power\_products\_proven}), which combines explicit certificates for $n\le 5397$ with a
+long general construction over the primes $2,3,5,7$. The purpose of this note is a shorter
+argument for large $n$ that involves the prime~$2$ only.
+
+\emph{The idea.} Write each base as $k\cdot 2^{i}$ with $k$ odd, and call the numbers with the
+same $k$ a \emph{column}. If, within every column $k\ge 3$, the exponents on the two sides have
+equal sums, then $k$ cancels and both products are powers of~$2$ times a common factor; what
+remains is one linear equation $\sum \pm\, i\cdot e=0$
+(Section~\ref{sec:reduction}). The columns are cut into \emph{groups}, each balanced on its
+own. Exchanging the two sides of a group negates its contribution to that equation, so the
+equation becomes a signed-sum problem for the absolute contributions, and it is solvable as
+soon as these form a complete sequence with even sum (Section~\ref{sec:balance}). The
+remaining task is purely additive: to distribute the numbers that are not bases over the
+columns so that every group has sum zero (Section~\ref{sec:partition}, not included).
+
+\emph{The role of Lean.} Each numbered statement below is followed by a reference to the Lean
+theorem that states it. The proofs printed here are ordinary proofs of the same statements;
+Section~\ref{sec:formal} lists exactly what has been checked and what has not.
+
+\section{Reduction to columns}\label{sec:reduction}
+
+\subsection*{Notation}
+$\N=\{0,1,2,\dots\}$. Throughout, $n\ge 1$ and $N=2n$. Every positive integer $x$ is uniquely
+$x=k\cdot 2^{i}$ with $k$ odd; $k$ is the \emph{odd part} of $x$. The \emph{column} of an odd
+$k$ consists of the numbers $k\cdot 2^{i}\le N$; it has at least three elements exactly when
+$4k\le N$.
+
+% EVIDENCE: LEAN (exp/elegant-proof, research/elegant/Binary.lean,
+%           PowerProducts.Elegant.column_design_balanced; identity = prodPow_column,
+%           prod_pow_eq_keys).  Lean does not assume k odd.
+\begin{lemma}[column lemma]\label{lem:column}
+Let $P$ and $M$ be finite lists of triples $(k,i,e)\in\N^{3}$. For a list $L$ put
+$s_{L}(k)=\sum_{(k,i,e)\in L}e$ and $w(L)=\sum_{(k,i,e)\in L}i\,e$. If $s_{P}(k)=s_{M}(k)$ for
+every $k\ne 1$ and $w(P)=w(M)$, then
+\[
+  \prod_{(k,i,e)\in P}(k\cdot 2^{i})^{e}=\prod_{(k,i,e)\in M}(k\cdot 2^{i})^{e}.
+\]
+\end{lemma}
+
+\begin{proof}
+For any list $L$, collecting the factors with the same $k$ gives
+$\prod_{L}(k\,2^{i})^{e}=2^{w(L)}\prod_{k}k^{s_{L}(k)}$, the last product over the finitely
+many $k$ that occur in $P$ or $M$. The factor for $k=1$ is $1$, and the other factors agree for
+$P$ and $M$ by hypothesis.
+\end{proof}
+
+No property of $k$ is used; in particular $k$ need not be odd or prime. We use the lemma in the
+following form, in which the triples are already sorted into groups and carry their side.
+
+\begin{definition}\label{def:group}
+A \emph{column group} is a pair $G=(k,T)$ with $k\in\N$ and $T$ a finite list of \emph{entries}
+$(i,e,s)$, $i,e\in\N$, $s\in\{+,-\}$. The entry stands for the pair $(k\cdot 2^{i},e)$, base
+$k\cdot 2^{i}$ and exponent $e$, placed on side $s$; $G^{s}$ denotes the list of pairs of $G$ on
+side $s$. Put
+\[
+  e_{s}(G)=\sum_{(i,e,s)\in T}e,\qquad w_{s}(G)=\sum_{(i,e,s)\in T}i\,e\qquad(s=\pm).
+\]
+$G$ is \emph{balanced} if $k=1$ or $\ep(G)=\emi(G)$. The \emph{defect} of $G$ is
+$\delta(G)=\wmi(G)-\wpl(G)\in\Z$, and $|\delta(G)|$ is its \emph{size}. The \emph{flip} of $G$
+has every sign reversed.
+\end{definition}
+
+A flip preserves balancedness and the pairs of the group, exchanges $G^{+}$ and $G^{-}$, and
+replaces $\delta(G)$ by $-\delta(G)$.
+
+% EVIDENCE: LEAN (exp/elegant-absorber, research/elegant_absorber/Absorber1D.lean,
+%           PowerProducts.Absorber1D.prodPow_colSide, colItem_valid).
+\begin{lemma}\label{lem:group}
+For a column group $G=(k,T)$ and $s=\pm$ we have $\PP(G^{s})=k^{e_{s}(G)}\,2^{w_{s}(G)}$. If
+$G$ is balanced, then
+\[
+  \PP(G^{+})\cdot 2^{\wmi(G)}=\PP(G^{-})\cdot 2^{\wpl(G)} .
+\]
+\end{lemma}
+
+\begin{proof}
+The first identity is $(k\,2^{i})^{e}=k^{e}\,2^{ie}$ multiplied over the entries on side $s$.
+If $G$ is balanced, then $k^{\ep(G)}=k^{\emi(G)}$, and both sides of the second identity equal
+$k^{\ep(G)}\,2^{\wpl(G)+\wmi(G)}$.
+\end{proof}
+
+% EVIDENCE: LEAN (exp/elegant-absorber, Absorber1D.lean, balanced_of_items2 with
+%           colItem_valid; independently exp/elegant-proof, Binary.lean, designOK_balanced).
+\begin{proposition}[reduction]\label{prop:reduction}
+Let $G_{1},\dots,G_{r}$ be balanced column groups and let $P^{\pm}$ be the concatenation of
+the lists $G_{j}^{\pm}$. If
+\begin{equation}\label{eq:D}\tag{D}
+  \sum_{j=1}^{r}\delta(G_{j})=0 ,
+\end{equation}
+then $\PP(P^{+})=\PP(P^{-})$. If in addition the bases and exponents of all entries are the
+numbers $1,\dots,2n$, each exactly once, then $(P^{+},P^{-})$ is a solution for $n$.
+\end{proposition}
+
+\begin{proof}
+Multiplying the identities of Lemma~\ref{lem:group} over $j$ gives
+$\PP(P^{+})\,2^{W_{-}}=\PP(P^{-})\,2^{W_{+}}$ with $W_{\pm}=\sum_{j}w_{\pm}(G_{j})$, and
+\eqref{eq:D} says $W_{+}=W_{-}$.
+\end{proof}
+
+We call the requirement that every group be balanced condition (Z), and \eqref{eq:D} the
+\emph{$2$-adic balance}. Groups in the column $k=1$ are not constrained by (Z), but their
+defects enter \eqref{eq:D} like all others.
+
+\begin{example}
+For $n=4$ the single group $G=\bigl(1,[(3,5,+),(0,7,+),(1,3,-),(2,6,-)]\bigr)$ has
+$\wpl(G)=15=\wmi(G)$; it is the solution $8^{5}\cdot 1^{7}=2^{3}\cdot 4^{6}$.
+\end{example}
+
+\subsection*{The base set}
+In a balanced group with $k\ne 1$ whose exponents are distinct positive integers there are at
+least three entries. This suggests taking as bases the numbers in columns with at least three
+elements,
+\[
+  B_{0}(n)=\{\,x\in\{1,\dots,N\}: 4\cdot(\text{odd part of }x)\le N\,\},\qquad N=2n .
+\]
+A solution needs exactly $n$ bases. The next lemma shows that $B_{0}(n)$ has the right size
+precisely when $n\equiv 0,3\pmod 4$ and misses it by one otherwise.
+
+% EVIDENCE: see LEAN_MAP.md (row "Lemma 1.6"); PAPER proof below; TESTED n <= 20000.
+\begin{lemma}[count of the base set]\label{lem:count}
+For every $n\ge 1$,
+\[
+  |B_{0}(n)|=n+\varepsilon(n),\qquad
+  \varepsilon(n)=0,\,-1,\,+1,\,0\ \text{ for } n\equiv 0,1,2,3\pmod 4 .
+\]
+The complement of $B_{0}(n)$ in $\{1,\dots,N\}$ consists of the odd $x$ with $2x>n$ and the
+$x\equiv 2\pmod 4$ with $x>n$.
+\end{lemma}
+
+\begin{proof}
+Let $x=k\cdot 2^{i}\le N$ with $k$ odd and $4k>N$. Then $2^{i}<4$, so $i\le 1$. For $i=0$ the
+condition $4k>N$ reads $2x>n$, and for $i=1$ it reads $x>n$; this proves the description of
+the complement. Put $m=\lfloor (n+2)/4\rfloor$. The odd numbers $x=2j+1\le 2n$ with $2x>n$ are
+those with $m\le j\le n-1$, since $4j+2>n$ is equivalent to $j\ge m$; there are $n-m$ of them.
+The numbers $x=4j+2\le 2n$ with $x>n$ are those with $m\le j\le\lfloor (n-1)/2\rfloor$; there
+are $\lfloor (n+1)/2\rfloor-m$ of them. Hence
+\[
+  |B_{0}(n)|=2n-\bigl(n-m\bigr)-\bigl(\lfloor (n+1)/2\rfloor-m\bigr)
+            =n-\lfloor (n+1)/2\rfloor+2\lfloor (n+2)/4\rfloor .
+\]
+For $n=4q+r$, $0\le r\le 3$, we have $\lfloor (n+1)/2\rfloor=2q,\,2q+1,\,2q+1,\,2q+2$ and
+$2\lfloor (n+2)/4\rfloor=2q,\,2q,\,2q+2,\,2q+2$, whence $\varepsilon(n)=0,-1,+1,0$.
+\end{proof}
+
+Thus for $n\equiv 2\pmod 4$ one element of $B_{0}(n)$ has to serve as an exponent, and for
+$n\equiv 1\pmod 4$ one base has to be taken outside $B_{0}(n)$. The second case leaves the
+framework of Proposition~\ref{prop:reduction}, because a base outside $B_{0}(n)$ lies in a
+column with at most two elements. The next lemma is the corresponding variant of the reduction:
+one extra base $3j$ is allowed, and its exponent is charged to the columns of $3$ and of~$j$.
+
+% EVIDENCE: LEAN (exp/elegant-proof, Binary.lean, designOK1_balanced; prodPow_mul_split).
+%           NOT yet connected to the absorber of Section 3 (see NOTES.md, item 4).
+\begin{lemma}[one extra base]\label{lem:extra}
+Let $j,e\in\N$ and let $G_{1},\dots,G_{r}$ be column groups, $G_{t}=(k_{t},T_{t})$, such that
+exactly one $t$ has $k_{t}=3$ and exactly one $t$ has $k_{t}=j$. Put $g(k)=e\cdot[k=3]+e\cdot[k=j]$.
+If $\ep(G_{t})+g(k_{t})=\emi(G_{t})$ for every $t$ with $k_{t}\ne 1$, and
+$\sum_{t}\wpl(G_{t})=\sum_{t}\wmi(G_{t})$, then
+\[
+  \PP(P^{+})\cdot(3j)^{e}=\PP(P^{-}) ,
+\]
+where $P^{\pm}$ is the concatenation of the lists $G_{t}^{\pm}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:group}, $\PP(P^{\pm})=2^{W_{\pm}}\prod_{t}k_{t}^{e_{\pm}(G_{t})}$ with
+$W_{+}=W_{-}$. By hypothesis
+$\prod_{t}k_{t}^{\emi(G_{t})}=\prod_{t}k_{t}^{\ep(G_{t})}\cdot\prod_{t}k_{t}^{g(k_{t})}$, and
+$\prod_{t}k_{t}^{g(k_{t})}=3^{e}j^{e}$ because $3$ and $j$ each occur exactly once among the
+$k_{t}$ (if $j=3$ the single factor is $3^{2e}$).
+\end{proof}
+
+\section{The zero-sum partition}\label{sec:partition}
+
+\noindent\fbox{\parbox{0.97\linewidth}{\textbf{Not included in this draft.}
+This section will construct, for every $n\ge n_{0}$, a family of column groups satisfying
+Hypothesis~\ref{hyp:design} below. No such statement is claimed here. The section will be
+written from the Lean theorem once it exists; the statements it needs are listed, with empty
+Lean references, in \texttt{LEAN\_MAP.md}.}}
+
+\medskip
+% EVIDENCE: none.  This is a hypothesis, not a result.  It is exactly the hypothesis of
+%           Absorber1D.binary_absorber (exp/elegant-absorber).
+\begin{definition}[what the construction has to deliver]\label{hyp:design}
+We say that $n$ \emph{admits a binary design} if there are column groups
+$G_{1},\dots,G_{r}$ such that
+\begin{enumerate}
+\item[(U)] the bases and exponents of all entries are the numbers $1,\dots,2n$, each exactly
+  once;
+\item[(Z)] every $G_{j}$ is balanced;
+\item[(C)] the sizes $|\delta(G_{j})|$ can be listed as $c_{1},\dots,c_{p},d_{1},\dots,d_{q}$
+  with $c_{1},\dots,c_{p}$ complete (Definition~\ref{def:complete}) and
+  $d_{l}\le 1+c_{1}+\dots+c_{p}$ for all $l$;
+\item[(P)] $\sum_{j}|\delta(G_{j})|$ is even.
+\end{enumerate}
+\end{definition}
+
+\section{The 2-adic balance}\label{sec:balance}
+
+\begin{definition}\label{def:complete}
+A finite sequence $c_{1},\dots,c_{p}$ of natural numbers is \emph{complete} if
+$c_{t}\le 1+\sum_{u<t}c_{u}$ for $t=1,\dots,p$. A \emph{signed sum} of the sequence is a number
+$\sum_{t}\epsilon_{t}c_{t}$ with $\epsilon_{t}\in\{+1,-1\}$.
+\end{definition}
+
+The set of signed sums does not depend on the order of the sequence. The following lemma is
+the signed form of Brown's criterion for complete sequences~\cite{brown}: with
+$S=\sum_{t}c_{t}$, a number $t$ is a signed sum if and only if $(S+t)/2$ is a sum of a
+subsequence.
+
+% EVIDENCE: LEAN (exp/elegant-absorber, Absorber1D.lean, complete_reach; order
+%           independence = Reach.perm).
+\begin{lemma}\label{lem:complete}
+Let $c_{1},\dots,c_{p}$ be complete with sum $S$. Every integer $t$ with $|t|\le S$ and
+$t\equiv S\pmod 2$ is a signed sum of $c_{1},\dots,c_{p}$.
+\end{lemma}
+
+\begin{proof}
+Induction on $p$; for $p=0$ we have $t=0$. Let $p\ge 1$, $c=c_{p}$ and $S'=S-c$, so that
+$c\le S'+1$. Replacing $t$ by $-t$ and reversing all signs, we may assume $t\ge 0$. Put
+$t'=t-c$. Then $t'\le S-c=S'$ and $t'\ge -c\ge -(S'+1)$. If $t'=-(S'+1)$, then $t=0$ and
+$c=S'+1$, so $S=2S'+1$ is odd, contradicting $t\equiv S$. Hence $|t'|\le S'$; moreover
+$t'\equiv S-c=S'\pmod 2$. By induction $t'$ is a signed sum of $c_{1},\dots,c_{p-1}$, and
+$t=t'+c_{p}$.
+\end{proof}
+
+% EVIDENCE: LEAN (Absorber1D.lean, absorber, absorber_zero, complete_append_of_le).
+\begin{corollary}[one-dimensional absorber]\label{cor:absorber}
+Let $c_{1},\dots,c_{p}$ be complete with sum $S_{C}$, and let $d_{1},\dots,d_{q}$ be natural
+numbers with $d_{l}\le S_{C}+1$ for all $l$ and sum $S_{D}$. Every integer $t$ with
+$|t|\le S_{C}+S_{D}$ and $t\equiv S_{C}+S_{D}\pmod 2$ is a signed sum of
+$c_{1},\dots,c_{p},d_{1},\dots,d_{q}$. In particular $0$ is a signed sum if $S_{C}+S_{D}$ is
+even.
+\end{corollary}
+
+\begin{proof}
+The sequence $c_{1},\dots,c_{p},d_{1},\dots,d_{q}$ is complete, since
+$d_{l}\le S_{C}+1\le 1+S_{C}+\sum_{u<l}d_{u}$. Apply Lemma~\ref{lem:complete}.
+\end{proof}
+
+The hypotheses cannot be dropped: every signed sum is congruent to the total modulo~$2$, and
+the sequence $1,3$ has signed sums $\pm2,\pm4$ only.
+
+% EVIDENCE: LEAN (Absorber1D.lean, binary_absorber; general form solution_of_items2).
+\begin{proposition}[absorber for column groups]\label{prop:absorber}
+If $n$ admits a binary design $G_{1},\dots,G_{r}$ in the sense of
+Definition~\ref{hyp:design}, then there is a solution for $n$. It is obtained from
+$G_{1},\dots,G_{r}$ by flipping some of the groups.
+\end{proposition}
+
+\begin{proof}
+By (C), (P) and Corollary~\ref{cor:absorber} there are signs $\epsilon_{j}\in\{\pm1\}$ with
+$\sum_{j}\epsilon_{j}\,|\delta(G_{j})|=0$. Let $G_{j}'$ be $G_{j}$ or its flip, chosen so that
+$\delta(G_{j}')=\epsilon_{j}\,|\delta(G_{j})|$. The groups $G_{j}'$ are balanced, contain the
+same pairs as the $G_{j}$, and satisfy \eqref{eq:D}. By (U) and
+Proposition~\ref{prop:reduction} they form a solution for $n$.
+\end{proof}
+
+% EVIDENCE: LEAN (Absorber1D.lean, binary_absorber_124, complete_coins_124, sum_coins_124).
+\begin{corollary}[coins $1,2,4$]\label{cor:124}
+Let $G_{1},\dots,G_{r}$ satisfy (U) and (Z) of Definition~\ref{hyp:design}. Suppose that one
+group has size $1$, one has size $2$, $K$ further groups have size $4$, every remaining group
+has size at most $4K+4$, and the sum of all sizes is even. Then there is a solution for $n$.
+\end{corollary}
+
+\begin{proof}
+The sequence $1,2,4,\dots,4$ ($K$ fours) is complete with sum $4K+3$, so (C) holds.
+\end{proof}
+
+% EVIDENCE: LEAN (Absorber1D.lean, even_sizes_iff).
+\begin{lemma}[parity]\label{lem:parity}
+For column groups $G_{1},\dots,G_{r}$,
+\[
+  \sum_{j}|\delta(G_{j})|\equiv\sum_{j}\bigl(\wpl(G_{j})+\wmi(G_{j})\bigr)\pmod 2 ,
+\]
+and the right-hand side is the sum of $i\cdot e$ over all entries $(i,e,s)$ of all groups.
+Hence condition (P) depends only on the pairs and not on the sides.
+\end{lemma}
+
+\begin{proof}
+$|\wmi-\wpl|\equiv\wmi+\wpl\pmod 2$ for each group.
+\end{proof}
+
+The next example lists groups of sizes $4$, $1$, $2$ and $7$ that are available in any column;
+they are candidates for the coins of Corollary~\ref{cor:124}. Whether the construction of
+Section~\ref{sec:partition} uses them is not decided in this draft.
+
+% EVIDENCE: LEAN (Absorber1D.lean): (a) triple_ok and the unnamed `example` after
+%           binary_absorber; (b) sq13_coin1; (c) sq14_coin2, sq14_coin7.
+\begin{example}[coins]\label{ex:coins}
+Let $k,i,a,x\in\N$. The following column groups are balanced.
+\begin{enumerate}
+\item[(a)] $\bigl(k,[(0,a,+),(1,2a+4,-),(2,a+4,+)]\bigr)$ has size $4$: here
+  $\ep=\emi=2a+4$ and $\delta=(2a+4)-2(a+4)=-4$.
+\item[(b)] $\bigl(k,[(i,x+3,-),(i+1,x+4,+),(i+2,x,+),(i+3,x+1,-)]\bigr)$ has size $1$:
+  $\ep=\emi=2x+4$ and $\delta=i(x+3)+(i+3)(x+1)-(i+1)(x+4)-(i+2)x=-1$.
+\item[(c)] $\bigl(k,[(i,x+4,-),(i+1,x+5,+),(i+2,x,+),(i+3,x+1,-)]\bigr)$ has size $2$
+  ($\delta=-2$), and the same four exponents arranged as
+  $\bigl(k,[(i,x+1,-),(i+1,x+5,+),(i+2,x,+),(i+3,x+4,-)]\bigr)$ have size $7$ ($\delta=7$).
+  The two arrangements have sizes of different parity.
+\end{enumerate}
+\end{example}
+
+\section{Small cases}\label{sec:small}
+
+% EVIDENCE: LEAN (master, Certs/UpTo.lean, PowerProducts.solution_of_le_5397).
+\begin{proposition}\label{prop:small}
+For every $n$ with $3\le n\le 5397$ there is a solution for $n$.
+\end{proposition}
+
+\begin{proof}
+One explicit solution for each $n$ is stored in the repository and checked by the Lean kernel:
+that the numbers used are $1,\dots,2n$, and that the two products are equal.
+\end{proof}
+
+Consequently the argument of this note needs to cover only $n\ge n_{0}$ for some
+$n_{0}\le 5398$.
+
+\section{Formal verification}\label{sec:formal}
+
+All formal statements are in Lean~4 (version 4.36.0) with Mathlib (tag \texttt{v4.36.0}), in
+the repository of this project. The specification is the file \texttt{PowerProducts.lean}: a
+structure \lean{Solution n} with two lists of pairs, a proof that the flattened list of their
+entries is a permutation of $1,\dots,2n$, and a proof that the two values of $\PP$ agree; the
+conjecture is \lean{$\forall$ n $\ge$ 3, Nonempty (Solution n)}. Every theorem cited below
+depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}; no
+\lean{sorry} and no \lean{native\_decide} is used.
+
+\emph{Checked.}
+\begin{itemize}
+\item The main theorem, by the earlier and longer proof (\lean{power\_products\_proven}, branch
+  \texttt{master}); it does not use anything from this note.
+\item Lemma~\ref{lem:column} (\lean{column\_design\_balanced}) and Lemma~\ref{lem:extra}
+  (\lean{designOK1\_balanced}), file \texttt{Binary.lean}, branch \texttt{exp/elegant-proof}.
+\item Lemma~\ref{lem:group}, Proposition~\ref{prop:reduction},
+  Lemma~\ref{lem:complete}, Corollary~\ref{cor:absorber}, Proposition~\ref{prop:absorber},
+  Corollary~\ref{cor:124}, Lemma~\ref{lem:parity} and Example~\ref{ex:coins}, file
+  \texttt{Absorber1D.lean}, branch \texttt{exp/elegant-absorber}. In particular
+  \lean{binary\_absorber} states: a list of column groups that satisfies (U), (Z), (C) and (P)
+  yields an inhabitant of \lean{Solution n}.
+\item Proposition~\ref{prop:small} (\lean{solution\_of\_le\_5397}, branch \texttt{master}).
+\end{itemize}
+
+\emph{Not checked.}
+\begin{itemize}
+\item Section~\ref{sec:partition}: no theorem asserting that $n\ge n_{0}$ admits a binary
+  design exists yet, formally or on paper.
+\item The assembly of such a theorem with \lean{binary\_absorber} and
+  \lean{solution\_of\_le\_5397} into a second proof of the main theorem.
+\item Lemma~\ref{lem:extra} is not yet combined with the absorber: \lean{binary\_absorber}
+  admits balanced column groups only, so a design that uses the extra base needs one further
+  (routine) formal step.
+\end{itemize}
+The status of Lemma~\ref{lem:count} is recorded in \texttt{LEAN\_MAP.md}; the lemma motivates
+the choice of bases and is not used in any formal proof, since condition (U) is verified
+directly.
+
+\begin{thebibliography}{9}
+\bibitem{brown} J.~L. Brown, Jr., \emph{Note on complete sequences of integers}, Amer. Math.
+  Monthly \textbf{68} (1961), 557--560.
+\bibitem{friedman} E.~Friedman, \emph{Problem of the month (December 2000): Power products},
+  Math Magic, \url{https://erich-friedman.github.io/mathmagic/1200.html}.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, Proc. 9th ACM
+  SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP 2020), 367--381.
+\bibitem{lean4} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming
+  language}, Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer,
+  2021, 625--635.
+\end{thebibliography}
+
+\end{document}
