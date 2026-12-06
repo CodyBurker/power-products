@@ -1,0 +1,2 @@
+range 5401 60000 97 failures 0 bank v1 fails 563 bank v3 fails 0
+extremes {'max_W': 11, 'max_drop': 4, 'max_pool2': 12, 'max_pool4': 4, 'min_slack_w': -3260, 'min_slack_max': 2.782243171193447, 'min_slack_w3': 116, 'min_slack_max3': 2.7854885446045667, 'min_G': 343, 'min_C': 250, 'min_D1': 108, 'min_D2': 239, 'min_cE': 281, 'min_VA': 138, 'min_VB': 107, 'min_t2': 279, 'min_h': 622}
