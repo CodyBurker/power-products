@@ -42,9 +42,10 @@ theorem card_filter_Ico_eq_cnt (P : ℕ → Prop) [DecidablePred P] (t : ℕ) :
     rw [show t + (L + 1) = (t + L).succ by omega, Nat.Ico_succ_right_eq_insert_Ico (by omega),
       Finset.filter_insert, cnt, ← card_filter_Ico_eq_cnt P t L]
     by_cases h : P (t + L)
-    · rw [Finset.card_insert_of_notMem (by simp)]
+    · rw [if_pos h, Finset.card_insert_of_notMem (by simp)]
       simp [h]
-    · simp [h]
+    · rw [if_neg h]
+      simp [h]
 
 theorem cnt_add (p : ℕ → Bool) (t L₁ : ℕ) :
     ∀ L₂, cnt p t (L₁ + L₂) = cnt p t L₁ + cnt p (t + L₁) L₂
@@ -119,7 +120,8 @@ theorem lagWindow_of_scan (P : ℕ → Prop) [DecidablePred P]
 `q_i ≥ m + i` from distinctness alone. -/
 theorem lagWindow_trivial (P : ℕ → Prop) [DecidablePred P] (m : ℕ) : LagWindow P m 210 0 := by
   intro L
-  have := (Finset.card_filter_le (Finset.Ico m (m + L)) P).trans (by simp)
+  have h1 := Finset.card_filter_le (Finset.Ico m (m + L)) P
+  rw [Nat.card_Ico] at h1
   omega
 
 /-! ## Lemma 9(c): rank and sum bounds -/
