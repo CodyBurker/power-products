@@ -857,6 +857,159 @@ theorem cover_of_surj {n : ℕ} {L : Layout} (hn : 2 ≤ n)
 
 end PowerProducts.Cover
 
+/-! ## Defs of `research/binary_final/PartitionPart.lean` (commit 1fa1262, copied verbatim)
+
+When pasting this file after `PartitionPart.lean`, delete this section. -/
+
+namespace PowerProducts.BinaryObligations
+
+/-- A zero-sum partition of the exponents, with the column demands. -/
+structure Partition where
+  /-- the signed groups (each to be zero-sum) -/
+  groups : List SignedGroup
+  /-- the group sizes column `k` needs, in position order -/
+  demand : ℕ → List ℕ
+  /-- column-1 exponents in position order from `start1 n` -/
+  junk : List ℕ
+  /-- square gadget data (used only when `n % 4 = 1`), as in `Layout` -/
+  j : ℕ
+  e : ℕ
+
+/-- the ghost/junk part of a partition as a layout with no column groups -/
+def Partition.frame (P : Partition) : Layout := ⟨fun _ => [], P.junk, P.j, P.e⟩
+
+def partExps (n : ℕ) (P : Partition) : List ℕ :=
+  (P.groups.flatMap id).map Prod.fst ++ P.junk ++
+    (if n % 4 = 1 then [P.e, 2 * P.e] else [])
+
+end PowerProducts.BinaryObligations
+
+/-! ## Part C2: the counting reduction for `PartitionOK.cover`, membership unfolding -/
+
+namespace PowerProducts.Cover
+
+open PowerProducts.BinaryObligations
+
+/-- **Column demand count.** If the columns `k ∈ colKeys n` are filled by `d k` cells (plus the
+square-gadget cell of column `j` when `n ≡ 1 mod 4`) and column 1 by `c` cells from `start1 n`,
+then `Σ d k + c`, plus the two gadget exponents when `n ≡ 1 (mod 4)`, is exactly `n`. -/
+theorem column_demand_count {n j : ℕ} (hn : 2 ≤ n) (d : ℕ → ℕ) (c : ℕ)
+    (hd : ∀ k ∈ colKeys n, (if n % 4 = 1 ∧ k = j then 1 else 0) + d k = colLen n k)
+    (hc : start1 n + c = colLen n 1) (hj : n % 4 = 1 → j ∈ colKeys n) :
+    ((colKeys n).map d).sum + c + (if n % 4 = 1 then 2 else 0) = n := by
+  have hcols : ((colKeys n).map d).sum +
+      ((colKeys n).map (fun k => if n % 4 = 1 ∧ k = j then 1 else 0)).sum =
+      ((colKeys n).map (colLen n)).sum := by
+    rw [← List.sum_map_add]
+    congr 1
+    apply List.map_congr_left
+    intro k hk
+    rw [← hd k hk, Nat.add_comm]
+  have hstart : ((colKeys n).map (fun k => if n % 4 = 1 ∧ k = j then 1 else 0)).sum =
+      if n % 4 = 1 then 1 else 0 := by
+    by_cases h1 : n % 4 = 1
+    · have : (colKeys n).map (fun k => if n % 4 = 1 ∧ k = j then 1 else 0) =
+          (colKeys n).map (fun k => if k = j then 1 else 0) := by
+        apply List.map_congr_left
+        intro k _
+        simp [h1]
+      rw [this, sum_map_ite_eq, List.count_eq_one_of_mem (nodup_colKeys n) (hj h1)]
+      simp [h1]
+    · simp [h1]
+  have htot := sum_colLen hn
+  unfold start1 at hc
+  split_ifs at hstart hc ⊢ <;> omega
+
+theorem sum_flatMap_eq (K : List ℕ) (f : ℕ → List ℕ) :
+    (K.flatMap f).sum = (K.map (fun k => (f k).sum)).sum := by
+  induction K with
+  | nil => rfl
+  | cons k K ih => simp [List.flatMap_cons, List.sum_append, ih]
+
+theorem mem_map_fst_flatMap_id {G : List SignedGroup} {x : ℕ} :
+    x ∈ (G.flatMap id).map Prod.fst ↔ ∃ g ∈ G, ∃ b, (x, b) ∈ g := by
+  simp only [List.mem_map, List.mem_flatMap, id]
+  constructor
+  · rintro ⟨⟨y, b⟩, ⟨g, hg, hp⟩, rfl⟩
+    exact ⟨g, hg, b, hp⟩
+  · rintro ⟨g, hg, b, hp⟩
+    exact ⟨(x, b), ⟨g, hg, hp⟩, rfl⟩
+
+/-- **Membership in the exponents of a partition**, unfolded. -/
+theorem mem_partExps {n : ℕ} {P : Partition} {x : ℕ} :
+    x ∈ partExps n P ↔ (∃ g ∈ P.groups, ∃ b, (x, b) ∈ g) ∨ x ∈ P.junk ∨
+      (n % 4 = 1 ∧ (x = P.e ∨ x = 2 * P.e)) := by
+  unfold partExps
+  rw [List.mem_append, List.mem_append, mem_map_fst_flatMap_id, or_assoc]
+  split_ifs with h <;> simp [h]
+
+/-- **Membership in the exponents of a layout**, unfolded. -/
+theorem mem_layoutExps {n : ℕ} {L : Layout} {x : ℕ} :
+    x ∈ layoutExps n L ↔ (∃ k ∈ colKeys n, ∃ g ∈ L.groups k, ∃ b, (x, b) ∈ g) ∨ x ∈ L.junk ∨
+      (n % 4 = 1 ∧ (x = L.e ∨ x = 2 * L.e)) := by
+  unfold layoutExps
+  rw [List.mem_append, List.mem_append, List.mem_flatMap, or_assoc]
+  simp only [mem_map_fst_flatMap_id]
+  split_ifs with h <;> simp [h]
+
+/-- **A partition uses exactly `n` exponents** (from `len`, `sizesMatch` and `ghost` alone). -/
+theorem length_partExps {n : ℕ} {P : Partition} (hn : 2 ≤ n)
+    (len : (∀ k ∈ colKeys n, colStart n P.frame k + (P.demand k).sum = colLen n k) ∧
+      start1 n + P.junk.length = colLen n 1)
+    (sizesMatch : (P.groups.map List.length).Perm ((colKeys n).flatMap P.demand))
+    (ghost : n % 4 = 1 → P.j ∈ colKeys n ∧ 2 * n < 4 * (P.j * P.j) ∧ P.j * P.j ≤ 2 * n) :
+    (partExps n P).length = n := by
+  have hg : ((P.groups.flatMap id).map Prod.fst).length =
+      ((colKeys n).map (fun k => (P.demand k).sum)).sum := by
+    rw [List.length_map, List.length_flatMap, ← sum_flatMap_eq, ← sizesMatch.sum_eq]
+    rfl
+  have hcount := column_demand_count (j := P.j) hn (fun k => (P.demand k).sum) P.junk.length
+    (fun k hk => len.1 k hk) len.2 (fun h1 => (ghost h1).1)
+  have hlen : (partExps n P).length = ((P.groups.flatMap id).map Prod.fst).length +
+      P.junk.length + (if n % 4 = 1 then 2 else 0) := by
+    unfold partExps
+    rw [List.length_append, List.length_append]
+    congr 1
+    split_ifs <;> rfl
+  rw [hlen, hg]
+  exact hcount
+
+/-- **Counting reduction of `PartitionOK.cover`.** Given the `len`, `sizesMatch` and `ghost`
+fields, it suffices that every exponent (in linear form) occurs in some group, in the junk or in
+the square gadget: no nodup, no disjointness. -/
+theorem cover_of_surj_partition {n : ℕ} {P : Partition} (hn : 2 ≤ n)
+    (len : (∀ k ∈ colKeys n, colStart n P.frame k + (P.demand k).sum = colLen n k) ∧
+      start1 n + P.junk.length = colLen n 1)
+    (sizesMatch : (P.groups.map List.length).Perm ((colKeys n).flatMap P.demand))
+    (ghost : n % 4 = 1 → P.j ∈ colKeys n ∧ 2 * n < 4 * (P.j * P.j) ∧ P.j * P.j ≤ 2 * n)
+    (surj : ∀ x, 1 ≤ x → x ≤ 2 * n →
+      ((x % 2 = 1 ∧ n < 2 * x) ∨ (x % 4 = 2 ∧ n < x) ∨ (n % 4 = 2 ∧ x = 1)) →
+      ¬ (n % 4 = 1 ∧ x = P.j * P.j) → x ∈ partExps n P) :
+    (partExps n P).Perm (expList n P.j) := by
+  have hj : n % 4 = 1 → (P.j * P.j) % 2 = 1 ∧ n < 2 * (P.j * P.j) ∧ P.j * P.j ≤ 2 * n := by
+    intro h1
+    obtain ⟨hmem, h2, h3⟩ := ghost h1
+    rw [mem_colKeys] at hmem
+    refine ⟨?_, by omega, h3⟩
+    rw [Nat.mul_mod, hmem.1]
+  refine perm_of_cover (nodup_expList n P.j) ?_ (fun x hx => ?_)
+  · rw [length_partExps hn len sizesMatch ghost, length_expList hn hj]
+  · rw [mem_expList] at hx
+    exact surj x hx.1 hx.2.1 hx.2.2.1 hx.2.2.2
+
+/-- Surjective half of `mem_apCells`, for the counting route: a number in the right interval and
+residue class is a cell of the progression. -/
+theorem mem_apCells_of {a d m x : ℕ} (hd : 0 < d) (h1 : a ≤ x) (h2 : x < a + d * m)
+    (h3 : x % d = a % d) : x ∈ apCells a d m :=
+  (mem_apCells hd).mpr ⟨h1, h2, h3⟩
+
+/-- Surjective half of `mem_familyCells`: exhibit the step. -/
+theorem mem_familyCells_of {J : ℕ} {f : ℕ → List ℕ} {x : ℕ} (j : ℕ) (hj : j < J)
+    (hx : x ∈ f j) : x ∈ familyCells J f :=
+  mem_familyCells.mpr ⟨j, hj, hx⟩
+
+end PowerProducts.Cover
+
 section Axioms
 open PowerProducts.Cover
 #print axioms isPermOfRange_of_nodup_mem
@@ -882,4 +1035,9 @@ open PowerProducts.Cover
 #print axioms length_expList
 #print axioms length_layoutExps
 #print axioms cover_of_surj
+#print axioms column_demand_count
+#print axioms mem_partExps
+#print axioms mem_layoutExps
+#print axioms length_partExps
+#print axioms cover_of_surj_partition
 end Axioms

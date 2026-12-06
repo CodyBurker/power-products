@@ -61,3 +61,27 @@ Classical.choice, Quot.sound.
 - Examples: `toy_cover`, `toy_cover_counting` (1..2n = odd ∪ 2 mod 4 ∪ 0 mod 4, both routes),
   `family_example` (blocks of four with decoder), `triple_example` ({u, 2u, 3u}, needs J ≤ a:
   without it the triples overlap, e.g. a = 1, J = 5 gives 3 twice).
+
+## 2026-12-06 22:15 UTC — PartitionOK form, membership unfolding, README
+
+All LEAN in `Cover.lean`, axioms within propext / Classical.choice / Quot.sound (28 `#print axioms` lines).
+- Defs `Partition`, `Partition.frame`, `partExps` copied verbatim from binary_final 1fa1262
+  (`PartitionPart.lean`).
+- `column_demand_count` (Σ column demands + junk + gadget exponents = n), `length_partExps`,
+  `cover_of_surj_partition : 2 ≤ n → len → sizesMatch → ghost → (surjectivity in linear form) →
+  (partExps n P).Perm (expList n P.j)`.
+- `mem_partExps`, `mem_layoutExps` (membership unfolded to "some group / junk / gadget"),
+  `mem_apCells_of`, `mem_familyCells_of` (surjective halves).
+- README.md written.
+
+## RESUME (paused 22:15 UTC on the owner's quota; resume after 01:10 UTC)
+
+State: everything in `Cover.lean` compiles and is pushed. Items 1–5 of the brief, O1, O2,
+`cover_of_surj` (LayoutOK, v2) and `cover_of_surj_partition` (PartitionOK, 1fa1262) are LEAN.
+Next steps, in order:
+1. `git fetch origin exp/binary-final exp/binary-pieces`; if A changed `Obligations.lean` or
+   `PartitionPart.lean` after a6b1c0e / 1fa1262, re-copy the two Defs sections and recompile.
+2. Check that pasting `Cover.lean` (minus its Defs sections) after A's `Compose.lean` compiles;
+   name clash to watch: A has `colKeys_nodup`, this file has `nodup_colKeys`.
+3. Coordinate with P (exp/binary-pieces, `Families.lean`): surjective-direction lemmas per
+   family for the `surj` hypothesis of `cover_of_surj_partition`.
