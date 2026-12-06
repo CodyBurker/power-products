@@ -5,6 +5,15 @@ swap, Atop), `grids.py` (grid points for the room checks).
 
 ## Status
 
+**Update (3dc573f interface, `LayoutW n₁ A₀ R`):** `W1L.LayoutW` is now the 3-parameter copy.
+* PROVEN `layoutW_3198 : LayoutW 3198 6180 210` (sharp: fails at 3197).
+* PROVEN `layoutW_5214 : LayoutW 5214 10010 412` (sharp: `A + 412 ≤ hi` fails at n = 5213,
+  hi − A = 411 there; the "424 from 5282" figure is a different margin). `room412`: `gcF 10008 =
+  gcF 10009 = 1304` ⇒ A ≥ 10010 for n ≥ 5214; grid `tChk 411 16121 pts411` (55 intervals) via
+  `room_of_grid`; `room_all` above 16121.
+* Both via `layoutW_of_room` (any `R ≥ 201`, `A₀ ≥ 500`, from a room fact for top cells).
+  File ≈ 25 s user.
+
 * **PROVEN** `W1L.layoutW_3198 : LayoutW 3198 6180` (`LayoutW` = verbatim copy of
   `W1.LayoutW` from `research/m4/structure/lean/W1Interfaces.lean`, 908e909). Axioms: propext,
   Classical.choice, Quot.sound. Whole file ≈ 45 s wall (16 s user).

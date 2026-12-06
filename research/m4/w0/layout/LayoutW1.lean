@@ -467,15 +467,19 @@ theorem room210 {n r A : ℕ} (hn : 3198 ≤ n) (hr : r = n % 4)
     unfold RoomOK Dbar at hroom
     omega
 
-/-- Verbatim copy of `W1.LayoutW` (`research/m4/structure/lean/W1Interfaces.lean`, 908e909). -/
-def LayoutW (n₁ A₀ : ℕ) : Prop :=
+/-- Verbatim copy of `W1.LayoutW` (`research/m4/structure/lean/W1Interfaces.lean`, 3dc573f):
+room `R` as a parameter (`R = 210` is the first version). -/
+def LayoutW (n₁ A₀ R : ℕ) : Prop :=
   ∀ n, n₁ ≤ n → ∃ (r A : ℕ) (gads : List (Tile × ℕ)) (Del Add : List ℕ) (Atop kh : ℕ),
-    A₀ ≤ A ∧ A + 210 ≤ 2 * n - coreJ r ∧ M3I.SWBlock r A Del Add Atop ∧
+    A₀ ≤ A ∧ A + R ≤ 2 * n - coreJ r ∧ M3I.SWBlock r A Del Add Atop ∧
     M3I.EFacts A (2 * n - coreJ r) Del (expList A (2 * n) (coreJ r) Del Add) Atop kh ∧
     M3I.LayoutBody n r A gads Del Add
 
-/-- **I4, phase 1.** `LayoutW 3198 6180`. -/
-theorem layoutW_3198 : LayoutW 3198 6180 := by
+/-- `LayoutW n₁ A₀ R` from a room fact for top cells of the right count (`R ≥ 201`, `A₀ ≥ 500`). -/
+theorem layoutW_of_room {n₁ A₀ R : ℕ} (hn₁ : 20 ≤ n₁) (hA₀ : 500 ≤ A₀) (hR : 201 ≤ R)
+    (hroomA : ∀ n r A, n₁ ≤ n → r = n % 4 →
+      (coreL r).length + (coreR r).length + 4 * gcount r A = n → topCell A →
+      A₀ ≤ A ∧ A + R ≤ 2 * n - coreJ r) : LayoutW n₁ A₀ R := by
   intro n hn
   set r := n % 4 with hr
   set c := (coreL r).length + (coreR r).length with hcdef
@@ -489,7 +493,7 @@ theorem layoutW_3198 : LayoutW 3198 6180 := by
   have hgc : gcount r (selA r G) = G := gcount_selA r G
   have hG1 : 1 ≤ G := by omega
   obtain ⟨-, htop0, -⟩ := selA_top (r := r) hG1
-  obtain ⟨hA0, hroom0⟩ := room210 hn rfl (by rw [hgc]; exact hnG) htop0
+  obtain ⟨hA0, hroom0⟩ := hroomA n r (selA r G) hn rfl (by rw [hgc]; exact hnG) htop0
   have e1 : selA (n % 4) ((n - ((coreL (n % 4)).length + (coreR (n % 4)).length)) / 4) =
       selA r G := rfl
   have e2 : coreJ (n % 4) = coreJ r := rfl
@@ -498,11 +502,16 @@ theorem layoutW_3198 : LayoutW 3198 6180 := by
   have h' := h
   dsimp only at h'
   obtain ⟨hr', -, -, -, hlen, -, -, -, -, -, hAddm, -, -, -, hg, -, -, hAN, -, -⟩ := h'
-  obtain ⟨hA, hroom⟩ := room210 hn hr' (by rw [← hg]; exact hlen) hsw.1.2.1
+  obtain ⟨hA, hroom⟩ := hroomA n r' A hn hr' (by rw [← hg]; exact hlen) hsw.1.2.1
   obtain ⟨kh, hE⟩ := expList_facts (A := A) (N := 2 * n) (j := coreJ r') (Del := Del)
     (by omega) hAN
     (fun x hx => ⟨(hAddm x hx).1, (hAddm x hx).2.2.2.1, (hAddm x hx).2.2.2.2⟩) hsw.2
   exact ⟨r', A, gads, Del, Add, Atop, kh, hA, hroom, hsw, hE, h⟩
+
+/-- **I4, phase 1.** `LayoutW 3198 6180 210` (sharp: `A + 210 ≤ hi` fails at n = 3197). -/
+theorem layoutW_3198 : LayoutW 3198 6180 210 :=
+  layoutW_of_room (by norm_num) (by norm_num) (by norm_num)
+    (fun _ _ _ hn hr hc ht => room210 hn hr hc ht)
 
 /-- Generic room fact from a grid: for a top cell `A ≥ a` of the right count and a grid
 `tChk d 16121 (a :: l)` (`grids.py d a`), `A + d < hi` (`d ≤ 559`; above 16121 from `room_all`). -/
@@ -519,6 +528,37 @@ theorem room_of_grid {n r A d a : ℕ} {l : List ℕ} (hchk : tChk d 16121 (a ::
     unfold RoomOK Dbar at hroom
     omega
 
+
+/-! ### Room 412: `A + 412 ≤ hi` for `n ≥ 5214` -/
+
+/-- Grid for margin 411 on `[10009, 16121]` (`grids.py 411 10009`, 55 intervals). -/
+def pts411 : List ℕ := [10009, 10010, 10013, 10014, 10021, 10045, 10069, 10093, 10125, 10133,
+  10141, 10157, 10189, 10213, 10245, 10269, 10293, 10325, 10357, 10405, 10461, 10509, 10557,
+  10613, 10677, 10757, 10837, 10917, 11013, 11109, 11205, 11333, 11445, 11557, 11685, 11813,
+  11957, 12117, 12261, 12437, 12605, 12773, 12941, 13133, 13317, 13517, 13757, 13997, 14269,
+  14509, 14781, 15061, 15373, 15693, 16045]
+
+theorem pts411_ok : tChk 411 16121 pts411 = true := by decide +kernel
+
+theorem gcF_10008 : gcF 10008 = 1304 ∧ gcF 10009 = 1304 := by decide +kernel
+
+/-- Every `n ≥ 5214` with a top cell `A` of the right count: `10010 ≤ A`, `A + 412 ≤ hi`. -/
+theorem room412 {n r A : ℕ} (hn : 5214 ≤ n) (hr : r = n % 4)
+    (hc : (coreL r).length + (coreR r).length + 4 * gcount r A = n) (ht : topCell A) :
+    10010 ≤ A ∧ A + 412 ≤ 2 * n - coreJ r := by
+  obtain ⟨g1, g2⟩ := gcF_10008
+  have h1 : 10008 < A := A_gt_of_n hr hc (by norm_num) (by norm_num) (by omega)
+  have h2 : 10010 ≤ A := by
+    by_contra h
+    exact no_top_of_gcF (a := 10009) (b := 10009) (by norm_num) (by rw [g2]; exact g1.symm)
+      (by norm_num) (by omega) (by omega) ht
+  have := room_of_grid pts411_ok (by norm_num) (by norm_num) hr hc ht (by omega)
+  exact ⟨h2, by omega⟩
+
+/-- **I4, room 412.** `LayoutW 5214 10010 412` (sharp: `A + 412 ≤ hi` fails at n = 5213). -/
+theorem layoutW_5214 : LayoutW 5214 10010 412 :=
+  layoutW_of_room (by norm_num) (by norm_num) (by norm_num)
+    (fun _ _ _ hn hr hc ht => room412 hn hr hc ht)
 /-! ## Part 4: phase 2 — the object without the room condition, `n ≥ 1110` -/
 
 open Classical in
@@ -820,3 +860,4 @@ end PowerProducts
 #print axioms PowerProducts.W1L.layoutW_3198
 #print axioms PowerProducts.W1L.layoutW0_1110
 #print axioms PowerProducts.W1L.layoutBody_of_W
+#print axioms PowerProducts.W1L.layoutW_5214
