@@ -385,6 +385,111 @@ theorem absorb_m3 (X : List GS) (xs b1 b2 b3 r0 : GS) (G1 G2 G3 : List (Tile × 
     simp only [Multiset.count_add] at c1 c2 c3 ⊢
     omega
 
+/-! ## Splitting the gadgets (Lemma 8: key pairing of the non-AB gadgets, star pair) -/
+
+theorem countP_zero_of_perm {α : Type*} {l l1 l2 : List α} (p : α → Bool) (h : l.Perm (l1 ++ l2))
+    (h1 : l.countP p ≤ l1.countP p) : l2.countP p = 0 := by
+  have := h.countP_eq p; rw [List.countP_append] at this; omega
+
+theorem gad_split (gads : List (Tile × ℕ)) (hg : ∀ g ∈ gads, GOk g ∧ g.1.typ ∈ tyAll)
+    (hst : 2 ≤ cntTy gads typStar) :
+    ∃ (G1 G2 G3 Gl : List (Tile × ℕ)) (GP1 : List ((Tile × ℕ) × (Tile × ℕ))) (s1 s2 : Tile × ℕ),
+      gmS gads = gmS G1 + gmS G2 + gmS G3 + gmS (flatP GP1) + gmS Gl + gmS [s1, s2] ∧
+      gads.length = G1.length + G2.length + G3.length + 2 * GP1.length + Gl.length + 2 ∧
+      G1.length = cntTy gads typAB1 ∧ G2.length = cntTy gads typAB2 ∧
+      G3.length = cntTy gads typAB3 ∧
+      (∀ g ∈ G1, GOk g ∧ g.1.typ = typAB1) ∧ (∀ g ∈ G2, GOk g ∧ g.1.typ = typAB2) ∧
+      (∀ g ∈ G3, GOk g ∧ g.1.typ = typAB3) ∧
+      (∀ p ∈ GP1, GOk p.1 ∧ GOk p.2 ∧ p.1.1.typ = p.2.1.typ) ∧
+      (Gl.map (fun g => g.1.typ)).Nodup ∧
+      (∀ g ∈ Gl, GOk g ∧ g.1.typ ∈ tyAll ∧ g.1.typ ≠ typAB1 ∧ g.1.typ ≠ typAB2 ∧
+        g.1.typ ≠ typAB3) ∧
+      GOk s1 ∧ GOk s2 ∧ s1.1.typ = typStar ∧ s2.1.typ = typStar := by
+  unfold cntTy at *
+  have dis : ∀ T T' : (Fin 4 → ℤ) × (Fin 4 → ℤ), T ≠ T' → ∀ x : Tile × ℕ,
+      decide (x.1.typ = T) = true → decide (x.1.typ = T') = false := by
+    intro T T' h x hx; simp only [decide_eq_true_eq] at hx; simp [hx, h]
+  obtain ⟨n12, n13, n23, ns1, ns2, ns3⟩ := typ_ne
+  obtain ⟨G1, r1, hp1, hl1, hk1, hc1⟩ :=
+    lz_extract gads (fun g => decide (g.1.typ = typAB1)) _ le_rfl
+  obtain ⟨G2, r2, hp2, hl2, hk2, hc2⟩ :=
+    lz_extract r1 (fun g => decide (g.1.typ = typAB2))
+      (gads.countP (fun g => decide (g.1.typ = typAB2))) (by rw [hc1 _ (dis _ _ n12)])
+  obtain ⟨G3, Gn, hp3, hl3, hk3, hc3⟩ :=
+    lz_extract r2 (fun g => decide (g.1.typ = typAB3))
+      (gads.countP (fun g => decide (g.1.typ = typAB3)))
+      (by rw [hc2 _ (dis _ _ n23), hc1 _ (dis _ _ n13)])
+  have e1 : G1.countP (fun g => decide (g.1.typ = typAB1)) = G1.length :=
+    List.countP_eq_length.2 hk1
+  have e2 : G2.countP (fun g => decide (g.1.typ = typAB2)) = G2.length :=
+    List.countP_eq_length.2 hk2
+  have e3 : G3.countP (fun g => decide (g.1.typ = typAB3)) = G3.length :=
+    List.countP_eq_length.2 hk3
+  have z1 : r1.countP (fun g => decide (g.1.typ = typAB1)) = 0 :=
+    countP_zero_of_perm _ hp1 (by omega)
+  have z1' : Gn.countP (fun g => decide (g.1.typ = typAB1)) = 0 := by
+    have := hp2.countP_eq (fun g => decide (g.1.typ = typAB1))
+    have h3 := hp3.countP_eq (fun g => decide (g.1.typ = typAB1))
+    simp only [List.countP_append] at this h3; omega
+  have z2 : Gn.countP (fun g => decide (g.1.typ = typAB2)) = 0 := by
+    have := hc1 _ (dis _ _ n12)
+    have h2 := hp2.countP_eq (fun g => decide (g.1.typ = typAB2))
+    have h3 := hp3.countP_eq (fun g => decide (g.1.typ = typAB2))
+    simp only [List.countP_append] at h2 h3; omega
+  have z3 : Gn.countP (fun g => decide (g.1.typ = typAB3)) = 0 := by
+    have := hc2 _ (dis _ _ n23); have := hc1 _ (dis _ _ n13)
+    have h3 := hp3.countP_eq (fun g => decide (g.1.typ = typAB3))
+    simp only [List.countP_append] at h3; omega
+  have zs : Gn.countP (fun g => decide (g.1.typ = typStar)) =
+      gads.countP (fun g => decide (g.1.typ = typStar)) := by
+    rw [hc3 _ (dis _ _ (Ne.symm ns3)), hc2 _ (dis _ _ (Ne.symm ns2)),
+      hc1 _ (dis _ _ (Ne.symm ns1))]
+  -- membership
+  have mG1 : ∀ g ∈ G1, g ∈ gads := fun g h => hp1.symm.subset (List.mem_append_left _ h)
+  have mr1 : ∀ g ∈ r1, g ∈ gads := fun g h => hp1.symm.subset (List.mem_append_right _ h)
+  have mG2 : ∀ g ∈ G2, g ∈ gads := fun g h => mr1 g (hp2.symm.subset (List.mem_append_left _ h))
+  have mr2 : ∀ g ∈ r2, g ∈ gads := fun g h => mr1 g (hp2.symm.subset (List.mem_append_right _ h))
+  have mG3 : ∀ g ∈ G3, g ∈ gads := fun g h => mr2 g (hp3.symm.subset (List.mem_append_left _ h))
+  have mGn : ∀ g ∈ Gn, g ∈ gads := fun g h => mr2 g (hp3.symm.subset (List.mem_append_right _ h))
+  have nGn : ∀ g ∈ Gn, g.1.typ ≠ typAB1 ∧ g.1.typ ≠ typAB2 ∧ g.1.typ ≠ typAB3 := by
+    intro g h
+    refine ⟨fun h' => ?_, fun h' => ?_, fun h' => ?_⟩
+    · exact absurd z1' (List.countP_pos_iff.2 ⟨g, h, by simp [h']⟩).ne'
+    · exact absurd z2 (List.countP_pos_iff.2 ⟨g, h, by simp [h']⟩).ne'
+    · exact absurd z3 (List.countP_pos_iff.2 ⟨g, h, by simp [h']⟩).ne'
+  -- key pairs of the non-AB gadgets
+  obtain ⟨GP, Gl, hGperm, hGkey, hGnd⟩ := exists_key_pairs (fun g : Tile × ℕ => g.1.typ) Gn
+  change Gn.Perm (flatP GP ++ Gl) at hGperm
+  obtain ⟨hGPmem, hGLmem⟩ := mem_of_perm_flat hGperm
+  have cS := lz_keypair_count (fun g : Tile × ℕ => g.1.typ) Gn GP Gl hGperm hGkey hGnd typStar
+  obtain ⟨SP, GP1, hGP1, hSPlen, hSP, -⟩ :=
+    lz_extract GP (fun p => decide (p.1.1.typ = typStar)) 1 (by omega)
+  obtain ⟨sp, rfl⟩ := List.length_eq_one_iff.1 hSPlen
+  have hsp : sp.1.1.typ = typStar := by simpa using hSP sp (by simp)
+  have sSP : sp ∈ GP := hGP1.symm.subset (by simp)
+  have sGP1 : ∀ p ∈ GP1, p ∈ GP := fun p h => hGP1.symm.subset (List.mem_append_right _ h)
+  refine ⟨G1, G2, G3, Gl, GP1, sp.1, sp.2, ?_, ?_, hl1, hl2, hl3, ?_, ?_, ?_, ?_, hGnd, ?_,
+    (hg _ (mGn _ (hGPmem sp sSP).1)).1, (hg _ (mGn _ (hGPmem sp sSP).2)).1, hsp,
+    (hGkey sp sSP) ▸ hsp⟩
+  · have a1 := gmS_perm hp1; have a2 := gmS_perm hp2; have a3 := gmS_perm hp3
+    have a4 := gmS_perm hGperm; have a5 := gmS_perm (flatP_perm hGP1)
+    simp only [gmS_append, flatP_append, flatP_single] at a1 a2 a3 a4 a5
+    rw [a1, a2, a3, a4, a5]
+    abel
+  · have a1 := hp1.length_eq; have a2 := hp2.length_eq; have a3 := hp3.length_eq
+    have a4 := hGperm.length_eq; have a5 := hGP1.length_eq
+    simp only [List.length_append, flatP_len, List.length_cons, List.length_nil] at a1 a2 a3 a4 a5
+    omega
+  · intro g h; exact ⟨(hg g (mG1 g h)).1, by simpa using hk1 g h⟩
+  · intro g h; exact ⟨(hg g (mG2 g h)).1, by simpa using hk2 g h⟩
+  · intro g h; exact ⟨(hg g (mG3 g h)).1, by simpa using hk3 g h⟩
+  · intro p h
+    have m := hGPmem p (sGP1 p h)
+    exact ⟨(hg _ (mGn _ m.1)).1, (hg _ (mGn _ m.2)).1, hGkey p (sGP1 p h)⟩
+  · intro g h
+    have m := hGLmem g h
+    exact ⟨(hg g (mGn g m)).1, (hg g (mGn g m)).2, nGn g m⟩
+
 /-! ## Lemma Z of M3 -/
 
 theorem lemmaZ_m3 (hTS : TargetSpec) : ZSpec := by
