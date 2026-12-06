@@ -103,3 +103,25 @@ goals must use correctly rounded constants.
   if X has no odd-weight gadget, and uses that gadget for the parity flip; the document (and Lean
   `parity_fix`) always extracts a star pair. Fine, but the e2e test therefore exercises a slightly
   different X rule.
+
+### R10 (REPAIR, statement) Node K's window hypothesis is false as written (coordinator input (1), CONFIRMED)
+§2.5 asks for "every window [t, t + L) holds at most ⌊(d·L + e)/210⌋ admissible values". Checked
+independently (auditor's own scan over all t < 210, L < 630): for g = 6..10 this fails for every
+choice of start. The smallest constant that works is
+* windows starting at m = g + 1 only: E = e + 210 − d = 682, 1254, 876, 594, 204 (g = 6..10), 0 for g ≤ 5;
+* windows starting anywhere: E = 1191, 3273, 2309, 1647, 555 (much worse).
+With windows anchored at g + 1 and constant E = e + 210 − d the hypothesis is equivalent to the
+per-element statement of Lemma 9(a) (d(a_i − g − 1) ≥ 210(i − 1) − e), which is correct; the
+values |R_g|, d_g, e_g, β_g of the table are reproduced by `indep.py table`.
+*Repair:* state node K with the per-element lag (or anchored windows with E), as TwinlessLag.lean does.
+
+### R5 addendum (coordinator input (2), CONFIRMED)
+At A₀ (span 13536) exact greedy vs lag-quadratic K_g: g = 6: 145 vs 148, 7: 73 vs 79, 8: 57 vs 62,
+9: 32 vs 35 (g ≤ 5 and 10 equal: 161, 159, 157, 155, 153, 19). Lag bound alone: (T) fails on
+[16000, 16569], i.e. A₀ = 16570, n₀ = 8690 (auditor's own scan and n₀ count). The §2.5 sentence
+"with the lag bound (c): A ≥ 16122" is wrong; A₀ = 16122 needs the exact greedy bound on
+[16122, 16817] (node G-T must use it; TwinlessLag.lean's `exact_twinless_bound` /
+`twinless_D_exact` cover the missing rank lemma of R5).
+Coordinator input (3) CONFIRMED: for g ≤ 5, d = 210 and e = 0, so "q_i ≥ g + i" is exactly the
+lag bound; it improves on Twinless.lean as is (q_i ≥ g + 1 for i ≤ 210), not on the lag bound.
+Lemma 8 (node C) is correct as stated (a shape of odd total multiplicity is odd in some part).
