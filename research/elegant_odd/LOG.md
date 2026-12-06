@@ -85,6 +85,10 @@ z-quads at z = 3x − y − 1 (step 32, middle gap) the defect is ±1 — not ad
 **PAPER (counting, not in Lean):** T = #odd columns with L ≥ 5 ≤ N/48 + (log₂N)/2;
 J = ⌈T₅/2⌉ + ⌈T₇/2⌉ ≤ T/2 + 1, so 64J + 64 < N holds for N ≥ 1024. TESTED from N = 320.
 
-**Next steps:** (1) re-check OddRun.lean; (2) Lean the counting bound T ≤ N/48 + log (or let E1
+**Update:** the re-check finished with no errors; `oddRun_explicit_all`, `mem_oddRun`,
+`oddRun_nodup`, `oddRun_pool`: axioms [propext, Classical.choice, Quot.sound]; `A5_defect`,
+`B5_defect`: [propext, Quot.sound]. OddRun.lean is fully LEAN (no sorry).
+
+**Next steps:** (1) done; (2) Lean the counting bound T ≤ N/48 + log (or let E1
 supply it); (3) hand the half-step boundary (lone A5/A7: B-group dropped, its elements return to
 the even pool; lone 16m−2 to column 1) to E1's global bookkeeping; (4) update `odd_run.py` to D7-first.
