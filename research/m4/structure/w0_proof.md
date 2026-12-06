@@ -265,3 +265,13 @@ as B + C ≥ |X| + 2·NP + 10 with the trivial twinless bound. It works on every
 block counts lose 15–20%. H1's estimate: nothing provable below ≈ 2700–3500, i.e. no better than quads
 (≈ 3400). **Decision (coordinator, 2026-12-06): phase 1 (n ≈ 3198–3400) is W1's realistic provable
 target. Phase 2 (n ≈ 1000) is dropped unless a genuinely new idea appears.**
+
+## 11. Dead end: Fill below A without touching the gap-pairing facts
+
+The idea was to cut 51 blocks out of E ∩ (A/2, A] before `gp_aux`, choosing blocks with no cell
+coprime to 210 so that GSet's gap clause (only kh may be rough inside a gap) survives. Cells x with
+smooth part in {2, 3, 4, 5} lie in E (class runs). But runs of 4 consecutive such x have density
+96/12600, and the largest gap between run starts is 413 (CHECKED). That gives about 23 runs in
+(A/2, A] at A = 6180, short of 51. Fill at room 210 (n = 3198) therefore has to count the natural
+blocks in the `gp_aux` output (a `GPInv` hull argument), or extend GSet to allow holes. That is
+harder; it is deferred. Fill with room 412 is PROVEN (`xSpecW_ofF`).
