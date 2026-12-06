@@ -205,15 +205,15 @@ theorem fiber_nonbase_card (A : ℕ) (s : V4) :
     rw [← card_fiber_sv]
     apply Finset.card_le_card_of_injOn cellMax
     · intro x hx
-      simp only [Finset.coe_filter, Finset.mem_Icc, Set.mem_setOf_eq] at hx
+      simp only [Finset.coe_filter, Finset.mem_Icc, Set.mem_ofPred_eq] at hx
       obtain ⟨⟨h1, -⟩, hs, hA⟩ := hx
       have hx0 : 0 < x := by omega
-      simp only [Finset.coe_filter, Finset.mem_Icc, Set.mem_setOf_eq]
+      simp only [Finset.coe_filter, Finset.mem_Icc, Set.mem_ofPred_eq]
       refine ⟨⟨cellMax_pos hx0, by omega⟩, ?_⟩
       rw [← hs]
       exact (sv_rough_of_eq (rough_coprime hx0) rfl).1
     · intro x hx y hy hxy
-      simp only [Finset.coe_filter, Finset.mem_Icc, Set.mem_setOf_eq] at hx hy
+      simp only [Finset.coe_filter, Finset.mem_Icc, Set.mem_ofPred_eq] at hx hy
       have hx0 : 0 < x := by omega
       have hy0 : 0 < y := by omega
       simp only [cellMax, hx.2.1, hy.2.1] at hxy
