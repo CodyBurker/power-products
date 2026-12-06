@@ -26,9 +26,8 @@ theorem window_count_le (P : ℕ → Prop) [DecidablePred P] (d : ℕ)
   | j + 1, t => by
     have hsplit : Finset.Ico t (t + 210 * (j + 1)) =
         Finset.Ico t (t + 210 * j) ∪ Finset.Ico (t + 210 * j) (t + 210 * j + 210) := by
-      rw [Finset.Ico_union_Ico_eq_Ico (by omega) (by omega)]
-      congr 1
-      ring
+      rw [show t + 210 * (j + 1) = t + 210 * j + 210 by ring]
+      exact (Finset.Ico_union_Ico_eq_Ico (by omega) (by omega)).symm
     rw [hsplit, Finset.filter_union]
     calc _ ≤ ((Finset.Ico t (t + 210 * j)).filter P).card +
           ((Finset.Ico (t + 210 * j) (t + 210 * j + 210)).filter P).card :=
@@ -37,19 +36,19 @@ theorem window_count_le (P : ℕ → Prop) [DecidablePred P] (d : ℕ)
       _ = d * (j + 1) := by ring
 
 /-- **(1) Sum bound.** The `i`-th smallest element of `S` is at least `m + 210 * (i / d)`. -/
-theorem sum_range_le_sum_of_windows (P : ℕ → Prop) [DecidablePred P] (d m : ℕ) (hd : 0 < d)
+theorem sum_range_le_sum_of_windows (P : ℕ → Prop) [DecidablePred P] (d m : ℕ)
     (hw : ∀ t, ((Finset.Ico t (t + 210)).filter P).card ≤ d) (S : Finset ℕ)
     (hS : ∀ q ∈ S, P q ∧ m ≤ q) :
     ∑ i ∈ Finset.range S.card, (m + 210 * (i / d)) ≤ ∑ q ∈ S, q := by
   induction S using Finset.induction_on_max with
-  | h0 => simp
-  | step a s hlt ih =>
+  | empty => simp
+  | insert a s hlt ih =>
     have has : a ∉ s := fun h => lt_irrefl a (hlt a h)
     rw [Finset.card_insert_of_notMem has, Finset.sum_range_succ, Finset.sum_insert has]
     have h1 := ih (fun q hq => hS q (Finset.mem_insert_of_mem hq))
     have h2 : m + 210 * (s.card / d) ≤ a := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have hsub : insert a s ⊆ (Finset.Ico m (m + 210 * (s.card / d))).filter P := by
         intro x hx
         have hPx := hS x hx
@@ -94,7 +93,7 @@ theorem hull_packing_of_ne_nil (g lo hi : ℕ) (T : List (ℕ × ℕ)) (hT : T �
 /-! ## (3) Count bound -/
 
 /-- **(3) Count bound, sum form.** -/
-theorem twinless_sum_bound (P : ℕ → Prop) [DecidablePred P] (d g lo hi : ℕ) (hd : 0 < d)
+theorem twinless_sum_bound (P : ℕ → Prop) [DecidablePred P] (d g lo hi : ℕ)
     (hw : ∀ t, ((Finset.Ico t (t + 210)).filter P).card ≤ d) (T : List (ℕ × ℕ))
     (hlo : lo ≤ hi + 1)
     (hp : T.Pairwise (fun s t => s.1 + s.2 + g < t.1))
@@ -106,8 +105,8 @@ theorem twinless_sum_bound (P : ℕ → Prop) [DecidablePred P] (d g lo hi : ℕ
   have hcard : S.card = T.length := by
     rw [hSdef, List.toFinset_card_of_nodup hnd, List.length_map]
   have hsumS : ∑ q ∈ S, q = (T.map Prod.snd).sum := by
-    rw [hSdef, List.sum_toFinset _ hnd]
-  have h1 := sum_range_le_sum_of_windows P d (g + 1) hd hw S (by
+    rw [hSdef, List.sum_toFinset _ hnd, List.map_id']
+  have h1 := sum_range_le_sum_of_windows P d (g + 1) hw S (by
     intro q hqS
     rw [hSdef, List.mem_toFinset, List.mem_map] at hqS
     obtain ⟨s, hs, rfl⟩ := hqS
@@ -120,9 +119,10 @@ theorem twinless_sum_bound (P : ℕ → Prop) [DecidablePred P] (d g lo hi : ℕ
     | cons s T ih => simp only [List.map_cons, List.sum_cons, List.length_cons, ih]; ring
   have hsplit : ∑ i ∈ Finset.range T.length, (2 * g + 2 + 210 * (i / d)) =
       T.length * (g + 1) + ∑ i ∈ Finset.range T.length, (g + 1 + 210 * (i / d)) := by
-    rw [← Finset.sum_const_nat (m := g + 1) (fun _ _ => rfl), Finset.card_range,
-      ← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl (fun _ _ => by ring)
+    have he : ∀ i, 2 * g + 2 + 210 * (i / d) = (g + 1) + (g + 1 + 210 * (i / d)) :=
+      fun i => by ring
+    rw [Finset.sum_congr rfl (fun i _ => he i), Finset.sum_add_distrib, Finset.sum_const,
+      Finset.card_range, smul_eq_mul]
   omega
 
 /-- `∑_{i < d (n+1)} 210 ⌊i/d⌋ = 105 d (n+1) n`. -/
@@ -153,7 +153,7 @@ theorem twinless_count_bound (P : ℕ → Prop) [DecidablePred P] (d g lo hi : �
     (hnd : (T.map Prod.snd).Nodup) (hq : ∀ s ∈ T, P s.2 ∧ g + 1 ≤ s.2)
     (j : ℕ) (hj : d * (j + 1) ≤ T.length) :
     lo + 105 * d * (j + 1) * j ≤ hi + 1 := by
-  have h := twinless_sum_bound P d g lo hi hd hw T hlo hp hin hnd hq
+  have h := twinless_sum_bound P d g lo hi hw T hlo hp hin hnd hq
   have h2 : ∑ i ∈ Finset.range (d * (j + 1)), 210 * (i / d) ≤
       ∑ i ∈ Finset.range T.length, (2 * g + 2 + 210 * (i / d)) :=
     (Finset.sum_le_sum_of_subset (Finset.range_subset_range.2 hj)).trans
@@ -199,8 +199,8 @@ theorem complete_append_of_suffix {B : List ℕ} (hB : Complete B) :
       Complete (D ++ B)
   | [], _ => by simpa using hB
   | c :: D, h => by
-    refine ⟨?_, complete_append_of_suffix hB
-      (fun c' r hs => h c' r (hs.trans (List.suffix_cons c D)))⟩
+    refine (show Complete (c :: (D ++ B)) from ⟨?_, complete_append_of_suffix hB
+      (fun c' r hs => h c' r (hs.trans (List.suffix_cons c D)))⟩)
     rw [List.sum_append]
     exact h c D (List.suffix_refl _)
 
