@@ -210,10 +210,20 @@ other gap-1 pairs re-matched consecutively; blk0 + 50 Fill from the resulting bl
 * With actual counts the binding item in [3198, 3900) is (Tg) with M3's table; with the greedy
   X lemma nothing binds. So the *provable* phase-1 floor is set by the worst-case bounds
   (T)_quad (n ≈ 3350) and (Tg) (n ≈ 3900, or ≈ 1900 greedy), plus room n ≥ 3198.
-* Sweep of every n in [3198, 4600]: `data/w1_check_3198_4600.log` (running).
+* **Sweep, every n in [3198, 4600] (1403 values): all pass** (`data/w1_check_3198_4600.log`):
+  min (T) margin 322 plain / 368 with quads; tw ≤ 113, after quads ≤ 59; blocks ≥ 217;
+  ΣQ − NEED ≥ 63; (Tg) with M3's table holds for every n ≥ 3830 (fails at some n < 3830), with
+  the greedy-X bound 44 everywhere (margin ≥ 32).
+* Consequence: **phase-1 provable target n₁ = 3830 with M3's ZSpec unchanged** if the worst-case
+  (T) bound (quads) holds there (estimate: from n ≈ 3350) and the reshape lemmas are proven with
+  the actual data's slack; **n₁ = 3198 (room-bound) with the greedy X lemma**.
+* Note for the twin-count proof: the re-matched gap-1 pairs are joined *consecutively in sorted
+  order*, so their squares have disjoint hulls and the K_1 / Sidon bound applies to them
+  unchanged (ladder rungs are not in Rest).
 
 ## 6. Log
 * 2026-12-06: plan written; ZSpec reuse identified; interfaces I1–I4 defined.
 * 2026-12-06: zero-sum quads evaluated (§5a): phase 1 reachable without H1, n₁ ≈ 3400–3900.
 * 2026-12-06: `lean/W1Interfaces.lean`: ZSpecW, LayoutW (I4), XSpecW, NumW; `w1_of_specs` and `zSpecW_m3` compile (propext, Classical.choice, Quot.sound).
 * 2026-12-06: `xSpecW_of`, `w1_of_parts` proven; W1 reduced to LayoutW, ReshapeSpec, NumW, ZSpecW.
+* 2026-12-06: w1_check sweep [3198, 4600] all pass; phase-1 target n₁ = 3830 (M3 Z) / 3198 (greedy X).

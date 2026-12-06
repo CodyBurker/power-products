@@ -7,7 +7,10 @@ _Updated 2026-12-06._
   squares + exact twins on non-AB pairs + natural absorber, no designed region). Verified with
   scripts/verify.py for every n in [610, 4834+] (no failure ≥ 610 so far) (`data/w0_100_10000.log`; END is the last line of
   the log; sweep to 10000 was running when this was written). M3's prototype floor was 5970.
-- **Best mathematically justified threshold: unchanged (M3, 8462).** No new provable threshold.
+- **Best mathematically justified threshold: unchanged (M3, 8462).** W1 skeleton in Lean
+  (`lean/W1Interfaces.lean`: `w1_of_parts`, `xSpecW_of` PROVEN); open nodes LayoutW, ReshapeSpec,
+  NumW, ZSpecW(quads). W1 hypotheses checked on real data for every n in [3198, 4600]
+  (`w1_check.py`): phase-1 target n₁ = 3830 (3198 with greedy X).
 
 ## Binding constraints
 - Provable: (T) twin supply with the worst-case twinless bound (≈ 8.7√A against the true
