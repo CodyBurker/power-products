@@ -21,21 +21,24 @@ Branch `m4/lean`. To build one module: `research/m4/lean/mk.sh <Name>` (compiles
 - `M4/Main.lean`: **`power_products_ge_6698 (n) (hn : 6698 ≤ n) : Nonempty (Solution n)`**.
   Axioms: propext, Classical.choice, Quot.sound.
 
-## Open / in progress
+- `M4/TwinW1.lean` (for W1): `TwinCountQ A₀ TB` is W1's `TwinCount` with the extra premise
+  `twinlessNB Rest + 91 ≤ |Rest|` (≥ 45 twin pairs), and **`twinCountQ : TwinCountQ 0 TBq`**.
+  - `TBq A = 18 + Σ_g sidK g (spanG A g)`, with spanG A 1 = 2A − ⌈A/6⌉ (R1 hulls up to B) and
+    tspan A otherwise.
+  - Values: `TBq_10010 : TBq 10010 = 482`; 565 at 16121, 654 at 25000.
+  - Also `twinless_W1`: `twinlessNB Rest ≤ 18 + Σ|S_g|`, with the hull fits exported, for W1's
+    proof of the premise.
 
-1. TwinCountQ for W1 at A₀ = 10010 (coordinator's priority 2). W1's `TwinCount A₀ tw TB`
-   cannot hold for `tw = twQ` as stated: `twQ` uses quads only when `Rest` has ≥ 45 twin pairs
-   (`twinlessNB Rest + 91 ≤ |Rest|`). This is unavoidable in Z: if the quads outnumber the
-   gadget pair-pairs, up to 45 leftover non-AB key pairs need twin pairs. TwinCount's hypotheses
-   give no lower bound on `|Rest|`. Plan: prove, under TwinCount's hypotheses,
-   (a) `twinlessNB Rest ≤ TB0 A`, where TB0 = 20 + Σ_g K_g(tspan A); and
-   (b) `twinlessNB Rest + 91 ≤ |Rest| → twQ Rest ≤ TB A`, where
-       TB A = 20 + Σ_g sid(g, tspan A) (470 at A = 10010, 549 at 16000).
-   W1's composition must then supply the premise from the gadget count:
-   |Rest| = #gads − 1 − |Lad| − |Fill|. At 10010: ΣK = 864, gcF = 1305, margin 217 with |Fill| = 50.
-   Script: `tb_check.py`. For R1 (re-cut gap-1 squares): the g = 1 family. Ordered disjoint
-   hulls are given; the hull fit in [⌈A/6⌉, Atop] and admissibility must come from L-cells
-   (GSet). Allow ≤ 2 irregular R1 squares (kh/Atop crossings) in the constant 20.
+## Open
+
+1. W1 must discharge the premise `twinlessNB Rest + 91 ≤ |Rest|` in its composition. Use
+   `|Rest| = #gads − 1 − |Lad| − |Fill|` and `twinless_W1` + K-certificates (kChk, TwinGrid);
+   this needs `|Fill|` ≈ 50. Margin about 200 at A = 10010 with intervals [10010, 12809] and
+   [12810, 16121]; `tb_check.py` gives the numbers for the old one-family span. The certificate
+   for the g = 1 family must use span 2A − ⌈A/6⌉ (larger K_1), so recheck.
+   Not done here.
+2. `twQ` without the premise cannot satisfy W1's `TwinCount` as stated (see LemmaZ4 doc): W1's
+   interface should take `TwinCountQ` (or carry the premise).
 
 ## Deviations from the report
 
