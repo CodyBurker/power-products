@@ -1,4 +1,5 @@
 import W1Interfaces
+import ERun
 
 /-!
 # W1 with a bounded ladder range (`A ≤ A₁`) and room 457
@@ -13,10 +14,14 @@ namespace W1
 
 open M3I
 
+/-- (Erun) on the exponent list: a 3-run in every 127-window of `(A/2, A]`. -/
+def ERuns (A : ℕ) (E : List ℕ) : Prop :=
+  ∀ z, A < 2 * z → z + 126 ≤ A → ∃ x, z ≤ x ∧ x + 2 ≤ z + 126 ∧ x ∈ E ∧ x + 1 ∈ E ∧ x + 2 ∈ E
+
 def XSpecWU (A₀ A₁ R : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) : Prop :=
   ∀ (A hi Atop kh : ℕ) (Del E : List ℕ),
     A₀ ≤ A → A ≤ A₁ → A + R ≤ hi → hi ≤ 2 * A + 26 → E.Nodup → E.length % 4 = 0 →
-    (E.countP (fun x => x % 2 = 1)) % 2 = 0 → EFacts A hi Del E Atop kh →
+    (E.countP (fun x => x % 2 = 1)) % 2 = 0 → EFacts A hi Del E Atop kh → ERuns A E →
     hi ≤ 2 * E.length + 26 →
     ∃ (blk0 : Quad) (Lad Fill Rest : List Quad),
       ((blk0 :: (Lad ++ Fill ++ Rest)).flatMap sqList).Perm E ∧
@@ -32,7 +37,8 @@ def XSpecWU (A₀ A₁ R : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) :
 def LadSpecU (A₀ A₁ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) : Prop :=
   ∀ (E L : List ℕ) (A hi Atop kh B : ℕ) (SQ : List Quad) (LP : List (ℕ × ℕ)) (SQW : List Quad),
     A₀ ≤ A → A ≤ A₁ → A + 457 ≤ hi → hi ≤ 2 * A + 26 → B + 312 = hi → A ≤ Atop → Atop ≤ A + 100 →
-    (∀ x ∈ E, 0 < x ∧ A ≤ 6 * x ∧ x ≤ hi) →
+    (∀ x ∈ E, 0 < x ∧ A ≤ 6 * x ∧ x ≤ hi) → ERuns A E →
+    (∀ x, A < x → x ≤ hi → x ≠ Atop → x ∈ E) →
     XP.GSet E L A hi Atop kh B SQ LP → LP.length ≤ 10 →
     (SQW.flatMap sqList).Perm (LP.flatMap pcells ++ List.range' (B + 205) 108) →
     (∀ q ∈ SQW, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20) →
@@ -53,7 +59,8 @@ def LadSpecU (A₀ A₁ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) : 
 def LadPickU (A₀ A₁ : ℕ) (LB : ℕ → ℕ) : Prop :=
   ∀ (E L : List ℕ) (A hi Atop kh B : ℕ) (SQ : List Quad) (LP : List (ℕ × ℕ)),
     A₀ ≤ A → A ≤ A₁ → A + 457 ≤ hi → hi ≤ 2 * A + 26 → B + 312 = hi → A ≤ Atop → Atop ≤ A + 100 →
-    (∀ x ∈ E, 0 < x ∧ A ≤ 6 * x ∧ x ≤ hi) →
+    (∀ x ∈ E, 0 < x ∧ A ≤ 6 * x ∧ x ≤ hi) → ERuns A E →
+    (∀ x, A < x → x ≤ hi → x ≠ Atop → x ∈ E) →
     XP.GSet E L A hi Atop kh B SQ LP →
     ∃ (Lad R1 : List Quad),
       ((Lad ++ R1).flatMap sqList).Perm ((SQ.filter (fun q => sqP q = 1)).flatMap sqList) ∧
@@ -65,7 +72,7 @@ def LadPickU (A₀ A₁ : ℕ) (LB : ℕ → ℕ) : Prop :=
 
 theorem xSpecW_ofFU (A₀ A₁ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) (hW : WindowSpec)
     (hR : LadSpecU A₀ A₁ tw TB LB) : XSpecWU A₀ A₁ 457 tw TB LB := by
-  intro A hi Atop kh Del E hA hA₁ hroom hhi2 hEnd hE4 hEodd hEF hhiE
+  intro A hi Atop kh Del E hA hA₁ hroom hhi2 hEnd hE4 hEodd hEF hRun hhiE
   obtain ⟨-, hAAt, hAt100, -, hEmem, hEtop, -, -, hEgap⟩ := hEF
   set B := hi - 312 with hBdef
   have hEtop' : ∀ x, Atop < x → x ≤ hi → x ∈ E := fun x h1 h2 => hEtop x (by omega) h2 (by omega)
@@ -135,7 +142,7 @@ theorem xSpecW_ofFU (A₀ A₁ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → 
   have hcellE : ∀ c ∈ (SQ ++ SQW).flatMap sqList, c ∈ E := fun c hc =>
     hperm0.subset (List.mem_append_left _ hc)
   obtain ⟨Lad, Rest, hp, hsq, hLad, hLl, hLB, hC, hS, hRest, hR1, htw⟩ :=
-    hR E L A hi Atop kh B SQ LP SQW hA hA₁ hroom hhi2 (by omega) hAAt hAt100 hEmem G hLP10 hWperm
+    hR E L A hi Atop kh B SQ LP SQW hA hA₁ hroom hhi2 (by omega) hAAt hAt100 hEmem hRun hEtop G hLP10 hWperm
       hWsq hWbig hWcard hcellE hhiE (by
         have := hperm0.length_eq
         rw [List.length_append, length_flat_sq, List.length_range'] at this
@@ -162,10 +169,10 @@ theorem xSpecW_ofFU (A₀ A₁ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → 
 
 theorem ladSpec_ofU (A₀ A₁ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) (hP : LadPickU A₀ A₁ LB)
     (hT : TwinCount A₀ tw TB LB) : LadSpecU A₀ A₁ tw TB LB := by
-  intro E L A hi Atop kh B SQ LP SQW hA hA₁ hroom hhi2 hB hAAt hAt100 hEmem G hLP10 hWperm hWsq hWbig
+  intro E L A hi Atop kh B SQ LP SQW hA hA₁ hroom hhi2 hB hAAt hAt100 hEmem hRun hEtop G hLP10 hWperm hWsq hWbig
     hWcard hcellE hhiE hlenE
   obtain ⟨Lad, R1, hp1, hsq1, hord, hLl, hLB, hC, hS, hNEED⟩ :=
-    hP E L A hi Atop kh B SQ LP hA hA₁ hroom hhi2 hB hAAt hAt100 hEmem G
+    hP E L A hi Atop kh B SQ LP hA hA₁ hroom hhi2 hB hAAt hAt100 hEmem hRun hEtop G
   have hpart := (List.filter_append_perm (fun q => decide (sqP q = 1)) SQ).flatMap_right sqList
   have hpermF : ((Lad ++ (SQ.filter (fun q => !decide (sqP q = 1)) ++ SQW ++ R1)).flatMap
       sqList).Perm ((SQ ++ SQW).flatMap sqList) := by
@@ -230,12 +237,13 @@ theorem ladSpec_ofU (A₀ A₁ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → 
     simpa using hWbig
 
 theorem w1_of_specsUU (n₁ n₂ A₀ A₁ R c₁ c₂ c₃ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ)
+    (hA₀ : 1280 ≤ A₀)
     (hL : LayoutW n₁ A₀ R) (hX : XSpecWU A₀ A₁ R tw TB LB) (hN : NumWU A₀ A₁ c₁ c₂ c₃ TB LB)
     (hAn : ∀ n r A, n < n₂ → r = n % 4 →
       (coreL r).length + (coreR r).length + 4 * gcount r A = n → A ≤ A₁)
     (hZ : ZSpecW tw c₁ c₂ c₃) : ∀ n, n₁ ≤ n → n < n₂ → Nonempty (Solution n) := by
   intro n hn hn2
-  obtain ⟨r, A, gads, Del, Add, Atop, kh, hA, hroom, -, hE, hB⟩ := hL n hn
+  obtain ⟨r, A, gads, Del, Add, Atop, kh, hA, hroom, hsw, hE, hB⟩ := hL n hn
   unfold LayoutBody at hB
   dsimp only at hB
   obtain ⟨hr, hcore, hperm, hgads, hn4, hElen, -, -, -, -, -, -, -, hodd, hgc, hcnt, -, -, hN2, -⟩ := hB
@@ -251,7 +259,8 @@ theorem w1_of_specsUU (n₁ n₂ A₀ A₁ R c₁ c₂ c₃ : ℕ) (tw : List Qu
   obtain ⟨blk0, Lad, Fill, Rest, hQperm, hsq, hb0, hLad, hFill, hFl, hLl, hLB, hC, hS, hRest,
       hR1, htw⟩ :=
     hX A (2 * n - coreJ r) Atop kh Del (expList A (2 * n) (coreJ r) Del Add) hA (hAn n r A hn2 hr (by rw [← hgc]; exact hn4)) hroom
-      (by omega) hEnd (by rw [hEdef, hElen]; omega) (by rw [hEdef]; exact hodd) hE hhiE
+      (by omega) hEnd (by rw [hEdef, hElen]; omega) (by rw [hEdef]; exact hodd) hE
+      (fun z hz hzA => ER.run_in_window (ER.del_sparse hsw (by omega)) hz hzA) hhiE
   have c1 := gads_tile_count r A gads (fun τ => (hcnt τ).1) _ tile6.1 _ tile6.2
   have c2 := gads_tile_count r A gads (fun τ => (hcnt τ).1) _ tile10.1 _ tile10.2
   have c3 := gads_tile_count r A gads (fun τ => (hcnt τ).1) _ tile18.1 _ tile18.2
@@ -286,7 +295,7 @@ theorem w1_of_partsLUU (n₁ n₂ A₀ A₁ c₁ c₂ c₃ : ℕ) (tw : List Qua
     (hAn : ∀ n r A, n < n₂ → r = n % 4 →
       (coreL r).length + (coreR r).length + 4 * gcount r A = n → A ≤ A₁)
     (hZ : ZSpecW tw c₁ c₂ c₃) : ∀ n, n₁ ≤ n → n < n₂ → Nonempty (Solution n) :=
-  w1_of_specsUU n₁ n₂ A₀ A₁ 457 c₁ c₂ c₃ tw TB (fun _ => ℓ) hL
+  w1_of_specsUU n₁ n₂ A₀ A₁ 457 c₁ c₂ c₃ tw TB (fun _ => ℓ) (by omega) hL
     (xSpecW_ofFU A₀ A₁ tw TB _ windowSpec
       (ladSpec_ofU A₀ A₁ tw TB _ hP (twinCount_of_Q A₀ tw TB _ hA₀ (fun _ => hℓ) hT))) hN hAn hZ
 
