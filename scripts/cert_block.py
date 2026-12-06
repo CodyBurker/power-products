@@ -36,7 +36,8 @@ def construct_emit(n: int, out_dir: Path, timeout: float) -> bool:
     if stored.exists():
         d = json.load(gzip.open(stored))
         lhs = [tuple(p) for p in d["lhs"]]; rhs = [tuple(p) for p in d["rhs"]]
-        if d.get("n") == n and verify_solution(n, lhs, rhs, 0):
+        ok, reason = verify_solution(n, lhs, rhs, 0)
+        if d.get("n") == n and ok:
             out.write_text("import PowerProducts.CubeCert\n\nnamespace PowerProducts\n"
                            + stored_cert(n, lhs, rhs) + "\nend PowerProducts\n")
             return True
