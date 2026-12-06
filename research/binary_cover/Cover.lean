@@ -208,6 +208,228 @@ theorem O2_exactCover_proof :
 
 end PowerProducts.Cover
 
+
+/-! ## Part 3a: binary columns (generic) -/
+
+namespace PowerProducts.Cover
+
+/-- Unique binary decomposition: `k·2^i = k'·2^i'` with `k`, `k'` odd forces `k = k'`, `i = i'`. -/
+theorem odd_mul_two_pow_inj {k k' : ℕ} (hk : k % 2 = 1) (hk' : k' % 2 = 1) :
+    ∀ {i i' : ℕ}, k * 2 ^ i = k' * 2 ^ i' → k = k' ∧ i = i'
+  | 0, 0, h => by simpa using h
+  | 0, i' + 1, h => by simp only [pow_succ, pow_zero, mul_one, ← mul_assoc] at h; omega
+  | i + 1, 0, h => by simp only [pow_succ, pow_zero, mul_one, ← mul_assoc] at h; omega
+  | i + 1, i' + 1, h => by
+      simp only [pow_succ, ← mul_assoc] at h
+      have := odd_mul_two_pow_inj hk hk' (i := i) (i' := i') (by omega)
+      omega
+
+/-- Every positive number is `k·2^i` with `k` odd. -/
+theorem exists_odd_mul_two_pow : ∀ x : ℕ, 1 ≤ x → ∃ k i, k % 2 = 1 ∧ x = k * 2 ^ i := by
+  intro x
+  induction x using Nat.strong_induction_on with
+  | _ x ih =>
+    intro hx
+    rcases Nat.mod_two_eq_zero_or_one x with h | h
+    · obtain ⟨k, i, hk, hki⟩ := ih (x / 2) (by omega) (by omega)
+      exact ⟨k, i + 1, hk, by rw [pow_succ, ← mul_assoc]; omega⟩
+    · exact ⟨x, 0, h, by simp⟩
+
+/-- For `x = k·2^i ≤ N` with `k` odd: `4k ≤ N` is a linear condition on `x`. -/
+theorem four_mul_odd_le_iff {k i N x : ℕ} (hk : k % 2 = 1) (hx : x = k * 2 ^ i) (hN : x ≤ N) :
+    4 * k ≤ N ↔ (x % 2 = 1 → 4 * x ≤ N) ∧ (x % 4 = 2 → 2 * x ≤ N) := by
+  rcases i with _ | _ | i
+  · simp at hx; subst hx; omega
+  · simp at hx; omega
+  · have hpos : 1 ≤ 2 ^ i := Nat.one_le_two_pow
+    have hle : k ≤ k * 2 ^ i := Nat.le_mul_of_pos_right k hpos
+    have hx' : x = 4 * (k * 2 ^ i) := by rw [hx]; ring
+    generalize k * 2 ^ i = y at hx' hle
+    omega
+
+/-- The cells of the columns `k ∈ ks`: column `k` consists of `k, 2k, …, k·2^(L k − 1)`. -/
+def columnCells (ks : List ℕ) (L : ℕ → ℕ) : List ℕ :=
+  ks.flatMap (fun k => (List.range (L k)).map (fun i => k * 2 ^ i))
+
+theorem mem_columnCells {ks : List ℕ} {L : ℕ → ℕ} {x : ℕ} :
+    x ∈ columnCells ks L ↔ ∃ k ∈ ks, ∃ i < L k, x = k * 2 ^ i := by
+  simp only [columnCells, List.mem_flatMap, List.mem_map, List.mem_range]
+  constructor
+  · rintro ⟨k, hk, i, hi, rfl⟩; exact ⟨k, hk, i, hi, rfl⟩
+  · rintro ⟨k, hk, i, hi, rfl⟩; exact ⟨k, hk, i, hi, rfl⟩
+
+theorem nodup_columnCells {ks : List ℕ} {L : ℕ → ℕ} (hks : ks.Nodup)
+    (hodd : ∀ k ∈ ks, k % 2 = 1) : (columnCells ks L).Nodup := by
+  unfold columnCells
+  rw [List.nodup_flatMap]
+  constructor
+  · intro k hk
+    refine List.Nodup.map ?_ List.nodup_range
+    intro i i' h
+    exact (odd_mul_two_pow_inj (hodd k hk) (hodd k hk) h).2
+  · refine (List.Pairwise.and_mem.mp hks).imp ?_
+    rintro k k' ⟨hk, hk', hne⟩
+    simp only [Function.onFun, List.disjoint_left, List.mem_map, List.mem_range]
+    rintro x ⟨i, _, rfl⟩ ⟨i', _, h⟩
+    exact hne (odd_mul_two_pow_inj (hodd k hk) (hodd k' hk') h.symm).1
+
+theorem length_columnCells (ks : List ℕ) (L : ℕ → ℕ) :
+    (columnCells ks L).length = (ks.map L).sum := by
+  simp [columnCells, List.length_flatMap]
+
+/-- **Column piece.** The columns of the odd numbers `k ∈ ks` with `L k` cells each. -/
+def Piece.columns (ks : List ℕ) (L : ℕ → ℕ) (hks : ks.Nodup) (hodd : ∀ k ∈ ks, k % 2 = 1) :
+    Piece :=
+  ⟨columnCells ks L, fun x => ∃ k ∈ ks, ∃ i < L k, x = k * 2 ^ i, fun _ => mem_columnCells,
+    nodup_columnCells hks hodd⟩
+
+/-- **Single binary column** `k, 2k, …, k·2^(L−1)` (`k` odd). -/
+def Piece.column (k L : ℕ) (hk : k % 2 = 1) : Piece :=
+  (Piece.columns [k] (fun _ => L) (List.nodup_singleton k) (by simpa using hk)).congr
+    (fun x => ∃ i < L, x = k * 2 ^ i) (fun x => by simp [Piece.columns])
+
+end PowerProducts.Cover
+
+/-! ## Defs of `research/binary_final/Obligations.lean` (frozen interface, copied verbatim)
+
+When pasting this file after `Obligations.lean`, delete this section. -/
+
+namespace PowerProducts.BinaryObligations
+
+open PowerProducts
+
+/-- Odd part of a natural number (`oddPart 0 = 0`). -/
+def oddPart (x : ℕ) : ℕ :=
+  if h : x ≠ 0 ∧ x % 2 = 0 then oddPart (x / 2) else x
+decreasing_by omega
+
+/-- Base predicate for `n` with extra-base parameter `j` (used only when `n ≡ 1 mod 4`). -/
+def isBase (n j x : ℕ) : Bool :=
+  (decide (4 * oddPart x ≤ 2 * n) && !(n % 4 == 2 && x == 1)) || (n % 4 == 1 && x == 3 * j)
+
+/-- the exponents: `1..2n` minus the bases -/
+def expList (n j : ℕ) : List ℕ := (List.range' 1 (2 * n)).filter (fun x => !isBase n j x)
+
+/-- odd `k` with `3 ≤ k` and `4k ≤ 2n`, increasing -/
+def colKeys (n : ℕ) : List ℕ :=
+  (List.range (n / 2 + 1)).filter (fun k => k % 2 == 1 && 3 ≤ k && 4 * k ≤ 2 * n)
+
+/-- number of `i` with `k·2^i ≤ 2n` (for `k ≥ 1`) -/
+def colLen (n k : ℕ) : ℕ := Nat.log 2 (2 * n / k) + 1
+
+/-- **O1** (pure arithmetic). The cells `k·2^i` (`k ∈ colKeys n`, `i < colLen n k`) and the
+powers `2^i` (`i < colLen n 1`) enumerate exactly the `x ∈ [1, 2n]` with `4·oddPart x ≤ 2n`. -/
+def O1_baseEnum : Prop :=
+  ∀ n : ℕ, 2 ≤ n →
+    ((colKeys n).flatMap (fun k => (List.range (colLen n k)).map (fun i => k * 2 ^ i)) ++
+      (List.range (colLen n 1)).map (fun i => 2 ^ i)).Perm
+    ((List.range' 1 (2 * n)).filter (fun x => decide (4 * oddPart x ≤ 2 * n)))
+
+end PowerProducts.BinaryObligations
+
+/-! ## Part O1: the base enumeration -/
+
+namespace PowerProducts.Cover
+
+open PowerProducts.BinaryObligations
+
+theorem oddPart_of_odd {k : ℕ} (hk : k % 2 = 1) : oddPart k = k := by
+  rw [oddPart]
+  split_ifs with h
+  · omega
+  · rfl
+
+theorem oddPart_two_mul {x : ℕ} (hx : x ≠ 0) : oddPart (2 * x) = oddPart x := by
+  rw [oddPart]
+  split_ifs with h
+  · congr 1
+    omega
+  · omega
+
+/-- `oddPart (k·2^i) = k` for odd `k`. -/
+theorem oddPart_mul_two_pow {k : ℕ} (hk : k % 2 = 1) (i : ℕ) : oddPart (k * 2 ^ i) = k := by
+  induction i with
+  | zero => simpa using oddPart_of_odd hk
+  | succ i ih =>
+    have hpos : 1 ≤ 2 ^ i := Nat.one_le_two_pow
+    have hle : k ≤ k * 2 ^ i := Nat.le_mul_of_pos_right k hpos
+    rw [pow_succ, show k * (2 ^ i * 2) = 2 * (k * 2 ^ i) by ring, oddPart_two_mul (by omega), ih]
+
+/-- `x = oddPart x · 2^i` with `oddPart x` odd, for `x ≥ 1`. -/
+theorem oddPart_spec {x : ℕ} (hx : 1 ≤ x) : oddPart x % 2 = 1 ∧ ∃ i, x = oddPart x * 2 ^ i := by
+  obtain ⟨k, i, hk, rfl⟩ := exists_odd_mul_two_pow x hx
+  rw [oddPart_mul_two_pow hk]
+  exact ⟨hk, i, rfl⟩
+
+/-- **Linear form of the base condition** (valid for every `x ≤ N`, including `x = 0`). -/
+theorem four_oddPart_le_iff {N x : ℕ} (hN : x ≤ N) :
+    4 * oddPart x ≤ N ↔ (x % 2 = 1 → 4 * x ≤ N) ∧ (x % 4 = 2 → 2 * x ≤ N) := by
+  rcases Nat.eq_zero_or_pos x with h0 | hpos
+  · subst h0
+    have : oddPart 0 = 0 := by rw [oddPart]; simp
+    simp [this]
+  · obtain ⟨hodd, i, hi⟩ := oddPart_spec hpos
+    exact four_mul_odd_le_iff hodd hi hN
+
+theorem mem_colKeys {n k : ℕ} : k ∈ colKeys n ↔ k % 2 = 1 ∧ 3 ≤ k ∧ 4 * k ≤ 2 * n := by
+  simp only [colKeys, List.mem_filter, List.mem_range, Bool.and_eq_true, beq_iff_eq,
+    decide_eq_true_eq]
+  omega
+
+theorem nodup_colKeys (n : ℕ) : (colKeys n).Nodup := List.Nodup.filter _ List.nodup_range
+
+/-- `i < colLen n k ↔ k·2^i ≤ 2n` for `1 ≤ k ≤ 2n`. -/
+theorem lt_colLen {n k i : ℕ} (hk : 1 ≤ k) (hkn : k ≤ 2 * n) :
+    i < colLen n k ↔ k * 2 ^ i ≤ 2 * n := by
+  have hne : 2 * n / k ≠ 0 := by
+    have := (Nat.le_div_iff_mul_le hk).mpr (show 1 * k ≤ 2 * n by omega)
+    omega
+  unfold colLen
+  rw [Nat.lt_succ_iff, Nat.le_log_iff_pow_le (by norm_num) hne, Nat.le_div_iff_mul_le hk,
+    Nat.mul_comm]
+
+/-- The base enumeration is the column piece over `colKeys n ++ [1]`. -/
+theorem baseEnum_eq (n : ℕ) :
+    (colKeys n).flatMap (fun k => (List.range (colLen n k)).map (fun i => k * 2 ^ i)) ++
+      (List.range (colLen n 1)).map (fun i => 2 ^ i) =
+    columnCells (colKeys n ++ [1]) (colLen n) := by
+  simp [columnCells]
+
+/-- **Obligation O1** of `research/binary_final/Obligations.lean`. -/
+theorem O1_baseEnum_proof : O1_baseEnum := by
+  intro n hn
+  rw [baseEnum_eq]
+  have hks : (colKeys n ++ [1]).Nodup := by
+    refine List.Nodup.append (nodup_colKeys n) (List.nodup_singleton 1) ?_
+    intro k hk h1
+    rw [List.mem_singleton] at h1
+    rw [mem_colKeys] at hk
+    omega
+  have hodd : ∀ k ∈ colKeys n ++ [1], k % 2 = 1 := by
+    intro k hk
+    rw [List.mem_append, List.mem_singleton, mem_colKeys] at hk
+    omega
+  refine perm_of_nodup_mem (nodup_columnCells hks hodd) (List.Nodup.filter _ List.nodup_range') (fun x => ?_)
+  rw [mem_columnCells, List.mem_filter, List.mem_range'_1, decide_eq_true_eq]
+  constructor
+  · rintro ⟨k, hk, i, hi, rfl⟩
+    have hk1 := hodd k hk
+    rw [List.mem_append, List.mem_singleton, mem_colKeys] at hk
+    rw [lt_colLen (by omega) (by omega)] at hi
+    rw [oddPart_mul_two_pow hk1]
+    have hpos : 1 ≤ 2 ^ i := Nat.one_le_two_pow
+    have hle : k ≤ k * 2 ^ i := Nat.le_mul_of_pos_right k hpos
+    omega
+  · rintro ⟨⟨hx1, hx2⟩, hb⟩
+    obtain ⟨hodd', i, hi⟩ := oddPart_spec hx1
+    refine ⟨oddPart x, ?_, i, ?_, hi⟩
+    · rw [List.mem_append, List.mem_singleton, mem_colKeys]
+      omega
+    · rw [lt_colLen (by omega) (by omega), ← hi]
+      omega
+
+end PowerProducts.Cover
+
 section Axioms
 open PowerProducts.Cover
 #print axioms isPermOfRange_of_nodup_mem
@@ -218,4 +440,6 @@ open PowerProducts.Cover
 #print axioms isPermOfRange_of_pieces
 #print axioms valid_of_pieces
 #print axioms O2_exactCover_proof
+#print axioms O1_baseEnum_proof
+#print axioms four_oddPart_le_iff
 end Axioms

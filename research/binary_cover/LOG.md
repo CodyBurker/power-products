@@ -17,3 +17,14 @@ Check: `export PATH=$HOME/.elan/bin:$PATH; lake --dir /home/user/power-products 
   `valid_of_pieces`. Same axioms.
 - LEAN `O2_exactCover_proof`: obligation O2 of `research/binary_final/Obligations.lean`
   (commit c5e6c24), statement copied verbatim. Same axioms.
+
+## 2026-12-06 21:05 UTC — O1 and binary columns
+
+- LEAN `Cover.lean`, `O1_baseEnum_proof : BinaryObligations.O1_baseEnum` (Defs `oddPart`, `isBase`,
+  `expList`, `colKeys`, `colLen`, `O1_baseEnum` copied verbatim from binary_final c5e6c24).
+  Axioms: propext, Classical.choice, Quot.sound.
+- LEAN generic columns: `odd_mul_two_pow_inj`, `exists_odd_mul_two_pow`, `columnCells`,
+  `mem_columnCells`, `nodup_columnCells`, `length_columnCells`, `Piece.columns`, `Piece.column`.
+- LEAN `four_oddPart_le_iff`: for `x ≤ N`, `4·oddPart x ≤ N ↔ (x odd → 4x ≤ N) ∧ (x ≡ 2 mod 4 →
+  2x ≤ N)` (the base set in `omega` form); helpers `oddPart_mul_two_pow`, `oddPart_spec`,
+  `mem_colKeys`, `nodup_colKeys`, `lt_colLen`.
