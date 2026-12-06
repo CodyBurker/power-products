@@ -11,6 +11,7 @@ Usage: scripts/cert_block.py LO HI [--timeout S] [--out-dir Certs]
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import sys
 import time
@@ -20,12 +21,25 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from cube_pack import emit, construct_parts, cube_params  # noqa: E402
+from stored_lean import cert as stored_cert  # noqa: E402
+from verify import check as verify_solution  # noqa: E402
 
 
 def construct_emit(n: int, out_dir: Path, timeout: float) -> bool:
     out = out_dir / f"N{n:05d}.lean"
     if out.exists() and out.stat().st_size > 0:
         return True
+    # Prefer an already-stored, exactly verified solution when one exists: the full-list
+    # certificate is checked by the kernel just like the packed one, and this avoids re-solving
+    # hard instances (e.g. n = 1800) from scratch.
+    stored = ROOT / "data" / "cube_solutions" / f"n{n:05d}.json.gz"
+    if stored.exists():
+        d = json.load(gzip.open(stored))
+        lhs = [tuple(p) for p in d["lhs"]]; rhs = [tuple(p) for p in d["rhs"]]
+        if d.get("n") == n and verify_solution(n, lhs, rhs, 0):
+            out.write_text("import PowerProducts.CubeCert\n\nnamespace PowerProducts\n"
+                           + stored_cert(n, lhs, rhs) + "\nend PowerProducts\n")
+            return True
     parts = None
     for reserve in (16, 24, 32, 48):
         parts, k, x = construct_parts(n, reserve, timeout)
