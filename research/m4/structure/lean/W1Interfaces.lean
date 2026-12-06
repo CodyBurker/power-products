@@ -64,6 +64,7 @@ def XSpecW (A₀ R : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) : Prop 
   ∀ (A hi Atop kh : ℕ) (Del E : List ℕ),
     A₀ ≤ A → A + R ≤ hi → hi ≤ 2 * A + 26 → E.Nodup → E.length % 4 = 0 →
     (E.countP (fun x => x % 2 = 1)) % 2 = 0 → EFacts A hi Del E Atop kh →
+    hi ≤ 2 * E.length + 26 →
     ∃ (blk0 : Quad) (Lad Fill Rest : List Quad),
       ((blk0 :: (Lad ++ Fill ++ Rest)).flatMap sqList).Perm E ∧
       (∀ q ∈ blk0 :: (Lad ++ Fill ++ Rest), SqN q) ∧
@@ -89,17 +90,20 @@ theorem w1_of_specs (n₁ A₀ R c₁ c₂ c₃ : ℕ) (tw : List Quad → ℕ) 
   obtain ⟨r, A, gads, Del, Add, Atop, kh, hA, hroom, -, hE, hB⟩ := hL n hn
   unfold LayoutBody at hB
   dsimp only at hB
-  obtain ⟨-, hcore, hperm, hgads, -, hElen, -, -, -, -, -, -, -, hodd, -, hcnt, -, -, hN2, -⟩ := hB
+  obtain ⟨hr, hcore, hperm, hgads, hn4, hElen, -, -, -, -, -, -, -, hodd, -, hcnt, -, -, hN2, -⟩ := hB
   have hEdef : expList A (2 * n) (coreJ r) Del Add =
       ((smoothList A).flatMap (classRun A)).filter (fun x => x ∉ Del) ++ Add ++
         ((List.range' (A + 1) (2 * n - coreJ r - A)).filter (fun x => x ∉ Del)) := rfl
   have hEnd : (expList A (2 * n) (coreJ r) Del Add).Nodup := by
     rw [hEdef]
     exact (hperm.nodup_iff.2 List.nodup_range').of_append_right
+  have hc13 := (core_length (r := r) (by rw [hr]; exact Nat.mod_lt _ (by norm_num))).2.2
+  have hhiE : 2 * n - coreJ r ≤ 2 * (expList A (2 * n) (coreJ r) Del Add).length + 26 := by
+    rw [hEdef, hElen]; omega
   obtain ⟨blk0, Lad, Fill, Rest, hQperm, hsq, hb0, hLad, hFill, hFl, hLl, hLB, hC, hS, hRest,
       hR1, htw⟩ :=
     hX A (2 * n - coreJ r) Atop kh Del (expList A (2 * n) (coreJ r) Del Add) hA hroom
-      (by omega) hEnd (by rw [hEdef, hElen]; omega) (by rw [hEdef]; exact hodd) hE
+      (by omega) hEnd (by rw [hEdef, hElen]; omega) (by rw [hEdef]; exact hodd) hE hhiE
   have c1 := gads_tile_count r A gads (fun τ => (hcnt τ).1) _ tile6.1 _ tile6.2
   have c2 := gads_tile_count r A gads (fun τ => (hcnt τ).1) _ tile10.1 _ tile10.2
   have c3 := gads_tile_count r A gads (fun τ => (hcnt τ).1) _ tile18.1 _ tile18.2
@@ -160,7 +164,7 @@ def ReshapeSpec (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) : Pr
 
 theorem xSpecW_of (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) (hW : WindowSpec)
     (hR : ReshapeSpec A₀ tw TB LB) : XSpecW A₀ 210 tw TB LB := by
-  intro A hi Atop kh Del E hA hroom hhi2 hEnd hE4 hEodd hEF
+  intro A hi Atop kh Del E hA hroom hhi2 hEnd hE4 hEodd hEF hhiE
   obtain ⟨-, hAAt, hAt100, -, hEmem, hEtop, -, -, hEgap⟩ := hEF
   set B := hi - 108 with hBdef
   have hEtop' : ∀ x, Atop < x → x ≤ hi → x ∈ E := fun x h1 h2 => hEtop x (by omega) h2 (by omega)
@@ -292,6 +296,7 @@ def LadSpec (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) : Prop :
     (SQW.filter (fun q => 10 < sqP q)).length ≤ 1 →
     ((SQW.filter nonBlk).map ish).toFinset.card ≤ LP.length + 5 →
     (∀ c ∈ (SQ ++ SQW).flatMap sqList, c ∈ E) →
+    hi ≤ 2 * E.length + 26 → 4 * (SQ ++ SQW).length + 204 = E.length →
     ∃ (Lad Rest : List Quad),
       ((Lad ++ Rest).flatMap sqList).Perm ((SQ ++ SQW).flatMap sqList) ∧
       (∀ q ∈ Lad ++ Rest, SqN q) ∧ (∀ q ∈ Lad, q.2.1 = q.1 + 1) ∧
@@ -305,7 +310,7 @@ def LadSpec (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) : Prop :
 /-- **X for W1, phase 1a: proven from `WindowSpec` and `LadSpec`** (room `A + 412 ≤ hi`). -/
 theorem xSpecW_ofF (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) (hW : WindowSpec)
     (hR : LadSpec A₀ tw TB LB) : XSpecW A₀ 412 tw TB LB := by
-  intro A hi Atop kh Del E hA hroom hhi2 hEnd hE4 hEodd hEF
+  intro A hi Atop kh Del E hA hroom hhi2 hEnd hE4 hEodd hEF hhiE
   obtain ⟨-, hAAt, hAt100, -, hEmem, hEtop, -, -, hEgap⟩ := hEF
   set B := hi - 312 with hBdef
   have hEtop' : ∀ x, Atop < x → x ≤ hi → x ∈ E := fun x h1 h2 => hEtop x (by omega) h2 (by omega)
@@ -376,7 +381,10 @@ theorem xSpecW_ofF (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) (
     hperm0.subset (List.mem_append_left _ hc)
   obtain ⟨Lad, Rest, hp, hsq, hLad, hLl, hLB, hC, hS, hRest, hR1, htw⟩ :=
     hR E L A hi Atop kh B SQ LP SQW hA hroom hhi2 (by omega) hAAt hAt100 hEmem G hLP10 hWperm
-      hWsq hWbig hWcard hcellE
+      hWsq hWbig hWcard hcellE hhiE (by
+        have := hperm0.length_eq
+        rw [List.length_append, length_flat_sq, List.length_range'] at this
+        omega)
   have hcells := blocks_cells (B + 1) 50
   rw [show 4 + 4 * 50 = 204 by rfl] at hcells
   refine ⟨(B + 1, B + 1 + 1, B + 1 + 2, B + 1 + 3), Lad, fillBlocks (B + 1 + 4) 50, Rest, ?_, ?_,
@@ -445,7 +453,7 @@ def TwinCount (A₀ : ℕ) (tw : List Quad → ℕ) (TB : ℕ → ℕ) : Prop :=
 theorem ladSpec_of (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) (hP : LadPick A₀ LB)
     (hT : TwinCount A₀ tw TB) : LadSpec A₀ tw TB LB := by
   intro E L A hi Atop kh B SQ LP SQW hA hroom hhi2 hB hAAt hAt100 hEmem G hLP10 hWperm hWsq hWbig
-    hWcard hcellE
+    hWcard hcellE _ _
   obtain ⟨Lad, R1, hp1, hsq1, hord, hLl, hLB, hC, hS, hNEED⟩ :=
     hP E L A hi Atop kh B SQ LP hA hroom hhi2 hB hAAt hAt100 hEmem G
   have hpart := (List.filter_append_perm (fun q => decide (sqP q = 1)) SQ).flatMap_right sqList
@@ -554,6 +562,145 @@ theorem numW_const (A₀ c₁ c₂ c₃ t l : ℕ)
 example : 35 * (93 + 2) + 53 ≤ 8 * (7614 / 18) ∧ 35 * (221 + 2) + 53 ≤ 8 * (7614 / 6) ∧
     35 * (105 + 2) + 53 ≤ 8 * (7614 / 10) ∧ 193 ≤ 8 * (7614 / 32) := by decide
 
+
+/-! ## TwinCountQ: the Stage-1 twin count with its premise, and the premise for the 412 route
+
+Stage-1's `twQ` count needs `twinlessNB Rest + 91 ≤ |Rest|`. We prove it from M3's hull bound
+(`GSet.twin_bound` + `hullFit_lin`, closed form, every `A ≥ 10010`), the window count, and a sum
+bound for the re-matched gap-1 squares `R1` (`r1_twin`). Needs `|Lad| ≤ 95`. -/
+
+/-- Ordered disjoint hulls inside `[lo, hi]` have total length `≤ hi + 1 − lo`. -/
+theorem sum_hulls_le : ∀ (l : List Quad) (lo hi : ℕ), l.Pairwise (fun s t => s.2.2.2 < t.1) →
+    (∀ q ∈ l, lo ≤ q.1 ∧ q.1 ≤ q.2.2.2 ∧ q.2.2.2 ≤ hi) →
+    (l.map (fun q => q.2.2.2 + 1 - q.1)).sum ≤ hi + 1 - lo
+  | [], _, _, _, _ => by simp
+  | h :: t, lo, hi, hp, hin => by
+    rw [List.pairwise_cons] at hp
+    have hh := hin h (by simp)
+    have ih := sum_hulls_le t (h.2.2.2 + 1) hi hp.2 (fun q hq => by
+      have := hin q (by simp [hq]); have := hp.1 q hq; omega)
+    simp only [List.map_cons, List.sum_cons]
+    omega
+
+theorem sum_toFinset_le (f : ℕ → ℕ) : ∀ l : List ℕ, ∑ x ∈ l.toFinset, f x ≤ (l.map f).sum
+  | [] => by simp
+  | a :: l => by
+    have ih := sum_toFinset_le f l
+    rw [List.toFinset_cons, List.map_cons, List.sum_cons]
+    by_cases ha : a ∈ l.toFinset
+    · rw [Finset.insert_eq_of_mem ha]; omega
+    · rw [Finset.sum_insert ha]; omega
+
+/-- `m` distinct naturals `≥ 3`: `m (m + 9) ≤ 2 Σ (x + 2)`. -/
+theorem distinct_sum_ge : ∀ (m : ℕ) (S : Finset ℕ), S.card = m → (∀ x ∈ S, 3 ≤ x) →
+    m * (m + 9) ≤ 2 * ∑ x ∈ S, (x + 2)
+  | 0, _, _, _ => by simp
+  | m + 1, S, hc, h3 => by
+    have hne : S.Nonempty := Finset.card_pos.1 (by omega)
+    set M := S.max' hne
+    have hM : M ∈ S := Finset.max'_mem S hne
+    have hsub : S ⊆ Finset.Icc 3 M := fun x hx =>
+      Finset.mem_Icc.2 ⟨h3 x hx, Finset.le_max' S x hx⟩
+    have hcard := Finset.card_le_card hsub
+    rw [Nat.card_Icc, hc] at hcard
+    have ih := distinct_sum_ge m (S.erase M) (by rw [Finset.card_erase_of_mem hM, hc]; rfl)
+      (fun x hx => h3 x (Finset.mem_of_mem_erase hx))
+    rw [← Finset.add_sum_erase S _ hM]
+    have : (m + 1) * (m + 1 + 9) = m * (m + 9) + 2 * m + 10 := by ring
+    omega
+
+/-- **Twin bound for the re-matched gap-1 squares**: ordered disjoint hulls in `[lo, hi]`. -/
+theorem r1_twin (R1 : List Quad) (lo hi : ℕ) (hsq : ∀ q ∈ R1, SqN q ∧ q.2.1 = q.1 + 1)
+    (hord : R1.Pairwise (fun s t => s.2.2.2 < t.1)) (hin : ∀ q ∈ R1, lo ≤ q.1 ∧ q.2.2.2 ≤ hi) :
+    twinlessNB R1 * (twinlessNB R1 + 9) ≤ 2 * (hi + 1 - lo) := by
+  set N := R1.filter nonBlk with hN
+  have hNsub : N.Sublist R1 := List.filter_sublist
+  have hish : N.map ish = (N.map sqQ).map (fun (Q : ℕ) => ((1 : ℤ), (Q : ℤ))) := by
+    rw [List.map_map]
+    refine List.map_congr_left (fun q hq => ?_)
+    obtain ⟨⟨h1, h2, h3⟩, h4⟩ := hsq q (hNsub.subset hq)
+    simp only [ish, sqQ, Function.comp, h4]
+    refine Prod.ext (by push_cast; ring) ?_
+    simp only; push_cast [Nat.cast_sub (show q.1 ≤ q.2.2.1 by omega)]; ring
+  have ht1 : twinlessNB R1 ≤ (N.map sqQ).toFinset.card := by
+    unfold twinlessNB
+    rw [← hN, hish]
+    refine (XP.card_oddKeys_le_toFinset _).trans ?_
+    refine (Finset.card_le_card (t := (N.map sqQ).toFinset.image (fun (Q : ℕ) => ((1 : ℤ), (Q : ℤ))))
+      (fun z hz => ?_)).trans Finset.card_image_le
+    rw [List.mem_toFinset, List.mem_map] at hz
+    obtain ⟨a, ha, rfl⟩ := hz
+    exact Finset.mem_image_of_mem _ (List.mem_toFinset.2 ha)
+  have h3 : ∀ x ∈ (N.map sqQ).toFinset, 3 ≤ x := by
+    intro x hx
+    rw [List.mem_toFinset, List.mem_map] at hx
+    obtain ⟨q, hq, rfl⟩ := hx
+    have hnb := (List.mem_filter.1 hq).2
+    obtain ⟨⟨h1, h2, h3⟩, h4⟩ := hsq q (hNsub.subset hq)
+    simp only [nonBlk, Bool.not_eq_true', decide_eq_false_iff_not, IsBlk, IsSq] at hnb
+    simp only [sqQ]
+    by_contra hc
+    exact hnb ⟨h1, h4, by omega⟩
+  have hs1 := sum_toFinset_le (fun x => x + 2) (N.map sqQ)
+  have hs2 := sum_hulls_le N lo hi (hord.sublist hNsub) (fun q hq => by
+    have := hin q (hNsub.subset hq); obtain ⟨⟨h1, h2, h3⟩, -⟩ := hsq q (hNsub.subset hq)
+    simp only [IsSq] at h1; omega)
+  have heq : ((N.map sqQ).map (fun x => x + 2)).sum = (N.map (fun q => q.2.2.2 + 1 - q.1)).sum := by
+    rw [List.map_map]
+    congr 1
+    refine List.map_congr_left (fun q hq => ?_)
+    obtain ⟨⟨h1, h2, h3⟩, h4⟩ := hsq q (hNsub.subset hq)
+    simp only [IsSq] at h1
+    simp only [Function.comp, sqQ]; omega
+  have hd := distinct_sum_ge _ _ rfl h3
+  have hmono := Nat.mul_le_mul ht1 (Nat.add_le_add_right ht1 9)
+  omega
+
+/-- **Twin count (Stage-1 form)**: as `TwinCount`, with the premise `twinlessNB Rest + 91 ≤ |Rest|`. -/
+def TwinCountQ (A₀ : ℕ) (tw : List Quad → ℕ) (TB : ℕ → ℕ) : Prop :=
+  ∀ (E L : List ℕ) (A hi Atop kh B : ℕ) (SQ : List Quad) (LP : List (ℕ × ℕ))
+    (SQW R1 : List Quad),
+    A₀ ≤ A → A + 412 ≤ hi → hi ≤ 2 * A + 26 → B + 312 = hi → A ≤ Atop → Atop ≤ A + 100 →
+    (∀ x ∈ E, 0 < x ∧ A ≤ 6 * x ∧ x ≤ hi) →
+    XP.GSet E L A hi Atop kh B SQ LP → LP.length ≤ 10 →
+    (SQW.flatMap sqList).Perm (LP.flatMap pcells ++ List.range' (B + 205) 108) →
+    (∀ q ∈ SQW, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20) →
+    ((SQW.filter nonBlk).map ish).toFinset.card ≤ LP.length + 5 →
+    (∀ q ∈ R1, SqN q ∧ q.2.1 = q.1 + 1) → R1.Pairwise (fun s t => s.2.2.2 < t.1) →
+    (∀ c ∈ R1.flatMap sqList, c ∈ L) →
+    twinlessNB (SQ.filter (fun q => !decide (sqP q = 1)) ++ SQW ++ R1) + 91 ≤
+      (SQ.filter (fun q => !decide (sqP q = 1)) ++ SQW ++ R1).length →
+    tw (SQ.filter (fun q => !decide (sqP q = 1)) ++ SQW ++ R1) ≤ TB A
+
+/-- **The premise, closed form** (every `A ≥ 10010`, `|Lad| ≤ 95`): `hullFit_lin` per gap,
+`|E| ≥ (hi − 26)/2`, and `m (m + 9) ≤ 2 (hi + 1 − ⌈A/6⌉)` for the `R1` twin count `m`. -/
+theorem prem_closed (A Atop hi e L R m ℓ : ℕ) (k : ℕ → ℕ) (hA : 10010 ≤ A) (hAt : Atop ≤ A + 100)
+    (hk : ∀ g, 1 ≤ g → g ≤ 10 → M3I.HullFit g ((A + 5) / 6) Atop (k g))
+    (hroom : A + 412 ≤ hi) (hhiE : hi ≤ 2 * e + 26) (he : 4 * (L + R) + 204 = e)
+    (hL : L ≤ ℓ) (hℓ : ℓ ≤ 95) (hm : m * (m + 9) ≤ 2 * (hi + 1 - (A + 5) / 6)) :
+    ((List.range' 1 10).map k).sum + 3 + 15 + m + 91 ≤ R := by
+  rw [sum_range'_ten]
+  have hw := atop_le_span hAt
+  have e1 := hullFit_lin (by norm_num) (by norm_num) (hk 1 (by norm_num) (by norm_num)) hw
+  have e2 := hullFit_lin (by norm_num) (by norm_num) (hk 2 (by norm_num) (by norm_num)) hw
+  have e3 := hullFit_lin (by norm_num) (by norm_num) (hk 3 (by norm_num) (by norm_num)) hw
+  have e4 := hullFit_lin (by norm_num) (by norm_num) (hk 4 (by norm_num) (by norm_num)) hw
+  have e5 := hullFit_lin (by norm_num) (by norm_num) (hk 5 (by norm_num) (by norm_num)) hw
+  have e6 := hullFit_lin (by norm_num) (by norm_num) (hk 6 (by norm_num) (by norm_num)) hw
+  have e7 := hullFit_lin (by norm_num) (by norm_num) (hk 7 (by norm_num) (by norm_num)) hw
+  have e8 := hullFit_lin (by norm_num) (by norm_num) (hk 8 (by norm_num) (by norm_num)) hw
+  have e9 := hullFit_lin (by norm_num) (by norm_num) (hk 9 (by norm_num) (by norm_num)) hw
+  have e10 := hullFit_lin (by norm_num) (by norm_num) (hk 10 (by norm_num) (by norm_num)) hw
+  simp only [denG, dG, uG] at e1 e2 e3 e4 e5 e6 e7 e8 e9 e10
+  have hs6 : 6 * tspan A ≤ 5 * A + 612 := by unfold tspan; omega
+  have hg : hi + 1 - (A + 5) / 6 + (A + 5) / 6 = hi + 1 := by omega
+  have hi6 : A ≤ 6 * ((A + 5) / 6) := by omega
+  by_contra hcon
+  simp only [not_le] at hcon
+  have h128 : 128 < m := by linarith
+  have hprod : m * 138 ≤ m * (m + 9) := Nat.mul_le_mul_left m (by omega)
+  linarith
+
 end W1
 end PowerProducts
 
@@ -567,3 +714,5 @@ end PowerProducts
 #print axioms PowerProducts.W1.w1_of_partsL
 #print axioms PowerProducts.W1.numW_of
 #print axioms PowerProducts.W1.numW_const
+#print axioms PowerProducts.W1.r1_twin
+#print axioms PowerProducts.W1.prem_closed

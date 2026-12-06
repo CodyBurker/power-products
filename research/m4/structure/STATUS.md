@@ -40,3 +40,17 @@ _Updated 2026-12-06._
 - Provable threshold still 8462 until those close; phase-1a target n ≈ 5300, phase 1 (Fill below A) 3198.
 - H1 negative (w0/twins): nothing provable below ≈ 2700–3500. Phase 1 (n ≈ 3198–3400) is the
   realistic provable target; phase 2 is dropped unless a new idea appears.
+
+## Handover state (keep current) — 2026-12-06 late
+PROVEN (lean/, build with lean/mk.sh; W1Interfaces.lean alone compiles with `lake env lean`):
+- `w1_5214` / `w1_5214_m3table` (W1Closed.lean): n ≥ 5214 from LadPick (H3), TwinCount, NumW, ZSpecW.
+- `layoutW_5214`, `layoutW_3198` (pinned LayoutW1.lean, w0/layout c86f46d).
+- XSpecW now also gets `hi ≤ 2|E| + 26` (derived in w1_of_specs); LadSpec also gets that and
+  `4|SQ ++ SQW| + 204 = |E|`.
+IN PROGRESS (W1Interfaces.lean, end of file): `r1_twin`, `TwinCountQ`, `prem_closed` (premise
+`twinlessNB Rest + 91 ≤ |Rest|` in closed form for all A ≥ 10010, needs |Lad| ≤ 95).
+NEXT: `ladSpecQ_of : LadPick (ℓ ≤ 95) → TwinCountQ → LadSpec` (twinlessNB Rest ≤ twin_bound Σk + 3 +
+15 (windows) + r1_twin m, via filter-subset of oddKeys); then `w1_5214Q` in W1Closed with Stage-1's
+`M4ZQ.lemmaZ_q_m3 : ZSpecW twQ 221 105 93` (m4/lean a1fa62b, bridge by Iff.rfl) and their TwinCountQ
+(TB ≈ 484 at 10010; with ℓ ≤ 95: TB + ℓ ≤ 721 OK). Remaining open after that: LadPick (H3).
+Second priority: Fill for the 210 route (plan in w0_proof.md §12).
