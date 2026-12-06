@@ -16,6 +16,24 @@ workflow, research phases, evidence vocabulary — are in **[CHARTER.md](CHARTER
 [research/plan_review.md](research/plan_review.md) (the research plan in force) and
 [AGENTS.md](AGENTS.md).
 
+## Status: PROVEN (Lean-certified)
+
+`PowerProductConjecture`, as stated in the unmodified `PowerProducts.lean`, is proved in Lean 4:
+
+```lean
+theorem PowerProducts.power_products_proven : PowerProductConjecture   -- PowerProductsFinal.lean
+```
+
+Its transitive axioms are only `propext`, `Classical.choice` and `Quot.sound`; there are no `sorry`,
+`native_decide` or custom axioms. The proof combines one kernel-checked certificate per `n` for
+`3 ≤ n ≤ 5397` (`PowerProducts/Certificates/`, `Certs/`) with a general construction for
+`n ≥ 5398` (`PowerProducts/W1.lean`). Details, the coverage argument, the axiom audit and build
+measurements are in **[FINAL_PROOF.md](FINAL_PROOF.md)**. To verify from a fresh clone:
+
+```bash
+lake exe cache get && scripts/check_final.sh     # ≈ 2¼ h on 4 cores, 16 GB RAM recommended
+```
+
 ## Contents
 
 | File | What it is |
@@ -61,7 +79,7 @@ library root and itself imports nothing beyond Lean core.
 curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
 source ~/.elan/env
 lake exe cache get        # prebuilt Mathlib (~7 GB in .lake/); never build Mathlib from source
-lake build
+lake build                # main library; the final theorem is `lake build PowerProductsFinal`
 
 # Python (the certifier needs sympy; .venv is gitignored)
 python3 -m venv .venv
@@ -74,6 +92,7 @@ scripts/check.sh          # uses .venv/bin/python when present
 
 ## Scope
 
-Nothing here is a proof of the conjecture. `PowerProductConjecture` remains **UNRESOLVED**: the
-repository contains a formal statement and finitely many verified instances. Per the charter, a
-result is only PROVEN when Lean has verified it and its axioms have been audited.
+The formal proof is the Lean code compiled by `lake build PowerProductsFinal` (see
+[FINAL_PROOF.md](FINAL_PROOF.md)). Everything else — `research/`, `data/`, the Python generators
+in `scripts/`, experiment branches and write-ups — is the research that produced it and is not
+part of the proof. Python is used only to *find* certificates; Lean re-checks every one.

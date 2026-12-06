@@ -3,11 +3,19 @@
 **Read this first.** Then `research/plan_review.md` (the plan in force) and the tail of
 `RESEARCH_LOG.md`. Keep this file short and current; history belongs in the log.
 
-_Last updated: 2026-12-06 (W1 in Lean: `power_products_ge_5398`; remaining gap 1000 < n < 5398)._
+_Last updated: 2026-12-06 (the conjecture is PROVEN in Lean: `power_products_proven`)._
 
 ## Status of the main conjecture
 
-`PowerProductConjecture` (∀ n ≥ 3, `Nonempty (Solution n)`): **UNRESOLVED in Lean**.
+`PowerProductConjecture` (∀ n ≥ 3, `Nonempty (Solution n)`): **PROVEN in Lean (2026-12-06).**
+
+`PowerProducts.power_products_proven : PowerProductConjecture` (`PowerProductsFinal.lean`, Lake
+library `PowerProductsFinal`) combines `solution_of_le_5397` (per-n certificates, `Certs/UpTo.lean`,
+from `cert/finite-range`) with `power_products_ge_5398`. Clean build from a fresh clone of the audited
+commit `5ba90de`: `lake build PowerProductsFinal` 2 h 11 min on 4 cores; `scripts/check_final.sh`,
+`scripts/check.sh` and `scripts/check_certs.sh` all pass; transitive axioms propext,
+Classical.choice, Quot.sound only; `PowerProducts.lean` unchanged (SHA256SUMS). See
+**`FINAL_PROOF.md`**. Everything below is the history of how the pieces were obtained.
 
 **General threshold now 5398, Lean-certified (2026-12-06): `power_products_ge_5398 : ∀ n ≥ 5398,
 Nonempty (Solution n)` is PROVEN in Lean** (`PowerProducts/W1.lean`, modules `PowerProducts/W1/*.lean`;
@@ -206,12 +214,12 @@ LB ≤ 251; real ladders use ≤ 45. Each branch's STATUS.md says what is proven
 Once all nodes close: integrate into `PowerProducts/` and prove `power_products_ge_5214`; run
 `scripts/check.sh`; audit; lower the certificate target in research/local_agent_cert_prompt.md.
 
-## Final integration (in progress, 2026-12-06)
+## Final integration (done, 2026-12-06)
 
-Branch `integrate/final` = master 825cfca + `cert/finite-range` 68e38cf (merge cb8a8d2) + final
-module `PowerProductsFinal.lean` (`power_products_proven : PowerProductConjecture`, library
-`PowerProductsFinal`) and `scripts/check_final.sh` (commit 0dcbde0). A clean build of 0dcbde0 in a
-fresh clone is running (`lake exe cache get && lake build PowerProductsFinal`); halfway at 15:51
-UTC with no errors and peak memory 9.3 GB with 4 parallel Lean processes. Remaining: finish the clean
-build, run scripts/check.sh, check_certs.sh, check_final.sh, write FINAL_PROOF.md, update README /
-RESEARCH_LOG, merge to master. Not yet declared certified.
+Branch `integrate/final`: master 825cfca + `cert/finite-range` 68e38cf (merge cb8a8d2) + the final
+module and `scripts/check_final.sh` (0dcbde0) + two name-clash fixes (9cf062a, 5ba90de:
+`Certs/Decode.lean`'s `rough` renamed to `certDecodeRough7`; unused `Certs/W0_3000.lean` removed).
+A first clean build of 0dcbde0 compiled every dependency but failed at the final import with the
+`rough` clash; the clean build of 5ba90de passed. Merged to master. Possible next research (not
+needed for the proof): lower the general threshold further (W1 room 446, 210 route from n ≥ 3198),
+shrink or speed up the certificates.

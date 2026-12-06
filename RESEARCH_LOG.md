@@ -1130,3 +1130,16 @@ negative result: nothing worst-case provable below n ≈ 3400. Fill below A for 
 - Threshold history: … → 8462 (M3) → 6698 (M4 stage 1) → 5398 (W1). M3.lean and M4.lean unchanged.
 - Remaining for the full conjecture: per-n certificates for 1001 ≤ n ≤ 5397
   (`research/local_agent_cert_prompt.md` updated) and the final `Main.lean`.
+
+## 2026-12-06 — The Power Products conjecture is proven in Lean
+
+`PowerProducts.power_products_proven : PowerProductConjecture` (`PowerProductsFinal.lean`).
+Finite part: `solution_of_le_5397` from Hermes's `cert/finite-range` (68e38cf; 4397 per-n
+certificates for 1001..5397, 797 cube-gadget and 3600 square-design, chained in `Certs/UpTo.lean`)
+plus `solution_of_le_1000`. General part: `power_products_ge_5398` (master 825cfca).
+Integration on `integrate/final`. The first clean build failed only at the final module:
+`Certs/Decode.lean` and `PowerProducts/Gadget.lean` both defined `PowerProducts.rough` (first
+rename to `roughB` clashed with `TwinlessLag.lean`; now `certDecodeRough7`). `Certs/W0_3000.lean`
+(unused, duplicate `certified_n_3000`) removed. Clean build of 5ba90de from a fresh clone:
+2 h 11 min, peak 9.9 GB system memory with 4 parallel Lean processes; check_final.sh, check.sh,
+check_certs.sh pass; axioms propext, Classical.choice, Quot.sound. Write-up: FINAL_PROOF.md.
