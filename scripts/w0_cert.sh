@@ -16,6 +16,9 @@ BRANCH=$(git rev-parse --abbrev-ref HEAD)
 
 for ((lo=LO; lo<=HI; lo+=BATCH)); do
   hi=$((lo+BATCH-1)); [ $hi -gt $HI ] && hi=$HI
+  if awk -F, -v lo="$lo" -v hi="$hi" '$2==lo && $3==hi && $6==1 && $7=="ok"{f=1} END{exit !f}' "$CSV"; then
+    continue
+  fi
   echo "== batch $lo..$hi ($(date -u +%H:%M:%SZ))"
   # stage 1: generate (untrusted, each solution exactly verified before writing)
   W0_DIR=${W0_DIR:-/home/cody/src/pp-m4/research/m4/structure} \
@@ -33,6 +36,8 @@ print(" ".join("Certs."+m.rsplit("/",1)[-1][:-5] for m in d["modules"]))' 2>/dev
   if [ -n "${MODS:-}" ]; then
     BUILD_OK=1
     : > /tmp/w0build_${lo}.log
+    exec 8>/tmp/w0-lake.lock
+    flock 8
     for m in $MODS; do
       lake build "$m" >>/tmp/w0build_${lo}.log 2>&1 || BUILD_OK=0
     done
@@ -41,6 +46,7 @@ print(" ".join("Certs."+m.rsplit("/",1)[-1][:-5] for m in d["modules"]))' 2>/dev
     else
       AUDIT=FAILED; echo "$lo..$hi" >> data/cert_range_failures.txt
     fi
+    flock -u 8
   fi
   echo "$(date -u +%Y-%m-%dT%H:%M:%SZ),$lo,$hi,$GEN,$FAILED,$LEAN,$AUDIT,0" >> "$CSV"
 
