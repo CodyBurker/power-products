@@ -1,4 +1,4 @@
-"""Emit a Lean certificate `Nonempty (Solution n)` from a binary design (n not = 1 mod 4).
+"""Emit a Lean certificate `Nonempty (Solution n)` from a binary design (all n >= 10, n != 9).
 The check is linear: `designOK` (column sums, 2-adic sum) and `fastPermCheck`.
 Usage: emit_lean.py n out.lean"""
 import sys
@@ -10,7 +10,6 @@ from binary_residual import odd, v2
 
 n = int(sys.argv[1])
 out = sys.argv[2]
-assert n % 4 != 1
 for seed in range(10):
     try:
         f, extra, w = construct(n, seed=seed, timeout=10.0)
@@ -18,12 +17,27 @@ for seed in range(10):
     except (Fail, AssertionError):
         continue
 assert verify(n, f, extra).startswith("ok")
+f = dict(f)
+ey = 0
+if extra:
+    ey = f.pop(extra)
+    if ey < 0:  # put the extra base on the lhs (`true`) side
+        f = {x: -e for x, e in f.items()}
+        ey = -ey
 cols = defaultdict(list)
 for x, e in f.items():
     cols[odd(x)].append((v2(x), abs(e), "true" if e > 0 else "false"))
 body = ",\n  ".join(
     "(%d, [%s])" % (k, ", ".join("(%d, %d, %s)" % t for t in sorted(es)))
     for k, es in sorted(cols.items()))
+if extra:
+    proof = (f"⟨{{ lhs := sideList true cols{n} ++ [(3 * {extra // 3}, {ey})], rhs := sideList false cols{n},\n"
+             f"      valid := isPermOfRange_of_fastPermCheck (by decide),\n"
+             f"      eqProd := designOK1_balanced {extra // 3} {ey} cols{n} (by decide) }}⟩")
+else:
+    proof = (f"⟨{{ lhs := sideList true cols{n}, rhs := sideList false cols{n},\n"
+             f"      valid := isPermOfRange_of_fastPermCheck (by decide),\n"
+             f"      eqProd := designOK_balanced cols{n} (by decide) }}⟩")
 with open(out, "w") as fh:
     fh.write(f"""import PowerProducts.Basic
 import PowerProducts.CubeCert
@@ -42,10 +56,10 @@ def cols{n} : List Col := [
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem certified_binary_{n} : Nonempty (Solution {n}) :=
-  ⟨{{ lhs := sideList true cols{n}, rhs := sideList false cols{n},
-      valid := isPermOfRange_of_fastPermCheck (by decide),
-      eqProd := designOK_balanced cols{n} (by decide) }}⟩
+  {proof}
 
 end PowerProducts.Elegant
+
+#print axioms PowerProducts.Elegant.certified_binary_{n}
 """)
 print("written", out)

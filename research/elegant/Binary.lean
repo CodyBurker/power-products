@@ -176,4 +176,53 @@ theorem designOK_balanced (cols : List Col) (h : designOK cols = true) :
   · rw [h1]; simp
   · rw [h1]
 
+/-! ## Certificates with the extra base `3 * j` (n ≡ 1 mod 4) -/
+
+theorem prod_map_pow_ite (cols : List Col) (m e : ℕ) :
+    (cols.map fun c => c.1 ^ (if c.1 = m then e else 0)).prod
+      = m ^ (e * (cols.map Prod.fst).count m) := by
+  induction cols with
+  | nil => simp
+  | cons c cols ih =>
+      simp only [List.map_cons, List.prod_cons, ih, List.count_cons]
+      by_cases h : c.1 = m
+      · subst h; simp [mul_add, pow_add, mul_comm]
+      · have : (c.1 == m) = false := by simpa using h
+        simp [h, this]
+
+/-- ghost exponent that the extra base `3 * j` contributes to the column of `k` -/
+def gx (j e k : ℕ) : ℕ := (if k = 3 then e else 0) + (if k = j then e else 0)
+
+/-- linear check with the extra base `3 * j` (exponent `e`) on the `true` side -/
+def designOK1 (j e : ℕ) (cols : List Col) : Bool :=
+  (cols.map Prod.fst).count 3 == 1 && (cols.map Prod.fst).count j == 1 &&
+  cols.all (fun c => c.1 == 1 || eSum true c.2 + gx j e c.1 == eSum false c.2) &&
+  iSum true cols == iSum false cols
+
+theorem designOK1_balanced (j e : ℕ) (cols : List Col) (h : designOK1 j e cols = true) :
+    prodPow (sideList true cols ++ [(3 * j, e)]) = prodPow (sideList false cols) := by
+  simp only [designOK1, Bool.and_eq_true, List.all_eq_true, beq_iff_eq] at h
+  obtain ⟨⟨⟨h3, hj⟩, hc⟩, h2⟩ := h
+  rw [prodPow_append, prodPow_sideList, prodPow_sideList, h2]
+  have hsplit : (cols.map fun c => c.1 ^ (eSum true c.2 + gx j e c.1)).prod
+      = (cols.map fun c => c.1 ^ eSum true c.2).prod * (3 * j) ^ e := by
+    have : (fun c : Col => c.1 ^ (eSum true c.2 + gx j e c.1)) = fun c =>
+        c.1 ^ eSum true c.2 * (c.1 ^ (if c.1 = 3 then e else 0) * c.1 ^ (if c.1 = j then e else 0)) := by
+      funext c; simp only [gx, pow_add]
+    rw [this, List.prod_map_mul, List.prod_map_mul, prod_map_pow_ite, prod_map_pow_ite, h3, hj]
+    simp [mul_pow]
+  have hcong : (cols.map fun c => c.1 ^ (eSum true c.2 + gx j e c.1)).prod
+      = (cols.map fun c => c.1 ^ eSum false c.2).prod := by
+    congr 1
+    apply List.map_congr_left
+    intro c hcm
+    have := hc c hcm
+    simp only [Bool.or_eq_true, beq_iff_eq] at this
+    rcases this with h1 | h1
+    · rw [h1]; simp
+    · rw [h1]
+  rw [← hcong, hsplit]
+  simp
+  ring
+
 end PowerProducts.Elegant
