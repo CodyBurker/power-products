@@ -86,7 +86,6 @@ theorem LadAt.D_eq {b D S : ℕ} {L : Lad} (h : LadAt b D S L) : D = 308 + 4 * L
 theorem perm_of_coe_eq {l₁ l₂ : List ℕ} (h : (l₁ : Multiset ℕ) = l₂) : l₁.Perm l₂ :=
   Multiset.coe_eq_coe.1 h
 
-theorem range'_two (x : ℕ) : List.range' x 2 = [x, x + 1] := rfl
 
 /-! ## The core (J = 4) -/
 
@@ -112,22 +111,20 @@ theorem coreLad_cells (b : ℕ) : (coreLad b).cells = (coreLad 0).cells.map (b +
     rungCells, List.map_cons, List.map_nil, zero_add]
   rw [show (List.range' (b + 256) 108) = (List.range' 256 108).map (b + ·) by
     rw [List.map_add_range']]
-  congr 2
-  · congr 1
-    · simp only [List.cons.injEq]; omega
-    · apply List.flatMap_congr; intro s _; simp only [List.cons.injEq]; omega
-  · apply List.flatMap_congr; intro s _; simp only [List.cons.injEq]; omega
+  simp only [Nat.add_assoc, Nat.add_zero]
 
 theorem coreLad_at (b : ℕ) : LadAt b 364 419 (coreLad b) := by
-  refine ⟨?_, by decide, ?_, ?_, ?_, ?_⟩
+  have hco : (coreSqOff.map (fun s : ℕ × ℕ => (b + s.1, s.2))).map Prod.snd = coreSqOff.map Prod.snd := by
+    simp [List.map_map, Function.comp_def]
+  refine ⟨?_, by simp [coreLad, coreFillOff], ?_, ?_, ?_, ?_⟩
   · rw [coreLad_cells, show List.range' b 364 = (List.range' 0 364).map (b + ·) by
       rw [List.map_add_range', add_zero]]
     exact coreLad_cells_zero.map _
-  · show Complete ((coreSqOff.map (fun s => (b + s.1, s.2))).map Prod.snd ++ [1])
-    rw [List.map_map]
-    decide
-  · show ((coreSqOff.map (fun s => (b + s.1, s.2))).map Prod.snd ++ [1]).sum = 419
-    rw [List.map_map]
+  · show Complete ((coreSqOff.map (fun s : ℕ × ℕ => (b + s.1, s.2))).map Prod.snd ++ [1])
+    rw [hco]
+    simp [Complete, coreSqOff]
+  · show ((coreSqOff.map (fun s : ℕ × ℕ => (b + s.1, s.2))).map Prod.snd ++ [1]).sum = 419
+    rw [hco]
     decide
   · rfl
   · intro s hs
@@ -150,17 +147,16 @@ theorem newSq_cells (b Q : ℕ) : ∀ j, ((newSq b Q j).flatMap rungCells : Mult
     have e1 : newSq b Q (j + 1) = newSq b Q j ++ [(b + 2 * j, Q)] := by
       simp [newSq, List.range_succ]
     have e2 : ∀ x, List.range' x (2 * (j + 1)) = List.range' x (2 * j) ++ [x + 2 * j, x + 2 * j + 1] :=
-      fun x => by rw [show 2 * (j + 1) = 2 * j + 2 by ring, ← List.range'_append_1, range'_two]
+      fun x => by rw [show 2 * (j + 1) = 2 * j + 2 by ring, ← List.range'_append_1]; rfl
     rw [e1, List.flatMap_append, e2, e2, ← Multiset.coe_add, ih, ← Multiset.coe_add,
       ← Multiset.coe_add]
     simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil, rungCells]
-    rw [← Multiset.coe_add, ← Multiset.coe_add, ← Multiset.coe_add]
     have : ([b + 2 * j, b + 2 * j + 1, b + 2 * j + Q, b + 2 * j + Q + 1] : Multiset ℕ) =
         ([b + 2 * j, b + 2 * j + 1] : Multiset ℕ) + ([b + Q + 2 * j, b + Q + 2 * j + 1] : Multiset ℕ) := by
       rw [Multiset.coe_add]
       congr 1
       simp only [List.cons_append, List.nil_append, List.cons.injEq, and_true]
-      omega
+      exact ⟨trivial, trivial, by omega, by omega⟩
     rw [this]
     abel
 
@@ -179,8 +175,8 @@ theorem nest_step {b c S j : ℕ} {L : Lad} (hL : LadAt (b + 2 * j) c S L)
     have hp' := Multiset.coe_eq_coe.2 hp
     have hr : (List.range' b (c + 4 * j) : Multiset ℕ) = (List.range' b (2 * j) : Multiset ℕ) +
         (List.range' (b + 2 * j) c : Multiset ℕ) + (List.range' (b + 2 * j + c) (2 * j) : Multiset ℕ) := by
-      rw [Multiset.coe_add, Multiset.coe_add, List.range'_append_1, List.append_assoc,
-        List.range'_append_1, show 2 * j + (c + 2 * j) = c + 4 * j by ring]
+      rw [Multiset.coe_add, Multiset.coe_add, List.range'_append_1, Nat.add_assoc b (2 * j) c,
+        List.range'_append_1, show 2 * j + c + 2 * j = c + 4 * j by ring]
     have hn := newSq_cells b (c + 2 * j) j
     rw [show b + (c + 2 * j) = b + 2 * j + c by ring] at hn
     rw [hr, ← hp']
@@ -192,7 +188,6 @@ theorem nest_step {b c S j : ℕ} {L : Lad} (hL : LadAt (b + 2 * j) c S L)
     intro x hx
     simp only [newSq, List.map_map, List.mem_map, List.mem_range, Function.comp] at hx
     obtain ⟨t, -, rfl⟩ := hx
-    unfold Lad.coeffs at hS
     omega
   · show ((newSq b (c + 2 * j) j ++ L.sq).map Prod.snd ++ [1]).sum = S + j * (c + 2 * j)
     rw [List.map_append, List.append_assoc, List.sum_append]
@@ -261,7 +256,7 @@ theorem ladder_from_state (NEED : ℕ) :
       by omega⟩
     -- c + 4 j ≤ 476 + 4 ⌈(NEED − 12179)/476⌉
     have hm : 476 * (j - 1) ≤ (j - 1) * (c + 2 * (j - 1)) := by
-      rw [mul_comm]; exact Nat.mul_le_mul_right _ (by omega)
+      rw [mul_comm]; exact Nat.mul_le_mul_left (j - 1) (show 476 ≤ c + 2 * (j - 1) by omega)
     obtain ⟨u, hu⟩ : ∃ u, c = 476 + 4 * u := ⟨(c - 476) / 4, by omega⟩
     have hdiv : u + j ≤ (NEED - 12179 + 475) / 476 := by
       rw [Nat.le_div_iff_mul_le (by norm_num)]
@@ -272,10 +267,16 @@ theorem ladder_from_state (NEED : ℕ) :
     omega
   · push Not at hbig
     have hm : 476 * jm ≤ jm * (c + 2 * jm) := by
-      rw [mul_comm]; exact Nat.mul_le_mul_right _ (by omega)
+      rw [mul_comm]; exact Nat.mul_le_mul_left jm (show 476 ≤ c + 2 * jm by omega)
     have hpos : 0 < jm * (c + 2 * jm) := Nat.mul_pos (by omega) (by omega)
-    exact ih (NEED - (S + jm * (c + 2 * jm))) (by omega) (c + 4 * jm) (S + jm * (c + 2 * jm)) rfl
-      (nest_state hst hjmQ (by omega)) ⟨by omega, by omega, by omega⟩ hbig
+    have hlt' : NEED - (S + jm * (c + 2 * jm)) < k := by omega
+    have i1 : (c + 4 * jm) % 4 = 0 := by omega
+    have i2 : 476 ≤ c + 4 * jm := by omega
+    have i3 : 12179 + 119 * (c + 4 * jm - 476) ≤ S + jm * (c + 2 * jm) := by
+      calc 12179 + 119 * (c + 4 * jm - 476) = (12179 + 119 * (c - 476)) + 476 * jm := by omega
+        _ ≤ S + jm * (c + 2 * jm) := Nat.add_le_add hS hm
+    exact ih (NEED - (S + jm * (c + 2 * jm))) hlt' (c + 4 * jm) (S + jm * (c + 2 * jm)) rfl
+      (nest_state hst hjmQ (by omega)) ⟨i1, i2, i3⟩ hbig
 
 /-- **Lemma 5 (ladder), all NEED.** For every `NEED` and every base `b` there is a designed
 segment at `[b, b + D)` with complete e1 coefficients of sum `S ≥ NEED`, `D ≤ Dbar NEED`, and
