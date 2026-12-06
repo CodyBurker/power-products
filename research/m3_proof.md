@@ -233,4 +233,165 @@ Shapes produced: patch squares (g, t − a) (≤ 10 of them), window squares of 
 (1, 3), (1, 5), (1, 7), (1, 9), (1, g_b) (non-block shapes ≤ 5 distinct: {(1,3), (1,5), (1,7),
 (1,9), (1,g_b)}; CHECKED from the table).
 
-<!-- SECTION 2.5 FOLLOWS -->
+### 2.5 The twinless bound
+
+After §2.2–§2.4 every number of E is in exactly one square. Reserve: the ladder squares
+(nsq of them), 47 + 3 filler blocks (X and flips, §2.6). Call the other squares the *rest*. Group
+the rest by shape; pair equal shapes (*twins*); one square of each shape of odd multiplicity is
+*twinless*. Let T be the number of twinless squares.
+
+**Lemma 8 (parity subadditivity).** If the rest is split into categories C₁, …, C_m, then
+T ≤ Σ_i T(C_i), where T(C) = #shapes with odd multiplicity inside C. (A shape of odd total
+multiplicity has odd multiplicity in some C_i.) ∎ (PAPER; Lean: count of odd keys of `l₁ ++ l₂`.)
+
+Categories:
+* **blocks** (all squares of shape (1, 2): filler, patch blocks, window blocks, gap squares
+  (y, 1, 2) above Atop): T ≤ 1;
+* **regular gap squares of gap g** (g = 1..10): gap squares with all four numbers in
+  [⌈A/6⌉, Atop] whose two pairs do not contain k′ strictly inside;
+* **the rest of (iii)**: ≤ 2 gap squares meeting (Atop, B] that are not blocks (Lemma 6(e): the
+  square containing the straddling pair, and the one gap-1 square joining the last gap-1 pair
+  below Atop to the first above), ≤ 1 gap square whose pair contains k′, ≤ 10 patch squares,
+  window squares with ≤ 5 distinct non-block shapes: T ≤ 2 + 1 + 10 + 5 = 18.
+
+So **T ≤ Σ_{g=1}^{10} T_g + 19**, with T_g the twinless count of the regular gap-g squares.
+(The prototype used 46 = 10 + 1 + 1 + 8 + 26 here.)
+
+**Lemma 9 (twinless gap squares).** Let s := Atop − ⌈A/6⌉ + 1 (≤ A + 101 − ⌈A/6⌉ =: span(A)).
+
+(a) *Residues* (finite, `decide` over 210 residues; CHECKED `facts.py`):
+R_g := {ρ < 210 : ρ + t ≢ rough (mod 210) for 1 ≤ t < g}, D_g := R_g − R_g (mod 210).
+
+| g | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| \|R_g\| | 210 | 162 | 114 | 81 | 48 | 30 | 12 | 8 | 4 | 2 |
+| d_g = \|D_g\| | 210 | 210 | 210 | 210 | 210 | 191 | 47 | 29 | 9 | 3 |
+| lag e_g | 0 | 0 | 0 | 0 | 0 | 663 | 1091 | 695 | 393 | −3 |
+| β_g = 105 + e_g − d_g(2g+2) | −735 | −1155 | −1575 | −1995 | −2415 | −1906 | 444 | 278 | 318 | 36 |
+
+Here a_1 < a_2 < … are the integers q ≥ g + 1 with q mod 210 ∈ D_g, and
+e_g := max_{1≤i≤d_g} (210(i − 1) − d_g(a_i − g − 1)); by periodicity (a_{i+d} = a_i + 210)
+**d_g(a_i − g − 1) ≥ 210(i − 1) − e_g for every i ≥ 1** (finite check over one period).
+
+(b) *Hulls and residues.* Pick one regular gap-g square of each shape with odd multiplicity:
+squares (a, g, q) with pairwise distinct q ≥ g + 1, pairwise disjoint hulls [a, a + q + g] inside
+[⌈A/6⌉, Atop] (Lemma 6(c)), and a, a + q ∈ R_g mod 210 (Lemma 3′), so q mod 210 ∈ D_g.
+Hence Σ (q + g + 1) ≤ s.
+
+(c) *Count.* If k distinct q ≥ g + 1 with q mod 210 ∈ D_g satisfy Σ(q + g + 1) ≤ s, then
+
+  **105k² − β_g k ≤ d_g s**, so k ≤ (β_g + √(β_g² + 420 d_g s))/210.
+
+*Proof.* Sorted, the i-th is ≥ a_i, so Σ_{i=1}^{k}(q_i + g + 1) ≥ k(2g + 2) +
+Σ_{i=1}^{k} (210(i−1) − e_g)/d_g = k(2g+2) + (105k(k−1) − e_g k)/d_g ≤ s. Multiply by d_g. ∎
+The exact maximum K_g(s) (greedy over a_i) is what the threshold script uses in "exactK" mode.
+
+(d) *Closed form with one integer square root.* For s ≥ s₀ = 13000,
+√(β² + 420ds) ≤ √(420ds) + β²/(2√(420 d s₀)), so with ρ := isqrt(10⁴·s) (√s ≤ (ρ+1)/100):
+
+  **Σ_g T_g ≤ ⌊κ(ρ + 1)/100 + Γ⌋,  κ = 10.078 ≥ Σ_g √(d_g/105),  Γ = −40.108 ≥ Σ_g γ_g,**
+
+γ_g = (β_g + β_g²/(2√(420 d_g s₀)))/210 (CHECKED, `threshold_final.py`: KAPPA, GAMMA; γ_g =
+−3.46, −5.41, −7.33, −9.22, −11.09, −8.81, 2.14, 1.34, 1.55, 0.17). Since s ≤ span(A) and the
+bound is monotone in s, **B_tw(A) := ⌊κ(ρ+1)/100 + Γ⌋ + 19 with ρ = isqrt(10⁴·span(A))** bounds T.
+
+*Relation to `PowerProducts/Twinless.lean` (PROVEN).* `twinless_count_bound` uses
+q_i ≥ g + 1 + 210⌊(i−1)/d⌋ (only "≤ d per window of 210"). That is much weaker for the classes
+with d_g = 210 (no residue restriction): K_1(14000) = 271 instead of 163. Threshold for (T) with
+it as is: **A ≥ 31330**; adding the trivial bound q_i ≥ g + i for g ≤ 5: A ≥ 19690; with the lag
+bound (c): **A ≥ 16122** (CHECKED, all with the same layout option V4 of §3.6). Needed in Lean: the
+variant of `window_count_le` with the hypothesis "every window [t, t + L) holds at most
+⌊(d·L + e)/210⌋ admissible values" (for L = 1, 2, …), which gives (c); the hypothesis is the
+lag check of (a). Estimated 60 lines on top of `Twinless.lean`.
+
+### 2.6 Balance
+
+**X.** Pair the non-AB gadgets by type (`exists_key_pairs`); one gadget per type with odd count
+is left: Gl, |Gl| ≤ 45. Take one more pair of star gadgets out (`lz_extract`, needs ≥ 3 star
+gadgets: Φ(A/32) − 2 ≥ 3). X := Gl ∪ {x₁, x₂}, |X| ≤ 47. Each X gadget gets a filler block with
+orientation (1, 2) or (2, 1), signs + (`plus_gadgets`); x₁ carries the parity flip f4.
+
+**Twin cancellation.** The remaining non-AB gadgets come in same-type pairs; each pair gets a
+twin pair of squares of equal shape with orientations (p, q), (−p, −q): the defects cancel
+(`cancel_pairs`, PROVEN). Counting (all squares = G = all gadgets):
+#twin pairs ≥ #non-AB pairs **iff #AB ≥ nsq + 3 + T**; this is condition **(T)** with T ≤ B_tw(A)
+and #AB ≥ Σ_{v = 6, 10, 18}(Φ(⌊A/v⌋) − 2) (`gads_tile_count`, PROVEN).
+
+**Absorber (all AB gadgets).** W := ladder squares, 3 flip blocks, twinless squares, surplus twin
+pairs; |W| = #AB. Assignment and coefficients (`absorb`, PROVEN, with `WE.sw` choosing the side):
+
+| square | family | coefficient to e1 | coefficient to the other direction b |
+|---|---|---|---|
+| rung 0 block | AB1 | 1 | 2 (to e2) |
+| 11 ladder squares (x, 1, Q) per family | AB1, AB2, AB3 | Q | **1** |
+| other ladder squares | any | Q | 1 |
+| flip block of family b (one per family) | AB_b | 1 or 2 | 2 or 1 |
+| every other W square (p, q), p < q | any | q | p (≤ 10, except ≤ 20 once) |
+
+Coefficient multisets: C_e1 = all e1 coefficients; C_e2, C_d5, C_d7 = the "other" coefficients of
+the families AB1, AB2, AB3.
+
+**Lemma 10 (completeness of e1).** The ladder coefficients are complete with sum ≥ NEED (Lemma 5);
+every other e1 coefficient is ≤ NEED − 1 ≤ sum + 1. By `complete_append_of_le` (PROVEN,
+`Twinless.lean`) C_e1 is complete. ∎
+
+**Lemma 11 (completeness of e2, d5, d7; owner's simplification, adopted).** In direction b let
+B₁ = the 11 ones of the ladder squares of family b, O_b = the ordinary coefficients (≤ 10) of all
+other W squares of family b, and x* the exceptional coefficient (the gap g_b ∈ [11, 20] of the
+patch square of the big leftover), if it exists and lies in family b. Then
+C_b = [x*] ++ O_b ++ B₁ (largest first) is complete:
+* B₁ (11 ones) is complete, sum 11;
+* every o ∈ O_b has o ≤ 10 ≤ 11 + 1 ≤ (sum so far) + 1: `complete_append_of_le`;
+* x* ≤ 20 ≤ (Σ O_b + 11) + 1 needs **Σ O_b ≥ 8**: `complete_cons` / `complete_append_of_suffix`.
+
+Side conditions, verified:
+(a) *Where x\* can occur.* Only the patch square of the leftover with gap g_b has min > 10:
+gap squares have min = g ≤ 10 (Lemma 6(b)), window squares and blocks min 1–2, ladder min 1.
+Its shape (g_b, t − a) is unique (no other square has min g_b ≥ 11), so it is twinless and in W;
+it may be given to **any** family. Every W square of family b contributes ≥ 1 to b, and family b
+has ≥ Φ(⌊A/18⌋) − 2 ≥ 299 gadgets for A ≥ 16000 (AB3, the smallest), so
+Σ O_b ≥ (#family b) − 11 − 1 ≥ 287 ≥ 8. **No fallback is needed.** In Lean the hypothesis is
+`20 + 1 ≤ #family_b` for the family that receives x\* (we may simply require it of all three:
+`21 ≤ c(AB_k)`; it is implied by (Tg)).
+(b) *Parity adjustments.* The flips act only on the 3 reserved flip blocks (one per family) and
+on the X block of x₁; none of them is a ladder square, so the 11 ladder ones of each family are
+never changed (a flip turns a flip-block coefficient 1 ↔ 2, which stays ≤ 10 and ≥ 1, so O_b
+keeps Σ O_b ≥ 8). The X flip changes the target t, not any C_b. **11 ones survive.**
+(c) *Other uses of C1 = 21.* The REPORT proposed C1 = 21 only in `lemmaZ_m3` (§6 there) "to cover
+the gap-20 case cleanly". This document never uses 21: the ones condition is **(O) nsq − 1 ≥ 33**
+(rung 0 excluded, 3 × 11 ladder squares), the family-size condition is 11 + 1 + 1 ≤ #AB_b
+(ladder ones, flip, x\*), implied by (Tg). Since NEED > 12179 for every A ≥ 16000, nsq ≥ 43
+(Lemma 5, regime 1), so (O) holds with margin ≥ 9.
+
+*Old vs new.* With C1 = 21 (63 one-squares) the prototype would need ≈ 30 extra ladder squares and
+≈ 120 extra integers of room (|R₀| + 120): (T) margin −30 and (R) margin −120 at the threshold;
+CHECKED with `threshold_final.py` by setting O to 63: the threshold moves from A = 16122 to
+**A ≈ 17 500** (estimate: (T) margin grows ≈ 0.03 per unit of A). With C1 = 11 and the
+lag/ladder of this document, (O) never binds.
+
+**Lemma 12 (targets and signs).** X has defect R = Σ_X (Pv + Qu), (P, Q) ∈ {(1,2), (2,1)}.
+t := basisCoord(−R). |t_b| ≤ T_b with the table (CHECKED `facts.py`, finite over the 45 non-AB
+types: T_b = Σ_types max_orientation |coord_b| + 2·(star's max)):
+
+  **T = (e1, e2, d5, d7) = (310, 221, 105, 93).**
+
+Sums: S_e1 ≥ NEED, S_e2 ≥ #AB1 ≥ Φ(⌊A/6⌋) − 2, S_d5 ≥ Φ(⌊A/10⌋) − 2, S_d7 ≥ Φ(⌊A/18⌋) − 2.
+**(Tg)** T_b ≤ S_b. Parity: `parity_fix` (PROVEN, `AbsorbRich.lean`) with flips f1, f2, f3 (flip
+blocks) and f4 (x₁'s block) makes t_b ≡ ΣC_b (mod 2) for all b. Then `Complete.exists_signs`
+(PROVEN) gives the signs, `absorb` (PROVEN) assembles the QGs with total defect 0. ∎
+
+In Lean these replace `lz_absorb`/`absorb_all`, whose hypotheses (210 blocks, K 210-squares) are
+M1-specific.
+
+### 2.7 Assembly
+
+1. `layout` (with the low-range layout facts of §3) gives r, A, gadgets, Del, Add, E.
+2. `exp_partition_m3` (Lemmas 1–7) gives the squares: ladder `Qlad`, 50 filler blocks `Qfill`,
+   the rest `Qrest`, a permutation of E.
+3. Gadget counts by `gads_tile_count` (tiles 6, 10, 18, 32).
+4. `lemmaZ_m3` (Lemmas 8–12) gives QGs with defect 0 using exactly gadget cells and squares.
+5. `solution_of_QGs` (PROVEN).
+As in `power_products_of_polylog`, every numeric hypothesis of steps 2–4 is discharged from the
+conditions of §4.
+
+<!-- SECTION 3 FOLLOWS -->

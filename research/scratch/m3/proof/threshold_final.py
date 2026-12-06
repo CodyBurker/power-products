@@ -10,7 +10,7 @@ evaluates, with the layout-fact option given on the command line:
   (T)  B_tw + nsq + 3 <= supply
   (R)  D(NEED_hi) <= hi_lo(A) - A - 100
   (Tg) T_e2 <= Phi(A div 6) - 2, T_d5 <= Phi(A div 10) - 2, T_d7 <= Phi(A div 18) - 2, T_e1 <= NEED
-  (O)  nsq - 1 >= 19 + 9 + 9
+  (O)  nsq - 1 >= 3 * 11  (C1 = 11 ones per non-e1 direction, Lemma 11)
 Layout options for hi_lo / hi_hi (hi = N - coreJ = 8 gadgetCount(A) - 4 coreT(r)):
   lean : hi >= 1.04 A - 804 (gcount_linear + gadgetCount_le_gcount), hi <= 2A + 26 (layout)
   tiles: hi >= (64/35) A sum_{49 fixed tops} 1/v - 8*49*61/35 - 16 (exact rational slope),
@@ -158,7 +158,7 @@ def conditions_form(A, opt):
              T=sup - btw - nsq - 3, R=hi_lo - A - 100 - D,
              Tg=min(cdiv(8 * (A // 6) - 53, 35) - 2 - TB[1], cdiv(8 * (A // 10) - 53, 35) - 2 - TB[2],
                     cdiv(8 * (A // 18) - 53, 35) - 2 - TB[3], NEED - TB[0]),
-             O=nsq - 1 - 37 if NEED > 12179 else -1)
+             O=nsq - 1 - 33 if NEED > 12179 else -1)
     m['ok'] = all(m[k] >= 0 for k in ('T', 'R', 'Tg', 'O'))
     return m
 
@@ -177,7 +177,7 @@ def conditions(A, opt, closed=False):
              T=sup - btw - nsq - 3, R=hi_lo - A - 100 - D,
              Tg=min(Phi(A // 6) - 2 - TB[1], Phi(A // 10) - 2 - TB[2], Phi(A // 18) - 2 - TB[3],
                     NEED - TB[0]),
-             O=nsq - 1 - 37)
+             O=nsq - 1 - 33)
     m['ok'] = all(m[k] >= 0 for k in ('T', 'R', 'Tg', 'O'))
     return m
 
