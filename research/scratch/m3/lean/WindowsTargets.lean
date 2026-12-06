@@ -457,4 +457,117 @@ theorem patch_lemma (LP : List (ℕ × ℕ)) (w : ℕ)
     · exact Or.inr (Or.inl hd)
     · exact Or.inr (Or.inr ⟨hd1, hperm.subset hd2⟩)
 
+/-! ## T: the target table (Lemma 12) -/
+
+/-- A gadget type is AB (absorber type) if it is `typAB1`, `typAB2` or `typAB3`. -/
+def isAB (ty : (Fin 4 → ℤ) × (Fin 4 → ℤ)) : Bool :=
+  decide (ty = typAB1) || decide (ty = typAB2) || decide (ty = typAB3)
+
+/-- The non-AB types of the fixed tiles, without repetition. -/
+def nonABTypes : List ((Fin 4 → ℤ) × (Fin 4 → ℤ)) :=
+  ((fixedTiles.map Tile.typ).filter (fun ty => !isAB ty)).dedup
+
+/-- The defect of a single of type `ty` with a block in orientation `sw` (`dX` with `ish = (1, 2)`). -/
+def sDef (ty : (Fin 4 → ℤ) × (Fin 4 → ℤ)) (sw : Bool) : Fin 4 → ℤ :=
+  (if sw then (1 : ℤ) else 2) • ty.1 + (if sw then (2 : ℤ) else 1) • ty.2
+
+/-- The largest `|coordinate b|` of the defect of a single of type `ty`, over both orientations. -/
+def mB (ty : (Fin 4 → ℤ) × (Fin 4 → ℤ)) (b : Fin 4) : ℤ :=
+  max |basisCoord (sDef ty false) b| |basisCoord (sDef ty true) b|
+
+/-- The target table `T = (e1, e2, d5, d7) = (310, 221, 105, 93)`. -/
+def tgtT : Fin 4 → ℤ := ![310, 221, 105, 93]
+
+/-- **Facts on the fixed tiles** (kernel-checked): 49 tiles, exactly 3 of AB type (one of each
+AB type), 45 non-AB types, the star type among them; every T0 tile has type AB1. -/
+theorem tile_type_facts : fixedTiles.length = 49 ∧
+    (fixedTiles.filter (fun τ => isAB τ.typ)).length = 3 ∧
+    (fixedTiles.filter (fun τ => decide (τ.typ = typAB1))).length = 1 ∧
+    (fixedTiles.filter (fun τ => decide (τ.typ = typAB2))).length = 1 ∧
+    (fixedTiles.filter (fun τ => decide (τ.typ = typAB3))).length = 1 ∧
+    nonABTypes.length = 45 ∧ typStar ∈ nonABTypes := by decide +kernel
+
+/-- **The target table** (kernel-checked): for each direction `b`, the sum over the 45 non-AB types
+of the largest `|coord_b|` of a single's defect, plus twice the star's, is `T_b`. -/
+theorem tgt_table : ∀ b : Fin 4,
+    (nonABTypes.map (fun ty => mB ty b)).sum + 2 * mB typStar b = tgtT b := by decide +kernel
+
+theorem basisCoord_add (v w : Fin 4 → ℤ) (b : Fin 4) :
+    basisCoord (v + w) b = basisCoord v b + basisCoord w b := by
+  fin_cases b <;> simp [basisCoord] <;> ring
+
+theorem basisCoord_neg (v : Fin 4 → ℤ) (b : Fin 4) : basisCoord (-v) b = -basisCoord v b := by
+  fin_cases b <;> simp [basisCoord] <;> ring
+
+theorem basisCoord_sum (l : List (Fin 4 → ℤ)) (b : Fin 4) :
+    basisCoord l.sum b = (l.map (fun v => basisCoord v b)).sum := by
+  induction l with
+  | nil => fin_cases b <;> simp [basisCoord]
+  | cons v l ih => simp [basisCoord_add, ih]
+
+theorem abs_list_sum_le (l : List ℤ) : |l.sum| ≤ (l.map (fun x => |x|)).sum := by
+  induction l with
+  | nil => simp
+  | cons x l ih => simp only [List.sum_cons, List.map_cons]; exact (abs_add_le _ _).trans (by linarith)
+
+theorem dX_blk (p : GS) (sw : Bool) (h : IsBlk p.2) : dX p sw = sDef p.1.1.typ sw := by
+  simp only [dX, sDef, blk_ish h]
+
+theorem abs_sDef_le (ty : (Fin 4 → ℤ) × (Fin 4 → ℤ)) (sw : Bool) (b : Fin 4) :
+    |basisCoord (sDef ty sw) b| ≤ mB ty b := by
+  cases sw
+  · exact le_max_left _ _
+  · exact le_max_right _ _
+
+theorem mB_nonneg (ty : (Fin 4 → ℤ) × (Fin 4 → ℤ)) (b : Fin 4) : 0 ≤ mB ty b :=
+  (abs_nonneg _).trans (abs_sDef_le ty false b)
+
+/-- A tile of the layout (fixed or T0) whose type is not AB has a type in `nonABTypes`. -/
+theorem mem_nonABTypes {τ : Tile} (h : τ ∈ fixedTiles ∨ ∃ b, τ = t0Tile b) (hAB : isAB τ.typ = false) :
+    τ.typ ∈ nonABTypes := by
+  rcases h with h | ⟨b, rfl⟩
+  · exact List.mem_dedup.2 (List.mem_filter.2 ⟨List.mem_map_of_mem h, by simp [hAB]⟩)
+  · rw [t0Tile_typ] at hAB; simp [isAB] at hAB
+
+/-- **Lemma 12 (targets), node T.** Singles `s₁, s₂` of the star type and `Yl` with pairwise
+distinct non-AB types, each with a block (`IsBlk`) in an arbitrary orientation: the defect
+`R = Σ dX` has targets `|basisCoord (−R) b| ≤ T_b`, `T = (310, 221, 105, 93)`. -/
+theorem target_bound (s1 s2 : GS × Bool) (Yl : List (GS × Bool))
+    (hblk : ∀ y ∈ s1 :: s2 :: Yl, IsBlk y.1.2)
+    (hs1 : s1.1.1.1.typ = typStar) (hs2 : s2.1.1.1.typ = typStar)
+    (hl : ∀ y ∈ Yl, y.1.1.1.typ ∈ nonABTypes)
+    (hnd : (Yl.map (fun y => y.1.1.1.typ)).Nodup) (b : Fin 4) :
+    |basisCoord (-((s1 :: s2 :: Yl).map (fun y => dX y.1 y.2)).sum) b| ≤ tgtT b := by
+  rw [basisCoord_neg, abs_neg, basisCoord_sum]
+  refine (abs_list_sum_le _).trans ?_
+  have hYl : ((Yl.map (fun y => y.1.1.1.typ)).map (fun ty => mB ty b)).sum ≤
+      (nonABTypes.map (fun ty => mB ty b)).sum := by
+    obtain ⟨l, hl1, hl2⟩ := (hnd.subperm (fun ty hty => by
+      obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hty; exact hl y hy) :
+      (Yl.map (fun y => y.1.1.1.typ)).Subperm nonABTypes)
+    rw [← (hl1.map (fun ty => mB ty b)).sum_eq]
+    exact (hl2.map _).sum_le_sum (fun x hx => by
+      obtain ⟨ty, -, rfl⟩ := List.mem_map.1 hx; exact mB_nonneg ty b)
+  have hsum : ∀ L : List (GS × Bool), (∀ y ∈ L, IsBlk y.1.2) →
+      (((L.map (fun y => dX y.1 y.2)).map (fun v => basisCoord v b)).map (fun x => |x|)).sum ≤
+        ((L.map (fun y => y.1.1.1.typ)).map (fun ty => mB ty b)).sum := by
+    intro L hL
+    induction L with
+    | nil => simp
+    | cons y L ih =>
+      simp only [List.map_cons, List.sum_cons]
+      have h1 : |basisCoord (dX y.1 y.2) b| ≤ mB y.1.1.1.typ b := by
+        rw [dX_blk y.1 y.2 (hL y (by simp))]; exact abs_sDef_le _ _ _
+      have h2 := ih (fun z hz => hL z (by simp [hz]))
+      linarith
+  have := hsum _ hblk
+  simp only [List.map_cons, List.sum_cons, hs1, hs2] at this ⊢
+  have ht := tgt_table b
+  linarith
+
+#print axioms patch_lemma
+#print axioms target_bound
+#print axioms cfg_all
+#print axioms tgt_table
+
 end PowerProducts
