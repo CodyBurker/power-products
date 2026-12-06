@@ -418,6 +418,56 @@ theorem sq14_coin7 (k i x : ℕ) :
     exact_mod_cast this]
   rfl
 
+/-! ## Part 4: several independent directions (for 2-D designs such as E3's twin quad design)
+
+If every absorbing item moves the defect along *one* fixed direction `w` (an item of size `c`
+contributes `± c • w`), the problem splits into independent 1-D problems, one per direction.
+(This is the opposite of M3's AB gadgets, where one item feeds two coordinates at once.) -/
+
+/-- Signed sums of vectors `c • w` in an additive group. -/
+inductive ReachV {V : Type*} [AddCommGroup V] : List (ℕ × V) → V → Prop
+  | nil : ReachV [] 0
+  | plus {l : List (ℕ × V)} {v : V} (c : ℕ) (w : V) : ReachV l v → ReachV ((c, w) :: l) (v + (c : ℤ) • w)
+  | minus {l : List (ℕ × V)} {v : V} (c : ℕ) (w : V) : ReachV l v → ReachV ((c, w) :: l) (v - (c : ℤ) • w)
+
+theorem reachV_of_reach {V : Type*} [AddCommGroup V] (w : V) :
+    ∀ {l : List ℕ} {t : ℤ}, Reach l t → ReachV (l.map (fun c => (c, w))) (t • w)
+  | _, _, Reach.nil => by simpa using ReachV.nil
+  | _, _, Reach.plus c h => by
+      have := ReachV.plus c w (reachV_of_reach w h)
+      simpa [add_smul] using this
+  | _, _, Reach.minus c h => by
+      have := ReachV.minus c w (reachV_of_reach w h)
+      simpa [sub_smul] using this
+
+theorem reachV_append {V : Type*} [AddCommGroup V] :
+    ∀ {l m : List (ℕ × V)} {v u : V}, ReachV l v → ReachV m u → ReachV (l ++ m) (v + u)
+  | _, _, _, u, ReachV.nil, hm => by rw [zero_add]; exact hm
+  | _, _, _, u, ReachV.plus c w h, hm => by
+      rw [show _ + (c : ℤ) • w + u = _ + u + (c : ℤ) • w by abel]
+      exact ReachV.plus c w (reachV_append h hm)
+  | _, _, _, u, ReachV.minus c w h, hm => by
+      rw [show _ - (c : ℤ) • w + u = _ + u - (c : ℤ) • w by abel]
+      exact ReachV.minus c w (reachV_append h hm)
+
+/-- One direction: `(w, C, D, t)` = direction, complete coins, further sizes, target coefficient. -/
+def DirOK {V : Type*} (d : V × List ℕ × List ℕ × ℤ) : Prop :=
+  Complete d.2.1 ∧ (∀ x ∈ d.2.2.1, x ≤ d.2.1.sum + 1) ∧
+    |d.2.2.2| ≤ (d.2.1.sum : ℤ) + d.2.2.1.sum ∧ Even (d.2.2.2 + d.2.1.sum + d.2.2.1.sum)
+
+/-- **Multi-direction absorber.** If every direction satisfies the 1-D conditions, the items of
+all directions reach the target `Σ tⱼ • wⱼ` (any abelian group, e.g. `ℤ²` for the primes 2, 3). -/
+theorem absorber_dirs {V : Type*} [AddCommGroup V] :
+    ∀ dirs : List (V × List ℕ × List ℕ × ℤ), (∀ d ∈ dirs, DirOK d) →
+      ReachV (dirs.flatMap (fun d => (d.2.2.1 ++ d.2.1).map (fun c => (c, d.1))))
+        (dirs.map (fun d => d.2.2.2 • d.1)).sum
+  | [], _ => by simpa using ReachV.nil
+  | d :: dirs, h => by
+      obtain ⟨hC, hD, ht, hp⟩ := h d List.mem_cons_self
+      have h1 := reachV_of_reach d.1 (absorber d.2.1 d.2.2.1 hC hD d.2.2.2 ht hp)
+      have h2 := absorber_dirs dirs (fun e he => h e (List.mem_cons_of_mem _ he))
+      simpa using reachV_append h1 h2
+
 #print axioms complete_reach
 #print axioms absorber
 #print axioms solution_of_items2
@@ -427,5 +477,6 @@ theorem sq14_coin7 (k i x : ℕ) :
 #print axioms sq13_coin1
 #print axioms sq14_coin2
 #print axioms sq14_coin7
+#print axioms absorber_dirs
 
 end PowerProducts.Absorber1D
