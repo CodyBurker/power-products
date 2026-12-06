@@ -162,7 +162,36 @@ Consequences for W1:
 * Revised phases: phase 1 = quads + ZQ + X2/X3 + windows + L (n₁ ≈ 3900, ≈ 3400 with Z′);
   phase 2 = H1 + Z′ + window-free parity (n₁ ≈ 1000–2000).
 
+## 7. Lean status of the W1 skeleton (`lean/W1Interfaces.lean`, compiles, standard axioms)
+
+* `w1_of_specs : LayoutW n₁ A₀ → XSpecW A₀ tw TB LB → NumW A₀ c₁ c₂ c₃ TB LB → ZSpecW tw c₁ c₂ c₃ →
+  ∀ n ≥ n₁, Nonempty (Solution n)` — PROVEN (copy of `m3_of_specs`).
+* `zSpecW_m3 : ZSpecW twinlessNB 221 105 93` — PROVEN (= `lemmaZ_m3`).
+* `xSpecW_of : WindowSpec → ReshapeSpec A₀ tw TB LB → XSpecW A₀ tw TB LB` — PROVEN: gap pairing
+  (`gp_aux`) of E ∩ [1, B] with **B = hi − 108**, M3 windows on the patch (B, hi], then one call of
+  `ReshapeSpec`.
+* `w1_of_parts : LayoutW → ReshapeSpec → NumW → ZSpecW → ∀ n ≥ n₁, …` — PROVEN.
+
+**So W1 = four open nodes:**
+1. `LayoutW n₁ A₀` (I4; layout agent `w0/layout`).
+2. `ReshapeSpec A₀ tw TB LB` — the only new combinatorics. Input: `XP.GSet E L A hi Atop kh B SQ LP`
+   (the M3 gap-pairing output with all its proven facts: `sq_bounds`, `lp_info`, hull
+   disjointness per gap, clause 6, …), `B + 108 = hi`, the window squares `SQW` with their
+   facts. Output: a re-cut of the cells of `SQ ++ SQW` into rung-0 block, floating ladder
+   (`q.2.1 = q.1 + 1`, ≥ 33, `1 :: Q`'s complete, Σ Q ≥ 310 and ≥ every q of Rest − 1,
+   |Lad| ≤ LB A), ≥ 50 Fill blocks, Rest (p ∈ [1, 20], ≤ 1 with p > 10), `tw Rest ≤ TB A`.
+   Owners: floating ladder H3 (I3), Fill blocks H1/H3, twin count with quads Stage-1 agent; the
+   lead assembles it. Suggested split: (a) `LadderFromPairs` (H3): from ≥ K gap-1 squares of SQ
+   with a density hypothesis, build Lad, blk0 and re-matched gap-1 squares; (b) `FillFromBlocks`:
+   ≥ 50 blocks among the rest; (c) `TwinCount`: tw of what remains ≤ TB A.
+3. `NumW A₀ c₁ c₂ c₃ TB LB`: targets c_i + 2 ≤ Φ(A/6), Φ(A/10), Φ(A/18); 4 ≤ Φ(A/32);
+   TB A + LB A + 11 ≤ Φ₆ + Φ₁₀ + Φ₁₈ (arithmetic, `roughCount_bound` + a grid).
+4. `ZSpecW tw c₁ c₂ c₃`: M3 instance proven; the quads instance (tw = twin count after quads)
+   and the greedy-X instance (smaller c_i) are the Stage-1 agent's / H2's. **Requirement for
+   them: prove exactly `ZSpecW tw c₁ c₂ c₃` (position- and A-free) for their tw and c_i.**
+
 ## 6. Log
 * 2026-12-06: plan written; ZSpec reuse identified; interfaces I1–I4 defined.
 * 2026-12-06: zero-sum quads evaluated (§5a): phase 1 reachable without H1, n₁ ≈ 3400–3900.
 * 2026-12-06: `lean/W1Interfaces.lean`: ZSpecW, LayoutW (I4), XSpecW, NumW; `w1_of_specs` and `zSpecW_m3` compile (propext, Classical.choice, Quot.sound).
+* 2026-12-06: `xSpecW_of`, `w1_of_parts` proven; W1 reduced to LayoutW, ReshapeSpec, NumW, ZSpecW.
