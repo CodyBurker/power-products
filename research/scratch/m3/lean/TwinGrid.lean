@@ -23,6 +23,7 @@ for all hull counts `k_g` (`M3I.HullFit g ⌈A/6⌉ Atop k_g`), stated as `M3I.T
   inequality in `A` (slope `0.0365 > 0`, threshold `16864` after removing all floors).
 * `twinHighSpec : M3I.TwinHighSpec` — one exact interval `[16818, 16899]`, then the linear closed form
   for `A ≥ 16900` (`linarith`). No regimes: `nsqBarI` is the regime-1 bound, valid for all NEED.
+* `twinSpec : M3I.TwinSpec` — (T) for every `A ≥ 16122` (`M3I.twinSpec_of`).
 Scripts: `lt/twin_grid_l3.py` (intervals), `lt/twin_lean_data.py` (K, N, u), `lt/closed_T.py` (u, A1).
 -/
 
@@ -131,6 +132,94 @@ theorem twinLowSpec : M3I.TwinLowSpec := by
   rcases Nat.lt_or_ge A 16494 with h'' | h''
   · exact tiv_sound tiv3 A hi Atop h' (by omega) hhi hAt
   · exact tiv_sound tiv4 A hi Atop h'' h2 hhi hAt
+
+/-! ## Closed form for `A ≥ 16900` (no square root) -/
+
+/-- The tangent points `u_g`. -/
+def uG : ℕ → ℕ
+  | 1 => 165 | 2 => 163 | 3 => 161 | 4 => 159 | 5 => 157 | 6 => 152 | 7 => 82 | 8 => 64
+  | 9 => 36 | 10 => 20 | _ => 0
+
+/-- `210 u_g − β_g`. -/
+def denG : ℕ → ℕ
+  | 1 => 35385 | 2 => 35385 | 3 => 35385 | 4 => 35385 | 5 => 35385 | 6 => 33826 | 7 => 16776
+  | 8 => 13162 | 9 => 7242 | 10 => 4164 | _ => 0
+
+theorem denG_eq : ∀ g ∈ List.range' 1 10,
+    denG g + dG g + EG g = 210 * uG g + 105 + 2 * dG g * (g + 1) := by decide
+
+/-- **Linear twinless bound**: `k (210 u_g − β_g) ≤ d_g s + 105 u_g²` (lag bound + `(k − u_g)² ≥ 0`). -/
+theorem hullFit_lin {g lo hi k s : ℕ} (h1 : 1 ≤ g) (h10 : g ≤ 10)
+    (hf : M3I.HullFit g lo hi k) (hs : hi + 1 ≤ lo + s) :
+    k * denG g ≤ dG g * s + 105 * (uG g * uG g) := by
+  obtain ⟨T, hlen, hp, hin, hnd, hq⟩ := hf
+  rcases Nat.eq_zero_or_pos k with hk0 | hkpos
+  · subst hk0; simp
+  obtain ⟨t, ht⟩ : ∃ t, t ∈ T := List.exists_mem_of_ne_nil T (by
+    rintro rfl; simp at hlen; omega)
+  have hlo := hin t ht
+  have hL := twinless_D_lag g h1 h10 lo hi T (by omega) hp hin hnd hq k (by omega)
+  have he := denG_eq g (by rw [List.mem_range'_1]; omega)
+  generalize dG g = D at hL he ⊢
+  generalize EG g = E at hL he ⊢
+  generalize uG g = U at he ⊢
+  generalize denG g = M at he ⊢
+  have hd : D * (hi + 1) ≤ D * lo + D * s := by rw [← mul_add]; exact Nat.mul_le_mul_left _ hs
+  have hsq : 2 * U * k ≤ k * k + U * U := by nlinarith [sq_nonneg ((k : ℤ) - U)]
+  have hke : k * M + k * D + k * E = 210 * (U * k) + 105 * k + 2 * k * D * (g + 1) := by
+    calc k * M + k * D + k * E = k * (M + D + E) := by ring
+      _ = k * (210 * U + 105 + 2 * D * (g + 1)) := by rw [he]
+      _ = _ := by ring
+  nlinarith
+
+/-- **(T) closed form for `A ≥ 16900`.** -/
+theorem twin_closed (A hi Atop : ℕ) (hA : 16900 ≤ A) (hhi : 100000 * hi ≤ 107346 * A + 34200000)
+    (hAt : Atop ≤ A + 100) : M3I.TwinIneq A hi Atop := by
+  intro k hkf
+  rw [sum_range'_ten]
+  have hw := atop_le_span hAt
+  have e1 := hullFit_lin (by norm_num) (by norm_num) (hkf 1 (by norm_num) (by norm_num)) hw
+  have e2 := hullFit_lin (by norm_num) (by norm_num) (hkf 2 (by norm_num) (by norm_num)) hw
+  have e3 := hullFit_lin (by norm_num) (by norm_num) (hkf 3 (by norm_num) (by norm_num)) hw
+  have e4 := hullFit_lin (by norm_num) (by norm_num) (hkf 4 (by norm_num) (by norm_num)) hw
+  have e5 := hullFit_lin (by norm_num) (by norm_num) (hkf 5 (by norm_num) (by norm_num)) hw
+  have e6 := hullFit_lin (by norm_num) (by norm_num) (hkf 6 (by norm_num) (by norm_num)) hw
+  have e7 := hullFit_lin (by norm_num) (by norm_num) (hkf 7 (by norm_num) (by norm_num)) hw
+  have e8 := hullFit_lin (by norm_num) (by norm_num) (hkf 8 (by norm_num) (by norm_num)) hw
+  have e9 := hullFit_lin (by norm_num) (by norm_num) (hkf 9 (by norm_num) (by norm_num)) hw
+  have e10 := hullFit_lin (by norm_num) (by norm_num) (hkf 10 (by norm_num) (by norm_num)) hw
+  simp only [denG, dG, uG] at e1 e2 e3 e4 e5 e6 e7 e8 e9 e10
+  have hs6 : 6 * tspan A ≤ 5 * A + 606 := by unfold tspan; omega
+  have hy : 600000 * (hi - (A + 5) / 6 - 12179) ≤ 544076 * A - 7102200000 := by omega
+  have hw' : 476 * ((hi - (A + 5) / 6 - 12179 + 475) / 476) ≤ hi - (A + 5) / 6 - 12179 + 475 :=
+    by rw [mul_comm]; exact Nat.div_mul_le_self _ _
+  have hy' : (544076 * A - 7102200000 : ℕ) + 7102200000 = 544076 * A := by omega
+  unfold M3I.nsqBarI
+  have r6 := (roughCount_bound (A / 6)).1
+  have r10 := (roughCount_bound (A / 10)).1
+  have r18 := (roughCount_bound (A / 18)).1
+  have d6 : A < 6 * (A / 6) + 6 := by omega
+  have d10 : A < 10 * (A / 10) + 10 := by omega
+  have d18 : A < 18 * (A / 18) + 18 := by omega
+  linarith
+
+/-- **F-(T): `M3I.TwinHighSpec`** ((T) for every `A ≥ 16818`): the exact interval
+`[16818, 16899]`, then `twin_closed`. -/
+theorem tivHigh_ok : tivOK 16818 16899 [164, 163, 161, 159, 157, 149, 75, 58, 32, 19]
+    [165, 164, 162, 160, 158, 166, 327, 422, 820, 1448] = true := by
+  decide +kernel
+
+theorem twinHighSpec : M3I.TwinHighSpec := by
+  intro A hi Atop hA hhi hAt
+  rcases Nat.lt_or_ge A 16900 with h | h
+  · exact tiv_sound tivHigh_ok A hi Atop hA (by omega) hhi hAt
+  · exact twin_closed A hi Atop h hhi hAt
+
+/-- (T) for every `A ≥ 16122`. -/
+theorem twinSpec : M3I.TwinSpec := M3I.twinSpec_of twinLowSpec twinHighSpec
+
+#print axioms twinHighSpec
+#print axioms twinSpec
 
 #print axioms twinLowSpec
 
