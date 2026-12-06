@@ -10,9 +10,9 @@ Scratch module (not part of the Lake library). Every `…W` below is a *definiti
 `w1_of_specs` is a real theorem: if the specs hold, every `n ≥ n₁` has a solution.
 
 W1 = M3's layout and balance back end with a new exponent partition:
-* `LayoutW n₁ A₀` (I4): `layout_m3e`'s conclusion for small A, without M3's room facts, with the
-  only room W1 needs: `A + 210 ≤ hi` (windows 108 above `Atop ≤ A + 100`).
-* `XSpecW A₀ tw TB LB` (I1 + I3 + windows): squares of `E` = rung-0 block, floating ladder `Lad`
+* `LayoutW n₁ A₀ R` (I4): `layout_m3e`'s conclusion for small A, without M3's room facts, with
+  room `A + R ≤ hi` (R = 210: windows 108 above `Atop ≤ A + 100`; R = 412: also 51 blocks).
+* `XSpecW A₀ R tw TB LB` (I1 + I3 + windows): squares of `E` = rung-0 block, floating ladder `Lad`
   (gap-1 pairs at any distance; at most `LB A` squares), ≥ 50 `Fill` blocks taken anywhere in `E`,
   and `Rest` with twin count `tw Rest ≤ TB A`.
 * `ZSpecW tw c₁ c₂ c₃`: `ZSpec` with the twinless count abstracted (`tw`; quads: Stage-1 agent's
@@ -51,18 +51,18 @@ theorem zSpecW_m3 : ZSpecW twinlessNB 221 105 93 := lemmaZ_m3
 
 /-- **I4: layout for small A.** The conclusion of `layout_m3e` without `LowFacts`, plus the room
 W1 needs (`A + 210 ≤ hi`, so that the 108-cell patch fits above `Atop ≤ A + 100`). -/
-def LayoutW (n₁ A₀ : ℕ) : Prop :=
+def LayoutW (n₁ A₀ R : ℕ) : Prop :=
   ∀ n, n₁ ≤ n → ∃ (r A : ℕ) (gads : List (Tile × ℕ)) (Del Add : List ℕ) (Atop kh : ℕ),
-    A₀ ≤ A ∧ A + 210 ≤ 2 * n - coreJ r ∧ SWBlock r A Del Add Atop ∧
+    A₀ ≤ A ∧ A + R ≤ 2 * n - coreJ r ∧ SWBlock r A Del Add Atop ∧
     EFacts A (2 * n - coreJ r) Del (expList A (2 * n) (coreJ r) Del Add) Atop kh ∧
     LayoutBody n r A gads Del Add
 
 /-- **X for W1 (I1 + I3 + windows/parity).** The exponent partition: rung-0 block, floating
 ladder (squares made of two gap-1 pairs, anywhere), filler blocks (anywhere in `E`), `Rest`.
 `LB A` bounds the ladder length, `TB A` the twin count `tw` of `Rest`. -/
-def XSpecW (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) : Prop :=
+def XSpecW (A₀ R : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) : Prop :=
   ∀ (A hi Atop kh : ℕ) (Del E : List ℕ),
-    A₀ ≤ A → A + 210 ≤ hi → hi ≤ 2 * A + 26 → E.Nodup → E.length % 4 = 0 →
+    A₀ ≤ A → A + R ≤ hi → hi ≤ 2 * A + 26 → E.Nodup → E.length % 4 = 0 →
     (E.countP (fun x => x % 2 = 1)) % 2 = 0 → EFacts A hi Del E Atop kh →
     ∃ (blk0 : Quad) (Lad Fill Rest : List Quad),
       ((blk0 :: (Lad ++ Fill ++ Rest)).flatMap sqList).Perm E ∧
@@ -82,8 +82,8 @@ def NumW (A₀ c₁ c₂ c₃ : ℕ) (TB LB : ℕ → ℕ) : Prop :=
     TB A + LB A + 5 + 6 ≤ roughCount (A / 6) + roughCount (A / 10) + roughCount (A / 18)
 
 /-- **M for W1.** -/
-theorem w1_of_specs (n₁ A₀ c₁ c₂ c₃ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ)
-    (hL : LayoutW n₁ A₀) (hX : XSpecW A₀ tw TB LB) (hN : NumW A₀ c₁ c₂ c₃ TB LB)
+theorem w1_of_specs (n₁ A₀ R c₁ c₂ c₃ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ)
+    (hL : LayoutW n₁ A₀ R) (hX : XSpecW A₀ R tw TB LB) (hN : NumW A₀ c₁ c₂ c₃ TB LB)
     (hZ : ZSpecW tw c₁ c₂ c₃) : ∀ n, n₁ ≤ n → Nonempty (Solution n) := by
   intro n hn
   obtain ⟨r, A, gads, Del, Add, Atop, kh, hA, hroom, -, hE, hB⟩ := hL n hn
@@ -159,7 +159,7 @@ def ReshapeSpec (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) : Pr
       tw Rest ≤ TB A
 
 theorem xSpecW_of (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) (hW : WindowSpec)
-    (hR : ReshapeSpec A₀ tw TB LB) : XSpecW A₀ tw TB LB := by
+    (hR : ReshapeSpec A₀ tw TB LB) : XSpecW A₀ 210 tw TB LB := by
   intro A hi Atop kh Del E hA hroom hhi2 hEnd hE4 hEodd hEF
   obtain ⟨-, hAAt, hAt100, -, hEmem, hEtop, -, -, hEgap⟩ := hEF
   set B := hi - 108 with hBdef
@@ -233,9 +233,326 @@ theorem xSpecW_of (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) (h
 /-- **W1 from its open nodes.** Layout for small A (I4), the reshape (I1 + I3, quads' twin count),
 the numeric conditions and the balance node. Windows are M3's (windowSpec, PROVEN). -/
 theorem w1_of_parts (n₁ A₀ c₁ c₂ c₃ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ)
-    (hL : LayoutW n₁ A₀) (hR : ReshapeSpec A₀ tw TB LB) (hN : NumW A₀ c₁ c₂ c₃ TB LB)
+    (hL : LayoutW n₁ A₀ 210) (hR : ReshapeSpec A₀ tw TB LB) (hN : NumW A₀ c₁ c₂ c₃ TB LB)
     (hZ : ZSpecW tw c₁ c₂ c₃) : ∀ n, n₁ ≤ n → Nonempty (Solution n) :=
-  w1_of_specs n₁ A₀ c₁ c₂ c₃ tw TB LB hL (xSpecW_of A₀ tw TB LB windowSpec hR) hN hZ
+  w1_of_specs n₁ A₀ 210 c₁ c₂ c₃ tw TB LB hL (xSpecW_of A₀ tw TB LB windowSpec hR) hN hZ
+
+
+/-! ## Phase 1a: Fill from the top interval (room `A + 412 ≤ hi`)
+
+`xSpecW_ofF`: cut `E ∩ [1, B]` with `B = hi − 312`; the 204 cells `(B, B + 204]` (all in `E`,
+`Atop ≤ B`) are the rung-0 block and 50 Fill blocks, explicitly; the 108 cells above are M3's
+window patch. What is left is `LadSpec`: the floating ladder from `SQ ++ SQW` and the twin count.
+`LadSpec` splits further into `LadPick` (H3: ladder from the gap-1 squares of `SQ`, the other
+gap-1 pairs re-matched with ordered disjoint hulls) and `TwinCount` (the twin count of
+`SQ.filter (p ≠ 1) ++ SQW ++ R1`, an explicit hypothesis until the quad lemmas are in). -/
+
+/-- `m` consecutive blocks `(s + 4j, …, s + 4j + 3)`, `j < m`. -/
+def fillBlocks (s : ℕ) : ℕ → List Quad
+  | 0 => []
+  | m + 1 => fillBlocks s m ++ [(s + 4 * m, s + 4 * m + 1, s + 4 * m + 2, s + 4 * m + 3)]
+
+theorem fillBlocks_length (s : ℕ) : ∀ m, (fillBlocks s m).length = m
+  | 0 => rfl
+  | m + 1 => by simp [fillBlocks, fillBlocks_length s m]
+
+theorem fillBlocks_blk (s : ℕ) : ∀ m, ∀ q ∈ fillBlocks s m, IsBlk q
+  | 0 => by simp [fillBlocks]
+  | m + 1 => by
+    intro q hq
+    simp only [fillBlocks, List.mem_append, List.mem_singleton] at hq
+    rcases hq with hq | rfl
+    · exact fillBlocks_blk s m q hq
+    · simp [IsBlk, IsSq]; omega
+
+theorem fillBlocks_cells (s : ℕ) : ∀ m, (fillBlocks s m).flatMap sqList = List.range' s (4 * m)
+  | 0 => rfl
+  | m + 1 => by
+    rw [fillBlocks, List.flatMap_append, fillBlocks_cells s m,
+      show 4 * (m + 1) = 4 * m + 4 by ring, ← List.range'_append]
+    simp [sqList, List.range'_succ]
+
+/-- Cells of `[s, s + 4m)` with `m + 1` blocks: rung-0 block `(s, …, s + 3)` and `fillBlocks`. -/
+theorem blocks_cells (s m : ℕ) :
+    sqList (s, s + 1, s + 2, s + 3) ++ (fillBlocks (s + 4) m).flatMap sqList =
+      List.range' s (4 + 4 * m) := by
+  rw [fillBlocks_cells, ← List.range'_append]
+  simp [sqList, List.range'_succ]
+
+/-- **Ladder + twin count (phase 1a).** Input as `ReshapeSpec`, with `B + 312 = hi` and the window
+patch at `B + 205`; all cells of `SQ ++ SQW` lie in `E`. Output: ladder `Lad` and `Rest`, a re-cut
+of the cells of `SQ ++ SQW`. -/
+def LadSpec (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) : Prop :=
+  ∀ (E L : List ℕ) (A hi Atop kh B : ℕ) (SQ : List Quad) (LP : List (ℕ × ℕ)) (SQW : List Quad),
+    A₀ ≤ A → A + 412 ≤ hi → hi ≤ 2 * A + 26 → B + 312 = hi → A ≤ Atop → Atop ≤ A + 100 →
+    (∀ x ∈ E, 0 < x ∧ A ≤ 6 * x ∧ x ≤ hi) →
+    XP.GSet E L A hi Atop kh B SQ LP → LP.length ≤ 10 →
+    (SQW.flatMap sqList).Perm (LP.flatMap pcells ++ List.range' (B + 205) 108) →
+    (∀ q ∈ SQW, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20) →
+    (SQW.filter (fun q => 10 < sqP q)).length ≤ 1 →
+    ((SQW.filter nonBlk).map ish).toFinset.card ≤ LP.length + 5 →
+    (∀ c ∈ (SQ ++ SQW).flatMap sqList, c ∈ E) →
+    ∃ (Lad Rest : List Quad),
+      ((Lad ++ Rest).flatMap sqList).Perm ((SQ ++ SQW).flatMap sqList) ∧
+      (∀ q ∈ Lad ++ Rest, SqN q) ∧ (∀ q ∈ Lad, q.2.1 = q.1 + 1) ∧
+      33 ≤ Lad.length ∧ Lad.length ≤ LB A ∧
+      (∃ C : List ℕ, C.Perm (1 :: Lad.map sqQ) ∧ Complete C) ∧
+      310 ≤ (Lad.map sqQ).sum ∧
+      (∀ q ∈ Rest, 1 ≤ sqP q ∧ sqP q ≤ 20 ∧ sqQ q ≤ (Lad.map sqQ).sum + 1) ∧
+      (Rest.filter (fun q => 10 < sqP q)).length ≤ 1 ∧
+      tw Rest ≤ TB A
+
+/-- **X for W1, phase 1a: proven from `WindowSpec` and `LadSpec`** (room `A + 412 ≤ hi`). -/
+theorem xSpecW_ofF (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) (hW : WindowSpec)
+    (hR : LadSpec A₀ tw TB LB) : XSpecW A₀ 412 tw TB LB := by
+  intro A hi Atop kh Del E hA hroom hhi2 hEnd hE4 hEodd hEF
+  obtain ⟨-, hAAt, hAt100, -, hEmem, hEtop, -, -, hEgap⟩ := hEF
+  set B := hi - 312 with hBdef
+  have hEtop' : ∀ x, Atop < x → x ≤ hi → x ∈ E := fun x h1 h2 => hEtop x (by omega) h2 (by omega)
+  have hlo : ∀ x ∈ E, (A + 5) / 6 ≤ x := fun x hx => by have := hEmem x hx; omega
+  set L := (List.range (B + 1)).filter (fun x => decide (x ∈ E)) with hLdef
+  have hLmem : ∀ x, x ∈ L ↔ x ∈ E ∧ x ≤ B := by
+    intro x
+    rw [hLdef, List.mem_filter, List.mem_range, decide_eq_true_eq]
+    constructor
+    · rintro ⟨h1, h2⟩; exact ⟨h2, by omega⟩
+    · rintro ⟨h1, h2⟩; exact ⟨by omega, h1⟩
+  have hLsort : L.Pairwise (· < ·) := List.pairwise_lt_range.sublist List.filter_sublist
+  have hLnd : L.Nodup := hLsort.imp (fun h => Nat.ne_of_lt h)
+  have hnd2 : (L ++ List.range' (B + 1) 312).Nodup := by
+    refine List.nodup_append.2 ⟨hLnd, List.nodup_range', ?_⟩
+    intro a ha b hb
+    rw [hLmem] at ha
+    rw [List.mem_range'_1] at hb
+    omega
+  have hEperm : E.Perm (L ++ List.range' (B + 1) 312) := by
+    rw [List.perm_ext_iff_of_nodup hEnd hnd2]
+    intro x
+    rw [List.mem_append, hLmem, List.mem_range'_1]
+    constructor
+    · intro hx
+      have := hEmem x hx
+      by_cases hxB : x ≤ B
+      · exact Or.inl ⟨hx, hxB⟩
+      · right; omega
+    · rintro (h | h)
+      · exact h.1
+      · exact hEtop' x (by omega) (by omega)
+  have hlen := hEperm.length_eq
+  rw [List.length_append, List.length_range'] at hlen
+  have hodd := hEperm.countP_eq (fun x => decide (x % 2 = 1))
+  rw [List.countP_append] at hodd
+  have hc := XP.countP_odd_range' (B + 1) 156
+  rw [show 2 * 156 = 312 by rfl] at hc
+  have hLodd : L.countP (fun x => decide (x % 2 = 1)) % 2 = 0 := by omega
+  obtain ⟨SQ, LP, hGP⟩ := gp_aux L hLsort (by omega)
+  have G : XP.GSet E L A hi Atop kh B SQ LP :=
+    ⟨hLmem, hLsort, hEtop', by omega, by omega, hlo, hEgap, hGP⟩
+  have hcnt := hGP.1.countP_eq (fun x => decide (x % 2 = 1))
+  rw [List.countP_append] at hcnt
+  have hsqodd := XP.countP_odd_flat_sq SQ (fun q hq => (G.sq_bounds hq).1.1)
+  have hlpodd := XP.countP_odd_pcells LP
+  have hLPodd : (LP.filter (fun p => p.2 % 2 = 1)).length % 2 = 0 := by omega
+  have hlen2 := hGP.1.length_eq
+  rw [List.length_append, length_flat_sq, XP.length_flat_pcells] at hlen2
+  have hpar := XP.len_filter_parity LP
+  have hLPev : (LP.filter (fun p => p.2 % 2 = 0)).length % 2 = 0 := by omega
+  obtain ⟨hlpb, hbig⟩ := G.lp_bounds
+  have hLPin : ∀ p ∈ LP, 1 ≤ p.2 ∧ p.2 ≤ 20 ∧ p.1 + p.2 < B + 205 := fun p hp =>
+    ⟨(hlpb p hp).1, (hlpb p hp).2, by have := (G.lp_info hp).2.2; omega⟩
+  obtain ⟨SQW, hWperm, hWsq, hWbig, hWcard⟩ := hW LP (B + 205) hGP.2.2.2.1 hLPin hbig hLPodd hLPev
+  have hLP10 := XP.LP_length_le LP hGP.2.2.2.1 hlpb hbig hLPodd hLPev
+  have hsplit : List.range' (B + 1) 312 = List.range' (B + 1) 204 ++ List.range' (B + 205) 108 := by
+    rw [List.range'_append]
+  have hperm0 : ((SQ ++ SQW).flatMap sqList ++ List.range' (B + 1) 204).Perm E := by
+    refine List.Perm.trans ?_ hEperm.symm
+    rw [hsplit, List.perm_iff_count]
+    intro z
+    have c1 := List.perm_iff_count.1 hGP.1 z
+    have c3 := List.perm_iff_count.1 hWperm z
+    simp only [List.flatMap_append, List.count_append] at c1 c3 ⊢
+    omega
+  have hcellE : ∀ c ∈ (SQ ++ SQW).flatMap sqList, c ∈ E := fun c hc =>
+    hperm0.subset (List.mem_append_left _ hc)
+  obtain ⟨Lad, Rest, hp, hsq, hLad, hLl, hLB, hC, hS, hRest, hR1, htw⟩ :=
+    hR E L A hi Atop kh B SQ LP SQW hA hroom hhi2 (by omega) hAAt hAt100 hEmem G hLP10 hWperm
+      hWsq hWbig hWcard hcellE
+  have hcells := blocks_cells (B + 1) 50
+  rw [show 4 + 4 * 50 = 204 by rfl] at hcells
+  refine ⟨(B + 1, B + 1 + 1, B + 1 + 2, B + 1 + 3), Lad, fillBlocks (B + 1 + 4) 50, Rest, ?_, ?_,
+    ?_, hLad, fillBlocks_blk _ _, by rw [fillBlocks_length], hLl, hLB, hC, hS, hRest, hR1, htw⟩
+  · refine List.Perm.trans ?_ hperm0
+    rw [List.perm_iff_count]
+    intro z
+    have c1 := List.perm_iff_count.1 hp z
+    have c2 := congrArg (List.count z) hcells
+    simp only [List.flatMap_cons, List.flatMap_append, List.count_append] at c1 c2 ⊢
+    omega
+  · intro q hq
+    simp only [List.mem_cons, List.mem_append] at hq
+    rcases hq with rfl | (hq | hq) | hq
+    · simp [SqN, IsSq]; omega
+    · exact hsq q (List.mem_append_left _ hq)
+    · exact XP.blk_sqn (fillBlocks_blk _ _ q hq)
+    · exact hsq q (List.mem_append_right _ hq)
+  · simp [IsBlk, IsSq]; omega
+
+/-- **W1, phase 1a, from its open nodes.** -/
+theorem w1_of_partsF (n₁ A₀ c₁ c₂ c₃ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ)
+    (hL : LayoutW n₁ A₀ 412) (hR : LadSpec A₀ tw TB LB) (hN : NumW A₀ c₁ c₂ c₃ TB LB)
+    (hZ : ZSpecW tw c₁ c₂ c₃) : ∀ n, n₁ ≤ n → Nonempty (Solution n) :=
+  w1_of_specs n₁ A₀ 412 c₁ c₂ c₃ tw TB LB hL (xSpecW_ofF A₀ tw TB LB windowSpec hR) hN hZ
+
+
+/-! ### `LadSpec` split: ladder (H3) and twin count (quads)
+
+`R1` = the gap-1 squares of `SQ` that are not used by the ladder, re-matched with ordered
+disjoint hulls (e.g. consecutively). `Rest = SQ.filter (p ≠ 1) ++ SQW ++ R1`. -/
+
+/-- **Floating ladder (H3, I3 form).** From the gap-1 squares of the gap pairing `SQ`: a ladder
+`Lad` and the re-matched remainder `R1` (same cells), with `ΣQ + 1 + ⌈A/6⌉ ≥ hi` (so every square
+of `E` has `q ≤ ΣQ + 1`). -/
+def LadPick (A₀ : ℕ) (LB : ℕ → ℕ) : Prop :=
+  ∀ (E L : List ℕ) (A hi Atop kh B : ℕ) (SQ : List Quad) (LP : List (ℕ × ℕ)),
+    A₀ ≤ A → A + 412 ≤ hi → hi ≤ 2 * A + 26 → B + 312 = hi → A ≤ Atop → Atop ≤ A + 100 →
+    (∀ x ∈ E, 0 < x ∧ A ≤ 6 * x ∧ x ≤ hi) →
+    XP.GSet E L A hi Atop kh B SQ LP →
+    ∃ (Lad R1 : List Quad),
+      ((Lad ++ R1).flatMap sqList).Perm ((SQ.filter (fun q => sqP q = 1)).flatMap sqList) ∧
+      (∀ q ∈ Lad ++ R1, SqN q ∧ q.2.1 = q.1 + 1) ∧
+      R1.Pairwise (fun s t => s.2.2.2 < t.1) ∧
+      33 ≤ Lad.length ∧ Lad.length ≤ LB A ∧
+      (∃ C : List ℕ, C.Perm (1 :: Lad.map sqQ) ∧ Complete C) ∧
+      310 ≤ (Lad.map sqQ).sum ∧ hi ≤ (Lad.map sqQ).sum + 1 + (A + 5) / 6
+
+/-- **Twin count (explicit hypothesis; quads: Stage-1 agent).** For every re-matched gap-1
+remainder `R1` (ordered disjoint hulls, cells in `L`), the twin count of
+`Rest = SQ.filter (p ≠ 1) ++ SQW ++ R1` is at most `TB A`. -/
+def TwinCount (A₀ : ℕ) (tw : List Quad → ℕ) (TB : ℕ → ℕ) : Prop :=
+  ∀ (E L : List ℕ) (A hi Atop kh B : ℕ) (SQ : List Quad) (LP : List (ℕ × ℕ))
+    (SQW R1 : List Quad),
+    A₀ ≤ A → A + 412 ≤ hi → hi ≤ 2 * A + 26 → B + 312 = hi → A ≤ Atop → Atop ≤ A + 100 →
+    (∀ x ∈ E, 0 < x ∧ A ≤ 6 * x ∧ x ≤ hi) →
+    XP.GSet E L A hi Atop kh B SQ LP → LP.length ≤ 10 →
+    (SQW.flatMap sqList).Perm (LP.flatMap pcells ++ List.range' (B + 205) 108) →
+    (∀ q ∈ SQW, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20) →
+    ((SQW.filter nonBlk).map ish).toFinset.card ≤ LP.length + 5 →
+    (∀ q ∈ R1, SqN q ∧ q.2.1 = q.1 + 1) → R1.Pairwise (fun s t => s.2.2.2 < t.1) →
+    (∀ c ∈ R1.flatMap sqList, c ∈ L) →
+    tw (SQ.filter (fun q => !decide (sqP q = 1)) ++ SQW ++ R1) ≤ TB A
+
+/-- **`LadSpec` from the ladder (H3) and the twin count.** -/
+theorem ladSpec_of (A₀ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ) (hP : LadPick A₀ LB)
+    (hT : TwinCount A₀ tw TB) : LadSpec A₀ tw TB LB := by
+  intro E L A hi Atop kh B SQ LP SQW hA hroom hhi2 hB hAAt hAt100 hEmem G hLP10 hWperm hWsq hWbig
+    hWcard hcellE
+  obtain ⟨Lad, R1, hp1, hsq1, hord, hLl, hLB, hC, hS, hNEED⟩ :=
+    hP E L A hi Atop kh B SQ LP hA hroom hhi2 hB hAAt hAt100 hEmem G
+  have hpart := (List.filter_append_perm (fun q => decide (sqP q = 1)) SQ).flatMap_right sqList
+  have hpermF : ((Lad ++ (SQ.filter (fun q => !decide (sqP q = 1)) ++ SQW ++ R1)).flatMap
+      sqList).Perm ((SQ ++ SQW).flatMap sqList) := by
+    rw [List.perm_iff_count]
+    intro z
+    have c1 := List.perm_iff_count.1 hp1 z
+    have c2 := List.perm_iff_count.1 hpart z
+    simp only [List.flatMap_append, List.count_append] at c1 c2 ⊢
+    omega
+  have hR1L : ∀ c ∈ R1.flatMap sqList, c ∈ L := by
+    intro c hc
+    have h1 : c ∈ (Lad ++ R1).flatMap sqList := by
+      rw [List.flatMap_append]; exact List.mem_append_right _ hc
+    have h2 := hp1.subset h1
+    have h3 : c ∈ SQ.flatMap sqList := by
+      obtain ⟨q, hq, hcq⟩ := List.mem_flatMap.1 h2
+      exact List.mem_flatMap.2 ⟨q, (List.mem_filter.1 hq).1, hcq⟩
+    exact G.hGP.1.symm.subset (List.mem_append_left _ h3)
+  have htw := hT E L A hi Atop kh B SQ LP SQW R1 hA hroom hhi2 hB hAAt hAt100 hEmem G hLP10 hWperm
+    hWsq hWcard (fun q hq => hsq1 q (List.mem_append_right _ hq)) hord hR1L
+  have hcellR : ∀ q ∈ Lad ++ (SQ.filter (fun q => !decide (sqP q = 1)) ++ SQW ++ R1),
+      ∀ c ∈ sqList q, c ∈ E := fun q hq c hc =>
+    hcellE c (hpermF.subset (List.mem_flatMap.2 ⟨q, hq, hc⟩))
+  have hsqR : ∀ q ∈ SQ.filter (fun q => !decide (sqP q = 1)) ++ SQW ++ R1,
+      SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20 ∧ (q ∈ SQW ∨ sqP q ≤ 10) := by
+    intro q hq
+    simp only [List.mem_append, List.mem_filter] at hq
+    rcases hq with (⟨hq, -⟩ | hq) | hq
+    · have := G.sq_bounds hq; exact ⟨this.1, this.2.1, by omega, Or.inr this.2.2⟩
+    · have := hWsq q hq; exact ⟨this.1, this.2.1, this.2.2, Or.inl hq⟩
+    · have := hsq1 q (List.mem_append_right _ hq)
+      simp only [sqP]; exact ⟨this.1, by omega, by omega, Or.inr (by omega)⟩
+  refine ⟨Lad, SQ.filter (fun q => !decide (sqP q = 1)) ++ SQW ++ R1, hpermF, ?_,
+    fun q hq => (hsq1 q (List.mem_append_left _ hq)).2, hLl, hLB, hC, hS, ?_, ?_, htw⟩
+  · intro q hq
+    rcases List.mem_append.1 hq with hq | hq
+    · exact (hsq1 q (List.mem_append_left _ hq)).1
+    · exact (hsqR q hq).1
+  · intro q hq
+    obtain ⟨⟨hsq, hq1, hq2⟩, hp1, hp2, -⟩ := hsqR q hq
+    have h1 := hEmem _ (hcellR q (List.mem_append_right _ hq) q.1 (by simp [sqList]))
+    have h2 := hEmem _ (hcellR q (List.mem_append_right _ hq) q.2.2.2 (by simp [sqList]))
+    simp only [IsSq] at hsq
+    simp only [sqQ]
+    refine ⟨hp1, hp2, ?_⟩
+    omega
+  · rw [List.filter_append, List.filter_append, List.length_append, List.length_append]
+    have e1 : (SQ.filter (fun q => !decide (sqP q = 1))).filter (fun q => 10 < sqP q) = [] := by
+      rw [List.filter_eq_nil_iff]
+      intro q hq
+      have := (hsqR q (List.mem_append_left _ (List.mem_append_left _ hq))).2.2.2
+      have := (G.sq_bounds (List.mem_filter.1 hq).1).2.2
+      simp only [decide_eq_true_eq]; omega
+    have e2 : R1.filter (fun q => 10 < sqP q) = [] := by
+      rw [List.filter_eq_nil_iff]
+      intro q hq
+      have := (hsq1 q (List.mem_append_right _ hq)).2
+      simp [sqP, this]
+    rw [e1, e2]
+    simpa using hWbig
+
+/-- **W1 phase 1a from the open nodes**: layout (room 412), ladder (H3), twin count, numerics,
+balance. -/
+theorem w1_of_partsL (n₁ A₀ c₁ c₂ c₃ : ℕ) (tw : List Quad → ℕ) (TB LB : ℕ → ℕ)
+    (hL : LayoutW n₁ A₀ 412) (hP : LadPick A₀ LB) (hT : TwinCount A₀ tw TB)
+    (hN : NumW A₀ c₁ c₂ c₃ TB LB) (hZ : ZSpecW tw c₁ c₂ c₃) :
+    ∀ n, n₁ ≤ n → Nonempty (Solution n) :=
+  w1_of_partsF n₁ A₀ c₁ c₂ c₃ tw TB LB hL (ladSpec_of A₀ tw TB LB hP hT) hN hZ
+
+/-! ## NumW: the numeric conditions from `roughCount_bound` -/
+
+/-- **NumW from linear inequalities** (`8x ≤ 35 Φ(x) + 53`). The targets are checked at `A₀`
+(monotone); (T) is a hypothesis linear in `A / 6`, `A / 10`, `A / 18`. -/
+theorem numW_of (A₀ c₁ c₂ c₃ : ℕ) (TB LB : ℕ → ℕ)
+    (h6 : 35 * (c₁ + 2) + 53 ≤ 8 * (A₀ / 6)) (h10 : 35 * (c₂ + 2) + 53 ≤ 8 * (A₀ / 10))
+    (h18 : 35 * (c₃ + 2) + 53 ≤ 8 * (A₀ / 18)) (h32 : 193 ≤ 8 * (A₀ / 32))
+    (hT : ∀ A, A₀ ≤ A → 35 * (TB A + LB A + 11) + 159 ≤ 8 * (A / 6) + 8 * (A / 10) + 8 * (A / 18)) :
+    NumW A₀ c₁ c₂ c₃ TB LB := by
+  intro A hA
+  have m6 : A₀ / 6 ≤ A / 6 := Nat.div_le_div_right hA
+  have m10 : A₀ / 10 ≤ A / 10 := Nat.div_le_div_right hA
+  have m18 : A₀ / 18 ≤ A / 18 := Nat.div_le_div_right hA
+  have m32 : A₀ / 32 ≤ A / 32 := Nat.div_le_div_right hA
+  have b6 := (roughCount_bound (A / 6)).1
+  have b10 := (roughCount_bound (A / 10)).1
+  have b18 := (roughCount_bound (A / 18)).1
+  have b32 := (roughCount_bound (A / 32)).1
+  have := hT A hA
+  refine ⟨by omega, by omega, by omega, by omega, by omega⟩
+
+/-- **NumW with constant bounds** `TB = t`, `LB = l`: everything is checked at `A₀`. -/
+theorem numW_const (A₀ c₁ c₂ c₃ t l : ℕ)
+    (h6 : 35 * (c₁ + 2) + 53 ≤ 8 * (A₀ / 6)) (h10 : 35 * (c₂ + 2) + 53 ≤ 8 * (A₀ / 10))
+    (h18 : 35 * (c₃ + 2) + 53 ≤ 8 * (A₀ / 18)) (h32 : 193 ≤ 8 * (A₀ / 32))
+    (hT : 35 * (t + l + 11) + 159 ≤ 8 * (A₀ / 6) + 8 * (A₀ / 10) + 8 * (A₀ / 18)) :
+    NumW A₀ c₁ c₂ c₃ (fun _ => t) (fun _ => l) := by
+  refine numW_of A₀ c₁ c₂ c₃ _ _ h6 h10 h18 h32 (fun A hA => ?_)
+  have m6 : A₀ / 6 ≤ A / 6 := Nat.div_le_div_right hA
+  have m10 : A₀ / 10 ≤ A / 10 := Nat.div_le_div_right hA
+  have m18 : A₀ / 18 ≤ A / 18 := Nat.div_le_div_right hA
+  omega
+
+/-- Example: the M3 target table at `A₀ = 7614` (`A₀ / 18 = 423`). -/
+example : 35 * (93 + 2) + 53 ≤ 8 * (7614 / 18) ∧ 35 * (221 + 2) + 53 ≤ 8 * (7614 / 6) ∧
+    35 * (105 + 2) + 53 ≤ 8 * (7614 / 10) ∧ 193 ≤ 8 * (7614 / 32) := by decide
 
 end W1
 end PowerProducts
@@ -244,3 +561,9 @@ end PowerProducts
 #print axioms PowerProducts.W1.zSpecW_m3
 #print axioms PowerProducts.W1.xSpecW_of
 #print axioms PowerProducts.W1.w1_of_parts
+#print axioms PowerProducts.W1.xSpecW_ofF
+#print axioms PowerProducts.W1.w1_of_partsF
+#print axioms PowerProducts.W1.ladSpec_of
+#print axioms PowerProducts.W1.w1_of_partsL
+#print axioms PowerProducts.W1.numW_of
+#print axioms PowerProducts.W1.numW_const
