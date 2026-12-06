@@ -1371,8 +1371,108 @@ theorem runSpec : RunSpec := by
         rw [pLPs.length_eq, hsplit.length_eq, List.length_append]; omega
       simp at h4; omega
   · -- one big gap `b`
-    sorry
+    obtain ⟨hb10, hb20, hab⟩ := hLbmem (a, b) (by rw [hLbc]; simp)
+    simp only at hb10 hb20 hab
+    rw [hLbc] at hodd' hev'
+    -- the big table entry
+    have hj : b - 11 < bigW.length := by rw [bigW_len, List.length_range']; omega
+    have hj' : b - 11 < (List.range' 11 10).length := by rw [List.length_range']; omega
+    have hmemB : ((List.range' 11 10)[b - 11]'hj', bigW[b - 11]'hj) ∈ (List.range' 11 10).zip bigW := by
+      rw [List.mem_iff_getElem]
+      exact ⟨b - 11, by rw [List.length_zip]; omega, List.getElem_zip⟩
+    have hbig := bigW_ok _ hmemB
+    have hrb : (List.range' 11 10)[b - 11]'hj' = b := by rw [List.getElem_range']; omega
+    simp only [hrb] at hbig
+    generalize bigW[b - 11]'hj = wb at hbig
+    obtain ⟨yb, yc, Fb⟩ := wb
+    simp only [bigOK, Bool.and_eq_true, List.isPerm_iff, List.all_eq_true] at hbig
+    obtain ⟨hpb, hFb⟩ := hbig
+    -- the small entry has the compensator `cB b`
+    have hex : extrasOf l = [cB b] ∧ ¬ (gOdd l % 2 = 1 ∧ gEven l % 2 = 1) := by
+      unfold extrasOf cB gOdd gEven
+      by_cases hb2 : b % 2 = 1
+      · have c1 : List.countP (fun p : ℕ × ℕ => decide (p.2 % 2 = 1)) [(a, b)] = 1 := by
+          simp [hb2]
+        have c0 : List.countP (fun p : ℕ × ℕ => decide (p.2 % 2 = 0)) [(a, b)] = 0 := by
+          simp; omega
+        rw [c1] at hodd'
+        rw [c0] at hev'
+        rw [if_pos (by omega), if_neg (by omega), if_pos hb2]
+        simp only [List.singleton_append, List.append_nil, true_and]; omega
+      · have c1 : List.countP (fun p : ℕ × ℕ => decide (p.2 % 2 = 1)) [(a, b)] = 0 := by
+          simp [hb2]
+        have c0 : List.countP (fun p : ℕ × ℕ => decide (p.2 % 2 = 0)) [(a, b)] = 1 := by
+          simp; omega
+        rw [c1] at hodd'
+        rw [c0] at hev'
+        rw [if_neg (by omega), if_pos (by omega), if_neg hb2]
+        simp only [List.nil_append, true_and]; omega
+    rcases hsmall with ⟨h1, h2⟩ | ⟨⟨⟨hPl, hEl⟩, hperm⟩, hF⟩
+    · exact absurd ⟨h1, h2⟩ hex.2
+    replace hex := hex.1
+    rw [hex] at hEl
+    obtain ⟨⟨c, xe⟩, rfl⟩ : ∃ e, E = [e] := by
+      rcases E with _ | ⟨e, _ | ⟨e', E⟩⟩
+      · simp at hEl
+      · exact ⟨e, rfl⟩
+      · simp at hEl
+    simp only [List.map_cons, List.map_nil, List.cons.injEq, and_true] at hEl
+    subst hEl
+    have hcB : 1 ≤ cB b ∧ cB b ≤ 2 := by unfold cB; split_ifs <;> omega
+    have hxe : xe + cB b < 20 := by
+      have : xe + cB b ∈ List.range' 0 20 :=
+        hperm.subset (List.mem_append_left _ (List.mem_append_right _ (by simp [pc])))
+      have := mem_range'_lt this; omega
+    obtain ⟨B, hB⟩ : ∃ B : List Quad,
+        B = [patchSq (a, b) (P2 + yb), (P1 + xe, P1 + xe + cB b, P2 + yc, P2 + yc + cB b)] := ⟨_, rfl⟩
+    have hBp : ∀ q ∈ B, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20 := by
+      intro q hq
+      rw [hB, List.mem_cons, List.mem_singleton] at hq
+      rcases hq with rfl | rfl
+      · have := patchSq_props (p := (a, b)) (y := P2 + yb) (by simp; omega) (by simp; omega)
+        exact ⟨this.1, by rw [this.2]; simp; omega, by rw [this.2]; simp; omega⟩
+      · simp only [SqN, IsSq, sqP]; omega
+    have hB1 : (B.filter (fun q => 10 < sqP q)).length ≤ 1 := by
+      have e2 : sqP (P1 + xe, P1 + xe + cB b, P2 + yc, P2 + yc + cB b) = cB b := by
+        simp only [sqP]; omega
+      rw [hB, List.filter_cons, List.filter_cons_of_neg (by rw [e2]; simp only [decide_eq_true_eq]; omega),
+        List.filter_nil]
+      split <;> simp
+    have hBc : B.flatMap sqList = [a, a + b] ++ [P2 + yb, P2 + (yb + b)] ++
+        [P1 + xe, P1 + (xe + cB b)] ++ [P2 + yc, P2 + (yc + cB b)] := by
+      rw [hB]; simp only [patchSq, sqList, List.flatMap_cons, List.flatMap_nil, List.append_nil,
+        List.cons_append, List.nil_append, add_assoc]
+    have hr1 : ((List.range' P1 20 : List ℕ) : Multiset ℕ) =
+        (((P.flatMap pc).map (P1 + ·) : List ℕ) : Multiset ℕ) + (([P1 + xe, P1 + (xe + cB b)] : List ℕ) : Multiset ℕ) +
+          (((F.flatMap fc).map (P1 + ·) : List ℕ) : Multiset ℕ) := by
+      rw [← run_map P1 20 _ hperm]
+      simp [List.map_append, pc, Multiset.coe_add]
+    have hr2 : ((List.range' P2 24 : List ℕ) : Multiset ℕ) =
+        (([P2 + yb, P2 + (yb + b)] : List ℕ) : Multiset ℕ) + (([P2 + yc, P2 + (yc + cB b)] : List ℕ) : Multiset ℕ) +
+          (((Fb.flatMap fc).map (P2 + ·) : List ℕ) : Multiset ℕ) := by
+      rw [← run_map P2 24 _ hpb]
+      simp [List.map_append, Multiset.coe_add]
+    obtain ⟨SQ, h1, h2, h3, h4⟩ := assemble P1 P2 LPs [(a, b)] P B F Fb hPl.symm hsLPs hBp hB1
+      (List.all_eq_true.2 hF) (List.all_eq_true.2 hFb) (by
+        rw [hBc, hr1, hr2]
+        simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil, pcells, ← Multiset.coe_add]
+        abel)
+    refine ⟨SQ, ?_, h2, h3, ?_⟩
+    · refine h1.trans ?_
+      have : (LP.flatMap pcells).Perm ((LPs ++ [(a, b)]).flatMap pcells) := by
+        refine (List.Perm.flatMap_right _ hsplit).trans ?_
+        rw [hLbc]
+        exact List.Perm.flatMap_right _ (pLPs.symm.append_right _)
+      exact ((this.append_right _).append_right _).symm
+    · have : LPs.length + 1 = LP.length := by
+        rw [pLPs.length_eq, hsplit.length_eq, List.length_append, hLbc]; rfl
+      have hBl : B.length = 2 := by rw [hB]; rfl
+      omega
   · simp [hLbc] at hbig'
+
+#print axioms runSpec
+#print axioms smallW_ok
+#print axioms bigW_ok
 
 end W0P
 end PowerProducts
