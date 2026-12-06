@@ -24,7 +24,7 @@ import construct_w as w  # noqa: E402
 import construct_nt as nt  # noqa: E402
 
 OPT = {'chunk': True, 'blocks': True}
-GAPMAX = 20
+GAPMAX = int(os.environ.get("GAPMAX", "10"))
 STATS = {}
 
 
@@ -47,24 +47,52 @@ def bf_squares(E, A):
     used = set()
     squares = []
     nch = 0
+    pre_pairs = []
     if OPT['chunk']:
-        rho = [k for k in range(A // 6 + 1, A // 2 + 1) if gcd(k, 210) == 1]
-        c = 0
-        while c + 96 <= len(rho):
-            win = rho[c:c + 96]
-            span_lo, span_hi = win[0], win[-1]
-            inner = [x for x in Es if span_lo - GAPMAX <= x <= span_hi + GAPMAX and gcd(x, 210) != 1
-                     and x not in used]
-            ok_ns = len(inner) % 2 == 0 and all(b - a <= GAPMAX for a, b in zip(inner[0::2], inner[1::2]))
-            # outer neighbours must not be stranded: require the inner list to start/end inside a margin
-            if all(x in Eset for x in win) and ok_ns:
-                for j in range(0, 48, 2):
-                    a, b = win[j], win[j + 1]
-                    assert win[j + 48] == a + 210 and win[j + 49] == b + 210
-                    squares.append((a, b - a, 210))
-                    used.update((a, b, a + 210, b + 210))
+        # S-part (A/6, A/2]: rough numbers split into segments by the missing rough (kh) and by
+        # the non-rough elements that cannot be paired among themselves (singletons); inside a
+        # segment, consecutive roughs are paired with a fixed phase, and pair j is matched with
+        # pair j + 48 (its translate by 210): squares (g, 210).  Unmatched pairs go to the pool.
+        S_el = [x for x in Es if 2 * x <= A]
+        ns = [x for x in S_el if gcd(x, 210) != 1]
+        # non-rough elements: consecutive pairing among themselves where the gap is <= GAPMAX;
+        # an element that cannot be paired that way takes its nearest rough neighbour (a cut).
+        cuts = set()
+        i = 0
+        while i < len(ns):
+            if i + 1 < len(ns) and ns[i + 1] - ns[i] <= GAPMAX:
+                pre_pairs.append((ns[i], ns[i + 1]))
+                used.update(ns[i:i + 2])
+                i += 2
+            else:
+                x = ns[i]
+                cand = [y for y in range(x - 10, x + 11) if y in Eset and gcd(y, 210) == 1 and y not in used
+                        and 6 * y > A]
+                y = min(cand, key=lambda y: abs(y - x))
+                pre_pairs.append((min(x, y), max(x, y)))
+                used.update((x, y))
+                cuts.add(y)
+                i += 1
+        # consecutive pairing of the remaining rough numbers of S (gap <= 20: at most one rough
+        # between two consecutive available ones is missing or cut), then translate matching
+        avail = [k for k in S_el if gcd(k, 210) == 1 and k not in used]
+        if len(avail) % 2:
+            avail = avail[:-1]          # the top one goes to the D scan (it is < A/2 + 10 away)
+        P = [(avail[t], avail[t + 1]) for t in range(0, len(avail), 2)]
+        pset = {a: b for a, b in P}
+        matched = set()
+        for a, b in P:
+            if a in matched:
+                continue
+            c = a + 210
+            if c in pset and c not in matched and pset[c] == b + 210:
+                squares.append((a, b - a, 210))
+                matched.update((a, c))
                 nch += 1
-            c += 96
+        for a, b in P:
+            used.update((a, b))
+            if a not in matched:
+                pre_pairs.append((a, b))
     R = [x for x in Es if x not in used]
     runs, cur = [], [R[0]]
     for x in R[1:]:
@@ -94,9 +122,10 @@ def bf_squares(E, A):
         if rest:
             carry = rest[0]
     assert carry is None
+    pairs += pre_pairs if OPT['chunk'] else []
     gmax = max(b - a for a, b in pairs)
     pairs.sort()
-    pairs, fixes = _fix_parity(pairs, 20)
+    pairs, fixes = _fix_parity(pairs, max(GAPMAX, 10))
     groups = defaultdict(list)
     for a, b in pairs:
         groups[b - a].append(a)
@@ -134,6 +163,8 @@ def run(n):
     finally:
         w.make_squares = orig
     tw = STATS.get('twinlessNB')
+    if ok:
+        STATS['margin'] = st['AB'] - 6 - STATS['rest_sq']
     print(n, 'OK' if ok else 'FAIL', {k: st[k] for k in ('A', 'G', 'AB', 'nonAB_pairs', 'X') if k in st},
           dict(STATS), '' if ok else st['why'], flush=True)
     return ok, tw
@@ -150,3 +181,20 @@ if __name__ == '__main__':
     step = int(args[2]) if len(args) > 2 else 1
     for n in range(a, b + 1, step):
         run(n)
+
+
+def rest_stats(n):
+    """per gap and region (S: x <= A/2, D: x > A/2): #squares, #distinct q, max q, #odd q."""
+    L = nt.layout(n)
+    A = L['A']
+    sq, _ = bf_squares(L['E'], A)
+    rest = [s for s in sq if s[2] != 210 and (s[1], s[2]) != (1, 2)]
+    out = {}
+    for reg in ('S', 'D'):
+        part = [s for s in rest if (2 * s[0] <= A) == (reg == 'S')]
+        by = defaultdict(Counter)
+        for x, p, q in part:
+            by[p][q] += 1
+        out[reg] = {g: (sum(c.values()), len(c), max(c), sum(1 for m in c.values() if m % 2))
+                    for g, c in sorted(by.items())}
+    print(n, A, out)
