@@ -67,13 +67,13 @@ def smoothTable : List Nat :=
 def smoothAt (i : Nat) : Nat := smoothTable.getD i 0
 
 /-- `k` is 7-rough: not divisible by 2, 3, 5 or 7. -/
-def rough (k : Nat) : Bool :=
+def roughB (k : Nat) : Bool :=
   k % 2 != 0 && k % 3 != 0 && k % 5 != 0 && k % 7 != 0
 
 /-- Least 7-rough number `>= j`, searching at most 64 steps (the gaps are at most 10). -/
 def nextRoughGo (j : Nat) : Nat → Nat
   | 0 => j
-  | f + 1 => if rough j then j else nextRoughGo (j + 1) f
+  | f + 1 => if roughB j then j else nextRoughGo (j + 1) f
 
 /-- Least 7-rough number strictly greater than `k`. -/
 def nextRough (k : Nat) : Nat := nextRoughGo (k + 1) 64
