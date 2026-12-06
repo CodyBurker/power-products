@@ -27,7 +27,16 @@ Top priority: the pool-form ladder lemma (LadPick from a pool `P` of gap-1 pairs
   * `exists_m`: every `A ≥ 10010` has such an `m` with `m + 6 ≤ log₂ A`.
   ⇒ `LB A = max 33 (12 + log₂ A)`; 33 for A < 2^21; 69 at A = 2^57.
 
+- `lean/ERun.lean` (namespace `PowerProducts.ER`): **`erun` PROVEN** — for
+  `G : XP.GSet (expList A N j Del Add) L A hi Atop kh B SQ LP`, `A ≤ B`, `Del` sparse
+  (`∀ a b ∈ Del, a < b → a + 128 ≤ b`): `∀ X, (A+1)/2 + 254 ≤ X → X ≤ A → ∃ y,
+  (∃ s ∈ SQ, qgap s = 1 ∧ (s.1 = y ∨ s.2.2.1 = y)) ∧ y ≤ X ∧ X < y + 127` (= `hD` of
+  `pool_ladder_A9` for the pool of gap-1 square pair starts). Pieces: `good_mem_expList`,
+  `run_in_window`, `run_nb`, `nb_classify` (gap-1 NbPair ⇒ gap-1 square pair or leftover `(y,1)`),
+  `density_of_runs` (the leftover is below every gap-1 square; a lower 3-run exists).
+
 ## OPEN (for the lead / next agent)
+- `del_sparse`: SWBlock ⇒ Del sparse (Del = k·{1,2,3,6} or k·{4,5,8,10}, k = swapK > A/10).
 - Deriving the pool hypotheses from the layout (density bridges):
   (Erun) `∀ X ∈ [⌊(A+1)/2⌋+254, A]`, a gap-1 pair start of `P` in `(X−127, X]` — table part PROVEN
   (`FLD.two_runs`), bridge good x ⇒ x ∈ expList and Del sparsity OPEN;

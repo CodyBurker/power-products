@@ -11,4 +11,7 @@ cd /home/user/power-products
 if [ ! -f "$OUT/FloatLadder.olean" ] || [ "$HERE/FloatLadder.lean" -nt "$OUT/FloatLadder.olean" ]; then
   lake env bash -c "LEAN_PATH=\"\$LEAN_PATH:$OUT\" lean -R '$HERE' -o '$OUT/FloatLadder.olean' '$HERE/FloatLadder.lean'" >/dev/null
 fi
+if [ ! -f "$OUT/RunTable.olean" ] || [ "$HERE/RunTable.lean" -nt "$OUT/RunTable.olean" ]; then
+  lake env bash -c "LEAN_PATH=\"\$LEAN_PATH:$OUT\" lean -R '$HERE' -o '$OUT/RunTable.olean' '$HERE/RunTable.lean'" >/dev/null
+fi
 timeout 1200 lake env bash -c "LEAN_PATH=\"\$LEAN_PATH:$OUT\" lean -R '$HERE' '$HERE/$F'"
