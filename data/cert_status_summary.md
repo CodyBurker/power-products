@@ -1,3 +1,3 @@
-- Highest contiguous **Lean-certified** n: **1600**
-- Highest contiguous Python-verified (not yet Lean-certified) n: **1600**
-- Blocks recorded: 7 (7 Lean-certified); construction failures: 0
+- Highest contiguous **Lean-certified** n: **1700**
+- Highest contiguous Python-verified (not yet Lean-certified) n: **1700**
+- Blocks recorded: 8 (8 Lean-certified); construction failures: 0
