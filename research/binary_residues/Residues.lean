@@ -245,6 +245,79 @@ theorem colLen_jOf {n : ℕ} (hn : 4096 ≤ n) : 7 ≤ colLen n (jOf n) := by
     (by unfold jOf at hj ⊢; omega) 6).mp hj
   omega
 
+/-! ### A second choice of the root (Design L of `exp/binary-design`, `verify.py`)
+
+`p = isqrt(5N/8)`, minus 1 if even: the largest odd `p` with `p² ≤ 5N/8`. Any odd `j` with
+`N/4 < j² ≤ N` works for the gadget; this one is not tied to the T1 family. -/
+
+/-- the largest odd `p` with `p² ≤ 5N/8`, `N = 2n` -/
+def pOf (n : ℕ) : ℕ :=
+  if Nat.sqrt (5 * (2 * n) / 8) % 2 = 1 then Nat.sqrt (5 * (2 * n) / 8)
+  else Nat.sqrt (5 * (2 * n) / 8) - 1
+
+/-- `p = pOf n` is odd, `≥ 69`, with `N/2 < p² ≤ 5N/8` (so `N/4 < p² ≤ N`), for `n ≥ 4096`. -/
+theorem pOf_spec {n : ℕ} (hn : 4096 ≤ n) :
+    pOf n % 2 = 1 ∧ 69 ≤ pOf n ∧ 8 * (pOf n * pOf n) ≤ 5 * (2 * n) ∧
+      2 * n < 2 * (pOf n * pOf n) := by
+  set s := Nat.sqrt (5 * (2 * n) / 8) with hs
+  have h70 : 70 ≤ s := by
+    rw [hs, Nat.le_sqrt]; omega
+  have hle : s * s ≤ 5 * (2 * n) / 8 := Nat.sqrt_le _
+  have hlt : 5 * (2 * n) / 8 < (s + 1) * (s + 1) := Nat.lt_succ_sqrt _
+  have hb1 : pOf n ≤ s := by unfold pOf; split <;> omega
+  have hb2 : s ≤ pOf n + 1 := by unfold pOf; split <;> omega
+  have hodd : pOf n % 2 = 1 := by unfold pOf; split <;> omega
+  refine ⟨hodd, by omega, ?_, ?_⟩
+  · have : pOf n * pOf n ≤ s * s := Nat.mul_le_mul hb1 hb1
+    omega
+  · have h1 : (s + 1) * (s + 1) ≤ (pOf n + 2) * (pOf n + 2) :=
+      Nat.mul_le_mul (by omega) (by omega)
+    have h2 : 5 * (2 * n) < 8 * ((pOf n + 2) * (pOf n + 2)) := by omega
+    obtain ⟨c, hc⟩ : ∃ c, pOf n = c + 69 := ⟨pOf n - 69, by omega⟩
+    rw [hc] at h2 ⊢
+    nlinarith [sq_nonneg c]
+
+/-- the v2 `LayoutOK.ghost` field for `L.j = pOf n`, plus oddness and `p² ` not a binary base -/
+theorem ghost_field_pOf {n : ℕ} (hn : 4096 ≤ n) :
+    pOf n ∈ colKeys n ∧ 2 * n < 4 * (pOf n * pOf n) ∧ pOf n * pOf n ≤ 2 * n ∧
+      2 * n < 4 * oddPart (pOf n * pOf n) := by
+  obtain ⟨hodd, h69, h8, h2⟩ := pOf_spec hn
+  have hb : 69 * pOf n ≤ pOf n * pOf n := Nat.mul_le_mul_right _ h69
+  refine ⟨?_, by omega, by omega, ?_⟩
+  · unfold colKeys
+    simp only [List.mem_filter, List.mem_range, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq]
+    omega
+  · rw [oddPart_of_odd (by rw [Nat.mul_mod, hodd])]; omega
+
+/-- **General form**: for any odd `j ≥ 3` with `N/4 < j² ≤ N` and `4j ≤ N`, the v2 ghost field
+holds and `j²` is an exponent of the pure design (not a binary base). -/
+theorem ghost_field_of {n j : ℕ} (hodd : j % 2 = 1) (h3 : 3 ≤ j) (h4 : 4 * j ≤ 2 * n)
+    (hlo : 2 * n < 4 * (j * j)) (hhi : j * j ≤ 2 * n) :
+    (j ∈ colKeys n ∧ 2 * n < 4 * (j * j) ∧ j * j ≤ 2 * n) ∧
+      2 * n < 4 * oddPart (j * j) ∧ isExp n (j * j) = true := by
+  have hsq : j * j % 2 = 1 := by rw [Nat.mul_mod, hodd]
+  refine ⟨⟨?_, hlo, hhi⟩, ?_, ?_⟩
+  · unfold colKeys
+    simp only [List.mem_filter, List.mem_range, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq]
+    omega
+  · rw [oddPart_of_odd hsq]; omega
+  · unfold isExp; simp [hsq]; omega
+
+/-- the gadget's exponents: any odd `e` with `N/4 < e ≤ N/2` gives exponents `e`, `2e` of the
+pure design -/
+theorem isExp_pair {n e : ℕ} (hodd : e % 2 = 1) (hlo : 2 * n < 4 * e) (_hhi : e ≤ n) :
+    isExp n e = true ∧ isExp n (2 * e) = true := by
+  constructor
+  · unfold isExp; simp [hodd]; omega
+  · unfold isExp
+    have e1 : 2 * e % 2 = 0 := by omega
+    have e2 : 2 * e % 4 = 2 := by omega
+    simp [e1, e2]; omega
+
+#print axioms pOf_spec
+#print axioms ghost_field_pOf
+#print axioms ghost_field_of
+#print axioms isExp_pair
 #print axioms sqItem_valid
 #print axioms bOf_spec
 #print axioms gadget_spec
