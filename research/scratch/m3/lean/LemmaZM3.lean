@@ -7,9 +7,15 @@ import PowerProducts.Twinless
 /-!
 # Node Z of M3: the balance lemma `lemmaZ_m3` (`research/m3_proof.md` §2.6)
 
-Scratch file (not part of the Lake library). Proves `M3I.ZSpec` (definitions from
-`PowerProducts/M3Interfaces.lean`), using the target table `targetSpec : M3I.TargetSpec`
-(`PowerProducts/M3Specs.lean`).
+Scratch file (not part of the Lake library). PROVEN (no sorry): `lemmaZ_m3 : M3I.ZSpec`, exactly as
+stated in `PowerProducts/M3Interfaces.lean`, using the target table `targetSpec : M3I.TargetSpec`
+(`PowerProducts/M3Specs.lean`); `m3_of_x : XSpec → ∀ n ≥ 8462, Nonempty (Solution n)`.
+
+Structure: `signs_small` (Lemma 11: 11 ones, entries ≤ 10, one ≤ 20), `absorb_m3` (Lemmas 10–12:
+singles with blocks and `parity_fix`, flip blocks, rung-0 block, AB families with e1 coefficient
+= max side), `gad_split` (all AB gadgets out, key pairs of the non-AB gadgets, star pair),
+`twin_count` (leftovers of the shape pairing ≤ `twinlessNB Rest + 1`), `lemmaZ_m3` (counting:
+(T) gives `#twin pairs ≥ #non-AB pairs`; `cancel_pairs` for those).
 
 Reused library lemmas: `exists_key_pairs`, `lz_extract`, `lz_keypair_count`, `lz_nodup_len`,
 `lz_splitAt`, `lz_consAt`, `flatP*`, `gmS`/`smS`/`pmS` (LemmaZ.lean), `cancel_pairs`,
@@ -502,7 +508,7 @@ theorem card_oddKeys_const {β : Type*} [DecidableEq β] (l : List β) (c : β)
 
 /-- The leftovers of a key pairing of `F ++ Rest` by shape (`F` blocks) number at most
 `twinlessNB Rest + 1`: the non-block shapes of odd multiplicity, plus the block shape. -/
-theorem twin_count (F Rest : List Quad) (hF : ∀ q ∈ F, IsBlk q) (hR : ∀ q ∈ Rest, IsSq q)
+theorem twin_count (F Rest : List Quad) (hF : ∀ q ∈ F, IsBlk q)
     (QP : List (Quad × Quad)) (QL : List Quad)
     (hU : (F ++ Rest).Perm (flatP QP ++ QL)) (hkey : ∀ p ∈ QP, ish p.1 = ish p.2)
     (hnd : (QL.map ish).Nodup) : QL.length ≤ twinlessNB Rest + 1 := by
@@ -556,11 +562,10 @@ theorem lemmaZ_m3 : ZSpec := by
       obtain ⟨-, a, b, c, d⟩ := tGl g hg'
       exact Finset.mem_filter.2 ⟨a, b, c, d⟩)).trans tc
   obtain ⟨Cl, hCp, hCc⟩ := hC
-  set S := (Lad.map sqQ).sum with hSdef
   -- facts on all squares
   have pLad : ∀ q ∈ Lad, SqN q ∧ sqP q = 1 := fun q h =>
     ⟨hsq q (by simp [h]), by have := hLad q h; unfold sqP; omega⟩
-  have pRest : ∀ q ∈ Rest, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20 ∧ sqQ q ≤ S + 1 := fun q h =>
+  have pRest : ∀ q ∈ Rest, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20 ∧ sqQ q ≤ (Lad.map sqQ).sum + 1 := fun q h =>
     ⟨hsq q (by simp [h]), hRest q h⟩
   have pFill : ∀ q ∈ Fill, SqN q ∧ IsBlk q ∧ sqP q = 1 ∧ sqQ q = 2 := fun q h =>
     ⟨hsq q (by simp [h]), hFill q h, by have := (hFill q h).2.1; unfold sqP; omega,
@@ -575,13 +580,13 @@ theorem lemmaZ_m3 : ZSpec := by
   -- twin pairs among `U = F' ++ Rest`
   obtain ⟨QP, QL, hUperm, hQkey, hQnd⟩ := exists_key_pairs ish (F' ++ Rest)
   change (F' ++ Rest).Perm (flatP QP ++ QL) at hUperm
-  have hQL := twin_count F' Rest (fun q h => (pF q h).2.1) (fun q h => (pRest q h).1.1) QP QL
+  have hQL := twin_count F' Rest (fun q h => (pF q h).2.1) QP QL
     hUperm hQkey hQnd
   have lU := hUperm.length_eq
   simp only [List.length_append, flatP_len] at lU
   simp only [List.length_append, List.length_cons] at hlen lG lF
   obtain ⟨QPc, QPs, rfl, lQc, lQs⟩ := lz_splitAt QP GP1.length (by omega)
-  have pU : ∀ q ∈ F' ++ Rest, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20 ∧ sqQ q ≤ S + 2 := by
+  have pU : ∀ q ∈ F' ++ Rest, SqN q ∧ 1 ≤ sqP q ∧ sqP q ≤ 20 ∧ sqQ q ≤ (Lad.map sqQ).sum + 2 := by
     intro q h
     rcases List.mem_append.1 h with h | h
     · obtain ⟨a, -, b, c⟩ := pF q h; exact ⟨a, by omega, by omega, by omega⟩
@@ -603,6 +608,7 @@ theorem lemmaZ_m3 : ZSpec := by
   -- the other absorber squares
   obtain ⟨O1, Ot, hO, lO1, lOt⟩ := lz_splitAt (L' ++ QL ++ flatP QPs) (G1'.length - 11)
     (by simp only [List.length_append, flatP_len]; omega)
+  simp only [List.length_append, flatP_len] at lOt
   obtain ⟨O2, O3, hO', lO2, lO3⟩ := lz_splitAt Ot (G2'.length - 11) (by omega)
   have lOs := congrArg List.length hO
   simp only [List.length_append, flatP_len] at lOs
@@ -669,23 +675,20 @@ theorem lemmaZ_m3 : ZSpec := by
     (by simp only [List.length_append]; omega)
     (fun q h => pW q (hQall.subset h))
     (by
-      rw [(hQall.map sqP).countP_eq, List.map_append, List.countP_append]
-      have z : (List.map sqP (L1 ++ (L2 ++ (L3 ++ L')))).countP (fun x => 10 < x) = 0 := by
+      rw [(hQall.map sqP).countP_eq, List.map_append, List.countP_append, List.countP_map,
+        List.countP_map]
+      have z : (L1 ++ (L2 ++ (L3 ++ L'))).countP ((fun x => decide (10 < x)) ∘ sqP) = 0 := by
         rw [List.countP_eq_zero]
-        intro x hx
-        obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hx
+        intro q hq
         simp [(pLad q hq).2]
-      have s := (hsubW.map sqP).countP_le (fun x => decide (10 < x))
-      have zF : (F'.map sqP).countP (fun x => 10 < x) = 0 := by
+      have s := hsubW.countP_le ((fun x => decide (10 < x)) ∘ sqP)
+      have zF : F'.countP ((fun x => decide (10 < x)) ∘ sqP) = 0 := by
         rw [List.countP_eq_zero]
-        intro x hx
-        obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hx
+        intro q hq
         simp [(pF q hq).2.2.1]
-      rw [List.map_append, List.countP_append, zF, List.countP_map] at s
-      rw [List.countP_eq_length_filter] at s
-      have : (Rest.filter ((fun x => decide (10 < x)) ∘ sqP)) =
-          Rest.filter (fun q => decide (10 < sqP q)) := rfl
-      rw [this] at s
+      have hRf : Rest.countP ((fun x => decide (10 < x)) ∘ sqP) ≤ 1 := by
+        rw [List.countP_eq_length_filter]; exact hR1
+      simp only [List.countP_append] at s z ⊢
       omega)
     (by
       have : (L1.map sqP).count 1 = 11 := by
@@ -717,10 +720,10 @@ theorem lemmaZ_m3 : ZSpec := by
       exact hCp.symm.append_right _⟩
     hTX
     (by
-      have e := (hQall.map sqQ).sum_eq
-      rw [List.map_append, List.sum_append] at e
-      show (310 : ℤ) ≤ 1 + _
-      rw [e]; push_cast; omega)
+      have hn : 310 ≤ 1 + (List.map sqQ (L1 ++ O1 ++ (L2 ++ O2) ++ (L3 ++ O3))).sum := by
+        rw [(hQall.map sqQ).sum_eq, List.map_append, List.sum_append]; omega
+      show (310 : ℤ) ≤ _
+      exact_mod_cast hn)
     (by show (221 : ℤ) ≤ _; simp only [List.length_append]; push_cast; omega)
     (by show (105 : ℤ) ≤ _; simp only [List.length_append]; push_cast; omega)
     (by show (93 : ℤ) ≤ _; simp only [List.length_append]; push_cast; omega)
@@ -736,7 +739,7 @@ theorem lemmaZ_m3 : ZSpec := by
     have q2 := smS_perm hUperm
     have q3 := congrArg smS hO
     have q4 := congrArg smS hO'
-    simp only [pmS_cons, pmS_nil, gmS_append, gmS_cons, gmS_nil, smS_append, smS_cons, smS_nil,
+    simp only [pmS_cons, pmS_nil, gmS_append, gmS_cons, gmS_nil, smS_append, smS_cons,
       flatP_append, add_zero] at eG q1 q2 q3 q4 ⊢
     rw [eG]
     refine Multiset.ext.2 fun a => ?_
@@ -747,7 +750,12 @@ theorem lemmaZ_m3 : ZSpec := by
     simp only [Multiset.count_add] at c1 c2 c3 c4 ⊢
     omega
 
+/-- Composition check: with node Z proven, only `XSpec` remains for M3. -/
+theorem m3_of_x (hX : XSpec) : ∀ n, 8462 ≤ n → Nonempty (Solution n) :=
+  m3_of_xz hX lemmaZ_m3
+
 end M3I
 end PowerProducts
 
 #print axioms PowerProducts.M3I.lemmaZ_m3
+#print axioms PowerProducts.M3I.m3_of_x
