@@ -928,3 +928,23 @@ basis targets) and the counting lemmas, which are checked by scripts.
   (`gap_pairing`, `gap_pairing_bound`), `PowerProducts/Twinless.lean` (`twinless_sum_bound`,
   `twinless_count_bound`, `twinless_count_lt`, `hull_packing`, `two_mul_sqrt_le`,
   `complete_append_of_suffix`, `complete_append_of_le`, `exists_signs_append_of_le`).
+
+## 2026-12-06 — M3 proof document written; threshold n₀ = 8462 (paper), audit started
+
+- `research/m3_proof.md` (sub-agent; scripts in `research/scratch/m3/proof/`). Paper threshold
+  A₀ = 16122, n₀ = 8462; binding: twin supply (T), room (R) close behind (fails alone to A = 16055).
+  Checked numerically for every A in [16122, 400000]; above 400000 on paper only (§4.3).
+  Theorem threshold = max(M3 conditions, layout prerequisite); Lean `layout` is still n ≥ 42000.
+- Owner's simplification adopted (Lemma 11): C1 stays 11; the exceptional coefficient (11..20)
+  comes only from the unique big-gap patch square and is appended after the ordinary coefficients
+  (`complete_append_of_suffix`). Old threshold with C1 = 21: A₀ = 17824 (n₀ = 9350).
+- Corrections to the prototype: patch region worst case 108 (not 104); extra twinless squares 19
+  (not 46); target table (310, 221, 105, 93). REPORT.md's "A ≥ 1.899n" is not provable as stated
+  and not needed; M3 needs room (hi − A − 100 ≥ ladder length) and an upper bound on hi, not
+  103A ≤ 100(N − j).
+- Open: `twinless_count_bound` is too weak (gives (T) only from A = 31330); a lag variant is
+  needed (sub-agent started, `research/scratch/m3/lean/TwinlessLag.lean`). Layout facts for small n:
+  sub-agent on `LayoutLow.lean` (owner's route: 49 fixed + 100 T0 tops in `gcount_linear` plus
+  interval certificates; document's route: 61-interval grid over 112 tops + upper bound L3).
+- Independent audit of the proof document started (`research/audit_m3/`). Bulk formalisation
+  waits for its verdict.

@@ -110,5 +110,78 @@ theorem layout_of_lin (n : ℕ) (hn : 6700 ≤ n)
         E1.countP odd + E3.countP odd + Add.countP odd := hpi
     omega
 
+
+/-! ## Fast exact counting -/
+
+/-- Φ by inclusion–exclusion over the divisors of 210 (fast in the kernel). -/
+def phiIE (x : ℕ) : ℕ :=
+  (x + x / 6 + x / 10 + x / 14 + x / 15 + x / 21 + x / 35 + x / 210) -
+    (x / 2 + x / 3 + x / 5 + x / 7 + x / 30 + x / 42 + x / 70 + x / 105)
+
+theorem phiIE_small : ∀ r < 210, phiIE r = roughCount r := by
+  intro r hr
+  rw [← roughCountFast_eq]
+  revert r
+  decide +kernel
+
+theorem phiIE_le_small : ∀ r < 210, (r / 2 + r / 3 + r / 5 + r / 7 + r / 30 + r / 42 + r / 70 + r / 105) ≤
+    (r + r / 6 + r / 10 + r / 14 + r / 15 + r / 21 + r / 35 + r / 210) := by decide +kernel
+
+theorem phiIE_period (q r : ℕ) (hr : r < 210) : phiIE (r + 210 * q) = phiIE r + 48 * q := by
+  have hd : ∀ d k : ℕ, 0 < d → d * k = 210 → (r + 210 * q) / d = r / d + k * q := by
+    intro d k hd hk; rw [← hk, mul_assoc, Nat.add_mul_div_left _ _ hd]
+  have hle := phiIE_le_small r hr
+  unfold phiIE
+  rw [hd 6 35 (by norm_num) (by norm_num), hd 10 21 (by norm_num) (by norm_num), hd 14 15 (by norm_num) (by norm_num), hd 15 14 (by norm_num) (by norm_num), hd 21 10 (by norm_num) (by norm_num), hd 35 6 (by norm_num) (by norm_num), hd 210 1 (by norm_num) (by norm_num), hd 2 105 (by norm_num) (by norm_num), hd 3 70 (by norm_num) (by norm_num), hd 5 42 (by norm_num) (by norm_num), hd 7 30 (by norm_num) (by norm_num), hd 30 7 (by norm_num) (by norm_num), hd 42 5 (by norm_num) (by norm_num), hd 70 3 (by norm_num) (by norm_num), hd 105 2 (by norm_num) (by norm_num)]
+  generalize r / 6 = a6 at *; generalize r / 10 = a10 at *; generalize r / 14 = a14 at *; generalize r / 15 = a15 at *; generalize r / 21 = a21 at *; generalize r / 35 = a35 at *; generalize r / 210 = a210 at *; generalize r / 2 = a2 at *; generalize r / 3 = a3 at *; generalize r / 5 = a5 at *; generalize r / 7 = a7 at *; generalize r / 30 = a30 at *; generalize r / 42 = a42 at *; generalize r / 70 = a70 at *; generalize r / 105 = a105 at *;
+  omega
+
+theorem phiIE_eq (x : ℕ) : phiIE x = roughCount x := by
+  have hx : x = x % 210 + 210 * (x / 210) := (Nat.mod_add_div x 210).symm
+  have hr := Nat.mod_lt x (show 210 > 0 by norm_num)
+  rw [hx, phiIE_period _ _ hr, phiIE_small _ hr, add_comm, roughCount_mul_add]
+
+/-! ## The core tops: `gcount r A + coreT r = gadgetCount A` for `A ≥ 20` -/
+
+theorem coreTops_facts (r : ℕ) :
+    ((fixedTiles.take (coreT r)).map (fun τ => V4.val τ.t4)).Nodup ∧
+    ((fixedTiles.take (coreT r)).map (fun τ => V4.val τ.t4)).length = coreT r := by
+  rcases coreT_cases r with h | h | h <;> rw [h] <;> decide +kernel
+
+theorem gcount_add_coreT (r A : ℕ) (hA : 20 ≤ A) : gcount r A + coreT r = gadgetCount A := by
+  classical
+  have e : gadgetCount A = ((Finset.Icc 1 A).filter (fun x => topCell x)).card := by
+    unfold gadgetCount topCell; convert rfl
+  have e2 : gcount r A = (((Finset.Icc 1 A).filter (fun x => topCell x)).filter
+      (fun x => ¬ coreCell r x)).card := by
+    simp only [gcount, Finset.filter_filter]
+  rw [e, e2, ← Finset.card_filter_add_card_filter_not (s := (Finset.Icc 1 A).filter _)
+    (p := fun x => coreCell r x)]
+  set L := (fixedTiles.take (coreT r)).map (fun τ => V4.val τ.t4)
+  obtain ⟨hnd, hlen⟩ := coreTops_facts r
+  have : (((Finset.Icc 1 A).filter (fun x => topCell x)).filter (fun x => coreCell r x)) =
+      L.toFinset := by
+    ext x
+    simp only [Finset.mem_filter, Finset.mem_Icc, List.mem_toFinset, L, List.mem_map]
+    constructor
+    · rintro ⟨⟨⟨h1, -⟩, htop⟩, hc⟩
+      refine ⟨tileOf (sv x), hc.2, ?_⟩
+      have e := val_sv_mul_rough (show 0 < x by omega)
+      rw [hc.1, mul_one] at e
+      rw [htop]; exact e
+    · rintro ⟨τ, hτ, rfl⟩
+      have hτf := List.mem_of_mem_take hτ
+      have hsp := fixedTiles_spec hτf
+      obtain ⟨hs, hr⟩ := sv_rough_of_eq (x := V4.val τ.t4) (v := τ.t4) (k := 1)
+        (Nat.coprime_one_left _) (by rw [mul_one])
+      have ht4 : tileOf τ.t4 = τ := hsp.2 _ (by simp [Tile.cells])
+      have h20 := (coreSmall_facts r).2.2.2 τ hτ
+      refine ⟨⟨⟨V4.val_pos _, by omega⟩, ?_⟩, ?_, ?_⟩
+      · show (tileOf (sv _)).t4 = sv _
+        rw [hs, ht4]
+      · exact hr
+      · rw [hs, ht4]; exact hτ
+  rw [this, List.toFinset_card_of_nodup hnd, hlen]
+  omega
+
 end PowerProducts
-#print axioms PowerProducts.layout_of_lin
