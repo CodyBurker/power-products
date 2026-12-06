@@ -367,4 +367,123 @@ theorem gadgetCount_eq_gcF {A : ℕ} (hA : A ≤ 40000) : gadgetCount A = gcF A 
     have := List.all_eq_true.1 topsBox_top v (List.mem_toFinset.1 hv)
     simpa [IsTop] using this
 
+/-! ## Core constants and the identity `hi = 8 gcount + 4 coreT` -/
+
+theorem core_vals :
+    ((coreL 0).length + (coreR 0).length = 4 ∧ coreT 0 = 2 ∧ coreJ 0 = 0) ∧
+    ((coreL 1).length + (coreR 1).length = 13 ∧ coreT 1 = 4 ∧ coreJ 1 = 10) ∧
+    ((coreL 2).length + (coreR 2).length = 6 ∧ coreT 2 = 3 ∧ coreJ 2 = 0) ∧
+    ((coreL 3).length + (coreR 3).length = 11 ∧ coreT 3 = 4 ∧ coreJ 3 = 6) := by
+  decide +kernel
+
+theorem coreT_le (r : ℕ) : 2 ≤ coreT r ∧ coreT r ≤ 4 := by
+  rcases coreT_cases r with h | h | h <;> omega
+
+/-- `hi = N − j = 8 G + 4 t` where `n = c + 4 G`. -/
+theorem hi_eq {n r G : ℕ} (hr : r = n % 4) (hc : (coreL r).length + (coreR r).length + 4 * G = n) :
+    2 * n - coreJ r = 8 * G + 4 * coreT r := by
+  have hr4 : r < 4 := by omega
+  obtain ⟨c0, c1, c2, c3⟩ := core_vals
+  interval_cases r <;> omega
+
+/-! ## G-R: the room `D̄(hi − ⌈A/6⌉) + A + 100 ≤ hi` for every `A ≥ 16122` -/
+
+/-- The regime-1 ladder length bound `c + 4⌈(NEED − S)/c⌉`, `c = 476`, `S = 12179`
+(`research/m3_proof.md`, Lemma 5(c); `476` for `NEED ≤ 12179`). -/
+def Dbar (x : ℕ) : ℕ := 476 + 4 * ((x - 12179 + 475) / 476)
+
+theorem Dbar_mono {x y : ℕ} (h : x ≤ y) : Dbar x ≤ Dbar y := by
+  unfold Dbar
+  have := Nat.div_le_div_right (c := 476) (show x - 12179 + 475 ≤ y - 12179 + 475 by omega)
+  omega
+
+/-- The room condition (R) of `research/m3_proof.md` §4.1 with `NEED = hi − ⌈A/6⌉`. -/
+def RoomOK (A hi : ℕ) : Prop := Dbar (hi - (A + 5) / 6) + A + 100 ≤ hi
+
+theorem gadgetCount_mono {A B : ℕ} (h : A ≤ B) : gadgetCount A ≤ gadgetCount B := by
+  unfold gadgetCount
+  apply Finset.card_le_card
+  intro x
+  simp only [Finset.mem_filter, Finset.mem_Icc]
+  rintro ⟨⟨h1, h2⟩, h3⟩
+  exact ⟨⟨h1, le_trans h2 h⟩, h3⟩
+
+/-- One grid interval `[a, b]`: lower count at `a`, upper count at `b` (hi ∈ [8g − 16, 8g − 8]). -/
+def ivOK (a b : ℕ) : Bool :=
+  decide (a ≤ b) && decide (b ≤ 40000) &&
+    decide (Dbar (8 * gcF b - 8 - (a + 5) / 6) + b + 100 + 16 ≤ 8 * gcF a)
+
+def roomChk : List ℕ → Bool
+  | [] => true
+  | [a] => ivOK a 40000
+  | a :: b :: l => ivOK a (b - 1) && roomChk (b :: l)
+
+theorem iv_sound {a b A h : ℕ} (hiv : ivOK a b = true) (haA : a ≤ A) (hAb : A ≤ b)
+    (h1 : 8 * gadgetCount A ≤ h + 16) (h2 : h + 8 ≤ 8 * gadgetCount A) : RoomOK A h := by
+  simp only [ivOK, Bool.and_eq_true, decide_eq_true_eq] at hiv
+  obtain ⟨⟨-, hb⟩, hiv⟩ := hiv
+  have ga := gadgetCount_mono haA
+  have gb := gadgetCount_mono hAb
+  rw [gadgetCount_eq_gcF (by omega)] at ga
+  rw [gadgetCount_eq_gcF hb] at gb
+  have h6 : (a + 5) / 6 ≤ (A + 5) / 6 := Nat.div_le_div_right (by omega)
+  have hD := Dbar_mono (show h - (A + 5) / 6 ≤ 8 * gcF b - 8 - (a + 5) / 6 by omega)
+  unfold RoomOK
+  omega
+
+theorem roomChk_sound : ∀ (l : List ℕ) (a : ℕ), roomChk (a :: l) = true →
+    ∀ A h, a ≤ A → A ≤ 40000 → 8 * gadgetCount A ≤ h + 16 → h + 8 ≤ 8 * gadgetCount A →
+      RoomOK A h := by
+  intro l
+  induction l with
+  | nil =>
+    intro a hc A h haA hA h1 h2
+    exact iv_sound hc haA hA h1 h2
+  | cons b l ih =>
+    intro a hc A h haA hA h1 h2
+    simp only [roomChk, Bool.and_eq_true] at hc
+    by_cases hAb : A < b
+    · exact iv_sound hc.1 haA (by omega) h1 h2
+    · exact ih b hc.2 A h (by omega) hA h1 h2
+
+/-- The 44 interval starts on `[16122, 40000]` (`layoutlow/room_grid.py`). -/
+def roomPts : List ℕ := [16122, 16325, 16513, 16713, 16921, 17141, 17405, 17665, 17937, 18213, 18477, 18785, 19109, 19469, 19833, 20201, 20549, 20921, 21333, 21741, 22185, 22621, 23105, 23605, 24129, 24685, 25265, 25845, 26457, 27125, 27781, 28513, 29273, 30069, 30885, 31713, 32609, 33501, 34429, 35389, 36429, 37493, 38589, 39741]
+
+theorem roomPts_ok : roomChk roomPts = true := by decide +kernel
+
+theorem room_grid (r A : ℕ) (h1 : 16122 ≤ A) (h2 : A ≤ 40000) :
+    RoomOK A (8 * gcount r A + 4 * coreT r) := by
+  have e := gcount_add_coreT r A (by omega)
+  have ht := coreT_le r
+  exact roomChk_sound _ _ roomPts_ok A _ h1 h2 (by omega) (by omega)
+
+theorem room_lin (r A : ℕ) (hA : 40000 ≤ A) : RoomOK A (8 * gcount r A + 4 * coreT r) := by
+  have hlin : 104 * A ≤ 800 * gcount r A + 81200 := by
+    have h := gcount_linear r A
+    have : ((104 * A : ℕ) : ℚ) ≤ ((800 * gcount r A + 81200 : ℕ) : ℚ) := by push_cast; linarith
+    exact_mod_cast this
+  have ht := coreT_le r
+  unfold RoomOK Dbar
+  omega
+
+/-- **G-R.** The room holds for every `A ≥ 16122` (grid up to 40000, `gcount_linear` above). -/
+theorem room_all (r A : ℕ) (hA : 16122 ≤ A) : RoomOK A (8 * gcount r A + 4 * coreT r) := by
+  rcases le_total A 40000 with h | h
+  · exact room_grid r A hA h
+  · exact room_lin r A h
+
+/-! ## F7: `n ≥ 8462 ⇒ A ≥ 16122` (one exact count at 16121) -/
+
+theorem gcF_16121 : gcF 16121 = 2116 := by decide +kernel
+
+theorem A_ge_of_count {n r A : ℕ} (hr : r = n % 4) (hn : 8462 ≤ n)
+    (hc : (coreL r).length + (coreR r).length + 4 * gcount r A = n) : 16122 ≤ A := by
+  by_contra h
+  have hm := gcount_mono r (show A ≤ 16121 by omega)
+  have e := gcount_add_coreT r 16121 (by norm_num)
+  rw [gadgetCount_eq_gcF (by norm_num), gcF_16121] at e
+  have hr4 : r < 4 := by omega
+  obtain ⟨c0, c1, c2, c3⟩ := core_vals
+  interval_cases r <;> omega
+
 end PowerProducts
