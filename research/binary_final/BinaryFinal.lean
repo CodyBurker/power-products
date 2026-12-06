@@ -509,7 +509,7 @@ decreasing_by omega
 `4k ≤ N` (column `k` holds `k, 2k, 4k, …`), except `x = 1` when `n ≡ 2 (mod 4)`; plus the extra
 base `3j` when `n ≡ 1 (mod 4)`. -/
 def isBase (n j x : ℕ) : Bool :=
-  (decide (4 * oddPart x ≤ 2 * n) && !(n % 4 == 2 && x == 1)) || (n % 4 == 1 && x == 3 * j)
+  (decide (4 * oddPart x ≤ 2 * n) && !(n % 4 == 2 && x == 1)) || (n % 4 == 1 && x == j * j)
 
 def baseList (n j : ℕ) : List ℕ := (List.range' 1 (2 * n)).filter (isBase n j)
 

@@ -509,7 +509,7 @@ decreasing_by omega
 `4k ≤ N` (column `k` holds `k, 2k, 4k, …`), except `x = 1` when `n ≡ 2 (mod 4)`; plus the extra
 base `3j` when `n ≡ 1 (mod 4)`. -/
 def isBase (n j x : ℕ) : Bool :=
-  (decide (4 * oddPart x ≤ 2 * n) && !(n % 4 == 2 && x == 1)) || (n % 4 == 1 && x == 3 * j)
+  (decide (4 * oddPart x ≤ 2 * n) && !(n % 4 == 2 && x == 1)) || (n % 4 == 1 && x == j * j)
 
 def baseList (n j : ℕ) : List ℕ := (List.range' 1 (2 * n)).filter (isBase n j)
 
@@ -863,15 +863,16 @@ Picture. `N = 2n`. Column `k` (odd, `3 ≤ k`, `4k ≤ N`) holds the bases `k, 2
 `L_k = colLen n k`; column 1 holds `1, 2, …, 2^(L₁−1)` (without `1` when `n ≡ 2 mod 4`). The
 exponents are the other numbers, `expList n j`. A `Layout` puts a list of signed groups
 (exponent, side) on each column, consecutively; column 1 gets single junk cells. When
-`n ≡ 1 (mod 4)` the number `3j` is an extra base and a *ghost* (groups `gj` on column `j`,
-`g3` on cells 0..2 of column 3, exponent `e` on `3j`) fixes the count.
+`n ≡ 1 (mod 4)` the number `j·j` is an extra base (interface v2, square gadget of L2): it carries
+exponent `e` on the left and the base `j` (cell 0 of column `j`) carries `2e` on the right,
+`(j²)^e = j^(2e)`, defect 0; the other groups of column `j` start at position 1.
 
 Obligations (see HANDOFF.md for owners/status):
 * `O1_baseEnum`  (pure arithmetic, construction-independent): column cells enumerate the bases.
 * `O2_exactCover` (generic list lemma): pieces with membership predicates, pairwise disjoint and
   covering, concatenate to a permutation of the target.
 * `LayoutOK n L`  (construction-specific, one per construction): fields
-  `len` (counting), `ghost` (arithmetic), `zero` (identities), `cover` (exact cover of the
+  `len` (counting), `ghost` (arithmetic, square gadget), `zero` (identities), `cover` (exact cover of the
   exponents), `bank1`/`bank2`/`bank4`/`bankW`/`wRange`/`maxBound` (absorber hypotheses),
   `parity` (absorber hypothesis).
 * `Composition` (proved by the interface owner): `O1_baseEnum → ∀ n L, LayoutOK n L → Solution n`.
@@ -891,7 +892,7 @@ decreasing_by omega
 
 /-- Base predicate for `n` with extra-base parameter `j` (used only when `n ≡ 1 mod 4`). -/
 def isBase (n j x : ℕ) : Bool :=
-  (decide (4 * oddPart x ≤ 2 * n) && !(n % 4 == 2 && x == 1)) || (n % 4 == 1 && x == 3 * j)
+  (decide (4 * oddPart x ≤ 2 * n) && !(n % 4 == 2 && x == 1)) || (n % 4 == 1 && x == j * j)
 
 /-- the exponents: `1..2n` minus the bases -/
 def expList (n j : ℕ) : List ℕ := (List.range' 1 (2 * n)).filter (fun x => !isBase n j x)
@@ -935,26 +936,23 @@ structure Layout where
   groups : ℕ → List SignedGroup
   /-- exponents of column 1, in position order from `start1 n` -/
   junk : List ℕ
-  /-- ghost data (used only when `n % 4 = 1`) -/
+  /-- root of the extra base `j·j` (used only when `n % 4 = 1`) -/
   j : ℕ
+  /-- exponent of `j·j`; the base `j` (cell 0 of column `j`) gets `2e` on the other side -/
   e : ℕ
-  gj : SignedGroup
-  g3 : SignedGroup
 
-/-- first free position of column `k` (after the ghost cells) -/
-def colStart (n : ℕ) (L : Layout) (k : ℕ) : ℕ :=
-  if n % 4 = 1 then (if k = L.j then L.gj.length else if k = 3 then L.g3.length else 0) else 0
+/-- first free position of column `k` (after the square gadget's cell) -/
+def colStart (n : ℕ) (L : Layout) (k : ℕ) : ℕ := if n % 4 = 1 ∧ k = L.j then 1 else 0
 
 /-- all exponents used by the layout -/
 def layoutExps (n : ℕ) (L : Layout) : List ℕ :=
   (colKeys n).flatMap (fun k => ((L.groups k).flatMap id).map Prod.fst) ++ L.junk ++
-    (if n % 4 = 1 then L.e :: (L.gj.map Prod.fst ++ L.g3.map Prod.fst) else [])
+    (if n % 4 = 1 then [L.e, 2 * L.e] else [])
 
-/-- the defect sizes of all flippable items: groups, junk cells, ghost -/
+/-- the defect sizes of all flippable items: groups, junk cells (the square gadget has defect 0) -/
 def layoutSizes (n : ℕ) (L : Layout) : List ℕ :=
   (colKeys n).flatMap (fun k => (L.groups k).map (fun g => (gDefect g).natAbs)) ++
-    junkSizes (start1 n) L.junk ++
-    (if n % 4 = 1 then [(gDefect L.gj + gDefect L.g3).natAbs] else [])
+    junkSizes (start1 n) L.junk
 
 /-! ## Construction-independent obligations -/
 
@@ -982,11 +980,9 @@ structure LayoutOK (n : ℕ) (L : Layout) (m t w : ℕ) : Prop where
   /-- **len** (counting): each column is filled exactly; column 1 too -/
   len : (∀ k ∈ colKeys n, colStart n L k + ((L.groups k).map List.length).sum = colLen n k) ∧
     start1 n + L.junk.length = colLen n 1
-  /-- **ghost** (arithmetic): for `n ≡ 1 (mod 4)`, `j ∈ colKeys n`, `j ≠ 3`, `3 ∈ colKeys n`,
-  `3j` is not a binary base, and the ghost groups are short by `e` on the left -/
-  ghost : n % 4 = 1 → L.j ∈ colKeys n ∧ L.j ≠ 3 ∧ 3 ∈ colKeys n ∧ 3 * L.j ≤ 2 * n ∧
-    2 * n < 4 * oddPart (3 * L.j) ∧ L.g3.length ≤ colLen n 3 ∧
-    lhsSum L.gj + L.e = rhsSum L.gj ∧ lhsSum L.g3 + L.e = rhsSum L.g3
+  /-- **ghost** (arithmetic, square gadget): for `n ≡ 1 (mod 4)`, `j ∈ colKeys n` and `j·j` is
+  an exponent of the plain design (`2n < 4j²`, `j² ≤ 2n`) -/
+  ghost : n % 4 = 1 → L.j ∈ colKeys n ∧ 2 * n < 4 * (L.j * L.j) ∧ L.j * L.j ≤ 2 * n
   /-- **zero** (identities): every group of a column `k ≥ 3` is zero-sum -/
   zero : ∀ k ∈ colKeys n, ∀ g ∈ L.groups k, ZeroSum g
   /-- **cover** (exact cover): the exponents used are exactly `expList n L.j` -/
@@ -1185,16 +1181,16 @@ def layoutCols (n : ℕ) (L : Layout) : List Col :=
   (colKeys n).flatMap (fun k => placeCol k (colStart n L k) (L.groups k)) ++
     junkCols (start1 n) L.junk
 
-def ghostItem (L : Layout) : Item2 :=
-  BinaryFinal.ghost L.j L.e (L.j, placeAt 0 L.gj) (3, placeAt 0 L.g3)
+/-- the square gadget `(j·j)^e = j^(2e)` (interface v2): defect 0 -/
+def ghostItem (L : Layout) : Item2 := ⟨[(L.j * L.j, L.e)], [(L.j, 2 * L.e)], 0, 0⟩
 
 def layoutXs (n : ℕ) (L : Layout) : List Item2 := if n % 4 = 1 then [ghostItem L] else []
 
-theorem ghostItem_size (L : Layout) :
-    (ghostItem L).size = (gDefect L.gj + gDefect L.g3).natAbs := by
-  simp only [ghostItem, BinaryFinal.ghost, Item2.size, gDefect]
-  rw [← defect_placeAt 0 L.gj, ← defect_placeAt 0 L.g3]
-  push_cast; ring_nf
+theorem ghostItem_valid (L : Layout) : (ghostItem L).Valid := by
+  simp only [ghostItem, Item2.Valid, prodPow_singleton, pow_zero, mul_one]
+  rw [pow_mul, sq]
+
+theorem ghostItem_size (L : Layout) : (ghostItem L).size = 0 := rfl
 
 theorem colKeys_nodup (n : ℕ) : (colKeys n).Nodup :=
   List.nodup_range.filter _
@@ -1231,12 +1227,9 @@ theorem flatMap_append_perm {α β : Type*} (K : List α) (f g : α → List β)
       rw [← List.append_assoc, ← List.append_assoc]
       exact List.Perm.append_right _ List.perm_append_comm
 
-/-- the ghost cells that a column `k` gives up -/
+/-- the cell that a column `k` gives to the square gadget -/
 def ghostCells (n : ℕ) (L : Layout) (k : ℕ) : List ℕ :=
-  if n % 4 = 1 then
-    (if k = L.j then (List.range' 0 L.gj.length).map (fun i => k * 2 ^ i)
-     else if k = 3 then (List.range' 0 L.g3.length).map (fun i => k * 2 ^ i) else [])
-  else []
+  if n % 4 = 1 ∧ k = L.j then (List.range' 0 1).map (fun i => k * 2 ^ i) else []
 
 theorem ghostCells_colPart (n : ℕ) (L : Layout) (k : ℕ)
     (hlen : colStart n L k + ((L.groups k).map List.length).sum = colLen n k) :
@@ -1245,36 +1238,20 @@ theorem ghostCells_colPart (n : ℕ) (L : Layout) (k : ℕ)
   rw [cells_placeCol, ← hlen, List.range_eq_range']
   unfold ghostCells colStart
   split_ifs <;> simp only [← List.map_append, List.nil_append] <;>
-    first | rfl | (congr 1; rw [← List.range'_append_1]; simp)
+    first | rfl | (congr 1; rw [← List.range'_append_1]; try simp)
 
-theorem bases_ghost (L : Layout) :
-    (BinaryFinal.itemBases (ghostItem L)).Perm
-      ((List.range' 0 L.gj.length).map (fun i => L.j * 2 ^ i) ++
-        (List.range' 0 L.g3.length).map (fun i => 3 * 2 ^ i) ++ [3 * L.j]) := by
-  have hj := BinaryFinal.colItem_bases (L.j, placeAt 0 L.gj)
-  have h3 := BinaryFinal.colItem_bases (3, placeAt 0 L.g3)
-  rw [cells_placeAt] at hj h3
-  simp only [BinaryFinal.itemBases, colItem] at hj h3
-  simp only [BinaryFinal.itemBases, ghostItem, BinaryFinal.ghost, List.map_append]
-  rw [List.perm_iff_count] at hj h3 ⊢
-  intro x
-  have := hj x; have := h3 x
-  simp only [List.count_append, List.map_append, List.map_cons, List.map_nil] at *
-  omega
-
-theorem exps_ghost (L : Layout) :
-    (BinaryFinal.itemExps (ghostItem L)).Perm (L.e :: (L.gj.map Prod.fst ++ L.g3.map Prod.fst)) := by
-  have hj := BinaryFinal.colItem_exps (L.j, placeAt 0 L.gj)
-  have h3 := BinaryFinal.colItem_exps (3, placeAt 0 L.g3)
-  rw [exps_placeAt] at hj h3
-  simp only [BinaryFinal.itemExps, colItem] at hj h3
-  simp only [BinaryFinal.itemExps, ghostItem, BinaryFinal.ghost, List.map_append]
-  rw [List.perm_iff_count] at hj h3 ⊢
-  intro x
-  have := hj x; have := h3 x
-  simp only [List.count_append, List.map_append, List.count_cons, List.map_cons, List.map_nil,
-    List.count_nil] at *
-  omega
+theorem flatMap_one (K : List ℕ) (hK : K.Nodup) (a : ℕ) (ha : a ∈ K) (f : ℕ → List ℕ)
+    (hf : ∀ k ∈ K, k ≠ a → f k = []) : (K.flatMap f).Perm (f a) := by
+  have h1 : K.Perm (a :: K.erase a) := List.perm_cons_erase ha
+  have h3 : (K.erase a).flatMap f = [] := by
+    rw [List.flatMap_eq_nil_iff]
+    intro x hx
+    have hxK : x ∈ K := List.mem_of_mem_erase hx
+    have hxa : x ≠ a := fun h => by
+      subst h; exact (List.Nodup.not_mem_erase hK) hx
+    exact hf x hxK hxa
+  refine (h1.flatMap_right f).trans ?_
+  simp [h3]
 
 theorem flatMap_congr_mem {α β : Type*} : ∀ (K : List α) (f g : α → List β),
     (∀ k ∈ K, f k = g k) → K.flatMap f = K.flatMap g
@@ -1285,6 +1262,9 @@ theorem flatMap_congr_mem {α β : Type*} : ∀ (K : List α) (f g : α → List
 
 theorem oddPart_one : oddPart 1 = 1 := by
   rw [oddPart]; simp
+
+theorem oddPart_odd (x : ℕ) (hx : x % 2 = 1) : oddPart x = x := by
+  rw [oddPart]; simp [hx]
 
 theorem range'_nodup' (s m : ℕ) : (List.range' s m).Nodup := List.nodup_range'
 
@@ -1300,9 +1280,9 @@ theorem baseList_plain (n j : ℕ) (h1 : n % 4 ≠ 1) (h2 : n % 4 ≠ 2) :
   have b : (n % 4 == 1) = false := by simpa using h1
   simp [isBase, a, b]
 
-theorem baseList_one (n j : ℕ) (h1 : n % 4 = 1) (hj1 : 1 ≤ 3 * j) (hj2 : 3 * j ≤ 2 * n)
-    (hp : 2 * n < 4 * oddPart (3 * j)) :
-    ((List.range' 1 (2 * n)).filter (fun x => decide (4 * oddPart x ≤ 2 * n)) ++ [3 * j]).Perm
+theorem baseList_one (n j : ℕ) (h1 : n % 4 = 1) (hj1 : 1 ≤ j * j) (hj2 : j * j ≤ 2 * n)
+    (hp : 2 * n < 4 * oddPart (j * j)) :
+    ((List.range' 1 (2 * n)).filter (fun x => decide (4 * oddPart x ≤ 2 * n)) ++ [j * j]).Perm
       (BinaryFinal.baseList n j) := by
   unfold BinaryFinal.baseList
   rw [isBase_eq]
@@ -1361,7 +1341,8 @@ theorem composition : Composition := by
   set gs := layoutCols n L
   set xs := layoutXs n L
   -- sizes
-  have hsizes : BinaryFinal.sizes gs xs = layoutSizes n L := by
+  have hsizes : BinaryFinal.sizes gs xs =
+      layoutSizes n L ++ (if n % 4 = 1 then [0] else []) := by
     simp only [BinaryFinal.sizes, BinaryFinal.items, List.map_append, List.map_map, gs, xs,
       layoutCols, layoutSizes, List.map_flatMap]
     have e1 : K.flatMap (fun k => (placeCol k (colStart n L k) (L.groups k)).map
@@ -1389,10 +1370,7 @@ theorem composition : Composition := by
     split_ifs at hi with h4
     · simp only [List.mem_singleton] at hi
       subst hi
-      obtain ⟨-, -, -, -, -, -, hj, h3⟩ := h.ghost h4
-      apply BinaryFinal.ghost_valid
-      · rw [eSum_true_placeAt, eSum_false_placeAt]; exact hj
-      · rw [eSum_true_placeAt, eSum_false_placeAt]; exact h3
+      exact ghostItem_valid L
     · simp at hi
   · -- tiling
     have hO := hO1 n hn
@@ -1412,32 +1390,32 @@ theorem composition : Composition := by
     have hlen1 := h.len.2
     rw [hgs]
     by_cases h1 : n % 4 = 1
-    · obtain ⟨hjK, hj3, h3K, hj2, hp, -, -, -⟩ := h.ghost h1
-      have hgc := flatMap_two K (colKeys_nodup n) L.j 3 hjK h3K hj3 (ghostCells n L)
-        (fun k _ ha hb => by simp [ghostCells, h1, ha, hb])
+    · obtain ⟨hjK, hp, hj2⟩ := h.ghost h1
+      have hgc := flatMap_one K (colKeys_nodup n) L.j hjK (ghostCells n L)
+        (fun k _ ha => by simp [ghostCells, ha])
       have hs0 : start1 n = 0 := by simp [start1]; omega
       have hjunk : (List.range' (start1 n) L.junk.length).map (fun i => 2 ^ i) =
           (List.range (colLen n 1)).map (fun i => 2 ^ i) := by
         rw [List.range_eq_range', hs0]; congr 2; omega
-      have hxs : xs.flatMap BinaryFinal.itemBases = BinaryFinal.itemBases (ghostItem L) := by
-        simp [xs, layoutXs, h1]
-      have hgb := bases_ghost L
-      have hjK3 : 3 ≤ L.j := by
-        simp only [hK, colKeys, List.mem_filter, Bool.and_eq_true, decide_eq_true_eq] at hjK
-        omega
-      have hfin := baseList_one n L.j h1 (by omega) hj2 hp
+      have hxs : xs.flatMap BinaryFinal.itemBases = [L.j * L.j, L.j] := by
+        simp [xs, layoutXs, h1, ghostItem, BinaryFinal.itemBases]
+      have hjodd : L.j % 2 = 1 := by
+        simp only [hK, colKeys, List.mem_filter, Bool.and_eq_true, decide_eq_true_eq,
+          beq_iff_eq] at hjK
+        exact hjK.2.1.1
+      have hjK3 : 1 ≤ L.j := by omega
+      have hodd : oddPart (L.j * L.j) = L.j * L.j :=
+        oddPart_odd _ (by rw [Nat.mul_mod, hjodd])
+      have hfin := baseList_one n L.j h1 (Nat.one_le_iff_ne_zero.2 (by positivity)) hj2
+        (by rw [hodd]; exact hp)
       rw [hxs, hjunk]
-      have hgj : ghostCells n L L.j =
-          (List.range' 0 L.gj.length).map (fun i => L.j * 2 ^ i) := by
-        simp [ghostCells, h1]
-      have hg3 : ghostCells n L 3 = (List.range' 0 L.g3.length).map (fun i => 3 * 2 ^ i) := by
-        simp [ghostCells, h1, Ne.symm hj3]
-      rw [hgj, hg3] at hgc
+      have hgj : ghostCells n L L.j = [L.j] := by simp [ghostCells, h1]
+      rw [hgj] at hgc
       refine List.Perm.trans ?_ hfin
-      rw [List.perm_iff_count] at hO hsplit hgc hgb ⊢
+      rw [List.perm_iff_count] at hO hsplit hgc ⊢
       intro x
-      have := hO x; have := hsplit x; have := hgc x; have := hgb x
-      simp only [List.count_append] at *
+      have := hO x; have := hsplit x; have := hgc x
+      simp only [List.count_append, List.count_cons, List.count_nil] at *
       omega
     · have hg0 : K.flatMap (ghostCells n L) = [] := by
         rw [List.flatMap_eq_nil_iff]; intro k _; simp [ghostCells, h1]
@@ -1491,17 +1469,173 @@ theorem composition : Composition := by
     · have hxs : xs.flatMap BinaryFinal.itemExps = BinaryFinal.itemExps (ghostItem L) := by
         simp [xs, layoutXs, h1]
       rw [hxs, if_pos h1]
-      exact List.Perm.append_left _ (exps_ghost L)
+      simp [ghostItem, BinaryFinal.itemExps, hK]
     · have hxs : xs.flatMap BinaryFinal.itemExps = [] := by simp [xs, layoutXs, h1]
       rw [hxs, if_neg h1]
-  · rw [hsizes]; exact h.bank1
-  · rw [hsizes]; exact h.bank2
-  · rw [hsizes]; exact h.bank4
-  · rw [hsizes]; exact h.bankW
+  · rw [hsizes]; exact List.mem_append_left _ h.bank1
+  · rw [hsizes]; exact List.mem_append_left _ h.bank2
+  · rw [hsizes, List.count_append]; exact le_add_right h.bank4
+  · rw [hsizes, List.count_append]; exact le_add_right h.bankW
   · exact h.wRange
-  · rw [hsizes]; exact h.maxBound
-  · rw [hsizes]; exact h.parity
+  · rw [hsizes]
+    intro d hd
+    rcases List.mem_append.1 hd with hd | hd
+    · exact h.maxBound d hd
+    · split_ifs at hd <;> simp_all
+  · rw [hsizes, List.sum_append]
+    have : (if n % 4 = 1 then [0] else []).sum = 0 := by split_ifs <;> rfl
+    rw [this, Nat.add_zero]; exact h.parity
 
 end PowerProducts.BinaryObligations
 
 #print axioms PowerProducts.BinaryObligations.composition
+
+/-! # Part 8: the construction-independent top-level obligation (multiset form)
+
+A *partition* is a list of signed groups (no column assignment) plus, for each column, the list
+of group sizes it needs (`demand`). If the multiset of group lengths equals the multiset of
+demanded sizes, groups can be assigned to columns (`assign_groups`), so `PartitionOK` implies a
+`LayoutOK` layout. All absorber conditions are permutation-invariant. -/
+
+namespace PowerProducts.BinaryObligations
+
+open PowerProducts PowerProducts.Absorber1D
+
+/-- A zero-sum partition of the exponents, with the column demands. -/
+structure Partition where
+  /-- the signed groups (each to be zero-sum) -/
+  groups : List SignedGroup
+  /-- the group sizes column `k` needs, in position order -/
+  demand : ℕ → List ℕ
+  /-- column-1 exponents in position order from `start1 n` -/
+  junk : List ℕ
+  /-- square gadget data (used only when `n % 4 = 1`), as in `Layout` -/
+  j : ℕ
+  e : ℕ
+
+/-- the ghost/junk part of a partition as a layout with no column groups -/
+def Partition.frame (P : Partition) : Layout := ⟨fun _ => [], P.junk, P.j, P.e⟩
+
+def partExps (n : ℕ) (P : Partition) : List ℕ :=
+  (P.groups.flatMap id).map Prod.fst ++ P.junk ++
+    (if n % 4 = 1 then [P.e, 2 * P.e] else [])
+
+def partSizes (n : ℕ) (P : Partition) : List ℕ :=
+  P.groups.map (fun g => (gDefect g).natAbs) ++ junkSizes (start1 n) P.junk
+
+/-- **Top-level obligation** (construction-independent): a signed zero-sum partition of the
+exponent set whose size multiset matches the column lengths, with the absorber's numeric
+conditions on the defects. -/
+structure PartitionOK (n : ℕ) (P : Partition) (m t w : ℕ) : Prop where
+  /-- (counting) the demands fill each column; the junk fills column 1 -/
+  len : (∀ k ∈ colKeys n, colStart n P.frame k + (P.demand k).sum = colLen n k) ∧
+    start1 n + P.junk.length = colLen n 1
+  /-- (counting) group sizes = demanded sizes, as multisets -/
+  sizesMatch : (P.groups.map List.length).Perm ((colKeys n).flatMap P.demand)
+  /-- (arithmetic) square gadget conditions, as in `LayoutOK.ghost` -/
+  ghost : n % 4 = 1 → P.j ∈ colKeys n ∧ 2 * n < 4 * (P.j * P.j) ∧ P.j * P.j ≤ 2 * n
+  /-- (identities) every group is zero-sum -/
+  zero : ∀ g ∈ P.groups, ZeroSum g
+  /-- (exact cover) the exponents used are exactly `expList n P.j` -/
+  cover : (partExps n P).Perm (expList n P.j)
+  bank1 : 1 ∈ partSizes n P
+  bank2 : 2 ∈ partSizes n P
+  bank4 : m ≤ (partSizes n P).count 4
+  bankW : t ≤ (partSizes n P).count w
+  wRange : 4 < w ∧ w ≤ 4 * m + 4
+  maxBound : ∀ d ∈ partSizes n P, d ≤ 4 * m + 4 + t * w
+  parity : Even (partSizes n P).sum
+
+/-- Extract groups of prescribed lengths `d` from `G`. -/
+theorem extract : ∀ (d rest : List ℕ) (G : List SignedGroup),
+    (G.map List.length).Perm (d ++ rest) →
+    ∃ G1 G2 : List SignedGroup, G.Perm (G1 ++ G2) ∧ G1.map List.length = d ∧
+      (G2.map List.length).Perm rest
+  | [], rest, G, h => ⟨[], G, by simp, rfl, by simpa using h⟩
+  | a :: d, rest, G, h => by
+      have ha : a ∈ G.map List.length := h.symm.subset (by simp)
+      obtain ⟨g, hg, rfl⟩ := List.mem_map.1 ha
+      have hp : G.Perm (g :: G.erase g) := List.perm_cons_erase hg
+      have h' : ((G.erase g).map List.length).Perm (d ++ rest) := by
+        have := (hp.map List.length).symm.trans h
+        simpa using this
+      obtain ⟨G1, G2, hG, h1, h2⟩ := extract d rest (G.erase g) h'
+      exact ⟨g :: G1, G2, hp.trans (hG.cons g), by simp [h1], h2⟩
+
+/-- Assign groups to columns so that column `k` receives groups of lengths `dem k`. -/
+theorem assign_groups : ∀ (K : List ℕ) (dem : ℕ → List ℕ) (G : List SignedGroup), K.Nodup →
+    (G.map List.length).Perm (K.flatMap dem) →
+    ∃ A : ℕ → List SignedGroup, (∀ k ∈ K, (A k).map List.length = dem k) ∧
+      (K.flatMap A).Perm G
+  | [], dem, G, _, h => ⟨fun _ => [], by simp, by
+      simp at h; simp [h]⟩
+  | k :: K, dem, G, hK, h => by
+      rw [List.flatMap_cons] at h
+      obtain ⟨G1, G2, hG, h1, h2⟩ := extract (dem k) (K.flatMap dem) G h
+      obtain ⟨A, hA, hAp⟩ := assign_groups K dem G2 (List.nodup_cons.1 hK).2 h2
+      have hk : k ∉ K := (List.nodup_cons.1 hK).1
+      refine ⟨fun x => if x = k then G1 else A x, ?_, ?_⟩
+      · intro x hx
+        rcases List.mem_cons.1 hx with rfl | hx
+        · simp [h1]
+        · have : x ≠ k := fun h => hk (h ▸ hx)
+          simp [this, hA x hx]
+      · rw [List.flatMap_cons]
+        simp only [ite_true]
+        have : K.flatMap (fun x => if x = k then G1 else A x) = K.flatMap A :=
+          flatMap_congr_mem K _ _ (fun x hx => by
+            have : x ≠ k := fun h => hk (h ▸ hx)
+            simp [this])
+        rw [this]
+        exact (hAp.append_left G1).trans hG.symm
+
+theorem flatMap_map_eq {α β γ : Type*} (K : List α) (A : α → List β) (f : β → γ) :
+    K.flatMap (fun k => (A k).map f) = (K.flatMap A).map f := by
+  induction K with
+  | nil => simp
+  | cons k K ih => simp [ih]
+
+/-- **PartitionOK ⇒ LayoutOK.** -/
+theorem layout_of_partition (n : ℕ) (P : Partition) (m t w : ℕ) (h : PartitionOK n P m t w) :
+    ∃ L : Layout, LayoutOK n L m t w := by
+  obtain ⟨A, hA, hAp⟩ := assign_groups (colKeys n) P.demand P.groups (colKeys_nodup n)
+    h.sizesMatch.symm.symm
+  let L : Layout := ⟨A, P.junk, P.j, P.e⟩
+  have hstart : ∀ k, colStart n L k = colStart n P.frame k := fun k => rfl
+  have hsz : (layoutSizes n L).Perm (partSizes n P) := by
+    unfold layoutSizes partSizes
+    refine List.Perm.append_right _ ?_
+    rw [flatMap_map_eq]
+    exact hAp.map _
+  have hex : (layoutExps n L).Perm (partExps n P) := by
+    unfold layoutExps partExps
+    refine List.Perm.append_right _ (List.Perm.append_right _ ?_)
+    have : (colKeys n).flatMap (fun k => (L.groups k).flatMap id) =
+        ((colKeys n).flatMap A).flatMap id := by rw [List.flatMap_assoc]
+    rw [flatMap_map_eq (colKeys n) (fun k => (L.groups k).flatMap id) Prod.fst, this]
+    exact (hAp.flatMap_right id).map _
+  have hmem : ∀ k ∈ colKeys n, ∀ g ∈ A k, g ∈ P.groups := fun k hk g hg =>
+    hAp.subset (List.mem_flatMap.2 ⟨k, hk, hg⟩)
+  refine ⟨L, ⟨?_, h.len.2⟩, h.ghost, ?_, hex.trans h.cover, hsz.symm.subset h.bank1,
+    hsz.symm.subset h.bank2, ?_, ?_, h.wRange, ?_, ?_⟩
+  · intro k hk
+    rw [hstart, ← h.len.1 k hk, ← hA k hk]; try rfl
+  · exact fun k hk g hg => h.zero g (hmem k hk g hg)
+  · rw [hsz.count_eq]; exact h.bank4
+  · rw [hsz.count_eq]; exact h.bankW
+  · exact fun d hd => h.maxBound d (hsz.subset hd)
+  · rw [hsz.sum_eq]; exact h.parity
+
+/-- **Final conditional theorem (multiset form).** -/
+theorem binary_of_partition (h1 : O1_baseEnum)
+    (hP : ∀ n, n0 ≤ n → ∃ (P : Partition) (m t w : ℕ), PartitionOK n P m t w) :
+    BinaryTheorem := by
+  apply binaryTheorem_of composition h1
+  intro n hn
+  obtain ⟨P, m, t, w, h⟩ := hP n hn
+  obtain ⟨L, hL⟩ := layout_of_partition n P m t w h
+  exact ⟨L, m, t, w, hL⟩
+
+end PowerProducts.BinaryObligations
+
+#print axioms PowerProducts.BinaryObligations.binary_of_partition
