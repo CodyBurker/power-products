@@ -57,3 +57,34 @@ no repeated element, used set = claimed set, everything in the pools. Failures o
 (bottom V'-pair below N/2), as expected from the inequality J < N/64 − O(1).
 No parity flips of long columns are needed (an earlier variant flipped one L ≥ 11 column when
 T₅ was odd; needs N ≥ 3072; dropped in favour of half steps).
+
+## 2026-12-06 — Lean, 2-adic defects (E5's request), wrap-up
+
+**Order changed:** the Lean run `oddRun` puts the J₇ D7-steps FIRST, then the J₅ D5-steps (same
+covered set; better defect bound). `odd_run.py` still uses D5-first (coverage identical).
+
+**LEAN** (`OddRun.lean`; last full check: everything compiled, axioms propext, Classical.choice,
+Quot.sound; the only error was `abs_le` unknown in the final bound of `oddRun_explicit_all`, now
+replaced by a two-sided bound with `push_cast; omega` — a re-check was running at wrap-up and
+its result is NOT confirmed; first thing to do: `lake env lean research/elegant_odd/OddRun.lean`):
+* `A5_balanced`, `B5_balanced`, `A7_balanced`, `B7_balanced` (zero sums);
+* `mem_oddRun`: used set = odd numbers of [x₀, x₀+8(J₅+2J₇)) ∪ odd numbers of [y₀−8(J−1), y₀+6]
+  ∪ {16(m₀−2j) ± 2 : j < J}; `oddRun_nodup`; `oddRun_balanced` (2J₇ 7-groups, 2J₅ 5-groups);
+  `oddRun_pool` (all in O ∪ V' under the inequalities); `oddRun_explicit` (x₀ = least odd > N/2
+  plus 8, m₀ = ⌊(N−14−x₀)/8⌋ satisfy them when 64(J₅+J₇) + 64 < N, N even);
+* defects: `A5_defect`, `B5_defect` = 0 on positions [1,3,0,4,2] (axioms propext, Quot.sound);
+  `A7_defect`, `B7_defect` = z + y − 3x + 2 on positions [0,5,4,1,6,3,2] / [0,5,4,6,1,3,2];
+  `oddRun_defect7`: in the run this is 8m₀ − x₀ + 8J − 24j + 2 (j < J₇).
+**PAPER:** with −42 < 8m₀ − x₀ ≤ −32 and J₇ ≤ J this gives |defect(7-group)| ≤ 16J + 40 < N/4 + 24.
+TESTED (`defect_run.py`, value-dependent best placement, D5-first order): worst 7-group defect
+≈ 0.033 N for N = 1000..30002; 5-groups 0.
+PAPER (obstruction): no placement of A7/B7 kills both the x- and the m-term (the free domino gives
+a ±z term); exact defect 0 would need z = 3x − y + C with C even, impossible for odd z; with
+z-quads at z = 3x − y − 1 (step 32, middle gap) the defect is ±1 — not adopted (messier coverage).
+
+**PAPER (counting, not in Lean):** T = #odd columns with L ≥ 5 ≤ N/48 + (log₂N)/2;
+J = ⌈T₅/2⌉ + ⌈T₇/2⌉ ≤ T/2 + 1, so 64J + 64 < N holds for N ≥ 1024. TESTED from N = 320.
+
+**Next steps:** (1) re-check OddRun.lean; (2) Lean the counting bound T ≤ N/48 + log (or let E1
+supply it); (3) hand the half-step boundary (lone A5/A7: B-group dropped, its elements return to
+the even pool; lone 16m−2 to column 1) to E1's global bookkeeping; (4) update `odd_run.py` to D7-first.
