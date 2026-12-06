@@ -158,3 +158,5 @@ _Appended as blocks are produced; each entry is committed with the block._
   recorded as unverified and does not advance the Lean range.
 - Build artifacts, caches and temporary databases are git-ignored (`.lake/`, `*.olean`, `*.ilean`,
   `*.c`, `*.o`, `__pycache__/`, `.venv/`, `*.db`, `*.sqlite*`).
+
+* Block 1001..1100: lean-certified. Highest contiguous Lean-certified n = 1100 (01:44Z)

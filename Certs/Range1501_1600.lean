@@ -1,3 +1,4 @@
+import Mathlib.Tactic.IntervalCases
 import Certs.N01501
 import Certs.N01502
 import Certs.N01503

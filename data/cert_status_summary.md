@@ -1,0 +1,3 @@
+- Highest contiguous **Lean-certified** n: **1100**
+- Highest contiguous Python-verified (not yet Lean-certified) n: **1100**
+- Blocks recorded: 2 (2 Lean-certified); construction failures: 0
