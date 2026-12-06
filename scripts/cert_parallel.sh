@@ -22,11 +22,18 @@ gen() {
 }
 
 echo "== generating $LO..$HI with $K workers, block $BLOCK"
+pids=()
 for ((lo=LO; lo<=HI; lo+=BLOCK)); do
   hi=$((lo+BLOCK-1)); [ $hi -gt $HI ] && hi=$HI
   [ -f "$Q/done_${lo}_${hi}" ] && continue
-  while [ "$(jobs -rp | wc -l)" -ge "$K" ]; do sleep 3; done
+  while [ "${#pids[@]}" -ge "$K" ]; do
+    wait -n 2>/dev/null || true
+    live=()
+    for p in "${pids[@]}"; do kill -0 "$p" 2>/dev/null && live+=("$p"); done
+    pids=("${live[@]}")
+  done
   gen "$lo" "$hi" &
+  pids+=($!)
 done
 wait
 echo "== generation complete; verifying blocks in order"
