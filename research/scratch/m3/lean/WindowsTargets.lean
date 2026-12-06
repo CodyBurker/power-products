@@ -342,4 +342,119 @@ theorem match_perm (K : List ℕ) (PP : List (ℕ × ℕ)) (hnd : (PP.map Prod.s
     exact List.map_congr_left (fun p hp => by simp [lkPos_of_mem PP hnd p hp])
   have h := hK.symm.map (fun g => (lkPos PP g, g))
   rwa [e] at h
+
+theorem countP_odd_bool (l : List ℕ) :
+    l.countP (fun g => g % 2 == 1) = l.countP (fun g => decide (g % 2 = 1)) :=
+  List.countP_congr (fun g _ => by simp)
+
+theorem countP_even_bool (l : List ℕ) :
+    l.countP (fun g => !(g % 2 == 1)) = l.countP (fun g => decide (g % 2 = 0)) :=
+  List.countP_congr (fun g _ => by simp)
+
+/-- **Lemma 7 (patch), node W.** Leftover pairs `(a, g)` (cells `a, a + g`) with pairwise distinct
+gaps `g ∈ 1..20`, at most one gap `> 10`, an even number of odd gaps and an even number of even
+gaps, and any offset `w`: there are partner positions `pos g ∈ [w, w + 108)` and squares `SQW`
+such that the patch squares `(a, a+g, pos g, pos g + g)` (one per leftover) and `SQW` cover exactly
+the leftover cells and `[w, w + 108)`. Every `SQW` square is `(x, x+1, x+d, x+d+1)` inside
+`[w, w + 108)` with `d ∈ {2, 3}` or `d` an odd leftover gap. -/
+theorem patch_lemma (LP : List (ℕ × ℕ)) (w : ℕ)
+    (hnd : (LP.map Prod.snd).Nodup)
+    (hg : ∀ p ∈ LP, 0 < p.2 ∧ p.2 ≤ 20)
+    (hbig : LP.countP (fun p => 10 < p.2) ≤ 1)
+    (hodd : LP.countP (fun p => p.2 % 2 = 1) % 2 = 0)
+    (hev : LP.countP (fun p => p.2 % 2 = 0) % 2 = 0) :
+    ∃ (pos : ℕ → ℕ) (SQW : List Quad),
+      ((LP.map (fun p => ((p.1, p.1 + p.2, pos p.2, pos p.2 + p.2) : Quad))).flatMap sqList ++
+          SQW.flatMap sqList).Perm (LP.flatMap pcells ++ List.range' w PATCH) ∧
+      (∀ p ∈ LP, w ≤ pos p.2 ∧ pos p.2 + p.2 < w + PATCH) ∧
+      (∀ q ∈ SQW, ∃ x d, q = (x, x + 1, x + d, x + d + 1) ∧ w ≤ x ∧ x + d + 1 < w + PATCH ∧
+        (d = 2 ∨ d = 3 ∨ (d % 2 = 1 ∧ d ∈ LP.map Prod.snd))) := by
+  set gs := LP.map Prod.snd with hgs
+  have hgs1 : ∀ g ∈ gs, 1 ≤ g ∧ g ≤ 20 := by
+    intro g hg'
+    obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hg'
+    exact ⟨(hg p hp).1, (hg p hp).2⟩
+  -- the canonical (sorted) gap list
+  set P : ℕ → Bool := fun g => decide (g ∈ gs) with hP
+  set lo := (List.range' 1 10).filter P
+  set hi := (List.range' 11 10).filter P
+  have hcan : lo ++ hi = (List.range' 1 20).filter P := by
+    rw [← List.filter_append]
+    congr 1
+  have hperm : (lo ++ hi).Perm gs := by
+    rw [hcan]
+    refine (List.perm_ext_iff_of_nodup ((List.nodup_range' ..).filter _) hnd).2 fun a => ?_
+    simp only [List.mem_filter, List.mem_range'_1, hP, decide_eq_true_eq]
+    constructor
+    · exact fun h => h.2
+    · intro h; have := hgs1 a h; exact ⟨⟨by omega, by omega⟩, h⟩
+  have hlo : lo ∈ (List.range' 1 10).sublists := List.mem_sublists.2 List.filter_sublist
+  have hhi : hi ∈ hiOpts := by
+    have hlen : hi.length ≤ 1 := by
+      have hsub : hi.Subperm (gs.filter (fun g => 10 < g)) := by
+        refine ((List.nodup_range' ..).filter _).subperm fun a ha => ?_
+        simp only [List.mem_filter, List.mem_range'_1, hP, decide_eq_true_eq] at ha
+        exact List.mem_filter.2 ⟨ha.2, by simp; omega⟩
+      have hb : (gs.filter (fun g => 10 < g)).length ≤ 1 := by
+        rw [← List.countP_eq_length_filter, hgs, List.countP_map]; exact hbig
+      exact hsub.length_le.trans hb
+    have hsl : hi.Sublist (List.range' 11 10) := List.filter_sublist
+    match hi, hlen, hsl with
+    | [], _, _ => simp [hiOpts]
+    | [b], _, h =>
+      have hb := h.subset (List.mem_singleton_self b)
+      simp only [List.mem_range'_1] at hb
+      simp [hiOpts]; omega
+  have hcfg : cfgOk (lo ++ hi) = true := by
+    have := cfg_all
+    simp only [List.all_eq_true] at this
+    exact this lo hlo hi hhi
+  have ho : (oddsOf (lo ++ hi)).length % 2 = 0 := by
+    rw [oddsOf, ← List.countP_eq_length_filter, countP_odd_bool, hperm.countP_eq, hgs,
+      List.countP_map]
+    exact hodd
+  have he : (evensOf (lo ++ hi)).length % 2 = 0 := by
+    rw [evensOf, ← List.countP_eq_length_filter, countP_even_bool, hperm.countP_eq, hgs,
+      List.countP_map]
+    exact hev
+  obtain ⟨PP, SQW, hcov, hgap, hshape⟩ := patch_core (lo ++ hi) hcfg ho he w
+  have hgap' : (PP.map Prod.snd).Perm gs := hgap.trans hperm
+  have hm := match_perm gs PP (hgap'.nodup_iff.2 hnd) hgap'
+  have hcells : (LP.map (fun p => ((p.1, p.1 + p.2, lkPos PP p.2, lkPos PP p.2 + p.2) : Quad))).flatMap
+      sqList = LP.flatMap (fun p => pcells p ++ pcells (lkPos PP p.2, p.2)) := by
+    simp only [List.flatMap_map]; rfl
+  have hPP : (LP.flatMap fun p => pcells (lkPos PP p.2, p.2)).Perm (PP.flatMap pcells) := by
+    have : (LP.flatMap fun p => pcells (lkPos PP p.2, p.2)) =
+        (gs.map (fun g => (lkPos PP g, g))).flatMap pcells := by
+      simp only [hgs, List.map_map, List.flatMap_map]; rfl
+    rw [this]
+    exact hm.flatMap_right _
+  have hin : ∀ x ∈ PP.flatMap pcells ++ SQW.flatMap sqList, x ∈ List.range' w PATCH := fun x hx =>
+    (List.perm_append_comm.trans hcov).subset hx
+  refine ⟨lkPos PP, SQW, ?_, ?_, ?_⟩
+  · rw [hcells]
+    refine ((flatMap_append_perm _ _ _).symm.append_right _).trans ?_
+    rw [List.append_assoc]
+    exact ((hPP.append_right _).trans List.perm_append_comm).trans hcov |>.append_left _
+  · intro p hp
+    have hmem : (lkPos PP p.2, p.2) ∈ PP :=
+      hm.subset (List.mem_map.2 ⟨p.2, List.mem_map_of_mem hp, rfl⟩)
+    have h1 := hin (lkPos PP p.2) (List.mem_append_left _
+      (List.mem_flatMap.2 ⟨_, hmem, by simp [pcells]⟩))
+    have h2 := hin (lkPos PP p.2 + p.2) (List.mem_append_left _
+      (List.mem_flatMap.2 ⟨_, hmem, by simp [pcells]⟩))
+    simp only [List.mem_range'_1] at h1 h2
+    omega
+  · intro q hq
+    obtain ⟨x, d, rfl, hd⟩ := hshape q hq
+    have h1 := hin x (List.mem_append_right _ (List.mem_flatMap.2 ⟨_, hq, by simp [sqList]⟩))
+    have h2 := hin (x + d + 1) (List.mem_append_right _
+      (List.mem_flatMap.2 ⟨_, hq, by simp [sqList]⟩))
+    simp only [List.mem_range'_1] at h1 h2
+    refine ⟨x, d, rfl, by omega, by omega, ?_⟩
+    rcases hd with hd | hd | ⟨hd1, hd2⟩
+    · exact Or.inl hd
+    · exact Or.inr (Or.inl hd)
+    · exact Or.inr (Or.inr ⟨hd1, hperm.subset hd2⟩)
+
 end PowerProducts
