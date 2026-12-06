@@ -234,6 +234,296 @@ theorem LP_length_le (LP : List (ℕ × ℕ)) (hnd : (LP.map Prod.snd).Nodup)
   have c2' : LP.countP (fun p => decide (p.2 % 2 = 0 ∧ p.2 ≤ 10)) ≤ 5 := c2.trans (by decide)
   omega
 
+/-! ## The gap pairing of `E ∩ [1, B]` -/
+
+/-- `x < y` are consecutive elements of `E`. -/
+def Consec (E : List ℕ) (x y : ℕ) : Prop :=
+  x ∈ E ∧ y ∈ E ∧ x < y ∧ ∀ z ∈ E, x < z → z < y → False
+
+theorem consec_unique {E : List ℕ} {x y x' y' c : ℕ} (h : Consec E x y) (h' : Consec E x' y')
+    (h1 : x ≤ c) (h2 : c < y) (h3 : x' ≤ c) (h4 : c < y') : x = x' ∧ y = y' := by
+  obtain ⟨hx, hy, hxy, hz⟩ := h
+  obtain ⟨hx', hy', hxy', hz'⟩ := h'
+  have e1 : x = x' := by
+    rcases lt_trichotomy x x' with h | h | h
+    · exact (hz x' hx' h (by omega)).elim
+    · exact h
+    · exact (hz' x hx h (by omega)).elim
+  subst e1
+  refine ⟨rfl, ?_⟩
+  rcases lt_trichotomy y y' with h | h | h
+  · exact (hz' y hy (by omega) h).elim
+  · exact h
+  · exact (hz y' hy' (by omega) h).elim
+
+/-- The setting of the gap pairing: `L` lists `E ∩ [1, B]` increasingly, `(Atop, hi] ⊂ E`,
+the gap facts of node E, and the output `SQ, LP` of `gp_aux` on `L`. -/
+structure GSet (E L : List ℕ) (A hi Atop kh B : ℕ) (SQ : List Quad) (LP : List (ℕ × ℕ)) :
+    Prop where
+  hL : ∀ x, x ∈ L ↔ x ∈ E ∧ x ≤ B
+  hsort : L.Pairwise (· < ·)
+  htop : ∀ x, Atop < x → x ≤ hi → x ∈ E
+  hAB : Atop ≤ B
+  hBhi : B ≤ hi
+  hlo : ∀ x ∈ E, (A + 5) / 6 ≤ x
+  hgap : ∀ a ∈ E, ∀ b ∈ E, a < b → (∀ y, a < y → y < b → y ∉ E) →
+      (∀ y, a < y → y < b → Nat.Coprime y 210 → y = kh) ∧
+      (b ≤ a + 10 ∨ (a < kh ∧ kh < b ∧ b ≤ a + 20))
+  hGP : GPInv L SQ LP
+
+section GapPairing
+
+variable {E L : List ℕ} {A hi Atop kh B : ℕ} {SQ : List Quad} {LP : List (ℕ × ℕ)}
+
+theorem GSet.consec_gap (h : GSet E L A hi Atop kh B SQ LP) {x y : ℕ} (hc : Consec E x y) :
+    (∀ z, x < z → z < y → Nat.Coprime z 210 → z = kh) ∧
+      (y ≤ x + 10 ∨ (x < kh ∧ kh < y ∧ y ≤ x + 20)) :=
+  h.hgap x hc.1 y hc.2.1 hc.2.2.1 (fun z h1 h2 hz => hc.2.2.2 z hz h1 h2)
+
+theorem GSet.nb_consec (h : GSet E L A hi Atop kh B SQ LP) {x y : ℕ} (hp : NbPair L x y) :
+    Consec E x y ∧ y ≤ B := by
+  obtain ⟨i, h1, h2⟩ := hp
+  obtain ⟨hi1, e1⟩ := List.getElem?_eq_some_iff.1 h1
+  obtain ⟨hi2, e2⟩ := List.getElem?_eq_some_iff.1 h2
+  have hpw := List.pairwise_iff_getElem.1 h.hsort
+  have hxm : x ∈ L := e1 ▸ List.getElem_mem hi1
+  have hym : y ∈ L := e2 ▸ List.getElem_mem hi2
+  have hxy : x < y := by
+    have := hpw _ _ hi1 hi2 (by omega); rw [e1, e2] at this; exact this
+  have hyB := ((h.hL y).1 hym).2
+  refine ⟨⟨((h.hL x).1 hxm).1, ((h.hL y).1 hym).1, hxy, ?_⟩, hyB⟩
+  intro z hz hxz hzy
+  have hzL : z ∈ L := (h.hL z).2 ⟨hz, by omega⟩
+  obtain ⟨j, hj, rfl⟩ := List.getElem_of_mem hzL
+  rcases Nat.lt_or_ge j (2 * i + 1) with hj' | hj'
+  · rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hj') with hj'' | hj''
+    · have := hpw _ _ hj hi1 hj''; rw [e1] at this; omega
+    · obtain rfl := hj''
+      have : L[2 * i]'hj = x := e1
+      omega
+  · rcases Nat.lt_or_eq_of_le hj' with hj'' | hj''
+    · have := hpw _ _ hi2 hj hj''; rw [e2] at this; omega
+    · obtain rfl := hj''
+      have : L[2 * i + 1]'hj = y := e2
+      omega
+
+theorem GSet.sq_info (h : GSet E L A hi Atop kh B SQ LP) {s : Quad} (hs : s ∈ SQ) :
+    ∃ a g q, s = (a, a + g, a + q, a + q + g) ∧ 0 < g ∧ g < q ∧ Consec E a (a + g) ∧
+      Consec E (a + q) (a + q + g) ∧ a + q + g ≤ B := by
+  obtain ⟨a, g, q, rfl, h0, hq, h1, h2⟩ := h.hGP.2.1 s hs
+  exact ⟨a, g, q, rfl, h0, hq, (h.nb_consec h1).1, (h.nb_consec h2).1, (h.nb_consec h2).2⟩
+
+theorem GSet.lp_info (h : GSet E L A hi Atop kh B SQ LP) {p : ℕ × ℕ} (hp : p ∈ LP) :
+    0 < p.2 ∧ Consec E p.1 (p.1 + p.2) ∧ p.1 + p.2 ≤ B :=
+  ⟨(h.hGP.2.2.1 p hp).1, (h.nb_consec (h.hGP.2.2.1 p hp).2).1,
+    (h.nb_consec (h.hGP.2.2.1 p hp).2).2⟩
+
+theorem GSet.cells_nodup (h : GSet E L A hi Atop kh B SQ LP) :
+    (SQ.flatMap sqList ++ LP.flatMap pcells).Nodup :=
+  h.hGP.1.nodup_iff.1 (h.hsort.imp (fun h => Nat.ne_of_lt h))
+
+theorem GSet.sq_disj (h : GSet E L A hi Atop kh B SQ LP) :
+    SQ.Pairwise (fun s t => (sqList s).Disjoint (sqList t)) :=
+  (List.nodup_flatMap.1 (List.nodup_append.1 h.cells_nodup).1).2
+
+theorem GSet.sq_nodup (h : GSet E L A hi Atop kh B SQ LP) : SQ.Nodup :=
+  h.sq_disj.imp (fun {s t} d hst => by
+    subst hst; exact d (show s.1 ∈ sqList s by simp [sqList]) (by simp [sqList]))
+
+theorem GSet.sq_eq_of_common (h : GSet E L A hi Atop kh B SQ LP) {s t : Quad} (hs : s ∈ SQ)
+    (ht : t ∈ SQ) {c : ℕ} (hcs : c ∈ sqList s) (hct : c ∈ sqList t) : s = t := by
+  rcases pw_mem h.sq_disj hs ht with e | d | d
+  · exact e
+  · exact (d hcs hct).elim
+  · exact (d hct hcs).elim
+
+theorem GSet.sq_lp_disj (h : GSet E L A hi Atop kh B SQ LP) {s : Quad} (hs : s ∈ SQ)
+    {p : ℕ × ℕ} (hp : p ∈ LP) {c : ℕ} (hcs : c ∈ sqList s) (hcp : c ∈ pcells p) : False :=
+  (List.nodup_append.1 h.cells_nodup).2.2 c (List.mem_flatMap.2 ⟨s, hs, hcs⟩) c
+    (List.mem_flatMap.2 ⟨p, hp, hcp⟩) rfl
+
+/-- The square contains a pair `(x, y)` with `x ≤ c < y`. -/
+def Pc (c : ℕ) (s : Quad) : Bool :=
+  decide ((s.1 ≤ c ∧ c < s.2.1) ∨ (s.2.2.1 ≤ c ∧ c < s.2.2.2))
+
+theorem GSet.pc_unique (h : GSet E L A hi Atop kh B SQ LP) (c : ℕ) {s t : Quad} (hs : s ∈ SQ)
+    (ht : t ∈ SQ) (hps : Pc c s) (hpt : Pc c t) : s = t := by
+  obtain ⟨a, g, q, rfl, -, -, hc1, hc2, -⟩ := h.sq_info hs
+  obtain ⟨b, g', q', rfl, -, -, hd1, hd2, -⟩ := h.sq_info ht
+  simp only [Pc, decide_eq_true_eq] at hps hpt
+  rcases hps with hps | hps <;> rcases hpt with hpt | hpt
+  · have := (consec_unique hc1 hd1 hps.1 hps.2 hpt.1 hpt.2).1
+    exact h.sq_eq_of_common hs ht (c := a) (by simp [sqList]) (by simp [sqList, this])
+  · have := (consec_unique hc1 hd2 hps.1 hps.2 hpt.1 hpt.2).1
+    exact h.sq_eq_of_common hs ht (c := a) (by simp [sqList]) (by simp [sqList, this])
+  · have := (consec_unique hc2 hd1 hps.1 hps.2 hpt.1 hpt.2).1
+    exact h.sq_eq_of_common hs ht (c := a + q) (by simp [sqList]) (by simp [sqList, this])
+  · have := (consec_unique hc2 hd2 hps.1 hps.2 hpt.1 hpt.2).1
+    exact h.sq_eq_of_common hs ht (c := a + q) (by simp [sqList]) (by simp [sqList, this])
+
+/-- Gap squares: strictly normalised, min side `1..10` (a gap `> 10` contains `kh`, which only
+one pair can). -/
+theorem GSet.sq_bounds (h : GSet E L A hi Atop kh B SQ LP) {s : Quad} (hs : s ∈ SQ) :
+    SqN s ∧ 1 ≤ sqP s ∧ sqP s ≤ 10 := by
+  obtain ⟨a, g, q, rfl, h0, hq, hc1, hc2, -⟩ := h.sq_info hs
+  simp only [SqN, sqP, IsSq]
+  refine ⟨⟨by omega, by omega, by omega⟩, by omega, ?_⟩
+  by_contra hg
+  rcases (h.consec_gap hc1).2 with h1 | h1
+  · omega
+  rcases (h.consec_gap hc2).2 with h2 | h2
+  · omega
+  have := (consec_unique hc1 hc2 (c := kh) (by omega) (by omega) (by omega) (by omega)).1
+  omega
+
+theorem GSet.lp_bounds (h : GSet E L A hi Atop kh B SQ LP) :
+    (∀ p ∈ LP, 1 ≤ p.2 ∧ p.2 ≤ 20) ∧ (LP.filter (fun p => 10 < p.2)).length ≤ 1 := by
+  refine ⟨fun p hp => ?_, ?_⟩
+  · obtain ⟨h0, hc, -⟩ := h.lp_info hp
+    rcases (h.consec_gap hc).2 with h1 | h1 <;> omega
+  · apply filter_len_le_one _ _ (List.Nodup.of_map _ h.hGP.2.2.2.1)
+    intro p hp p' hp' h1 h2
+    simp only [decide_eq_true_eq] at h1 h2
+    obtain ⟨-, hc, -⟩ := h.lp_info hp
+    obtain ⟨-, hc', -⟩ := h.lp_info hp'
+    rcases (h.consec_gap hc).2 with g1 | g1
+    · omega
+    rcases (h.consec_gap hc').2 with g2 | g2
+    · omega
+    have := consec_unique hc hc' (c := kh) (by omega) (by omega) (by omega) (by omega)
+    exact Prod.ext this.1 (by omega)
+
+/-- One pair at most `Atop`, the other above: then the gap is `1`. -/
+def Pm (Atop : ℕ) (s : Quad) : Bool := decide (s.2.1 ≤ Atop ∧ Atop < s.2.2.1)
+
+theorem GSet.pm_unique (h : GSet E L A hi Atop kh B SQ LP) {s t : Quad} (hs : s ∈ SQ)
+    (ht : t ∈ SQ) (hps : Pm Atop s) (hpt : Pm Atop t) : s = t := by
+  have g1 : ∀ u ∈ SQ, Pm Atop u → qgap u = 1 := by
+    intro u hu hpu
+    obtain ⟨a, g, q, rfl, h0, hq, -, hc2, hB⟩ := h.sq_info hu
+    simp only [Pm, decide_eq_true_eq] at hpu
+    simp only [qgap]
+    by_contra hg
+    exact hc2.2.2.2 (a + q + 1) (h.htop _ (by omega) (by have := h.hBhi; omega)) (by omega)
+      (by omega)
+  have hord := h.hGP.2.2.2.2.1 1
+  have hs' : s ∈ SQ.filter (fun u => qgap u = 1) := List.mem_filter.2 ⟨hs, by simp [g1 s hs hps]⟩
+  have ht' : t ∈ SQ.filter (fun u => qgap u = 1) := List.mem_filter.2 ⟨ht, by simp [g1 t ht hpt]⟩
+  obtain ⟨a, g, q, rfl, -, -, -, -, -⟩ := h.sq_info hs
+  obtain ⟨b, g', q', rfl, -, -, -, -, -⟩ := h.sq_info ht
+  simp only [Pm, decide_eq_true_eq] at hps hpt
+  rcases pw_mem hord hs' ht' with e | e | e
+  · exact e
+  · simp only at e; omega
+  · simp only at e; omega
+
+/-- A gap square entirely above `Atop` is a block (clause 6 of `gp_aux` and hull order). -/
+theorem GSet.up_blk (h : GSet E L A hi Atop kh B SQ LP) {s : Quad} (hs : s ∈ SQ)
+    (hup : Atop < s.1) : IsBlk s := by
+  obtain ⟨a, g, q, rfl, h0, hq, hc1, hc2, hB⟩ := h.sq_info hs
+  simp only at hup
+  have hBhi := h.hBhi
+  have hg : g = 1 := by
+    by_contra hg
+    exact hc1.2.2.2 (a + 1) (h.htop _ (by omega) (by omega)) (by omega) (by omega)
+  subst hg
+  have hq2 : q = 2 := by
+    by_contra hq2
+    have e2 : a + 2 ∈ E := h.htop _ (by omega) (by omega)
+    have e3 : a + 3 ∈ E := h.htop _ (by omega) (by omega)
+    have e1 : a + 1 ∈ E := h.htop _ (by omega) (by omega)
+    have hL2 : a + 2 ∈ L := (h.hL _).2 ⟨e2, by omega⟩
+    have hmem := h.hGP.1.subset hL2
+    rcases List.mem_append.1 hmem with hm | hm
+    · obtain ⟨t, ht, hct⟩ := List.mem_flatMap.1 hm
+      obtain ⟨b, g', q', rfl, h0', hq', hd1, hd2, -⟩ := h.sq_info ht
+      have hord := h.hGP.2.2.2.2.1 1
+      have hs' : (a, a + 1, a + q, a + q + 1) ∈ SQ.filter (fun u => qgap u = 1) :=
+        List.mem_filter.2 ⟨hs, by simp [qgap]⟩
+      simp only [sqList, List.mem_cons, List.not_mem_nil, or_false] at hct
+      rcases hct with e | e | e | e
+      · -- a + 2 = b: lower pair (a+2, a+3)
+        have hg' : g' = 1 := by
+          by_contra hne; exact hd1.2.2.2 (a + 3) e3 (by omega) (by omega)
+        subst hg'
+        have ht' : (b, b + 1, b + q', b + q' + 1) ∈ SQ.filter (fun u => qgap u = 1) :=
+          List.mem_filter.2 ⟨ht, by simp [qgap]⟩
+        rcases pw_mem hord hs' ht' with e' | e' | e'
+        · simp only [Prod.mk.injEq] at e'; omega
+        · simp only at e'; omega
+        · simp only at e'; omega
+      · -- a + 2 = b + g': then b = a + 1, a common cell
+        have hb : b = a + 1 := by
+          rcases Nat.lt_or_ge b (a + 1) with hb | hb
+          · exact (hd1.2.2.2 (a + 1) e1 hb (by omega)).elim
+          · omega
+        have := h.sq_eq_of_common hs ht (c := a + 1) (by simp [sqList]) (by simp [sqList, hb])
+        simp only [Prod.mk.injEq] at this; omega
+      · -- a + 2 = b + q': upper pair (a+2, a+3)
+        have hg' : g' = 1 := by
+          by_contra hne; exact hd2.2.2.2 (a + 3) e3 (by omega) (by omega)
+        subst hg'
+        have ht' : (b, b + 1, b + q', b + q' + 1) ∈ SQ.filter (fun u => qgap u = 1) :=
+          List.mem_filter.2 ⟨ht, by simp [qgap]⟩
+        rcases pw_mem hord hs' ht' with e' | e' | e'
+        · simp only [Prod.mk.injEq] at e'; omega
+        · simp only at e'; omega
+        · simp only at e'; omega
+      · -- a + 2 = b + q' + g': then b + q' = a + 1, a common cell
+        have hb : b + q' = a + 1 := by
+          rcases Nat.lt_or_ge (b + q') (a + 1) with hb | hb
+          · exact (hd2.2.2.2 (a + 1) e1 hb (by omega)).elim
+          · omega
+        have := h.sq_eq_of_common hs ht (c := a + 1) (by simp [sqList]) (by simp [sqList, hb])
+        simp only [Prod.mk.injEq] at this; omega
+    · obtain ⟨p, hp, hcp⟩ := List.mem_flatMap.1 hm
+      obtain ⟨h0p, hcp', -⟩ := h.lp_info hp
+      simp only [pcells, List.mem_cons, List.not_mem_nil, or_false] at hcp
+      rcases hcp with e | e
+      · -- leftover (a+2, a+3) of gap 1 above a square of gap 1: clause 6
+        have hp1 : p.2 = 1 := by
+          by_contra hne; exact hcp'.2.2.2 (a + 3) e3 (by omega) (by omega)
+        have := h.hGP.2.2.2.2.2 p hp _ hs (by simp [qgap, hp1])
+        simp only at this; omega
+      · have hb : p.1 = a + 1 := by
+          rcases Nat.lt_or_ge p.1 (a + 1) with hb | hb
+          · exact (hcp'.2.2.2 (a + 1) e1 hb (by omega)).elim
+          · omega
+        exact h.sq_lp_disj hs hp (c := a + 1) (by simp [sqList]) (by simp [pcells, hb])
+  subst hq2
+  refine ⟨?_, rfl, rfl⟩
+  show a + (a + 2 + 1) = a + 1 + (a + 2)
+  omega
+
+/-- Irregular gap squares: meeting `(Atop, B]`, or with `kh` inside a pair. -/
+def Irr (Atop kh : ℕ) (s : Quad) : Bool :=
+  decide (Atop < s.2.2.2 ∨ (s.1 < kh ∧ kh < s.2.1) ∨ (s.2.2.1 < kh ∧ kh < s.2.2.2))
+
+theorem GSet.irr_len (h : GSet E L A hi Atop kh B SQ LP) :
+    ((SQ.filter nonBlk).filter (Irr Atop kh)).length ≤ 3 := by
+  have hsub : (SQ.filter nonBlk) ⊆ SQ := fun x hx => (List.mem_filter.1 hx).1
+  have hnd : (SQ.filter nonBlk).Nodup := h.sq_nodup.sublist List.filter_sublist
+  have hc := filter_len_le_of_imp3 (Irr Atop kh) (Pc Atop) (Pm Atop) (Pc kh) (SQ.filter nonBlk)
+    (by
+      intro s hs hirr
+      have hsSQ := hsub hs
+      have hnb : nonBlk s = true := (List.mem_filter.1 hs).2
+      by_cases hup : Atop < s.1
+      · have := h.up_blk hsSQ hup
+        simp [nonBlk, this] at hnb
+      obtain ⟨a, g, q, rfl, h0, hq, -, -, -⟩ := h.sq_info hsSQ
+      simp only [Irr, Pc, Pm, decide_eq_true_eq] at hirr hup ⊢
+      omega)
+  have h1 := filter_len_le_one (Pc Atop) _ hnd
+    (fun s hs t ht => h.pc_unique Atop (hsub hs) (hsub ht))
+  have h2 := filter_len_le_one (Pm Atop) _ hnd
+    (fun s hs t ht => h.pm_unique (hsub hs) (hsub ht))
+  have h3 := filter_len_le_one (Pc kh) _ hnd
+    (fun s hs t ht => h.pc_unique kh (hsub hs) (hsub ht))
+  omega
+
+end GapPairing
+
 end XP
 
 theorem xSpec_of (hL : LadderSpec) (hW : WindowSpec) : XSpec := by
