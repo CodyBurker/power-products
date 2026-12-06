@@ -36,3 +36,22 @@ small-n computation and obstructions.
   - parallelogram tiles only: 0.4009 < 1/2 (OBSTRUCTION for defect-free square gadgets on
     3-smooth tiles: they cannot reach base density 1/2; explains why master needs 7-smooth tiles);
   - arbitrary 4-subsets of a class (quads): 0.55565 > 1/2.
+
+## 2026-12-06 — Lean, classification write-up, twin quad design
+
+* LEAN (`Identities.lean`, checked with `lake env lean`, axioms printed at the end of the file):
+  `gp_universal_iff` [propext, Classical.choice, Quot.sound]; `chamber_pmmp`, `chamber_pmpm`,
+  `chamber_ppmp`, `triple`, `parallelogram`, `twin_octet` [propext];
+  `twoGen_design_balanced` [propext, Classical.choice, Quot.sound];
+  `solution_of_blocks` [propext, Quot.sound] (reuses `solution_of_items` from Design.lean).
+* TESTED (`classify.py`): sign theorem for k ≤ 8 (20 random position sets each); AP gadgets:
+  k = 4 unique up to symmetry, k = 6 none, k = 8 1016 solutions / 110 classes.
+* PAPER (`classification.md`): Theorems 1–4 written out.
+* PAPER/TESTED (`tiling.md`): obstructions T1–T3; twin quad design. Quad capacity table
+  (`capacity_quads.py`, N = 10^5): S={2} 0.267, S={2,3} 0.556, S={2,3,5} 0.630.
+  Twin design census (`twin_design.py`): bases exactly n up to deficit < 8 for N ≤ 10^6 with
+  m* ≈ 0.0347 N; exceptional cells O(Ψ(N)): N = 10^5: class 1 101, Σ|K_s| mod 8 = 171.
+* DEAD END: defect-free square gadgets on 3-smooth tiles (capacity 0.401 < 1/2); quad-only
+  designs with S = {2}.
+* CONJ: the exceptional O(log² N) cells can always be absorbed by class 1 plus exponent swaps
+  inside twin octets (2-D balance).

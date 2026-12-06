@@ -73,7 +73,23 @@ def analyse(N):
         nint += len(runs)
         for a, b in runs:
             rem += (b - a + 1) % 4
-    return dict(N=N, mstar=mstar, mstar_over_N=round(mstar / N, 4), deficit=deficit,
+    # column view: exponents of index s form s*K_s, K_s a top segment of the 6-coprime k >= 5
+    rem8 = 0
+    rem4 = 0
+    for sv in S:
+        cnt = sum(1 for k in range(5, N // sv + 1) if k % 6 in (1, 5)) if sv > 0 else 0
+        # base classes for sv: twin pairs m <= mu_s
+        mu = 0
+        for m in range(1, mstar + 1):
+            p = psi(N // (6 * m + 1))
+            if bisect.bisect_left(S, sv) < 4 * (p // 4):
+                mu = m
+            else:
+                break
+        K = cnt - 2 * mu
+        rem8 += K % 8
+        rem4 += K % 4
+    return dict(N=N, mstar=mstar, col_rem8=rem8, col_rem4=rem4, mstar_over_N=round(mstar / N, 4), deficit=deficit,
                 orphans=len(orphans), class1=len(S), remainder_dominoes=rem, intervals=nint)
 
 
