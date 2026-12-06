@@ -170,12 +170,21 @@ _Appended as blocks are produced; each entry is committed with the block._
   10000) built in `PowerProductsCerts` and audited (standard axioms only).  Measured 1.80–2.26
   B/unit of n and ≈ 1.3 s + 0.89 s/1000 n of kernel user time; projection ≈ 92 MB and
   ≈ 15.6 CPU-hours for the full range.  `scripts/check_certs.sh` passes in ~4 s.
-- Highest contiguous **Lean-certified** n: **1000**
-- Highest contiguous Python-verified (not yet Lean-certified) n: **1010**
-- Blocks recorded: 1 (0 Lean-certified); construction failures: 0
-- Highest contiguous **Lean-certified** n: **1000**
-- Highest contiguous Python-verified (not yet Lean-certified) n: **1010**
-- Blocks recorded: 2 (1 Lean-certified); construction failures: 0
+* 2026-12-06 01:44–01:52Z: blocks 1001..1100, 1101..1200, …, 1601..1700 and 1701..1791
+  (certificates generated earlier from stored solutions) recovered and **Lean-certified**.  The
+  earlier "kernel check failed" entries were caused by the range modules missing
+  `import Mathlib.Tactic.IntervalCases`, not by bad certificates; every block now builds and
+  passes `scripts/check_certs.sh` (standard axioms only).  `Certs/UpTo.lean`
+  (`scripts/make_upto.py`) chains them to `solution_of_le_1791`.
+- Highest contiguous **Lean-certified** n: **1791**
+- Highest contiguous Python-verified n: **1791**
+- Blocks recorded: 9, all Lean-certified; construction failures: 0
+- Build note: the certificate modules must be built one at a time.  One Lean process peaks at
+  ~1.9 GB and this host has 9 GB, while `lake build` parallelises over all cores (Lake 5.0.0 has
+  no `-j`); `scripts/cert_sweep.sh` therefore pre-builds the block's `Certs.N*` modules
+  sequentially before the range theorem.
+- `data/packing_cache.sqlite` had been committed by accident; it is removed from the index
+  (`*.sqlite` is git-ignored) and is not part of the certificate record.
 
 ## Verification policy (supervisor, binding)
 

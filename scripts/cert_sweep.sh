@@ -49,12 +49,36 @@ for ((lo=LO; lo<=HI; lo+=BLOCK)); do
 d=json.load(sys.stdin)
 print(" ".join("Certs." + m.rsplit("/",1)[-1][:-5] for m in d["modules"]))' 2>/dev/null || true)
 
+  # Build the block's certificate modules one at a time before the range theorem.  One Lean
+  # process peaks near 2-3 GB and `lake build` parallelises across cores; building 100 modules at
+  # once on a 9 GB machine swaps or OOMs.  (Lake 5.0.0 has no -j flag.)
+  NS=$(echo "$JSON" | "$PY" -c 'import json,sys
+d=json.load(sys.stdin)
+print(" ".join(str(n) for a,b in d["runs"] for n in range(a,b+1)))' 2>/dev/null || true)
+
   LEAN=0; AUDIT="skipped"
   if [ "$CHECK" -eq 1 ] && [ -n "${MODS:-}" ]; then
-    if lake build $MODS >/tmp/cert_block_build.log 2>&1 && scripts/check_certs.sh $MODS >/tmp/cert_block_audit.log 2>&1; then
+    : >/tmp/cert_block_build.log
+    PRE=0
+    for n in ${NS:-}; do
+      if ! lake build "Certs.N$(printf '%05d' "$n")" >>/tmp/cert_block_build.log 2>&1; then
+        PRE=1; echo "n=$n: kernel check FAILED" | tee -a data/cert_range_failures.txt; break
+      fi
+    done
+    if [ "$PRE" -eq 0 ] && lake build $MODS >>/tmp/cert_block_build.log 2>&1 \
+       && scripts/check_certs.sh $MODS >/tmp/cert_block_audit.log 2>&1; then
       LEAN=1; AUDIT="ok"
+      # Keep the chained top-level theorem current; a broken chain must not be recorded as
+      # certified.
+      if ! "$PY" scripts/make_upto.py >>/tmp/cert_block_build.log 2>&1 \
+         || ! lake build Certs.UpTo >>/tmp/cert_block_build.log 2>&1; then
+        LEAN=0; AUDIT="FAILED (UpTo chain)"
+      fi
     else
-      AUDIT="FAILED"; echo "n=$lo..$hi: Lean check FAILED (see /tmp/cert_block_build.log, /tmp/cert_block_audit.log)" | tee -a data/cert_range_failures.txt
+      LEAN=0; AUDIT="FAILED"
+    fi
+    if [ "$LEAN" -ne 1 ]; then
+      echo "n=$lo..$hi: Lean check FAILED (see /tmp/cert_block_build.log, /tmp/cert_block_audit.log)" | tee -a data/cert_range_failures.txt
     fi
   fi
 
