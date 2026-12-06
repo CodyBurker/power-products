@@ -174,3 +174,23 @@ None.
 ## Latest relevant commit
 
 See `git log -1 master`. This file is updated in the same commit as the work it describes.
+
+## M4 / W1 handoff (2026-12-06, session credits nearly exhausted)
+
+Goal: lower the general Lean threshold below 8462. M3 (`power_products_ge_8462`) stays the
+verified fallback. Nothing below is on `master` yet; all of it is pushed to the branches named.
+
+| Node | Branch / files | State |
+|------|----------------|-------|
+| W1 composition, room 412 route | `m4/structure`, research/m4/structure/lean/W1Closed.lean (`w1_5214`, `w1_5214_m3table`) | proven, conditional on LadPick, TwinCount(Q), NumW, ZSpecW |
+| Layout `LayoutW 5214 10010 412`, `LayoutW 3198 6180 210` | `w0/layout`, research/m4/w0/layout/LayoutW1.lean | proven (both sharp) |
+| LadPick (ladder; pool form wanted, A₀ = 10010 first) | `w0/absorber` (H3) | open, top priority |
+| TwinCountQ (premise twinlessNB Rest + 91 ≤ |Rest|) + LemmaZ4 (ZSpecW twQ) | `m4/lean`, research/m4/lean/ (tb_check.py: TB(10010) = 470) | in progress; xSpec4 proven |
+| TwinCountQ premise from gadget count over A ∈ [10010, 16121] | `m4/structure` | open (margin 217 at 10010) |
+| Fill below A for room 210 (n ≥ 3198) | `m4/structure`, plan in w0_proof.md §11 | Lean steps 1–3 started |
+| Greedy X lemma (H2) | `w0/lean-small` | lower priority |
+
+Numbers: (T) for W1 at A₀ = 10010 holds when TB + LB ≤ 721 (constant form); TB(10010) = 470, so
+LB ≤ 251; real ladders use ≤ 45. Each branch's STATUS.md says what is proven and the next step.
+Once all nodes close: integrate into `PowerProducts/` and prove `power_products_ge_5214`; run
+`scripts/check.sh`; audit; lower the certificate target in research/local_agent_cert_prompt.md.

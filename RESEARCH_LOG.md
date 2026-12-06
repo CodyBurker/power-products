@@ -1091,3 +1091,11 @@ basis targets) and the counting lemmas, which are checked by scripts.
 - Remaining for the full conjecture: per-n Lean certificates for 1000 < n < 8462 (cube pipeline,
   branch `cert/finite-range`) and `Main.lean` combining `solution_of_le_1000`, the certificate range
   and `power_products_ge_8462`.
+
+## 2026-12-06 — W1 route at n ≥ 5214 wired (handoff)
+
+`LayoutW 5214 10010 412` proven (w0/layout c86f46d); `w1_5214` composes it with LadPick,
+TwinCount, NumW and ZSpecW (m4/structure 6188c67). Stage-1 twin bound TB(10010) = 470 needs a
+premise (twinlessNB Rest + 91 ≤ |Rest|) that W1 discharges from gadget counts (margin 217). H1's
+negative result: nothing worst-case provable below n ≈ 3400. Fill below A for room 210 via
+5-runs of class-run cells in E (≥ 67 per 5%-interval, 55 needed). See the handoff table in PROGRESS.md.
