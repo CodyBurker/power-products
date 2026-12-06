@@ -1,0 +1,129 @@
+# W0 / W1: proof plan, interfaces and status (lead document)
+
+_Owner of this file: `m4/structure`. Started 2026-12-06. Labels: PROVEN (Lean, file named),
+PAPER, CHECKED (computation, script named), CONJ, OPEN. Experimental basis: `report.md`
+(W0 solves every n in [610, END], END in STATUS.md)._
+
+## 0. Key observation: the M3 back end is already generic
+
+`PowerProducts/M3Interfaces.lean` splits M3 into specs, and **`ZSpec` (PROVEN as `lemmaZ_m3`)
+does not mention A, the top interval or where squares lie.** Its hypotheses are only:
+
+* all squares `SqN`; `blk0` a block; `Lad` squares have p = 1 (`q.2.1 = q.1 + 1`), |Lad| ≥ 33,
+  `1 :: Lad.map sqQ` complete, Σ Q ≥ 310; `Fill`: ≥ 50 blocks;
+* `Rest`: 1 ≤ p ≤ 20, q ≤ Σ_Lad Q + 1, at most one square with p > 10;
+* counts: |gads| = 1 + |Lad| + |Fill| + |Rest|, ≥ 2 star gadgets, #AB1 ≥ 221, #AB2 ≥ 105,
+  #AB3 ≥ 93, and **twinlessNB Rest + |Lad| + 5 ≤ #AB1 + #AB2 + #AB3**.
+
+A rung square of the M3 ladder is just "two gap-1 pairs at distance Q": nothing in ZSpec asks
+them to be contiguous or in the top interval, and Fill blocks may be *any* four consecutive
+integers of E. So W1 below reuses ZSpec, `solution_of_QGs`, `gads_tile_count`, the core and the
+layout verbatim; what is new is an exponent-partition spec `XSpecW` and the layout facts for
+smaller A.
+
+## 1. Statement (target)
+
+**Theorem W1.** For every n ≥ n₁ there is a solution, where n₁ is fixed in §5
+(phase 1: n₁ ≈ 3900 with ZSpec unchanged; phase 2: n₁ ≈ 1000–2000 with ZSpec′).
+Final Lean target: `w1_of_specs : LayoutLowW → XSpecW → ZSpec(′) → ∀ n ≥ n₁, Nonempty (Solution n)`,
+then `Main` = `solution_of_le_1000` ∪ per-n certificates on (1000, n₁) ∪ W1 (∪ M3 as fallback).
+
+## 2. Construction W1 (W0 made provable)
+
+Input: `layout n` (M3 bases, core, E with `EFacts`; unchanged).
+1. **Exponent squares (owner H1, `w0/twins`).** A partition of E into squares with
+   twins by construction (periodic chunks; gap squares only where needed; blocks in the dense
+   region). Output must meet interface I1 (§3).
+2. **Fill (owner: this file).** 50 blocks taken from the blocks of step 1 (natural blocks below A:
+   70 at n = 1000, 131 at 2000, 248 at 4000; plus top-interval blocks; CHECKED
+   `blocks_stats.py`). Needs from I1 a provable lower bound #blocks ≥ 50 + 1 (+ blk0).
+3. **Floating ladder (owner H3, `w0/absorber`).** Collect the gap-1 pairs of all squares of shape
+   (1, Q) from step 1 (any such square is two gap-1 pairs); re-match a subset of them into rung
+   squares (1, Q_i) with Q_i ≤ 1 + 1 + Σ_{j<i} Q_j, |Lad| ≥ 33, Σ Q ≥ NEED := max q over Rest
+   (or ≥ hi − ⌈A/6⌉ as a uniform bound); re-match the remaining gap-1 pairs consecutively (their
+   squares go to Rest, p = 1). Interface I3.
+   Data: gap-1 pairs below A have spacing ≤ 35 in (A/2, A] and ≤ 106 in (A/3, A/2] (n ≤ 8000),
+   so rungs with any Q up to ≈ 2A/3 within ±35 exist; Σ Q ≥ A needs only a few rungs of size A/2.
+4. **Parity of gap groups (owner H2, `w0/lean-small`).** Only if step 1 still leaves gap pairs:
+   either M3 windows (`WindowSpec`, PROVEN; 108 top cells) or a guaranteed local re-pairing
+   lemma. Interface I2b.
+5. **Balance: `lemmaZ_m3` (PROVEN)**; phase 2 replaces its target table (221, 105, 93) by the greedy
+   X-sign bound (owner H2, interface I2a).
+
+## 3. Interfaces the helpers' results must meet
+
+**I1 (H1: exponent partition).** For all A in the target range and E with `EFacts A hi Del E Atop kh`
+(+ `E.Nodup`, `|E| ≡ 0 mod 4`, #odd(E) even): a list SQ of `SqN` squares with
+`(SQ.flatMap sqList).Perm E`, such that
+* (a) every square has 1 ≤ p ≤ 20 and at most one has p > 10 (needed by ZSpec; p goes to the
+  e2/d5/d7 directions);
+* (b) **twinlessNB SQ ≤ T_W(A)** with T_W explicit and provable (target: O(#classes), e.g.
+  ≤ 0.03·A + c at A ≈ 2000–8000; must satisfy (T_W) of §5);
+* (c) **#blocks(SQ) ≥ b_W(A)** and **the multiset of gap-1 pairs inside squares of shape (1, Q)**
+  satisfies the density hypothesis of I3 (state it as: for each window of the form
+  [Atop − L, Atop − L/2], 64 ≤ L ≤ 2A/3, at least one gap-1 pair; and ≥ 70 gap-1 pairs in
+  (A/2, A]);
+* (d) q ≤ hi − ⌈A/6⌉ for every square (automatic: all cells in [⌈A/6⌉, hi]).
+Note: re-matching gap-1 pairs and removing blocks changes shapes; T_W must be proved for the
+*final* Rest, or (simpler) H1 should prove (b) for SQ minus any set of blocks and with the gap-1
+squares re-matched: twinlessNB counts non-block shapes, so H1 should bound the twinless count of
+the non-gap-1 squares and treat the gap-1 squares as one category (Lemma 8 subadditivity:
+the re-matched gap-1 rest has at most (its number of distinct Q) twinless).
+
+**I2a (H2: greedy X signs).** A variant `ZSpec′` of `ZSpec` whose hypotheses
+`221 ≤ #AB1, 105 ≤ #AB2, 93 ≤ #AB3` are replaced by `c₁ ≤ #AB1, c₂ ≤ #AB2, c₃ ≤ #AB3` with
+(c₁, c₂, c₃) from the greedy bound (CHECKED estimate 44 for (e2, d5, d7) jointly,
+`x_greedy.py 3d`), proved by modifying `plus_gadgets`/`absorb_m3` so X gadgets take signs ±.
+Since S_d7 can also be raised by giving AB3 gadgets squares with min side ≥ 2, H2 may instead
+state the condition as `|t_b| ≤ S_b` with S_b the actual sums.
+
+**I2b (H2: parity fix).** Only needed if I1 leaves gap-paired leftovers. Generic statement:
+given the leftover pairs (≤ 1 per gap value) and a set of cells available for re-pairing, the
+cells are covered by squares with p ≤ 20, at most k new non-block shapes. If no uniform
+local lemma exists, keep `WindowSpec` (108 top cells; fine for n ≳ 3000).
+
+**I3 (H3: floating ladder / natural completeness).** Given a list P of disjoint gap-1 pairs
+(y, y + 1) inside [⌈A/6⌉, hi] with the density hypothesis of I1(c), and NEED ≤ hi − ⌈A/6⌉:
+a sublist of 2m pairs and their matching into squares `Lad` (p = 1) with |Lad| ≥ 33,
+`Complete (1 :: Lad.map sqQ)`, NEED ≤ Σ Q, plus `blk0`; the other pairs of P matched into squares
+with p = 1 (any rule). Alternative deliverable: a proof that the natural gap-1 squares
+themselves (GapPairing rule) contain such a sublist.
+
+**I4 (unassigned — please assign): layout facts below 8462.** `LayoutM3eSpec` and `LowFacts`
+are stated for n ≥ 8462 (`16122 ≤ A`, exact count certified to 40000 from 16122). W1 needs the
+same conclusions (`LayoutBody`, `SWBlock`, `EFacts`) for n ≥ n₁: rerun the exact-count grid down
+to A₀(n₁) and check which steps of `layout_m3e` use `16122 ≤ A` (most need only A > 400 or so).
+This is a mechanical decide/grid job and on the critical path of every phase.
+
+## 4. Lemma list, owners, status
+
+| id | statement | owner | status |
+|---|---|---|---|
+| Z | `ZSpec` (balance, absorber, twins on non-AB pairs) | M3 | PROVEN (`lemmaZ_m3`) |
+| Z′ | ZSpec with greedy X targets | H2 | OPEN |
+| L | layout facts for n ≥ n₁ (I4) | unassigned | OPEN |
+| X1 | exponent partition with twins by construction (I1) | H1 | OPEN |
+| X2 | Fill: ≥ 51 blocks in SQ | H1 (count) / lead (extraction) | CHECKED data only |
+| X3 | floating ladder (I3) | H3 | OPEN |
+| X4 | parity fix (I2b) or windows | H2 / M3 `WindowSpec` | windows PROVEN |
+| T | count: T_W(A) + |Lad| + 5 ≤ Φ₆ + Φ₁₀ + Φ₁₈ − 6 | lead, from H1's T_W | OPEN |
+| G | targets: (221,105,93) ≤ (Φ₆,Φ₁₀,Φ₁₈) − 2 (phase 1) or I2a (phase 2) | lead | phase 1: arithmetic |
+| M | composition `w1_of_specs` (copy of `m3_of_specs`) | lead | OPEN (easy once specs fixed) |
+
+Dependency map: L → (E facts) → X1 → {X2, X3, X4} → XSpecW; XSpecW + Z(′) + T + G → M.
+
+## 5. Threshold arithmetic
+
+* (G) with ZSpec unchanged: #AB3 ≥ Φ(A/18) − 2 ≥ 93 needs Φ(⌊A/18⌋) ≥ 95, i.e. A ≳ 7520,
+  **n ≳ 3900**; #AB1 ≥ 221 needs A ≳ 5850. This is the phase-1 floor whatever X1 achieves.
+* (T_W): Φ₆ + Φ₁₀ + Φ₁₈ − 6 ≈ 0.0737·A − 6 ≥ T_W(A) + |Lad| + 5, |Lad| ≈ 33–45. At A = 7520:
+  supply ≈ 548, so **T_W(7520) ≤ ≈ 495** suffices for phase 1 (M3's √-bound gives ≈ 760: fails;
+  true count ≈ 93). At A = 1925 (n = 1000): supply ≈ 136, so T_W ≤ ≈ 85 (true 48).
+* Room: with Fill and Lad taken outside the top interval, the top interval only hosts the
+  windows (≤ 108, only if gap leftovers remain) — fine for n ≳ 2500 (hi − A ≥ 150); below that
+  X4 must be window-free.
+* Phase 1 target: **n₁ = 3900** (needs L, X1 with T_W ≤ 495 at A ≈ 7500, X2, X3, windows, M).
+  Phase 2 target: **n₁ ≈ 1000–1900** (adds Z′, window-free X4, T_W ≤ 85 at A ≈ 1925).
+
+## 6. Log
+* 2026-12-06: plan written; ZSpec reuse identified; interfaces I1–I4 defined.
