@@ -16,6 +16,8 @@ for seed in range(int(os.environ.get("SEEDS", "10"))):
         break
     except (Fail, AssertionError):
         continue
+else:
+    sys.exit("no design found for n = %d" % n)
 assert verify(n, f, extra).startswith("ok")
 f = dict(f)
 ey = 0

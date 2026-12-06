@@ -32,7 +32,9 @@ no big-integer powers. **LEAN**: `certs/Bin{1000,1001,8000,8461}.lean` check
 (whole file, single core, `decide +kernel`, `noncomputable def`). Generator:
 `emit_lean.py n out.lean` (design search < 1 s at n = 8461). Estimated cost for all of 1001..8461:
 ≈ 7461 × ~17 s ≈ 35 core-hours of Lean, less if several n share one file (imports amortised).
-Design search failures at seeds 0–5 (retried with more seeds): 728, 1288, 1319, 1351, 1384, 1448.
+Design search failures at seeds 0–5: 728, 1288, 1319, 1351, 1384, 1448; n = 728 also fails with 30 seeds
+(systematic repair-window failure, not bad luck — needs a CP-SAT fallback with a longer timeout or a
+bigger window; the others were not finished within the time limit).
 And the explicit families make a uniform-in-n construction (direction 6) plausible.
 
 Negative results (N1–N3): local extension Solution(n) → Solution(n+k), interval induction and
