@@ -260,4 +260,112 @@ theorem gcount_upper (r A : ℕ) (S : List V4) (hS : S.Nodup) :
   simp only [Nat.card_Icc, Nat.add_sub_cancel] at hc
   omega
 
+
+/-! ## Exact `gadgetCount` on `[0, 40000]` (all tops ≤ 40000, enumerated by the kernel) -/
+
+/-- The exponent box `[0,16) × [0,10) × [0,7) × [0,6)` (contains every `v` with `val v ≤ 40000`). -/
+def boxV : List V4 :=
+  (List.range 16).flatMap fun a => (List.range 10).flatMap fun b =>
+    (List.range 7).flatMap fun c => (List.range 6).map fun d => ((a, b, c, d) : V4)
+
+/-- All tile tops `v` with `val v ≤ 40000`. -/
+def topsBox : List V4 := boxV.filter (fun v => decide (V4.val v ≤ 40000) && IsTop v)
+
+/-- Their values (99 numbers, in box order); checked against `topsBox` by the kernel. -/
+def topsNat : List ℕ := [175, 189, 2187, 10, 70, 350, 1750, 6, 42, 2058, 14406, 210, 10290, 150, 1050, 7350, 36750, 26250, 18750, 18, 18522, 13230, 9450, 6750, 33750, 810, 23814, 17010, 12150, 4374, 30618, 21870, 39366, 20, 588, 60, 2940, 2100, 252, 108, 756, 540, 972, 392, 1176, 8232, 840, 5880, 29400, 3000, 21000, 15000, 72, 360, 216, 1512, 10584, 7560, 5400, 37800, 27000, 13608, 9720, 17496, 1200, 144, 432, 32, 1568, 96, 672, 32928, 480, 23520, 16800, 12000, 288, 6048, 30240, 21600, 7776, 38880, 576, 1728, 896, 384, 18816, 13440, 9600, 24192, 17280, 31104, 10752, 7680, 38400, 13824, 6144, 30720, 24576]
+
+theorem topsBox_val : topsBox.map V4.val = topsNat := by decide +kernel
+
+theorem topsBox_nodup : topsBox.Nodup := by
+  have h : topsNat.Nodup := by decide +kernel
+  rw [← topsBox_val] at h
+  exact List.Nodup.of_map _ h
+
+theorem topsBox_top : topsBox.all IsTop = true := by
+  rw [List.all_eq_true]
+  intro v hv
+  simp only [topsBox, List.mem_filter, Bool.and_eq_true] at hv
+  exact hv.2.2
+
+theorem val_ge_pows (v : V4) : 2 ^ v.1 ≤ V4.val v ∧ 3 ^ v.2.1 ≤ V4.val v ∧
+    5 ^ v.2.2.1 ≤ V4.val v ∧ 7 ^ v.2.2.2 ≤ V4.val v := by
+  obtain ⟨a, b, c, d⟩ := v
+  have h2 : 0 < 2 ^ a := by positivity
+  have h3 : 0 < 3 ^ b := by positivity
+  have h5 : 0 < 5 ^ c := by positivity
+  have h7 : 0 < 7 ^ d := by positivity
+  simp only [V4.val]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · calc 2 ^ a ≤ 2 ^ a * 3 ^ b * 5 ^ c * 7 ^ d := by
+          rw [mul_assoc, mul_assoc]; exact Nat.le_mul_of_pos_right _ (by positivity)
+  · calc 3 ^ b ≤ 2 ^ a * 3 ^ b * 5 ^ c * 7 ^ d := by
+          rw [mul_comm (2 ^ a), mul_assoc, mul_assoc]; exact Nat.le_mul_of_pos_right _ (by positivity)
+  · calc 5 ^ c ≤ 2 ^ a * 3 ^ b * 5 ^ c * 7 ^ d := by
+          rw [mul_comm _ (5 ^ c), mul_assoc]; exact Nat.le_mul_of_pos_right _ (by positivity)
+  · exact Nat.le_mul_of_pos_left _ (by positivity)
+
+theorem mem_topsBox {v : V4} (hv : V4.val v ≤ 40000) (ht : (tileOf v).t4 = v) : v ∈ topsBox := by
+  obtain ⟨g2, g3, g5, g7⟩ := val_ge_pows v
+  have b2 : v.1 < 16 := by
+    by_contra h
+    have := Nat.pow_le_pow_right (show 0 < 2 by norm_num) (show 16 ≤ v.1 by omega)
+    omega
+  have b3 : v.2.1 < 10 := by
+    by_contra h
+    have := Nat.pow_le_pow_right (show 0 < 3 by norm_num) (show 10 ≤ v.2.1 by omega)
+    omega
+  have b5 : v.2.2.1 < 7 := by
+    by_contra h
+    have := Nat.pow_le_pow_right (show 0 < 5 by norm_num) (show 7 ≤ v.2.2.1 by omega)
+    omega
+  have b7 : v.2.2.2 < 6 := by
+    by_contra h
+    have := Nat.pow_le_pow_right (show 0 < 7 by norm_num) (show 6 ≤ v.2.2.2 by omega)
+    omega
+  obtain ⟨a, b, c, d⟩ := v
+  simp only [topsBox, List.mem_filter, Bool.and_eq_true, decide_eq_true_eq, IsTop]
+  refine ⟨?_, hv, ht⟩
+  simp only [boxV, List.mem_flatMap, List.mem_range, List.mem_map]
+  exact ⟨a, b2, b, b3, c, b5, d, b7, rfl⟩
+
+/-- The computable count: `Σ_{t ∈ topsNat} Φ(⌊A/t⌋)`. -/
+def gcF (A : ℕ) : ℕ := (topsNat.map (fun t => phiIE (A / t))).sum
+
+theorem gcF_eq_list (A : ℕ) :
+    gcF A = (topsBox.map (fun v => roughCount (A / V4.val v))).sum := by
+  rw [gcF, ← topsBox_val, List.map_map]
+  congr 1
+  apply List.map_congr_left
+  intro v _
+  simp [phiIE_eq]
+
+/-- **Exact count.** `gadgetCount A = gcF A` for `A ≤ 40000`. -/
+theorem gadgetCount_eq_gcF {A : ℕ} (hA : A ≤ 40000) : gadgetCount A = gcF A := by
+  classical
+  rw [gcF_eq_list, ← List.sum_toFinset _ topsBox_nodup]
+  apply le_antisymm
+  · have hsub : (Finset.Icc 1 A).filter (fun x => (tileOf (sv x)).t4 = sv x) ⊆
+        topsBox.toFinset.biUnion (fun v => (Finset.Icc 1 A).filter (fun x => sv x = v)) := by
+      intro x hx
+      simp only [Finset.mem_filter, Finset.mem_Icc] at hx
+      obtain ⟨⟨h1, h2⟩, ht⟩ := hx
+      simp only [Finset.mem_biUnion, List.mem_toFinset, Finset.mem_filter, Finset.mem_Icc]
+      refine ⟨sv x, mem_topsBox ?_ ht, ⟨h1, h2⟩, rfl⟩
+      have e := val_sv_mul_rough (show 0 < x by omega)
+      have := rough_pos (show 0 < x by omega)
+      have : V4.val (sv x) ≤ x := by
+        calc V4.val (sv x) ≤ V4.val (sv x) * rough x := Nat.le_mul_of_pos_right _ this
+          _ = x := e
+      omega
+    unfold gadgetCount
+    refine (Finset.card_le_card hsub).trans (Finset.card_biUnion_le.trans ?_)
+    apply le_of_eq
+    apply Finset.sum_congr rfl
+    intro v _
+    exact card_fiber_sv A v
+  · apply gadgetCount_ge
+    intro v hv
+    have := List.all_eq_true.1 topsBox_top v (List.mem_toFinset.1 hv)
+    simpa [IsTop] using this
+
 end PowerProducts
