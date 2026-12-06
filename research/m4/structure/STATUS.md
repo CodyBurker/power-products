@@ -56,3 +56,7 @@ OPEN / NEXT:
    P = SQ.filter (p = 1). Bridge needed: every E-cell of (A, B] outside the Atop gap-2 pair and the ≤ 1
    leftover gap-1 LP pair lies in cells(P). Then add (Erun)/(Etop) to LadPick (or derive them from EFacts).
 2. Fill for the 210 route (w0_proof.md §12, fill_runs.py).
+- PROVEN `lean/CellsP.lean` (standalone, `lake env lean`): `cell_in_P_of_GSet`: a cell c with A+1 < c,
+  c+1 ≤ B, c−1, c, c+1 ≠ Atop, not in a gap-1 LP pair, lies in cells(SQ.filter (p = 1)). This is the
+  re-cut bridge for H3's seed/uppers. Asked the layout agent (via coordinator) for p0 ≥ A+102 and
+  uppers avoiding Atop's neighbours and a given gap-1 LP pair (capacity 17 ≥ 5 + m for m = 9).
