@@ -36,3 +36,28 @@ Check: `export PATH=$HOME/.elan/bin:$PATH; lake --dir /home/user/power-products 
 - LEAN `isBase_iff` (linear form of `isBase` for x ≤ 2n), `nodup_expList`,
   `perm_expList_of_pieces` (pairwise disjoint pieces covering the linear description ⇒
   `(allCells ps).Perm (expList n j)`). Same axioms.
+
+## 2026-12-06 21:50 UTC — interface v2, counting reduction of `cover`, AP/family pieces
+
+Defs now copied from binary_final a6b1c0e (interface v2: extra base `j·j`, `Layout` =
+{groups, junk, j, e}). All statements below: LEAN, `Cover.lean`, axioms propext,
+Classical.choice, Quot.sound.
+
+- `mem_expList` (v2): last conjunct `¬ (n % 4 = 1 ∧ x = j * j)`; `isBase_iff`,
+  `perm_expList_of_pieces` likewise.
+- `length_of_baseLin`, `length_baseList` (R1 in Lean: the plain bases number
+  `(n/2+1)/2 + (n+2)/4 + n/2 = n + δ`), `length_expList : 2 ≤ n → (n % 4 = 1 → (j*j) % 2 = 1 ∧
+  n < 2*(j*j) ∧ j*j ≤ 2*n) → (expList n j).length = n`. Proof = three AP pieces + a point,
+  side conditions by `pieces_omega`.
+- `sum_colLen` (Σ colLen over colKeys + colLen n 1 = number of plain bases, from O1),
+  `length_layoutExps : 2 ≤ n → len → ghost → (layoutExps n L).length = n`.
+- `cover_of_surj : 2 ≤ n → len → ghost → (∀ x, 1 ≤ x → x ≤ 2n → (x odd ∧ n < 2x ∨ x%4=2 ∧ n < x ∨
+  n%4=2 ∧ x=1) → ¬(n%4=1 ∧ x = L.j*L.j) → x ∈ layoutExps n L) → (layoutExps n L).Perm (expList n L.j)`.
+  So the `cover` field needs surjectivity only: no nodup and no disjointness of the families.
+- Pieces: `apCells`, `mem_apCells`, `nodup_apCells`, `length_apCells`, `Piece.ap`,
+  `Piece.interval`; `familyCells`, `mem_familyCells`, `nodup_familyCells` (decoder),
+  `length_familyCells`, `Piece.family`; `familyCells_cons_perm`, `familyCells_pair_perm`,
+  `familyCells_triple_perm` (interleaved affine functions = union of APs); tactic `pieces_omega`.
+- Examples: `toy_cover`, `toy_cover_counting` (1..2n = odd ∪ 2 mod 4 ∪ 0 mod 4, both routes),
+  `family_example` (blocks of four with decoder), `triple_example` ({u, 2u, 3u}, needs J ≤ a:
+  without it the triples overlap, e.g. a = 1, J = 5 gives 3 twice).

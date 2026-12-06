@@ -290,7 +290,8 @@ def Piece.column (k L : ℕ) (hk : k % 2 = 1) : Piece :=
 
 end PowerProducts.Cover
 
-/-! ## Defs of `research/binary_final/Obligations.lean` (frozen interface, copied verbatim)
+/-! ## Defs of `research/binary_final/Obligations.lean` (frozen interface v2, commit a6b1c0e,
+copied verbatim)
 
 When pasting this file after `Obligations.lean`, delete this section. -/
 
@@ -305,7 +306,7 @@ decreasing_by omega
 
 /-- Base predicate for `n` with extra-base parameter `j` (used only when `n ≡ 1 mod 4`). -/
 def isBase (n j x : ℕ) : Bool :=
-  (decide (4 * oddPart x ≤ 2 * n) && !(n % 4 == 2 && x == 1)) || (n % 4 == 1 && x == 3 * j)
+  (decide (4 * oddPart x ≤ 2 * n) && !(n % 4 == 2 && x == 1)) || (n % 4 == 1 && x == j * j)
 
 /-- the exponents: `1..2n` minus the bases -/
 def expList (n j : ℕ) : List ℕ := (List.range' 1 (2 * n)).filter (fun x => !isBase n j x)
@@ -316,6 +317,31 @@ def colKeys (n : ℕ) : List ℕ :=
 
 /-- number of `i` with `k·2^i ≤ 2n` (for `k ≥ 1`) -/
 def colLen (n k : ℕ) : ℕ := Nat.log 2 (2 * n / k) + 1
+
+/-- first used position of column 1: base `1` is an exponent when `n ≡ 2 (mod 4)` -/
+def start1 (n : ℕ) : ℕ := if n % 4 = 2 then 1 else 0
+
+/-- a signed group: (exponent, side), `true` = left-hand side -/
+abbrev SignedGroup := List (ℕ × Bool)
+
+/-- A layout of the binary design for one `n`. -/
+structure Layout where
+  /-- groups of column `k` (for `k ∈ colKeys n`), in position order -/
+  groups : ℕ → List SignedGroup
+  /-- exponents of column 1, in position order from `start1 n` -/
+  junk : List ℕ
+  /-- root of the extra base `j·j` (used only when `n % 4 = 1`) -/
+  j : ℕ
+  /-- exponent of `j·j`; the base `j` (cell 0 of column `j`) gets `2e` on the other side -/
+  e : ℕ
+
+/-- first free position of column `k` (after the square gadget's cell) -/
+def colStart (n : ℕ) (L : Layout) (k : ℕ) : ℕ := if n % 4 = 1 ∧ k = L.j then 1 else 0
+
+/-- all exponents used by the layout -/
+def layoutExps (n : ℕ) (L : Layout) : List ℕ :=
+  (colKeys n).flatMap (fun k => ((L.groups k).flatMap id).map Prod.fst) ++ L.junk ++
+    (if n % 4 = 1 then [L.e, 2 * L.e] else [])
 
 /-- **O1** (pure arithmetic). The cells `k·2^i` (`k ∈ colKeys n`, `i < colLen n k`) and the
 powers `2^i` (`i < colLen n 1`) enumerate exactly the `x ∈ [1, 2n]` with `4·oddPart x ≤ 2n`. -/
@@ -433,17 +459,18 @@ theorem O1_baseEnum_proof : O1_baseEnum := by
 /-- **Linear form of `isBase`** for `x ≤ 2n`. -/
 theorem isBase_iff {n j x : ℕ} (hx : x ≤ 2 * n) : isBase n j x = true ↔
     (((x % 2 = 1 → 2 * x ≤ n) ∧ (x % 4 = 2 → x ≤ n)) ∧ ¬ (n % 4 = 2 ∧ x = 1)) ∨
-      (n % 4 = 1 ∧ x = 3 * j) := by
+      (n % 4 = 1 ∧ x = j * j) := by
   simp [isBase, four_oddPart_le_iff hx]
   omega
 
 /-- **Linear form of the exponent list.** `x` is an exponent iff `1 ≤ x ≤ 2n` and
 (`x` odd with `2x > n`, or `x ≡ 2 (mod 4)` with `x > n`, or `x = 1` when `n ≡ 2 (mod 4)`), and
-`x` is not the extra base `3j` when `n ≡ 1 (mod 4)`. All conditions are `omega`-decidable. -/
+`x` is not the extra base `j·j` when `n ≡ 1 (mod 4)` (interface v2). All conditions are
+`omega`-decidable (`j * j` is an atom for `omega`). -/
 theorem mem_expList {n j x : ℕ} : x ∈ expList n j ↔
     1 ≤ x ∧ x ≤ 2 * n ∧
       ((x % 2 = 1 ∧ n < 2 * x) ∨ (x % 4 = 2 ∧ n < x) ∨ (n % 4 = 2 ∧ x = 1)) ∧
-      ¬ (n % 4 = 1 ∧ x = 3 * j) := by
+      ¬ (n % 4 = 1 ∧ x = j * j) := by
   unfold expList
   rw [List.mem_filter, List.mem_range'_1, Bool.not_eq_true', ← Bool.not_eq_true]
   by_cases hx : x ≤ 2 * n
@@ -461,9 +488,372 @@ pieces whose predicates cover exactly the exponents, in linear form. -/
 theorem perm_expList_of_pieces {n j : ℕ} {ps : List Piece} (hd : PairwiseDisjoint ps)
     (hcov : ∀ x, (1 ≤ x ∧ x ≤ 2 * n ∧
       ((x % 2 = 1 ∧ n < 2 * x) ∨ (x % 4 = 2 ∧ n < x) ∨ (n % 4 = 2 ∧ x = 1)) ∧
-      ¬ (n % 4 = 1 ∧ x = 3 * j)) ↔ ∃ p ∈ ps, p.P x) :
+      ¬ (n % 4 = 1 ∧ x = j * j)) ↔ ∃ p ∈ ps, p.P x) :
     (allCells ps).Perm (expList n j) :=
   perm_of_pieces (nodup_expList n j) hd (fun x => mem_expList.trans (hcov x))
+
+/-! ## Part 3b: arithmetic progressions, intervals, families -/
+
+/-- The cells `a, a + d, …, a + d(m − 1)`. -/
+def apCells (a d m : ℕ) : List ℕ := (List.range m).map (fun i => a + d * i)
+
+@[simp] theorem length_apCells (a d m : ℕ) : (apCells a d m).length = m := by simp [apCells]
+
+/-- **Closed-form membership in an arithmetic progression** (`d ≥ 1`). -/
+theorem mem_apCells {a d m x : ℕ} (hd : 0 < d) :
+    x ∈ apCells a d m ↔ a ≤ x ∧ x < a + d * m ∧ x % d = a % d := by
+  simp only [apCells, List.mem_map, List.mem_range]
+  constructor
+  · rintro ⟨i, hi, rfl⟩
+    refine ⟨Nat.le_add_right _ _, ?_, Nat.add_mul_mod_self_left _ _ _⟩
+    have := Nat.mul_lt_mul_of_pos_left hi hd
+    omega
+  · rintro ⟨h1, h2, h3⟩
+    obtain ⟨i, hi⟩ := (Nat.modEq_iff_dvd' h1).mp h3.symm
+    refine ⟨i, ?_, by omega⟩
+    have : d * i < d * m := by omega
+    exact Nat.lt_of_mul_lt_mul_left this
+
+theorem nodup_apCells {a d m : ℕ} (hd : 0 < d) : (apCells a d m).Nodup := by
+  refine List.Nodup.map ?_ List.nodup_range
+  intro i i' h
+  have : d * i = d * i' := by simpa using h
+  exact Nat.eq_of_mul_eq_mul_left hd this
+
+/-- **Arithmetic-progression piece** `{a + d·i : i < m}`; membership: `a ≤ x < a + d·m` and
+`x ≡ a (mod d)`. With a literal `d` the predicate is `omega`-decidable. -/
+def Piece.ap (a d m : ℕ) (hd : 0 < d) : Piece :=
+  ⟨apCells a d m, fun x => a ≤ x ∧ x < a + d * m ∧ x % d = a % d, fun _ => mem_apCells hd,
+    nodup_apCells hd⟩
+
+@[simp] theorem Piece.ap_cells (a d m : ℕ) (hd : 0 < d) :
+    (Piece.ap a d m hd).cells = (List.range m).map (fun i => a + d * i) := rfl
+
+@[simp] theorem Piece.ap_P (a d m : ℕ) (hd : 0 < d) (x : ℕ) :
+    (Piece.ap a d m hd).P x ↔ a ≤ x ∧ x < a + d * m ∧ x % d = a % d := Iff.rfl
+
+/-- **Interval piece** `{a, a + 1, …, a + m − 1}` (cells `List.range' a m`). -/
+def Piece.interval (a m : ℕ) : Piece :=
+  ⟨List.range' a m, fun x => a ≤ x ∧ x < a + m, fun _ => List.mem_range'_1, List.nodup_range'⟩
+
+@[simp] theorem Piece.interval_cells (a m : ℕ) : (Piece.interval a m).cells = List.range' a m := rfl
+
+@[simp] theorem Piece.interval_P (a m x : ℕ) : (Piece.interval a m).P x ↔ a ≤ x ∧ x < a + m :=
+  Iff.rfl
+
+/-- The cells of a family: step `j < J` contributes the list `f j`. -/
+def familyCells (J : ℕ) (f : ℕ → List ℕ) : List ℕ := (List.range J).flatMap f
+
+theorem mem_familyCells {J : ℕ} {f : ℕ → List ℕ} {x : ℕ} :
+    x ∈ familyCells J f ↔ ∃ j < J, x ∈ f j := by
+  simp [familyCells]
+
+/-- A family is nodup if every step is and a *decoding function* recovers the step from a cell. -/
+theorem nodup_familyCells {J : ℕ} {f : ℕ → List ℕ} (dec : ℕ → ℕ)
+    (hnd : ∀ j < J, (f j).Nodup) (hdec : ∀ j < J, ∀ x ∈ f j, dec x = j) :
+    (familyCells J f).Nodup := by
+  unfold familyCells
+  rw [List.nodup_flatMap]
+  refine ⟨fun j hj => hnd j (List.mem_range.mp hj), ?_⟩
+  refine (List.Pairwise.and_mem.mp List.nodup_range).imp ?_
+  rintro j j' ⟨hj, hj', hne⟩
+  simp only [Function.onFun, List.disjoint_left]
+  intro x hx hx'
+  exact hne ((hdec j (List.mem_range.mp hj) x hx).symm.trans (hdec j' (List.mem_range.mp hj') x hx'))
+
+theorem length_familyCells {J r : ℕ} {f : ℕ → List ℕ} (h : ∀ j < J, (f j).length = r) :
+    (familyCells J f).length = J * r := by
+  unfold familyCells
+  induction J with
+  | zero => simp
+  | succ J ih =>
+    rw [List.range_succ, List.flatMap_append, List.length_append,
+      ih (fun j hj => h j (Nat.lt_succ_of_lt hj))]
+    simp [h J (Nat.lt_succ_self J), Nat.succ_mul]
+
+/-- **Family piece with a decoder.** Step `j < J` contributes the explicit list `f j`
+(e.g. `[x₀ + 8j, x₀ + 8j + 2]`); `dec` recovers `j` from a cell (e.g. `(x − x₀) / 8`); `P` is the
+closed-form membership predicate. With affine `f` and literal moduli the three side conditions
+are closed by `simp only [List.mem_cons, …]` and `omega` (see `family_example`). -/
+def Piece.family (J : ℕ) (f : ℕ → List ℕ) (dec : ℕ → ℕ) (P : ℕ → Prop)
+    (hnd : ∀ j < J, (f j).Nodup)
+    (hfwd : ∀ j < J, ∀ x ∈ f j, dec x = j ∧ P x)
+    (hbwd : ∀ x, P x → dec x < J ∧ x ∈ f (dec x)) : Piece :=
+  ⟨familyCells J f, P,
+    fun x => mem_familyCells.trans
+      ⟨fun ⟨j, hj, hx⟩ => (hfwd j hj x hx).2, fun hx => ⟨dec x, (hbwd x hx).1, (hbwd x hx).2⟩⟩,
+    nodup_familyCells dec hnd (fun j hj x hx => (hfwd j hj x hx).1)⟩
+
+@[simp] theorem Piece.family_cells (J : ℕ) (f : ℕ → List ℕ) (dec : ℕ → ℕ) (P : ℕ → Prop)
+    (hnd hfwd hbwd) : (Piece.family J f dec P hnd hfwd hbwd).cells = (List.range J).flatMap f :=
+  rfl
+
+@[simp] theorem Piece.family_P (J : ℕ) (f : ℕ → List ℕ) (dec : ℕ → ℕ) (P : ℕ → Prop)
+    (hnd hfwd hbwd) (x : ℕ) : (Piece.family J f dec P hnd hfwd hbwd).P x ↔ P x := Iff.rfl
+
+/-- A family whose steps are `[f₁ j, f₂ j, …]` is, up to order, the first function's values
+followed by the family of the remaining ones. Peel repeatedly to reduce an affine family with
+different slopes (e.g. `[a + 2j, 2a + 4j, 3a + 6j]`) to arithmetic progressions. -/
+theorem familyCells_cons_perm (J : ℕ) (f : ℕ → ℕ) (g : ℕ → List ℕ) :
+    (familyCells J (fun j => f j :: g j)).Perm ((List.range J).map f ++ familyCells J g) := by
+  unfold familyCells
+  have h := List.flatMap_append_perm (List.range J) (fun j => [f j]) g
+  have h1 : (List.range J).flatMap (fun j => [f j]) = (List.range J).map f := by
+    induction (List.range J) with
+    | nil => rfl
+    | cons a l ih => simp [List.flatMap_cons, ih]
+  rw [h1] at h
+  exact h.symm
+
+theorem familyCells_nil (J : ℕ) : familyCells J (fun _ => []) = [] := by
+  simp [familyCells]
+
+/-- Two interleaved affine functions: `[f j, g j]` for `j < J` is the two progressions. -/
+theorem familyCells_pair_perm (J a d b e : ℕ) :
+    (familyCells J (fun j => [a + d * j, b + e * j])).Perm (apCells a d J ++ apCells b e J) := by
+  refine (familyCells_cons_perm J _ _).trans (List.Perm.append_left _ ?_)
+  refine (familyCells_cons_perm J _ _).trans ?_
+  rw [familyCells_nil, List.append_nil]
+  rfl
+
+/-- Three interleaved affine functions. -/
+theorem familyCells_triple_perm (J a d b e c g : ℕ) :
+    (familyCells J (fun j => [a + d * j, b + e * j, c + g * j])).Perm
+      (apCells a d J ++ (apCells b e J ++ apCells c g J)) := by
+  refine (familyCells_cons_perm J _ _).trans (List.Perm.append_left _ ?_)
+  refine (familyCells_cons_perm J _ _).trans (List.Perm.append_left _ ?_)
+  refine (familyCells_cons_perm J _ _).trans ?_
+  rw [familyCells_nil, List.append_nil]
+  rfl
+
+/-! ### The `pieces_omega` tactic
+
+Closes the side conditions `Piece.PairwiseDisjoint [p₁, …, p_r]` and
+`∀ x, target x ↔ ∃ p ∈ [p₁, …, p_r], p.P x` when every `pᵢ.P` unfolds (by the `@[simp]` lemmas
+`Piece.ap_P`, `Piece.interval_P`, `Piece.family_P` and the extra lemmas passed in brackets) to
+linear arithmetic with literal moduli. -/
+
+/-- `pieces_omega` or `pieces_omega [lemmas]`: unfold a literal list of pieces and call `omega`. -/
+syntax "pieces_omega" (" [" Lean.Parser.Tactic.simpLemma,* "]")? : tactic
+
+macro_rules
+  | `(tactic| pieces_omega) => `(tactic| pieces_omega [])
+  | `(tactic| pieces_omega [$ls,*]) => `(tactic| (
+      simp only [Piece.PairwiseDisjoint, List.pairwise_cons, List.Pairwise.nil, List.mem_cons,
+        List.not_mem_nil, forall_eq_or_imp, forall_eq, exists_eq_or_imp, exists_eq_left,
+        or_false, and_true, false_imp_iff, implies_true, exists_false, false_and,
+        Piece.ap_P, Piece.interval_P, Piece.family_P, $ls,*]
+      repeat' apply And.intro
+      all_goals (intros; omega)))
+
+/-! ## Part 4: worked examples -/
+
+/-- **Toy cover.** For every `n`, the numbers `1..2n` are the odd numbers, the numbers
+`≡ 2 (mod 4)` and the multiples of 4: three progressions, two one-line side conditions. -/
+theorem toy_cover (n : ℕ) :
+    isPermOfRange
+      (Piece.allCells [Piece.ap 1 2 n (by norm_num), Piece.ap 2 4 ((n + 1) / 2) (by norm_num),
+        Piece.ap 4 4 (n / 2) (by norm_num)]) (2 * n) = true := by
+  apply isPermOfRange_of_pieces
+  · pieces_omega
+  · pieces_omega
+
+/-- The same cover through the counting criterion: no disjointness, only a length identity. -/
+theorem toy_cover_counting (n : ℕ) :
+    isPermOfRange (apCells 1 2 n ++ apCells 2 4 ((n + 1) / 2) ++ apCells 4 4 (n / 2)) (2 * n)
+      = true := by
+  apply isPermOfRange_of_cover
+  · simp only [List.length_append, length_apCells]; omega
+  · intro x h1 h2
+    simp only [List.mem_append, mem_apCells (show 0 < 2 by norm_num),
+      mem_apCells (show 0 < 4 by norm_num)]
+    omega
+
+/-- **Family with a decoder.** Blocks `{x₀ + 8j, x₀ + 8j + 2, x₀ + 8j + 4, x₀ + 8j + 6}` for
+`j < J` are the numbers `≡ x₀ (mod 2)` of `[x₀, x₀ + 8J)`; the decoder is `(x − x₀) / 8`. -/
+def family_example (x₀ J : ℕ) : Piece :=
+  Piece.family J (fun j => [x₀ + 8 * j, x₀ + 8 * j + 2, x₀ + 8 * j + 4, x₀ + 8 * j + 6])
+    (fun x => (x - x₀) / 8) (fun x => x₀ ≤ x ∧ x < x₀ + 8 * J ∧ x % 2 = x₀ % 2)
+    (fun j _ => by simp)
+    (fun j hj x hx => by
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      omega)
+    (fun x hx => by
+      simp only [List.mem_cons, List.not_mem_nil, or_false]
+      omega)
+
+/-- **Affine family with three slopes.** The triples `{a + 2j, 2a + 4j, 3a + 6j}`, `j < J`
+(`a` odd, `J ≤ a` so that `3a ≥ a + 2J`), i.e. `{u, 2u, 3u}` for the odd `u ∈ [a, a + 2J)`, as
+a piece: reorder the union of three progressions. -/
+def triple_example (a J : ℕ) (ha : a % 2 = 1) (hJ : J ≤ a) : Piece :=
+  (((Piece.ap a 2 J (by norm_num)).union
+      ((Piece.ap (2 * a) 4 J (by norm_num)).union (Piece.ap (3 * a) 6 J (by norm_num))
+        (by simp only [Piece.ap_P]; omega))
+      (by simp only [Piece.union, Piece.ap_P]; omega)).reorder
+    (familyCells J (fun j => [a + 2 * j, 2 * a + 4 * j, 3 * a + 6 * j]))
+    (familyCells_triple_perm J a 2 (2 * a) 4 (3 * a) 6))
+
+/-! ## Part C: counting. `(expList n j).length = n` and the surjective form of `cover` -/
+
+theorem length_filter_add_filter_not (p : ℕ → Bool) (l : List ℕ) :
+    (l.filter p).length + (l.filter (fun x => !p x)).length = l.length := by
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    by_cases h : p a
+    · simp only [List.filter_cons, h, Bool.not_true, ite_true, List.length_cons]
+      simp only [Bool.false_eq_true, ite_false]
+      omega
+    · have h' : p a = false := by simpa using h
+      simp only [List.filter_cons, h', Bool.not_false, ite_true, List.length_cons]
+      simp only [Bool.false_eq_true, ite_false]
+      omega
+
+/-- **Base count (R1), general form.** A nodup list whose members are the binary bases in linear
+form, without `1` when `s = 1` and with one extra odd number `q > n/2` when `t = 1`, has
+`⌈(n/2)/2⌉ − s + ⌊(n+2)/4⌋ + ⌊n/2⌋ + t` elements: three arithmetic progressions and a point. -/
+theorem length_of_baseLin {n s t q : ℕ} {l : List ℕ} (hl : l.Nodup) (hn : 2 ≤ n) (hs : s ≤ 1)
+    (ht : t ≤ 1) (hq : t = 1 → q % 2 = 1 ∧ n < 2 * q ∧ q ≤ 2 * n)
+    (hmem : ∀ x, x ∈ l ↔ 1 ≤ x ∧ x ≤ 2 * n ∧
+      ((((x % 2 = 1 → 2 * x ≤ n) ∧ (x % 4 = 2 → x ≤ n)) ∧ ¬ (s = 1 ∧ x = 1)) ∨
+        (t = 1 ∧ x = q))) :
+    l.length = (n / 2 + 1) / 2 - s + (n + 2) / 4 + n / 2 + t := by
+  have hp := perm_of_pieces
+    (ps := [Piece.ap (1 + 2 * s) 2 ((n / 2 + 1) / 2 - s) (by norm_num),
+      Piece.ap 2 4 ((n + 2) / 4) (by norm_num), Piece.ap 4 4 (n / 2) (by norm_num),
+      Piece.ap q 1 t (by norm_num)]) hl (by pieces_omega)
+    (by intro x; rw [hmem]; pieces_omega)
+  rw [← hp.length_eq]
+  simp [Piece.allCells]
+  omega
+
+/-- **R1 in Lean.** The plain binary bases `{x ∈ [1, 2n] : 4·oddPart x ≤ 2n}` number
+`n + δ`, `δ = 0, −1, +1, 0` for `n ≡ 0, 1, 2, 3 (mod 4)`. -/
+theorem length_baseList {n : ℕ} (hn : 2 ≤ n) :
+    ((List.range' 1 (2 * n)).filter (fun x => decide (4 * oddPart x ≤ 2 * n))).length =
+      (n / 2 + 1) / 2 + (n + 2) / 4 + n / 2 := by
+  have h := length_of_baseLin (n := n) (s := 0) (t := 0) (q := 0)
+    (l := (List.range' 1 (2 * n)).filter (fun x => decide (4 * oddPart x ≤ 2 * n)))
+    (List.Nodup.filter _ List.nodup_range') hn (by norm_num) (by norm_num) (by norm_num)
+    (fun x => by
+      rw [List.mem_filter, List.mem_range'_1, decide_eq_true_eq]
+      by_cases hx : x ≤ 2 * n
+      · rw [four_oddPart_le_iff hx]; omega
+      · constructor
+        · rintro ⟨⟨_, _⟩, _⟩; omega
+        · rintro ⟨_, _, _⟩; omega)
+  omega
+
+/-- **The exponent list has exactly `n` elements**, provided that for `n ≡ 1 (mod 4)` the extra
+base `j·j` is an odd number of `(n/2, 2n]` (which the `ghost` field of `LayoutOK` gives). -/
+theorem length_expList {n j : ℕ} (hn : 2 ≤ n)
+    (hj : n % 4 = 1 → (j * j) % 2 = 1 ∧ n < 2 * (j * j) ∧ j * j ≤ 2 * n) :
+    (expList n j).length = n := by
+  obtain ⟨s, hs1, hs2⟩ : ∃ s : ℕ, (n % 4 = 2 → s = 1) ∧ (¬ n % 4 = 2 → s = 0) := by
+    by_cases h : n % 4 = 2
+    · exact ⟨1, fun _ => rfl, fun h' => absurd h h'⟩
+    · exact ⟨0, fun h' => absurd h' h, fun _ => rfl⟩
+  obtain ⟨t, ht1, ht2⟩ : ∃ t : ℕ, (n % 4 = 1 → t = 1) ∧ (¬ n % 4 = 1 → t = 0) := by
+    by_cases h : n % 4 = 1
+    · exact ⟨1, fun _ => rfl, fun h' => absurd h h'⟩
+    · exact ⟨0, fun h' => absurd h' h, fun _ => rfl⟩
+  have hb := length_of_baseLin (n := n) (s := s) (t := t) (q := j * j)
+    (l := (List.range' 1 (2 * n)).filter (fun x => isBase n j x))
+    (List.Nodup.filter _ List.nodup_range') hn (by omega) (by omega) (by omega)
+    (fun x => by
+      rw [List.mem_filter, List.mem_range'_1]
+      by_cases hx : x ≤ 2 * n
+      · rw [isBase_iff hx]; omega
+      · constructor
+        · rintro ⟨⟨_, _⟩, _⟩; omega
+        · rintro ⟨_, _, _⟩; omega)
+  have hsum := length_filter_add_filter_not (fun x => isBase n j x) (List.range' 1 (2 * n))
+  rw [List.length_range'] at hsum
+  unfold expList
+  omega
+
+theorem sum_map_ite_eq (l : List ℕ) (j : ℕ) :
+    (l.map (fun k => if k = j then 1 else 0)).sum = l.count j := by
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    by_cases h : a = j
+    · subst h; simp [ih]; omega
+    · simp [h, ih]
+
+/-- Total length of the columns: `Σ_{k ∈ colKeys n} colLen n k + colLen n 1` is the number of
+plain bases (by O1). -/
+theorem sum_colLen {n : ℕ} (hn : 2 ≤ n) :
+    ((colKeys n).map (colLen n)).sum + colLen n 1 = (n / 2 + 1) / 2 + (n + 2) / 4 + n / 2 := by
+  have h := (O1_baseEnum_proof n hn).length_eq
+  rw [length_baseList hn] at h
+  rw [← h]
+  simp [List.length_flatMap]
+
+/-- **The layout uses exactly `n` exponents** (from the `len` and `ghost` fields alone). -/
+theorem length_layoutExps {n : ℕ} {L : Layout} (hn : 2 ≤ n)
+    (len : (∀ k ∈ colKeys n, colStart n L k + ((L.groups k).map List.length).sum = colLen n k) ∧
+      start1 n + L.junk.length = colLen n 1)
+    (ghost : n % 4 = 1 → L.j ∈ colKeys n ∧ 2 * n < 4 * (L.j * L.j) ∧ L.j * L.j ≤ 2 * n) :
+    (layoutExps n L).length = n := by
+  obtain ⟨len1, len2⟩ := len
+  have hcols : ((colKeys n).map (fun k => (((L.groups k).flatMap id).map Prod.fst).length)).sum +
+      ((colKeys n).map (colStart n L)).sum = ((colKeys n).map (colLen n)).sum := by
+    rw [← List.sum_map_add]
+    congr 1
+    apply List.map_congr_left
+    intro k hk
+    have hg : (((L.groups k).flatMap id).map Prod.fst).length =
+        ((L.groups k).map List.length).sum := by
+      rw [List.length_map, List.length_flatMap]
+      rfl
+    rw [← len1 k hk, hg, Nat.add_comm]
+  have hstart : ((colKeys n).map (colStart n L)).sum = if n % 4 = 1 then 1 else 0 := by
+    by_cases h1 : n % 4 = 1
+    · have : (colKeys n).map (colStart n L) = (colKeys n).map (fun k => if k = L.j then 1 else 0) := by
+        apply List.map_congr_left
+        intro k _
+        simp [colStart, h1]
+      rw [this, sum_map_ite_eq, List.count_eq_one_of_mem (nodup_colKeys n) (ghost h1).1]
+      simp [h1]
+    · have : (colKeys n).map (colStart n L) = (colKeys n).map (fun _ => 0) := by
+        apply List.map_congr_left
+        intro k _
+        simp [colStart, h1]
+      rw [this]
+      simp [h1]
+  have htot := sum_colLen hn
+  have hlen : (layoutExps n L).length =
+      ((colKeys n).map (fun k => (((L.groups k).flatMap id).map Prod.fst).length)).sum +
+        L.junk.length + (if n % 4 = 1 then 2 else 0) := by
+    unfold layoutExps
+    rw [List.length_append, List.length_append, List.length_flatMap]
+    congr 1
+    split_ifs <;> rfl
+  rw [hlen]
+  unfold start1 at len2
+  split_ifs at hstart len2 ⊢ <;> omega
+
+/-- **Counting reduction of `LayoutOK.cover`.** Given the `len` and `ghost` fields, it suffices
+that every exponent (in linear form) occurs somewhere in the layout: no nodup, no disjointness. -/
+theorem cover_of_surj {n : ℕ} {L : Layout} (hn : 2 ≤ n)
+    (len : (∀ k ∈ colKeys n, colStart n L k + ((L.groups k).map List.length).sum = colLen n k) ∧
+      start1 n + L.junk.length = colLen n 1)
+    (ghost : n % 4 = 1 → L.j ∈ colKeys n ∧ 2 * n < 4 * (L.j * L.j) ∧ L.j * L.j ≤ 2 * n)
+    (surj : ∀ x, 1 ≤ x → x ≤ 2 * n →
+      ((x % 2 = 1 ∧ n < 2 * x) ∨ (x % 4 = 2 ∧ n < x) ∨ (n % 4 = 2 ∧ x = 1)) →
+      ¬ (n % 4 = 1 ∧ x = L.j * L.j) → x ∈ layoutExps n L) :
+    (layoutExps n L).Perm (expList n L.j) := by
+  have hj : n % 4 = 1 → (L.j * L.j) % 2 = 1 ∧ n < 2 * (L.j * L.j) ∧ L.j * L.j ≤ 2 * n := by
+    intro h1
+    obtain ⟨hmem, h2, h3⟩ := ghost h1
+    rw [mem_colKeys] at hmem
+    refine ⟨?_, by omega, h3⟩
+    rw [Nat.mul_mod, hmem.1]
+  refine perm_of_cover (nodup_expList n L.j) ?_ (fun x hx => ?_)
+  · rw [length_layoutExps hn len ghost, length_expList hn hj]
+  · rw [mem_expList] at hx
+    exact surj x hx.1 hx.2.1 hx.2.2.1 hx.2.2.2
 
 end PowerProducts.Cover
 
@@ -481,4 +871,15 @@ open PowerProducts.Cover
 #print axioms four_oddPart_le_iff
 #print axioms mem_expList
 #print axioms perm_expList_of_pieces
+#print axioms mem_apCells
+#print axioms nodup_familyCells
+#print axioms familyCells_triple_perm
+#print axioms toy_cover
+#print axioms toy_cover_counting
+#print axioms family_example
+#print axioms triple_example
+#print axioms length_baseList
+#print axioms length_expList
+#print axioms length_layoutExps
+#print axioms cover_of_surj
 end Axioms
