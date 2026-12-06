@@ -30,6 +30,10 @@ from pathlib import Path
 
 from ortools.sat.python import cp_model
 
+# Per-solve thread count. Each CP-SAT solve with 4 threads can balloon past 4 GB on hard
+# instances; running several single-threaded solves in parallel is far more memory-friendly.
+CP_WORKERS = int(os.environ.get("CP_WORKERS", "1"))
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from verify import check, factor  # noqa: E402
 
@@ -111,7 +115,7 @@ def packing(X: int) -> list[tuple[int, int, int, int]]:
         m.Maximize(sum(x))
         sv = cp_model.CpSolver()
         sv.parameters.max_time_in_seconds = float(os.environ.get("PACK_TIME", "10"))
-        sv.parameters.num_workers = 4
+        sv.parameters.num_workers = CP_WORKERS
         sv.Solve(m)
         res = [q for v, q in zip(x, paras) if sv.Value(v)]
     _pack_cache[X] = res
@@ -172,7 +176,7 @@ def column1_cubes(N: int, exclude: set[int], timeout: float = 20):
     m.Maximize(sum(x))
     sv = cp_model.CpSolver()
     sv.parameters.max_time_in_seconds = timeout
-    sv.parameters.num_workers = 4
+    sv.parameters.num_workers = CP_WORKERS
     st = sv.Solve(m)
     if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         return []
@@ -225,7 +229,7 @@ def exponent_cubes(S: set[int], want: int, window: int = 64):
     return cubes
 
 
-def repair(X: list[int], timeout: float, workers: int = 4):
+def repair(X: list[int], timeout: float, workers: int = CP_WORKERS):
     """Direct CP-SAT model on an arbitrary even-size set X: balanced signed pairing."""
     X = sorted(X)
     m = cp_model.CpModel()
@@ -257,7 +261,7 @@ def repair(X: list[int], timeout: float, workers: int = 4):
     return L, R
 
 
-def repair_smooth(bases: list[int], exps: list[int], timeout: float, workers: int = 4):
+def repair_smooth(bases: list[int], exps: list[int], timeout: float, workers: int = CP_WORKERS):
     """Specialised repair: the given 3-smooth bases (1 allowed) take the given exponents
     bijectively, with signs, so that the 2-adic and 3-adic sums vanish."""
     if len(bases) != len(exps):
