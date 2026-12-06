@@ -568,4 +568,74 @@ theorem hi_upper (r A : ℕ) : 100000 * (8 * gcount r A + 4 * coreT r) ≤ 10734
     linarith
   exact_mod_cast this
 
+
+/-! ## The assembled layout for `n ≥ 8462` -/
+
+open Classical in
+/-- **Lemma B for M3, from `n ≥ 8462`.** The conclusion of `layout` (without `103 A ≤ 100 (N − j)`)
+together with the layout facts M3 needs, for the same `A`:
+`A ≥ 16122` (F7), the exact identity `hi + 4 t = 8 gadgetCount A` (hi = N − j, t = coreT r),
+the room `D̄(hi − ⌈A/6⌉) + A + 100 ≤ hi` (F4, G-R), and `hi ≤ 1.07346 A + 342` (F5). -/
+theorem layout_low (n : ℕ) (hn : 8462 ≤ n) :
+    ∃ (r A : ℕ) (gads : List (Tile × ℕ)) (Del Add : List ℕ),
+      (16122 ≤ A ∧ 2 * n - coreJ r + 4 * coreT r = 8 * gadgetCount A ∧
+        RoomOK A (2 * n - coreJ r) ∧ 100000 * (2 * n - coreJ r) ≤ 107346 * A + 34200000) ∧
+      let N := 2 * n
+      let cl := (coreL r).map (CoreEntry.pair N)
+      let cr := (coreR r).map (CoreEntry.pair N)
+      let E := ((smoothList A).flatMap (classRun A)).filter (fun x => x ∉ Del) ++ Add ++
+        ((List.range' (A + 1) (N - coreJ r - A)).filter (fun x => x ∉ Del))
+      r = n % 4 ∧
+      prodPow cl = prodPow cr ∧
+      (flattenPairs (cl ++ cr) ++ gads.flatMap (fun g => gadNums g.1 g.2) ++ E).Perm
+        (List.range' 1 N) ∧
+      (∀ g ∈ gads, (g.1 ∈ fixedTiles ∨ ∃ b, g.1 = t0Tile b) ∧ g.1.Good ∧ 0 < g.2 ∧
+        Nat.Coprime g.2 210) ∧
+      (coreL r).length + (coreR r).length + 4 * gads.length = n ∧
+      E.length = 4 * gads.length ∧
+      Del.length ≤ 4 ∧ Add.length ≤ 4 ∧ Del.Nodup ∧ Add.Nodup ∧
+      (∀ x ∈ Add, 0 < x ∧ cellMax x = A ∧ ¬ coreCell r x ∧ A ≤ 6 * x ∧ x ≤ A) ∧
+      (∀ x ∈ Add, x ∉ Del) ∧
+      (∀ x ∈ Del, 0 < x ∧ A < 10 * x ∧ x ≤ A + 100 ∧ A < cellMax x ∧ ¬ coreCell r x) ∧
+      (E.countP (fun x => x % 2 = 1)) % 2 = 0 ∧
+      gads.length = gcount r A ∧
+      (∀ τ, gads.countP (fun g => g.1 = τ) + 1 ≥
+        ((Finset.Icc 1 A).filter (fun x => topCell x ∧ ¬ coreCell r x ∧ tileOf (sv x) = τ)).card ∧
+        gads.countP (fun g => g.1 = τ) ≤
+        ((Finset.Icc 1 A).filter (fun x => topCell x ∧ ¬ coreCell r x ∧ tileOf (sv x) = τ)).card + 1) ∧
+      4 * gads.length ≤ A ∧ A + 200 < N - coreJ r ∧ N ≤ 2 * A + 26 ∧ n ≤ A + 16 := by
+  -- the facts for any `A` whose count matches `n`
+  have key : ∀ r A, r = n % 4 → (coreL r).length + (coreR r).length + 4 * gcount r A = n →
+      16122 ≤ A ∧ 2 * n - coreJ r + 4 * coreT r = 8 * gadgetCount A ∧
+        RoomOK A (2 * n - coreJ r) ∧ 100000 * (2 * n - coreJ r) ≤ 107346 * A + 34200000 := by
+    intro r A hr hc
+    have hA := A_ge_of_count hr hn hc
+    have hh := hi_eq hr hc
+    have e := gcount_add_coreT r A (by omega)
+    refine ⟨hA, by omega, ?_, ?_⟩
+    · rw [hh]; exact room_all r A hA
+    · rw [hh]; exact hi_upper r A
+  set r := n % 4 with hr
+  set c := (coreL r).length + (coreR r).length with hcdef
+  have hr4 : r < 4 := Nat.mod_lt _ (by norm_num)
+  obtain ⟨-, -, hc13⟩ := core_length hr4
+  have hcm := (core_length hr4).2.1
+  set G := (n - c) / 4 with hG
+  have hnG : c + 4 * G = n := by
+    have : n % 4 = r := rfl
+    omega
+  have hgc : gcount r (selA r G) = G := gcount_selA r G
+  obtain ⟨hA0, -, hroom0, -⟩ := key r (selA r G) rfl (by rw [hgc]; exact hnG)
+  have hD : 476 ≤ Dbar (2 * n - coreJ r - (selA r G + 5) / 6) := by unfold Dbar; omega
+  unfold RoomOK at hroom0
+  have e1 : selA (n % 4) ((n - ((coreL (n % 4)).length + (coreR (n % 4)).length)) / 4) =
+      selA r G := rfl
+  have e2 : coreJ (n % 4) = coreJ r := rfl
+  obtain ⟨r', A, gads, Del, Add, h⟩ := layout_m3 n (by rw [e1]; omega) (by rw [e1, e2]; omega)
+  refine ⟨r', A, gads, Del, Add, ?_, h⟩
+  have h' := h
+  dsimp only at h'
+  obtain ⟨hr', -, -, -, hlen, -, -, -, -, -, -, -, -, -, hg, -⟩ := h'
+  exact key r' A hr' (by rw [← hg]; exact hlen)
+
 end PowerProducts
