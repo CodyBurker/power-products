@@ -33,3 +33,14 @@ Updated: 2026-12-06 20:45 UTC (rev. 2)
 
 Paused, preserved: E3 `exp/elegant-identities`, E4 `exp/elegant-induction`. Finished: E2
 `exp/elegant-odd`, E5 `exp/elegant-absorber`.
+
+## Decisions
+
+- 2026-12-06 20:50 UTC. **Interface v2: square gadget for n ≡ 1 (mod 4)** (found by L2, PAPER; Lean
+  in progress on exp/binary-residues). The extra base is j² with j = 3b, b odd, 3N/4 < 9b² ≤ N
+  (N = 2n); one exact pair (9b², 3b²) | (3b, 6b²), since (j²)^e = j^(2e). Defect 0, no flipping,
+  one column touched. The design for n ≡ 1 is the pure design minus the single T1 triple
+  {9b² | 3b², 6b²}; column 3b starts at position 1. This replaces the 3j ghost (two special
+  columns, seven special exponents, two ghost sums, a defect to absorb). `Layout` loses gj and g3;
+  `ghost` becomes `L.j ∈ colKeys n ∧ 2n < 4j² ∧ j² ≤ 2n`. A updates Obligations.lean; all agents
+  notified. Row Lg reduces to: existence of b for n ≥ 4096 (L2) and `bOf n`.
