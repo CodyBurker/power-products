@@ -54,8 +54,8 @@ print(" ".join("Certs."+m.rsplit("/",1)[-1][:-5] for m in d["modules"]))' 2>/dev
   M=$("$PY" scripts/cert_status.py | "$PY" -c 'import json,sys;print(json.load(sys.stdin)["lean_certified_contiguous"])' 2>/dev/null || echo '?')
   printf '\n* Batch %d..%d: %s, aggregate %s, M_lean=%s (%s)\n' "$lo" "$hi" "$([ "$LEAN" -eq 1 ] && echo Lean-certified || echo unverified)" "$AGG" "$M" "$(date -u +%H:%MZ)" >> research/cert_range.md
 
-  flock .git/agent.lock bash -c "
-    git add .gitignore Certs data research/cert_range.md scripts lakefile.toml AUDIT.md 2>/dev/null
-    git commit -qm 'certs: W0 batch $lo..$hi ($([ "$LEAN" -eq 1 ] && echo Lean-certified || echo unverified), M=$M)' 2>/dev/null
-    git push -q origin HEAD:$BRANCH" || echo "commit/push failed for $lo..$hi" >&2
+  STATUS=$([ "$LEAN" -eq 1 ] && echo Lean-certified || echo unverified)
+  MSG="certs: W0 batch $lo..$hi ($STATUS, M=$M)"
+  flock .git/agent.lock bash -c "git add -A && git commit -qm \"$MSG\" && git push -q origin HEAD:$BRANCH" \
+    || echo "commit/push failed for $lo..$hi" >&2
 done
