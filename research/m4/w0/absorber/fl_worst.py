@@ -50,7 +50,7 @@ def plan(A, delta, h, nfun, Rmax=40):
     return dict(A=A, NEED=NEED, fail=True)
 
 
-def two_stage(A, delta=127, dfine=5, Htop=102, nfun=need_weak, R2max=20):
+def two_stage(A, delta=127, dfine=5, Htop=102, nfun=need_weak, R2max=20, seed_top=False):
     """Stage 1 inside the top run (A, B] (density dfine), stage 2 lower region (A/2, A].
     Top run budget Htop = B - A.  Returns the plan with the fewest ladder squares."""
     Xlo = (A + 1) // 2 + 2 * delta
@@ -65,10 +65,10 @@ def two_stage(A, delta=127, dfine=5, Htop=102, nfun=need_weak, R2max=20):
             continue
         for R1 in range(0, 15):
             h1 = 2 * R1 + 4
-            room1 = Htop - h1 - h2 - 6
-            if room1 < 0:
-                break
             for b in range(1, 100):
+                room1 = Htop - h1 - h2 - 6 - ((4 * b + 4) if seed_top else 0)
+                if room1 < 0:
+                    break
                 S0 = 2 * b + 1
                 if R1 == 0:
                     S1 = S0

@@ -8,7 +8,8 @@ nf = need_weak if sys.argv[2] == 'weak' else need_l3
 a1, a2, st = int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
 last_fail, maxlad = None, 0
 for A in range(a1, a2 + 1, st):
-    r = two_stage(A, delta, nfun=nf)
+    r = two_stage(A, delta, nfun=nf, Htop=int(sys.argv[6]) if len(sys.argv) > 6 else 102,
+                  seed_top=len(sys.argv) > 7)
     if r.get('fail'):
         last_fail = A
     else:
