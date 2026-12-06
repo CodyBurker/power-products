@@ -8,6 +8,21 @@ LEAN (certified in Lean, file named).
 
 ## Current status (2026-12-06, latest)
 
+**PARKED (coordinator decision, 2026-12-06).** The uniform proof is far off, and as a certificate
+pipeline this route does not beat the one already running (which has no hard-n failures).
+
+Lean certificate cost (whole file, single core, axioms propext / Classical.choice / Quot.sound):
+
+| n | n mod 4 | file | time |
+|---|---|---|---|
+| 1000 | 0 | `certs/Bin1000.lean` | 4 s |
+| 1001 | 1 | `certs/Bin1001.lean` | 5 s |
+| 8000 | 0 | `certs/Bin8000.lean` | 27 s |
+| 8461 | 1 | `certs/Bin8461.lean` | 32 s |
+
+Hard n (no design at seeds 0–5): 728, 1288, 1319, 1351, 1384, 1448. n = 728 also fails with
+30 seeds; the 30-seed retry of the other five was stopped at its time limit before reaching them.
+
 **Main idea: the binary design** (`ideas.md` §1, `proof_draft.md`). Use only the prime 2:
 the bases are the numbers whose odd part is ≤ N/4 (N = 2n) — exactly n of them for n ≡ 0, 3
 (mod 4), with a one-element fix otherwise (R1, R3). Equality of the products then reduces to
