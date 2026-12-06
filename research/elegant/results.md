@@ -75,6 +75,14 @@ Double 7-gadget (PAPER, checked in code): with v = 16m + 2 = 4x + 16 − 2y,
 x_j = x₀ + 16j, m_j = m₀ + j, y_j = y₀ + 24j tile an 8-odd run, 4-odd runs spaced 24 apart and a
 run of consecutive V elements.
 
+## R8. Cheap Lean certificates from binary designs — LEAN
+
+`emit_lean.py` turns a binary design into a column-grouped list `cols : List Col` and the theorem
+`certified_binary_n : Nonempty (Solution n)` with `eqProd := designOK_balanced cols (by decide)`
+(linear column sums and Σ i·e only) and `valid := isPermOfRange_of_fastPermCheck (by decide)`.
+Checked: n = 1000 in ~6 s, n = 8000 in ~37 s (`lake env lean`, single core),
+axioms [propext, Classical.choice, Quot.sound]. Restriction: n ≢ 1 (mod 4) for now.
+
 ## Negative results / obstructions
 
 **N1 (PAPER).** A zero-sum signed group of odd size whose elements lie in a window of ratio < 2

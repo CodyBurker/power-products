@@ -108,4 +108,72 @@ theorem column_design_balanced (Lp Lm : List (ℕ × ℕ × ℕ))
 theorem prodPow_mul_split (a b e : ℕ) : prodPow [(a * b, e)] = prodPow [(a, e), (b, e)] := by
   simp [mul_pow]
 
+
+/-! ## Column-grouped certificates (linear-time checkable) -/
+
+/-- A column: odd part `k` and entries `(i, e, side)`; base `k * 2^i`, exponent `e`. -/
+abbrev Col := ℕ × List (ℕ × ℕ × Bool)
+
+def colSide (b : Bool) (c : Col) : List (ℕ × ℕ) :=
+  (c.2.filter (fun t => t.2.2 == b)).map fun t => (c.1 * 2 ^ t.1, t.2.1)
+
+def sideList (b : Bool) (cols : List Col) : List (ℕ × ℕ) := cols.flatMap (colSide b)
+
+def eSum (b : Bool) (es : List (ℕ × ℕ × Bool)) : ℕ :=
+  ((es.filter (fun t => t.2.2 == b)).map fun t => t.2.1).sum
+
+def iSumCol (b : Bool) (es : List (ℕ × ℕ × Bool)) : ℕ :=
+  ((es.filter (fun t => t.2.2 == b)).map fun t => t.1 * t.2.1).sum
+
+def iSum (b : Bool) (cols : List Col) : ℕ := (cols.map fun c => iSumCol b c.2).sum
+
+def colOK (c : Col) : Bool := c.1 == 1 || eSum true c.2 == eSum false c.2
+
+def designOK (cols : List Col) : Bool :=
+  cols.all colOK && iSum true cols == iSum false cols
+
+theorem prodPow_colSide (b : Bool) (k : ℕ) (es : List (ℕ × ℕ × Bool)) :
+    prodPow (colSide b (k, es)) = k ^ eSum b es * 2 ^ iSumCol b es := by
+  induction es with
+  | nil => simp [colSide, eSum, iSumCol]
+  | cons t es ih =>
+      obtain ⟨i, e, c⟩ := t
+      by_cases h : c = b
+      · subst h
+        simp only [colSide, eSum, iSumCol, List.filter_cons, beq_self_eq_true, ite_true,
+          List.map_cons, prodPow_cons, List.sum_cons] at ih ⊢
+        rw [ih, mul_pow, pow_add, pow_add, ← pow_mul]
+        ring
+      · have hb : (c == b) = false := by simpa using h
+        simp only [colSide, eSum, iSumCol, List.filter_cons, hb] at ih ⊢
+        simpa using ih
+
+/-- `prodPow` of one side: (∏ over columns of k^(eSum)) * 2^(iSum). -/
+theorem prodPow_sideList (b : Bool) (cols : List Col) :
+    prodPow (sideList b cols) = (cols.map fun c => c.1 ^ eSum b c.2).prod * 2 ^ iSum b cols := by
+  induction cols with
+  | nil => simp [sideList, iSum]
+  | cons c cols ih =>
+      obtain ⟨k, es⟩ := c
+      simp only [sideList, List.flatMap_cons, prodPow_append] at ih ⊢
+      rw [ih, prodPow_colSide]
+      simp only [List.map_cons, List.prod_cons, iSum, List.sum_cons, pow_add]
+      ring
+
+/-- **Certificate theorem**: a column-grouped design that passes the linear check balances. -/
+theorem designOK_balanced (cols : List Col) (h : designOK cols = true) :
+    prodPow (sideList true cols) = prodPow (sideList false cols) := by
+  simp only [designOK, Bool.and_eq_true, List.all_eq_true, beq_iff_eq] at h
+  obtain ⟨hc, h2⟩ := h
+  rw [prodPow_sideList, prodPow_sideList, h2]
+  congr 1
+  congr 1
+  apply List.map_congr_left
+  intro c hcm
+  have := hc c hcm
+  simp only [colOK, Bool.or_eq_true, beq_iff_eq] at this
+  rcases this with h1 | h1
+  · rw [h1]; simp
+  · rw [h1]
+
 end PowerProducts.Elegant

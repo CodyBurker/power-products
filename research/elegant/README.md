@@ -26,7 +26,10 @@ purely additive zero-sum partition problem on two arithmetic progressions of exp
 
 **Relevance to M4 (finite range 1001..8461).** Even before a proof, a binary-design certificate is
 checked by `column_design_balanced` with *linear* sums only (column sums and Σ i·e of size ~n·N),
-no big-integer powers — a Lean certificate per n should be very cheap (no `prodPow` evaluation).
+no big-integer powers. **LEAN**: `certs/Bin1000.lean` (n = 1000, ~6 s) and `certs/Bin8000.lean`
+(n = 8000, ~37 s) check `Nonempty (Solution n)` via `designOK_balanced` + `fastPermCheck`,
+axioms propext, Classical.choice, Quot.sound only. Generator: `emit_lean.py n out.lean`
+(n ≢ 1 mod 4 so far; n ≡ 1 needs the extra base 3j in the certificate format).
 And the explicit families make a uniform-in-n construction (direction 6) plausible.
 
 Negative results (N1–N3): local extension Solution(n) → Solution(n+k), interval induction and

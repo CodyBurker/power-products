@@ -52,3 +52,5 @@
 1174 ok(design) window=84 seed=0
 1175 ok(design) window=85 seed=1
 1176 ok(design) window=80 seed=0
+1187 ok(design) window=73 seed=3
+fails: [728]
