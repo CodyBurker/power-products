@@ -219,3 +219,5 @@ _Appended as blocks are produced; each entry is committed with the block._
 * Block 1101..1200: recovered from stored solutions, kernel-checked individually and as `solution_of_range_1101_1200`, 278s.
 
 * Batch 1794..1818: Lean-certified, aggregate ok, M_lean=1791 (05:23Z)
+
+* Batch 2700..2724: Lean-certified, aggregate ok, M_lean=1791 (05:23Z)
