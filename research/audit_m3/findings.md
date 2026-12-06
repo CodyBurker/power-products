@@ -1,6 +1,6 @@
 # Audit of research/m3_proof.md (independent sub-agent, 2026-12-06)
 
-Status: IN PROGRESS (findings appended as made). Scripts in this directory are the auditor's own
+Status: COMPLETE (2026-12-06). Scripts in this directory are the auditor's own
 (`indep.py`, `indep_finite.py`, `e2e.py`, `gapscan.py`); they do not import the author's code
 except `e2e.py`, which calls the constructor under test and verifies its output independently.
 
@@ -125,3 +125,73 @@ At A₀ (span 13536) exact greedy vs lag-quadratic K_g: g = 6: 145 vs 148, 7: 73
 Coordinator input (3) CONFIRMED: for g ≤ 5, d = 210 and e = 0, so "q_i ≥ g + i" is exactly the
 lag bound; it improves on Twinless.lean as is (q_i ≥ g + 1 for i ≤ 210), not on the lag bound.
 Lemma 8 (node C) is correct as stated (a shape of odd total multiplicity is odd in some part).
+
+### R11 (REPAIR, plan) §6.2 statements are not yet precise enough for independent formalisers
+* **L0**: see R1 (Del/Add structure, Atop, A ∈ Add missing).
+* **N**: must include the monotone comparison of R7 and the lower bound nsq ≥ 43 for NEED > 12179
+  (used by (O)); the regime table must be stated as `decide`-checked constants.
+* **P / X / Z** are the riskiest rows: their interfaces are given in prose only. X must export, for
+  Z and K, (i) the list of ladder squares with their Q and the 11+11+11 ones, (ii) the 50 filler
+  blocks, (iii) for each g ≤ 10 the regular gap-g squares as (a, q) with the sorted/hull property
+  and the residue facts a, a + q ∈ R_g, (iv) the ≤ 19 extra squares, (v) "min side ≤ 10 except one
+  square with min side ≤ 20 and that square's shape occurs once", (vi) every square ⊂ [⌈A/6⌉, hi].
+  Z's hypothesis list should be written as a Lean signature before work starts (`lemmaZ` in
+  LemmaZ.lean is the template). Without this, X and Z cannot be done in parallel.
+* **E** depends on R1's statement; **K** must use the anchored/per-element lag (R10); **G-T**
+  needs the exact-K rank lemma (R5).
+* Missing from the table: (a) the exact-K rank lemma (R5); (b) monotonicity of D/nsq (R7);
+  (c) membership of rough x ∈ (A/6, A] in `(smoothList A).flatMap (classRun A)` (probably exists
+  near `nonbase_iff_index`; must be cited); (d) the exact n₀ count (R6).
+* Independence: {L3, G-R}, {W}, {T}, {C}, {K} are genuinely independent (pure finite/arith facts).
+  {E} is independent once R1's L0 statement is fixed (it can be proved against the statement).
+  {N} independent. P, X, Z, F, M are sequential, as stated.
+
+## Verified independently (auditor's own code)
+* Table of Lemma 9(a): |R_g|, d_g, e_g, β_g for g = 1..10 (`indep.py table`) — match.
+* Target table (310, 221, 105, 93), 45 non-AB types, 3 AB tiles (`indep_finite.py`) — match.
+* Minimal double-window lengths for all 35 even couples, worst-case patch 108 with
+  odd {1,3,5,7,9,19} + even {2,4,6,8} — match (own search, not windows.py).
+* L3 linear bound: 50 smooth s ≤ 250, slope 1.073454 (doc 1.07346, rounded up correctly),
+  intercept 341.7 ≤ 342; and the linear bound ≥ true max hi on A ∈ [16000, 60000] step 7.
+* (T) at A₀: supply 1181, B_tw 1130 (exact K), nsq 48 with L3 → margin 0; 16121 → −1. Largest
+  failing A for (T) with exact K and L3: 16121. With lag-quadratic K: 16569.
+* n₀: A(8461) = 16098, A(8462) = 16122 (own selA from Lean definitions); n₀ = 8462 correct with an
+  exact gcount (R6 for the L3 route).
+* (R) with exact layout: margin 202 at A₀; last failure 12761 (R4).
+* `threshold_final.py final` rerun: output identical to §4.2 (log `rerun_threshold_final.log`); the
+  step-1 loops really cover [16122, 16817] (exact K) and [16818, 400000] (closed forms), the T grid
+  (4 intervals) and the R grid (61 intervals) are produced. Note: its "at A0 (exact layout)" line
+  is the mislabelled fixed-tops-only bound of R4.
+* §4.3: algebra of regime 1 re-derived (supply slope 0.073651, constant ≥ −11.16; (R) ⇔ 0.03238A ≥
+  1284.5, A ≥ 39 670); regimes 2–3 trivially fine. Numerical sample (`large_A.py`, geometric grid
+  ratio 1.003 on [4·10⁵, 10³⁰], Lean-level inputs, own ladder): minimal margins (T) 23 297, (R)
+  13 352, both at A = 4·10⁵ — increasing beyond. Only R8's slips found.
+* Lemma 2/3 facts on the Python layout for EVERY n in [8462, 60000] (`gapscan.py`): E ⊂ [⌈A/6⌉, hi];
+  (Atop, hi] ⊂ E; at most one rough of (A/6, A] missing; above A only Atop missing; all gaps ≤ 10
+  except one ≤ 20 straddling the missing rough k′. No violation. Exceptional gaps occur only at
+  n = 36690..36693 (gap 13) and 49138..49141 (gap 12) in this range.
+* End-to-end (`e2e.py`, own verifier: n pairs, 1..2n used once, prime-exponent sums equal; the
+  verifier was tested to reject a tampered and a duplicated solution): **237 / 237 OK** — n₀..n₀+50,
+  100 evenly spaced and 80 random n in [8462, 60000], plus the 8 exceptional-gap n above (x* path
+  exercised: leftovers {2,4,5,13} and {4,7,9,12}). Minimal observed: room B − Atop 242, twin margin
+  505; max |X| 31, max patch used 68 (≤ 108). v2 has no XWORST option (it always reserves 50
+  blocks and PATCH 108). Results: `e2e_results.jsonl`.
+
+## Checked by reading only
+Lemmas 1, 2, 3′, 4, 5, 6(a,b,d,e), 7, 8, 9(b–d), 10, 11, 12, the (T) counting identity, parity
+(flip vectors over GF(2) have rank 4; matches `parity_fix`), Lemma 11 with `complete_cons` /
+`complete_append_of_le` (hypotheses met: B₁ = 11 ones complete; O_b ≤ 10 ≤ 12; x* ≤ 20 ≤ ΣO_b + 12
+with ΣO_b ≥ 190; flips only touch flip blocks, not the 11 ones), `absorb`, `cancel_pairs`,
+`plus_gadgets`, `gads_tile_count`, `roughCount_bound`, `rho_gap`, `Complete` (no ordering is
+actually required by `Complete (x :: l)`; "largest first" is harmless), `swap_facts`, `layout`,
+`layout_gen`, `gcount_linear`, `baseSet_card_le`, `gadgetCount_le_gcount` (−16), `gcount_upper`
+(scratch). No FATAL error found.
+
+## Verdict
+No fatal error: the construction and the balance argument are sound, n₀ = 8462 is reproduced, and
+237 independent end-to-end checks pass. Formalisation can start now on the groups that do not
+depend on open interfaces: {L3, G-R} (with exact n₀ via `gcount_add_coreT`), {W}, {T}, {K, C}
+(already done in scratch, with R10's statement), {N} (add R7). Before {E} starts, fix L0's statement
+(R1). Before P/X/Z start, write their Lean signatures (R11, R3). G-T must use the exact-K rank lemma
+(R5) or the threshold becomes n₀ = 8690. Correct R4's mislabelled "exact layout" figures and
+re-decide D2 with true numbers if a lower n₀ is wanted.
