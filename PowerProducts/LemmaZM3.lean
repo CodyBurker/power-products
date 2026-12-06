@@ -7,7 +7,7 @@ import PowerProducts.Twinless
 /-!
 # Node Z of M3: the balance lemma `lemmaZ_m3` (`research/m3_proof.md` §2.6)
 
-Scratch file (not part of the Lake library). PROVEN (no sorry): `lemmaZ_m3 : M3I.ZSpec`, exactly as
+Proves `lemmaZ_m3 : M3I.ZSpec`, exactly as
 stated in `PowerProducts/M3Interfaces.lean`, using the target table `targetSpec : M3I.TargetSpec`
 (`PowerProducts/M3Specs.lean`); `m3_of_x : XSpec → ∀ n ≥ 8462, Nonempty (Solution n)`.
 

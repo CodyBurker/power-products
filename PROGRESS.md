@@ -3,11 +3,18 @@
 **Read this first.** Then `research/plan_review.md` (the plan in force) and the tail of
 `RESEARCH_LOG.md`. Keep this file short and current; history belongs in the log.
 
-_Last updated: 2026-12-06 (Ladder (N) and TwinGrid (T) in the library; M3 reduced to X and Z: `m3_of_xz`)._
+_Last updated: 2026-12-06 (M3 complete in Lean: `power_products_ge_8462`; remaining gap 1000 < n < 8462)._
 
 ## Status of the main conjecture
 
 `PowerProductConjecture` (∀ n ≥ 3, `Nonempty (Solution n)`): **UNRESOLVED in Lean**.
+
+**Milestone M3 reached 2026-12-06: `power_products_ge_8462 : ∀ n ≥ 8462, Nonempty (Solution n)` is
+PROVEN in Lean** (`PowerProducts/M3.lean`; construction M3, `research/m3_proof.md`, audited;
+axioms propext, Classical.choice, Quot.sound only; `scripts/check.sh` passes). Together with
+`solution_of_le_1000`, **the only gap left for the full conjecture is 1000 < n < 8462**, to be closed
+by per-n Lean certificates (branch `cert/finite-range`, `research/local_agent_cert_prompt.md`) and a
+final `Main.lean` combining the three ranges.
 
 **Milestone M1 reached 2026-12-05: `power_products_large : ∃ N₀, ∀ n ≥ N₀, Nonempty (Solution n)`
 is PROVEN in Lean** (`PowerProducts/Large.lean`; axioms propext, Classical.choice, Quot.sound only;
@@ -42,6 +49,8 @@ is `research/plan_full_lean.md`.
 | (B1) class structure: x ≤ A is a non-base iff its rough index lies in [Φ(A/max τ), Φ(A/s)) (`nonbase_iff_index`); for rough k: k ≤ y ↔ Φ(k) ≤ Φ(y) | PROVEN (standard axioms) | `PowerProducts/Classes.lean` |
 | **`power_products_ge`: ∀ n ≥ 2⁵⁶ + 42000, `Nonempty (Solution n)`; `power_products_large`** (construction M1) | PROVEN (standard axioms) | `PowerProducts/Large.lean`, `research/asymptotic_proof.md` |
 | M3 pieces: `gap_pairing`, `gap_pairing_bound` (sorted even list → equal-gap squares + ≤ 1 leftover pair per gap, ordered hulls); `twinless_count_bound`, `hull_packing`, `two_mul_sqrt_le`, `complete_append_of_le`, `exists_signs_append_of_le` | PROVEN (standard axioms) | `PowerProducts/GapPairing.lean`, `PowerProducts/Twinless.lean` |
+| Node X `xSpec : M3I.XSpec` (exponent partition M3: ladder cut-off, gap pairing with clause 6, windows, twinless count ≤ Σk_g + 18) | PROVEN (standard axioms) | `PowerProducts/ExpPartitionM3.lean` |
+| Node Z `lemmaZ_m3 : M3I.ZSpec` (balance: Lemma 11 signs with C1 = 11, absorber, twin pairs, targets); **`power_products_ge_8462`** | PROVEN (standard axioms) | `PowerProducts/LemmaZM3.lean`, `PowerProducts/M3.lean` |
 | **Layout for M3 from n ≥ 8462: `layout_low (n) (hn : 8462 ≤ n)`** — one existential with `16122 ≤ A`, exact identity `2n − coreJ r + 4·coreT r = 8·gadgetCount A`, `RoomOK A (2n − coreJ r)`, `100000·(2n − coreJ r) ≤ 107346·A + 34200000`, and `layout`'s conclusion without `103A ≤ 100(N − j)`; ingredients `layout_m3`, `gcount_add_coreT`, `gcount_upper`, `hi_upper`, `gadgetCount_eq_gcF` (exact count for A ≤ 40000, 99 tops), `room_all` (44 grid intervals on [16122, 40000], `gcount_linear` above), `A_ge_of_count` | PROVEN (standard axioms) | `PowerProducts/LayoutLow.lean` |
 | M3 twinless count, lag and exact variants: `LagWindow`, `lag_twinless_bound`, `lag_twinless_bound_int`, `lagWindow_D` (D_g, g = 1..10; tables by `table_D`), `exact_twinless_bound`, `twinless_D_exact`; odd-key subadditivity `card_oddKeys_flatten_le`, `length_eq_card_oddKeys` | PROVEN (standard axioms) | `PowerProducts/TwinlessLag.lean` |
 | M3 paper proof: all n ≥ 8462 (A ≥ 16122) | CONJECTURED (paper proof, numerically CHECKED for A ≤ 400000; **audited 2026-12-06: no fatal error, 237/237 independent end-to-end checks in [8462, 60000], n₀ = 8462 reproduced; repaired for R1–R11**; layout facts PROVEN, `layout_low`) | `research/m3_proof.md` (section "Changes after audit"), `research/audit_m3/findings.md` |

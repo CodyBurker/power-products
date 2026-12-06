@@ -1064,3 +1064,30 @@ basis targets) and the counting lemmas, which are checked by scripts.
 - **Consequence:** the M3 theorem (∀ n ≥ 8462) now reduces to `M3I.XSpec` and `M3I.ZSpec` only.
 - Build time (`lake build`, single module): Ladder ≈ 6.5 s, TwinGrid ≈ 9.4 s, M3Specs ≈ 5.1 s
   (was ≈ 5 s), M3Interfaces ≈ 5.6 s (unchanged).
+
+## 2026-12-06 — Node X (`exp_partition_m3`) PROVEN; only Z remains for M3
+
+- `PowerProducts/ExpPartitionM3.lean` (sub-agent): `xSpec_of (hL : LadderSpec) (hW : WindowSpec) :
+  XSpec` and `xSpec : M3I.XSpec`. Cut-off B = hi − D (room gives B ≥ A + 100 ≥ Atop); `gp_aux` on the
+  elements of E up to B, keeping its clause 6; leftovers to `WindowSpec` (parity of leftover gaps
+  from |L| ≡ 0 mod 4 and the even number of odd cells in (B, hi]); twinless count ≤ Σ k_g + 18
+  (≤ 3 irregular gap squares, ≤ |LP| + 5 ≤ 15 window shapes); admissibility of q via `inR_iff`.
+  k_g = number of distinct shapes of regular gap-g squares (≥ the odd-multiplicity count; harmless,
+  `TwinSpec` bounds every k with a `HullFit`). X's NEED > 12179 always (restricted LadderSpec OK).
+- `scripts/check.sh` passes. With `m3_of_xz`, the M3 theorem (all n ≥ 8462) now depends only on
+  `M3I.ZSpec` (balance, sub-agent at work).
+
+## 2026-12-06 — Milestone M3: Lean proves the conjecture for every n ≥ 8462
+
+- Node Z (sub-agent): `PowerProducts/LemmaZM3.lean`, `lemmaZ_m3 : M3I.ZSpec` exactly as stated, no
+  extra hypotheses (Lemma 11 `signs_small` via `complete_append_of_le`/`complete_cons`; `absorb_m3`
+  adapted from M1's `absorb_all` with `plus_gadgets`, `parity_fix`, `absorb`; `gad_split` with
+  `lz_extract`, `exists_key_pairs`; `twin_count` with the odd-key lemmas; (T) gives exactly
+  #twin pairs ≥ #non-AB pairs). Reuses the certified M1 balance library throughout.
+- `PowerProducts/M3.lean`: **`power_products_ge_8462 (n) (hn : 8462 ≤ n) : Nonempty (Solution n)`**
+  = `m3_of_x xSpec`. `scripts/check.sh` passes; axioms propext, Classical.choice, Quot.sound.
+- Threshold history: 2⁵⁶ + 10⁶ (M1) → 2⁵⁶ + 42000 (layout bound) → 8462 (M3). The audited paper
+  threshold n₀ = 8462 is exact for this design ((T) margin 0 at A₀ = 16122).
+- Remaining for the full conjecture: per-n Lean certificates for 1000 < n < 8462 (cube pipeline,
+  branch `cert/finite-range`) and `Main.lean` combining `solution_of_le_1000`, the certificate range
+  and `power_products_ge_8462`.

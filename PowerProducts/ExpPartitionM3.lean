@@ -4,7 +4,7 @@ import PowerProducts.M3Specs
 /-!
 # Node X: `exp_partition_m3` (`research/m3_proof.md` §2.2–§2.5, Lemmas 4–9)
 
-Scratch file. Proves `M3I.XSpec` from the ladder and window specs (both proven in
+Proves `M3I.XSpec` from the ladder and window specs (both proven in
 `PowerProducts/M3Specs.lean`):
 
 * `xSpec_of (hL : M3I.LadderSpec) (hW : M3I.WindowSpec) : M3I.XSpec`
