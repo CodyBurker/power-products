@@ -1,0 +1,11 @@
+T exactK on [A0,AT) : []
+T grid intervals : (4, None)
+closed-form failures on [AT, AMAX] : []
+closed-form minimal margins : {'T': 0, 'Tg': 117, 'O': 16, 'R': 0}
+R grid intervals : (61, None)
+at A0 (exactK, exact layout) : {'A': 16122, 'hi_lo': 16744, 'hi_hi': 16928, 'span': 13536, 'Btw': 1130, 'nsq': 47, 'D': 496, 'supply': 1181, 'T': 1, 'R': 26, 'Tg': 110, 'O': 13, 'ok': True}
+at A0 (exactK, L3 upper) : {'A': 16122, 'hi_lo': 16071, 'hi_hi': 17647, 'span': 13536, 'Btw': 1130, 'nsq': 48, 'D': 500, 'supply': 1181, 'T': 0, 'R': -651, 'Tg': 110, 'O': 14, 'ok': False}
+
+real	0m42.576s
+user	0m42.309s
+sys	0m0.024s
