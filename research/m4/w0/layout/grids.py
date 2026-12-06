@@ -42,3 +42,33 @@ if __name__ == '__main__':
     p = grid(d, a0, top)
     print(len(p), file=sys.stderr)
     print('[' + ', '.join(map(str, p)) + ']')
+
+
+def nk(y):
+    from math import gcd
+    k = y + 1
+    while gcd(k, 210) != 1:
+        k += 1
+    return k
+
+
+def swap_grid(a0, top=16121):
+    """Entries (a, z6, z10): for top A in [a, b], 6 swapK(tauA, A) and 10 swapK(tauB, A) are
+    <= 6 z6, 10 z10 <= 8 gcF a - 16 <= hi (z = least rough > b/m); (a, 0, 0) = no top cell."""
+    out, a = [], a0
+    while a <= top:
+        lim = 8 * gc(a) - 16
+        if 6 * nk(a // 6) <= lim and 10 * nk(a // 10) <= lim:
+            b = a
+            while b + 1 <= top and 6 * nk((b + 1) // 6) <= lim and 10 * nk((b + 1) // 10) <= lim:
+                b += 1
+            out.append((a, nk(b // 6), nk(b // 10)))
+            a = b + 1
+            continue
+        assert gc(a) == gc(a - 1), ('top cell fails', a)
+        b = a
+        while b + 1 <= top and gc(b + 1) == gc(a - 1):
+            b += 1
+        out.append((a, 0, 0))
+        a = b + 1
+    return out
