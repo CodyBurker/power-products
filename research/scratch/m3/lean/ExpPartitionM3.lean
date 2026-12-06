@@ -522,6 +522,106 @@ theorem GSet.irr_len (h : GSet E L A hi Atop kh B SQ LP) :
     (fun s hs t ht => h.pc_unique kh (hsub hs) (hsub ht))
   omega
 
+theorem coprime_mod210 (x : ℕ) : Nat.Coprime (x % 210) 210 ↔ Nat.Coprime x 210 := by
+  rw [Nat.Coprime, Nat.Coprime, ← Nat.gcd_rec, Nat.gcd_comm]
+
+/-- Lemma 3′ in residue form: a gap pair without `kh` inside starts in `R_g` (mod 210). -/
+theorem GSet.inR_of_pair (h : GSet E L A hi Atop kh B SQ LP) {a g : ℕ} (hc : Consec E a (a + g))
+    (hkh : ¬ (a < kh ∧ kh < a + g)) : inR g (a % 210) = true := by
+  rw [inR_iff]
+  intro t h1 h2 hcop
+  rw [show (a % 210 + t) % 210 = (a + t) % 210 by omega, coprime_mod210] at hcop
+  have := (h.consec_gap hc).1 (a + t) (by omega) (by omega) hcop
+  omega
+
+/-- **Lemma 9(b) / node X twinless bound for the gap squares.** The non-block gap squares have
+at most `Σ_{g ≤ 10} k_g + 3` shapes of odd multiplicity, where `k_g` (the number of distinct
+shapes among the regular gap-`g` squares) satisfies `HullFit g ⌈A/6⌉ Atop k_g`. -/
+theorem GSet.twin_bound (h : GSet E L A hi Atop kh B SQ LP) :
+    ∃ k : ℕ → ℕ, (∀ g, 1 ≤ g → g ≤ 10 → HullFit g ((A + 5) / 6) Atop (k g)) ∧
+      (oddKeys ((SQ.filter nonBlk).map ish)).card ≤ ((List.range' 1 10).map k).sum + 3 := by
+  set SQnb := SQ.filter nonBlk with hSQnb
+  set R := SQnb.filter (fun s => !Irr Atop kh s) with hRdef
+  have hRsub : R.Sublist SQ := List.filter_sublist.trans List.filter_sublist
+  have hRmem : ∀ s ∈ R, s ∈ SQ ∧ Irr Atop kh s = false := by
+    intro s hs
+    refine ⟨hRsub.subset hs, ?_⟩
+    have := (List.mem_filter.1 hs).2
+    simpa using this
+  refine ⟨fun g => ((R.filter (fun x => qgap x = g)).map ish).toFinset.card, ?_, ?_⟩
+  · intro g hg1 hg10
+    set Rg := R.filter (fun x => qgap x = g) with hRg
+    obtain ⟨hsub, hpw, hlen⟩ := dedup_key ish Rg
+    set T0 := Rg.pwFilter (fun x y => ish x ≠ ish y) with hT0
+    have hmem : ∀ s ∈ T0, s ∈ SQ ∧ Irr Atop kh s = false ∧ qgap s = g := by
+      intro s hs
+      have hs' := hsub.subset hs
+      have := (List.mem_filter.1 hs').2
+      exact ⟨(hRmem s (List.mem_filter.1 hs').1).1, (hRmem s (List.mem_filter.1 hs').1).2,
+        by simpa using this⟩
+    have hT0sub : T0.Sublist (SQ.filter (fun x => qgap x = g)) :=
+      hsub.trans (hRsub.filter _)
+    refine ⟨T0.map (fun s => (s.1, s.2.2.1 - s.1)), by rw [List.length_map, hlen], ?_, ?_, ?_, ?_⟩
+    · rw [List.pairwise_map]
+      refine ((h.hGP.2.2.2.2.1 g).sublist hT0sub).imp_of_mem ?_
+      intro s t hs ht hst
+      obtain ⟨hsSQ, -, hqs⟩ := hmem s hs
+      obtain ⟨a, g', q, rfl, -, -, -, -, -⟩ := h.sq_info hsSQ
+      simp only [qgap] at hqs hst ⊢
+      omega
+    · intro u hu
+      obtain ⟨s, hs, rfl⟩ := List.mem_map.1 hu
+      obtain ⟨hsSQ, hirr, hqs⟩ := hmem s hs
+      obtain ⟨a, g', q, rfl, -, -, hc1, -, -⟩ := h.sq_info hsSQ
+      simp only [qgap, Irr, decide_eq_false_iff_not] at hqs hirr ⊢
+      have := h.hlo a hc1.1
+      omega
+    · rw [List.map_map]
+      refine List.pairwise_map.2 (hpw.imp_of_mem ?_)
+      intro s t hs ht hst
+      obtain ⟨hsSQ, -, hqs⟩ := hmem s hs
+      obtain ⟨htSQ, -, hqt⟩ := hmem t ht
+      obtain ⟨a, g', q, rfl, -, -, -, -, -⟩ := h.sq_info hsSQ
+      obtain ⟨b, g'', q', rfl, -, -, -, -, -⟩ := h.sq_info htSQ
+      simp only [qgap, Function.comp_apply] at hqs hqt ⊢
+      intro heq
+      apply hst
+      simp only [ish, Prod.mk.injEq]
+      constructor <;> push_cast <;> omega
+    · intro u hu
+      obtain ⟨s, hs, rfl⟩ := List.mem_map.1 hu
+      obtain ⟨hsSQ, hirr, hqs⟩ := hmem s hs
+      obtain ⟨a, g', q, rfl, -, hq, hc1, hc2, -⟩ := h.sq_info hsSQ
+      simp only [qgap, Irr, decide_eq_false_iff_not] at hqs hirr ⊢
+      rw [show a + g' - a = g' by omega] at hqs
+      subst hqs
+      rw [show a + q - a = q by omega]
+      refine ⟨?_, by omega⟩
+      have ra := h.inR_of_pair hc1 (by omega)
+      have rb := h.inR_of_pair hc2 (by omega)
+      unfold PD
+      rw [inD_iff g' (q % 210) (Nat.mod_lt _ (by norm_num))]
+      exact ⟨a % 210, (a + q) % 210, Nat.mod_lt _ (by norm_num), Nat.mod_lt _ (by norm_num),
+        ra, rb, by omega⟩
+  · have hperm : (SQnb.filter (Irr Atop kh) ++ R).Perm SQnb := List.filter_append_perm _ _
+    rw [← oddKeys_perm (hperm.map ish), List.map_append]
+    refine (card_oddKeys_append_le _ _).trans ?_
+    have h1 : (oddKeys ((SQnb.filter (Irr Atop kh)).map ish)).card ≤ 3 := by
+      have := card_oddKeys_le_length ((SQnb.filter (Irr Atop kh)).map ish)
+      rw [List.length_map] at this
+      have h3 : (SQnb.filter (Irr Atop kh)).length ≤ 3 := h.irr_len
+      omega
+    have h2 : (oddKeys (R.map ish)).card ≤ ((List.range' 1 10).map
+        (fun g => ((R.filter (fun x => qgap x = g)).map ish).toFinset.card)).sum :=
+      (card_oddKeys_le_toFinset (R.map ish)).trans
+        (card_toFinset_split ish qgap 10 1 R (by
+          intro x hx
+          have := h.sq_bounds (hRmem x hx).1
+          simp only [sqP] at this
+          have e : qgap x = x.2.1 - x.1 := rfl
+          omega))
+    omega
+
 end GapPairing
 
 end XP
