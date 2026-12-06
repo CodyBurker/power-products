@@ -499,6 +499,72 @@ theorem ladder_numbers (A m hi : ℕ) (hm : A ≤ 84 * 2 ^ m) (hR : 768 * m + 46
   have h := flg_big (A + 130 - ((A + 1) / 2 + 254) - (5 + m) * 128) m (by omega)
   refine ⟨by omega, by omega, by omega, by omega⟩
 
+theorem flg_big' (S0 T m : ℕ) (h0 : 127 ≤ S0 + 2) (hT : T ≤ 2 ^ m * (S0 + 2 - 127)) :
+    125 + 6 * T ≤ flg 127 T (5 + m) S0 := by
+  rw [flg_add]
+  have h1 := flg_dbl 127 T m S0 h0
+  rw [min_eq_right hT] at h1
+  have h2 := flg_lin 127 T 5 (flg 127 T m S0) (by omega)
+  omega
+
+/-- **The ladder for one `A` (412/210 routes: `c = A`, `δ = 127`, `hi ≤ 2A + 26`, cells
+`≥ ⌈A/6⌉`), with the `m = 11` nest seed.**  `5 + m` uppers in `[A + 2, A + 122]`;
+`|Lad| = 18 + m + npad`. -/
+theorem pool_ladder_A (A m hi : ℕ) (P U : List ℕ) (p0 npad : ℕ)
+    (hm : A ≤ 244 * 2 ^ m) (hR : 768 * m + 4600 ≤ A) (hhi : hi ≤ 2 * A + 26)
+    (hP : P.Pairwise (fun a b => a + 2 ≤ b)) (hPev : P.length % 2 = 0)
+    (hPc : ∀ a ∈ P, (A + 5) / 6 ≤ a ∧ a + 1 ≤ hi)
+    (hseed : ∀ i < 26, p0 + 2 * i ∈ P) (hcp : A < p0)
+    (hUl : U.length = 5 + m) (hUP : ∀ u ∈ U, u ∈ P) (hUd : U.Pairwise (· > ·))
+    (hUr : ∀ u ∈ U, A + 2 ≤ u ∧ u ≤ A + 122) (hUs : ∀ u ∈ U, ∀ i < 26, u ≠ p0 + 2 * i)
+    (hD : ∀ X, (A + 1) / 2 + 254 ≤ X → X ≤ A → ∃ y, y ∈ P ∧ y ≤ X ∧ X < y + 127)
+    (hcnt : 36 + 2 * m + 2 * npad ≤ P.length) :
+    ∃ Lad R1 : List Quad,
+      ((Lad ++ R1).flatMap sqList).Perm (cells P) ∧
+      (∀ q ∈ Lad ++ R1, SqN q ∧ q.2.1 = q.1 + 1) ∧
+      R1.Pairwise (fun s t => s.2.2.2 < t.1) ∧
+      Lad.length = 18 + m + npad ∧
+      (∃ C : List ℕ, C.Perm (1 :: Lad.map sqQ) ∧ Complete C) ∧
+      310 ≤ (Lad.map sqQ).sum ∧ hi ≤ (Lad.map sqQ).sum + 1 + (A + 5) / 6 := by
+  set T := A + 130 - ((A + 1) / 2 + 254) - (5 + m) * 128 with hTdef
+  have hfl := flg_big' 247 T m (by norm_num) (by omega)
+  have h := pool_ladder_nest 11 nest11_E nest11_A P U ((A + 5) / 6) hi A 127 ((A + 1) / 2 + 254)
+    T 122 p0 npad hP hPev hPc hseed hcp hUP hUd hUr hUs hD (by norm_num) (by omega) (by norm_num)
+    (by norm_num) (by rw [hUl]; omega)
+    (by rw [hUl]; norm_num; omega) (by rw [hUl]; omega)
+  rw [hUl] at h
+  obtain ⟨Lad, R1, h1, h2, h3, h4, h5, h6⟩ := h
+  norm_num at hfl h6
+  exact ⟨Lad, R1, h1, h2, h3, by rw [h4]; ring, h5, by omega, by omega⟩
+
+theorem le_two_pow_aux : ∀ L, 14 ≤ L → 768 * L ≤ 2 ^ L
+  | 0, h => by omega
+  | L + 1, h => by
+    rcases Nat.lt_or_ge L 14 with h' | h'
+    · obtain rfl : L = 13 := by omega
+      norm_num
+    · have := le_two_pow_aux L h'
+      rw [pow_succ]; omega
+
+/-- A valid `m` exists for every `A ≥ 10010`, with `m + 6 ≤ log₂ A` (so `|Lad| ≤ 12 + log₂ A`
+before padding). -/
+theorem exists_m (A : ℕ) (hA : 10010 ≤ A) :
+    ∃ m, A ≤ 244 * 2 ^ m ∧ 768 * m + 4600 ≤ A ∧ m + 6 ≤ Nat.log 2 A := by
+  set L := Nat.log 2 A with hL
+  have h1 : 2 ^ L ≤ A := Nat.pow_log_le_self 2 (by omega)
+  have h2 : A < 2 ^ (L + 1) := Nat.lt_pow_succ_log_self (by norm_num) A
+  have h13 : 13 ≤ L := by
+    rw [hL]; exact Nat.le_log_of_pow_le (by norm_num) (by norm_num; omega)
+  refine ⟨L - 6, ?_, ?_, by omega⟩
+  · have : L + 1 = (L - 6) + 7 := by omega
+    rw [this, pow_add] at h2
+    omega
+  · rcases Nat.lt_or_ge L 14 with h' | h'
+    · have : L = 13 := by omega
+      rw [this]; omega
+    · have := le_two_pow_aux L h'
+      omega
+
 end PL
 end PowerProducts
 
@@ -506,3 +572,5 @@ end PowerProducts
 #print axioms PowerProducts.PL.ladder_numbers
 #print axioms PowerProducts.PL.pool_ladder_nest
 #print axioms PowerProducts.PL.nest11_A
+#print axioms PowerProducts.PL.pool_ladder_A
+#print axioms PowerProducts.PL.exists_m
