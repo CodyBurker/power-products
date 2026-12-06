@@ -108,3 +108,12 @@ statement is uniform in A and Atop). NB: the uppers lie in `[A+2, A+43]` and the
 `[A+101, A+144]`, i.e. **below** the cut `B = hi − 312 ≥ A + 100` when hi − A ≥ 412; they are
 pairs of `(A, B]`, not of the top run `(B, hi]`. If `(A, B]` is reserved for something else the
 lead must reconcile (a seed inside `(B, hi]` would also work: any 44 hole-free cells above A).
+
+### Etop v2 (lead's request) — PROVEN, `TopSeed.lean`
+`W1L.top_seed2_of_EFacts (x) (hEF : EFacts …) (hm : 5 + m ≤ 17) (hroom : A + 191 ≤ hi)`:
+seed `A + 102 ≤ p0 ≤ A + 147` (p0 = A + 102, or x + 2 if the pair (x, x+1) meets
+[A+102, A+145]), `p0 + 44 ≤ hi`, every seed cell c ∈ [p0, p0+43] has c−1, c, c+1 ∈ E,
+`x + 1 < p0 ∨ p0 + 43 < x`; uppers: `U.length = 5 + m`, decreasing by ≥ 2, each u ∈ [A+2, A+42]
+with u, u+1 ∈ E, u + 1 < p0, `Atop ∉ {u−1, u, u+1, u+2}`, `x + 1 < u ∨ u + 1 < x`, u ≠ seed
+starts. Uppers = top `5 + m` of the good slots `A + 2 + 2k` (k < 21); ≥ 17 good slots by
+`goodB_count` (`decide +kernel` over offsets a, e < 61). Whole file ≈ 15 s.
