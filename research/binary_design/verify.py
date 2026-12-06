@@ -54,22 +54,23 @@ def build(n):
         k = odd(x)
         if 4 * k <= N:
             cols.setdefault(k, []).append(x)
-    free = set(x for x in range(1, N + 1) if 4 * odd(x) > N)
-    fixed = []          # pairs that are never flipped (defect 0)
+    E = set(x for x in range(1, N + 1) if 4 * odd(x) > N)
+    free = set(E)
+    fixed = []          # pairs that are never flipped (2-adic defect 0)
     junk = []
-    if n % 4 == 2:
+    if n % 4 == 2:      # base 1 becomes an exponent
         cols[1].remove(1)
         junk.append(1)
+    sigma = N // 4 + 1 + (N // 4) % 2          # least odd > N/4
+    tau = n - 1 + n % 2                        # greatest odd <= N/2
+    assert sigma == min(x for x in E if x % 2) and tau == max(x for x in E if x % 2 and 2 * x <= N)
     p = None
-    if n % 4 == 1:
-        p = isqrt(5 * N // 8)
+    if n % 4 == 1:      # square gadget (p^2)^e = p^(2e)
+        p = isqrt(27 * N // 32)
         if p % 2 == 0:
             p -= 1
         if not (4 * p * p > N and 4 * p <= N and p >= 3):
             raise Fail("no p")
-        free.discard(p * p)
-    sigma = min(x for x in range(1, N, 2) if 4 * x > N)
-    tau = max(x for x in range(1, N, 2) if 2 * x <= N)
     Leff = {k: len(cs) for k, cs in cols.items() if k != 1}
     if p:
         Leff[p] -= 1
@@ -77,8 +78,7 @@ def build(n):
     F = sum(1 for L in Leff.values() if L % 4 == 1)
     H = sum(1 for L in Leff.values() if L % 4 == 2)
     T = m - F
-    Qdem = sum((L - {0: 4, 1: 5, 2: 6, 3: 3}[L % 4]) // 4 for L in Leff.values())
-    Q0 = sum(1 for L in Leff.values() if L % 4 == 0)
+    Qneed = sum((L - {0: 0, 1: 5, 2: 6, 3: 3}[L % 4]) // 4 for L in Leff.values())
     c = N // 32
     a = m - c
     if a < F:
@@ -90,78 +90,81 @@ def build(n):
                 raise Fail(f"element {x} not free")
             free.discard(x)
 
-    triples, fivecores, coins1, quads = [], [], [], []
+    # ---- the explicit pieces (every formula is affine in the index)
+    shift = 1 if p else 0
+    x0 = 2 * sigma + 4 * a + 4 * shift                    # coin block
+    xi = tau + 2 * c + 2                                  # five dominoes
+    eta = x0 + 21                                         # sixes: windows of 8 integers from eta - 1
+    triples, fives, ctr, sixes, coins1, quads, loose = [], [], [], [], [], [], []
     for i in range(a):
         s, v = sigma + 2 * i, 2 * sigma + 4 * (a - 1 - i)
         if i < F:
-            take([s, v, s + v + 2])
-            fivecores.append((s, v))
+            x = xi + 4 * i
+            take([s, v, s + v + 2, x, x + 2])
+            fives.append([(x + 2, 1), (x, -1), (s, 1), (s + v + 2, -1), (v, 1)])
         else:
             take([s, v, s + v])
             triples.append([(s, 1), (s + v, -1), (v, 1)])            # defect v - s
-    ctr = []
     for j in range(c):
         b, v = tau + 2 + 2 * j, 2 * tau - 4 * (c - 1 - j)
         s = v - b
         take([s, b, v])
         ctr.append([(s, 1), (v, -1), (b, 1)])                        # defect b - s = 4c
+    for j in range(H):
+        y = eta + 8 * j
+        w = y + 3
+        take([y, y + 2, y + 4, y + 6, w, w + 4])
+        sixes.append([(y + 2, 1), (y, -1), (y + 4, -1), (y + 6, 1), (w, 1), (w + 4, -1)])
+    for y in (x0, x0 + 8, x0 + 16):
+        take([y, y + 1, y + 3, y + 4])
+        coins1.append([(y + 3, -1), (y + 4, 1), (y, 1), (y + 1, -1)])    # defect 1
+    take([x0 + 5, x0 + 7, x0 + 13, x0 + 15])
+    coin4 = [(x0 + 7, -1), (x0 + 5, 1), (x0 + 15, 1), (x0 + 13, -1)]    # defect 4
+    hole = 3 * sigma + 4 * a - 2 * F - 2
+    take([hole])
+    junk.append(hole)
     if p:
         e = sigma + 2 * a
-        take([e, 2 * e])
+        take([e, 2 * e, p * p])
         fixed += [(p * p, e), (p, -2 * e)]
-    x = 2 * sigma + 4 * a + (4 if p else 0)
-    for y in (x, x + 8, x + 16):
-        take([y, y + 1, y + 3, y + 4])
-        coins1.append([(y + 3, -1), (y + 4, 1), (y, 1), (y + 1, -1)])   # defect 1
-    take([x + 5, x + 7, x + 13, x + 15])
-    quads.append([(x + 7, -1), (x + 5, 1), (x + 15, 1), (x + 13, -1)])  # defect 4
-
-    # ---- runs and dominoes
-    def dominoes(elems, step):
-        out, single = [], []
-        i = 0
-        while i < len(elems):
-            if i + 1 < len(elems) and elems[i + 1] == elems[i] + step:
-                out.append(elems[i])
-                i += 2
-            else:
-                single.append(elems[i])
-                i += 1
-        return out, single
-    D2, s2 = dominoes(sorted(x for x in free if x % 2), 2)
-    D4, s4 = dominoes(sorted(x for x in free if x % 2 == 0), 4)
-    junk += s2 + s4
-    if len(D2) < F + 2 * H or len(D4) < H:
-        raise Fail("not enough dominoes")
-    fives = []
-    for i, (s, v) in enumerate(fivecores):
-        x = D2[i]
-        fives.append([(x + 2, 1), (x, -1), (s, 1), (s + v + 2, -1), (v, 1)])
-    sixes = []
-    for i in range(H):
-        A, Bq, C = D2[F + 2 * i], D2[F + 2 * i + 1], D4[i]
-        sixes.append([(A + 2, 1), (A, -1), (Bq, -1), (Bq + 2, 1), (C, 1), (C + 4, -1)])
-    loose = []
-    for D, d in ((D2[F + 2 * H:], 2), (D4[H:], 4)):
-        i = 0
-        while i + 1 < len(D):
-            blk = D[i:i + 4]
-            if len(blk) == 4 and blk[3] - blk[0] == 6 * d:
-                for A, Bq in ((blk[0], blk[2]), (blk[1], blk[3])):
-                    quads.append([(A + d, -1), (A, 1), (Bq + d, 1), (Bq, -1)])   # defect 2d
-                i += 4
-            else:
-                A, Bq = D[i], D[i + 1]
-                loose.append([(A + d, -1), (A, 1), (Bq + d, 1), (Bq, -1)])
-                i += 2
-        if i < len(D):
-            junk += [D[i], D[i] + d]
-    allq = coins1 + loose + quads
-    if len(allq) < Qdem + Q0:
-        raise Fail(f"too few quads: {len(allq)} < {Qdem + Q0}")
+    # ---- the free runs: (lo, hi, step); what is left must be exactly these intervals
+    runs = [(sigma + 2 * a + 2 * shift, tau - 4 * c, 2),                 # R1
+            (tau - 2 * c + 2, tau, 2),                                   # R2
+            (xi + 4 * F, x0 - 1, 2),                                     # M'
+            (3 * sigma + 4 * a, N - 1, 2),                               # U
+            (x0 + 24 + 8 * H, 2 * tau - 4 * c, 4)]                       # W'
+    if p:
+        runs += [(eta + 8 * H, p * p - 2, 2), (p * p + 2, 3 * sigma + 2 * a - 4, 2)]   # M'' split
+    else:
+        runs += [(eta + 8 * H, 3 * sigma + 2 * a - 4, 2)]                # M''
+    if sorted(free) != sorted(x for lo, hi, d in runs for x in range(lo, hi + 1, d)):
+        raise Fail("free set is not the union of the named runs")
+    if any(hi - lo < 6 * d for lo, hi, d in runs):
+        raise Fail("a run is too short")
+    spare = {2: [], 4: []}
+    for lo, hi, d in runs:
+        x = lo
+        while x + 3 * d <= hi:
+            quads.append([(x, 1), (x + d, -1), (x + 2 * d, -1), (x + 3 * d, 1)])   # defect 4d
+            x += 4 * d
+        if x + d <= hi:
+            spare[d].append(x)
+            x += 2 * d
+        if x <= hi:
+            junk.append(x)
+    for d in (2, 4):
+        D = spare[d]
+        while len(D) >= 2:
+            A, Bq = D.pop(0), D.pop(0)
+            loose.append([(A + d, -1), (A, 1), (Bq + d, 1), (Bq, -1)])
+        junk += [y for A in D for y in (A, A + d)]
+    allq = coins1 + [coin4] + loose + quads
+    nat = len(junk)
+    cells1 = cols[1]
+    if nat > len(cells1):
+        raise Fail(f"junk {nat} exceeds column 1 ({len(cells1)} cells)")
     if len(triples) + len(ctr) != T:
         raise Fail("triple count")
-    nat = len(junk)
     # ---- fill the columns
     heads = {1: fives, 2: sixes, 3: ctr + triples, 0: allq}
     colseq = {}
@@ -173,7 +176,6 @@ def build(n):
         colseq[k] = seq
     if heads[1] or heads[2] or heads[3]:
         raise Fail("atoms left over")
-    cells1 = cols[1]
     if len(junk) + 4 * len(allq) != len(cells1):
         raise Fail(f"column 1: junk {len(junk)} + 4*{len(allq)} != {len(cells1)}")
 
@@ -222,11 +224,22 @@ def build(n):
             f[b] = sg * fx
     if t:
         raise Fail(f"D = {t}")
-    small = sum(s for s in sizes if s in (1, 4, 8))
-    big = max(s for s in sizes if s != 4 * c)
-    info = dict(N=N, m=m, F=F, H=H, a=a, c=c, natjunk=nat, L1=len(cells1), surplusQ=len(allq),
-                loose=len(loose), coin4=sizes.count(4), coin8=sizes.count(8),
-                coinsum=small, need=4 * c, maxsize=big, tier2=sizes.count(4 * c) * 4 * c)
+    # ---- the inequalities used in the paper proof (DESIGN.md), checked literally
+    L1 = len(cols[1])
+    tier3 = max(s for s in sizes if s not in (1, 4, 8, 16, 4 * c))
+    paper = dict(
+        counts=(5 * N <= 64 * (m + 2) and 128 * (m - 4) <= 11 * N and 512 * (F - 3) <= 9 * N
+                and 1024 * (H - 3) <= 9 * N and 16 * (T + 2) >= N),
+        I1=(a >= F), I2=(a <= N // 16 - 2), I3=(2 * a + 4 * c <= N // 4 - 5),
+        I4=(4 * a + 4 * c + 8 * H <= N // 2 - 30), I5=(2 * c + 4 * F <= 4 * a),
+        I6=(2 * a + 8 * H <= N // 4 - 31),
+        junk=(nat <= 12 and nat <= L1),
+        coins=(7 + 8 * sizes.count(8) >= 4 * c - 1),
+        tier2=(4 * c * (sizes.count(4 * c)) >= tier3 - 1 and sizes.count(4 * c) >= c - 1),
+        tier3=(tier3 <= (L1 + 1) * N))
+    info = dict(N=N, m=m, F=F, H=H, a=a, c=c, junk=nat, L1=L1, coin8=sizes.count(8),
+                coin16=sizes.count(16), loose=len(loose), maxsize=tier3,
+                paper_ok=all(paper.values()), paper_bad=[k for k, v in paper.items() if not v])
     return f, info
 
 
@@ -271,20 +284,20 @@ if __name__ == "__main__":
     step = args[2] if len(args) > 2 else 1
     worst = 0
     nfail = 0
-    minmargin = None
+    minmargin = 0
     for n in range(lo, hi + 1, step):
         try:
             f, info = build(n)
             res = check(n, f)
-            worst = max(worst, info['natjunk'])
-            mg = info['coinsum'] - info['need']
-            minmargin = mg if minmargin is None else min(minmargin, mg)
+            worst = max(worst, info['junk'])
+            if not info['paper_ok']:
+                minmargin += 1
             if res != "ok":
                 nfail += 1
-            if res != "ok" or step > 1 or n % 500 == 0:
+            if res != "ok" or step > 1 or n % 500 == 0 or not info['paper_ok']:
                 print(n, n % 4, res, info, flush=True)
         except Fail as ex:
             nfail += 1
             print(n, n % 4, "FAIL", ex, flush=True)
-    print(f"range {lo}..{hi} step {step}: failures {nfail}, max natural junk {worst}, "
-          f"min (coin sum - 4c) {minmargin}")
+    print(f"range {lo}..{hi} step {step}: failures {nfail}, max junk {worst}, "
+          f"paper inequalities violated for {minmargin} values of n")
