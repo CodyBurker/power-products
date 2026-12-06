@@ -12,15 +12,14 @@ not yet in Lean; **PROVEN** = in Lean (file named); **CONJ** = not checked.
 
 ## Summary
 
-* **Target theorem** (§1): every n ≥ n₀ has a solution, where the construction needs
-  A ≥ A₀ = 16070 (binding condition: twin supply (T)); in n this is **n ≥ n₀ = 8430**
-  (CHECKED, §4; n₀ is computed from A₀ by one exact gadget count, §3.5).
-  This threshold needs the *exact* layout facts of §3 on the range A ∈ [16070, A_R) by a
-  monotone grid check with kernel-evaluable sums; without any grid the threshold is set by the
-  room condition (R) alone (A₀ ≈ 50 000 with a sharpened tile sum, ≈ 58 000 with the present Lean
-  lemmas, see the table in §3.6). The present Lean `layout` (hypothesis n ≥ 42000) is a
-  **prerequisite that binds above the M3 threshold** unless it is re-proved on the lower range
-  (§3, node L0 of the dependency map §6).
+* **Target theorem** (§1): every n ≥ **n₀ = 8462** has a solution; the construction needs
+  A ≥ **A₀ = 16122**, binding condition twin supply (T) (CHECKED, §4; n₀ from A₀ by one exact
+  gadget count, §3.5). This needs the low-range layout facts of §3 certified by a monotone grid
+  check of 61 intervals on [16122, 39576] (kernel-evaluable sums over 112 tops) plus a new upper
+  bound lemma L3. Without a grid, room (R) binds: A₀ = 39576 / n₀ = 20790 (with L3) or A₀ = 52076 /
+  n₀ = 27318 (present Lean lemmas only), §3.3. The present Lean `layout` (n ≥ 42000) is a
+  prerequisite that **binds above all of these** until it is re-proved with the room as hypothesis
+  (node L0, §3.1, §6).
 * **Corrections to the prototype** (found here, all handled): the patch region must have 108
   integers, not 104 (six odd leftovers with gaps 1,3,5,7,9,19 plus two even double windows: 88 +
   20); the extra twinless count is 19, not 46 (the prototype over-counted straddling squares and
@@ -58,13 +57,12 @@ As in `asymptotic_proof.md` §0–§1. In addition:
 
 **Theorem M3.** Let n ≥ 3 and let A, hi, Atop, E be as in §0. Suppose
 
-* (L) the layout facts of §3 hold for n (they hold for every n ≥ n₀ = 8430: §3), and
+* (L) the layout facts of §3 hold for n (certified for every n ≥ n₀ = 8462 by §3.4–§3.5), and
 * the numeric conditions (T), (R), (Tg), (O) of §4 hold for A.
 
-Then n has a solution. The conditions hold for every A ≥ A₀ = 16070 (CHECKED step 1 on
-[16070, 400000] with the exact layout values, and by the closed forms of §4.3 above that), so
-every n ≥ n₀ = 8430 has a solution, *provided* the layout facts are certified on the whole range
-(§3.6: grid check up to A_R, analytic above).
+Then n has a solution. The conditions hold for every A ≥ A₀ = 16122 (CHECKED step 1 on
+[16122, 400000], §4.2, and PAPER above, §4.3), so every n ≥ n₀ = 8462 has a solution, *provided*
+the layout facts are certified on the whole range (§3.4: grid up to 39576, analytic above).
 
 In Lean the target is `power_products_m3 : ∀ n ≥ n₀, Nonempty (Solution n)`, assembled like
 `power_products_of_polylog` (`PowerProducts/Large.lean`) with `exp_partition` and `lemmaZ`
@@ -299,7 +297,7 @@ bound is monotone in s, **B_tw(A) := ⌊κ(ρ+1)/100 + Γ⌋ + 19 with ρ = isqr
 q_i ≥ g + 1 + 210⌊(i−1)/d⌋ (only "≤ d per window of 210"). That is much weaker for the classes
 with d_g = 210 (no residue restriction): K_1(14000) = 271 instead of 163. Threshold for (T) with
 it as is: **A ≥ 31330**; adding the trivial bound q_i ≥ g + i for g ≤ 5: A ≥ 19690; with the lag
-bound (c): **A ≥ 16122** (CHECKED, all with the same layout option V4 of §3.6). Needed in Lean: the
+bound (c): **A ≥ 16122** (CHECKED, all with the L3 upper bound for hi, §3.2). Needed in Lean: the
 variant of `window_count_le` with the hypothesis "every window [t, t + L) holds at most
 ⌊(d·L + e)/210⌋ admissible values" (for L = 1, 2, …), which gives (c); the hypothesis is the
 lag check of (a). Estimated 60 lines on top of `Twinless.lean`.
@@ -504,4 +502,139 @@ For A₀ = 16122: gadgetCount(16121) = 2116, **n₀ = 8462** (CHECKED `n_of_A.py
 prototype layout for n ∈ [n₀ − 8, n₀ + 40]). In Lean: one evaluation of L3 at A₀ − 1 with S = all
 397 smooth s ≤ 16121 (exact), or the cheap fallback n ≤ A + 16 (PROVEN) giving n₀ = 16138.
 
-<!-- SECTION 4 FOLLOWS -->
+## 4. The numeric conditions
+
+### 4.1 The list (every condition, as an inequality)
+
+Notation: a₆ = ⌈A/6⌉; span = A + 101 − a₆; ρ = isqrt(10⁴·span); hi_lo, hi_hi the layout bounds
+(§3); NEED_hi = hi_hi − a₆; Φ_v := Φ(⌊A/v⌋). Ladder bounds (Lemma 5(c), regime k with
+S_k < NEED_hi): D̄ = c_k + 4⌈(NEED_hi − S_k)/c_k⌉, n̄sq = nsq_k + ⌈(NEED_hi − S_k)/c_k⌉
+(regime 1: c = 476, S = 12179, nsq = 42).
+
+* **(T) twin supply:** ⌊κ(ρ+1)/100 + Γ⌋ + 19 + n̄sq + 3 ≤ Φ₆ + Φ₁₀ + Φ₁₈ − 6, with κ = 10.078,
+  Γ = −40.108 (closed form, A ≥ 16818); on [16122, 16817]: Σ_g K_g(span) + 19 + n̄sq + 3 ≤ supply
+  with the exact K_g (greedy, Lemma 9(c)), certified by 4 intervals.
+* **(R) room:** D̄ ≤ hi_lo − A − 100. (Grid (§3.4) on [16122, 39576]; above: hi_lo = 1.04A − 804
+  from `gcount_linear`, closed form.)
+* **(Tg) targets:** 221 ≤ Φ₆ − 2, 105 ≤ Φ₁₀ − 2, 93 ≤ Φ₁₈ − 2, 310 ≤ NEED (NEED ≥ hi − a₆ ≥ 5A/6).
+* **(O) ones:** nsq − 1 ≥ 33, which holds as soon as NEED > 12179 (nsq ≥ 43).
+* **(F) family sizes:** Φ₆ − 2 ≥ 13, Φ₁₀ − 2 ≥ 13, Φ₁₈ − 2 ≥ 13 (11 ones + flip + x\*), Φ₃₂ − 2 ≥ 3
+  (star pair + possible star single): implied by (Tg).
+* **(P) patch, filler:** constants of the design (108, 50 ≥ 47 + 3): no condition on A.
+* Lean Φ bounds: 8x ≤ 35Φ(x) + 53, 35Φ(x) ≤ 8x + 53 (`roughCount_bound`, PROVEN), used at
+  x = ⌊A/6⌋, ⌊A/10⌋, ⌊A/18⌋, ⌊A/32⌋ and in L3 at ⌊A/s⌋, ⌊A/m_s⌋.
+
+### 4.2 Results (`threshold_final.py final`, CHECKED)
+
+* (T), (Tg), (O) with exact K_g and L3: hold for every A ∈ [16122, 16818) (step 1), 4 grid
+  intervals ([16122,16183], [16184,16279], [16280,16493], [16494,16817]); fail at A = 16121
+  (T margin −1). With the exact upper value of hi (a second grid, not recommended) the (T)
+  threshold would be 16070.
+* Closed forms on [16818, 400000] (step 1): no failure; minimal margins (T) 0 (at 16818), (Tg)
+  117, (O) 16, (R) (V2, from 39576) 0 (at 39576).
+* (R) grid: 61 intervals on [16122, 39576] (112 tops, existing −16 core lemma).
+* **Binding: (T) at A₀ = 16122** (margin 0 with the L3 upper bound; exact values at A₀: supply
+  1181, B_tw 1130 (exact K), nsq 48, so 1181 − 1130 − 48 − 3 = 0). (R) is close: exact room
+  margin at A₀ is 26 (exact layout), and (R) alone fails up to A = 16055 with exact layout values.
+* **Threshold: A₀ = 16122, n₀ = 8462** (§3.5).
+
+### 4.3 Above 400 000 (PAPER)
+
+Regime 1 (NEED_hi ≤ 71 289 539, i.e. A ≤ 7.8·10⁷): supply ≥ 0.073651A − 11.3; demand ≤
+10.078(√(0.834A + 101) + 0.01) − 40.1 + 19 + 43 + (0.9068A + 342 − 12179)/476 + 3, i.e.
+0.07175A ≥ 9.21√A + 26: true for A ≥ 17 000. (R): 1.04A − 804 − A − 100 ≥ 480 +
+4(0.9068A − 11837)/476 ⇔ 0.03238A ≥ 1284: true for A ≥ 39 700 (consistent with V2). Regime 2
+(7.8·10⁷ < A ≤ 2.5·10¹⁵): n̄sq ≤ 5895 + 0.907A/23884, D̄ ≤ 23888 + 0.000152A: both trivial.
+Regime 3 (up to NEED 3.2·10³⁰, beyond 2⁵⁶): n̄sq ≤ 3.6·10⁷ + A/1.5·10⁸, D̄ ≤ 1.43·10⁸ + 2.5·10⁻⁸A,
+with A > 2.5·10¹⁵ trivial. For A ≥ 2⁵⁶ one may also use M1 (`power_products_ge`). In Lean: three
+`nlinarith` goals in (A, ρ) with ρ² ≤ 10⁴·span < (ρ+1)², one per regime.
+
+### 4.4 Final threshold and what binds
+
+**Final theorem threshold = max(M3 conditions, layout prerequisite).**
+* With the recommended certificate (grid §3.4 + L3 + layout node L0 re-proved with `hroom`):
+  M3 conditions bind: (T) at A₀ = 16122, **n₀ = 8462**; the layout prerequisite F6 (A + 200 <
+  2n − j) holds there with margin ≥ 576 − 200 by (R).
+* With the present Lean `layout` (n ≥ 42000) unchanged: the **layout prerequisite binds**,
+  n₀ = 42000 (M3's own conditions hold from n = 8462).
+* With no grid (V2: existing `gcount_linear` + L3): (R) binds, A₀ = 39576, n₀ = 20790; F6 holds.
+* With nothing new (V1): (R) binds, A₀ = 52076, n₀ = 27318.
+
+## 5. Decision on D2 (half-AB pairs)
+
+**Not included; listed as optional.** D2 only adds supply to (T). With exact layout values,
+(R) alone already fails up to A = 16055 (CHECKED, `threshold_final.py`, option exact), so D2 can
+lower A₀ from 16122 to at most ≈ 16056 (n₀ ≈ 8430) — about 30 in n — at the price of a new
+pair-cancellation variant lemma, a second family split of d5/d7 coefficients and new target
+bookkeeping. The REPORT's estimate (A ≈ 12 700) assumed hi − Atop ≥ 0.045A − 100 together with a
+smaller patch (104) and per-n optimised j4; with the worst-case design of this document (patch
+108, filler 50, Atop ≤ A + 100) room binds near 16 000. If a lower threshold is wanted, the cheaper
+levers are on (R): (i) use the exact Atop (A′ is a function of A and of the parity, computable at
+grid points; the bound A + 100 is attained only for τB), (ii) the −t core lemma (+104 in hi),
+(iii) a smaller worst-case patch (108 is forced only by six odd leftovers including g_b = 19).
+These are CONJ in effect; not evaluated.
+
+The prototype v2 (`proof/construct_m3_v2.py`: J = 4 fixed, filler 50, PATCH 108, B ≥ Atop)
+works for every n ∈ [5970, 9494] tested so far (CHECKED with `verify.check`, log
+`proof/sweep_v2_4000_12000.log`, still running at the time of writing; failures below 5970 are
+all "designed region does not fit").
+
+## 6. Formalisation map and dependency map
+
+### 6.1 Dependency map
+
+```
+L0 layout_m3 (hroom)  ←── room lemma (grid-R §3.4 + V2 above 39576) ←── gadgetCount_ge, gcount_mono,
+ │                                                                        gcount_linear, L3
+ ├── Lemma 1, 2, 3, 3′ (E facts) ──┐
+ ├── F9 gads_tile_count ───────────┼──→ (T), (Tg), (F)
+ │                                 ↓
+ │      Lemma 4, 5 (ladder) → placement (needs (R)) → Lemma 6 (gap pairing) → Lemma 7 (windows)
+ │                                                          ↓
+ │                         Lemma 8 + 9 (twinless; Twinless.lean + lag variant) → (T)
+ │                                                          ↓
+ │                         X, cancel_pairs, Lemmas 10, 11, 12 (absorber) → lemmaZ_m3
+ └───────────────────────────────────────────────→ solution_of_QGs → power_products_m3 (n ≥ n₀)
+F7 (n₀ from A₀): L3 at A₀ − 1, or n ≤ A + 16.
+```
+
+### 6.2 Lemma table
+
+| # | statement (proposed Lean) | existing / new | size | independent of |
+|---|---|---|---|---|
+| L0 | `layout_m3 (n) (h20 : 20 < A(n)) (hroom : A(n) + 200 < 2n − coreJ (n%4))`: conclusion of `layout` without `103A ≤ …` | new (copy of `layout`, drop `hlinN`) | 30 lines | all others |
+| L1 | `gadgetCount_le_gcount' : gadgetCount A ≤ gcount r A + coreT r` (A ≥ 20) | optional, new | 20 | all |
+| L3 | `gcount_upper (S : List V4) (hnd) : 4 * gcount r A + Σ_{s∈S} (Φ(A/s) − Φ(A/m_s)) ≤ A` | new (`card_fiber_sv`, `nonbase_iff_index`, `card_baseSet`) | 80 | all |
+| G-R | `room_grid : ∀ A, 16122 ≤ A → A ≤ 39576 → D̄(A) + A + 100 ≤ 8 gcount r A + 4 coreT r` via the 61-interval list (`decide +kernel` over the list, `gcount_mono`, `gadgetCount_ge` with the 112 tops) | new; or the LayoutLow route (`research/scratch/m3/lean/LayoutLow.lean`, other agent) | 60 + certificate | L3 (only for NEED) |
+| G-T | `twin_grid`: (T) on [16122, 16817] with exact K_g, 4 intervals | new, `decide` | 40 | layout |
+| E | Lemmas 1, 2, 3, 3′: `expList_facts` (A ≤ 6x; (A, hi] \ {A′} ⊂ E; rough of (A/6, A] \ {k′} ⊂ E; consecutive gaps ≤ 10 except one ≤ 20 around k′; no rough inside) | new, from `layout` conjuncts, `swap_facts`, `rho_gap` | 150 | ladder, windows |
+| W | Lemma 7 windows table: `windows_ok` (`decide` on 10 odd + 45 double windows) and worst-case length 108 | new | 60 + table | E, ladder |
+| N | Lemmas 4, 5: `nest_step`, `ladder_exists (NEED)` with D, nsq bounds per regime | new; uses `complete_append_of_le` (PROVEN, `Twinless.lean`) | 150 | E, W |
+| P | Lemma 6: `gap_pairing` (pairs, grouping, hull disjointness, parity of leftovers) | partly existing (`pairUp`, `exists_key_pairs`, `exists_diff_squares`) | 150 | N, W |
+| X | `exp_partition_m3`: E ~ Qlad ++ Qfill ++ Qrest, with the twinless bound `T ≤ Σ_g T_g + 19` | new (assembles E, W, N, P) | 250 | — |
+| K | Lemma 9: lag variant of `twinless_count_bound`: hypothesis "every window [t, t+L) holds ≤ ⌊(dL + e)/210⌋ admissible" ⇒ 105k² − βk ≤ ds; the R_g/D_g/lag table by `decide` | new on top of `Twinless.lean` (PROVEN parts: `hull_packing`, `twinless_sum_bound`) | 60 + 40 | all but X |
+| C | Lemma 8: odd-key count of `l₁ ++ l₂` ≤ sum | new | 30 | all |
+| Z | `lemmaZ_m3`: hypotheses (T), (Tg), (F), 50 filler blocks, ladder complete with sum ≥ max coefficient, 11 ones per family; conclusion as `lemmaZ`. Uses `exists_key_pairs`, `lz_extract`, `cancel_pairs`, `plus_gadgets`, `absorb`, `parity_fix`, `Complete.exists_signs`, `exists_signs_perm`, `complete_append_of_le`, `complete_cons` (all PROVEN) | new | 350 | E, W, N, P, K |
+| T | target table: `target_bound` (|t_b| ≤ (310, 221, 105, 93)) by `decide` over the 45 non-AB types of `fixedTiles` | new | 50 | all |
+| F | final numeric lemmas: closed forms of §4.1 per regime (`nlinarith` with ρ = Nat.sqrt), n₀ from L3 at A₀ − 1 | new | 100 | — |
+| M | `power_products_m3 : ∀ n ≥ 8462, Nonempty (Solution n)` | new (like `power_products_of_polylog`) | 120 | — |
+
+Independent groups that can be done in parallel: {L0, L1, L3, G-R}, {E}, {W}, {N}, {K, C}, {T};
+then P, X, Z; then F, M. Total new ≈ 1 800 lines (estimate).
+
+## 7. Open points
+
+1. **Lemma 2/3 in Lean:** the explicit cells of g′ (k′, …) and "8k′ < A" need a small extension
+   of `swap_facts` (it states membership facts for Del, not the cells themselves). PAPER only.
+2. **Lemma 9(c)** needs the lag variant of `window_count_le` (not in `Twinless.lean`); with
+   `Twinless.lean` as it stands the (T) threshold is A = 31330 (§2.5).
+3. **The patch worst case 108** is new (prototype: 104, a latent bug); v2 uses 108 and is CHECKED
+   on the sweep range only (running).
+4. **Closed forms above 400 000** are PAPER (§4.3); the step-1 scans stop at 400 000.
+5. **(R) is near-binding:** with exact layout values (R) alone fails up to A = 16055; any loss in
+   the room certificate (e.g. without T0 tops in the grid: failure at 16177) moves A₀ up.
+6. **Atop ≤ A + 100** is used as worst case; not a gap, but a lever (§5).
+7. The **REPORT's "A ≥ 1.899n"** and **"A ≥ 27834 with current Lean facts"** are not provable as
+   stated (§3.1); replaced by §3.5 and the table of §3.3.
+8. The **E-region bound** for twinless squares uses span = Atop − ⌈A/6⌉ + 1; squares straddling
+   ⌈A/6⌉ cannot occur (E ⊂ [⌈A/6⌉, hi]), so no further term is needed (PAPER).

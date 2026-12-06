@@ -201,3 +201,42 @@ if __name__ == '__main__':
     elif sys.argv[1] == 'at':
         for A in map(int, sys.argv[3:]):
             print(conditions(A, sys.argv[2]), conditions(A, sys.argv[2], True)['T'])
+
+
+def final(A0=16122, AT=16818, AR=39576, AMAX=400000):
+    """The recommended certificate (m3_proof.md §4.4):
+    (T),(Tg),(O): exactK on [A0, AT) (4-interval grid, grid.py T), closed form on [AT, AMAX];
+    (R): grid.py R on [A0, AR] (112 tops, -16 core lemma), V2 closed form on [AR, AMAX];
+    above AMAX: the asymptotic argument of §4.3 (paper)."""
+    import grid as G
+    G.room_lo = lambda a: 8 * sum(G.Phi(a // v) for v in G.GRID_TOPS) - 120
+    out = {}
+    bad = [A for A in range(A0, AT) if min(conditions(A, 'tiles')[k] for k in ('T', 'Tg', 'O')) < 0]
+    out['T exactK on [A0,AT)'] = bad[:3]
+    ptsT, fT = G.grid('T', A0, AT - 1, 'tiles')
+    out['T grid intervals'] = (len(ptsT), fT)
+    lean_lo = lambda A: cdiv(104 * A - 81200, 100) + 8
+    margins = {'T': None, 'Tg': None, 'O': None, 'R': None}
+    badc = []
+    for A in range(AT, AMAX + 1):
+        c = conditions_form(A, 'tiles')
+        hl, hh = lean_lo(A), hi_bounds(A, 'tiles')[1]
+        R = hl - A - 100 - ladder_closed(hh - cdiv(A, 6))[0]
+        for k, v in (('T', c['T']), ('Tg', c['Tg']), ('O', c['O'])):
+            margins[k] = v if margins[k] is None else min(margins[k], v)
+        if A >= AR:
+            margins['R'] = R if margins['R'] is None else min(margins['R'], R)
+        if min(c['T'], c['Tg'], c['O']) < 0 or (A >= AR and R < 0):
+            badc.append(A)
+    out['closed-form failures on [AT, AMAX]'] = badc[:3]
+    out['closed-form minimal margins'] = margins
+    ptsR, fR = G.grid('R', A0, AR, 'tiles')
+    out['R grid intervals'] = (len(ptsR), fR)
+    out['at A0 (exactK, exact layout)'] = conditions(A0, 'exact')
+    out['at A0 (exactK, L3 upper)'] = conditions(A0, 'tiles')
+    return out
+
+
+if __name__ == '__main__' and sys.argv[1] == 'final':
+    for k, v in final().items():
+        print(k, ':', v)
