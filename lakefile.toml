@@ -13,3 +13,9 @@ rev = "v4.36.0"
 [[lean_lib]]
 name = "PowerProducts"
 globs = ["PowerProducts", "PowerProducts.+"]
+
+# Compact certificates for the finite range 1001..10000 (scripts/cube_pack.py).
+# Separate library so that `lake build` / scripts/check.sh stay fast.
+[[lean_lib]]
+name = "PowerProductsCerts"
+globs = ["Certs", "Certs.+"]
