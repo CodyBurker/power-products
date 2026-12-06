@@ -333,6 +333,117 @@ theorem pool_ladder (P U : List ℕ) (lo hi c δ Xlo Tcap H p0 npad : ℕ)
   rw [hlen, seedAcc_sum] at h
   exact h
 
+/-! ## General nest seed: `2m + 4` consecutive starts, `m + 2` squares, `acc` sum `2m² + 5` -/
+
+/-- Index pairs: blocks `(0,1)`, `(2,3)`; nested rungs `(m + 3 − r, m + 4 + r)`, `r < m`. -/
+def nestIdx (m : ℕ) : List (ℕ × ℕ) :=
+  [(0, 1), (2, 3)] ++ (List.range m).map (fun r => (m + 3 - r, m + 4 + r))
+
+/-- Rung coefficients `4r + 2` (largest first), then the two blocks and ZSpec's `1`. -/
+def nestAcc (m : ℕ) : List ℕ := (List.range m).reverse.map (fun r => 4 * r + 2) ++ [2, 2, 1]
+
+theorem nestAcc_succ (m : ℕ) : nestAcc (m + 1) = (4 * m + 2) :: nestAcc m := by
+  simp [nestAcc, List.range_succ]
+
+theorem nestAcc_sum : ∀ m, (nestAcc m).sum = 2 * m ^ 2 + 5
+  | 0 => rfl
+  | m + 1 => by rw [nestAcc_succ, List.sum_cons, nestAcc_sum m]; ring
+
+theorem nestAcc_complete : ∀ m, Complete (nestAcc m)
+  | 0 => by simp [nestAcc, Complete]
+  | m + 1 => by
+    rw [nestAcc_succ]
+    refine ⟨?_, nestAcc_complete m⟩
+    rw [nestAcc_sum]
+    nlinarith
+
+theorem nestIdx_lt (m : ℕ) : ∀ ij ∈ nestIdx m, ij.1 + 1 ≤ ij.2 := by
+  intro ij h
+  simp only [nestIdx, List.mem_append, List.mem_cons, List.mem_map, List.mem_range,
+    List.not_mem_nil, or_false] at h
+  rcases h with (rfl | rfl) | ⟨r, hr, rfl⟩ <;> simp <;> omega
+
+def nestPairs (p0 m : ℕ) : List (ℕ × ℕ) :=
+  (nestIdx m).map (fun ij => (p0 + 2 * ij.1, p0 + 2 * ij.2))
+
+theorem ends_map2 (g : ℕ → ℕ) : ∀ l : List (ℕ × ℕ),
+    ends (l.map (fun ij => (g ij.1, g ij.2))) = (ends l).map g
+  | [] => rfl
+  | p :: l => by
+    have := ends_map2 g l
+    simp only [ends, List.map_cons, List.flatMap_cons] at this ⊢
+    rw [this]; rfl
+
+/-- **Pool lemma with the nest seed of size `m`** (`2m + 4` starts `p0 + 2i`, `m + 2` squares,
+`acc` sum `2m² + 5`); the two finite facts `hE`, `hA` are closed by `decide` for each `m`. -/
+theorem pool_ladder_nest (m : ℕ)
+    (hE : (ends (nestIdx m)).Perm (List.range (2 * m + 4)))
+    (hA : (nestAcc m).Perm (1 :: (nestIdx m).map (fun ij => 2 * ij.2 - 2 * ij.1)))
+    (P U : List ℕ) (lo hi c δ Xlo Tcap H p0 npad : ℕ)
+    (hP : P.Pairwise (fun a b => a + 2 ≤ b)) (hPev : P.length % 2 = 0)
+    (hPc : ∀ a ∈ P, lo ≤ a ∧ a + 1 ≤ hi)
+    (hseed : ∀ i < 2 * m + 4, p0 + 2 * i ∈ P) (hcp : c < p0)
+    (hUP : ∀ u ∈ U, u ∈ P) (hUd : U.Pairwise (· > ·))
+    (hUr : ∀ u ∈ U, c + 2 ≤ u ∧ u ≤ c + H) (hUs : ∀ u ∈ U, ∀ i < 2 * m + 4, u ≠ p0 + 2 * i)
+    (hD : ∀ X, Xlo ≤ X → X ≤ c → ∃ y, y ∈ P ∧ y ≤ X ∧ X < y + δ)
+    (hδ : 1 ≤ δ) (hT : 2 ≤ Tcap) (hH2 : 2 ≤ H) (hH : H + δ ≤ 2 * m ^ 2 + 7)
+    (hroom : Xlo + U.length * (δ + 1) + Tcap ≤ c + δ + 3)
+    (hnum : hi ≤ flg δ Tcap U.length (2 * m ^ 2 + 5) + lo)
+    (hcnt : 2 * (m + 2) + 2 * U.length + 2 * npad ≤ P.length) :
+    ∃ Lad R1 : List Quad,
+      ((Lad ++ R1).flatMap sqList).Perm (cells P) ∧
+      (∀ q ∈ Lad ++ R1, SqN q ∧ q.2.1 = q.1 + 1) ∧
+      R1.Pairwise (fun s t => s.2.2.2 < t.1) ∧
+      Lad.length = (m + 2) + U.length + npad ∧
+      (∃ C : List ℕ, C.Perm (1 :: Lad.map sqQ) ∧ Complete C) ∧
+      flg δ Tcap U.length (2 * m ^ 2 + 5) ≤ (Lad.map sqQ).sum + 1 := by
+  have hE' : (ends (nestPairs p0 m)).Perm ((List.range (2 * m + 4)).map (fun i => p0 + 2 * i)) := by
+    rw [nestPairs, ends_map2 (fun i => p0 + 2 * i)]; exact hE.map _
+  have hmS : ∀ x, x ∈ (List.range (2 * m + 4)).map (fun i => p0 + 2 * i) ↔
+      ∃ i < 2 * m + 4, p0 + 2 * i = x := by
+    intro x; simp
+  have hsnd : ((List.range (2 * m + 4)).map (fun i => p0 + 2 * i)).Nodup :=
+    List.Nodup.map (fun a b h => by simp at h; omega) List.nodup_range
+  have hlen : (nestPairs p0 m).length = m + 2 := by simp [nestPairs, nestIdx]
+  have hQ : (nestPairs p0 m).map (fun p => p.2 - p.1) =
+      (nestIdx m).map (fun ij => 2 * ij.2 - 2 * ij.1) := by
+    simp only [nestPairs, List.map_map]
+    apply List.map_congr_left
+    intro ij _
+    simp only [Function.comp]
+    omega
+  have hok : ∀ p ∈ nestPairs p0 m, p.1 + 2 ≤ p.2 := by
+    intro p hp
+    simp only [nestPairs, List.mem_map] at hp
+    obtain ⟨ij, hij, rfl⟩ := hp
+    have := nestIdx_lt m ij hij
+    simp only
+    omega
+  have h := pool_ladder_gen P U (nestPairs p0 m) (nestAcc m) lo hi c δ Xlo Tcap H npad hP hPev hPc
+    hok (hE'.nodup_iff.2 hsnd)
+    (fun a ha => by
+      obtain ⟨i, hi, rfl⟩ := (hmS a).1 (hE'.mem_iff.1 ha)
+      exact ⟨hseed i hi, by omega⟩)
+    (by rw [hQ]; exact hA) (nestAcc_complete m) hUP hUd hUr
+    (fun u hu hm => by
+      obtain ⟨i, hi, he⟩ := (hmS u).1 (hE'.mem_iff.1 hm)
+      exact hUs u hu i hi he.symm)
+    hD hδ hT hH2 (by rw [nestAcc_sum]; omega) hroom (by rw [nestAcc_sum]; exact hnum)
+    (by rw [hlen]; omega)
+  rw [hlen, nestAcc_sum] at h
+  exact h
+
+/-- The `m = 11` nest (26 starts, 13 squares, `acc` sum 247): rungs up to 61 fit (`H ≤ 122`). -/
+theorem nest11_E : (ends (nestIdx 11)).Perm (List.range (2 * 11 + 4)) := by decide +kernel
+
+theorem nest11_A : (nestAcc 11).Perm (1 :: (nestIdx 11).map (fun ij => 2 * ij.2 - 2 * ij.1)) := by
+  decide +kernel
+
+theorem nest9_E : (ends (nestIdx 9)).Perm (List.range (2 * 9 + 4)) := by decide +kernel
+
+theorem nest9_A : (nestAcc 9).Perm (1 :: (nestIdx 9).map (fun ij => 2 * ij.2 - 2 * ij.1)) := by
+  decide +kernel
+
 /-! ## Numeric part: growth of `flg` -/
 
 theorem flg_add (δ T : ℕ) : ∀ n m S, flg δ T (m + n) S = flg δ T m (flg δ T n S)
@@ -393,3 +504,5 @@ end PowerProducts
 
 #print axioms PowerProducts.PL.pool_ladder
 #print axioms PowerProducts.PL.ladder_numbers
+#print axioms PowerProducts.PL.pool_ladder_nest
+#print axioms PowerProducts.PL.nest11_A
