@@ -86,13 +86,22 @@ def construct(n, seed=0, release=6, timeout=30.0):
         else:
             need[k] = residue_sizes(L)
             nblocks[k] = (L - sum(need[k])) // 4
+    # release the L3 triples at both ends of the L3 range (boundary flexibility)
+    held = set()
+    l3served = sorted(k for k in groups if k != 1 and len(cols[k]) == 3)
+    for k in l3served[:3] + l3served[-3:]:
+        if k in groups:
+            P, M = groups.pop(k)
+            avail.update(P + M)
+            held.update(P + M)
+            repair_units[k] = 3
     # odd elements / V' structure of what is left
     fives = [k for k in need for s in need[k] if s == 5]
     sixes = [k for k in need for s in need[k] if s == 6]
     sevens = [k for k in need for s in need[k] if s == 7]
     # double 5-gadgets
     J2 = len(fives) // 2
-    oddsO = sorted(x for x in avail if x % 2 and 2*x > N)
+    oddsO = sorted(x for x in avail - held if x % 2 and 2*x > N)
     placed = False
     if J2 > 0:
         x0 = oddsO[0]
@@ -105,7 +114,7 @@ def construct(n, seed=0, release=6, timeout=30.0):
                 m = m0 - 2*j
                 y = x + 8*m
                 els = [x, x+2, x+4, x+6, y, y+2, y+4, y+6, 16*m-2, 16*m+2]
-                if any(e not in avail or e in used or e > N or 2*e <= N for e in els):
+                if any(e not in avail or e in held or e in used or e > N or 2*e <= N for e in els):
                     ok = False
                     break
                 used.update(els)
@@ -121,16 +130,16 @@ def construct(n, seed=0, release=6, timeout=30.0):
     left5 = fives[2*J2:]
     # 6-groups: 4 consecutive available odds (from the bottom of what is left) + pair (w, w+4)
     for k in sixes:
-        oo = sorted(x for x in avail if x % 2 and 2*x > N)
+        oo = sorted(x for x in avail - held if x % 2 and 2*x > N)
         run = None
         for x in oo:
-            if all(x + d in avail for d in (2, 4, 6)):
+            if all(x + d in avail and x + d not in held for d in (2, 4, 6)):
                 run = x
                 break
-        ev = sorted(x for x in avail if x % 4 == 2 and 2*x > N)
+        ev = sorted(x for x in avail - held if x % 4 == 2 and 2*x > N)
         w = None
         for v in ev:
-            if v + 4 in avail and v + 4 <= N:
+            if v + 4 in avail and v + 4 not in held and v + 4 <= N:
                 w = v
                 break
         if run is None or w is None:
@@ -142,7 +151,7 @@ def construct(n, seed=0, release=6, timeout=30.0):
     for k in sevens + left5:
         repair_units[k] = repair_units.get(k, 0) + (7 if k in sevens else 5)
     # blocks: dominoes from runs of consecutive odds (diff 2) and V' pairs (diff 4)
-    rest = sorted(avail)
+    rest = sorted(avail - held)
     doms = defaultdict(list)
     single = []
     s = set(rest)
@@ -173,9 +182,14 @@ def construct(n, seed=0, release=6, timeout=30.0):
     rel = min(rel, len(blocks))
     # release blocks near the singles (the largest ones are usually near the boundary)
     blocks.sort(key=lambda b: max(b[0] + b[1]))
-    released = blocks[len(blocks) - rel:] if rel > 0 else []
-    blocks = blocks[:len(blocks) - rel]
-    W = sorted(single + [z for b in released for z in b[0] + b[1]])
+    if rel > 0:
+        step = max(1, len(blocks) // rel)
+        idx = set(list(range(len(blocks) - 1, -1, -step))[:rel])
+        released = [b for i, b in enumerate(blocks) if i in idx]
+        blocks = [b for i, b in enumerate(blocks) if i not in idx]
+    else:
+        released = []
+    W = sorted(list(held) + single + [z for b in released for z in b[0] + b[1]])
     # units in repair: repair_units (zero-sum, given size) + extra blocks needed
     short = need_blocks - len(blocks)
     # assign the kept blocks to columns; columns that miss blocks go to repair
@@ -191,6 +205,17 @@ def construct(n, seed=0, release=6, timeout=30.0):
     c1 = len(cols[1])
     total = sum(repair_units.values()) + c1 + (1 if extra else 0)
     assert total == len(W) == len(avail), (total, len(W), len(avail))
+    # randomized repair (fast path; n = 1 mod 4 special units go to CP-SAT)
+    if not extra:
+        pre = {u: sum(groups.get(u, ([], []))[0]) - sum(groups.get(u, ([], []))[1])
+               for u in repair_units}
+        res = random_repair(W, dict(repair_units), pre, rng)
+        if res is not None:
+            for u, (p, mm) in res.items():
+                add(u, p, mm)
+            add(1, sorted(avail), [])
+            f = balance(N, cols, extra, groups, rng, iters=400000)
+            return f, extra, len(W)
     # CP-SAT repair
     m = cp_model.CpModel()
     U = list(repair_units) + [1] + (['y'] if extra else [])
@@ -229,6 +254,49 @@ def construct(n, seed=0, release=6, timeout=30.0):
     assert not avail
     f = balance(N, cols, extra, groups, rng, iters=400000)
     return f, extra, len(W)
+
+
+def random_repair(W, size, pre, rng, rounds=300, tries=3000):
+    """assign zero-sum signed groups of the given sizes (sum + pre = 0) from W; the rest is free.
+    Units with small size and the most constrained first; random choices, restarts."""
+    order = sorted(size, key=lambda u: (size[u] != 3, -size[u]))
+    for _ in range(rounds):
+        rem = set(W)
+        out = {}
+        ok = True
+        for u in order:
+            sz = size[u]
+            found = None
+            lst = sorted(rem)
+            for _t in range(tries):
+                if sz > len(rem):
+                    break
+                if sz == 3:
+                    a = rng.choice(lst[:max(3, len(lst) // 2)])
+                    b = rng.choice(lst)
+                    c = a + b
+                    if a != b and c in rem and c not in (a, b):
+                        found = ([a, b], [c])
+                        break
+                    continue
+                pick = rng.sample(lst, sz - 1)
+                signs = [rng.choice((1, -1)) for _ in pick]
+                tot = pre[u] + sum(sg * x for sg, x in zip(signs, pick))
+                last = abs(tot)
+                if last in rem and last not in pick and last != 0:
+                    P = [x for sg, x in zip(signs, pick) if sg > 0]
+                    M = [x for sg, x in zip(signs, pick) if sg < 0]
+                    (M if tot > 0 else P).append(last)
+                    found = (P, M)
+                    break
+            if found is None:
+                ok = False
+                break
+            out[u] = found
+            rem -= set(found[0]) | set(found[1])
+        if ok:
+            return out
+    return None
 
 
 if __name__ == "__main__":
