@@ -221,6 +221,12 @@ def construct(n, seed=0, release=6, timeout=30.0):
         blocks = [b for i, b in enumerate(blocks) if i not in idx]
     else:
         released = []
+    # make sure some even (V) material is in the window (needed for S + V = O triples)
+    evb = [b for b in blocks if (b[0][0] % 2 == 0)]
+    rng.shuffle(evb)
+    for b in evb[:4]:
+        blocks.remove(b)
+        released.append(b)
     W = sorted(list(held) + single + [z for b in released for z in b[0] + b[1]])
     # units in repair: repair_units (zero-sum, given size) + extra blocks needed
     short = need_blocks - len(blocks)
