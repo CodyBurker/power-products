@@ -41,6 +41,16 @@ for ((lo=LO; lo<=HI; lo+=BLOCK)); do
     commit_push "certs: block $lo..$hi verification (failures:$bad)" || true
     continue
   fi
+  if ! "$PY" - "$lo" "$hi" <<'EOF'
+import sys
+from pathlib import Path
+sys.path.insert(0, "scripts")
+from cert_block import range_module
+range_module(int(sys.argv[1]), int(sys.argv[2]), Path("Certs"))
+EOF
+  then
+    echo "n=$lo..$hi: could not write range module" >> data/cert_range_failures.txt
+  fi
   if ! lake build "Certs.Range${lo}_${hi}" >> /tmp/verify_last.log 2>&1; then
     echo "n=$lo..$hi: range theorem FAILED" | tee -a data/cert_range_failures.txt
     tail -5 /tmp/verify_last.log

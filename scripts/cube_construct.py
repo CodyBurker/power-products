@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from itertools import combinations
@@ -47,7 +48,7 @@ def smooth_upto(X: int) -> list[int]:
 
 
 _pack_cache: dict[int, list[tuple[int, int, int, int]]] = {}
-_PACK_DB = Path(__file__).resolve().parent.parent / "data" / "packing_cache.sqlite"
+_PACK_DB = Path(os.environ.get("PACK_DB", Path(__file__).resolve().parent.parent / "data" / "packing_cache.sqlite"))
 
 
 def _pack_db_get(X: int):
@@ -109,7 +110,7 @@ def packing(X: int) -> list[tuple[int, int, int, int]]:
             m.Add(sum(vs) <= 1)
         m.Maximize(sum(x))
         sv = cp_model.CpSolver()
-        sv.parameters.max_time_in_seconds = 10
+        sv.parameters.max_time_in_seconds = float(os.environ.get("PACK_TIME", "10"))
         sv.parameters.num_workers = 4
         sv.Solve(m)
         res = [q for v, q in zip(x, paras) if sv.Value(v)]
