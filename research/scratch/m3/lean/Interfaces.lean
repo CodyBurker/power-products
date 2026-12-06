@@ -40,6 +40,11 @@ Node → spec (document section; library lemmas it is meant to reuse):
   `TargetSpec`.
 * M `m3_of_specs` (§2.7) — PROVEN below from the specs, like `power_products_of_polylog`.
 
+Fit check (2026-12-06): a temporary file concatenating LayoutM3.lean and this file accepts
+`example : M3I.LayoutM3eSpec := layout_m3e` and rejects the negative control with `layout_m3x`.
+Name note: `M3I.nsqBarI` = `nsqBar` of Ladder.lean; WindowsTargets.lean's `oddKeys : List ℕ`
+clashes with `PowerProducts.oddKeys` (TwinlessLag.lean) and must be renamed before a library move.
+
 Already PROVEN in the library and used as is: K (`TwinlessLag.lean`), C (`card_oddKeys_*`),
 P (`gp_aux`, `gap_pairing_bound`), L1/L3/G-R/F7 (`LayoutLow.lean`).
 -/
