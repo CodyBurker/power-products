@@ -41,22 +41,19 @@ _Updated 2026-12-06._
 - H1 negative (w0/twins): nothing provable below ≈ 2700–3500. Phase 1 (n ≈ 3198–3400) is the
   realistic provable target; phase 2 is dropped unless a new idea appears.
 
-## Handover state (keep current) — 2026-12-06, after w1_5214_closed
-PROVEN (lean/, build with lean/mk.sh: compiles LayoutW1, W1Interfaces, TwinW1 to scratch oleans,
-then checks W1Closed; 0 errors, 0 warnings, standard axioms only):
-- **`w1_5214_closed (ℓ) (hℓ : ℓ ≤ 95) (hP : LadPick 10010 (fun _ => ℓ)) : ∀ n ≥ 5214, Nonempty (Solution n)`**
-  (W1Closed.lean). n ≥ 6698 comes from `power_products_ge_6698` (PowerProducts.M4). 5214 ≤ n < 6698 uses
-  `w1_of_partsLU` with `layoutW_5214`, Stage 1's `M4W.twinCountQ` (pinned TwinW1.lean, m4/lean 876be0c),
-  `M4ZQ.lemmaZ_q_m3`, `numWU_q` (TBq ≤ 523 on A ≤ 12821 via `TBq_le`, `sidK_le`, `kTab`), and
-  `A_le_of_count` (n < 6698 ⇒ A ≤ 12821, via gcF 12822 = 1679).
-- **The only open hypothesis is `LadPick 10010 (fun _ => ℓ)` with ℓ ≤ 95** (H3's pool ladder gives |Lad| = 33).
-OPEN / NEXT:
-1. LadPick: H3 says LadPick from GSet alone is FALSE. It needs (Erun) (H3, in progress) and (Etop)
-   (layout agent: `W1L.top_seed_of_EFacts`, w0/layout aec7ba0). Plan: re-cut the seed and uppers out of
-   P = SQ.filter (p = 1). Bridge needed: every E-cell of (A, B] outside the Atop gap-2 pair and the ≤ 1
-   leftover gap-1 LP pair lies in cells(P). Then add (Erun)/(Etop) to LadPick (or derive them from EFacts).
-2. Fill for the 210 route (w0_proof.md §12, fill_runs.py).
-- PROVEN `lean/CellsP.lean` (standalone, `lake env lean`): `cell_in_P_of_GSet`: a cell c with A+1 < c,
-  c+1 ≤ B, c−1, c, c+1 ≠ Atop, not in a gap-1 LP pair, lies in cells(SQ.filter (p = 1)). This is the
-  re-cut bridge for H3's seed/uppers. Asked the layout agent (via coordinator) for p0 ≥ A+102 and
-  uppers avoiding Atop's neighbours and a given gap-1 LP pair (capacity 17 ≥ 5 + m for m = 9).
+## Handover state (keep current) — 2026-12-06, W1 CLOSED: n ≥ 5398
+**PROVEN: `PowerProducts.W1.power_products_ge_5398 : ∀ n, 5398 ≤ n → Nonempty (Solution n)`**
+(`lean/W1Final.lean`; build `lean/mk.sh W1Final.lean`; standard axioms only, no sorry/native_decide).
+- 5398 ≤ n < 6698: `w1_of_partsLUU` (lean/W1U.lean: W1 with `A ≤ A₁` threaded, room 457, `ERuns`
+  and `E ⊇ (A,hi]\{Atop}` passed to the ladder) with
+  - `W1L.layoutW_5398 : LayoutW 5398 10332 457` (pinned lean/LayoutW1.lean, w0/layout f31bc5e);
+  - `ladPickU_33 : LadPickU 10332 12821 (fun _ => 33)` (lean/LadW1.lean) from H3's `PL.pool_ladder_A9`
+    (pinned PoolLadder/FloatLadder, w0/absorber 53a0bab) and `ER.density_of_runs`/`run_nb`/`nb_classify`
+    (pinned ERun/RunTable); `ERuns` comes from `ER.run_in_window` + `ER.del_sparse` (SWBlock);
+  - Stage 1's `M4W.twinCountQ` (pinned TwinW1, m4/lean 876be0c) and `M4ZQ.lemmaZ_q_m3`;
+  - `numWU_q`, `A_le_of_count` (W1Closed.lean).
+- n ≥ 6698: `power_products_ge_6698` (PowerProducts.M4, on master).
+File list for integration (all in research/m4/structure/lean/, module order as in mk.sh):
+LayoutW1, W1Interfaces, TwinW1, RunTable, ERun, W1U, FloatLadder, PoolLadder, LadW1, W1Closed, W1Final
+(CellsP and TopSeed are not needed by W1Final).
+NEXT (optional): room 446 via a seed below Atop when Atop ≥ A + 90; Fill for the 210 route (n ≥ 3198).

@@ -9,7 +9,7 @@ F="${1:-W1Closed.lean}"
 mkdir -p "$OUT"
 export PATH="$HOME/.elan/bin:$PATH"
 cd /home/user/power-products
-for m in LayoutW1 W1Interfaces TwinW1 RunTable ERun W1U FloatLadder PoolLadder CellsP LadW1; do
+for m in LayoutW1 W1Interfaces TwinW1 RunTable ERun W1U FloatLadder PoolLadder CellsP LadW1 W1Closed; do
   [ -f "$HERE/$m.lean" ] || continue
   [ "$HERE/$m.lean" = "$HERE/$F" ] && continue
   if [ ! -f "$OUT/$m.olean" ] || [ "$HERE/$m.lean" -nt "$OUT/$m.olean" ]; then
