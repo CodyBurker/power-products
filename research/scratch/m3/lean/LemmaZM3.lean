@@ -93,13 +93,68 @@ def ZSpec : Prop :=
 
 /-! ## Lemma 11: small coefficient lists are complete -/
 
+theorem complete_ones (k : ℕ) : Complete (List.replicate k 1) := by
+  induction k with
+  | zero => trivial
+  | succ k ih => rw [List.replicate_succ]; exact ⟨by simp, ih⟩
+
+theorem length_le_sum_of_pos (l : List ℕ) (h : ∀ x ∈ l, 1 ≤ x) : l.length ≤ l.sum := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    simp only [List.mem_cons, forall_eq_or_imp] at h
+    simp only [List.length_cons, List.sum_cons]
+    have := ih h.2
+    omega
+
+/-- Transport of signs from a complete permutation. -/
+theorem signs_of_perm_complete {l C : List ℕ} (hp : l.Perm C) (hC : Complete C) (t : ℤ)
+    (ht : |t| ≤ (l.sum : ℤ)) (hpar : t ≡ (l.sum : ℤ) [ZMOD 2]) :
+    ∃ s : List Bool, s.length = l.length ∧ sgnSum s l = t :=
+  exists_signs_perm hp t (hC.exists_signs t (by rwa [← hp.sum_eq]) (by rwa [← hp.sum_eq]))
+
 /-- Signs for a coefficient list in `[1, 20]` with at most one entry above 10, at least 11 ones
 and at least 20 entries (Lemma 11: `C_b = [x*] ++ O_b ++ B₁`). -/
 theorem signs_small (l : List ℕ) (h1 : ∀ x ∈ l, 1 ≤ x ∧ x ≤ 20)
     (hbig : l.countP (fun x => 10 < x) ≤ 1) (hones : 11 ≤ l.count 1) (hlen : 20 ≤ l.length)
     (t : ℤ) (ht : |t| ≤ (l.sum : ℤ)) (hpar : t ≡ (l.sum : ℤ) [ZMOD 2]) :
     ∃ s : List Bool, s.length = l.length ∧ sgnSum s l = t := by
-  sorry
+  have hsub : (List.replicate 11 1).Sublist l := List.replicate_sublist_iff.2 hones
+  obtain ⟨rest, hrest⟩ := hsub.exists_perm_append
+  obtain ⟨big, small, hrs, hB, hS⟩ : ∃ big small : List ℕ, rest.Perm (big ++ small) ∧
+      (∀ x ∈ big, 10 < x) ∧ (∀ x ∈ small, x ≤ 10) :=
+    ⟨rest.filter (fun x => 10 < x), rest.filter (fun x => !decide (10 < x)),
+      (List.filter_append_perm _ rest).symm,
+      fun x hx => by simpa using (List.mem_filter.1 hx).2,
+      fun x hx => by simpa using (List.mem_filter.1 hx).2⟩
+  have hP : l.Perm (big ++ (small ++ List.replicate 11 1)) := by
+    refine hrest.trans ((hrs.append_left _).trans ?_)
+    exact List.perm_iff_count.2 (fun a => by simp only [List.count_append]; omega)
+  have hmem : ∀ x ∈ big ++ small, 1 ≤ x ∧ x ≤ 20 := fun x hx =>
+    h1 x (hP.symm.subset (by
+      rcases List.mem_append.1 hx with h | h <;> simp [h]))
+  have hbl : big.length ≤ 1 := by
+    have h2 := hP.countP_eq (fun x => 10 < x)
+    have h3 : big.countP (fun x => 10 < x) = big.length :=
+      List.countP_eq_length.2 (fun x hx => by simpa using hB x hx)
+    simp only [List.countP_append] at h2
+    omega
+  have hlr : l.length = big.length + small.length + 11 := by
+    rw [hP.length_eq]; simp only [List.length_append, List.length_replicate]; omega
+  have hCs : Complete (small ++ List.replicate 11 1) :=
+    complete_append_of_le (complete_ones 11) (by
+      intro x hx; have := hS x hx; simp only [List.sum_replicate, smul_eq_mul]; omega)
+  have hss : small.length ≤ small.sum :=
+    length_le_sum_of_pos small (fun x hx => (hmem x (List.mem_append_right _ hx)).1)
+  rcases big with _ | ⟨x, _ | ⟨y, tl⟩⟩
+  · exact signs_of_perm_complete hP hCs t ht hpar
+  · refine signs_of_perm_complete hP (complete_cons hCs ?_) t ht hpar
+    have := (hmem x (by simp)).2
+    show x ≤ (small ++ List.replicate 11 1).sum + 1
+    rw [List.sum_append, List.sum_replicate, smul_eq_mul]
+    simp only [List.length_cons, List.length_nil] at hlr
+    omega
+  · simp only [List.length_cons] at hbl; omega
 
 /-! ## The absorber of M3 -/
 
