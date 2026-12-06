@@ -6,13 +6,15 @@ Top priority: the pool-form ladder lemma (LadPick from a pool `P` of gap-1 pairs
 - `lean/FloatLadder.lean`: `FL.fl_stage` (one floating-ladder stage, completeness + sum growth `flg`).
 - `lean/RunTable.lean`: `FLD.two_runs` (two disjoint 3-runs of `good` numbers in every 127-window;
   kernel-checked table mod 2520).
-- `lean/PoolLadder.lean`: bookkeeping lemmas (`mkSq_good`, `chunk2` re-matching, `ends_zip`,
-  `complete_prepend`, `flatMap_mkSq`).
+- `lean/PoolLadder.lean`: **`PL.pool_ladder` PROVEN** (axioms propext, Classical.choice, Quot.sound):
+  pool `P` (pair starts, `a + 2 ≤ b`, even length, cells in [lo, hi]) + seed stretch `p0 + 2i ∈ P`
+  (i < 22, p0 > c) + uppers `U ⊆ P` in [c+2, c+H] (H + δ ≤ 169) + density `(X − δ, X]` for
+  Xlo ≤ X ≤ c + room `Xlo + |U|(δ+1) + Tcap ≤ c + δ + 3` + `hi ≤ flg δ Tcap |U| 167 + lo` +
+  `22 + 2|U| + 2 npad ≤ |P|`  ⇒  Lad, R1 cutting exactly `cells P`, all `SqN`, p = 1, R1 hulls
+  ordered, |Lad| = 11 + |U| + npad, `1 :: Q` complete (perm), `flg ≤ ΣQ + 1`.
 
 ## IN PROGRESS
-- `lean/PoolLadder.lean` main theorem `pool_ladder`: nest seed (22 starts p0+2i, 11 squares, sum 167
-  incl. the 1) + one `fl_stage` + padding `npad` re-matched pairs; R1 = consecutive re-matching of
-  the rest. See notes.md §6 for the design.
+- Numeric instantiation (δ = 127, c = A, |U| = 12) for A ≥ 10010.
 
 ## OPEN
 - Numeric instantiation for A in [10010, ...): `hi ≤ flg 127 Tcap |U| 167 + lo` with
@@ -22,4 +24,4 @@ Top priority: the pool-form ladder lemma (LadPick from a pool `P` of gap-1 pairs
   in the top run. The LadPick statement with only GSet is FALSE (notes.md §6).
 
 ## Next step
-Finish `pool_ladder` in `lean/PoolLadder.lean`, then the numeric instantiation lemma.
+Numeric instantiation lemma (flg bound for A ≥ 10010), then the density bridges.
