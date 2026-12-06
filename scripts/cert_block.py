@@ -45,7 +45,7 @@ def range_module(lo: int, hi: int, out_dir: Path) -> Path:
     imports = "\n".join(f"import Certs.N{n:05d}" for n in ns)
     cases = "\n".join(f"  · exact certified_n_{n}" for n in ns)
     text = (
-        f"{imports}\n\n"
+        f"import Mathlib.Tactic.IntervalCases\n{imports}\n\n"
         f"/-! The range `[{lo}, {hi}]`, from the compact certificates. -/\n\n"
         "namespace PowerProducts\n\n"
         f"theorem solution_of_range_{lo}_{hi} :\n"

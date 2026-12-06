@@ -7,3 +7,4 @@ n=1501..1600: kernel check FAILED
 n=1601..1700: kernel check FAILED
 n=1701..1791: kernel check FAILED
 n=1001..1100: range theorem FAILED
+n=1001..1010: Lean check FAILED (see /tmp/cert_block_build.log, /tmp/cert_block_audit.log)

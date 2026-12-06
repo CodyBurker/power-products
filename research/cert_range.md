@@ -138,3 +138,6 @@ _Appended as blocks are produced; each entry is committed with the block._
   10000) built in `PowerProductsCerts` and audited (standard axioms only).  Measured 1.80–2.26
   B/unit of n and ≈ 1.3 s + 0.89 s/1000 n of kernel user time; projection ≈ 92 MB and
   ≈ 15.6 CPU-hours for the full range.  `scripts/check_certs.sh` passes in ~4 s.
+- Highest contiguous **Lean-certified** n: **1000**
+- Highest contiguous Python-verified (not yet Lean-certified) n: **1010**
+- Blocks recorded: 1 (0 Lean-certified); construction failures: 0

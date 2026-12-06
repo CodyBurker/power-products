@@ -23,7 +23,17 @@ else
   lake build PowerProductsCerts
 fi
 
-mapfile -t LIB < <(find Certs -name '*.lean' 2>/dev/null | sort)
+if [ "$#" -gt 0 ]; then
+  LIB=()
+  for m in "$@"; do
+    f="Certs/${m#Certs.}.lean"
+    [ -f "$f" ] && LIB+=("$f")
+  done
+else
+  mapfile -t LIB < <(find Certs -name '*.lean' 2>/dev/null | sort)
+fi
+
+[ "${#LIB[@]}" -gt 0 ] || fail "no Lean files to check"
 
 echo "== placeholder scan"
 if grep -nE '\b(sorry|admit|native_decide)\b|^\s*axiom\b|implemented_by|@\[extern' "${LIB[@]}" \
