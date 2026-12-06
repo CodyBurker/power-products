@@ -341,9 +341,91 @@ example (k a : ℕ) : (colItem (k, [(0, a, true), (1, 2 * a + 4, false), (2, a +
 theorem triple_ok (k a : ℕ) : colOK (k, [(0, a, true), (1, 2 * a + 4, false), (2, a + 4, true)]) := by
   right; simp [eSum]; ring
 
+
+/-- Parity of the total defect size = parity of the total 2-weight `Σ dl + Σ dr` (it does not
+depend on the orientations). For a design with (Z) it is the parity of `Σ v₂(a)·b` over all
+pairs, i.e. condition (P): the product of all `a^b` is a perfect square. -/
+theorem even_sizes_iff : ∀ items : List Item2,
+    Even (items.map Item2.size).sum ↔ Even ((items.map Item2.dl).sum + (items.map Item2.dr).sum)
+  | [] => by simp
+  | i :: items => by
+      have ih := even_sizes_iff items
+      have hi : Even i.size ↔ Even (i.dl + i.dr) := by
+        unfold Item2.size
+        rw [Int.natAbs_even, ← Int.even_natCast (i.dl + i.dr), Nat.cast_add, Int.even_sub,
+          Int.even_add]
+      simp only [List.map_cons, List.sum_cons]
+      rw [Nat.even_add, hi, ih]
+      have : i.dl + (items.map Item2.dl).sum + (i.dr + (items.map Item2.dr).sum) =
+          (i.dl + i.dr) + ((items.map Item2.dl).sum + (items.map Item2.dr).sum) := by ring
+      rw [this]
+      exact Nat.even_add.symm
+
+/-- **Concrete binary absorber**: coins `1, 2` and `k` coins `4` (the L = 3 triples); every other
+group has defect size `≤ 4k + 4`; the total is even. -/
+theorem binary_absorber_124 (n k : ℕ) (cols : List Col) (hz : ∀ c ∈ cols, colOK c)
+    (hperm : isPermOfRange (flattenPairs ((cols.map colItem).flatMap Item2.lhs ++
+      (cols.map colItem).flatMap Item2.rhs)) (2 * n) = true)
+    (D : List ℕ) (hCD : ((cols.map colItem).map Item2.size).Perm (D ++ (List.replicate k 4 ++ [2, 1])))
+    (hD : ∀ d ∈ D, d ≤ 4 * k + 4) (hpar : Even (((cols.map colItem).map Item2.size).sum)) :
+    Nonempty (Solution n) := by
+  refine binary_absorber n cols hz hperm _ D hCD (complete_coins_124 k) ?_ ?_
+  · intro d hd; rw [sum_coins_124]; exact hD d hd
+  · rw [hCD.sum_eq, List.sum_append] at hpar
+    rwa [Nat.add_comm]
+
+/-- A `(1,3)`-square `{x, x+1, x+3, x+4}` placed on four consecutive positions of any column
+(outer pair on one side, inner pair on the other) is a coin 1. -/
+theorem sq13_coin1 (k i x : ℕ) :
+    colOK (k, [(i, x + 3, false), (i + 1, x + 4, true), (i + 2, x, true), (i + 3, x + 1, false)]) ∧
+    (colItem (k, [(i, x + 3, false), (i + 1, x + 4, true), (i + 2, x, true),
+      (i + 3, x + 1, false)])).size = 1 := by
+  refine ⟨Or.inr (by simp [eSum]; ring), ?_⟩
+  simp only [colItem, Item2.size, iSumCol, List.filter]
+  simp
+  have : ((i * (x + 3) + (i + 3) * (x + 1) : ℕ) : ℤ) - ((i + 1) * (x + 4) + (i + 2) * x : ℕ) = -1 := by
+    push_cast; ring
+  rw [show (i * (x + 3) + (i + 3) * (x + 1) : ℤ) - ((i + 1) * (x + 4) + (i + 2) * x) = -1 by
+    exact_mod_cast this]
+  rfl
+
+/-- A `(1,4)`-square `{x, x+1, x+4, x+5}` on four consecutive positions is a coin 2 (its other
+x-independent placements give 6, 7, 9, so it is also a parity switch). -/
+theorem sq14_coin2 (k i x : ℕ) :
+    colOK (k, [(i, x + 4, false), (i + 1, x + 5, true), (i + 2, x, true), (i + 3, x + 1, false)]) ∧
+    (colItem (k, [(i, x + 4, false), (i + 1, x + 5, true), (i + 2, x, true),
+      (i + 3, x + 1, false)])).size = 2 := by
+  refine ⟨Or.inr (by simp [eSum]; ring), ?_⟩
+  simp only [colItem, Item2.size, iSumCol, List.filter]
+  simp
+  have : ((i * (x + 4) + (i + 3) * (x + 1) : ℕ) : ℤ) - ((i + 1) * (x + 5) + (i + 2) * x : ℕ) = -2 := by
+    push_cast; ring
+  rw [show (i * (x + 4) + (i + 3) * (x + 1) : ℤ) - ((i + 1) * (x + 5) + (i + 2) * x) = -2 by
+    exact_mod_cast this]
+  rfl
+
+/-- The same `(1,4)`-square placed as a coin 7 (parity switch with `sq14_coin2`). -/
+theorem sq14_coin7 (k i x : ℕ) :
+    colOK (k, [(i, x + 1, false), (i + 1, x + 5, true), (i + 2, x, true), (i + 3, x + 4, false)]) ∧
+    (colItem (k, [(i, x + 1, false), (i + 1, x + 5, true), (i + 2, x, true),
+      (i + 3, x + 4, false)])).size = 7 := by
+  refine ⟨Or.inr (by simp [eSum]; ring), ?_⟩
+  simp only [colItem, Item2.size, iSumCol, List.filter]
+  simp
+  have : ((i * (x + 1) + (i + 3) * (x + 4) : ℕ) : ℤ) - ((i + 1) * (x + 5) + (i + 2) * x : ℕ) = 7 := by
+    push_cast; ring
+  rw [show (i * (x + 1) + (i + 3) * (x + 4) : ℤ) - ((i + 1) * (x + 5) + (i + 2) * x) = 7 by
+    exact_mod_cast this]
+  rfl
+
 #print axioms complete_reach
 #print axioms absorber
 #print axioms solution_of_items2
 #print axioms binary_absorber
+#print axioms binary_absorber_124
+#print axioms even_sizes_iff
+#print axioms sq13_coin1
+#print axioms sq14_coin2
+#print axioms sq14_coin7
 
 end PowerProducts.Absorber1D
