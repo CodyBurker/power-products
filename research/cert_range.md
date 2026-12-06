@@ -144,3 +144,17 @@ _Appended as blocks are produced; each entry is committed with the block._
 - Highest contiguous **Lean-certified** n: **1000**
 - Highest contiguous Python-verified (not yet Lean-certified) n: **1010**
 - Blocks recorded: 2 (1 Lean-certified); construction failures: 0
+
+## Verification policy (supervisor, binding)
+
+- The sweep runs with Lean checking ON (`scripts/cert_sweep.sh` defaults to it). Each block is
+  `lake build`-ed and passed through `scripts/check_certs.sh` (placeholder scan + axiom audit)
+  BEFORE it is recorded as certified. `--no-check` is only for throwaway generation.
+- `data/cert_status.csv` records every block: generated count, construction failures, whether the
+  kernel accepted it, the audit result, and timing.
+- `scripts/cert_status.py` reports the highest contiguous **Lean-certified** n separately from the
+  highest contiguous **Python-verified** n. Never conflate them in prose or commit messages.
+- Axiom audit runs per block, so verification is never deferred to the end; a failing block is
+  recorded as unverified and does not advance the Lean range.
+- Build artifacts, caches and temporary databases are git-ignored (`.lake/`, `*.olean`, `*.ilean`,
+  `*.c`, `*.o`, `__pycache__/`, `.venv/`, `*.db`, `*.sqlite*`).

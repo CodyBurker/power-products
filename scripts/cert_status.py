@@ -44,17 +44,21 @@ def main():
 
     rows = []
     if CSV.exists():
+        agg = {}
         with CSV.open(newline="") as f:
             for d in csv.DictReader(f):
                 try:
-                    rows.append({
-                        "lo": int(d["lo"]), "hi": int(d["hi"]),
-                        "generated": int(d.get("generated") or 0),
-                        "failed": int(d.get("failed") or 0),
-                        "lean": int(d.get("lean") or 0),
-                    })
+                    lo, hi = int(d["lo"]), int(d["hi"])
+                    rec = agg.setdefault((lo, hi), {"lo": lo, "hi": hi, "generated": 0, "failed": 10**9, "lean": 0})
+                    rec["generated"] = max(rec["generated"], int(d.get("generated") or 0))
+                    rec["failed"] = min(rec["failed"], int(d.get("failed") or 0))
+                    rec["lean"] = max(rec["lean"], int(d.get("lean") or 0))
                 except (KeyError, ValueError):
                     continue
+        for rec in agg.values():
+            if rec["failed"] == 10**9:
+                rec["failed"] = 0
+            rows.append(rec)
 
     lean_max = contiguous(rows, "lean")
     py_max = contiguous(rows, "generated")

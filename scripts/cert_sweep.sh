@@ -59,10 +59,12 @@ print(" ".join("Certs." + m.rsplit("/",1)[-1][:-5] for m in d["modules"]))' 2>/d
   fi
 
   echo "$(date -u +%Y-%m-%dT%H:%M:%SZ),$lo,$hi,$GENERATED,$FAILED,$LEAN,$AUDIT,$SECS" >> "$CSV"
-  "$PY" scripts/cert_status.py --md >> research/cert_range.md 2>/dev/null || true
+  "$PY" scripts/cert_status.py --md > data/cert_status_summary.md 2>/dev/null || true
+  M=$("$PY" scripts/cert_status.py | "$PY" -c 'import json,sys; print(json.load(sys.stdin)["lean_certified_contiguous"])' 2>/dev/null || echo "?")
+  printf '\n* Block %d..%d: %s. Highest contiguous Lean-certified n = %s (%s)\n' \
+    "$lo" "$hi" "$([ "$LEAN" -eq 1 ] && echo lean-certified || echo 'generated, not Lean-certified')" "$M" "$(date -u +%H:%MZ)" >> research/cert_range.md
 
   if [ "$LEAN" -eq 1 ]; then
-    M=$("$PY" scripts/cert_status.py | "$PY" -c 'import json,sys; print(json.load(sys.stdin)["lean_certified_contiguous"])' 2>/dev/null || echo "?")
     commit_push "certs: block $lo..$hi (Lean-certified, M=$M)"
   else
     commit_push "certs: block $lo..$hi (generated, not Lean-certified)"
