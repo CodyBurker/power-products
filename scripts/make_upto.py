@@ -18,7 +18,8 @@ def blocks():
     for p in CERTS.glob("Range*_*.lean"):
         m = re.fullmatch(r"Range(\d+)_(\d+)\.lean", p.name)
         if m:
-            out[int(m.group(1))] = (int(m.group(1)), int(m.group(2)))
+            lo, hi = int(m.group(1)), int(m.group(2))
+            out[lo] = max(out.get(lo, (lo, hi)), (lo, hi))
     return [out[k] for k in sorted(out)]
 
 
