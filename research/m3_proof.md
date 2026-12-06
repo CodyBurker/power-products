@@ -363,11 +363,11 @@ the gap-20 case cleanly". This document never uses 21: the ones condition is **(
 (ladder ones, flip, x\*), implied by (Tg). Since NEED > 12179 for every A ≥ 16000, nsq ≥ 43
 (Lemma 5, regime 1), so (O) holds with margin ≥ 9.
 
-*Old vs new.* With C1 = 21 (63 one-squares) the prototype would need ≈ 30 extra ladder squares and
-≈ 120 extra integers of room (|R₀| + 120): (T) margin −30 and (R) margin −120 at the threshold;
-CHECKED with `threshold_final.py` by setting O to 63: the threshold moves from A = 16122 to
-**A ≈ 17 500** (estimate: (T) margin grows ≈ 0.03 per unit of A). With C1 = 11 and the
-lag/ladder of this document, (O) never binds.
+*Old vs new.* With C1 = 21 the absorber needs 63 one-squares; the design has nsq ≈ 47 near the
+threshold, so ≈ 17 extra one-squares (each costs one AB gadget in (T) and 4 integers of room in
+(R)). CHECKED (`threshold_final.py`, ad-hoc): (T) would fail up to A = 16509 and (R) (exact room)
+up to A = 17823, i.e. **A₀ = 17824 (n₀ = 9350) with C1 = 21 versus A₀ = 16122 (n₀ = 8462) with
+C1 = 11**. With C1 = 11, (O) never binds.
 
 **Lemma 12 (targets and signs).** X has defect R = Σ_X (Pv + Qu), (P, Q) ∈ {(1,2), (2,1)}.
 t := basisCoord(−R). |t_b| ≤ T_b with the table (CHECKED `facts.py`, finite over the 45 non-AB
@@ -394,4 +394,114 @@ M1-specific.
 As in `power_products_of_polylog`, every numeric hypothesis of steps 2–4 is discharged from the
 conditions of §4.
 
-<!-- SECTION 3 FOLLOWS -->
+## 3. Layout facts
+
+### 3.1 What M3 needs from `layout`, and status
+
+The Lean `layout` (`PowerProducts/Layout.lean`) has hypothesis n ≥ 42000 (lowered from 10⁶ by
+the coordinator; it fails below n = 41821). The only step that needs it is `hlinN : 103A ≤
+100(2n − coreJ)`, derived from `gcount_linear` (104A − 81200 ≤ 800·gcount: 49 fixed tops, slope
+(8/35)(91/160)·8 = 1.04, worst-case error 81200/800 ≈ 101.5 gadgets). Everything else in `layout`
+needs only 1 ≤ G, 20 < A, A + 200 < 2n − coreJ, 2n ≤ 2A + 26. M3 does **not** use
+`103A ≤ 100(N − j)` at all; it needs:
+
+| fact | used by | status |
+|---|---|---|
+| F1 hi = N − j = 4t + 8G, \|E\| = 4G, #odd(E) even, permutation, per-tile counts | everything | PROVEN in `layout` (n ≥ 42000); the proof works whenever F6 holds |
+| F2 Atop ≤ A + 100, Del/Add facts | Lemmas 1–3, span | PROVEN (`layout`, `swap_facts`) |
+| F3 E1, E2 (Lemmas 1, 2) | Lemmas 3, 6, 9 | PAPER, from F2 and the cells of g′ |
+| F4 **room**: hi ≥ hi_lo(A) with hi_lo(A) − A − 100 ≥ D(NEED) | (R) | needs proof below n ≈ 2·10⁴ (§3.3–§3.4) |
+| F5 **upper**: hi ≤ hi_hi(A) | NEED in (T), (R) | 2A + 26 PROVEN; 1.0735A + 342 needs lemma L3 |
+| F6 A + 200 < 2n − j (precondition of `layout_gen`) | `layout` itself | follows from F4 (hi − A ≥ 576) |
+| F7 n ≥ n₀ ⇒ A ≥ A₀ | final assembly | n ≤ A + 16 PROVEN (`baseSet_card_le`); sharp n₀ needs one upper count (§3.5) |
+| F8 2n ≤ 2A + 26 | `layout_gen` | PROVEN (4G ≤ A) |
+| F9 gadget counts ≥ Φ(⌊A/v⌋) − 2 for v = 6, 10, 18, 32 | (T), (Tg), star | PROVEN (`gads_tile_count`) for every n where `layout` holds |
+
+The prototype REPORT's facts "hi − A ≥ 0.045A", "hi ≤ 1.06A", "A ≥ 1.899n" are CHECKED numerically
+only. **"A ≥ 1.899n" is not provable from bounds with additive errors** (measured minimum of A/n
+is 1.8994, so the error budget is ≈ 0.0004A ≈ 7 at A = 17000); it is replaced by F7 (one exact
+count at A₀ − 1). **The REPORT's "current Lean only: A ≥ 27834"** used 103A ≤ 100(N − j), which
+Lean only proves for A ≥ 82200 (n ≥ 41821 after the coordinator's change); it is not a valid
+figure.
+
+**Layout node L0** (for the map, §6): `layout_m3 (n) (hroom : A(n) + 200 < 2n − coreJ)`: the
+statement of `layout` without `103A ≤ …`, with the room as hypothesis (A(n) = selA(n mod 4, G)),
+proof = the present proof minus `hlinN`. F6 is then discharged by the room lemma of §3.4, which
+is proven for A ≥ A₀ (all n ≥ n₀). Consumers of L0: Lemmas 1–3 (E facts), Lemma 5 placement,
+Lemmas 6–7 (E′, parity), (T)/(Tg) via F9, the final assembly.
+
+### 3.2 The exact identity
+
+For A ≥ 20 (all core tops are ≤ 20): gcount(r, A) = gadgetCount(A) − t and
+**hi = 8·gadgetCount(A) − 4t**, t ∈ {2, 3, 4}; gadgetCount(A) = Σ_{tops v ≤ A} Φ(⌊A/v⌋).
+(CHECKED, `layout_exact.py check`, against the prototype layout on a sample of n from 5000 to
+60001; in Lean: `gadgetCount_ge` gives "≥" for any list of tops (PROVEN), "−t" needs a one-line
+sharpening of `gadgetCount_le_gcount` (which has −16); the existing −16 suffices, at a cost of
+104 in hi.)
+
+`gcount` and `gadgetCount` are `noncomputable` (`Finset.filter` with `tileOf (sv x)`), so the
+kernel cannot evaluate them directly. **Computable surrogates exist with PROVEN correctness:**
+* lower: Σ_{v ∈ L} `roughCountFast` (⌊A/v⌋) ≤ gadgetCount(A) for any duplicate-free list L of tops
+  certified by `L.all IsTop` (`gadgetCount_ge` + `roughCountFast_eq`; `IsTop` is decided by the
+  kernel as in `gcount_linear`). Tops ≤ 60000: **112** (49 fixed + 63 T0), CHECKED.
+* upper: new lemma **L3** (below), evaluated with `roughCountFast`.
+
+**Lemma L3 (upper bound, new).** For a duplicate-free list S of smooth vectors s with
+m_s := val (tileOf s).t4:
+  4·gcount(r, A) ≤ A − Σ_{s∈S} (Φ(⌊A/s⌋) − Φ(⌊A/m_s⌋)).
+*Proof.* [1, A] ⊇ baseSet ⊔ ⋃_s {x ≤ A : sv x = s, cellMax x > A}; the fibre has
+Φ(⌊A/s⌋) − Φ(⌊A/m_s⌋) elements (`card_fiber_sv`, `nonbase_iff_index`); |baseSet| = 4 gcount
+(`card_baseSet`). ∎ With 35Φ(⌊A/s⌋) ≥ 8A/s − 61 and 35Φ(⌊A/m⌋) ≤ 8A/m + 53 and the 50 smooth
+s ≤ 250 listed in `threshold_final.py` (S_L3: those with 1/s − 1/m_s > 14.25/16000):
+**hi ≤ 1.07346·A + 342** (exact rational slope 2 − (16/35)Σ(1/s − 1/m_s), CHECKED). Size: ≈ 80
+lines + one `decide` for the 50 values m_s.
+
+### 3.3 Analytic options (no grid) and the threshold each gives
+
+Closed forms of §4 with the respective hi_lo/hi_hi (CHECKED, `variants.py`, step-1 scan
+A ∈ [16000, 80000), then closed forms are monotone in the gap):
+
+| option | hi_lo | hi_hi | largest failing A | binding | n₀ |
+|---|---|---|---|---|---|
+| V1 existing Lean only | 1.04A − 804 (`gcount_linear`) | 2A + 26 | 52 075 | (R) | 27 318 |
+| V2 existing `gcount_linear` + L3 | 1.04A − 804 | 1.0735A + 342 | 39 575 | (R) | 20 790 |
+| V3 exact 49-tile slope (−16 core) + L3 | 1.04022A − 803 | 1.0735A + 342 | 39 369 | (R) | ≈ 20 700 |
+| V4 exact 49-tile slope (−t core) + L3 | 1.04022A − 699 | 1.0735A + 342 | 36 186 | (R) | 19 010 |
+| grid (§3.4) + V2 beyond | exact sums at grid points | L3 | **16 121** | **(T)** | **8 462** |
+
+(n₀ from the exact count of §3.5.) In V1–V4 (T) alone would hold from A = 17 700 (V1) or 16 818
+(V2–V4, closed form); room binds because the 49-tile linear bound loses ≈ 700–800 in hi (the
+error 8·49·61/35 ≈ 683 plus core terms) while the true room above the ladder is only ≈ 0.047A −
+600. The other agent's route (`research/scratch/m3/lean/LayoutLow.lean`: strengthened
+`gcount_linear` with 49 fixed + 100 T0 tops, coefficient ≈ 1.0477, interval certificates for
+A = 16920..700000) is a variant of the grid: it certifies the same F4 by intervals; it is the
+route referenced here for the formalisation (§6), and this document does not cost it again.
+
+### 3.4 The monotone grid check (recommended)
+
+For A ∈ [a, b]: gadgetCount is monotone (`gcount_mono`), so
+hi ≥ 8·Σ_{v∈L} Φ(⌊a/v⌋) − 120 (existing −16 lemma; −16 with the −t lemma), Atop ≤ b + 100, and
+NEED ≤ hi_hi(b) − ⌈a/6⌉ ≤ 1.0735b + 342 − ⌈b/6⌉ + (b − a)/6 — the script uses NEED_hi(b), and
+D_closed is monotone in NEED on regime 1 (CHECKED). Certificate: a list of intervals [a_i, b_i]
+covering [A₀, A_R] with
+
+  8·Σ_{v∈L} Φ(⌊a_i/v⌋) − 120 − b_i − 100 ≥ D_closed(NEED_hi(b_i)).   (grid-R)
+
+CHECKED (`grid.py R`, with L = the 112 tops ≤ 60000): **61 intervals** cover [16122, 39576] with
+the −16 lemma (41 intervals to 36187 with the −t lemma); with only the 49 fixed tops the grid
+fails at 16177 (T0 tops ≤ 17000 are needed). Grid ratio: interval length ≈ 190 at 16 000, ≈ 900 at
+39 000 (ratio 1.012 → 1.025). No ×4 for residues: the bound is uniform in r (t ≤ 4). Kernel cost:
+61 × 112 `roughCountFast` evaluations (one `List.getD` on the 210-table each) ≈ 7 000
+evaluations, plus `IsTop` for 112 tops once: cheap (seconds) with `decide +kernel`.
+Above 39 576 the analytic V2 bound holds (R). (T) needs no layout grid (it uses only Φ(A/v) and
+span); on [16122, 16817] it needs **4 intervals** with exact K_g (§4.2), above that the closed form.
+
+### 3.5 From A₀ to n₀
+
+A(n) ≥ A₀ ⇔ gcount(r, A₀ − 1) < G(n). With gcount(r, A₀ − 1) = gadgetCount(A₀ − 1) − t and the
+core sizes (c, t) = (4, 2), (13, 4), (6, 3), (11, 4) for r = 0..3: n₀ = 1 + max_r (c_r + 4(gc − t_r)).
+For A₀ = 16122: gadgetCount(16121) = 2116, **n₀ = 8462** (CHECKED `n_of_A.py`, also against the
+prototype layout for n ∈ [n₀ − 8, n₀ + 40]). In Lean: one evaluation of L3 at A₀ − 1 with S = all
+397 smooth s ≤ 16121 (exact), or the cheap fallback n ≤ A + 16 (PROVEN) giving n₀ = 16138.
+
+<!-- SECTION 4 FOLLOWS -->
