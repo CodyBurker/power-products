@@ -52,3 +52,11 @@ LEAN (`research/elegant_absorber/Absorber1D.lean`, standard axioms only: `#print
   Hence for E1's explicit families the absorber precondition (every other group ≤ 4K₃+4 ≈ N/4)
   holds except for 6-groups (fix: w ≈ 3x/2 or 2x) and the repair window; column 1 must be
   arranged like a long column (base 1 = free cell), not left as single entries.
+
+## 2026-12-06 — write-up
+
+PAPER: `absorber.md` covers M3's absorber anatomy (§1), the lemma with proofs (§2–3), the binary
+plug-in with coins, parity and the family bounds (§4), why 1-D forces the binary design plus the
+cost/benefit table against M3 (§5), and several directions applied to E3 (§6). SCORECARD.md is
+updated. I sent a report to main about the fit with E3's twin quad design.
+DEAD END (PAPER): a 1-D absorber inside 7-smooth M3-type designs (X keeps 3/5/7 defects).
