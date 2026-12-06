@@ -306,6 +306,10 @@ def nsqBar (x : ℕ) : ℕ := 42 + (x - 12179 + 475) / 476
 theorem Dbar_eq_nsqBar (x : ℕ) : Dbar x = 308 + 4 * nsqBar x := by
   unfold Dbar nsqBar; omega
 
+/-- The form used in `TwinGrid.lean`: `n̄sq = (Dbar − 308) / 4`. -/
+theorem nsqBar_eq_Dbar (x : ℕ) : nsqBar x = (Dbar x - 308) / 4 := by
+  rw [Dbar_eq_nsqBar]; omega
+
 theorem nsqBar_mono {x y : ℕ} (h : x ≤ y) : nsqBar x ≤ nsqBar y := by
   have := Dbar_mono h
   rw [Dbar_eq_nsqBar, Dbar_eq_nsqBar] at this
