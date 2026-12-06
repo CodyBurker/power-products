@@ -333,7 +333,63 @@ theorem pool_ladder (P U : List ℕ) (lo hi c δ Xlo Tcap H p0 npad : ℕ)
   rw [hlen, seedAcc_sum] at h
   exact h
 
+/-! ## Numeric part: growth of `flg` -/
+
+theorem flg_add (δ T : ℕ) : ∀ n m S, flg δ T (m + n) S = flg δ T m (flg δ T n S)
+  | 0, m, S => rfl
+  | n + 1, m, S => by
+    show flg δ T (m + n + 1) S = flg δ T m (flg δ T n (S + min (S + 2 - δ) T))
+    rw [← flg_add δ T n m]; rfl
+
+theorem flg_lin (δ T : ℕ) : ∀ k S, δ + T ≤ S + 2 → S + k * T ≤ flg δ T k S
+  | 0, S, _ => by simp [flg]
+  | k + 1, S, h => by
+    have ih := flg_lin δ T k (S + min (S + 2 - δ) T) (by omega)
+    show S + (k + 1) * T ≤ flg δ T k (S + min (S + 2 - δ) T)
+    rw [min_eq_right (show T ≤ S + 2 - δ by omega)] at ih ⊢
+    rw [Nat.add_mul]
+    omega
+
+theorem flg_dbl (δ T : ℕ) : ∀ m S, δ ≤ S + 2 → δ + min (2 ^ m * (S + 2 - δ)) T ≤ flg δ T m S + 2
+  | 0, S, h => by simp [flg]; omega
+  | m + 1, S, h => by
+    have ih := flg_dbl δ T m (S + min (S + 2 - δ) T) (by omega)
+    show δ + min (2 ^ (m + 1) * (S + 2 - δ)) T ≤ flg δ T m (S + min (S + 2 - δ) T) + 2
+    have key : min (2 ^ (m + 1) * (S + 2 - δ)) T ≤
+        min (2 ^ m * (S + min (S + 2 - δ) T + 2 - δ)) T := by
+      rcases le_total (S + 2 - δ) T with hg | hg
+      · have e : S + min (S + 2 - δ) T + 2 - δ = 2 * (S + 2 - δ) := by
+          rw [min_eq_left hg]; omega
+        rw [e, pow_succ]; apply le_of_eq; congr 1; ring
+      · have e : T ≤ S + min (S + 2 - δ) T + 2 - δ := by rw [min_eq_right hg]; omega
+        have : T ≤ 2 ^ m * (S + min (S + 2 - δ) T + 2 - δ) :=
+          le_trans e (Nat.le_mul_of_pos_left _ (by positivity))
+        rw [min_eq_right this]; exact min_le_right _ _
+    omega
+
+/-- With the 167-seed and `δ = 127`: `m` doubling rungs then 5 capped rungs. -/
+theorem flg_big (T m : ℕ) (hT : T ≤ 42 * 2 ^ m) : 125 + 6 * T ≤ flg 127 T (5 + m) 167 := by
+  rw [flg_add]
+  have h1 := flg_dbl 127 T m 167 (by norm_num)
+  have hT' : T ≤ 2 ^ m * (167 + 2 - 127) := by rw [Nat.mul_comm]; exact hT
+  rw [min_eq_right hT'] at h1
+  have h2 := flg_lin 127 T 5 (flg 127 T m 167) (by omega)
+  omega
+
+/-- **Numbers for `δ = 127`, `c = A`, `Xlo = ⌊(A+1)/2⌋ + 254`, `|U| = 5 + m`** (the 412 route,
+`hi ≤ 2A + 26`, cells `≥ ⌈A/6⌉`). -/
+theorem ladder_numbers (A m hi : ℕ) (hm : A ≤ 84 * 2 ^ m) (hR : 768 * m + 4600 ≤ A)
+    (hhi : hi ≤ 2 * A + 26) :
+    2 ≤ A + 130 - ((A + 1) / 2 + 254) - (5 + m) * 128 ∧
+    (A + 1) / 2 + 254 + (5 + m) * (127 + 1) + (A + 130 - ((A + 1) / 2 + 254) - (5 + m) * 128)
+      ≤ A + 127 + 3 ∧
+    hi ≤ flg 127 (A + 130 - ((A + 1) / 2 + 254) - (5 + m) * 128) (5 + m) 167 + (A + 5) / 6 ∧
+    311 ≤ flg 127 (A + 130 - ((A + 1) / 2 + 254) - (5 + m) * 128) (5 + m) 167 := by
+  have h := flg_big (A + 130 - ((A + 1) / 2 + 254) - (5 + m) * 128) m (by omega)
+  refine ⟨by omega, by omega, by omega, by omega⟩
+
 end PL
 end PowerProducts
 
 #print axioms PowerProducts.PL.pool_ladder
+#print axioms PowerProducts.PL.ladder_numbers
