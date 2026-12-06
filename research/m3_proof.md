@@ -727,15 +727,15 @@ layout_low (PROVEN) ── L0+R1 `layout_m3x` + E `expList_facts`, `sorted_gaps`
 | G-R | `room_all : RoomOK A (8 gcount + 4t)` for A ≥ 16122 | **PROVEN** (44 intervals + `gcount_linear`) | `gadgetCount_eq_gcF` | — |
 | F7 (R6) | exact n₀: `A_ge_of_count` (n ≥ 8462 ⇒ A ≥ 16122) | **PROVEN** | `gcF_16121` | — |
 | E | `expList_facts`, `sorted_gaps` (Lemmas 1, 2, 3, 3′, R2) = `EFacts` | PROVEN in scratch (LayoutM3.lean) | `mem_classRun_one` (R11(c): membership of rough x ∈ (A/6, A] in `(smoothList A).flatMap (classRun A)`, in `ExpPartition.lean`), `rho_gap` | L0+R1 |
-| N | `LadderSpec` (Lemmas 4, 5, (c′), R7: D ≤ D̄, nsq ≤ n̄sq for **all** NEED, monotone) | PROVEN in scratch (`Ladder.lean`: `ladder_exists_mono`); Quad adapter to `LadderSpec` ≈ 30 lines | `Complete`, `Dbar_mono` | — |
+| N | `LadderSpec` (Lemmas 4, 5, (c′), R7: D ≤ D̄, nsq ≤ n̄sq for **all** NEED, monotone) | **PROVEN** (`PowerProducts/Ladder.lean`: `ladder_exists`, `ladder_exists_mono`; `ladderSpec` in `M3Specs.lean`); `LadderSpec` restricted to NEED > 12179 (2026-12-06, see status note below) | `Complete`, `Dbar_mono` | — |
 | W | `WindowSpec` (Lemma 7: 10 odd + 35 double windows = 45 entries, worst case 108, joining) | windows PROVEN in scratch (`WindowsTargets.lean`: `patch_core`, `cfg_all`); joining step to `WindowSpec` open | `pairs_same_diff_isSq` | — |
 | T | `TargetSpec` (≤ 45 non-AB types, table (310, 221, 105, 93)) | in progress (`WindowsTargets.lean`, `target_bound`) | `basisCoord`, `tyAll` | — |
 | P | `gp_aux` (clauses 1–6), `gap_pairing_bound` (R3: hulls ordered within each gap) | **PROVEN** (`PowerProducts/GapPairing.lean`) | — | — |
 | K | `LagWindow`, `lagWindow_D` (anchored at g+1, E_g = e_g + 210 − d_g, R10), `twinless_D_lag_int`; rank lemma / exact bound `twinless_D_exact` (R5) | **PROVEN** (`PowerProducts/TwinlessLag.lean`) | `hull_packing` | — |
 | C | `card_oddKeys_flatten_le`, `length_eq_card_oddKeys` | **PROVEN** (TwinlessLag.lean) | — | — |
 | X | `XSpec` (`exp_partition_m3`) | open, ≈ 400 lines | `sorted_gaps`, `gp_aux`, `inR_iff`, `inD_iff`, `card_oddKeys_flatten_le` | E (as `EFacts`), N, W, P |
-| G-T | `TwinLowSpec`: (T) on [16122, 16817], exact K_g, 4 intervals | open, ≈ 60 lines + `decide` | `twinless_D_exact`, `roughCount_bound` | K |
-| F | `TwinHighSpec`: (T) for A ≥ 16818, closed form, one regime (R7, R8) | open, ≈ 120 lines | `twinless_D_lag_int`, `Nat.sqrt` | K |
+| G-T | `TwinLowSpec`: (T) on [16122, 16817], exact K_g, 4 intervals | **PROVEN** (`PowerProducts/TwinGrid.lean`: `twinLowSpec`, 4 intervals, margins 0, 0, 0, 7) | `twinless_D_exact`, `roughCount_bound` | K |
+| F | `TwinHighSpec`: (T) for A ≥ 16818, closed form, one regime (R7, R8) | **PROVEN** (`PowerProducts/TwinGrid.lean`: `twinHighSpec`, linearisation at fixed u_g instead of κ/Γ; `twinSpec`) | `twinless_D_lag_int`, `Nat.sqrt` | K |
 | F′ | `NumSpec` ((Tg), (F), star) | PROVEN in `Interfaces.lean` (`numSpec`) | `roughCount_bound` | — |
 | Z | `ZSpec` (`lemmaZ_m3`) | open, ≈ 400 lines | `exists_key_pairs`, `lz_extract`, `cancel_pairs`, `plus_gadgets`, `absorb`, `parity_fix`, `Complete.exists_signs`, `exists_signs_perm`, `complete_append_of_le`, `complete_cons`, `length_eq_card_oddKeys` | T |
 | M | `m3_of_specs : LayoutM3eSpec → XSpec → TwinSpec → ZSpec → ∀ n ≥ 8462, Nonempty (Solution n)` | **PROVEN** in `Interfaces.lean` (standard axioms) | `gads_tile_count`, `solution_of_QGs`, `typ_mem_of` | all |
@@ -750,6 +750,14 @@ W → `WindowSpec`, T → `TargetSpec`) are independent of each other: each is s
 specs, not against the other proofs. Z needs `TargetSpec` only as a lemma (state it, prove later).
 X needs `LadderSpec` and `WindowSpec` only as hypotheses (it may take them as arguments).
 **Final step:** instantiate `m3_of_specs` and move the scratch files into the library.
+
+**Status 2026-12-06 (N and (T) in the library).** `LadderSpec` now reads
+`∀ NEED, 12179 < NEED → …`: at NEED = 12179 the design cannot give Σ Q ≥ NEED with
+D ≤ D̄(12179) = 476 (42 squares, Σ Q ≤ 12178; Lemma 10 only needs Σ Q + 1 ≥ NEED), and X uses
+NEED ≈ 0.88 A ≥ 14000, so nothing is lost. (T) for A ≥ 16818 is proved without square roots: the
+lag bound plus (k − u_g)² ≥ 0 at fixed u = (165, 163, 161, 159, 157, 152, 82, 64, 36, 20) makes (T)
+linear in A (slope 0.0365, holds from A ≥ 16864; `linarith` from 16900, one exact interval on
+[16818, 16899]). `m3_of_xz` (`PowerProducts/M3Specs.lean`): only X and Z remain.
 
 ### 6.3 Lean interfaces (R11)
 

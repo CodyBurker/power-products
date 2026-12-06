@@ -7,6 +7,9 @@ import PowerProducts.M3Interfaces
 /-!
 # Node N: the designed ladder (`research/m3_proof.md` §2.2, Lemmas 4–5; audit R7, R11)
 
+Library module (moved from `research/scratch/m3/lean/Ladder.lean` on 2026-12-06). Check script:
+`research/scratch/m3/lean/lt/ladder_check.py`.
+
 A *ladder* `L : Lad` placed in a block `[b, b + D)` of consecutive integers consists of
 * the rung-0 block `(L.r0, 1, 2)` (cells `r0 … r0+3`), e1 coefficient `1`;
 * the ladder squares `(x, 1, Q)` for `(x, Q) ∈ L.sq` (cells `x, x+1, x+Q, x+Q+1`), e1 coefficient
@@ -20,11 +23,15 @@ A *ladder* `L : Lad` placed in a block `[b, b + D)` of consecutive integers cons
 Main results:
 * `coreLad_at` — the core (J = 4): `D = 364`, `S = 419`, `nsq = 14`.
 * `nest_step` (Lemma 4) — wrapping by a rung `(c + 2j, j)` with `c + 2j ≤ S + 1`.
-* `ladder_exists` (Lemma 5 with (c) and R7) — for EVERY `NEED` and every base `b` there is a ladder
-  with `NEED ≤ S`, `D ≤ Dbar NEED` (the regime-1 closed form of `PowerProducts/LayoutLow.lean`,
-  which is an upper bound in all regimes), and `nsq ≥ 43` (`480 ≤ D`) when `12179 < NEED`.
+* `ladder_exists` (Lemma 5 with (c) and R7) — for every `NEED ≠ 12179` and every base `b` there is
+  a ladder with `NEED + 1 ≤ S` (so `ΣQ ≥ NEED`), `D ≤ Dbar NEED` (the regime-1 closed form of
+  `PowerProducts/LayoutLow.lean`, which is an upper bound in all regimes), and `nsq ≥ 43`
+  (`480 ≤ D`) when `12179 < NEED`; `ladder_exists_weak` gives `NEED ≤ S` for every `NEED`.
 * `ladder_exists_mono` (R7) — the same with `D ≤ Dbar NEED'`, `nsq ≤ nsqBar NEED'` for any
   `NEED ≤ NEED'`.
+* `ladderSpec_gt : M3I.LadderSpec` — the Quad form (`PowerProducts/M3Interfaces.lean`), stated for
+  `NEED > 12179` (see the correction note there); re-exported as `ladderSpec` in
+  `PowerProducts/M3Specs.lean`.
 
 The rungs are chosen as in the document (max rung while it does not reach NEED, then the least
 rung that does). The proof of `D ≤ Dbar NEED` uses the invariant
@@ -408,15 +415,14 @@ theorem ladderSpec_ne (NEED : ℕ) (hN : NEED ≠ 12179) :
   obtain ⟨L, hL⟩ := hst (B + 1)
   exact ⟨_, _, _, _, ladderAt_of_LadAt hL hS hD h480⟩
 
-/-- `M3I.LadderSpec` restricted to `NEED > 12179` (all NEED the consumers use). -/
-theorem ladderSpec_gt : ∀ NEED, 12179 < NEED → ∃ D, D % 4 = 0 ∧ D ≤ Dbar NEED ∧
-    ∀ B, ∃ (blk0 : Quad) (Lad Fill : List Quad) (P0 : ℕ), M3I.LadderAt NEED D B blk0 Lad Fill P0 :=
+/-- **`M3I.LadderSpec`** (stated for `NEED > 12179`, all NEED the consumers use). -/
+theorem ladderSpec_gt : M3I.LadderSpec :=
   fun NEED h => ladderSpec_ne NEED (by omega)
 
-/- Mismatch with `M3I.LadderSpec`: at `NEED = 12179` this design cannot meet `ΣQ ≥ NEED` with
-`D ≤ Dbar 12179 = 476` (42 squares, `ΣQ ≤ 12178`). We do not claim the negation of the spec (some
-other design might); the spec should read `∀ NEED, 12179 < NEED → …` (what the consumers use) or
-`NEED ≤ ΣQ + 1` (what the document's Lemma 10 needs). -/
+/- Why `M3I.LadderSpec` excludes `NEED = 12179`: this design cannot meet `ΣQ ≥ NEED` with
+`D ≤ Dbar 12179 = 476` (42 squares, `ΣQ ≤ 12178`). We do not claim the negation of the old
+all-`NEED` statement (some other design might meet it); the document's Lemma 10 only needs
+`NEED ≤ ΣQ + 1`, and the consumer X uses `NEED ≈ 0.88 A ≥ 14000`. -/
 example : Dbar 12179 = 476 := by decide
 
 #print axioms coreLad_at

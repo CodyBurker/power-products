@@ -1032,3 +1032,35 @@ basis targets) and the counting lemmas, which are checked by scripts.
   from the 46 non-AB fixed tiles (`tile_type_facts`, `tgt_table`, `target_bound_ty`).
 - Build time of the four modules (`lake build`, 4 cores): M3Interfaces ≈ 9 s, LayoutM3 ≈ 11 s,
   WindowsTargets ≈ 21 s, M3Specs ≈ 5 s (≈ 46 s total, ≈ 33 s wall).
+
+## 2026-12-06 — Ladder (node N) and TwinGrid (G-T, F-(T)) moved into the library; LadderSpec corrected
+
+- **Moved** (`git mv`): `research/scratch/m3/lean/Ladder.lean` → `PowerProducts/Ladder.lean`,
+  `research/scratch/m3/lean/TwinGrid.lean` → `PowerProducts/TwinGrid.lean`. Header comments
+  updated; no name clashes with the library (grep over every def/theorem/abbrev/structure name).
+  `PowerProducts/M3Specs.lean` imports both and adds `ladderSpec : M3I.LadderSpec`
+  (`:= ladderSpec_gt`) and `m3_of_xz : M3I.XSpec → M3I.ZSpec → ∀ n ≥ 8462, Nonempty (Solution n)`
+  (`m3_of_specs layoutM3eSpec · twinSpec ·`). `twinLowSpec`, `twinHighSpec`, `twinSpec` stay in
+  TwinGrid.lean (not restated). All standard axioms; `scripts/check.sh` passes.
+- **Ladder:** `ladder_exists` (Lemma 5): instead of the document's regime table, the invariant
+  `c ≡ 0 (mod 4), 476 ≤ c, 12179 + 119 (c − 476) ≤ S` of the states after the first max rung
+  (equality at (476, 12179); max rungs preserve it since 476 j ≤ j (c + 2j)) gives
+  `D ≤ Dbar NEED` with the regime-1 closed form in all regimes. `ladder_exists_mono` is R7
+  (D ≤ Dbar NEED', nsq ≤ nsqBar NEED' for NEED ≤ NEED').
+- **Interface correction (approved by the supervisor):** `M3I.LadderSpec` was false for this
+  design at the single value NEED = 12179: the spec asked Σ Q ≥ NEED with D ≤ Dbar 12179 = 476,
+  i.e. 42 squares, whose Q's sum to at most 12178 (the document's Lemma 10 needs only
+  Σ Q + 1 ≥ NEED, which the rung-0 1 supplies). It now reads `∀ NEED, 12179 < NEED → …` (body
+  unchanged). Harmless: the only consumer X uses NEED ≈ 0.88 A ≥ 14000; `m3_of_specs` does not use
+  LadderSpec directly. (Scratch `ExpPartitionM3.lean` uses `LadderSpec` as a hypothesis and must
+  supply `12179 < NEED` when it applies it.)
+- **TwinGrid:** `twinLowSpec` on the 4 intervals [16122,16183], [16184,16279], [16280,16493],
+  [16494,16817] (exact greedy K_g), margins 0, 0, 0, 7 (threshold A₀ = 16122 exact).
+  `twinHighSpec` without square roots: from the lag bound `105 k² − β_g k ≤ d_g s` and
+  (k − u_g)² ≥ 0 at fixed u = (165, 163, 161, 159, 157, 152, 82, 64, 36, 20),
+  `k (210 u_g − β_g) ≤ d_g s + 105 u_g²`, so (T) becomes linear in A (slope 0.0365), holds from
+  A ≥ 16864, proved by `linarith` from 16900 and one exact interval on [16818, 16899] (margin 25).
+  This replaces the document's κ/Γ closed form.
+- **Consequence:** the M3 theorem (∀ n ≥ 8462) now reduces to `M3I.XSpec` and `M3I.ZSpec` only.
+- Build time (`lake build`, single module): Ladder ≈ 6.5 s, TwinGrid ≈ 9.4 s, M3Specs ≈ 5.1 s
+  (was ≈ 5 s), M3Interfaces ≈ 5.6 s (unchanged).

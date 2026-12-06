@@ -5,6 +5,8 @@ import PowerProducts.M3Interfaces
 /-!
 # Nodes G-T and F-(T): condition (T) for every `A ≥ 16122` (`M3I.TwinLowSpec`, `M3I.TwinHighSpec`)
 
+Library module (moved from `research/scratch/m3/lean/TwinGrid.lean` on 2026-12-06).
+
 `research/m3_proof.md` §4.1 (T): `Σ_{g=1}^{10} k_g + 19 + n̄sq(hi − ⌈A/6⌉) + 3 ≤ Σ_{v=6,10,18} (Φ(⌊A/v⌋) − 2)`
 for all hull counts `k_g` (`M3I.HullFit g ⌈A/6⌉ Atop k_g`), stated as `M3I.TwinIneq A hi Atop`
 (`PowerProducts/M3Interfaces.lean`), under `100000 hi ≤ 107346 A + 34200000` (F5, L3) and
@@ -24,7 +26,8 @@ for all hull counts `k_g` (`M3I.HullFit g ⌈A/6⌉ Atop k_g`), stated as `M3I.T
 * `twinHighSpec : M3I.TwinHighSpec` — one exact interval `[16818, 16899]`, then the linear closed form
   for `A ≥ 16900` (`linarith`). No regimes: `nsqBarI` is the regime-1 bound, valid for all NEED.
 * `twinSpec : M3I.TwinSpec` — (T) for every `A ≥ 16122` (`M3I.twinSpec_of`).
-Scripts: `lt/twin_grid_l3.py` (intervals), `lt/twin_lean_data.py` (K, N, u), `lt/closed_T.py` (u, A1).
+Scripts (in `research/scratch/m3/lean/lt/`): `twin_grid_l3.py` (intervals), `twin_lean_data.py`
+(K, N, u), `closed_T.py` (u, A1).
 -/
 
 namespace PowerProducts

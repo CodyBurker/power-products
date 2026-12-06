@@ -1,18 +1,24 @@
 import PowerProducts.M3Interfaces
 import PowerProducts.LayoutM3
 import PowerProducts.WindowsTargets
+import PowerProducts.Ladder
+import PowerProducts.TwinGrid
 
 /-!
 # M3: the interface specs proved so far
 
-The nodes L0+E, W and T of `research/m3_proof.md` §6.2, stated against the definitions of
-`PowerProducts/M3Interfaces.lean` (namespace `PowerProducts.M3I`):
+The nodes L0+E, W, T, N, G-T and F-(T) of `research/m3_proof.md` §6.2, stated against the
+definitions of `PowerProducts/M3Interfaces.lean` (namespace `PowerProducts.M3I`):
 * `layoutM3eSpec : M3I.LayoutM3eSpec` — from `layout_m3e` (`PowerProducts/LayoutM3.lean`);
 * `windowSpec : M3I.WindowSpec` — from `patch_lemma` (`PowerProducts/WindowsTargets.lean`);
-* `targetSpec : M3I.TargetSpec` — from `target_bound_ty` and `tile_type_facts` (same file).
+* `targetSpec : M3I.TargetSpec` — from `target_bound_ty` and `tile_type_facts` (same file);
+* `ladderSpec : M3I.LadderSpec` — from `ladderSpec_gt` (`PowerProducts/Ladder.lean`);
+* `twinLowSpec : M3I.TwinLowSpec`, `twinHighSpec : M3I.TwinHighSpec`, `twinSpec : M3I.TwinSpec` —
+  proved in `PowerProducts/TwinGrid.lean` (imported here, not restated).
 
 With `M3I.m3_of_specs` the M3 theorem (`∀ n ≥ 8462, Nonempty (Solution n)`) reduces to
-`M3I.XSpec`, `M3I.TwinSpec` and `M3I.ZSpec`.
+`M3I.XSpec` (which consumes `ladderSpec` and `windowSpec`) and `M3I.ZSpec`; see
+`m3_of_xz` below.
 -/
 
 namespace PowerProducts
@@ -105,6 +111,15 @@ theorem targetSpec : M3I.TargetSpec := by
     rw [e]
     exact ⟨key 0, key 1, key 2, key 3⟩
 
+/-- **Node N: `M3I.LadderSpec` holds** (for `NEED > 12179`, as the spec states). -/
+theorem ladderSpec : M3I.LadderSpec := ladderSpec_gt
+
+/-- **M3 from the two remaining nodes X and Z.** -/
+theorem m3_of_xz (hX : M3I.XSpec) (hZ : M3I.ZSpec) : ∀ n, 8462 ≤ n → Nonempty (Solution n) :=
+  M3I.m3_of_specs layoutM3eSpec hX twinSpec hZ
+
+#print axioms ladderSpec
+#print axioms twinSpec
 #print axioms layoutM3eSpec
 #print axioms windowSpec
 #print axioms targetSpec

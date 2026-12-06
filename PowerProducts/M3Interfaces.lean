@@ -19,8 +19,8 @@ Node → spec (document section; library lemmas it is meant to reuse):
   `layout_low`, `layout_m3`, `swap_facts`, `mem_gadget_top`, `mem_classRun_one`, `rho_gap`.
   The library-only part (`layout_low`) is checked against `LowFacts`/`LayoutBody` below
   (`layout_low_fits`).
-* N `LadderSpec` (§2.2, Lemmas 4–5, R7) — Quad form of `ladder_exists_mono`
-  (`research/scratch/m3/lean/Ladder.lean`); reuses `Complete`, `complete_cons`.
+* N `LadderSpec` (§2.2, Lemmas 4–5, R7) — Quad form of `ladder_exists`, for `NEED > 12179`
+  (`PowerProducts/Ladder.lean`; `ladderSpec` in `PowerProducts/M3Specs.lean`, PROVEN).
 * W `WindowSpec` (§2.4, Lemma 7, R9) — the patch with the leftovers joined in; from
   `patch_lemma` (`PowerProducts/WindowsTargets.lean`); `windowSpec` in `PowerProducts/M3Specs.lean`,
   PROVEN.
@@ -32,9 +32,10 @@ Node → spec (document section; library lemmas it is meant to reuse):
   a gap lies below all squares of that gap), `LadderSpec`, `WindowSpec`,
   `card_oddKeys_flatten_le` (TwinlessLag.lean), `inR_iff`, `inD_iff`.
 * G-T `TwinLowSpec` (§2.5, §4.2, R5) — (T) on [16122, 16817] with the exact bound
-  `twinless_D_exact` (4 `decide` intervals).
+  `twinless_D_exact` (4 `decide` intervals); `twinLowSpec` in `PowerProducts/TwinGrid.lean`, PROVEN.
 * F `TwinHighSpec` (§4.1, §4.3, R8) — (T) for A ≥ 16818 in closed form, from
-  `twinless_D_lag_int`, `roughCount_bound`, `Nat.sqrt`; one regime suffices (R7).
+  `twinless_D_lag`, `roughCount_bound`; one regime suffices (R7); `twinHighSpec` in
+  `PowerProducts/TwinGrid.lean`, PROVEN (linearisation at fixed `u_g`, no square roots).
 * F `NumSpec` (§4.1 (Tg), (F), star) — PROVEN below (`numSpec`).
 * Z `ZSpec` (§2.6, `lemmaZ_m3`) — balance; reuses `exists_key_pairs`, `lz_extract`,
   `cancel_pairs`, `plus_gadgets`, `absorb`, `parity_fix`, `Complete.exists_signs`,
@@ -42,9 +43,10 @@ Node → spec (document section; library lemmas it is meant to reuse):
   `TargetSpec`.
 * M `m3_of_specs` (§2.7) — PROVEN below from the specs, like `power_products_of_polylog`.
 
-Fit check: `PowerProducts/M3Specs.lean` proves `LayoutM3eSpec`, `WindowSpec` and `TargetSpec`
-against these very definitions (`layoutM3eSpec`, `windowSpec`, `targetSpec`).
-Name note: `M3I.nsqBarI` = `nsqBar` of `research/scratch/m3/lean/Ladder.lean`.
+Fit check: `PowerProducts/M3Specs.lean` proves `LayoutM3eSpec`, `WindowSpec`, `TargetSpec`,
+`LadderSpec` and `TwinSpec` against these very definitions (`layoutM3eSpec`, `windowSpec`,
+`targetSpec`, `ladderSpec`, `twinSpec`).
+Name note: `M3I.nsqBarI` = `nsqBar` of `PowerProducts/Ladder.lean`.
 
 Already PROVEN in the library and used as is: K (`TwinlessLag.lean`), C (`card_oddKeys_*`),
 P (`gp_aux`, `gap_pairing_bound`), L1/L3/G-R/F7 (`LayoutLow.lean`).
@@ -68,7 +70,7 @@ def SqN (q : Quad) : Prop := IsSq q ∧ q.1 < q.2.1 ∧ q.2.1 < q.2.2.1
 theorem SqN.normSq {q : Quad} (h : SqN q) : NormSq q := ⟨h.1, h.2.1.le, (h.2.1.trans h.2.2).le⟩
 
 /-- `n̄sq(NEED) = 42 + ⌈(NEED − 12179)/476⌉`, the ladder square bound (rung 0 included), valid for
-every NEED (Lemma 5(c), audit R7). Same body as `nsqBar` of `research/scratch/m3/lean/Ladder.lean`
+every NEED (Lemma 5(c), audit R7). Same body as `nsqBar` of `PowerProducts/Ladder.lean`
 (renamed here to avoid a clash when that file enters the library). -/
 def nsqBarI (x : ℕ) : ℕ := 42 + (x - 12179 + 475) / 476
 
@@ -182,12 +184,19 @@ def LadderAt (NEED D B : ℕ) (blk0 : Quad) (Lad Fill : List Quad) (P0 : ℕ) : 
     Fill.length = 50 ∧ Lad.length + 1 ≤ nsqBarI NEED ∧ (12179 < NEED → 42 ≤ Lad.length) ∧
     NEED ≤ (Lad.map sqQ).sum ∧ ∃ C : List ℕ, C.Perm (1 :: Lad.map sqQ) ∧ Complete C
 
-/-- **N (Lemmas 4, 5 with R7).** For every `NEED` there is a length `D ≡ 0 (mod 4)` with
+/-- **N (Lemmas 4, 5 with R7).** For every `NEED > 12179` there is a length `D ≡ 0 (mod 4)` with
 `D ≤ D̄(NEED)` (the bound `room_all` certifies, `RoomOK`) such that the designed region fits on
-`(B, B + D]` for every base `B`. From `ladder_exists_mono` (Ladder.lean) by mapping its `Lad`
-record to Quad lists (`blkQuad`, `rungQuad`). -/
+`(B, B + D]` for every base `B`. From `ladder_exists` (`PowerProducts/Ladder.lean`) by mapping its
+`Lad` record to Quad lists (`blkQuad`, `rungQuad`); PROVEN as `ladderSpec`
+(`PowerProducts/M3Specs.lean`).
+
+Correction (2026-12-06, approved by the supervisor): the first version quantified over every
+`NEED`. It is false for this design at the single value `NEED = 12179`: `D ≤ Dbar 12179 = 476`
+allows 42 ladder squares, whose `Q`'s sum to at most `12178 < NEED` (the document's Lemma 10 only
+needs `ΣQ + 1 ≥ NEED`, which the rung-0 `1` supplies). The only consumer, X (`exp_partition_m3`),
+uses `NEED ≈ 0.88 A ≥ 14000`, so the restriction `12179 < NEED` loses nothing. -/
 def LadderSpec : Prop :=
-  ∀ NEED, ∃ D, D % 4 = 0 ∧ D ≤ Dbar NEED ∧
+  ∀ NEED, 12179 < NEED → ∃ D, D % 4 = 0 ∧ D ≤ Dbar NEED ∧
     ∀ B, ∃ (blk0 : Quad) (Lad Fill : List Quad) (P0 : ℕ), LadderAt NEED D B blk0 Lad Fill P0
 
 /-! ## W: windows and patch -/
@@ -272,14 +281,17 @@ def TwinIneq (A hi Atop : ℕ) : Prop :=
 
 /-- **G-T (R5).** (T) on `[16122, 16817]`: exact greedy bound `twinless_D_exact` per `g`, four
 monotone intervals `[16122,16183], [16184,16279], [16280,16493], [16494,16817]` (`decide`).
-With the lag bound alone this fails up to 16569 (audit R5). -/
+With the lag bound alone this fails up to 16569 (audit R5). PROVEN as `twinLowSpec`
+(`PowerProducts/TwinGrid.lean`). -/
 def TwinLowSpec : Prop :=
   ∀ A hi Atop, 16122 ≤ A → A ≤ 16817 → 100000 * hi ≤ 107346 * A + 34200000 →
     Atop ≤ A + 100 → TwinIneq A hi Atop
 
 /-- **F, (T) closed form (R8).** For `A ≥ 16818`: `twinless_D_lag_int` per `g`,
 `ρ = Nat.sqrt (10⁴ · span)`, `roughCount_bound`; one regime (the regime-1 `n̄sq` bound is valid
-for all NEED, R7), `nlinarith` with correctly rounded constants. -/
+for all NEED, R7), `nlinarith` with correctly rounded constants. PROVEN as `twinHighSpec`
+(`PowerProducts/TwinGrid.lean`) without square roots: the lag bound plus `(k − u_g)² ≥ 0` at fixed
+`u_g` makes (T) linear in `A` (one exact interval `[16818, 16899]`, `linarith` from 16900). -/
 def TwinHighSpec : Prop :=
   ∀ A hi Atop, 16818 ≤ A → 100000 * hi ≤ 107346 * A + 34200000 →
     Atop ≤ A + 100 → TwinIneq A hi Atop
