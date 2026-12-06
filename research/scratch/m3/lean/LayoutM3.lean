@@ -2,15 +2,22 @@ import PowerProducts.LayoutLow
 import PowerProducts.ExpPartition
 
 /-!
-# L0 with the swap structure (audit item R1): `layout_m3x`
+# L0 with the swap structure (audit item R1) and node E
 
-`layout_low` describes `Del` and `Add` only by membership facts. `layout_m3x` (n ≥ 8462) is the
-conclusion of `layout_low` plus the definitional facts of the proof of `layout`:
-* `A` is a non-core top cell;
-* either no swap (`Del = Add = []`, `Atop = A`), or a swap with `τ' ∈ {tauA, tauB}`,
-  `k' = swapK τ' A`, `Del = gadNums τ' k'` (explicit cells), `Add = gadNums (tileOf (sv A)) (rough A)`,
+`layout_low` describes `Del` and `Add` only by membership facts. Here:
+* `layout_m3s`: `layout_m3` (same hypotheses, same proof) plus the `SW` block below.
+* `layout_m3x` (n ≥ 8462): the conclusion of `layout_low` plus the `SW` block:
+  `A` is a non-core top cell; either no swap (`Del = Add = []`, `Atop = A`), or a swap with
+  `τ' ∈ {tauA, tauB}`, `Del = gadNums τ' (swapK τ' A)` (also as explicit cells
+  `[k', 2k', 3k', 6k']` / `[4k', 5k', 8k', 10k']`), `Add = gadNums (tileOf (sv A)) (rough A)`,
   `A ∈ Add` (R2), `Atop = m k'` (`m = 6, 10` the top value of `τ'`), `A < Atop ≤ A + 100`,
-  `A / m < k' ≤ A / m + 10`, `k'` rough.
+  `k'` rough, `A / m < k' ≤ A / m + 10`, no rough number in `(A / m, k')`.
+* `expList_facts` (node E, Lemmas 1, 2, 3, 3′ of `research/m3_proof.md` §2.1), from the `SW`
+  block, the `Add` facts, `500 ≤ A` and `A + 200 < N − j`; with a hole `kh` (`= k'` for a `τA`
+  swap, else `0`).
+* `sorted_gaps`: Lemma 3 (and its "at most one exceptional gap") for any strictly increasing
+  enumeration of `E`.
+* `layout_m3e` (n ≥ 8462): `layout_m3x` and `expList_facts` in one existential.
 -/
 
 namespace PowerProducts
@@ -472,7 +479,69 @@ theorem sorted_gaps {E L : List ℕ} {kh : ℕ} (hL : L.Pairwise (· < ·)) (hme
         subst this; exact le_refl _
     omega
 
+open Classical in
+/-- **L0 + E in one object**: `layout_m3x` together with the conclusion of `expList_facts`
+(Lemmas 1, 2, 3, 3′) for `E = expList A (2n) (coreJ r) Del Add` (= the `E` of the `let`). -/
+theorem layout_m3e (n : ℕ) (hn : 8462 ≤ n) :
+    ∃ (r A : ℕ) (gads : List (Tile × ℕ)) (Del Add : List ℕ) (Atop kh : ℕ),
+      (16122 ≤ A ∧ 2 * n - coreJ r + 4 * coreT r = 8 * gadgetCount A ∧
+        RoomOK A (2 * n - coreJ r) ∧ 100000 * (2 * n - coreJ r) ≤ 107346 * A + 34200000) ∧
+      ((1 ≤ A ∧ topCell A ∧ ¬ coreCell r A) ∧
+        ((Del = [] ∧ Add = [] ∧ Atop = A) ∨
+          ∃ τ', (τ' = tauA ∨ τ' = tauB) ∧ Del = gadNums τ' (swapK τ' A) ∧
+            Add = gadNums (tileOf (sv A)) (rough A) ∧ A ∈ Add ∧
+            Atop = V4.val τ'.t4 * swapK τ' A ∧ A < Atop ∧ Atop ≤ A + 100 ∧
+            Nat.Coprime (swapK τ' A) 210 ∧
+            A / V4.val τ'.t4 < swapK τ' A ∧ swapK τ' A ≤ A / V4.val τ'.t4 + 10 ∧
+            (∀ y, A / V4.val τ'.t4 < y → y < swapK τ' A → ¬ Nat.Coprime y 210) ∧
+            ((τ' = tauA ∧ Del = [swapK τ' A, 2 * swapK τ' A, 3 * swapK τ' A, 6 * swapK τ' A]) ∨
+              (τ' = tauB ∧
+                Del = [4 * swapK τ' A, 5 * swapK τ' A, 8 * swapK τ' A, 10 * swapK τ' A])))) ∧
+      ((kh = 0 ∨ (Nat.Coprime kh 210 ∧ A < 6 * kh ∧ kh ≤ A ∧ kh ∈ Del ∧ Atop = 6 * kh ∧
+          Del = [kh, 2 * kh, 3 * kh, 6 * kh])) ∧
+        A ≤ Atop ∧ Atop ≤ A + 100 ∧ (A < Atop → ¬ Nat.Coprime Atop 210) ∧
+        (∀ x ∈ expList A (2 * n) (coreJ r) Del Add, 0 < x ∧ A ≤ 6 * x ∧ x ≤ 2 * n - coreJ r) ∧
+        (∀ x, A < x → x ≤ 2 * n - coreJ r → x ≠ Atop → x ∈ expList A (2 * n) (coreJ r) Del Add) ∧
+        (∀ x, Nat.Coprime x 210 → A < 6 * x → x ≤ A → x ≠ kh → x ∈ expList A (2 * n) (coreJ r) Del Add) ∧
+        (Del ≠ [] → A ∈ expList A (2 * n) (coreJ r) Del Add) ∧
+        (∀ a ∈ expList A (2 * n) (coreJ r) Del Add, ∀ b ∈ expList A (2 * n) (coreJ r) Del Add, a < b →
+          (∀ y, a < y → y < b → y ∉ expList A (2 * n) (coreJ r) Del Add) →
+          (∀ y, a < y → y < b → Nat.Coprime y 210 → y = kh) ∧
+          (b ≤ a + 10 ∨ (a < kh ∧ kh < b ∧ b ≤ a + 20)))) ∧
+      let N := 2 * n
+      let cl := (coreL r).map (CoreEntry.pair N)
+      let cr := (coreR r).map (CoreEntry.pair N)
+      let E := ((smoothList A).flatMap (classRun A)).filter (fun x => x ∉ Del) ++ Add ++
+        ((List.range' (A + 1) (N - coreJ r - A)).filter (fun x => x ∉ Del))
+      r = n % 4 ∧
+      prodPow cl = prodPow cr ∧
+      (flattenPairs (cl ++ cr) ++ gads.flatMap (fun g => gadNums g.1 g.2) ++ E).Perm
+        (List.range' 1 N) ∧
+      (∀ g ∈ gads, (g.1 ∈ fixedTiles ∨ ∃ b, g.1 = t0Tile b) ∧ g.1.Good ∧ 0 < g.2 ∧
+        Nat.Coprime g.2 210) ∧
+      (coreL r).length + (coreR r).length + 4 * gads.length = n ∧
+      E.length = 4 * gads.length ∧
+      Del.length ≤ 4 ∧ Add.length ≤ 4 ∧ Del.Nodup ∧ Add.Nodup ∧
+      (∀ x ∈ Add, 0 < x ∧ cellMax x = A ∧ ¬ coreCell r x ∧ A ≤ 6 * x ∧ x ≤ A) ∧
+      (∀ x ∈ Add, x ∉ Del) ∧
+      (∀ x ∈ Del, 0 < x ∧ A < 10 * x ∧ x ≤ A + 100 ∧ A < cellMax x ∧ ¬ coreCell r x) ∧
+      (E.countP (fun x => x % 2 = 1)) % 2 = 0 ∧
+      gads.length = gcount r A ∧
+      (∀ τ, gads.countP (fun g => g.1 = τ) + 1 ≥
+        ((Finset.Icc 1 A).filter (fun x => topCell x ∧ ¬ coreCell r x ∧ tileOf (sv x) = τ)).card ∧
+        gads.countP (fun g => g.1 = τ) ≤
+        ((Finset.Icc 1 A).filter (fun x => topCell x ∧ ¬ coreCell r x ∧ tileOf (sv x) = τ)).card + 1) ∧
+      4 * gads.length ≤ A ∧ A + 200 < N - coreJ r ∧ N ≤ 2 * A + 26 ∧ n ≤ A + 16 := by
+  obtain ⟨r, A, gads, Del, Add, Atop, hlow, hsw, h⟩ := layout_m3x n hn
+  have h' := h
+  dsimp only at h'
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, hAddm, -, -, -, -, -, -, hAN, -, -⟩ := h'
+  obtain ⟨kh, hE⟩ := expList_facts (A := A) (N := 2 * n) (j := coreJ r) (Del := Del)
+    (by have := hlow.1; omega) hAN (fun x hx => ⟨(hAddm x hx).1, (hAddm x hx).2.2.2.1, (hAddm x hx).2.2.2.2⟩) hsw.2
+  exact ⟨r, A, gads, Del, Add, Atop, kh, hlow, hsw, hE, h⟩
+
 #print axioms layout_m3x
+#print axioms layout_m3e
 #print axioms sorted_gaps
 #print axioms expList_facts
 
