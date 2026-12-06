@@ -190,6 +190,28 @@ Consequences for W1:
    and the greedy-X instance (smaller c_i) are the Stage-1 agent's / H2's. **Requirement for
    them: prove exactly `ZSpecW tw c₁ c₂ c₃` (position- and A-free) for their tw and c_i.**
 
+## 8. Feasibility of the reshape on real data (`w1_check.py`, CHECKED)
+
+Python mirror of `w1_of_parts`: B = hi − 108, gap pairing (gp_aux rule), M3 windows, then the
+reshape: all gap-1 squares split into gap-1 pairs; floating ladder built greedily (highest unused
+pair u, lowest unused l with u − l ≤ S + 2) until |Lad| ≥ 33 and ΣQ ≥ NEED = max q of the rest − 1;
+other gap-1 pairs re-matched consecutively; blk0 + 50 Fill from the resulting blocks.
+
+| n | A | hi−A | |Lad| | ΣQ | NEED | blocks | tw | tw after quads | supply | (T) margin plain / quads | (Tg) M3 / greedy |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3200 | 6180 | 220 | 33 | 8058 | 5277 | 231 | 75 | 43 | 449 | 336 / 368 | −17 / 32 |
+| 3700 | 7134 | 266 | 33 | 8203 | 6060 | 275 | 90 | 42 | 520 | 392 / 440 | −5 / 44 |
+| 4200 | 8032 | 368 | 33 | 8202 | 6962 | 313 | 93 | 45 | 586 | 455 / 503 | 7 / 56 |
+| 5200 | 9980 | 420 | 33 | 15964 | 8605 | 410 | 108 | 48 | 729 | 583 / 643 | 31 / 80 |
+
+* The room condition `A + 210 ≤ hi` of `LayoutW` holds for **every n ≥ 3198** (`room_scan.py`,
+  each n in [2000, 7000]; last failure n = 3197 with hi − A = 208).
+* ReshapeSpec is comfortably satisfiable: 33 natural rungs already give ΣQ > NEED; blocks ≥ 231.
+* With actual counts the binding item in [3198, 3900) is (Tg) with M3's table; with the greedy
+  X lemma nothing binds. So the *provable* phase-1 floor is set by the worst-case bounds
+  (T)_quad (n ≈ 3350) and (Tg) (n ≈ 3900, or ≈ 1900 greedy), plus room n ≥ 3198.
+* Sweep of every n in [3198, 4600]: `data/w1_check_3198_4600.log` (running).
+
 ## 6. Log
 * 2026-12-06: plan written; ZSpec reuse identified; interfaces I1–I4 defined.
 * 2026-12-06: zero-sum quads evaluated (§5a): phase 1 reachable without H1, n₁ ≈ 3400–3900.
