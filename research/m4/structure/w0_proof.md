@@ -275,3 +275,19 @@ smooth part in {2, 3, 4, 5} lie in E (class runs). But runs of 4 consecutive suc
 (A/2, A] at A = 6180, short of 51. Fill at room 210 (n = 3198) therefore has to count the natural
 blocks in the `gp_aux` output (a `GPInv` hull argument), or extend GSet to allow holes. That is
 harder; it is deferred. Fill with room 412 is PROVEN (`xSpecW_ofF`).
+
+## 12. 412 route wired; Fill below A for room 210 (2026-12-06)
+
+* `W1Closed.lean`: `layoutW_5214 : LayoutW 5214 10010 412` (layout agent, c86f46d);
+  `w1_5214` (LadPick, TwinCount, NumW, ZSpecW ⇒ n ≥ 5214); `w1_5214_m3table`: NumW discharged for
+  (221, 105, 93) with constant bounds; remaining numeric condition **t + l ≤ 721**.
+* Fill at room 210, measured (`fill_runs.py`):
+  - natural gap-pairing blocks: not locally guaranteed (needs 7-runs; E has none below A since
+    smooth part 6 ∉ E);
+  - holes in GSet: rough-free 4-runs ≈ 23 < 51, else re-prove the GSet invariants (costly);
+  - **chosen: Fill from the gap-1 pair pool.** A 5-run of E-cells contains two aligned adjacent gap-1
+    pairs whatever the parity. Provable 5-runs (class-run rule, uniform for A in each interval):
+    ≥ 67 per interval on 20 intervals of 5% covering A ∈ [6180, 16121] with
+    s ∈ {1,2,3,4,5,7,8,9,12,14,15,16} (≥ 218 with all s). Need 55 (51 + 3 Del + 1 LP). A ≥ 16122 is
+    n ≥ 8462: M3.
+  - H3 asked for the pool form of the ladder (I3), from which both LadPick and the 210 route follow.
