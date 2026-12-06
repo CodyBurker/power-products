@@ -12,15 +12,16 @@ Picture. `N = 2n`. Column `k` (odd, `3 ≤ k`, `4k ≤ N`) holds the bases `k, 2
 `L_k = colLen n k`; column 1 holds `1, 2, …, 2^(L₁−1)` (without `1` when `n ≡ 2 mod 4`). The
 exponents are the other numbers, `expList n j`. A `Layout` puts a list of signed groups
 (exponent, side) on each column, consecutively; column 1 gets single junk cells. When
-`n ≡ 1 (mod 4)` the number `3j` is an extra base and a *ghost* (groups `gj` on column `j`,
-`g3` on cells 0..2 of column 3, exponent `e` on `3j`) fixes the count.
+`n ≡ 1 (mod 4)` the number `j·j` is an extra base (interface v2, square gadget of L2): it carries
+exponent `e` on the left and the base `j` (cell 0 of column `j`) carries `2e` on the right,
+`(j²)^e = j^(2e)`, defect 0; the other groups of column `j` start at position 1.
 
 Obligations (see HANDOFF.md for owners/status):
 * `O1_baseEnum`  (pure arithmetic, construction-independent): column cells enumerate the bases.
 * `O2_exactCover` (generic list lemma): pieces with membership predicates, pairwise disjoint and
   covering, concatenate to a permutation of the target.
 * `LayoutOK n L`  (construction-specific, one per construction): fields
-  `len` (counting), `ghost` (arithmetic), `zero` (identities), `cover` (exact cover of the
+  `len` (counting), `ghost` (arithmetic, square gadget), `zero` (identities), `cover` (exact cover of the
   exponents), `bank1`/`bank2`/`bank4`/`bankW`/`wRange`/`maxBound` (absorber hypotheses),
   `parity` (absorber hypothesis).
 * `Composition` (proved by the interface owner): `O1_baseEnum → ∀ n L, LayoutOK n L → Solution n`.
@@ -40,7 +41,7 @@ decreasing_by omega
 
 /-- Base predicate for `n` with extra-base parameter `j` (used only when `n ≡ 1 mod 4`). -/
 def isBase (n j x : ℕ) : Bool :=
-  (decide (4 * oddPart x ≤ 2 * n) && !(n % 4 == 2 && x == 1)) || (n % 4 == 1 && x == 3 * j)
+  (decide (4 * oddPart x ≤ 2 * n) && !(n % 4 == 2 && x == 1)) || (n % 4 == 1 && x == j * j)
 
 /-- the exponents: `1..2n` minus the bases -/
 def expList (n j : ℕ) : List ℕ := (List.range' 1 (2 * n)).filter (fun x => !isBase n j x)
@@ -84,26 +85,23 @@ structure Layout where
   groups : ℕ → List SignedGroup
   /-- exponents of column 1, in position order from `start1 n` -/
   junk : List ℕ
-  /-- ghost data (used only when `n % 4 = 1`) -/
+  /-- root of the extra base `j·j` (used only when `n % 4 = 1`) -/
   j : ℕ
+  /-- exponent of `j·j`; the base `j` (cell 0 of column `j`) gets `2e` on the other side -/
   e : ℕ
-  gj : SignedGroup
-  g3 : SignedGroup
 
-/-- first free position of column `k` (after the ghost cells) -/
-def colStart (n : ℕ) (L : Layout) (k : ℕ) : ℕ :=
-  if n % 4 = 1 then (if k = L.j then L.gj.length else if k = 3 then L.g3.length else 0) else 0
+/-- first free position of column `k` (after the square gadget's cell) -/
+def colStart (n : ℕ) (L : Layout) (k : ℕ) : ℕ := if n % 4 = 1 ∧ k = L.j then 1 else 0
 
 /-- all exponents used by the layout -/
 def layoutExps (n : ℕ) (L : Layout) : List ℕ :=
   (colKeys n).flatMap (fun k => ((L.groups k).flatMap id).map Prod.fst) ++ L.junk ++
-    (if n % 4 = 1 then L.e :: (L.gj.map Prod.fst ++ L.g3.map Prod.fst) else [])
+    (if n % 4 = 1 then [L.e, 2 * L.e] else [])
 
-/-- the defect sizes of all flippable items: groups, junk cells, ghost -/
+/-- the defect sizes of all flippable items: groups, junk cells (the square gadget has defect 0) -/
 def layoutSizes (n : ℕ) (L : Layout) : List ℕ :=
   (colKeys n).flatMap (fun k => (L.groups k).map (fun g => (gDefect g).natAbs)) ++
-    junkSizes (start1 n) L.junk ++
-    (if n % 4 = 1 then [(gDefect L.gj + gDefect L.g3).natAbs] else [])
+    junkSizes (start1 n) L.junk
 
 /-! ## Construction-independent obligations -/
 
@@ -131,11 +129,9 @@ structure LayoutOK (n : ℕ) (L : Layout) (m t w : ℕ) : Prop where
   /-- **len** (counting): each column is filled exactly; column 1 too -/
   len : (∀ k ∈ colKeys n, colStart n L k + ((L.groups k).map List.length).sum = colLen n k) ∧
     start1 n + L.junk.length = colLen n 1
-  /-- **ghost** (arithmetic): for `n ≡ 1 (mod 4)`, `j ∈ colKeys n`, `j ≠ 3`, `3 ∈ colKeys n`,
-  `3j` is not a binary base, and the ghost groups are short by `e` on the left -/
-  ghost : n % 4 = 1 → L.j ∈ colKeys n ∧ L.j ≠ 3 ∧ 3 ∈ colKeys n ∧ 3 * L.j ≤ 2 * n ∧
-    2 * n < 4 * oddPart (3 * L.j) ∧ L.g3.length ≤ colLen n 3 ∧
-    lhsSum L.gj + L.e = rhsSum L.gj ∧ lhsSum L.g3 + L.e = rhsSum L.g3
+  /-- **ghost** (arithmetic, square gadget): for `n ≡ 1 (mod 4)`, `j ∈ colKeys n` and `j·j` is
+  an exponent of the plain design (`2n < 4j²`, `j² ≤ 2n`) -/
+  ghost : n % 4 = 1 → L.j ∈ colKeys n ∧ 2 * n < 4 * (L.j * L.j) ∧ L.j * L.j ≤ 2 * n
   /-- **zero** (identities): every group of a column `k ≥ 3` is zero-sum -/
   zero : ∀ k ∈ colKeys n, ∀ g ∈ L.groups k, ZeroSum g
   /-- **cover** (exact cover): the exponents used are exactly `expList n L.j` -/
