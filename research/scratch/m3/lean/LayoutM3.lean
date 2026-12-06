@@ -418,7 +418,62 @@ theorem expList_facts {A N j Atop : ℕ} {Del Add : List ℕ} (hA : 500 ≤ A) (
     · have e2 := G1 ρ2 (by omega) (by omega) (rho_coprime _)
       omega
 
+/-- Adjacent entries of a strictly increasing list have no entry strictly between them. -/
+theorem adjacent_no_between {L : List ℕ} (hL : L.Pairwise (· < ·)) (i : ℕ)
+    (h : i + 1 < L.length) : ∀ y ∈ L, ¬ (L[i] < y ∧ y < L[i + 1]) := by
+  intro y hy ⟨h1, h2⟩
+  obtain ⟨k, hk, rfl⟩ := List.mem_iff_getElem.1 hy
+  have P := List.pairwise_iff_getElem.1 hL
+  rcases lt_trichotomy k i with hki | rfl | hki
+  · exact absurd (P k i hk (by omega) hki) (by omega)
+  · omega
+  · rcases lt_trichotomy k (i + 1) with hk2 | rfl | hk2
+    · omega
+    · omega
+    · exact absurd (P (i + 1) k h hk hk2) (by omega)
+
+/-- **Lemma 3 for a sorted enumeration** `L` of `E`: every gap is `≤ 10`, except gaps around
+`kh`, which are `≤ 20`; there is at most one such gap; no rough number other than `kh` lies
+strictly inside a gap (Lemma 3′). -/
+theorem sorted_gaps {E L : List ℕ} {kh : ℕ} (hL : L.Pairwise (· < ·)) (hmem : ∀ x, x ∈ L ↔ x ∈ E)
+    (hgap : ∀ a ∈ E, ∀ b ∈ E, a < b → (∀ y, a < y → y < b → y ∉ E) →
+      (∀ y, a < y → y < b → Nat.Coprime y 210 → y = kh) ∧
+      (b ≤ a + 10 ∨ (a < kh ∧ kh < b ∧ b ≤ a + 20))) :
+    (∀ i (h : i + 1 < L.length),
+      (∀ y, L[i] < y → y < L[i + 1] → Nat.Coprime y 210 → y = kh) ∧
+      (L[i + 1] ≤ L[i] + 10 ∨ (L[i] < kh ∧ kh < L[i + 1] ∧ L[i + 1] ≤ L[i] + 20))) ∧
+    (∀ i i' (h : i + 1 < L.length) (h' : i' + 1 < L.length),
+      L[i] + 10 < L[i + 1] → L[i'] + 10 < L[i' + 1] → i = i') := by
+  have P := List.pairwise_iff_getElem.1 hL
+  have G : ∀ i (h : i + 1 < L.length),
+      (∀ y, L[i] < y → y < L[i + 1] → Nat.Coprime y 210 → y = kh) ∧
+      (L[i + 1] ≤ L[i] + 10 ∨ (L[i] < kh ∧ kh < L[i + 1] ∧ L[i + 1] ≤ L[i] + 20)) := by
+    intro i h
+    refine hgap _ ((hmem _).1 (List.getElem_mem _)) _ ((hmem _).1 (List.getElem_mem _))
+      (P i (i + 1) (by omega) h (by omega)) ?_
+    intro y h1 h2 hy
+    exact adjacent_no_between hL i h y ((hmem y).2 hy) ⟨h1, h2⟩
+  refine ⟨G, ?_⟩
+  intro i i' h h' g1 g2
+  have k1 := (G i h).2
+  have k2 := (G i' h').2
+  by_contra hne
+  rcases Nat.lt_or_gt_of_ne hne with hlt | hlt
+  · have : L[i + 1] ≤ L[i'] := by
+      rcases Nat.lt_or_ge (i + 1) i' with h3 | h3
+      · exact (P _ _ h (by omega) h3).le
+      · have : i + 1 = i' := by omega
+        subst this; exact le_refl _
+    omega
+  · have : L[i' + 1] ≤ L[i] := by
+      rcases Nat.lt_or_ge (i' + 1) i with h3 | h3
+      · exact (P _ _ h' (by omega) h3).le
+      · have : i' + 1 = i := by omega
+        subst this; exact le_refl _
+    omega
+
 #print axioms layout_m3x
+#print axioms sorted_gaps
 #print axioms expList_facts
 
 end PowerProducts
