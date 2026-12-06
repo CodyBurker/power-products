@@ -106,6 +106,7 @@ This is a mechanical decide/grid job and on the critical path of every phase.
 | X2 | Fill: ≥ 51 blocks in SQ | H1 (count) / lead (extraction) | CHECKED data only |
 | X3 | floating ladder (I3) | H3 | OPEN |
 | X4 | parity fix (I2b) or windows | H2 / M3 `WindowSpec` | windows PROVEN |
+| ZQ | ZSpec variant with zero-sum quads | levers agent / H2 (to assign) | OPEN (weak_sidon in scratch) |
 | T | count: T_W(A) + |Lad| + 5 ≤ Φ₆ + Φ₁₀ + Φ₁₈ − 6 | lead, from H1's T_W | OPEN |
 | G | targets: (221,105,93) ≤ (Φ₆,Φ₁₀,Φ₁₈) − 2 (phase 1) or I2a (phase 2) | lead | phase 1: arithmetic |
 | M | composition `w1_of_specs` (copy of `m3_of_specs`) | lead | OPEN (easy once specs fixed) |
@@ -125,5 +126,33 @@ Dependency map: L → (E facts) → X1 → {X2, X3, X4} → XSpecW; XSpecW + Z(�
 * Phase 1 target: **n₁ = 3900** (needs L, X1 with T_W ≤ 495 at A ≈ 7500, X2, X3, windows, M).
   Phase 2 target: **n₁ ≈ 1000–1900** (adds Z′, window-free X4, T_W ≤ 85 at A ≈ 1925).
 
+
+## 5a. Zero-sum quads (levers agent, `m4/research`) — evaluation for W1 (2026-12-06)
+
+Quads: four twinless gap-g squares with q_a + q_b = q_c + q_d on two same-type non-AB pairs,
+orientations (g, q_a), (g, q_b), (−g, −q_c), (−g, −q_d): defect (q_a + q_b − q_c − q_d)·u = 0.
+After greedy extraction each gap family's remainder is weak-Sidon, q_i ≥ q_1 + ⌈i(i−1)/4⌉
+(`weak_sidon`, Lean scratch on `m4/research`). With hull sums Σ(q + g + 1) ≤ s this gives
+K′_g(s) ≈ (12 s)^{1/3} instead of √(2s). CHECKED (`quad_threshold.py`, residues for g ≥ 6
+ignored, |Lad| = 45): supply − (Σ_g K′_g + 19 + |Lad| + 5) ≥ 0 from **A ≈ 6400 (n ≈ 3350)**;
+margin −188 at A = 2000, −67 at 5000, +62 at 7500 (levers agent: A ≥ 6624 with exact nsq).
+
+Consequences for W1:
+* Phase 1 needs **no H1**: M3 gap pairing + quads + floating ladder (X3) + Fill (X2) + windows
+  meets (T) from n ≈ 3350; the binding item is then (G) with ZSpec's table (n ≈ 3900).
+  With the greedy X-sign lemma (Z′) the floor becomes (T)_quad: **n₁ ≈ 3400**. Room: only windows
+  (108) in the top interval (hi − A ≈ 230 there): fine.
+* New Lean item **ZQ**: a ZSpec variant whose non-AB cancellation accepts quads (capacity
+  H = Σ_types ⌊NP_type/2⌋ pairs-of-pairs) and whose count condition is
+  twinlessNB(Rest after quads) + |Lad| + 5 ≤ #AB. Owner: levers agent or H2 (please assign).
+* Below n ≈ 3400 the √-bound is gone but the cube-root bound still exceeds supply by 3× at
+  n ≈ 1000 (T′ ≈ 280 vs supply ≈ 135). H1 (twins by construction) is therefore
+  **complementary, not obsolete**: its job becomes to shrink the population to which the Sidon
+  bound applies (periodic chunks for the rough class and the classes below A/2, leaving gap
+  squares only in a short/sparse part), and its T_W must beat the quad bound; target n₁ ≤ 2000.
+* Revised phases: phase 1 = quads + ZQ + X2/X3 + windows + L (n₁ ≈ 3900, ≈ 3400 with Z′);
+  phase 2 = H1 + Z′ + window-free parity (n₁ ≈ 1000–2000).
+
 ## 6. Log
 * 2026-12-06: plan written; ZSpec reuse identified; interfaces I1–I4 defined.
+* 2026-12-06: zero-sum quads evaluated (§5a): phase 1 reachable without H1, n₁ ≈ 3400–3900.

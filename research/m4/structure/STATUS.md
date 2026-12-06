@@ -5,7 +5,7 @@ _Updated 2026-12-06._
 ## Best results
 - **Best experimental threshold: n ≥ 610 for design W0** (`construct_w.py`: M3 bases + gap
   squares + exact twins on non-AB pairs + natural absorber, no designed region). Verified with
-  scripts/verify.py for every n in [610, END] (`data/w0_100_10000.log`; END is the last line of
+  scripts/verify.py for every n in [610, 4834+] (no failure ≥ 610 so far) (`data/w0_100_10000.log`; END is the last line of
   the log; sweep to 10000 was running when this was written). M3's prototype floor was 5970.
 - **Best mathematically justified threshold: unchanged (M3, 8462).** No new provable threshold.
 
@@ -14,6 +14,9 @@ _Updated 2026-12-06._
   ≈ 1.07√A); below n ≈ 3900 also (Tg) (X target table 93 vs Φ(A/18)); below n ≈ 6000 the room
   for the designed region (patch 108 + X blocks 200 + ladder).
 - Structural (true counts): (T) with the true twinless count gives n ≈ 600, W0's floor.
+
+## W1 proof plan
+- `w0_proof.md`: reuse ZSpec; interfaces I1–I4; with zero-sum quads phase 1 n₁ ≈ 3400–3900.
 
 ## Next steps
 1. Finish the W0 sweep to 10000 and record any failure.
