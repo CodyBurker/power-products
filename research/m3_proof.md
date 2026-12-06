@@ -1,6 +1,9 @@
 # Construction M3: paper proof and exact threshold
 
-Status: PROOF DRAFT (2026-12-06), written for formalisation lemma by lemma. It replaces M1's
+Status: PROOF DRAFT (2026-12-06), **audited** (`research/audit_m3/findings.md`: no fatal error,
+237/237 independent end-to-end checks in [8462, 60000], n₀ = 8462 reproduced) and **repaired**
+for audit items R1–R11 (list at the end, "Changes after audit"). Precise Lean statements of all
+remaining nodes: `research/scratch/m3/lean/Interfaces.lean` (§6.3). It replaces M1's
 exponent partition (`asymptotic_proof.md` §2–§3) and balance step (§4); §0–§1 of that document
 (notation, tiles, gadgets, core, bases, parity swap) are used unchanged. Prototype:
 `research/scratch/m3/construct_m3.py` (rules), report `research/scratch/m3/REPORT.md`.
@@ -14,12 +17,15 @@ not yet in Lean; **PROVEN** = in Lean (file named); **CONJ** = not checked.
 
 * **Target theorem** (§1): every n ≥ **n₀ = 8462** has a solution; the construction needs
   A ≥ **A₀ = 16122**, binding condition twin supply (T) (CHECKED, §4; n₀ from A₀ by one exact
-  gadget count, §3.5). This needs the low-range layout facts of §3 certified by a monotone grid
-  check of 61 intervals on [16122, 39576] (kernel-evaluable sums over 112 tops) plus a new upper
-  bound lemma L3. Without a grid, room (R) binds: A₀ = 39576 / n₀ = 20790 (with L3) or A₀ = 52076 /
-  n₀ = 27318 (present Lean lemmas only), §3.3. The present Lean `layout` (n ≥ 42000) is a
-  prerequisite that **binds above all of these** until it is re-proved with the room as hypothesis
-  (node L0, §3.1, §6).
+  gadget count, §3.5). A₀ = 16122 needs the **exact** greedy twinless bound K_g on
+  [16122, 16817] (R5; `twinless_D_exact`, PROVEN); the lag bound alone gives A₀ = 16570
+  (n₀ = 8690), the closed form alone A₀ = 16818 (n₀ = 8818, the owner's fallback).
+  **The layout facts of §3 are PROVEN in Lean** (`layout_low (n) (hn : 8462 ≤ n)`,
+  `PowerProducts/LayoutLow.lean`: exact count to A = 40000, 44 monotone room intervals on
+  [16122, 40000], `gcount_linear` above, L3, exact n₀); the layout prerequisite no longer binds.
+  L0 with the swap structure (R1) and node E are PROVEN in scratch (`layout_m3e`,
+  `research/scratch/m3/lean/LayoutM3.lean`). The grid and V1–V4 discussion of §3.3–§3.4 is kept
+  as history.
 * **Corrections to the prototype** (found here, all handled): the patch region must have 108
   integers, not 104 (six odd leftovers with gaps 1,3,5,7,9,19 plus two even double windows: 88 +
   20); the extra twinless count is 19, not 46 (the prototype over-counted straddling squares and
@@ -43,6 +49,13 @@ As in `asymptotic_proof.md` §0–§1. In addition:
 * Del, Add, k′, A′ = Atop as in `layout` (`PowerProducts/Layout.lean`): if there is no swap,
   Del = Add = [] and Atop = A; otherwise Add = cells of the gadget with top A, Del = cells of
   g′ = (τ′, k′), τ′ ∈ {τA = {1,2,3,6}, τB = {4,5,8,10}}, Atop = A′ = max cell of g′ ≤ A + 100.
+  *(R1)* These identities are **part of the L0 statement**, not only membership facts:
+  `(Del = [] ∧ Add = [] ∧ Atop = A) ∨ (∃ τ′ ∈ {τA, τB}, Del = gadNums τ′ (swapK τ′ A) ∧
+  Add = gadNums (tileOf (sv A)) (rough A) ∧ A ∈ Add ∧ Atop = m·k′ ∈ (A, A + 100] ∧ …)` with
+  k′ = `swapK τ′ A` the least rough number above A/m (m = 6, 10) and the explicit cells of Del
+  (`SWBlock` in `Interfaces.lean`; PROVEN in scratch as `layout_m3x`). In the swap case
+  **A ∈ Add ⊂ E** (`mem_gadget_top`); in the no-swap case A is a base top cell, A ∉ E.
+  The possibly missing rough number is kh := k′ for τ′ = τA and kh := 0 otherwise.
 * **E** = `expList A N j Del Add` = (class elements ≤ A) \ Del ++ Add ++ (A, hi] \ Del; |E| = 4G,
   #odd(E) even (PROVEN, `layout`).
 * Basis e1 = (1,0,0,0), e2 = (0,1,0,0), d5 = (−2,0,1,0), d7 = (0,2,0,−1) (`basisVec`);
@@ -76,7 +89,8 @@ replaced by `exp_partition_m3` and `lemmaZ_m3` (§6).
 an Add gadget of tile {1,2,3,6} with 6k = A.
 
 *Proof.* Class elements: A < cellMax x ≤ 6x (`nonbase_gt`). Add: A ≤ 6x (`layout`, conjunct on
-Add). Elements of (A, hi]: trivial. ∎ (PAPER; all ingredients PROVEN.)
+Add). Elements of (A, hi]: trivial. ∎ (PROVEN in scratch: `expList_facts`, LayoutM3.lean, in the
+form A ≤ 6x ≤ 6·hi; the equality case is not stated there and is not used downstream.)
 
 **Lemma 2 (E2).** (a) Every integer of (A, hi] other than A′ lies in E; in particular
 (Atop, hi] ⊂ E. (b) Every rough number of (A/6, A] other than k′ (and k′ only if τ′ = τA) lies
@@ -86,8 +100,9 @@ in E.
 k′, 2k′, 3k′, 6k′ = A′ with 3k′ = A′/2 < A; for τ′ = τB they are 4k′, 5k′, 8k′, 10k′ = A′ with
 8k′ = 0.8A′ ≤ 0.8(A + 100) < A for A > 400. (b) A rough x has sv x = 0, tile {1,2,3,6}·x,
 cellMax x = 6x > A, so it is a class element; it is not core (core cells are ≤ 20 < A/6); the
-only rough cell of g′ is k′ (τA) and τB has no rough cell. ∎ (PAPER; needs the explicit cells of
-g′, available from `swap_facts`.)
+only rough cell of g′ is k′ (τA) and τB has no rough cell. ∎ (PROVEN in scratch: `expList_facts`;
+the explicit cells of g′ come from the strengthened L0, R1. Lean form of (a): every x ∈ (A, hi]
+with x ≠ Atop is in E; Atop is even, hence not rough.)
 
 **Lemma 3 (gaps).** Let e₁ < e₂ < … < e_{4G} be E sorted. Then e_{i+1} − e_i ≤ 10 for all i,
 except at most one i with 11 ≤ e_{i+1} − e_i ≤ 20, and for that i, e_i < k′ < e_{i+1}.
@@ -96,16 +111,23 @@ except at most one i with 11 ≤ e_{i+1} − e_i ≤ 20, and for that i, e_i < k
 (A/6, A] except k′ lies in E, and every integer of (A, hi] except A′ does. Take consecutive
 e_i < e_{i+1}. If e_{i+1} ≤ A, the rough numbers of (e_i, e_{i+1}) are absent from E, so at most
 k′ is one of them: the gap is ≤ 10, or ≤ 20 if it contains k′. If e_{i+1} > A: the largest rough
-≤ A is ≥ A − 9, and the integers of (A, hi] are all present except A′, so the gap is ≤ 10. The
-lowest element: e₁ ≤ first rough > A/6 ≤ A/6 + 10 (not needed for pairing). ∎ (PAPER.)
+≤ A is ≥ A − 9, and the integers of (A, hi] are all present except A′. *(R2)* If A′ = A + 1 the
+next element above A is A + 2, so the bound needs A ∈ E: in the swap case A ∈ Add ⊂ E (R1), so
+the gap across A′ is A + 2 − A = 2; in the no-swap case A′ = A and all of (A, hi] is present.
+Either way the gap is ≤ 10. The lowest element: e₁ ≤ first rough > A/6 ≤ A/6 + 10 (not needed
+for pairing). ∎ (PROVEN in scratch: `expList_facts` (on consecutive members of E) and
+`sorted_gaps` (on any strictly increasing enumeration L of E, with "at most one exceptional
+gap"), LayoutM3.lean.)
 
 *Note.* The prototype's claim "gaps ≤ 10" is false; one gap of 13 occurs at n = 5530..5533
 (REPORT.md, CHECKED there). Lemma 3 is exact.
 
 **Lemma 3′ (no rough inside).** If e_i, e_{i+1} ∈ [⌈A/6⌉, Atop] are consecutive in E and
 k′ ∉ (e_i, e_{i+1}), then (e_i, e_{i+1}) contains no rough number. Hence, with g = e_{i+1} − e_i,
-e_i mod 210 ∈ R_g := {ρ < 210 : (ρ + t) mod 210 is not rough for 1 ≤ t < g}. (PAPER, from
-Lemma 2; R_g by `decide`.)
+e_i mod 210 ∈ R_g := {ρ < 210 : (ρ + t) mod 210 is not rough for 1 ≤ t < g}. (First sentence
+PROVEN in scratch in the stronger, global form "no rough number other than kh lies strictly
+between consecutive elements of E", `expList_facts`/`sorted_gaps`; the residue form is a one-line
+consequence via `inR_iff` (TwinlessLag.lean), to be done inside node X.)
 
 ### 2.2 The designed region (ladder, filler, patch)
 
@@ -166,8 +188,24 @@ j ≤ ⌈(NEED − S_k)/c_k⌉, because (j − 1)·c_k ≤ (j−1)(c_k + 2(j−1
 
 and for NEED ≤ 12 179: D ≤ 476, nsq ≤ 42. These are **linear** in NEED: no square root. In the
 range of the threshold (NEED ≈ 15 000) regime k = 1 applies: D ≤ 476 + 4⌈(NEED − 12179)/476⌉.
-Regime 3 covers every A < 2⁵⁶ (NEED ≤ 2A + 26), so M3 meets M1 (`power_products_ge`, n ≥ 2⁵⁶ +
-10⁶); a general k is not needed. (PAPER; constants CHECKED.)
+
+(c′) *(R7, adopted for Lean)* **The regime-1 bounds hold for every NEED:**
+D(NEED) ≤ D̄(NEED) := 476 + 4⌈(NEED − 12179)/476⌉ and nsq(NEED) ≤ n̄sq(NEED) :=
+42 + ⌈(NEED − 12179)/476⌉ (truncated subtraction; D̄ = 308 + 4·n̄sq). Proof: after the first max
+rung the state is (c, S) = (476, 12179); the invariant c ≡ 0 (mod 4), c ≥ 476,
+S ≥ 12179 + 119(c − 476) is preserved by every rung (a rung (Q, j), Q = c + 2j, adds 4j to c and
+j·Q ≥ 476 j to S), so ⌈(NEED − 12179)/476⌉ further rung units always suffice. Both bounds are
+non-decreasing in NEED (`Dbar_mono`, `nsqBar_mono`), which is the monotone comparison R7 asks for:
+NEED ≤ NEED′ ⇒ D(NEED) ≤ D̄(NEED′), nsq(NEED) ≤ n̄sq(NEED′). (The closed regime-k bounds of (c) are
+*not* monotone across regime boundaries; they are no longer used.) CHECKED (scratchpad script,
+2026-12-06): the document's rung rule satisfies both bounds for NEED ∈ [0, 60000] step 3, the
+regime boundaries, and 6000 random NEED up to 10¹⁸. PROVEN in scratch:
+`ladder_exists`, `ladder_exists_mono` (`research/scratch/m3/lean/Ladder.lean`). Since
+`RoomOK` (`PowerProducts/LayoutLow.lean`) uses D̄ for all NEED, this is exactly the downstream
+obligation of `layout_low`: ladder length ≤ D̄(NEED) for the actual NEED = hi − ⌈A/6⌉.
+Consequently the regime table is only informative; no regime 2/3 argument is needed anywhere
+(§4.3). For the record (R9): M1's threshold is `power_products_ge : n ≥ 2⁵⁶ + 42000`, and M3
+covers every A, not only A < 2⁵⁶. (PROVEN in scratch; constants CHECKED.)
 
 (d) *Exact* values D(NEED), nsq(NEED) are what the prototype computes; the threshold script uses
 the exact values in its "exactK" mode and the bounds (c) in its "closed" mode.
@@ -184,22 +222,34 @@ NEED bounds every e1 coefficient used later: for a square (x, p, q) ⊂ E, q < p
 ### 2.3 Gap pairing
 
 **Lemma 6 (gap pairing).** Let e₁ < … < e_{2m} be E′ sorted (m even). Form the pairs
-π_i = (e_{2i−1}, e_{2i}), gap g_i = e_{2i} − e_{2i−1}. For each gap value g, list the pairs of gap
-g by increasing left end and join them two by two: (a, a+g), (a′, a′+g) ↦ the square
-(a, g, a′ − a). A gap value with an odd number of pairs leaves its last pair, a *leftover*. Then:
+π_i = (e_{2i−1}, e_{2i}), gap g_i = e_{2i} − e_{2i−1}. For each gap value g, join the pairs of gap
+g two by two into squares (a, g, a′ − a) by the rule of `gp_aux` (`PowerProducts/GapPairing.lean`,
+PROVEN; *R3*): the pairs are processed from the right, so a gap value with an odd number of
+pairs leaves its **lowest** pair, a *leftover*, and that leftover lies below every square of its
+gap (clause 6 of `GPInv`: `p.1 + p.2 < s.1`). Then:
 
 (a) the squares and leftovers partition E′; every square has p = g < q = a′ − a (as a′ ≥ a + g + 1);
 (b) g ≤ 10 for all pairs except at most one pair with g ∈ [11, 20], whose interior contains k′
 (Lemma 3); that pair is a leftover (its gap value occurs once);
 (c) **hulls:** squares of the same gap g have pairwise disjoint hulls [a, a′ + g];
 (d) **parity:** the numbers of odd-gap and of even-gap leftovers are both even;
-(e) the pairs inside (Atop, B] all have gap 1; at most one pair straddles Atop.
+(e) the pairs inside (Atop, B] all have gap 1; at most one pair straddles Atop; **at most two
+squares meeting (Atop, B] are not blocks**: the square of the straddling pair (if its gap is
+≥ 2) and at most one gap-1 square with one pair ≤ Atop and one pair > Atop. A gap-1 square with
+both pairs in (Atop, B] is a block: a gap-1 pair strictly between its two pairs would lie in
+another gap-1 square (hull overlap, contradicting (c)) or be the gap-1 leftover (which lies
+below all gap-1 squares, clause 6).
 
-*Proof.* (a) by construction (`exists_diff_squares`, `Pairing.lean`). (c) consecutive same-gap
-pairs are disjoint and ordered, so the next square starts after a′ + g. (d) a pair with odd gap
-has exactly one odd element; #odd(E′) even ⇒ the number of odd-gap pairs is even ⇒ (grouping two
-by two) the number of odd-gap leftovers is even; the total number of pairs m is even, so the same
-holds for even gaps. (e) Lemma 2(a). ∎ (PAPER; (a)–(c) are close to `exists_diff_squares`.)
+*Proof.* (a), (c) and clause 6: `gp_aux` (PROVEN; (c) is clause 5,
+`(SQ.filter (qgap · = g)).Pairwise (·.max < ·.min)`). (b) Lemma 3. (d) a square has an even
+number of odd cells (x + (x+p+q) = (x+p) + (x+q)); a pair with odd gap has exactly one odd
+element; #odd(E′) even ⇒ the number of odd-gap leftovers is even; |E′| ≡ 0 mod 4 ⇒ the number
+of leftovers is even, so the same holds for even gaps. (e) Lemma 2(a) and the argument above.
+∎ (PAPER for (b), (d), (e), inside node X; (a), (c) PROVEN.)
+*Caveat (found while writing the interfaces):* `gap_pairing` (the exported corollary) drops
+clause 6; with it alone a gap-1 leftover may sit inside (Atop, B] between two gap-1 pairs of one
+square, giving a third non-block square there and T ≤ ΣT_g + 20. At A₀ the (T) margin is 0, so
+X must use `gp_aux` itself (or a corollary keeping clause 6).
 
 ### 2.4 Leftovers and windows
 
@@ -212,8 +262,9 @@ rest of the run is a union of squares:
 
 * odd g (1 ≤ g ≤ 19): L = 2g, partner (0, g), squares (i, 1, g) for odd i < g (a rule);
 * even couple g₁ < g₂ (g₁ ≤ 10, g₂ ≤ 20): partners (0, g₁) and (1, 1 + g₂), L ∈ {8, 12, 16, 20, 24},
-  the rest blocks and (1, 3)-squares (45 table entries, found by exhaustive search; in Lean
-  `decide` over the table).
+  the rest blocks and (1, 3)-squares (35 even couples, minimal lengths 8..24, plus the 10 odd
+  windows = 45 table entries in total (R9), found by exhaustive search; in Lean `decide` over the
+  table: `oddWin_chk`, `dblWin_chk`, `cfg_all`, `research/scratch/m3/lean/WindowsTargets.lean`).
 
 **Lemma 7 (patch).** Sort the even leftovers and couple them consecutively; give each odd leftover
 an odd window and each couple a double window; place the windows from the bottom of P and cut the
@@ -234,7 +285,9 @@ Shapes produced: patch squares (g, t − a) (≤ 10 of them), window squares of 
 ### 2.5 The twinless bound
 
 After §2.2–§2.4 every number of E is in exactly one square. Reserve: the ladder squares
-(nsq of them), 47 + 3 filler blocks (X and flips, §2.6). Call the other squares the *rest*. Group
+(nsq of them), |X| + 3 filler blocks (X and flips, §2.6, |X| ≤ 47); *(R9)* the 47 − |X| unused
+filler blocks are put back into the rest (they are blocks, so they only touch the block
+category). Call the other squares the *rest*. Group
 the rest by shape; pair equal shapes (*twins*); one square of each shape of odd multiplicity is
 *twinless*. Let T be the number of twinless squares.
 
@@ -248,9 +301,11 @@ Categories:
 * **regular gap squares of gap g** (g = 1..10): gap squares with all four numbers in
   [⌈A/6⌉, Atop] whose two pairs do not contain k′ strictly inside;
 * **the rest of (iii)**: ≤ 2 gap squares meeting (Atop, B] that are not blocks (Lemma 6(e): the
-  square containing the straddling pair, and the one gap-1 square joining the last gap-1 pair
-  below Atop to the first above), ≤ 1 gap square whose pair contains k′, ≤ 10 patch squares,
-  window squares with ≤ 5 distinct non-block shapes: T ≤ 2 + 1 + 10 + 5 = 18.
+  square containing the straddling pair, and the one gap-1 square joining a gap-1 pair below
+  Atop to one above; needs clause 6 of `gp_aux`), ≤ 1 gap square whose pair contains k′, ≤ 10
+  patch squares, window squares with ≤ 5 distinct non-block shapes: T ≤ 2 + 1 + 10 + 5 = 18.
+  (Lean: `twinlessNB Rest ≤ Σ k_g + 18` in `XSpec`, the block category's 1 is added in `ZSpec`'s
+  hypothesis; Lemma 8 is `card_oddKeys_flatten_le`, PROVEN.)
 
 So **T ≤ Σ_{g=1}^{10} T_g + 19**, with T_g the twinless count of the regular gap-g squares.
 (The prototype used 46 = 10 + 1 + 1 + 8 + 26 here.)
@@ -270,6 +325,13 @@ R_g := {ρ < 210 : ρ + t ≢ rough (mod 210) for 1 ≤ t < g}, D_g := R_g − R
 Here a_1 < a_2 < … are the integers q ≥ g + 1 with q mod 210 ∈ D_g, and
 e_g := max_{1≤i≤d_g} (210(i − 1) − d_g(a_i − g − 1)); by periodicity (a_{i+d} = a_i + 210)
 **d_g(a_i − g − 1) ≥ 210(i − 1) − e_g for every i ≥ 1** (finite check over one period).
+*(R10)* Equivalent window form, **anchored at g + 1**: for every L,
+210·#{q ∈ [g+1, g+1+L) : q mod 210 ∈ D_g} ≤ d_g·L + E_g with **E_g = e_g + 210 − d_g**
+(= 682, 1254, 876, 594, 204 for g = 6..10, 0 for g ≤ 5). Windows starting anywhere would need
+E = 1191, 3273, 2309, 1647, 555 (audit's scan): the unanchored hypothesis "every window [t, t+L)
+holds ≤ ⌊(dL + e)/210⌋ admissible values" of the first draft is **false** for g = 6..10.
+PROVEN: `LagWindow (PD g) (g+1) (dG g) (EG g)` = `lagWindow_D`, tables `table_D`
+(`PowerProducts/TwinlessLag.lean`).
 
 (b) *Hulls and residues.* Pick one regular gap-g square of each shape with odd multiplicity:
 squares (a, g, q) with pairwise distinct q ≥ g + 1, pairwise disjoint hulls [a, a + q + g] inside
@@ -282,7 +344,12 @@ Hence Σ (q + g + 1) ≤ s.
 
 *Proof.* Sorted, the i-th is ≥ a_i, so Σ_{i=1}^{k}(q_i + g + 1) ≥ k(2g + 2) +
 Σ_{i=1}^{k} (210(i−1) − e_g)/d_g = k(2g+2) + (105k(k−1) − e_g k)/d_g ≤ s. Multiply by d_g. ∎
+(PROVEN: `lag_twinless_bound_int`, `twinless_D_lag_int`.)
 The exact maximum K_g(s) (greedy over a_i) is what the threshold script uses in "exactK" mode.
+*(R5)* It rests on the **rank lemma**: if k distinct admissible q ≥ g + 1 have
+Σ(q + g + 1) ≤ s, then Σ_{i<k}(a_i + g + 1) ≤ s (the i-th smallest q is ≥ a_i). PROVEN as
+`exact_sum_bound` / `exact_twinless_bound` / `twinless_D_exact` (TwinlessLag.lean), with a
+kernel-evaluable form (`excAux` with the bitmask `maskD`), e.g. K_6(13536) ≤ 145.
 
 (d) *Closed form with one integer square root.* For s ≥ s₀ = 13000,
 √(β² + 420ds) ≤ √(420ds) + β²/(2√(420 d s₀)), so with ρ := isqrt(10⁴·s) (√s ≤ (ρ+1)/100):
@@ -296,11 +363,15 @@ bound is monotone in s, **B_tw(A) := ⌊κ(ρ+1)/100 + Γ⌋ + 19 with ρ = isqr
 *Relation to `PowerProducts/Twinless.lean` (PROVEN).* `twinless_count_bound` uses
 q_i ≥ g + 1 + 210⌊(i−1)/d⌋ (only "≤ d per window of 210"). That is much weaker for the classes
 with d_g = 210 (no residue restriction): K_1(14000) = 271 instead of 163. Threshold for (T) with
-it as is: **A ≥ 31330**; adding the trivial bound q_i ≥ g + i for g ≤ 5: A ≥ 19690; with the lag
-bound (c): **A ≥ 16122** (CHECKED, all with the L3 upper bound for hi, §3.2). Needed in Lean: the
-variant of `window_count_le` with the hypothesis "every window [t, t + L) holds at most
-⌊(d·L + e)/210⌋ admissible values" (for L = 1, 2, …), which gives (c); the hypothesis is the
-lag check of (a). Estimated 60 lines on top of `Twinless.lean`.
+it as is: **A ≥ 31330**; adding the trivial bound q_i ≥ g + i for g ≤ 5: A ≥ 19690 (for g ≤ 5,
+d = 210 and e = 0, so "q_i ≥ g + i" *is* the lag bound there). *(R5, corrected)* With the lag
+bound (c) for all g: **A ≥ 16570** ((T) fails on [16000, 16569], margin −17 at 16122; n₀ = 8690);
+with the **exact** K_g of the rank lemma on [16122, 16817] and the closed form (d) from 16818:
+**A ≥ 16122** (CHECKED, all with the L3 upper bound for hi, §3.2; at A₀ exact vs lag K_g:
+g = 6: 145 vs 148, 7: 73 vs 79, 8: 57 vs 62, 9: 32 vs 35, others equal). The first draft's
+"with the lag bound (c): A ≥ 16122" was wrong. Lean: the anchored lag window (R10) and the exact
+bound are PROVEN (TwinlessLag.lean); what remains is the numeric node G-T (`TwinLowSpec`, four
+`decide` intervals) and the closed form (`TwinHighSpec`).
 
 ### 2.6 Balance
 
@@ -396,6 +467,20 @@ conditions of §4.
 
 ### 3.1 What M3 needs from `layout`, and status
 
+**Status 2026-12-06: all layout facts F1–F9 are PROVEN in Lean for n ≥ 8462** by
+`layout_low (n) (hn : 8462 ≤ n)` (`PowerProducts/LayoutLow.lean`): one existential with
+`16122 ≤ A` (F7, `A_ge_of_count`, exact count `gcF 16121 = 2116`), the exact identity
+`hi + 4t = 8·gadgetCount A` (`gcount_add_coreT`, L1), the room `RoomOK A hi`, i.e.
+D̄(hi − ⌈A/6⌉) + A + 100 ≤ hi (F4, `room_all`: 44 monotone intervals on [16122, 40000] with the
+exact count `gadgetCount_eq_gcF` over the 99 tops ≤ 40000, `gcount_linear` above 40000), the
+upper bound 100000·hi ≤ 107346·A + 34200000 (F5, `hi_upper` from L3 `gcount_upper` with the
+50-vector list), and the conclusion of `layout` without `103A ≤ 100(N − j)` (L0, `layout_m3`).
+The R1 strengthening (explicit Del/Add, Atop, A ∈ Add) and node E are PROVEN in scratch
+(`layout_m3x`, `layout_m3e`, `expList_facts`, `sorted_gaps`,
+`research/scratch/m3/lean/LayoutM3.lean`). Node status: L0 PROVEN (+R1 scratch), L1 PROVEN,
+L3 PROVEN, G-R PROVEN (library route of 44 intervals, replacing the 61-interval grid of §3.4),
+F7 PROVEN (exact, R6). The rest of §3 is the analysis that led there (history).
+
 The Lean `layout` (`PowerProducts/Layout.lean`) has hypothesis n ≥ 42000 (lowered from 10⁶ by
 the coordinator; it fails below n = 41821). The only step that needs it is `hlinN : 103A ≤
 100(2n − coreJ)`, derived from `gcount_linear` (104A − 81200 ≤ 800·gcount: 49 fixed tops, slope
@@ -425,7 +510,8 @@ figure.
 **Layout node L0** (for the map, §6): `layout_m3 (n) (hroom : A(n) + 200 < 2n − coreJ)`: the
 statement of `layout` without `103A ≤ …`, with the room as hypothesis (A(n) = selA(n mod 4, G)),
 proof = the present proof minus `hlinN`. F6 is then discharged by the room lemma of §3.4, which
-is proven for A ≥ A₀ (all n ≥ n₀). Consumers of L0: Lemmas 1–3 (E facts), Lemma 5 placement,
+is proven for A ≥ A₀ (all n ≥ n₀). **PROVEN:** `layout_m3` (hypotheses `20 < A`, room), used by
+`layout_low`; with the R1 swap structure: `layout_m3x` (scratch, LayoutM3.lean). Consumers of L0: Lemmas 1–3 (E facts), Lemma 5 placement,
 Lemmas 6–7 (E′, parity), (T)/(Tg) via F9, the final assembly.
 
 ### 3.2 The exact identity
@@ -435,7 +521,8 @@ For A ≥ 20 (all core tops are ≤ 20): gcount(r, A) = gadgetCount(A) − t and
 (CHECKED, `layout_exact.py check`, against the prototype layout on a sample of n from 5000 to
 60001; in Lean: `gadgetCount_ge` gives "≥" for any list of tops (PROVEN), "−t" needs a one-line
 sharpening of `gadgetCount_le_gcount` (which has −16); the existing −16 suffices, at a cost of
-104 in hi.)
+104 in hi.) **PROVEN:** `gcount_add_coreT : gcount r A + coreT r = gadgetCount A` (A ≥ 20),
+`PowerProducts/LayoutLow.lean`.
 
 `gcount` and `gadgetCount` are `noncomputable` (`Finset.filter` with `tileOf (sv x)`), so the
 kernel cannot evaluate them directly. **Computable surrogates exist with PROVEN correctness:**
@@ -451,8 +538,8 @@ m_s := val (tileOf s).t4:
 Φ(⌊A/s⌋) − Φ(⌊A/m_s⌋) elements (`card_fiber_sv`, `nonbase_iff_index`); |baseSet| = 4 gcount
 (`card_baseSet`). ∎ With 35Φ(⌊A/s⌋) ≥ 8A/s − 61 and 35Φ(⌊A/m⌋) ≤ 8A/m + 53 and the 50 smooth
 s ≤ 250 listed in `threshold_final.py` (S_L3: those with 1/s − 1/m_s > 14.25/16000):
-**hi ≤ 1.07346·A + 342** (exact rational slope 2 − (16/35)Σ(1/s − 1/m_s), CHECKED). Size: ≈ 80
-lines + one `decide` for the 50 values m_s.
+**hi ≤ 1.07346·A + 342** (exact rational slope 2 − (16/35)Σ(1/s − 1/m_s), CHECKED).
+**PROVEN:** `gcount_upper`, `hi_upper` (`PowerProducts/LayoutLow.lean`).
 
 ### 3.3 Analytic options (no grid) and the threshold each gives
 
@@ -474,13 +561,18 @@ error 8·49·61/35 ≈ 683 plus core terms) while the true room above the ladder
 `gcount_linear` with 49 fixed + 100 T0 tops, coefficient ≈ 1.0477, interval certificates for
 A = 16920..700000) is a variant of the grid: it certifies the same F4 by intervals; it is the
 route referenced here for the formalisation (§6), and this document does not cost it again.
+(It is now in the library as `PowerProducts/LayoutLow.lean`, with 99 tops ≤ 40000 and 44
+intervals; see §3.1.)
 
 ### 3.4 The monotone grid check (recommended)
 
 For A ∈ [a, b]: gadgetCount is monotone (`gcount_mono`), so
 hi ≥ 8·Σ_{v∈L} Φ(⌊a/v⌋) − 120 (existing −16 lemma; −16 with the −t lemma), Atop ≤ b + 100, and
-NEED ≤ hi_hi(b) − ⌈a/6⌉ ≤ 1.0735b + 342 − ⌈b/6⌉ + (b − a)/6 — the script uses NEED_hi(b), and
-D_closed is monotone in NEED on regime 1 (CHECKED). Certificate: a list of intervals [a_i, b_i]
+NEED ≤ hi_hi(A) − ⌈A/6⌉ ≤ hi_hi(b) − ⌈b/6⌉ =: NEED_hi(b), *(R7, corrected justification)*
+because A ↦ hi_hi(A) − ⌈A/6⌉ is non-decreasing (from A to A + 1, hi_hi =
+⌊(107346A + 34200000)/100000⌋ grows by ≥ 1 since 107346 ≥ 100000, and ⌈A/6⌉ grows by ≤ 1);
+and D̄ is monotone in NEED for all NEED (`Dbar_mono`). (The library certificate `ivOK` avoids
+this: it bounds NEED by 8·gcF(b) − 8 − ⌈a/6⌉ directly.) Certificate: a list of intervals [a_i, b_i]
 covering [A₀, A_R] with
 
   8·Σ_{v∈L} Φ(⌊a_i/v⌋) − 120 − b_i − 100 ≥ D_closed(NEED_hi(b_i)).   (grid-R)
@@ -499,8 +591,12 @@ span); on [16122, 16817] it needs **4 intervals** with exact K_g (§4.2), above 
 A(n) ≥ A₀ ⇔ gcount(r, A₀ − 1) < G(n). With gcount(r, A₀ − 1) = gadgetCount(A₀ − 1) − t and the
 core sizes (c, t) = (4, 2), (13, 4), (6, 3), (11, 4) for r = 0..3: n₀ = 1 + max_r (c_r + 4(gc − t_r)).
 For A₀ = 16122: gadgetCount(16121) = 2116, **n₀ = 8462** (CHECKED `n_of_A.py`, also against the
-prototype layout for n ∈ [n₀ − 8, n₀ + 40]). In Lean: one evaluation of L3 at A₀ − 1 with S = all
-397 smooth s ≤ 16121 (exact), or the cheap fallback n ≤ A + 16 (PROVEN) giving n₀ = 16138.
+prototype layout for n ∈ [n₀ − 8, n₀ + 40]). *(R6, corrected)* L3 as stated ignores the 4t core
+cells ≤ 20, so it only bounds gcount(r, 16121) by gadgetCount(16121) = 2116, not 2116 − t,
+giving n₀ = 1 + 13 + 4·2116 = 8478; the first draft's "one evaluation of L3 at A₀ − 1" is not
+exact. Exact route, PROVEN: `gcount_add_coreT` (gcount = gadgetCount − t for A ≥ 20) and
+`gadgetCount_eq_gcF` (exact count over the 99 tops ≤ 40000) give `A_ge_of_count`:
+n ≥ 8462 ⇒ A ≥ 16122 (`PowerProducts/LayoutLow.lean`).
 
 ## 4. The numeric conditions
 
@@ -518,8 +614,10 @@ S_k < NEED_hi): D̄ = c_k + 4⌈(NEED_hi − S_k)/c_k⌉, n̄sq = nsq_k + ⌈(NE
   from `gcount_linear`, closed form.)
 * **(Tg) targets:** 221 ≤ Φ₆ − 2, 105 ≤ Φ₁₀ − 2, 93 ≤ Φ₁₈ − 2, 310 ≤ NEED (NEED ≥ hi − a₆ ≥ 5A/6).
 * **(O) ones:** nsq − 1 ≥ 33, which holds as soon as NEED > 12179 (nsq ≥ 43).
-* **(F) family sizes:** Φ₆ − 2 ≥ 13, Φ₁₀ − 2 ≥ 13, Φ₁₈ − 2 ≥ 13 (11 ones + flip + x\*), Φ₃₂ − 2 ≥ 3
-  (star pair + possible star single): implied by (Tg).
+* **(F) family sizes:** Φ₆ − 2 ≥ 14 (AB1: 11 ones + rung 0 + flip + x\*; R9), Φ₁₀ − 2 ≥ 13,
+  Φ₁₈ − 2 ≥ 13 (11 ones + flip + x\*), Φ₃₂ − 2 ≥ 2 (a star pair; `exists_key_pairs` gives a pair
+  as soon as there are 2 star gadgets): implied by (Tg). Lean: `NumSpec`, PROVEN in
+  `Interfaces.lean` (`numSpec`, from `roughCount_bound`).
 * **(P) patch, filler:** constants of the design (108, 50 ≥ 47 + 3): no condition on A.
 * Lean Φ bounds: 8x ≤ 35Φ(x) + 53, 35Φ(x) ≤ 8x + 53 (`roughCount_bound`, PROVEN), used at
   x = ⌊A/6⌋, ⌊A/10⌋, ⌊A/18⌋, ⌊A/32⌋ and in L3 at ⌊A/s⌋, ⌊A/m_s⌋.
@@ -534,24 +632,38 @@ S_k < NEED_hi): D̄ = c_k + 4⌈(NEED_hi − S_k)/c_k⌉, n̄sq = nsq_k + ⌈(NE
   117, (O) 16, (R) (V2, from 39576) 0 (at 39576).
 * (R) grid: 61 intervals on [16122, 39576] (112 tops, existing −16 core lemma).
 * **Binding: (T) at A₀ = 16122** (margin 0 with the L3 upper bound; exact values at A₀: supply
-  1181, B_tw 1130 (exact K), nsq 48, so 1181 − 1130 − 48 − 3 = 0). (R) is close: exact room
-  margin at A₀ is 26 (exact layout), and (R) alone fails up to A = 16055 with exact layout values.
+  1181, B_tw 1130 (exact K), nsq 48, so 1181 − 1130 − 48 − 3 = 0). The (T) statement of the
+  Lean interface is this inequality with B_tw = Σ_g K_g + 19 and nsq ≤ n̄sq. *(R4, corrected)* (R) is
+  **not** close: the first draft's "exact layout" figures (room margin 26 at A₀, (R) failing up
+  to 16055) came from `threshold_final.py` option `exact`, which sums Φ over the 49 fixed tops
+  only and ignores the 63 T0 tops ≤ 60000, so it is a lower bound, not the exact value. With the
+  true exact hi ∈ [8·gadgetCount(A) − 16, 8·gadgetCount(A) − 8] (all tops; gadgetCount(16122) =
+  2117, hi ≥ 16920): room margin at A₀ = **202**, and (R) alone fails last at **A = 12761**
+  (audit, `indep.py`). The Lean certificate (`room_all`, 44 intervals with the −16 core lemma)
+  has its own margin; it holds from 16122, which is all that is needed.
 * **Threshold: A₀ = 16122, n₀ = 8462** (§3.5).
 
 ### 4.3 Above 400 000 (PAPER)
 
 Regime 1 (NEED_hi ≤ 71 289 539, i.e. A ≤ 7.8·10⁷): supply ≥ 0.073651A − 11.3; demand ≤
 10.078(√(0.834A + 101) + 0.01) − 40.1 + 19 + 43 + (0.9068A + 342 − 12179)/476 + 3, i.e.
-0.07175A ≥ 9.21√A + 26: true for A ≥ 17 000. (R): 1.04A − 804 − A − 100 ≥ 480 +
-4(0.9068A − 11837)/476 ⇔ 0.03238A ≥ 1284: true for A ≥ 39 700 (consistent with V2). Regime 2
-(7.8·10⁷ < A ≤ 2.5·10¹⁵): n̄sq ≤ 5895 + 0.907A/23884, D̄ ≤ 23888 + 0.000152A: both trivial.
-Regime 3 (up to NEED 3.2·10³⁰, beyond 2⁵⁶): n̄sq ≤ 3.6·10⁷ + A/1.5·10⁸, D̄ ≤ 1.43·10⁸ + 2.5·10⁻⁸A,
-with A > 2.5·10¹⁵ trivial. For A ≥ 2⁵⁶ one may also use M1 (`power_products_ge`). In Lean: three
-`nlinarith` goals in (A, ρ) with ρ² ≤ 10⁴·span < (ρ+1)², one per regime.
+*(R8, corrected)* 0.071746A ≥ 9.21√A + 26 (slope 0.073651 − 0.9068/476 = 0.071746, rounded
+**down**): true for A ≥ 17 195 (the draft's "0.07175 … for A ≥ 17 000" was false at 17 000 by
+7.1; harmless, the inequality is only used above 400 000, margin ≈ 22 800 there). (R):
+1.04A − 804 − A − 100 ≥ 480 + 4(0.9068A − 11837)/476 ⇔ 0.03238A ≥ 1284.5: true for A ≥ 39 670
+(consistent with V2; PROVEN for all A ≥ 40000 in `room_lin`). *(R7)* Since D̄ and n̄sq of
+Lemma 5(c′) are valid for every NEED, the regime-1 inequality covers **all** A ≥ 400 000 (its
+left side minus right side is increasing); regimes 2 and 3 are not needed. In Lean: one
+`nlinarith` goal in (A, ρ) with ρ² ≤ 10⁴·span < (ρ+1)² (`TwinHighSpec`, A ≥ 16818), with
+correctly rounded constants.
 
 ### 4.4 Final threshold and what binds
 
 **Final theorem threshold = max(M3 conditions, layout prerequisite).**
+* **Now (2026-12-06):** the layout prerequisite is PROVEN from n ≥ 8462 (`layout_low`), so
+  M3's (T) binds: **n₀ = 8462** with the exact K_g on [16122, 16817] (node G-T); n₀ = 8690 with
+  the lag bound only; n₀ = 8818 with the closed form only (owner's fallback, removes G-T). Target
+  stays n ≥ 8462 (`research/threshold_plan.md`, last section). The items below are history.
 * With the recommended certificate (grid §3.4 + L3 + layout node L0 re-proved with `hroom`):
   M3 conditions bind: (T) at A₀ = 16122, **n₀ = 8462**; the layout prerequisite F6 (A + 200 <
   2n − j) holds there with margin ≥ 576 − 200 by (R).
@@ -562,17 +674,18 @@ with A > 2.5·10¹⁵ trivial. For A ≥ 2⁵⁶ one may also use M1 (`power_pro
 
 ## 5. Decision on D2 (half-AB pairs)
 
-**Not included; listed as optional.** D2 only adds supply to (T). With exact layout values,
-(R) alone already fails up to A = 16055 (CHECKED, `threshold_final.py`, option exact), so D2 can
-lower A₀ from 16122 to at most ≈ 16056 (n₀ ≈ 8430) — about 30 in n — at the price of a new
-pair-cancellation variant lemma, a second family split of d5/d7 coefficients and new target
-bookkeeping. The REPORT's estimate (A ≈ 12 700) assumed hi − Atop ≥ 0.045A − 100 together with a
-smaller patch (104) and per-n optimised j4; with the worst-case design of this document (patch
-108, filler 50, Atop ≤ A + 100) room binds near 16 000. If a lower threshold is wanted, the cheaper
-levers are on (R): (i) use the exact Atop (A′ is a function of A and of the parity, computable at
-grid points; the bound A + 100 is attained only for τB), (ii) the −t core lemma (+104 in hi),
-(iii) a smaller worst-case patch (108 is forced only by six odd leftovers including g_b = 19).
-These are CONJ in effect; not evaluated.
+**Not included; listed as optional.** D2 only adds supply to (T).
+*(R4, re-decided with correct numbers.)* The first draft's argument ("(R) alone fails up to
+A = 16055 with exact layout values, so D2 gains at most ≈ 30 in n") used the mislabelled
+fixed-tops-only bound. With the true exact layout, (R) alone fails last at A = 12761 and has
+≈ 200 of slack at A₀, so D2 could lower A₀ until (R) binds near A ≈ 12 800, i.e. **n ≈ 6 700**
+(consistent with the REPORT's estimate), provided the room certificate is redone down there
+(exact counts below 16122) and (T) with D2 is re-checked (CONJ, not evaluated). Decision
+unchanged: **not included** — the owner's target is n ≥ 8462 (`research/threshold_plan.md`),
+the finite certificate range covers n < 10 000, and D2 costs a new pair-cancellation variant, a
+second family split of d5/d7 coefficients and new target bookkeeping. It remains the lever if a
+lower n₀ is wanted later; the other (R) levers (exact Atop, −t core lemma, smaller worst-case
+patch) are irrelevant while (R) is not binding.
 
 The prototype v2 (`proof/construct_m3_v2.py`: J = 4 fixed, filler 50, PATCH 108, B ≥ Atop)
 works for every n ∈ [5970, 10000+] tested so far (CHECKED with `verify.check`, log
@@ -581,60 +694,147 @@ all "designed region does not fit").
 
 ## 6. Formalisation map and dependency map
 
+(Rewritten after the audit, 2026-12-06. The first draft's table is superseded; its rows are kept
+below in the new status column.)
+
 ### 6.1 Dependency map
 
 ```
-L0 layout_m3 (hroom)  ←── room lemma (grid-R §3.4 + V2 above 39576) ←── gadgetCount_ge, gcount_mono,
- │                                                                        gcount_linear, L3
- ├── Lemma 1, 2, 3, 3′ (E facts) ──┐
- ├── F9 gads_tile_count ───────────┼──→ (T), (Tg), (F)
- │                                 ↓
- │      Lemma 4, 5 (ladder) → placement (needs (R)) → Lemma 6 (gap pairing) → Lemma 7 (windows)
- │                                                          ↓
- │                         Lemma 8 + 9 (twinless; Twinless.lean + lag variant) → (T)
- │                                                          ↓
- │                         X, cancel_pairs, Lemmas 10, 11, 12 (absorber) → lemmaZ_m3
- └───────────────────────────────────────────────→ solution_of_QGs → power_products_m3 (n ≥ n₀)
-F7 (n₀ from A₀): L3 at A₀ − 1, or n ≤ A + 16.
+layout_low (PROVEN) ── L0+R1 `layout_m3x` + E `expList_facts`, `sorted_gaps` (scratch PROVEN)
+   │                       = LayoutM3eSpec
+   │
+   │   N LadderSpec (scratch: ladder_exists_mono) ─┐
+   │   W WindowSpec (scratch: patch_core, cfg_all) ─┤
+   │   P gp_aux (PROVEN, clause 6 needed) ──────────┼──→ X XSpec (exp_partition_m3) ──┐
+   │   C card_oddKeys_flatten_le (PROVEN) ──────────┘                                  │
+   │                                                                                   │
+   │   K twinless_D_exact / _lag_int (PROVEN) ──→ G-T TwinLowSpec ─┐                    │
+   │                                         └──→ F  TwinHighSpec ─┴→ TwinSpec ─────────┤
+   │   NumSpec (PROVEN in Interfaces.lean) ─────────────────────────────────────────────┤
+   │   T TargetSpec (scratch: target_bound, in progress) ──→ Z ZSpec (lemmaZ_m3) ───────┤
+   └──────────────────────────────────────────────────────────────→ M m3_of_specs (PROVEN)
+                                                                    ⇒ ∀ n ≥ 8462, Solution n
 ```
 
 ### 6.2 Lemma table
 
-| # | statement (proposed Lean) | existing / new | size | independent of |
+| # | statement (Lean) | status | reuses | depends on |
 |---|---|---|---|---|
-| L0 | `layout_m3 (n) (h20 : 20 < A(n)) (hroom : A(n) + 200 < 2n − coreJ (n%4))`: conclusion of `layout` without `103A ≤ …` | new (copy of `layout`, drop `hlinN`) | 30 lines | all others |
-| L1 | `gadgetCount_le_gcount' : gadgetCount A ≤ gcount r A + coreT r` (A ≥ 20) | optional, new | 20 | all |
-| L3 | `gcount_upper (S : List V4) (hnd) : 4 * gcount r A + Σ_{s∈S} (Φ(A/s) − Φ(A/m_s)) ≤ A` | new (`card_fiber_sv`, `nonbase_iff_index`, `card_baseSet`) | 80 | all |
-| G-R | `room_grid : ∀ A, 16122 ≤ A → A ≤ 39576 → D̄(A) + A + 100 ≤ 8 gcount r A + 4 coreT r` via the 61-interval list (`decide +kernel` over the list, `gcount_mono`, `gadgetCount_ge` with the 112 tops) | new; or the LayoutLow route (`research/scratch/m3/lean/LayoutLow.lean`, other agent) | 60 + certificate | L3 (only for NEED) |
-| G-T | `twin_grid`: (T) on [16122, 16817] with exact K_g, 4 intervals | new, `decide` | 40 | layout |
-| E | Lemmas 1, 2, 3, 3′: `expList_facts` (A ≤ 6x; (A, hi] \ {A′} ⊂ E; rough of (A/6, A] \ {k′} ⊂ E; consecutive gaps ≤ 10 except one ≤ 20 around k′; no rough inside) | new, from `layout` conjuncts, `swap_facts`, `rho_gap` | 150 | ladder, windows |
-| W | Lemma 7 windows table: `windows_ok` (`decide` on 10 odd + 45 double windows) and worst-case length 108 | new | 60 + table | E, ladder |
-| N | Lemmas 4, 5: `nest_step`, `ladder_exists (NEED)` with D, nsq bounds per regime | new; uses `complete_append_of_le` (PROVEN, `Twinless.lean`) | 150 | E, W |
-| P | Lemma 6: `gap_pairing` (pairs, grouping, hull disjointness, parity of leftovers) | partly existing (`pairUp`, `exists_key_pairs`, `exists_diff_squares`) | 150 | N, W |
-| X | `exp_partition_m3`: E ~ Qlad ++ Qfill ++ Qrest, with the twinless bound `T ≤ Σ_g T_g + 19` | new (assembles E, W, N, P) | 250 | — |
-| K | Lemma 9: lag variant of `twinless_count_bound`: hypothesis "every window [t, t+L) holds ≤ ⌊(dL + e)/210⌋ admissible" ⇒ 105k² − βk ≤ ds; the R_g/D_g/lag table by `decide` | new on top of `Twinless.lean` (PROVEN parts: `hull_packing`, `twinless_sum_bound`) | 60 + 40 | all but X |
-| C | Lemma 8: odd-key count of `l₁ ++ l₂` ≤ sum | new | 30 | all |
-| Z | `lemmaZ_m3`: hypotheses (T), (Tg), (F), 50 filler blocks, ladder complete with sum ≥ max coefficient, 11 ones per family; conclusion as `lemmaZ`. Uses `exists_key_pairs`, `lz_extract`, `cancel_pairs`, `plus_gadgets`, `absorb`, `parity_fix`, `Complete.exists_signs`, `exists_signs_perm`, `complete_append_of_le`, `complete_cons` (all PROVEN) | new | 350 | E, W, N, P, K |
-| T | target table: `target_bound` (|t_b| ≤ (310, 221, 105, 93)) by `decide` over the 45 non-AB types of `fixedTiles` | new | 50 | all |
-| F | final numeric lemmas: closed forms of §4.1 per regime (`nlinarith` with ρ = Nat.sqrt), n₀ from L3 at A₀ − 1 | new | 100 | — |
-| M | `power_products_m3 : ∀ n ≥ 8462, Nonempty (Solution n)` | new (like `power_products_of_polylog`) | 120 | — |
+| L0 | `layout_m3`, `layout_low` | **PROVEN** (`PowerProducts/LayoutLow.lean`) | `layout_gen`, `swap_facts` | — |
+| L0+R1 | `layout_m3x`: `layout_low` + explicit swap block `SWBlock` (Del, Add, Atop, k′, A ∈ Add) | PROVEN in scratch (`research/scratch/m3/lean/LayoutM3.lean`) | `swap_facts`, `mem_gadget_top` | — |
+| L1 | `gcount_add_coreT` | **PROVEN** | — | — |
+| L3 | `gcount_upper`, `hi_upper` | **PROVEN** | `card_fiber_sv`, `nonbase_iff_index` | — |
+| G-R | `room_all : RoomOK A (8 gcount + 4t)` for A ≥ 16122 | **PROVEN** (44 intervals + `gcount_linear`) | `gadgetCount_eq_gcF` | — |
+| F7 (R6) | exact n₀: `A_ge_of_count` (n ≥ 8462 ⇒ A ≥ 16122) | **PROVEN** | `gcF_16121` | — |
+| E | `expList_facts`, `sorted_gaps` (Lemmas 1, 2, 3, 3′, R2) = `EFacts` | PROVEN in scratch (LayoutM3.lean) | `mem_classRun_one` (R11(c): membership of rough x ∈ (A/6, A] in `(smoothList A).flatMap (classRun A)`, in `ExpPartition.lean`), `rho_gap` | L0+R1 |
+| N | `LadderSpec` (Lemmas 4, 5, (c′), R7: D ≤ D̄, nsq ≤ n̄sq for **all** NEED, monotone) | PROVEN in scratch (`Ladder.lean`: `ladder_exists_mono`); Quad adapter to `LadderSpec` ≈ 30 lines | `Complete`, `Dbar_mono` | — |
+| W | `WindowSpec` (Lemma 7: 10 odd + 35 double windows = 45 entries, worst case 108, joining) | windows PROVEN in scratch (`WindowsTargets.lean`: `patch_core`, `cfg_all`); joining step to `WindowSpec` open | `pairs_same_diff_isSq` | — |
+| T | `TargetSpec` (≤ 45 non-AB types, table (310, 221, 105, 93)) | in progress (`WindowsTargets.lean`, `target_bound`) | `basisCoord`, `tyAll` | — |
+| P | `gp_aux` (clauses 1–6), `gap_pairing_bound` (R3: hulls ordered within each gap) | **PROVEN** (`PowerProducts/GapPairing.lean`) | — | — |
+| K | `LagWindow`, `lagWindow_D` (anchored at g+1, E_g = e_g + 210 − d_g, R10), `twinless_D_lag_int`; rank lemma / exact bound `twinless_D_exact` (R5) | **PROVEN** (`PowerProducts/TwinlessLag.lean`) | `hull_packing` | — |
+| C | `card_oddKeys_flatten_le`, `length_eq_card_oddKeys` | **PROVEN** (TwinlessLag.lean) | — | — |
+| X | `XSpec` (`exp_partition_m3`) | open, ≈ 400 lines | `sorted_gaps`, `gp_aux`, `inR_iff`, `inD_iff`, `card_oddKeys_flatten_le` | E (as `EFacts`), N, W, P |
+| G-T | `TwinLowSpec`: (T) on [16122, 16817], exact K_g, 4 intervals | open, ≈ 60 lines + `decide` | `twinless_D_exact`, `roughCount_bound` | K |
+| F | `TwinHighSpec`: (T) for A ≥ 16818, closed form, one regime (R7, R8) | open, ≈ 120 lines | `twinless_D_lag_int`, `Nat.sqrt` | K |
+| F′ | `NumSpec` ((Tg), (F), star) | PROVEN in `Interfaces.lean` (`numSpec`) | `roughCount_bound` | — |
+| Z | `ZSpec` (`lemmaZ_m3`) | open, ≈ 400 lines | `exists_key_pairs`, `lz_extract`, `cancel_pairs`, `plus_gadgets`, `absorb`, `parity_fix`, `Complete.exists_signs`, `exists_signs_perm`, `complete_append_of_le`, `complete_cons`, `length_eq_card_oddKeys` | T |
+| M | `m3_of_specs : LayoutM3eSpec → XSpec → TwinSpec → ZSpec → ∀ n ≥ 8462, Nonempty (Solution n)` | **PROVEN** in `Interfaces.lean` (standard axioms) | `gads_tile_count`, `solution_of_QGs`, `typ_mem_of` | all |
 
-Independent groups that can be done in parallel: {L0, L1, L3, G-R}, {E}, {W}, {N}, {K, C}, {T};
-then P, X, Z; then F, M. Total new ≈ 1 800 lines (estimate).
+Missing lemmas named by the audit (R11), now in the table: the exact-K rank lemma (R5) → K
+(`exact_sum_bound`, PROVEN); monotonicity of D̄ / n̄sq in NEED (R7) → N (`Dbar_mono`,
+`nsqBar_mono`); membership of rough numbers in `classRun` → `mem_classRun_one` (PROVEN, used by
+E); exact n₀ (R6) → `A_ge_of_count` (PROVEN).
+
+**Parallel now:** X, Z, G-T, F (TwinHighSpec), and the two small adapters (N → `LadderSpec`,
+W → `WindowSpec`, T → `TargetSpec`) are independent of each other: each is stated against the
+specs, not against the other proofs. Z needs `TargetSpec` only as a lemma (state it, prove later).
+X needs `LadderSpec` and `WindowSpec` only as hypotheses (it may take them as arguments).
+**Final step:** instantiate `m3_of_specs` and move the scratch files into the library.
+
+### 6.3 Lean interfaces (R11)
+
+`research/scratch/m3/lean/Interfaces.lean` (compiles, no `sorry`, standard axioms) defines, in
+namespace `PowerProducts.M3I`: the shared notions `sqP`, `sqQ` (min/max side), `SqN` (strictly
+normalised square), `nsqBarI` (= `nsqBar` of Ladder.lean), `nonBlk`, `twinlessNB` (odd shapes of
+the non-block squares), `HullFit g lo hi k` (exactly the hypotheses of `twinless_D_exact`);
+the blocks `LowFacts`, `LayoutBody` (checked: `layout_low` has type `LowFacts ∧ LayoutBody`),
+`SWBlock`, `EFacts` (checked by a temporary file: `layout_m3e` has type `LayoutM3eSpec`; a
+negative control with `layout_m3x` is rejected); and the specs `LayoutM3eSpec`, `LadderSpec`,
+`WindowSpec`, `TargetSpec`, `XSpec`, `TwinLowSpec`, `TwinHighSpec`, `TwinSpec`, `NumSpec`,
+`ZSpec`, with `twinSpec_of`, `numSpec` and `m3_of_specs` proven.
+
+What X exports to Z and K (the audit's main concern), in `XSpec`:
+(i) `blk0` (rung-0 block) and `Lad` (squares (x, 1, Q)), with complete e1 list `1 :: Q's`,
+Σ Q ≥ NEED, 42 ≤ |Lad|, |Lad| + 1 ≤ n̄sq(NEED) (the 11 + 11 + 11 ones are any 33 of `Lad`);
+(ii) 50 filler blocks `Fill`; (iii)+(iv) the rest `Rest` with min side in [1, 20], at most one
+square with min side > 10 (its shape is then unique), max side ≤ NEED; (v) the twinless split:
+`twinlessNB Rest ≤ Σ_{g=1}^{10} k_g + 18` with `HullFit g ⌈A/6⌉ Atop k_g` (the regular gap-g
+squares, one per odd shape, with ordered hulls and residues in D_g); (vi) the permutation onto
+E (so every square lies in [⌈A/6⌉, hi]). What Z needs: exactly these plus the gadget counts,
+`2 ≤ #star`, (Tg) and (T) in the form `twinlessNB Rest + |Lad| + 5 ≤ #AB`.
 
 ## 7. Open points
 
-1. **Lemma 2/3 in Lean:** the explicit cells of g′ (k′, …) and "8k′ < A" need a small extension
-   of `swap_facts` (it states membership facts for Del, not the cells themselves). PAPER only.
-2. **Lemma 9(c)** needs the lag variant of `window_count_le` (not in `Twinless.lean`); with
-   `Twinless.lean` as it stands the (T) threshold is A = 31330 (§2.5).
-3. **The patch worst case 108** is new (prototype: 104, a latent bug); v2 uses 108 and is CHECKED
-   on the sweep range only (running).
-4. **Closed forms above 400 000** are PAPER (§4.3); the step-1 scans stop at 400 000.
-5. **(R) is near-binding:** with exact layout values (R) alone fails up to A = 16055; any loss in
-   the room certificate (e.g. without T0 tops in the grid: failure at 16177) moves A₀ up.
-6. **Atop ≤ A + 100** is used as worst case; not a gap, but a lever (§5).
+(Updated after the audit, 2026-12-06.)
+
+1. ~~Lemma 2/3 in Lean~~ — done: explicit cells of g′ in `layout_m3x`, Lemmas 1–3′ in
+   `expList_facts` / `sorted_gaps` (scratch, LayoutM3.lean).
+2. ~~Lemma 9(c) lag variant~~ — done: `TwinlessLag.lean` (anchored windows, R10; exact bound, R5).
+3. **The patch worst case 108** is new (prototype: 104, a latent bug); v2 uses 108; the audit's
+   own search confirms 108 (odd {1,3,5,7,9,19} + even {2,4,6,8}); kernel-checked in scratch
+   (`cfg_all`, `patchLen_worst`).
+4. **Closed forms above 400 000** are PAPER (§4.3, corrected R8); one regime suffices (R7); the
+   audit's sample on [4·10⁵, 10³⁰] has minimal margins (T) 23 297, (R) 13 352. Lean: `TwinHighSpec`.
+5. ~~(R) is near-binding~~ — wrong (R4): with the true exact layout (R) has ≈ 200 of slack at A₀
+   and fails last at 12761; the Lean room certificate `room_all` holds from 16122.
+6. **Atop ≤ A + 100** is used as worst case; not a gap.
 7. The **REPORT's "A ≥ 1.899n"** and **"A ≥ 27834 with current Lean facts"** are not provable as
-   stated (§3.1); replaced by §3.5 and the table of §3.3.
+   stated (§3.1); replaced by §3.5 (now `A_ge_of_count`) and the table of §3.3.
 8. The **E-region bound** for twinless squares uses span = Atop − ⌈A/6⌉ + 1; squares straddling
-   ⌈A/6⌉ cannot occur (E ⊂ [⌈A/6⌉, hi]), so no further term is needed (PAPER).
+   ⌈A/6⌉ cannot occur (E ⊂ [⌈A/6⌉, hi]), so no further term is needed (PAPER; in `XSpec` via
+   `HullFit g ⌈A/6⌉ Atop`).
+9. **New (interfaces): X must use `gp_aux` with its clause 6**, not the corollary `gap_pairing`
+   (Lemma 6(e)); otherwise the twinless constant is 20, not 19, and A₀ = 16122 is lost.
+10. **Name clash (for the library move):** `research/scratch/m3/lean/WindowsTargets.lean` defines
+    `PowerProducts.oddKeys : List ℕ`, which clashes with `PowerProducts.oddKeys` of
+    `PowerProducts/TwinlessLag.lean` (odd-multiplicity keys). Rename one before moving it.
+    Similarly Ladder.lean's `nsqBar` (Interfaces.lean uses `M3I.nsqBarI`).
+11. Lemma 1's equality case (x = A/6 only for an Add cell) is not in `expList_facts`; nothing
+    downstream uses it.
+
+## Changes after audit (2026-12-06)
+
+Audit: `research/audit_m3/findings.md` (independent sub-agent). Verdict: no fatal error; 237/237
+independent end-to-end checks in [8462, 60000]; n₀ = 8462 reproduced. Each item and its
+resolution:
+
+* **R1 (L0 statement)** — resolved: §0 states the swap structure (Del, Add, Atop, k′, A ∈ Add)
+  as part of L0; PROVEN in scratch (`layout_m3x`, `layout_m3e`); Lean statement `SWBlock`,
+  `LayoutM3eSpec` (Interfaces.lean), checked against `layout_m3e`.
+* **R2 (Lemma 3, A′ = A + 1)** — resolved: sentence added (A ∈ Add ⊂ E in the swap case);
+  PROVEN in scratch (`expList_facts`).
+* **R3 (Lemma 6(c))** — resolved: the joining rule is that of `gp_aux` (PROVEN), whose clause 5
+  is the hull order and clause 6 the leftover position; Lemma 6 rewritten. New finding: the count
+  "≤ 2 non-block squares above Atop" needs clause 6 (open point 9).
+* **R4 (mislabelled "exact" figures, D2)** — resolved: §4.2, §5, §7 corrected (room margin 202
+  at A₀, (R) fails last at 12761); D2 re-decided with correct numbers (could reach n ≈ 6700;
+  still not included, owner's target n ≥ 8462).
+* **R5 (exact K on [16122, 16817])** — resolved: §2.5 corrected (lag bound alone: A₀ = 16570,
+  n₀ = 8690); the rank lemma is PROVEN (`exact_sum_bound`, `twinless_D_exact`); node G-T
+  (`TwinLowSpec`) uses it. Threshold unchanged: n₀ = 8462.
+* **R6 (n₀ via L3 not exact)** — resolved: §3.5 corrected (L3 gives 8478); exact route PROVEN
+  (`A_ge_of_count`).
+* **R7 (monotonicity of D̄, n̄sq)** — resolved: Lemma 5(c′): the regime-1 bounds hold for every
+  NEED and are monotone (PROVEN in scratch, `ladder_exists_mono`); §3.4 justification corrected;
+  regimes 2–3 dropped from §4.3.
+* **R8 (numerical slips §4.3)** — resolved: 0.071746 (rounded down), valid from A ≥ 17 195;
+  1284.5 / 39 670.
+* **R9 (small inconsistencies)** — resolved: 35 + 10 = 45 window entries; (F) for AB1 is 14;
+  unused reserved filler blocks go back into the rest (§2.5); `power_products_ge` is
+  n ≥ 2⁵⁶ + 42000 and M3 needs no regime bound (R7); the v2/document X-rule difference is noted
+  in the audit and harmless (the Lean interface follows the document: always a star pair).
+* **R10 (window hypothesis)** — resolved: §2.5 states the anchored form (start g + 1,
+  E_g = e_g + 210 − d_g), PROVEN (`lagWindow_D`).
+* **R11 (interfaces)** — resolved: §6 rewritten; Lean specs for every remaining node in
+  `research/scratch/m3/lean/Interfaces.lean`, with the composition `m3_of_specs` proven; the four
+  missing lemmas of R11 are placed in the table (§6.2).
