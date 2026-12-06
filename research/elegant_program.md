@@ -25,3 +25,16 @@ Starting point for all: `exp/elegant-proof` (`research/elegant/results.md`: bina
 universal identities R6, obstructions N1–N3). Computation is for discovery (patterns, obstructions),
 never a substitute for a general proof. Each workstream keeps a `SCORECARD.md` with the current
 best candidate proof's ideas / exceptional cases / constants / page estimate.
+
+## Sprint plan (2026-12-06 20:20 UTC → 02:40 UTC): a 5-page proof underpinned by Lean
+
+Results so far: E1 search-free binary construction (TESTED n ∈ [401, 5098]); E2 odd run (LEAN
+coverage); E3 classification (LEAN) — paused; E4 doubling lemmas (LEAN) — paused; E5 absorber (LEAN).
+
+Tracks: A integration + conditional Lean theorem (`exp/binary-final`); B design simplification for
+the paper, time-boxed 90 min (`exp/binary-design`); C/D obligation proofs (paper, then Lean), split
+per obligation once A has stated them; P the paper (`exp/paper`, `research/paper/`); R independent
+referee of the paper proof. Gates: T+1:45 design freeze (E1 as is, or B's variant only if strictly
+simpler and numerically verified); T+4:30 no new mathematics; T+6:00 everything pushed, handoff
+current. Target theorem: `∀ n ≥ n₀, Nonempty (Solution n)` by the binary design with n₀ ≤ 5398,
+then an alternative final theorem using the existing certificates below n₀.
