@@ -89,7 +89,15 @@ a sublist of 2m pairs and their matching into squares `Lad` (p = 1) with |Lad| �
 with p = 1 (any rule). Alternative deliverable: a proof that the natural gap-1 squares
 themselves (GapPairing rule) contain such a sublist.
 
-**I4 (unassigned — please assign): layout facts below 8462.** `LayoutM3eSpec` and `LowFacts`
+**I4 — exact form (2026-12-06, `lean/W1Interfaces.lean`, `LayoutW n₁ A₀`).** For every n ≥ n₁:
+∃ r A gads Del Add Atop kh with **A₀ ≤ A**, **A + 210 ≤ 2n − coreJ r** (= hi; the only room W1
+needs: 108 window cells above Atop ≤ A + 100), `SWBlock r A Del Add Atop`,
+`EFacts A hi Del (expList …) Atop kh`, `LayoutBody n r A gads Del Add` (unchanged M3 defs).
+No `RoomOK`, no `100000·hi ≤ 107346·A + …`, no exact gadget-count identity. Ladder and Fill
+need no top room (taken inside E). If the windows are later replaced by a window-free parity
+lemma, the room condition drops to A + 100 < hi (already in `LayoutBody` as A + 200 < N − j).
+
+**I4 (background — please assign): layout facts below 8462.** `LayoutM3eSpec` and `LowFacts`
 are stated for n ≥ 8462 (`16122 ≤ A`, exact count certified to 40000 from 16122). W1 needs the
 same conclusions (`LayoutBody`, `SWBlock`, `EFacts`) for n ≥ n₁: rerun the exact-count grid down
 to A₀(n₁) and check which steps of `layout_m3e` use `16122 ≤ A` (most need only A > 400 or so).
@@ -109,7 +117,8 @@ This is a mechanical decide/grid job and on the critical path of every phase.
 | ZQ | ZSpec variant with zero-sum quads | levers agent / H2 (to assign) | OPEN (weak_sidon in scratch) |
 | T | count: T_W(A) + |Lad| + 5 ≤ Φ₆ + Φ₁₀ + Φ₁₈ − 6 | lead, from H1's T_W | OPEN |
 | G | targets: (221,105,93) ≤ (Φ₆,Φ₁₀,Φ₁₈) − 2 (phase 1) or I2a (phase 2) | lead | phase 1: arithmetic |
-| M | composition `w1_of_specs` (copy of `m3_of_specs`) | lead | OPEN (easy once specs fixed) |
+| M | composition `w1_of_specs` | lead | **PROVEN (scratch)** `lean/W1Interfaces.lean`, axioms standard |
+| Z0 | `ZSpecW twinlessNB 221 105 93` (= ZSpec) | M3 | **PROVEN** `zSpecW_m3` |
 
 Dependency map: L → (E facts) → X1 → {X2, X3, X4} → XSpecW; XSpecW + Z(′) + T + G → M.
 
@@ -156,3 +165,4 @@ Consequences for W1:
 ## 6. Log
 * 2026-12-06: plan written; ZSpec reuse identified; interfaces I1–I4 defined.
 * 2026-12-06: zero-sum quads evaluated (§5a): phase 1 reachable without H1, n₁ ≈ 3400–3900.
+* 2026-12-06: `lean/W1Interfaces.lean`: ZSpecW, LayoutW (I4), XSpecW, NumW; `w1_of_specs` and `zSpecW_m3` compile (propext, Classical.choice, Quot.sound).
