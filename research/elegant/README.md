@@ -26,10 +26,13 @@ purely additive zero-sum partition problem on two arithmetic progressions of exp
 
 **Relevance to M4 (finite range 1001..8461).** Even before a proof, a binary-design certificate is
 checked by `column_design_balanced` with *linear* sums only (column sums and Σ i·e of size ~n·N),
-no big-integer powers. **LEAN**: `certs/Bin1000.lean` (n = 1000, ~6 s) and `certs/Bin8000.lean`
-(n = 8000, ~37 s) check `Nonempty (Solution n)` via `designOK_balanced` + `fastPermCheck`,
-axioms propext, Classical.choice, Quot.sound only. Generator: `emit_lean.py n out.lean`
-(n ≢ 1 mod 4 so far; n ≡ 1 needs the extra base 3j in the certificate format).
+no big-integer powers. **LEAN**: `certs/Bin{1000,1001,8000,8461}.lean` check
+`Nonempty (Solution n)` via `designOK_balanced` / `designOK1_balanced` (n ≡ 1 mod 4, extra base 3j)
++ `fastPermCheck`, axioms propext, Classical.choice, Quot.sound only, in 4 s / 5 s / 27 s / 32 s
+(whole file, single core, `decide +kernel`, `noncomputable def`). Generator:
+`emit_lean.py n out.lean` (design search < 1 s at n = 8461). Estimated cost for all of 1001..8461:
+≈ 7461 × ~17 s ≈ 35 core-hours of Lean, less if several n share one file (imports amortised).
+Design search failures at seeds 0–5 (retried with more seeds): 728, 1288, 1319, 1351, 1384, 1448.
 And the explicit families make a uniform-in-n construction (direction 6) plausible.
 
 Negative results (N1–N3): local extension Solution(n) → Solution(n+k), interval induction and

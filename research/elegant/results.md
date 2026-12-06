@@ -80,8 +80,12 @@ run of consecutive V elements.
 `emit_lean.py` turns a binary design into a column-grouped list `cols : List Col` and the theorem
 `certified_binary_n : Nonempty (Solution n)` with `eqProd := designOK_balanced cols (by decide)`
 (linear column sums and Σ i·e only) and `valid := isPermOfRange_of_fastPermCheck (by decide)`.
-Checked: n = 1000 in ~6 s, n = 8000 in ~37 s (`lake env lean`, single core),
-axioms [propext, Classical.choice, Quot.sound]. Restriction: n ≢ 1 (mod 4) for now.
+For n ≡ 1 (mod 4) the extra base 3j sits on the lhs and `designOK1_balanced` checks the columns
+3 and j with a ghost exponent (`gx`) plus `count 3 = count j = 1` (`Binary.lean`, LEAN).
+Checked (whole file incl. imports, single core): n = 1000: 4 s, 1001: 5 s, 8000: 27 s, 8461: 32 s,
+axioms [propext, Classical.choice, Quot.sound]. Profile at n = 8461 before tuning: kernel type
+checking 12 s, `decide` elaboration 8.6 s, code generation ~10 s; `decide +kernel` and
+`noncomputable def` remove most of the latter two.
 
 ## Negative results / obstructions
 

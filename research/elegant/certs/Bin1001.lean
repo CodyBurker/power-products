@@ -221,7 +221,7 @@ theorem designOK1_balanced (j e : ℕ) (cols : List Col) (h : designOK1 j e cols
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-def cols1001 : List Col := [
+noncomputable def cols1001 : List Col := [
   (1, [(0, 511, true), (1, 1501, false), (2, 1779, false), (3, 1362, false), (4, 995, false), (5, 1018, false), (6, 1994, false), (7, 1749, false), (8, 1357, false), (9, 1443, false), (10, 1998, true)]),
   (3, [(0, 1547, false), (1, 1346, true), (2, 1358, true), (3, 1699, false), (4, 1359, true), (5, 1838, false), (6, 1593, false), (7, 1970, false), (8, 1445, true), (9, 1394, true)]),
   (5, [(0, 1381, true), (1, 1005, true), (2, 1379, false), (3, 1383, true), (4, 1986, true), (5, 1385, false), (6, 1003, true), (7, 1999, false), (8, 1995, false)]),
@@ -477,8 +477,8 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem certified_binary_1001 : Nonempty (Solution 1001) :=
   ⟨{ lhs := sideList true cols1001 ++ [(3 * 499, 1745)], rhs := sideList false cols1001,
-      valid := isPermOfRange_of_fastPermCheck (by decide),
-      eqProd := designOK1_balanced 499 1745 cols1001 (by decide) }⟩
+      valid := isPermOfRange_of_fastPermCheck (by decide +kernel),
+      eqProd := designOK1_balanced 499 1745 cols1001 (by decide +kernel) }⟩
 
 end PowerProducts.Elegant
 

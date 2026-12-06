@@ -10,7 +10,7 @@ from binary_residual import odd, v2
 
 n = int(sys.argv[1])
 out = sys.argv[2]
-for seed in range(10):
+for seed in range(int(os.environ.get("SEEDS", "10"))):
     try:
         f, extra, w = construct(n, seed=seed, timeout=10.0)
         break
@@ -32,12 +32,12 @@ body = ",\n  ".join(
     for k, es in sorted(cols.items()))
 if extra:
     proof = (f"⟨{{ lhs := sideList true cols{n} ++ [(3 * {extra // 3}, {ey})], rhs := sideList false cols{n},\n"
-             f"      valid := isPermOfRange_of_fastPermCheck (by decide),\n"
-             f"      eqProd := designOK1_balanced {extra // 3} {ey} cols{n} (by decide) }}⟩")
+             f"      valid := isPermOfRange_of_fastPermCheck (by decide +kernel),\n"
+             f"      eqProd := designOK1_balanced {extra // 3} {ey} cols{n} (by decide +kernel) }}⟩")
 else:
     proof = (f"⟨{{ lhs := sideList true cols{n}, rhs := sideList false cols{n},\n"
-             f"      valid := isPermOfRange_of_fastPermCheck (by decide),\n"
-             f"      eqProd := designOK_balanced cols{n} (by decide) }}⟩")
+             f"      valid := isPermOfRange_of_fastPermCheck (by decide +kernel),\n"
+             f"      eqProd := designOK_balanced cols{n} (by decide +kernel) }}⟩")
 with open(out, "w") as fh:
     fh.write(f"""import PowerProducts.Basic
 import PowerProducts.CubeCert
@@ -50,7 +50,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
     fh.write(f"""
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-def cols{n} : List Col := [
+noncomputable def cols{n} : List Col := [
   {body}]
 
 set_option maxRecDepth 100000 in
