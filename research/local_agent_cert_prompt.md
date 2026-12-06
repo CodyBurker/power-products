@@ -12,7 +12,7 @@ Power Products conjecture: for every n ≥ 3, split 1..2n into n pairs (a, b) on
 
 - Lean proves `Nonempty (Solution n)` for 3 ≤ n ≤ 1000 (`solution_of_le_1000`,
   `PowerProducts/Certificates/Range.lean`, one kernel-checked certificate per n) and for
-  n ≥ 2⁵⁶ + 10⁶ (`power_products_ge`, `PowerProducts/Large.lean`).
+  n ≥ 2⁵⁶ + 42000 (`power_products_ge`, `PowerProducts/Large.lean`).
 - Another agent is lowering the general theorem's threshold. Whatever it reaches, the range from
   1001 up to roughly 10 000 will need per-n certificates. That is your job.
 

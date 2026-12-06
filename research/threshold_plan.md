@@ -1,7 +1,7 @@
 # Lowering the threshold: plan and cost model (2026-12-05, after M1)
 
-State: `power_products_ge` (Lean) covers n ≥ 2⁵⁶ + 10⁶; `solution_of_le_1000` covers n ≤ 1000.
-Gap: 1000 < n < 2⁵⁶ + 10⁶.
+State: `power_products_ge` (Lean) covers n ≥ 2⁵⁶ + 42000; `solution_of_le_1000` covers n ≤ 1000.
+Gap: 1000 < n < 2⁵⁶ + 42000.
 
 ## Cost model (measured, `research/plan_full_lean.md` §2, `lean_big_certificates.md`)
 
@@ -147,3 +147,21 @@ Full report: `research/scratch/m3/REPORT.md`. Construction `research/scratch/m3/
 
 **G2 (Lean) started:** proof document `research/m3_proof.md` (then an independent audit), and the
 statement-stable Lean pieces (gap pairing, twinless counting) by sub-agents.
+
+## Layout prerequisite (2026-12-06, owner's question)
+
+The thresholds above (8909, 27850) did **not** account for the hypothesis of the Lean theorem
+`layout`. It was `10 ^ 6 ≤ n`; by recompiling the unchanged proof it is now `42000 ≤ n`
+(exact limit of the proof: 41821; binding step `103 A ≤ 100 (2n − j)` from `gcount_linear`'s
+worst-case error of ≈ 101.5 gadgets). So:
+
+| Stage | M3 conditions hold from | layout available from | theorem threshold |
+|---|---|---|---|
+| today's Lean layout | 27850 | 42000 | **42000** (layout binds) |
+| + sharp layout facts on [8909, 42000) | 8909 | 8909 (to be proved) | **8909** |
+
+Work item "layout_low": the layout size facts for 8909 ≤ n < 42000. Options: (i) kernel grid check
+of exact `gcount r A` (monotone in A) on a geometric grid, 4 residues r; (ii) sharper
+`gcount_linear` (all tiles including t0, better error term). To be costed in `research/m3_proof.md`.
+If neither is cheap, per-n certificates would have to reach 42000 (≈ 150 CPU-h, 6 GB: not acceptable),
+so this item is on the critical path.

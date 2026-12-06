@@ -11,8 +11,8 @@ _Last updated: 2026-12-05 (research run 1 in progress)._
 
 **Milestone M1 reached 2026-12-05: `power_products_large : ∃ N₀, ∀ n ≥ N₀, Nonempty (Solution n)`
 is PROVEN in Lean** (`PowerProducts/Large.lean`; axioms propext, Classical.choice, Quot.sound only;
-`scripts/check.sh` passes), with the explicit threshold **`power_products_ge : ∀ n ≥ 2⁵⁶ + 10⁶`**
-(≈ 7.2·10¹⁶). The infinite case is settled formally. Remaining: the finite range 3 ≤ n < 2⁵⁶ + 10⁶
+`scripts/check.sh` passes), with the explicit threshold **`power_products_ge : ∀ n ≥ 2⁵⁶ + 42000`**
+(≈ 7.2·10¹⁶). The infinite case is settled formally. Remaining: the finite range 3 ≤ n < 2⁵⁶ + 42000
 (Lean-certified today: n ≤ 1000), by lowering the threshold and/or uniform constructions.
 
 Milestone reached 2026-12-05: a **computer-assisted proof** (Python-checked, not Lean) covers every
@@ -40,7 +40,8 @@ is `research/plan_full_lean.md`.
 | Base selection: core gadgets excluded; `gcount r A` (non-core gadgets with max ≤ A) grows by ≤ 1 per step and is unbounded; `selA r G` (least A with ≥ G) has `gcount = G` exactly; `|baseSet r A| = 4·gcount r A` | PROVEN (standard axioms) | `PowerProducts/Base.lean` |
 | 7-rough sequence ρ(i) = 210⌊i/48⌋ + RES[i mod 48]: coprime, Φ(ρ(i)) = i+1, every rough number is some ρ(i), ρ(i+48) = ρ(i)+210, gaps ∈ {2,4,6,8,10} | PROVEN (standard axioms; residues kernel-checked) | `PowerProducts/RoughSeq.lean` |
 | (B1) class structure: x ≤ A is a non-base iff its rough index lies in [Φ(A/max τ), Φ(A/s)) (`nonbase_iff_index`); for rough k: k ≤ y ↔ Φ(k) ≤ Φ(y) | PROVEN (standard axioms) | `PowerProducts/Classes.lean` |
-| **`power_products_ge`: ∀ n ≥ 2⁵⁶ + 10⁶, `Nonempty (Solution n)`; `power_products_large`** (construction M1) | PROVEN (standard axioms) | `PowerProducts/Large.lean`, `research/asymptotic_proof.md` |
+| **`power_products_ge`: ∀ n ≥ 2⁵⁶ + 42000, `Nonempty (Solution n)`; `power_products_large`** (construction M1) | PROVEN (standard axioms) | `PowerProducts/Large.lean`, `research/asymptotic_proof.md` |
+| M3 pieces: `gap_pairing`, `gap_pairing_bound` (sorted even list → equal-gap squares + ≤ 1 leftover pair per gap, ordered hulls); `twinless_count_bound`, `hull_packing`, `two_mul_sqrt_le`, `complete_append_of_le`, `exists_signs_append_of_le` | PROVEN (standard axioms) | `PowerProducts/GapPairing.lean`, `PowerProducts/Twinless.lean` |
 | Basic library: `prodPow` algebra (append, perm, `= List.prod`), `isPermOfRange_iff` (↔ `List.Perm` of `range' 1 m`), `Solution.ofPerm`, `Solution.swap`, `Solution.length` | PROVEN (standard axioms only) | `PowerProducts/Basic.lean` |
 | Cube gadget: multiplicative 3-cube of bases + additive 3-cube of exponents, sides by parity, is balanced (`cube_balanced`); balanced gadgets combine (`prodPow_flatMap_balanced`) | PROVEN (propext only) | `PowerProducts/Cube.lean`, `research/cube_gadgets.md` |
 | Cube-gadget construction (≈ 99% cubes + 32-number CP-SAT repair) solves n = 2000, 2200, …, 3400 | COMPUTATIONALLY VERIFIED | `scripts/cube_construct.py` |
@@ -71,7 +72,7 @@ of class runs s·ρ_i, i ∈ [Φ(A/m_s), Φ(A/s)), over ≤ (log₂A+1)⁴ smoot
 with deletions D = chunk squares of shape (s·g, 210s) + ≤ 95(|D|+1) leftovers), `AbsorbAll`
 (Lemma Z steps 1, 3–5: singles X with blocks + odd-weight single + three absorber families with
 ≥ 210 blocks / K 210-squares per direction ⇒ gadgets of total defect 0, parity included),
-`GadCounts`, `RoughRows`, `Layout` (Lemma B in full: for n ≥ 10⁶, core + gadgets + parity swap with
+`GadCounts`, `RoughRows`, `Layout` (Lemma B in full: for n ≥ 42000, core + gadgets + parity swap with
 [1, 2n] ~ core ++ gadget cells ++ E, E = class runs \ Del ++ Add ++ (A, 2n − j] \ Del, #odd(E)
 even, |E| = 4·#gadgets, N ≤ 2A + 26, 103A ≤ 100(N − j)), `LemmaZ` (§4 in full: gadgets with
 types in Ty and squares Qreg ++ Qirr, with enough blocks, 210-squares, AB gadgets and a star pair,

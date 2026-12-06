@@ -5,7 +5,7 @@ import PowerProducts.Orient
 /-!
 # Lemma B: the base layout with the parity swap (`research/asymptotic_proof.md` §1)
 
-For `n ≥ 10⁶`, `r = n mod 4`, `G = (n − c_r)/4` and `A = selA r G`, `layout` gives the gadget
+For `n ≥ 42000`, `r = n mod 4`, `G = (n − c_r)/4` and `A = selA r G`, `layout` gives the gadget
 list `gads` (the non-core gadgets of max cell ≤ A, up to the parity swap), the swap lists `Del`
 (cells of the new gadget g′) and `Add` (cells of the removed gadget g_G with max cell A), and the
 exponent list `E = (class runs \ Del) ++ Add ++ ((A, N − j] \ Del)` such that
@@ -712,7 +712,7 @@ theorem layout_gen (n r A : ℕ) (sw : Bool) (Del Add : List ℕ) (extra : List 
 
 open Classical in
 /-- **Lemma B** (base layout with the parity swap), `research/asymptotic_proof.md` §1. -/
-theorem layout (n : ℕ) (hn : 10 ^ 6 ≤ n) :
+theorem layout (n : ℕ) (hn : 42000 ≤ n) :
     ∃ (r A : ℕ) (gads : List (Tile × ℕ)) (Del Add : List ℕ),
       let N := 2 * n
       let cl := (coreL r).map (CoreEntry.pair N)

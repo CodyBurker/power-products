@@ -1,7 +1,7 @@
 import PowerProducts.AbsorbAll
 
 /-!
-# Gap pairing (M3 scratch, `research/scratch/m3/REPORT.md` §1 Step 1)
+# Gap pairing (M3, `research/scratch/m3/REPORT.md` §1 Step 1)
 
 A strictly increasing list `L` of even length is cut into neighbour pairs
 `(L[0], L[1]), (L[2], L[3]), …`. Pairs with the same gap are joined into additive squares

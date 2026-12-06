@@ -2,7 +2,7 @@ import Mathlib
 import PowerProducts.Signs
 
 /-!
-# Counting twinless squares (scratch, `research/scratch/m3/REPORT.md` §4)
+# Counting twinless squares (M3, `research/scratch/m3/REPORT.md` §4)
 
 * `window_count_le` / `sum_range_le_sum_of_windows` — (1) the `i`-th smallest offset is at least
   `m + 210 * (i / d)` when every window of 210 consecutive integers holds at most `d` admissible

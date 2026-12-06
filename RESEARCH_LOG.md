@@ -907,3 +907,24 @@ basis targets) and the counting lemmas, which are checked by scripts.
   coefficient; all AB gadgets absorb; non-AB pairs take equal-shape twins.
 - CHECKED: every n in [5198, 14000]; samples to 198901. Provable (paper): n ≥ 8909 with sharper
   layout facts, n ≥ 27850 with today's Lean layout facts. Gate G1 passed; G2 (Lean) started.
+
+## 2026-12-06 — `layout` prerequisite lowered from 10⁶ to 42000; first two M3 Lean lemmas
+
+- Owner's question: does the M3 figure n ≥ 8909 account for `layout`'s hypothesis `10 ^ 6 ≤ n`?
+  **No.** REPORT.md's "n ≥ 27850 with today's Lean layout facts" did not either: both assumed the
+  layout size facts at n where Lean does not yet prove them.
+- Experiment (recompile of the unchanged proof): `layout` compiles with `41821 ≤ n`, fails at
+  41820. The single binding step is `103 A ≤ 100 (2n − j)`, from `gcount_linear`
+  (104 A − 81200 ≤ 800 · gcount; 49 fixed tiles, worst-case rough-count error ≈ 101.5 gadgets).
+  Everything else in `layout` needs only 1 ≤ G, 20 < A, A + 200 < 2n − j, 2n ≤ 2A + 26.
+- Library changed: `layout (hn : 42000 ≤ n)`, `power_products_of_polylog … ∀ n ≥ A₀ + 42000`,
+  `power_products_ge : ∀ n ≥ 2⁵⁶ + 42000` (kept positivity of the polylog term for `omega`).
+  `scripts/check.sh` passes.
+- Consequence: an M3 theorem built on today's `layout` has threshold max(M3 conditions, 42000).
+  Getting to n ≈ 8909 needs a new layout statement for 8909 ≤ n < 42000 (sharp size facts; a
+  monotone grid check of exact `gcount r A`, or a sharper `gcount_linear`). Added to the proof
+  document's dependency map (sub-agent briefed).
+- M3 Lean lemmas by sub-agents, moved into the library after check: `PowerProducts/GapPairing.lean`
+  (`gap_pairing`, `gap_pairing_bound`), `PowerProducts/Twinless.lean` (`twinless_sum_bound`,
+  `twinless_count_bound`, `twinless_count_lt`, `hull_packing`, `two_mul_sqrt_le`,
+  `complete_append_of_suffix`, `complete_append_of_le`, `exists_signs_append_of_le`).
