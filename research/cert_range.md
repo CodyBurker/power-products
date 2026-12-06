@@ -255,3 +255,5 @@ _Appended as blocks are produced; each entry is committed with the block._
 * Batch 1969..1993: Lean-certified, aggregate ok, M_lean=1993 (05:50Z)
 
 * Batch 1994..2018: Lean-certified, aggregate ok, M_lean=2018 (05:52Z)
+
+* Batch 2825..2849: Lean-certified, aggregate ok, M_lean=2018 (05:55Z)
