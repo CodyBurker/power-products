@@ -559,6 +559,39 @@ theorem room412 {n r A : ℕ} (hn : 5214 ≤ n) (hr : r = n % 4)
 theorem layoutW_5214 : LayoutW 5214 10010 412 :=
   layoutW_of_room (by norm_num) (by norm_num) (by norm_num)
     (fun _ _ _ hn hr hc ht => room412 hn hr hc ht)
+
+/-! ### Room 457: `A + 457 ≤ hi` for `n ≥ 5398` -/
+
+/-- Grid for margin 456 on `[10331, 16121]` (`grids.py 456 10331`, 88 intervals). -/
+def pts456 : List ℕ := [10331, 10332, 10336, 10344, 10360, 10362, 10368, 10370, 10376, 10384, 10392, 10408, 10416,
+  10420, 10424, 10430, 10432, 10434, 10440, 10448, 10456, 10460, 10464, 10472, 10476, 10480,
+  10482, 10488, 10490, 10496, 10504, 10506, 10512, 10528, 10536, 10544, 10560, 10568, 10576,
+  10584, 10608, 10624, 10640, 10656, 10672, 10696, 10736, 10776, 10800, 10832, 10864, 10904,
+  10936, 10992, 11056, 11112, 11168, 11256, 11328, 11392, 11464, 11536, 11600, 11696, 11784,
+  11888, 12000, 12120, 12216, 12344, 12456, 12592, 12720, 12848, 12992, 13136, 13280, 13448,
+  13648, 13840, 14056, 14280, 14488, 14712, 14944, 15216, 15472, 15792]
+
+theorem pts456_ok : tChk 456 16121 pts456 = true := by decide +kernel
+
+theorem gcF_10330 : gcF 10330 = 1350 ∧ gcF 10331 = 1350 := by decide +kernel
+
+/-- Every `n ≥ 5398` with a top cell `A` of the right count: `10332 ≤ A`, `A + 457 ≤ hi`. -/
+theorem room457 {n r A : ℕ} (hn : 5398 ≤ n) (hr : r = n % 4)
+    (hc : (coreL r).length + (coreR r).length + 4 * gcount r A = n) (ht : topCell A) :
+    10332 ≤ A ∧ A + 457 ≤ 2 * n - coreJ r := by
+  obtain ⟨g1, g2⟩ := gcF_10330
+  have h1 : 10330 < A := A_gt_of_n hr hc (by norm_num) (by norm_num) (by omega)
+  have h2 : 10332 ≤ A := by
+    by_contra h
+    exact no_top_of_gcF (a := 10331) (b := 10331) (by norm_num) (by rw [g2]; exact g1.symm)
+      (by norm_num) (by omega) (by omega) ht
+  have := room_of_grid pts456_ok (by norm_num) (by norm_num) hr hc ht (by omega)
+  exact ⟨h2, by omega⟩
+
+/-- **I4, room 457.** `LayoutW 5398 10332 457` (sharp: `A + 457 ≤ hi` fails at n = 5397). -/
+theorem layoutW_5398 : LayoutW 5398 10332 457 :=
+  layoutW_of_room (by norm_num) (by norm_num) (by norm_num)
+    (fun _ _ _ hn hr hc ht => room457 hn hr hc ht)
 /-! ## Part 4: phase 2 — the object without the room condition, `n ≥ 1110` -/
 
 open Classical in
@@ -861,3 +894,4 @@ end PowerProducts
 #print axioms PowerProducts.W1L.layoutW0_1110
 #print axioms PowerProducts.W1L.layoutBody_of_W
 #print axioms PowerProducts.W1L.layoutW_5214
+#print axioms PowerProducts.W1L.layoutW_5398

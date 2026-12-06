@@ -117,3 +117,8 @@ seed `A + 102 ≤ p0 ≤ A + 147` (p0 = A + 102, or x + 2 if the pair (x, x+1) m
 with u, u+1 ∈ E, u + 1 < p0, `Atop ∉ {u−1, u, u+1, u+2}`, `x + 1 < u ∨ u + 1 < x`, u ≠ seed
 starts. Uppers = top `5 + m` of the good slots `A + 2 + 2k` (k < 21); ≥ 17 good slots by
 `goodB_count` (`decide +kernel` over offsets a, e < 61). Whole file ≈ 15 s.
+
+### Room 457 — PROVEN
+`layoutW_5398 : LayoutW 5398 10332 457` (sharp: A + 457 ≤ hi fails at n = 5397). `room457`:
+`gcF 10330 = gcF 10331 = 1350` ⇒ A ≥ 10332 for n ≥ 5398; grid `tChk 456 16121 pts456`
+(88 intervals) via `room_of_grid`; `room_all` above 16121.
