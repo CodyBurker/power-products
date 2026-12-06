@@ -348,4 +348,364 @@ theorem two_natAbs_gDefect_le {g : SignedGroup} (h : ZeroSum g) (E : ℕ)
     _ = (g.length - 1) * (2 * lhsSum g) := by ring
     _ ≤ (g.length - 1) * (g.length * E) := Nat.mul_le_mul_left _ h3
 
+/-! ## C. The absorber fields of `LayoutOK`, reduced to counting -/
+
+/-- The fields of `LayoutOK` other than `parity`. -/
+structure LayoutPre (n : ℕ) (L : Layout) (m t w : ℕ) : Prop where
+  len : (∀ k ∈ colKeys n, colStart n L k + ((L.groups k).map List.length).sum = colLen n k) ∧
+    start1 n + L.junk.length = colLen n 1
+  ghost : n % 4 = 1 → L.j ∈ colKeys n ∧ L.j ≠ 3 ∧ 3 ∈ colKeys n ∧ 3 * L.j ≤ 2 * n ∧
+    2 * n < 4 * oddPart (3 * L.j) ∧ L.g3.length ≤ colLen n 3 ∧
+    lhsSum L.gj + L.e = rhsSum L.gj ∧ lhsSum L.g3 + L.e = rhsSum L.g3
+  zero : ∀ k ∈ colKeys n, ∀ g ∈ L.groups k, ZeroSum g
+  cover : (layoutExps n L).Perm (expList n L.j)
+  bank1 : 1 ∈ layoutSizes n L
+  bank2 : 2 ∈ layoutSizes n L
+  bank4 : m ≤ (layoutSizes n L).count 4
+  bankW : t ≤ (layoutSizes n L).count w
+  wRange : 4 < w ∧ w ≤ 4 * m + 4
+  maxBound : ∀ d ∈ layoutSizes n L, d ≤ 4 * m + 4 + t * w
+
+theorem layoutOK_iff (n : ℕ) (L : Layout) (m t w : ℕ) :
+    LayoutOK n L m t w ↔ LayoutPre n L m t w ∧ Even (layoutSizes n L).sum :=
+  ⟨fun h => ⟨⟨h.len, h.ghost, h.zero, h.cover, h.bank1, h.bank2, h.bank4, h.bankW, h.wRange,
+    h.maxBound⟩, h.parity⟩,
+   fun h => ⟨h.1.len, h.1.ghost, h.1.zero, h.1.cover, h.1.bank1, h.1.bank2, h.1.bank4, h.1.bankW,
+    h.1.wRange, h.1.maxBound, h.2⟩⟩
+
+/-! ### Membership and counts (bank1, bank2, bank4, bankW) -/
+
+theorem mem_layoutSizes_iff (n : ℕ) (L : Layout) (d : ℕ) :
+    d ∈ layoutSizes n L ↔ (∃ k ∈ colKeys n, ∃ g ∈ L.groups k, (gDefect g).natAbs = d) ∨
+      d ∈ junkSizes (start1 n) L.junk ∨
+      (n % 4 = 1 ∧ d = (gDefect L.gj + gDefect L.g3).natAbs) := by
+  unfold layoutSizes
+  simp only [List.mem_append, List.mem_flatMap, List.mem_map, or_assoc]
+  split_ifs with h <;> simp [h]
+
+/-- **bank1 / bank2**: a group of defect `±d` in some column puts `d` in the bank. -/
+theorem bank_mem {n : ℕ} {L : Layout} {k : ℕ} {g : SignedGroup} {d : ℕ}
+    (hk : k ∈ colKeys n) (hg : g ∈ L.groups k) (hd : (gDefect g).natAbs = d) :
+    d ∈ layoutSizes n L :=
+  (mem_layoutSizes_iff n L d).2 (Or.inl ⟨k, hk, g, hg, hd⟩)
+
+theorem count_layoutSizes (n : ℕ) (L : Layout) (d : ℕ) :
+    (layoutSizes n L).count d =
+      ((colKeys n).map fun k => ((L.groups k).map fun g => (gDefect g).natAbs).count d).sum +
+        (junkSizes (start1 n) L.junk).count d +
+        (if n % 4 = 1 then [(gDefect L.gj + gDefect L.g3).natAbs] else []).count d := by
+  unfold layoutSizes
+  rw [List.count_append, List.count_append, List.count_flatMap]
+  rfl
+
+/-- **bank4 / bankW**, general form: per-column lower bounds `c k` on the number of groups of
+defect `±d` add up. -/
+theorem bank_count (n : ℕ) (L : Layout) (d : ℕ) (c : ℕ → ℕ)
+    (h : ∀ k ∈ colKeys n, c k ≤ ((L.groups k).map fun g => (gDefect g).natAbs).count d) :
+    ((colKeys n).map c).sum ≤ (layoutSizes n L).count d := by
+  rw [count_layoutSizes]
+  have := List.sum_le_sum h
+  omega
+
+theorem sum_map_ite (l : List ℕ) (P : ℕ → Bool) (r : ℕ) :
+    (l.map fun k => if P k then r else 0).sum = r * (l.filter P).length := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+      rw [List.map_cons, List.sum_cons, ih, List.filter_cons]
+      cases P a <;> simp [Nat.mul_add]; omega
+
+/-- **bank4 / bankW**, uniform form: every column selected by `P` holds at least `r` groups of
+defect `±d`; then the bank has at least `r · #{k ∈ colKeys n : P k}` coins `d`. -/
+theorem bank_count_filter (n : ℕ) (L : Layout) (d r : ℕ) (P : ℕ → Bool)
+    (h : ∀ k ∈ colKeys n, P k = true →
+      r ≤ ((L.groups k).map fun g => (gDefect g).natAbs).count d) :
+    r * ((colKeys n).filter P).length ≤ (layoutSizes n L).count d := by
+  rw [← sum_map_ite]
+  apply bank_count
+  intro k hk
+  by_cases hP : P k = true
+  · simpa [hP] using h k hk hP
+  · simp [hP]
+
+/-- counting inside one column: a sub-multiset `as` of the groups, all of defect `±d` -/
+theorem count_ge_of_subperm {as gs : List SignedGroup} {d : ℕ} (h : as.Subperm gs)
+    (hd : ∀ a ∈ as, (gDefect a).natAbs = d) :
+    as.length ≤ (gs.map fun g => (gDefect g).natAbs).count d := by
+  obtain ⟨l, hp, hs⟩ := h
+  have h1 : (as.map fun g => (gDefect g).natAbs).count d ≤
+      (gs.map fun g => (gDefect g).natAbs).count d := by
+    rw [← (hp.map fun g => (gDefect g).natAbs).count_eq]
+    exact (hs.map fun g => (gDefect g).natAbs).count_le d
+  have h2 : (as.map fun g => (gDefect g).natAbs).count d = as.length := by
+    rw [← List.length_map (f := fun g => (gDefect g).natAbs) (as := as), List.count_eq_length]
+    intro b hb
+    obtain ⟨a, ha, rfl⟩ := List.mem_map.1 hb
+    exact (hd a ha).symm
+  omega
+
+/-- counting inside one column: one group of defect `±d` -/
+theorem count_pos_of_mem {gs : List SignedGroup} {g : SignedGroup} {d : ℕ} (hg : g ∈ gs)
+    (hd : (gDefect g).natAbs = d) : 1 ≤ (gs.map fun g => (gDefect g).natAbs).count d :=
+  List.count_pos_iff.2 (List.mem_map.2 ⟨g, hg, hd⟩)
+
+/-! ### maxBound -/
+
+theorem mem_junkSizes : ∀ (l : List ℕ) (s d : ℕ), d ∈ junkSizes s l →
+    ∃ i e, s ≤ i ∧ i < s + l.length ∧ e ∈ l ∧ d = i * e
+  | [], _, _, h => by simp [junkSizes] at h
+  | e :: l, s, d, h => by
+      simp only [junkSizes, List.mem_cons] at h
+      rcases h with rfl | h
+      · exact ⟨s, e, le_rfl, by simp, by simp, rfl⟩
+      · obtain ⟨i, e', h1, h2, h3, h4⟩ := mem_junkSizes l (s + 1) d h
+        exact ⟨i, e', by omega, by simp only [List.length_cons]; omega,
+          List.mem_cons_of_mem _ h3, h4⟩
+
+/-- junk cells: position `< s + length`, exponent `≤ E` -/
+theorem junkSizes_le (l : List ℕ) (s E : ℕ) (hE : ∀ e ∈ l, e ≤ E) :
+    ∀ d ∈ junkSizes s l, d ≤ (s + l.length - 1) * E := by
+  intro d hd
+  obtain ⟨i, e, -, h2, h3, rfl⟩ := mem_junkSizes l s d hd
+  exact Nat.mul_le_mul (by omega) (hE e h3)
+
+theorem mem_expList_le {n j e : ℕ} (h : e ∈ expList n j) : 1 ≤ e ∧ e ≤ 2 * n := by
+  unfold expList at h
+  have := (List.mem_filter.1 h).1
+  rw [List.mem_range'_1] at this
+  omega
+
+/-- every exponent of a layout with `cover` is in `[1, 2n]` -/
+theorem layoutExps_le {n : ℕ} {L : Layout} (hc : (layoutExps n L).Perm (expList n L.j))
+    {e : ℕ} (he : e ∈ layoutExps n L) : 1 ≤ e ∧ e ≤ 2 * n :=
+  mem_expList_le (hc.mem_iff.1 he)
+
+theorem junk_mem_layoutExps {n : ℕ} {L : Layout} {e : ℕ} (he : e ∈ L.junk) :
+    e ∈ layoutExps n L := by
+  unfold layoutExps
+  exact List.mem_append_left _ (List.mem_append_right _ he)
+
+theorem group_mem_layoutExps {n : ℕ} {L : Layout} {k : ℕ} {g : SignedGroup} {t : ℕ × Bool}
+    (hk : k ∈ colKeys n) (hg : g ∈ L.groups k) (ht : t ∈ g) : t.1 ∈ layoutExps n L := by
+  unfold layoutExps
+  refine List.mem_append_left _ (List.mem_append_left _ ?_)
+  refine List.mem_flatMap.2 ⟨k, hk, List.mem_map.2 ⟨t, ?_, rfl⟩⟩
+  exact List.mem_flatMap.2 ⟨g, hg, ht⟩
+
+/-- **Junk bound from `len` and `cover`**: every junk cell has size `≤ log₂(2n) · 2n`. -/
+theorem junk_le_of_len_cover {n : ℕ} {L : Layout}
+    (hlen : start1 n + L.junk.length = colLen n 1)
+    (hc : (layoutExps n L).Perm (expList n L.j)) :
+    ∀ d ∈ junkSizes (start1 n) L.junk, d ≤ Nat.log 2 (2 * n) * (2 * n) := by
+  intro d hd
+  have := junkSizes_le L.junk (start1 n) (2 * n)
+    (fun e he => (layoutExps_le hc (junk_mem_layoutExps he)).2) d hd
+  rw [hlen] at this
+  simpa [colLen] using this
+
+/-- **maxBound** from a bound on the groups, on the junk cells and on the ghost. -/
+theorem maxBound_of (n : ℕ) (L : Layout) (B : ℕ)
+    (hg : ∀ k ∈ colKeys n, ∀ g ∈ L.groups k, (gDefect g).natAbs ≤ B)
+    (hj : ∀ d ∈ junkSizes (start1 n) L.junk, d ≤ B)
+    (hgh : n % 4 = 1 → (gDefect L.gj + gDefect L.g3).natAbs ≤ B) :
+    ∀ d ∈ layoutSizes n L, d ≤ B := by
+  intro d hd
+  rcases (mem_layoutSizes_iff n L d).1 hd with ⟨k, hk, g, hgm, rfl⟩ | h | ⟨h4, rfl⟩
+  · exact hg k hk g hgm
+  · exact hj d h
+  · exact hgh h4
+
+/-- Generic bound for a group of a layout with `zero` and `cover`:
+`2·|defect| ≤ (len − 1)·len·2n`. -/
+theorem group_size_le_of_cover {n : ℕ} {L : Layout}
+    (hz : ∀ k ∈ colKeys n, ∀ g ∈ L.groups k, ZeroSum g)
+    (hc : (layoutExps n L).Perm (expList n L.j)) {k : ℕ} {g : SignedGroup}
+    (hk : k ∈ colKeys n) (hg : g ∈ L.groups k) :
+    2 * (gDefect g).natAbs ≤ (g.length - 1) * (g.length * (2 * n)) :=
+  two_natAbs_gDefect_le (hz k hk g hg) (2 * n)
+    fun _ ht => (layoutExps_le hc (group_mem_layoutExps hk hg ht)).2
+
+/-! ### parity -/
+
+theorem sum_flatMap_nat (l : List ℕ) (f : ℕ → List ℕ) :
+    (l.flatMap f).sum = (l.map fun k => (f k).sum).sum := by
+  induction l with
+  | nil => rfl
+  | cons a l ih => simp [ih]
+
+theorem sum_layoutSizes (n : ℕ) (L : Layout) :
+    (layoutSizes n L).sum =
+      ((colKeys n).map fun k => ((L.groups k).map fun g => (gDefect g).natAbs).sum).sum +
+        (junkSizes (start1 n) L.junk).sum +
+        (if n % 4 = 1 then (gDefect L.gj + gDefect L.g3).natAbs else 0) := by
+  unfold layoutSizes
+  rw [List.sum_append, List.sum_append, sum_flatMap_nat]
+  split_ifs <;> simp
+
+/-- A sum of naturals is even iff the number of odd terms is even. -/
+theorem even_sum_iff (l : List ℕ) : Even l.sum ↔ Even (l.countP fun x => x % 2 == 1) := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+      rw [List.sum_cons, List.countP_cons, Nat.even_add, Nat.even_add, ih]
+      rcases Nat.mod_two_eq_zero_or_one a with h | h
+      · simp [h, Nat.even_iff]
+      · simp [h, Nat.even_iff]
+
+/-- **parity** as a count: the number of items of odd defect is even. -/
+theorem parity_iff (n : ℕ) (L : Layout) :
+    Even (layoutSizes n L).sum ↔ Even ((layoutSizes n L).countP fun x => x % 2 == 1) :=
+  even_sum_iff _
+
+/-! ### The parity switch
+
+If the total is odd, one group `g` is replaced by a rearrangement `g'` of the same exponents whose
+defect has the other parity (e.g. the triple `T1` from defect `a` to defect `4a`). -/
+
+/-- replace the groups of one column -/
+def Layout.setCol (L : Layout) (k₀ : ℕ) (gs : List SignedGroup) : Layout :=
+  { L with groups := fun k => if k = k₀ then gs else L.groups k }
+
+theorem colKeys_nodup (n : ℕ) : (colKeys n).Nodup := List.nodup_range.filter _
+
+theorem flatMap_switch {α : Type*} {l : List ℕ} (hl : l.Nodup) {k₀ : ℕ} (hk : k₀ ∈ l)
+    (F F' : ℕ → List α) (hF : ∀ k, k ≠ k₀ → F' k = F k) {x y : α} {R₀ : List α}
+    (hx : (F k₀).Perm (x :: R₀)) (hy : (F' k₀).Perm (y :: R₀)) :
+    ∃ R, (l.flatMap F).Perm (x :: R) ∧ (l.flatMap F').Perm (y :: R) := by
+  have hp : l.Perm (k₀ :: l.erase k₀) := List.perm_cons_erase hk
+  have hE : (l.erase k₀).flatMap F' = (l.erase k₀).flatMap F := by
+    apply List.flatMap_congr
+    intro k hk'
+    exact hF k (hl.mem_erase_iff.1 hk').1
+  refine ⟨R₀ ++ (l.erase k₀).flatMap F, ?_, ?_⟩
+  · refine (hp.flatMap_right F).trans ?_
+    rw [List.flatMap_cons]
+    exact hx.append_right _
+  · refine (hp.flatMap_right F').trans ?_
+    rw [List.flatMap_cons, hE]
+    exact hy.append_right _
+
+/-- **Parity switch.** All fields but `parity` hold for `L`; some group `g` of column `k₀` has a
+rearrangement `g'` (same exponents, zero-sum) whose defect has the other parity, is not one of
+the bank values and stays below the bound. Then `L` or the switched layout satisfies `LayoutOK`. -/
+theorem layoutOK_parity_switch {n : ℕ} {L : Layout} {m t w k₀ : ℕ}
+    {pre post : List SignedGroup} {g g' : SignedGroup}
+    (H : LayoutPre n L m t w) (hk : k₀ ∈ colKeys n) (hgs : L.groups k₀ = pre ++ g :: post)
+    (hlen : g'.length = g.length) (hz : ZeroSum g')
+    (hex : (g'.map Prod.fst).Perm (g.map Prod.fst))
+    (hodd : Odd ((gDefect g).natAbs + (gDefect g').natAbs))
+    (h1 : (gDefect g).natAbs ≠ 1) (h2 : (gDefect g).natAbs ≠ 2) (h4 : (gDefect g).natAbs ≠ 4)
+    (hw : (gDefect g).natAbs ≠ w) (hB : (gDefect g').natAbs ≤ 4 * m + 4 + t * w) :
+    LayoutOK n L m t w ∨ LayoutOK n (L.setCol k₀ (pre ++ g' :: post)) m t w := by
+  by_cases hpar : Even (layoutSizes n L).sum
+  · exact Or.inl ((layoutOK_iff n L m t w).2 ⟨H, hpar⟩)
+  right
+  have hk0 : (L.setCol k₀ (pre ++ g' :: post)).groups k₀ = pre ++ g' :: post := by
+    simp [Layout.setCol]
+  have hne : ∀ k, k ≠ k₀ → (L.setCol k₀ (pre ++ g' :: post)).groups k = L.groups k := by
+    intro k hk'; simp [Layout.setCol, hk']
+  -- the two size lists differ in one entry
+  obtain ⟨T, hT, hT'⟩ : ∃ T, (layoutSizes n L).Perm ((gDefect g).natAbs :: T) ∧
+      (layoutSizes n (L.setCol k₀ (pre ++ g' :: post))).Perm ((gDefect g').natAbs :: T) := by
+    obtain ⟨R, hR, hR'⟩ := flatMap_switch (colKeys_nodup n) hk
+      (fun k => (L.groups k).map fun g => (gDefect g).natAbs)
+      (fun k => ((L.setCol k₀ (pre ++ g' :: post)).groups k).map fun g => (gDefect g).natAbs)
+      (fun k hk' => by rw [hne k hk'])
+      (x := (gDefect g).natAbs) (y := (gDefect g').natAbs)
+      (R₀ := (pre ++ post).map fun g => (gDefect g).natAbs)
+      (by rw [hgs]; exact List.perm_middle.map _)
+      (by rw [hk0]; exact List.perm_middle.map _)
+    refine ⟨R ++ junkSizes (start1 n) L.junk ++
+      (if n % 4 = 1 then [(gDefect L.gj + gDefect L.g3).natAbs] else []), ?_, ?_⟩
+    · exact (hR.append_right _).append_right _
+    · exact (hR'.append_right _).append_right _
+  have hmem : ∀ c, (gDefect g).natAbs ≠ c → c ∈ layoutSizes n L →
+      c ∈ layoutSizes n (L.setCol k₀ (pre ++ g' :: post)) := by
+    intro c hc hin
+    rcases List.mem_cons.1 (hT.mem_iff.1 hin) with h | h
+    · exact absurd h.symm hc
+    · exact hT'.mem_iff.2 (List.mem_cons_of_mem _ h)
+  have hcount : ∀ c, (gDefect g).natAbs ≠ c → (layoutSizes n L).count c ≤
+      (layoutSizes n (L.setCol k₀ (pre ++ g' :: post))).count c := by
+    intro c hc
+    rw [hT.count_eq, hT'.count_eq, List.count_cons_of_ne hc]
+    exact List.count_le_count_cons
+  refine (layoutOK_iff _ _ _ _ _).2 ⟨⟨⟨?_, H.len.2⟩, H.ghost, ?_, ?_, hmem 1 h1 H.bank1,
+    hmem 2 h2 H.bank2, H.bank4.trans (hcount 4 h4), H.bankW.trans (hcount w hw), H.wRange, ?_⟩, ?_⟩
+  · intro k hk'
+    have := H.len.1 k hk'
+    by_cases hkk : k = k₀
+    · subst hkk
+      rw [hgs] at this
+      rw [hk0]
+      have e : ((pre ++ g' :: post).map List.length).sum =
+          ((pre ++ g :: post).map List.length).sum := by simp [hlen]
+      rw [e]
+      exact this
+    · rw [hne k hkk]; exact this
+  · intro k hk' g'' hg''
+    by_cases hkk : k = k₀
+    · subst hkk
+      rw [hk0] at hg''
+      rcases List.mem_append.1 hg'' with h | h
+      · exact H.zero k hk g'' (by rw [hgs]; exact List.mem_append_left _ h)
+      · rcases List.mem_cons.1 h with rfl | h
+        · exact hz
+        · exact H.zero k hk g''
+            (by rw [hgs]; exact List.mem_append_right _ (List.mem_cons_of_mem _ h))
+    · rw [hne k hkk] at hg''; exact H.zero k hk' g'' hg''
+  · refine List.Perm.trans ?_ H.cover
+    unfold layoutExps
+    refine ((List.Perm.flatMap_left _ ?_).append_right _).append_right _
+    intro k _
+    by_cases hkk : k = k₀
+    · subst hkk
+      rw [hk0, hgs]
+      simp only [List.flatMap_append, List.flatMap_cons, List.map_append, id]
+      exact (List.Perm.refl _).append (hex.append (List.Perm.refl _))
+    · rw [hne k hkk]
+  · intro d hd
+    rcases List.mem_cons.1 (hT'.mem_iff.1 hd) with rfl | h
+    · exact hB
+    · exact H.maxBound d (hT.mem_iff.2 (List.mem_cons_of_mem _ h))
+  · rw [hT.sum_eq, List.sum_cons] at hpar
+    rw [hT'.sum_eq, List.sum_cons]
+    rw [Nat.even_iff] at hpar ⊢
+    rw [Nat.odd_iff] at hodd
+    omega
+
+/-! ### Assembly: `LayoutPre` from counting conditions -/
+
+/-- **Absorber fields by counting.** Given `len`, `ghost`, `zero`, `cover` and:
+* one group of defect `±1` and one of defect `±2`;
+* per-column lower bounds `c4 k`, `cw k` for the number of groups of defect `±4`, `±w`, with
+  `m ≤ Σ c4` and `t ≤ Σ cw`;
+* `4 < w ≤ 4m + 4`;
+* every group, the ghost, and `log₂(2n)·2n` (for the junk cells) are `≤ 4m + 4 + t·w`;
+then all fields of `LayoutOK` except `parity` hold. -/
+theorem layoutPre_of_counts {n : ℕ} {L : Layout} {m t w : ℕ}
+    (len : (∀ k ∈ colKeys n, colStart n L k + ((L.groups k).map List.length).sum = colLen n k) ∧
+      start1 n + L.junk.length = colLen n 1)
+    (ghost : n % 4 = 1 → L.j ∈ colKeys n ∧ L.j ≠ 3 ∧ 3 ∈ colKeys n ∧ 3 * L.j ≤ 2 * n ∧
+      2 * n < 4 * oddPart (3 * L.j) ∧ L.g3.length ≤ colLen n 3 ∧
+      lhsSum L.gj + L.e = rhsSum L.gj ∧ lhsSum L.g3 + L.e = rhsSum L.g3)
+    (zero : ∀ k ∈ colKeys n, ∀ g ∈ L.groups k, ZeroSum g)
+    (cover : (layoutExps n L).Perm (expList n L.j))
+    {k1 k2 : ℕ} {g1 g2 : SignedGroup}
+    (hk1 : k1 ∈ colKeys n) (hg1 : g1 ∈ L.groups k1) (hd1 : (gDefect g1).natAbs = 1)
+    (hk2 : k2 ∈ colKeys n) (hg2 : g2 ∈ L.groups k2) (hd2 : (gDefect g2).natAbs = 2)
+    (c4 cw : ℕ → ℕ)
+    (h4 : ∀ k ∈ colKeys n, c4 k ≤ ((L.groups k).map fun g => (gDefect g).natAbs).count 4)
+    (hm : m ≤ ((colKeys n).map c4).sum)
+    (hw : ∀ k ∈ colKeys n, cw k ≤ ((L.groups k).map fun g => (gDefect g).natAbs).count w)
+    (ht : t ≤ ((colKeys n).map cw).sum)
+    (wRange : 4 < w ∧ w ≤ 4 * m + 4)
+    (hgB : ∀ k ∈ colKeys n, ∀ g ∈ L.groups k, (gDefect g).natAbs ≤ 4 * m + 4 + t * w)
+    (hjB : Nat.log 2 (2 * n) * (2 * n) ≤ 4 * m + 4 + t * w)
+    (hghB : n % 4 = 1 → (gDefect L.gj + gDefect L.g3).natAbs ≤ 4 * m + 4 + t * w) :
+    LayoutPre n L m t w :=
+  ⟨len, ghost, zero, cover, bank_mem hk1 hg1 hd1, bank_mem hk2 hg2 hd2,
+    hm.trans (bank_count n L 4 c4 h4), ht.trans (bank_count n L w cw hw), wRange,
+    maxBound_of n L _ hgB (fun d hd => (junk_le_of_len_cover len.2 cover d hd).trans hjB) hghB⟩
+
 end PowerProducts.BinaryObligations
