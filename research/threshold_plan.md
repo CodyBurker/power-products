@@ -159,9 +159,14 @@ worst-case error of ≈ 101.5 gadgets). So:
 |---|---|---|---|
 | today's Lean layout | 27850 | 42000 | **42000** (layout binds) |
 | + sharp layout facts on [8909, 42000) | 8909 | 8909 (to be proved) | **8909** |
+| `layout_low` in Lean (2026-12-06), paper A₀ = 16122 | 8462 (paper, `research/m3_proof.md`) | **8462 (PROVEN, `PowerProducts/LayoutLow.lean`)** | **8462** (layout no longer binds) |
 
 Work item "layout_low": the layout size facts for 8909 ≤ n < 42000. Options: (i) kernel grid check
 of exact `gcount r A` (monotone in A) on a geometric grid, 4 residues r; (ii) sharper
 `gcount_linear` (all tiles including t0, better error term). To be costed in `research/m3_proof.md`.
 If neither is cheap, per-n certificates would have to reach 42000 (≈ 150 CPU-h, 6 GB: not acceptable),
 so this item is on the critical path.
+
+**Update 2026-12-06:** done. `layout_low (n) (hn : 8462 ≤ n)` in `PowerProducts/LayoutLow.lean`
+(grid route: exact count to A = 40000, 44 monotone room intervals on [16122, 40000],
+`gcount_linear` above). The layout prerequisite is now n ≥ 8462 in Lean and no longer binds.

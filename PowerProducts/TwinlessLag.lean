@@ -3,7 +3,7 @@ import PowerProducts.Twinless
 /-!
 # Twinless gap squares: lag variant and exact variant (node K), odd-key subadditivity (node C)
 
-Scratch formalisation of `research/m3_proof.md` §2.5, Lemma 8 (node C) and Lemma 9 (node K).
+Formalisation of `research/m3_proof.md` §2.5, Lemma 8 (node C) and Lemma 9 (node K).
 
 * `cnt p t L` counts `x ∈ [t, t + L)` with `p x`; `card_filter_Ico_eq_cnt` relates it to the
   `Finset` count used in `PowerProducts/Twinless.lean`.

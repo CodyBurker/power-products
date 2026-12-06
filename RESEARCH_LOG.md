@@ -948,3 +948,36 @@ basis targets) and the counting lemmas, which are checked by scripts.
   interval certificates; document's route: 61-interval grid over 112 tops + upper bound L3).
 - Independent audit of the proof document started (`research/audit_m3/`). Bulk formalisation
   waits for its verdict.
+
+## 2026-12-06 — LayoutLow and TwinlessLag moved into the library (layout prerequisite now n ≥ 8462)
+
+- `PowerProducts/LayoutLow.lean` (from `research/scratch/m3/lean/`): `layout_low (n) (hn : 8462 ≤ n)`
+  — Lemma B plus the layout facts M3 needs, as one existential: `16122 ≤ A`, the exact identity
+  `2n − coreJ r + 4·coreT r = 8·gadgetCount A`, `RoomOK A (2n − coreJ r)`, the upper bound
+  `100000·(2n − coreJ r) ≤ 107346·A + 34200000`, and `layout`'s conclusion without
+  `103A ≤ 100(N − j)`. Ingredients: `layout_m3` (layout with room as hypothesis),
+  `gcount_add_coreT` (exact core term), `gcount_upper` and `hi_upper` (upper bound on hi from a
+  50-vector list), `gadgetCount_eq_gcF` (exact count for A ≤ 40000 via 99 certified tops and an
+  inclusion–exclusion Φ), `room_all` (44 monotone grid intervals on [16122, 40000] with exact
+  counts at both ends, then `gcount_linear` above 40000), `A_ge_of_count`. Stored tables ≈ 2.5 KB.
+  The layout prerequisite of the M3 theorem is now n ≥ 8462 in Lean (was 42000) and no longer
+  binds.
+- Owner's alternative route (49 fixed + 100 T0 tops in a linear bound) checked: slope 1.0477163
+  confirmed; crossover ≈ 773,700 with the exact core term (≈ 809,000 with the −16 lemma), not
+  700,000; ≈ 1324 intervals; it needs the exact core term to start at 16920. The grid route was
+  chosen because the facts M3 actually needs only require a grid to 40000.
+- Room with the closed-form ladder bound `Dbar` holds pointwise from A ≥ 12810, so (R) is not
+  near-binding in this form; (T) twin supply is the binding condition at A₀ = 16122. Downstream
+  obligation: prove ladder length ≤ `Dbar(NEED)` for the NEED range used (`RoomOK` uses the
+  regime-1 formula for every NEED).
+- `PowerProducts/TwinlessLag.lean`: lag variant of the twinless count (`LagWindow`,
+  `lag_twinless_bound`, `lag_twinless_bound_int`, `lagWindow_D` for the residue sets D_g,
+  g = 1..10, tables kernel-checked by `table_D`), exact bound (`exact_twinless_bound`,
+  `twinless_D_exact`), odd-key subadditivity (`card_oddKeys_flatten_le`,
+  `length_eq_card_oddKeys`). Deviations from `research/m3_proof.md`: the window hypothesis in
+  §2.5 / node K is false as written for g = 6..10 (windows must start at g + 1; constant
+  E = e + 210 − d); the lag bound alone gives (T) only from A = 16570, so A₀ = 16122 needs the
+  exact bound on [16122, 16817].
+- Integration: files moved unchanged except the TwinlessLag header ("Scratch formalisation" →
+  "Formalisation"); no name clashes. `scripts/check.sh` passes. Build time (single file,
+  `lake env lean`, 4 cores): LayoutLow ≈ 29 s, TwinlessLag ≈ 64 s.
