@@ -52,3 +52,15 @@ Design changes: T2 gap h = m − t2 (sums as high as possible, more room for the
 L ≡ 1 (mod 4), L ≥ 9 columns now take triple + 6-group + quads (fewer fives).
 TESTED: exact permutation, all column sums, **D = 0**, complete defect sequence, for every
 n in [401, 1500] (and most n ≥ 116); failures only for n ≤ 400 (coin window / room at small N).
+
+## 2026-12-06 — wrap-up (session ending)
+
+TESTED: every n in [401, 5098] succeeds (D = 0, complete), log `data/uniform_2013_up.log`
+(2013..5098) plus the 401..1500 sweep above. Natural junk ≤ 11 for n in [401, 3000].
+PAPER: group identities (T1: 3a = a + 2a; T2: sum; F: 2y+4 = 2x+2+2(y−x)+2; quads; 6-groups);
+defects: T1 placement (2a,3a,a) → a, (a,2a,3a) → 4a; T2 (s, s+s', s') → s'−s; F (x,y,v,y+4,x+2) → 0;
+quad from dominoes (a,a+d),(a+4d,a+5d) placed (a+d, a, a+5d, a+4d) → 2d.
+Obstruction (PAPER): a single local design is impossible: locally every odd column needs two
+S-elements, S has N/8 elements, odd columns number N/12 + O(1).
+CONJ: natural junk ≤ 11 for all n ≥ 401 (would give n₀ = 401).
+Next: inequality proof + junk bound (see SCORECARD.md "Open step").
