@@ -93,3 +93,18 @@ Upper bound on hi: `hi_upper` (library, every A): `100000 hi ≤ 107346 A + 3420
   (`hi + 4 coreT = 8 G(A)`, `8 G(A) ≤ hi + 16`), `no_top_of_gcF`.
 
 Kernel cost of the whole file: ≈ 23 s user (≈ 2 min wall on the shared machine).
+
+## Etop (pool ladder seed and uppers), `TopSeed.lean` — PROVEN
+
+`W1L.top_seed_of_EFacts (hEF : EFacts A hi Del E Atop kh) (hm : m ≤ 15) (hroom : A + 144 ≤ hi)`:
+∃ p0 U, `A < p0`, `p0 + 43 ≤ hi`, `∀ i < 22, p0 + 2i ∈ E ∧ p0 + 2i + 1 ∈ E`, `U.length = 5 + m`,
+`U.Pairwise (b + 2 ≤ a)`, `U.Pairwise (· > ·)`, `∀ u ∈ U, A + 2 ≤ u ≤ A + 42 ∧ u, u + 1 ∈ E ∧
+u + 1 < p0`, `∀ u ∈ U, ∀ i < 22, u ≠ p0 + 2i` (= `hseed`/`hcp`/`hUl`/`hUd`/`hUr`/`hUs` of
+`PL.pool_ladder_A9`, once P contains these pairs). Axioms standard; ≈ 4 s.
+Construction: seed `p0 = A + 101` (cells `[A+101, A+144]`, above `Atop ≤ A + 100`); uppers
+`A + 42 − 2i` if above `Atop`, else `A + 40 − 2i`, `i < 5 + m` (one pair skipped at the hole).
+Needs only room `A + 144 ≤ hi`: fits at room 412 for every A (no Python search needed; the
+statement is uniform in A and Atop). NB: the uppers lie in `[A+2, A+43]` and the seed in
+`[A+101, A+144]`, i.e. **below** the cut `B = hi − 312 ≥ A + 100` when hi − A ≥ 412; they are
+pairs of `(A, B]`, not of the top run `(B, hi]`. If `(A, B]` is reserved for something else the
+lead must reconcile (a seed inside `(B, hi]` would also work: any 44 hole-free cells above A).
