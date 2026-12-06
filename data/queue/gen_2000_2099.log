@@ -1,2 +1,0 @@
-n=2000: K=248 runs=75 repaired=10+6 gadget-bits=10164 file=3709B (1.855 B/unit) verify=OK -> /home/cody/src/pp-certs/Certs/N02000.lean
-n=2001: K=248 runs=75 repaired=11+6 gadget-bits=10164 file=3654B (1.826 B/unit) verify=OK -> /home/cody/src/pp-certs/Certs/N02001.lean
