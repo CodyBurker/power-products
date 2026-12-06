@@ -537,6 +537,35 @@ theorem pool_ladder_A (A m hi : ℕ) (P U : List ℕ) (p0 npad : ℕ)
   norm_num at hfl h6
   exact ⟨Lad, R1, h1, h2, h3, by rw [h4]; ring, h5, by omega, by omega⟩
 
+/-- **The ladder with the smaller `m = 9` nest seed** (22 starts = 44 cells; uppers in
+`[A + 2, A + 42]`, so `5 + m ≤ 20` rungs: `A ≤ 84·2^15`).  Fits a 100-wide top run with one hole. -/
+theorem pool_ladder_A9 (A m hi : ℕ) (P U : List ℕ) (p0 npad : ℕ)
+    (hm : A ≤ 84 * 2 ^ m) (hR : 768 * m + 4600 ≤ A) (hhi : hi ≤ 2 * A + 26)
+    (hP : P.Pairwise (fun a b => a + 2 ≤ b)) (hPev : P.length % 2 = 0)
+    (hPc : ∀ a ∈ P, (A + 5) / 6 ≤ a ∧ a + 1 ≤ hi)
+    (hseed : ∀ i < 22, p0 + 2 * i ∈ P) (hcp : A < p0)
+    (hUl : U.length = 5 + m) (hUP : ∀ u ∈ U, u ∈ P) (hUd : U.Pairwise (· > ·))
+    (hUr : ∀ u ∈ U, A + 2 ≤ u ∧ u ≤ A + 42) (hUs : ∀ u ∈ U, ∀ i < 22, u ≠ p0 + 2 * i)
+    (hD : ∀ X, (A + 1) / 2 + 254 ≤ X → X ≤ A → ∃ y, y ∈ P ∧ y ≤ X ∧ X < y + 127)
+    (hcnt : 32 + 2 * m + 2 * npad ≤ P.length) :
+    ∃ Lad R1 : List Quad,
+      ((Lad ++ R1).flatMap sqList).Perm (cells P) ∧
+      (∀ q ∈ Lad ++ R1, SqN q ∧ q.2.1 = q.1 + 1) ∧
+      R1.Pairwise (fun s t => s.2.2.2 < t.1) ∧
+      Lad.length = 16 + m + npad ∧
+      (∃ C : List ℕ, C.Perm (1 :: Lad.map sqQ) ∧ Complete C) ∧
+      310 ≤ (Lad.map sqQ).sum ∧ hi ≤ (Lad.map sqQ).sum + 1 + (A + 5) / 6 := by
+  set T := A + 130 - ((A + 1) / 2 + 254) - (5 + m) * 128 with hTdef
+  have hfl := flg_big' 167 T m (by norm_num) (by omega)
+  have h := pool_ladder_nest 9 nest9_E nest9_A P U ((A + 5) / 6) hi A 127 ((A + 1) / 2 + 254)
+    T 42 p0 npad hP hPev hPc hseed hcp hUP hUd hUr hUs hD (by norm_num) (by omega) (by norm_num)
+    (by norm_num) (by rw [hUl]; omega)
+    (by rw [hUl]; norm_num; omega) (by rw [hUl]; omega)
+  rw [hUl] at h
+  obtain ⟨Lad, R1, h1, h2, h3, h4, h5, h6⟩ := h
+  norm_num at hfl h6
+  exact ⟨Lad, R1, h1, h2, h3, by rw [h4]; ring, h5, by omega, by omega⟩
+
 theorem le_two_pow_aux : ∀ L, 14 ≤ L → 768 * L ≤ 2 ^ L
   | 0, h => by omega
   | L + 1, h => by
@@ -574,3 +603,4 @@ end PowerProducts
 #print axioms PowerProducts.PL.nest11_A
 #print axioms PowerProducts.PL.pool_ladder_A
 #print axioms PowerProducts.PL.exists_m
+#print axioms PowerProducts.PL.pool_ladder_A9

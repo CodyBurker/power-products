@@ -21,6 +21,9 @@ Top priority: the pool-form ladder lemma (LadPick from a pool `P` of gap-1 pairs
     (i < 26, `p0 > A`), `5 + m` uppers in `[A+2, A+122]` (∉ seed), density
     `∀ X ∈ [⌊(A+1)/2⌋ + 254, A], ∃ y ∈ P, X − 127 < y ≤ X`, `36 + 2m + 2npad ≤ |P|`
     ⇒ Lad/R1 as above with `|Lad| = 18 + m + npad`, `310 ≤ ΣQ`, `hi ≤ ΣQ + 1 + (A+5)/6`.
+  * `pool_ladder_A9`: same with the m = 9 nest (22 starts = 44 cells), uppers in `[A+2, A+42]`,
+    `A ≤ 84·2^m`, `|Lad| = 16 + m + npad` (valid while 5 + m ≤ 20, i.e. A ≤ 84·2^15); fits a
+    100-wide top run with one hole better than the 52-cell m = 11 seed.
   * `exists_m`: every `A ≥ 10010` has such an `m` with `m + 6 ≤ log₂ A`.
   ⇒ `LB A = max 33 (12 + log₂ A)`; 33 for A < 2^21; 69 at A = 2^57.
 

@@ -126,6 +126,19 @@ Where the stretch comes from:
   (scan `seed_top`: fails); the seed (S0 ≥ ~150, or ≥ 23 with a fine stage) must come from
   outside P (e.g. explicit blocks/nest in the lead's explicit region, ≤ 44 cells).
 
+## 7. Pool lemma in Lean (PROVEN, `lean/PoolLadder.lean`, 2026-12-06)
+
+`PL.pool_ladder_gen` (abstract seed), `PL.pool_ladder_nest m` (nest seed `2m+4` starts, sum
+`2m²+5`), `PL.pool_ladder_A` (m = 11 seed, uppers in [A+2, A+122]) and `PL.pool_ladder_A9`
+(m = 9 seed, uppers in [A+2, A+42]), `PL.exists_m`. For every A ≥ 10010 there is m with
+`m + 6 ≤ log₂ A`, `A ≤ 244·2^m` (≤ 84·2^m for A9 when 768m + 4600 ≤ A), and the ladder has
+|Lad| = 18 + m + npad (16 + m + npad), ΣQ ≥ 310, hi ≤ ΣQ + 1 + ⌈A/6⌉, 1 :: Q complete, Lad ++ R1
+re-cutting exactly the cells of P, R1 hulls ordered.  So l = max(33, 12 + log₂ A): 33 for A < 2^21.
+At A = 10010: m = 7, 12 FL rungs + 11 seed squares + 10 padding = 33.
+Hypotheses still to derive from the layout: (Erun) density of P-starts in (A/2, A] with δ = 127
+for X ≥ ⌊(A+1)/2⌋ + 254; (Etop) a hole-free 22/26-start seed stretch above A and 5 + m upper starts
+in [A+2, A+42] (A+122) — see §6 for the room discussion.
+
 ## 5. Log
 * 2026-12-06: natural-multiset adversary (§1); FL stage lemma proven; FL2 worst-case thresholds;
   real-data sweep started.
