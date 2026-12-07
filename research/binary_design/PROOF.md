@@ -3,10 +3,17 @@
 This file is authoritative for Design L; `verify.py` implements exactly this version and asserts
 every numbered inequality literally. Labels: PAPER = proved here by hand; TESTED = checked by
 `verify.py` on the ranges of §9; LEAN-elsewhere = taken from the Lean bank (not re-proved here);
-LEAN = kernel-checked in `Ineq.lean` of this directory. Only four arithmetic lemmas are LEAN
-(`DesignL.ineqs`, `chains`, `tierT`, `psq`; `#print axioms`: `propext`, `Quot.sound` for the
-first two, plus `Classical.choice` for the last two). They take the count bounds C1–C5 and the
-bounds on σ, τ as hypotheses; everything else here is PAPER.
+LEAN = kernel-checked in `Ineq.lean` or `Atoms.lean` of this directory. What is LEAN:
+* `Ineq.lean`: four arithmetic lemmas (`DesignL.ineqs`, `chains`, `tierT`, `psq`; `#print axioms`:
+  `propext`, `Quot.sound` for the first two, plus `Classical.choice` for the last two). They take
+  the count bounds C1–C5 and the bounds on σ, τ as hypotheses.
+* `Atoms.lean`: every atom of the table in §3 is zero-sum and has the stated defect, in the
+  bank's representation (`ZeroSum`, `gDefect`; the definitions are copied verbatim from
+  `Obligations.lean`, so the theorems must be restated against the originals). Ten theorems
+  (`cTriple`, `cTriple_switch`, `aTriple`, `five`, `six`, `blockQuad`, `dominoQuad`, `coin1`,
+  `coin2`, `coin4`); axioms `propext`, `Quot.sound`.
+
+Everything else here is PAPER.
 
 ## 0. Statement
 
@@ -260,7 +267,7 @@ exponent 1 (n ≡ 2) and the square gadget (n ≡ 1). No residues other than par
 
 | # | statement | tactic | difficulty |
 |---|---|---|---|
-| 1 | atom sum identities and sizes (table of §3) | `ring`, `omega` | easy |
+| 1 | atom sum identities and sizes (table of §3) | `simp`, `omega` | **done** (`Atoms.lean`, against copies of the bank's definitions) |
 | 2 | I1–I6 from C1–C5; chain inequalities; (T); core of Lemma 5 | `omega`, `nlinarith` | **done** (`Ineq.lean`) |
 | 3 | Lemma 1 and C1–C4 (cardinalities of odd numbers in dyadic intervals) | `Finset.card` + `omega` | medium |
 | 4 | Lemma 2: chain lines well-formed, disjoint, covering S, V, B | `omega` per line, case n mod 4 | medium (bulk) |

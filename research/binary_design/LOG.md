@@ -94,6 +94,16 @@ PAPER: PROOF.md §5 ((K′) and "Fit to LayoutOK"). TESTED in this final form: e
 [4096, 6000]; n = 4094..4098, 8190..8194, 32766..32770, 65534..65538; n = 7001 + 33331t ≤ 10^6:
 no failure, junk ≤ 11, no asserted inequality or interface field violated.
 
+After that run the assertion I5 in `verify.py` was made literal (2c + 4F + 2 ≤ 4a); rerun on
+every n in [4096, 6000] and n = 20001 + 95000t ≤ 400001: no failure.
+
+**LEAN** (`Atoms.lean`, checked with `lake env lean`, no `sorry`, no warnings): `DesignL.cTriple`
+(size 4c), `cTriple_switch` (size b + 2s), `aTriple`, `five`, `six`, `blockQuad` (size 4d),
+`dominoQuad` (defect B − A − 2d), `coin1`, `coin2`, `coin4`: each atom is `ZeroSum` and has the
+stated `gDefect`. `#print axioms` for all ten: `propext`, `Quot.sound`. The definitions
+`SignedGroup`, `lhsSum`, `rhsSum`, `ZeroSum`, `defectAt`, `gDefect` are copied from the bank's
+`Obligations.lean` into the namespace `DesignL`, so these are statements about copies.
+
 ## Next steps
 1. Lean: the obligations table in `PROOF.md` §8 (rows 3–9 are open).
 2. If the bank's interface objects to the extra size-1 item for n ≡ 2, put the exponent 1 on

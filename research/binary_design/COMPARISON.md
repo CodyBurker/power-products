@@ -44,7 +44,7 @@ state. Design L = `PROOF.md` in this directory.
 | coverage | not stated in closed form in the version I read | three chains of adjacent intervals (PROOF.md §3) |
 | counts needed | exact numbers of T2 and F from m, T1 | upper/lower bounds from three dyadic intervals |
 | absorber hypotheses | tested completeness | explicit: 1, 2, 4, K₈ ≥ (17N/64 − 115)/8 eights, c or c−1 items of size 4c, rest ≤ (L₁−1)N |
-| already kernel-checked | group identities (E1), nothing on layout | I1–I6, chain inequalities, (T), core of Lemma 5 (`Ineq.lean`) |
+| already kernel-checked | not checked by me | I1–I6, chain inequalities, (T), core of Lemma 5 (`Ineq.lean`); the ten atoms (`Atoms.lean`) |
 
 ## Recommendation
 

@@ -23,8 +23,10 @@
 | paper length | `PROOF.md` is about 3 pages including tables |
 
 Status: TESTED for every n in [4096, 6000], around N = 2^13, 2^14, 2^16, 2^17, and 30 values up
-to 10^6. PAPER: the whole of `PROOF.md`. LEAN: four arithmetic lemmas (`Ineq.lean`). Open in
-Lean: counts, coverage, run cutting, Count/surplus, filling, completeness (PROOF.md §8).
+to 10^6, including the `LayoutOK` fields of the bank's interface v4 with m = 1 and levels
+(K₈, 8), (K₁₆, 16), (c′, 4c). PAPER: the whole of `PROOF.md`. LEAN: four arithmetic lemmas
+(`Ineq.lean`) and the ten atom lemmas (`Atoms.lean`, against copies of the bank's definitions).
+Open in Lean: counts, coverage, run cutting, Count/surplus, filling, completeness (PROOF.md §8).
 
 ## Dead ends
 - All L = 3 triples as {x, x+4 | 2x+4}: uses S exactly, boundary cases mod 16.
