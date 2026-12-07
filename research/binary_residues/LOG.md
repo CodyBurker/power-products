@@ -137,8 +137,23 @@ Design L (exp/binary-design, DESIGN.md) is the target. All of the following chec
   3T + 5F + 6H + 4Q + colLen n 1 = n + δ − [n ≡ 1 mod 4] (statement not yet combined in Lean;
   it is `omega` from the three once they sit in one file).
 
-Not done (next steps, if wanted): the combined count just mentioned; closed form of `cntQ`;
-`ruleE1` multiset (E1 is no longer the target).
+* `Demand.lean`, added 01:35 UTC (LEAN, standard axioms):
+  - `designL_cell_count (htot) (hj : n%4=1 → j ∈ colKeys n ∧ 4 ≤ colLen n j)`:
+    3T + 5F + 6H + 4Q + colLen n 1 + [n ≡ 1] + (n+1)/2 = n + 2((n+2)/4), where `htot` is the
+    conclusion of `Residues.total_cells` (passed as a hypothesis: files cannot import each other);
+  - `colLen_one`: n ≥ 4096 → 14 ≤ colLen n 1 ∧ 512·colLen n 1 ≤ 2n (PROOF.md §5 (T), (J)).
+
+## RESUME / next steps
+
+* Everything in `Residues.lean` and `Demand.lean` checks clean; nothing is pending in them.
+* Open on the demand side: a closed form or lower bound for `cntQ` if the supply side wants one
+  (it equals (Σ freeLen − 3T − 5F − 6H)/4 by `demandL_cells`); the junk half of
+  `PartitionOK.len` (`start1 n + junk.length = colLen n 1`) belongs to the supply side.
+* At integration: instantiate `total_cells` with X's `O1_baseEnum_proof`, feed it to
+  `designL_cell_count`; feed `designL_counts` to B's `DesignL.ineqs`/`chains`
+  (or use `designL_ineqs` directly); `hj` comes from `colLen_pL` and `ghost_field_pL`.
+* `ruleE1`/`demandE1`/`bOf`/`jOf`/`eOf`/`pOf` are for E1's design or the first Design L
+  verifier and are not needed by Design L v4.
 
 Dead ends: `decide` cannot evaluate `Nat.sqrt` in the kernel (`bOf 4096 = 29` by `decide` fails);
 use `#eval`, or `Nat.eq_sqrt` if a kernel proof of a specific value is ever needed.

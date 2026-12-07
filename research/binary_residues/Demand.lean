@@ -618,6 +618,37 @@ theorem designL_ineqs {n j : ℕ} (hn : 4096 ≤ n) (hj : n % 4 = 1 → 7 ≤ co
   subst hN hm hF hH hc ha
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
 
+/-- **Cell count of Design L.** Given the number of cells (`Residues.lean`, `total_cells`, which
+needs `O1_baseEnum`), the demanded atoms and column 1 account for all cells:
+`3T + 5F + 6H + 4Q + L₁ + [n ≡ 1] + ⌊(n+1)/2⌋ = n + 2⌊(n+2)/4⌋`. -/
+theorem designL_cell_count {n j : ℕ}
+    (htot : ((colKeys n).map (colLen n)).sum + colLen n 1 + (n + 1) / 2 = n + 2 * ((n + 2) / 4))
+    (hj : n % 4 = 1 → j ∈ colKeys n ∧ 4 ≤ colLen n j) :
+    3 * cntT n j + 5 * cntF n j + 6 * cntH n j + 4 * cntQ n j + colLen n 1 +
+      (if n % 4 = 1 then 1 else 0) + (n + 1) / 2 = n + 2 * ((n + 2) / 4) := by
+  have h1 := demandL_cells (n := n) (j := j) (fun h => (hj h).2)
+  have h2 := sum_freeLen (n := n) (j := j) (fun h => (hj h).1)
+  omega
+
+theorem pow_ge_512 (x : ℕ) (hx : 13 ≤ x) : 512 * (x + 1) ≤ 2 ^ x := by
+  induction x, hx using Nat.le_induction with
+  | base => norm_num
+  | succ x hx ih => rw [pow_succ]; omega
+
+/-- **Column 1**: for `N = 2n ≥ 8192` it has `L₁ ≥ 14` cells and `512·L₁ ≤ N`
+(`PROOF.md` §5 (T) and (J)). -/
+theorem colLen_one {n : ℕ} (hn : 4096 ≤ n) : 14 ≤ colLen n 1 ∧ 512 * colLen n 1 ≤ 2 * n := by
+  have h13 : 13 < colLen n 1 :=
+    (mul_pow_le_iff (n := n) (k := 1) (by norm_num) (by omega) 13).mp (by norm_num; omega)
+  have hL : 1 * 2 ^ (colLen n 1 - 1) ≤ 2 * n :=
+    (mul_pow_le_iff (n := n) (k := 1) (by norm_num) (by omega) (colLen n 1 - 1)).mpr (by omega)
+  have h := pow_ge_512 (colLen n 1 - 1) (by omega)
+  have e : colLen n 1 - 1 + 1 = colLen n 1 := by omega
+  rw [e] at h
+  exact ⟨by omega, by omega⟩
+
+#print axioms designL_cell_count
+#print axioms colLen_one
 #print axioms cntF_pos
 #print axioms designL_counts
 #print axioms designL_ineqs
