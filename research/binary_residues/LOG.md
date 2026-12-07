@@ -127,9 +127,18 @@ Design L (exp/binary-design, DESIGN.md) is the target. All of the following chec
     (N = 2n, m = cntM, F = cntF, H = cntH, c = 2n/32, a = m − c). This discharges the count
     hypotheses that `Ineq.lean` left as PAPER.
 
-Not done (next steps, if wanted): Σ_{k ∈ colKeys} colLen n k + colLen n 1 = n + δ (follows from
-X's O1 and the base count, owned by X/P); closed form of `cntQ`; `ruleE1` multiset (E1 is no
-longer the target).
+* `Residues.lean` §5 (for Design L's Count, PROOF.md §6; all LEAN, standard axioms):
+  - `countP_isExp`, `count_B0`: #{x ∈ [1, 2n] : 4·oddPart x ≤ 2n} + (n+1)/2 = n + 2((n+2)/4)
+    (base count in the Obligations vocabulary, list form; = n, n−1, n+1, n by class);
+  - `O1_baseEnum` (def, verbatim) and `total_cells (h1 : O1_baseEnum) (hn : 2 ≤ n) :
+    Σ_{k ∈ colKeys} colLen n k + colLen n 1 + (n+1)/2 = n + 2((n+2)/4)`; `total_cells_mod4`.
+    O1 is a hypothesis (X's `O1_baseEnum_proof` discharges it at integration).
+  Together with `sum_freeLen` and `demandL_cells`:
+  3T + 5F + 6H + 4Q + colLen n 1 = n + δ − [n ≡ 1 mod 4] (statement not yet combined in Lean;
+  it is `omega` from the three once they sit in one file).
+
+Not done (next steps, if wanted): the combined count just mentioned; closed form of `cntQ`;
+`ruleE1` multiset (E1 is no longer the target).
 
 Dead ends: `decide` cannot evaluate `Nat.sqrt` in the kernel (`bOf 4096 = 29` by `decide` fails);
 use `#eval`, or `Nat.eq_sqrt` if a kernel proof of a specific value is ever needed.

@@ -367,6 +367,79 @@ theorem colLen_pL {n : ℕ} (hn : 4096 ≤ n) : 7 ≤ colLen n (pL n) := by
   have := (mul_pow_le_iff (n := n) (k := pL n) (by omega) (by omega) 6).mp hj
   omega
 
+/-! ## §5 The number of cells (for Design L's Count, `PROOF.md` §6)
+
+`Σ_{k ∈ colKeys n} colLen n k + colLen n 1 = |B₀| = n + δ(n mod 4)`, given `O1_baseEnum`
+(proved by X in `research/binary_cover/Cover.lean`; taken as a hypothesis here because research
+files cannot import each other). -/
+
+/-- number of exponents of the pure design among `1..m` -/
+theorem countP_isExp (n : ℕ) : ∀ m : ℕ, (List.range' 1 m).countP (isExp n) =
+    ((m + 1) / 2 - (n / 2 + 1) / 2) + ((m + 2) / 4 - (n + 2) / 4)
+  | 0 => by simp
+  | m + 1 => by
+      rw [List.range'_concat, List.countP_append, countP_isExp n m]
+      simp only [List.countP_cons, List.countP_nil, isExp, Bool.or_eq_true, Bool.and_eq_true,
+        beq_iff_eq, decide_eq_true_eq]
+      split <;> omega
+
+/-- **Base count**, uniform form: `|B₀| + ⌊(n+1)/2⌋ = n + 2⌊(n+2)/4⌋`
+(so `|B₀| = n, n − 1, n + 1, n` for `n ≡ 0, 1, 2, 3 mod 4`). -/
+theorem count_B0 (n : ℕ) :
+    ((List.range' 1 (2 * n)).filter (fun x => decide (4 * oddPart x ≤ 2 * n))).length +
+      (n + 1) / 2 = n + 2 * ((n + 2) / 4) := by
+  rw [← List.countP_eq_length_filter]
+  have h1 : (List.range' 1 (2 * n)).countP (fun x => decide (4 * oddPart x ≤ 2 * n)) =
+      (List.range' 1 (2 * n)).countP (fun x => !isExp n x) := by
+    apply List.countP_congr
+    intro x hx
+    rw [List.mem_range'_1] at hx
+    have := base_iff_not_isExp (n := n) hx.1 (by omega)
+    cases h : isExp n x <;> simp [this, h]
+  have h2 := List.length_eq_countP_add_countP (isExp n) (l := List.range' 1 (2 * n))
+  have h3 := countP_isExp n (2 * n)
+  simp only [List.length_range'] at h2
+  have h4 : (List.range' 1 (2 * n)).countP (fun a => decide ¬isExp n a = true) =
+      (List.range' 1 (2 * n)).countP (fun x => !isExp n x) :=
+    List.countP_congr (fun x _ => by simp)
+  rw [h1, ← h4]
+  omega
+
+/-- `O1_baseEnum`, verbatim from `research/binary_final/Obligations.lean` -/
+def O1_baseEnum : Prop :=
+  ∀ n : ℕ, 2 ≤ n →
+    ((colKeys n).flatMap (fun k => (List.range (colLen n k)).map (fun i => k * 2 ^ i)) ++
+      (List.range (colLen n 1)).map (fun i => 2 ^ i)).Perm
+    ((List.range' 1 (2 * n)).filter (fun x => decide (4 * oddPart x ≤ 2 * n)))
+
+theorem length_flatMap_cells (n : ℕ) : ∀ K : List ℕ,
+    (K.flatMap (fun k => (List.range (colLen n k)).map (fun i => k * 2 ^ i))).length =
+      (K.map (colLen n)).sum
+  | [] => by simp
+  | a :: K => by
+      rw [List.flatMap_cons, List.length_append, length_flatMap_cells n K]
+      simp
+
+/-- **Number of cells**: `Σ_{k ≥ 3} L_k + L₁ + ⌊(n+1)/2⌋ = n + 2⌊(n+2)/4⌋`, i.e. the columns
+have `n, n − 1, n + 1, n` cells for `n ≡ 0, 1, 2, 3 (mod 4)`. -/
+theorem total_cells (h1 : O1_baseEnum) {n : ℕ} (hn : 2 ≤ n) :
+    ((colKeys n).map (colLen n)).sum + colLen n 1 + (n + 1) / 2 = n + 2 * ((n + 2) / 4) := by
+  have h := (h1 n hn).length_eq
+  rw [List.length_append, length_flatMap_cells, List.length_map, List.length_range] at h
+  have := count_B0 n
+  omega
+
+theorem total_cells_mod4 (h1 : O1_baseEnum) {n : ℕ} (hn : 2 ≤ n) :
+    (n % 4 = 0 → ((colKeys n).map (colLen n)).sum + colLen n 1 = n) ∧
+    (n % 4 = 1 → ((colKeys n).map (colLen n)).sum + colLen n 1 + 1 = n) ∧
+    (n % 4 = 2 → ((colKeys n).map (colLen n)).sum + colLen n 1 = n + 1) ∧
+    (n % 4 = 3 → ((colKeys n).map (colLen n)).sum + colLen n 1 = n) := by
+  have h := total_cells h1 hn
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> intro h4 <;> omega
+
+#print axioms count_B0
+#print axioms total_cells
+#print axioms total_cells_mod4
 #print axioms pL_spec
 #print axioms ghost_field_pL
 #print axioms colLen_pL
