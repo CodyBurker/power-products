@@ -813,6 +813,81 @@ theorem designL_psq {n : ℕ} (hn : 4096 ≤ n) :
   · unfold cD; omega
   · unfold x0 aD cD; omega
 
+/-! ### The demand multiset in `DesignL.lean`'s vocabulary (for `sizesMatch`) -/
+
+/-- column demand (verbatim from `DesignL.lean`) -/
+def demandOfD (L : ℕ) : List ℕ :=
+  if L % 4 = 1 then 5 :: List.replicate ((L - 5) / 4) 4
+  else if L % 4 = 2 then 6 :: List.replicate ((L - 6) / 4) 4
+  else if L % 4 = 3 then 3 :: List.replicate ((L - 3) / 4) 4
+  else List.replicate (L / 4) 4
+
+/-- number of 4-groups the columns `k ≥ 3` take (verbatim from `DesignL.lean`, there `qNeed`) -/
+def qNeed (n : ℕ) : ℕ :=
+  ((colKeys n).map fun k => ((demandOfD (leff n k)).filter (· == 4)).length).sum
+
+theorem demandOfD_eq (L : ℕ) : demandOfD L = ruleL L := by
+  unfold demandOfD ruleL
+  split_ifs <;> first | rfl | (exfalso; omega)
+
+theorem qNeed_eq (n : ℕ) : qNeed n = cntQ n (pD n) := by
+  unfold qNeed cntQ
+  congr 1
+  apply List.map_congr_left
+  intro k _
+  rw [demandOfD_eq, leff_eq, ← List.countP_eq_length_filter]
+  have h := count_ruleL (freeLen n (pD n) k) 4
+  simp only [List.count_eq_countP] at h
+  simpa using h
+
+/-- **Demand multiset of Design L** in the order of `atoms`: `F` fives, `H` sixes,
+`m − F` triples, `qNeed` quads. With `P.demand k = demandOf (leff n k)` this is the right-hand
+side of `PartitionOK.sizesMatch`. No hypotheses. -/
+theorem designL_demand_perm (n : ℕ) :
+    ((colKeys n).flatMap (fun k => demandOfD (leff n k))).Perm
+      (List.replicate (FD n) 5 ++ List.replicate (HD n) 6 ++
+        List.replicate (mD n - FD n) 3 ++ List.replicate (qNeed n) 4) := by
+  have h := demandL_perm n (pD n)
+  have e : (fun k => demandOfD (leff n k)) = demandL n (pD n) := by
+    funext k; rw [demandOfD_eq, leff_eq]; rfl
+  have hT : mD n - FD n = cntT n (pD n) := by
+    rw [mD_eq, FD_eq, cntM_eq]; omega
+  rw [e, hT, FD_eq, HD_eq, qNeed_eq]
+  refine h.trans ?_
+  rw [List.perm_iff_count]
+  intro a
+  simp only [List.count_append]
+  omega
+
+/-- the `len` field for the columns `k ≥ 3` with `P.demand k = demandOf (leff n k)`, `P.j = pD n`:
+`colStart + Σ demand = colLen` -/
+theorem designL_len {n : ℕ} (hn : 4096 ≤ n) :
+    ∀ k ∈ colKeys n, (if n % 4 = 1 ∧ k = pD n then 1 else 0) + (demandOfD (leff n k)).sum =
+      colLen n k := by
+  intro k hk
+  have h := len_demandL (n := n) (j := pD n) (fun _ => by have := (pD_col hn).2.2; omega) k hk
+  rw [demandOfD_eq, leff_eq]
+  exact h
+
+/-- **Cell count in `DesignL.lean`'s vocabulary**: with `htot` = the conclusion of
+`Residues.total_cells` (needs `O1_baseEnum`),
+`3(m − F) + 5F + 6H + 4·qNeed + L₁ + ε + ⌊(n+1)/2⌋ = n + 2⌊(n+2)/4⌋`; so column 1 has
+`L₁ = (n + δ − ε) − (3(m−F) + 5F + 6H + 4 qNeed)` cells, `δ = 0, −1, +1, 0`. -/
+theorem designL_cell_count_D {n : ℕ} (hn : 4096 ≤ n)
+    (htot : ((colKeys n).map (colLen n)).sum + colLen n 1 + (n + 1) / 2 = n + 2 * ((n + 2) / 4)) :
+    3 * (mD n - FD n) + 5 * FD n + 6 * HD n + 4 * qNeed n + colLen n 1 + gad n + (n + 1) / 2 =
+      n + 2 * ((n + 2) / 4) := by
+  obtain ⟨-, hmem, h7⟩ := pD_col hn
+  have h := designL_cell_count (n := n) (j := pD n) htot (fun _ => ⟨hmem, by omega⟩)
+  have hT : mD n - FD n = cntT n (pD n) := by
+    rw [mD_eq, FD_eq, cntM_eq]; omega
+  rw [hT, FD_eq, HD_eq, qNeed_eq]
+  unfold gad
+  exact h
+
+#print axioms designL_cell_count_D
+#print axioms designL_demand_perm
+#print axioms designL_len
 #print axioms designL_counts_D
 #print axioms designL_ineqs_D
 #print axioms designL_chains

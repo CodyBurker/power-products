@@ -159,6 +159,16 @@ Natural-number statements written with additions. File checks clean, standard ax
 * `designL_psq`: p odd, p ≥ 73, 4p ≤ N, 81N + 2048 ≤ 128p² ≤ 87N,
   τ + 2c + 4F + 2 < p² and p² + 3 < x0 (p² strictly inside M′).
 
+* Added 01:45 UTC (LEAN, standard axioms), still `Demand.lean` §4:
+  - `demandOfD`, `qNeed` (verbatim copies of `DesignL.demandOf`, `DesignL.qNeed`),
+    `demandOfD_eq : demandOfD L = ruleL L`, `qNeed_eq : qNeed n = cntQ n (pD n)`;
+  - `designL_demand_perm (n)`: (colKeys n).flatMap (fun k => demandOfD (leff n k)) ~
+    replicate F 5 ++ replicate H 6 ++ replicate (m − F) 3 ++ replicate qNeed 4 — the right-hand
+    side of `PartitionOK.sizesMatch` in the order of `DesignL.atoms`; no hypotheses;
+  - `designL_len (hn)`: the columns half of `PartitionOK.len` for `designL`;
+  - `designL_cell_count_D (hn) (htot)`: 3(m−F) + 5F + 6H + 4·qNeed + colLen n 1 + gad n + (n+1)/2
+    = n + 2((n+2)/4).
+
 ## RESUME / next steps
 
 * Everything in `Residues.lean` and `Demand.lean` checks clean; nothing is pending in them.
