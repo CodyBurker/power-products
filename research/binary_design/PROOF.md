@@ -2,8 +2,11 @@
 
 This file is authoritative for Design L; `verify.py` implements exactly this version and asserts
 every numbered inequality literally. Labels: PAPER = proved here by hand; TESTED = checked by
-`verify.py` on the ranges of §9; LEAN-elsewhere = taken from the Lean bank (not re-proved here).
-Nothing in this file is LEAN.
+`verify.py` on the ranges of §9; LEAN-elsewhere = taken from the Lean bank (not re-proved here);
+LEAN = kernel-checked in `Ineq.lean` of this directory. Only four arithmetic lemmas are LEAN
+(`DesignL.ineqs`, `chains`, `tierT`, `psq`; `#print axioms`: `propext`, `Quot.sound` for the
+first two, plus `Classical.choice` for the last two). They take the count bounds C1–C5 and the
+bounds on σ, τ as hypotheses; everything else here is PAPER.
 
 ## 0. Statement
 
@@ -61,13 +64,15 @@ Shortening one column changes each of m, F, H, T by at most 1. Hence
 | I5 | 2c + 4F + 2 ≤ 4a | 17N/128 + 14 ≤ 3N/16 − 12 | N ≥ 476 |
 | I6 | 2a + 8H ≤ N/4 − 31 | ≤ 23N/128 + 34 | N ≥ 925 |
 
-Formalisation-ready form (integers, no division), all closed by `omega`:
+LEAN (`Ineq.lean`, `DesignL.ineqs`, by `omega`). The lower bound on m and the bound on F turn
+out not to be needed for I1–I6 (they are needed for Lemma 5 and for (K)):
 
 ```
-∀ N m F H T c a : ℤ, 8192 ≤ N → m = T + F → a = m - c → 32*c ≤ N → N < 32*(c+1) →
-  5*N ≤ 64*(m+3) → 128*(m-4) ≤ 11*N → 512*(F-3) ≤ 9*N → 1024*(H-3) ≤ 9*N → N ≤ 16*(T+2) →
-  F ≤ a ∧ 16*a ≤ N - 32 ∧ 8*a + 16*c ≤ N - 20 ∧ 8*a + 8*c + 16*H ≤ N - 60
-  ∧ 2*c + 4*F + 2 ≤ 4*a ∧ 8*a + 32*H ≤ N - 124
+theorem ineqs (N m F H T c a : ℤ) (hN : 8192 ≤ N) (hm : m = T + F) (ha : a = m - c)
+    (hc1 : 32 * c ≤ N) (hc2 : N < 32 * (c + 1)) (hm2 : 128 * (m - 4) ≤ 11 * N)
+    (hH : 1024 * (H - 3) ≤ 9 * N) (hT : N ≤ 16 * (T + 2)) :
+    F ≤ a ∧ 16 * a ≤ N - 32 ∧ 8 * a + 16 * c ≤ N - 20 ∧ 8 * a + 8 * c + 16 * H ≤ N - 60
+      ∧ 2 * c + 4 * F + 2 ≤ 4 * a ∧ 8 * a + 32 * H ≤ N - 124
 ```
 
 ## 3. The pieces (PAPER identities; coverage PAPER, also TESTED)
@@ -128,6 +133,8 @@ V5: x₁+4 ≤ 2τ−4c ⟸ 4a+4c+8H ≤ N/2−18 ⟸ I4.
 B3: τ+2c+4F+2 ≤ x₀−1 ⟸ I5 (τ ≤ N/2, x₀ ≥ N/2+1+4a).
 B6: x₁+17 ≤ 3σ+2a−4 ⟸ 2a+8H+25 ≤ σ ⟸ I6.
 B7: I1. B9/B10: 3σ+4a−2 ≤ N−1 ⟸ I2 (3σ ≤ 3N/4+6).
+These five implications are LEAN (`Ineq.lean`, `DesignL.chains`, by `omega`, from I2–I6 and
+N < 4σ ≤ N+8, N−2 ≤ 2τ ≤ N, ε ∈ {0, 1}).
 The table's index ranges fill the lines exactly (e.g. b′_j = v′_j − s′_j = τ+2+2j; the sixes use
 V x₀+8j, x₀+8j+4 and the odd numbers x₀−1+8j, …, x₀+5+8j). ∎
 TESTED: `verify.py` checks that the free set equals the union of the named runs.
@@ -195,8 +202,10 @@ triple moves to "rest". With an even total, the absorber (LEAN-elsewhere, `Absor
 `absorber`: a complete list reaches every target of the right parity up to its total) gives
 flips with Σ ± size = 0, which is (D). ∎
 
-Formalisation-ready: `∀ N ≥ 8192, 17*N ≤ 64*(8*K₈ + 116)` given the run lengths;
-`32*c ≤ N → N < 32*(c+1) → 512*L₁ ≤ N → (L₁-1)*N ≤ 4*c*(c-1)` (`nlinarith`).
+(T) is LEAN in the form `8192 ≤ N → 32*c ≤ N → N < 32*(c+1) → 512*L ≤ N →
+(L-1)*N ≤ 4*c*(c-1)` (`Ineq.lean`, `DesignL.tierT`); the hypothesis 512·L₁ ≤ N is PAPER.
+(K) is PAPER; formalisation-ready: `∀ N ≥ 8192, 17*N ≤ 64*(8*K₈ + 116)` given the run lengths
+(TESTED literally).
 
 ## 6. Residues (PAPER)
 
@@ -215,6 +224,8 @@ p² lies in M′, strictly between its ends, e ∈ S and 2e ∈ V are the elemen
 p ≥ 63, 4p + 21 ≤ 6p²/87 ≤ 6N/128. So p² > 81N/128 + 16. s ≥ ⌊√5568⌋ = 74 gives p ≥ 73.
 M′ starts at τ+2c+4F+2 ≤ N/2 + N/16 + 9N/128 + 14 = 81N/128 + 14 and ends at
 x₀ − 3 ≥ N/2 + 2 + 4a ≥ 88N/128 − 10 ≥ 87N/128 + 2 for N ≥ 1536. ∎
+The step "p ≥ 63 and 87N < 128((p+2)² + 1) imply 81N + 2048 ≤ 128p²" is LEAN (`Ineq.lean`,
+`DesignL.psq`); it does not need p² ≤ 87N/128.
 
 In all cases the exponents left for the columns are those of Lemma 2 and the cells are those of
 the columns k ≥ 3 (with L′) and of column 1 (C₁ cells), in equal number.
@@ -231,7 +242,7 @@ exponent 1 (n ≡ 2) and the square gadget (n ≡ 1). No residues other than par
 | # | statement | tactic | difficulty |
 |---|---|---|---|
 | 1 | atom sum identities and sizes (table of §3) | `ring`, `omega` | easy |
-| 2 | I1–I6 from C1–C5 (§2, code block) | `omega` | easy |
+| 2 | I1–I6 from C1–C5; chain inequalities; (T); core of Lemma 5 | `omega`, `nlinarith` | **done** (`Ineq.lean`) |
 | 3 | Lemma 1 and C1–C4 (cardinalities of odd numbers in dyadic intervals) | `Finset.card` + `omega` | medium |
 | 4 | Lemma 2: chain lines well-formed, disjoint, covering S, V, B | `omega` per line, case n mod 4 | medium (bulk) |
 | 5 | run cutting: q block quads, spare domino, single; ≤ 1 spare odd domino after pairing | induction on a list | medium |
@@ -245,5 +256,7 @@ exponent 1 (n ≡ 2) and the square gadget (n ≡ 1). No residues other than par
 
 `python3 verify.py LO HI [STEP]`: exact use of 1..2n, every prime balanced (all bases
 factorised), free set = named runs, complete sorted sizes, D = 0, and the inequalities
-C1–C4, I1–I6, (J), (K), base coins, Lemma 5 asserted literally. Ranges for this version: see
-LOG.md (entry of 2026-12-07).
+C1–C4, I1–I6, (J), (K), base coins, Lemma 5 asserted literally. Ranges for this version
+(2026-12-07): every n in [4096, 6000]; n = 4094..4098, 8190..8194, 32766..32770, 65534..65538
+(N around 2^13, 2^14, 2^16, 2^17); n = 7001 + 33331t ≤ 10^6 (30 values, all residues mod 4).
+No failure, junk ≤ 11, no asserted inequality violated.

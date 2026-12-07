@@ -1,5 +1,11 @@
 # Design L: two Langford runs (design agent B, 2026-12-06; written at the quota pause)
 
+> **Superseded in three details by `PROOF.md` (version 4, 2026-12-07), which is authoritative.**
+> Changes: the coin block is V {x₁, x₁+4} with ten odd numbers and has sizes 1, 2, 4 (not
+> 1, 1, 1, 4); the sixes come before the coin block (y = x₀−1+8j, x₁ = x₀+8H); for n ≡ 1 the
+> root p is the greatest odd number with p² ≤ 87N/128 and the hole p² lies in M′ (not M″).
+> This file describes version 3 (commit 46f7a39), which is also TESTED. §6 and §7 still apply.
+
 Status: the construction is TESTED (ranges in LOG.md); the proof below is a PAPER sketch whose
 inequalities were derived by hand once and are also asserted literally in `verify.py`
 (`paper` dict). Nothing is LEAN. Recommendation: **adopt Design L in place of E1's T1/T2/F

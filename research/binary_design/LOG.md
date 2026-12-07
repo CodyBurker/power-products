@@ -42,7 +42,48 @@ factorising all bases, complete sorted defect sequence, D = 0).**
 - Putting the sixes' odd parts below the coin block: M′ margin only N/80 (fails the crude
   bounds at N = 8192); moved above (windows).
 
-## Next steps (for whoever resumes)
-1. Rerun `python3 research/binary_design/verify.py 4096 6000` and a scattered large range.
-2. Write the full paper proof from DESIGN.md §2–§5 (derivations of I1–I6 from the counts).
-3. COMPARISON.md and SCORECARD.md were not written separately; their content is DESIGN.md §6.
+## 2026-12-07 01:15–01:30 UTC — resumed: validation, version 4, PROOF.md, Ineq.lean
+
+Design L was adopted by the coordinator as the target construction.
+
+**Version 3 validated (TESTED).** `verify.py` at commit 46f7a39: every n in [4301, 6000];
+n = 4094..4098, 8190..8194, 32766..32770, 65534..65538; n = 7001 + 33331t ≤ 10^6 (30 values).
+No failure, junk ≤ 11, no asserted inequality violated. An independent rebuild by the referee
+(`research/binary_referee/design_l.py`, branch `exp/binary-referee`) is reported by the
+coordinator to close at 56 test values; I have not read that code.
+
+**Version 4 (three local changes; `PROOF.md` is authoritative).**
+1. Coin block with sizes 1, 2, 4 and no holes, found by an exhaustive scan of small windows
+   (scratch script, not kept): V {x₁, x₁+4} and the odd numbers x₁−1..x₁+17 split into
+   {x₁, x₁+4 | x₁+1, x₁+3}, {x₁+9, x₁+17 | x₁+11, x₁+15}, {x₁−1, x₁+13 | x₁+5, x₁+7}. PAPER
+   (three one-line identities). This matches the bank's base coins 1, 2, 4.
+2. Sixes before the coin block: {y+1, y+2, y+6 | y, y+4, y+5}, y = x₀−1+8j. PAPER.
+3. n ≡ 1: p = greatest odd with p² ≤ 87N/128, hole in M′. Reason: with the three-interval
+   count bounds C1–C5, p² ≤ 27N/32 (version 3, hole in M″) cannot be shown to lie inside M″ at
+   N = 8192, whereas 81N/128 + 16 ≤ p² ≤ 87N/128 lies inside M′ for N ≥ 1536. PAPER (Lemma 5).
+   L2's `pOf` (p² ≤ 5N/8) cannot be used: (N/2, 5N/8] is occupied by the C-run's B and the
+   five dominoes.
+
+**Version 4 validated (TESTED).** Same ranges as above plus every n in [4096, 6000]: no failure,
+junk ≤ 11, no asserted inequality violated (C1–C4, I1–I6, junk ≤ 12, (K), base coins, Lemma 5).
+For n ≡ 2 the junk exponent 1 sits on the cell 2 and is a second item of size 1.
+
+**LEAN** (`Ineq.lean`, checked with `lake env lean`; no `sorry`):
+- `DesignL.ineqs` (I1–I6 from the count bounds): axioms `propext`, `Quot.sound`.
+- `DesignL.chains` (the five well-formedness inequalities of Lemma 2): `propext`, `Quot.sound`.
+- `DesignL.tierT` ((T): (L−1)N ≤ 4c(c−1)): `propext`, `Classical.choice`, `Quot.sound`.
+- `DesignL.psq` (core of Lemma 5): `propext`, `Classical.choice`, `Quot.sound`.
+These are arithmetic only; they take the count bounds and the bounds on σ, τ as hypotheses.
+Lean found that I1–I6 need neither m ≥ 5N/64 − 3 nor the bound on F.
+
+**PAPER** (`PROOF.md`): Lemma 1 and C1–C5; Lemma 2 (coverage); junk ≤ 12; Lemma 3 (surplus);
+filling; the level chain with (K), (T), Lemma 4, parity; residues, Count, Lemma 5.
+
+**CONJ / not done.** The construction works well below the proved threshold (version 1 had no
+failure for n ≥ 1094); no attempt to lower n₀ = 4096. The paper proof has not been read by a
+second person; (K) and Count are the places where an off-by-one is most likely.
+
+## Next steps
+1. Lean: the obligations table in `PROOF.md` §8 (rows 3–9 are open).
+2. If the bank's interface objects to the extra size-1 item for n ≡ 2, put the exponent 1 on
+   the last cell of column 1 instead of the first.
