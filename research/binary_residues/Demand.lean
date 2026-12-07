@@ -233,6 +233,294 @@ theorem len_demandL {n j : ℕ} (hj : n % 4 = 1 → 4 ≤ colLen n j) :
     ∀ k ∈ colKeys n, cStart n j k + (demandL n j k).sum = colLen n k :=
   len_of_rule (fun _ => ruleL_sum) hj
 
+/-! ## §3 Design L's counts `m, F, H, T` and the demand multiset
+
+Counts over the columns `k ∈ colKeys n` by free length (`freeLen n j k`; for `n ≡ 1 mod 4` the
+column `j` has one cell fewer): `T = #{≡ 3 mod 4}`, `F = #{≡ 1 mod 4}`, `H = #{≡ 2 mod 4}`,
+`m = #{odd} = T + F`. -/
+
+def cntT (n j : ℕ) : ℕ := ((colKeys n).filter (fun k => freeLen n j k % 4 = 3)).length
+def cntF (n j : ℕ) : ℕ := ((colKeys n).filter (fun k => freeLen n j k % 4 = 1)).length
+def cntH (n j : ℕ) : ℕ := ((colKeys n).filter (fun k => freeLen n j k % 4 = 2)).length
+def cntM (n j : ℕ) : ℕ := ((colKeys n).filter (fun k => freeLen n j k % 2 = 1)).length
+
+/-- number of quads on a column of free length `L` under `ruleL` -/
+def quadsL (L : ℕ) : ℕ :=
+  if L % 4 = 0 then L / 4 else if L % 4 = 1 then (L - 5) / 4
+  else if L % 4 = 2 then (L - 6) / 4 else (L - 3) / 4
+
+/-- total number of quads demanded by Design L -/
+def cntQ (n j : ℕ) : ℕ := ((colKeys n).map (fun k => quadsL (freeLen n j k))).sum
+
+theorem countP_le_of_imp3 {α : Type*} (r p₁ p₂ p₃ : α → Bool) : ∀ l : List α,
+    (∀ x ∈ l, r x = true → p₁ x = true ∨ p₂ x = true ∨ p₃ x = true) →
+    l.countP r ≤ l.countP p₁ + l.countP p₂ + l.countP p₃
+  | [], _ => by simp
+  | a :: l, h => by
+      have ih := countP_le_of_imp3 r p₁ p₂ p₃ l (fun x hx => h x (List.mem_cons_of_mem _ hx))
+      have ha := h a List.mem_cons_self
+      simp only [List.countP_cons]
+      by_cases hr : r a = true
+      · rcases ha hr with h1 | h1 | h1 <;> simp [hr, h1] <;> omega
+      · simp [hr]; omega
+
+theorem countP_add_le {α : Type*} (r p₁ p₂ : α → Bool) : ∀ l : List α,
+    (∀ x ∈ l, p₁ x = true → r x = true ∧ p₂ x = false) → (∀ x ∈ l, p₂ x = true → r x = true) →
+    l.countP p₁ + l.countP p₂ ≤ l.countP r
+  | [], _, _ => by simp
+  | a :: l, h1, h2 => by
+      have ih := countP_add_le r p₁ p₂ l (fun x hx => h1 x (List.mem_cons_of_mem _ hx))
+        (fun x hx => h2 x (List.mem_cons_of_mem _ hx))
+      have ha1 := h1 a List.mem_cons_self
+      have ha2 := h2 a List.mem_cons_self
+      simp only [List.countP_cons]
+      by_cases hp1 : p₁ a = true
+      · obtain ⟨hr, hp2⟩ := ha1 hp1
+        simp [hr, hp1, hp2]; omega
+      · by_cases hp2 : p₂ a = true
+        · simp [ha2 hp2, hp1, hp2]; omega
+        · simp [hp1, hp2]; omega
+
+theorem nodup_colKeys (n : ℕ) : (colKeys n).Nodup := List.Nodup.filter _ List.nodup_range
+
+theorem countP_eq_le_one (n j : ℕ) : (colKeys n).countP (fun k => decide (k = j)) ≤ 1 := by
+  have h := List.nodup_iff_count_le_one.mp (nodup_colKeys n) j
+  have e : (colKeys n).countP (fun k => decide (k = j)) = (colKeys n).count j := by
+    rw [List.count_eq_countP]; apply List.countP_congr; intro x _
+    simp only [decide_eq_true_eq, beq_iff_eq]
+  omega
+
+/-- free length versus length: equal off the gadget column, one less on it -/
+theorem freeLen_cases (n j k : ℕ) :
+    (freeLen n j k = colLen n k) ∨ (n % 4 = 1 ∧ k = j ∧ freeLen n j k = colLen n k - 1) := by
+  unfold freeLen cStart
+  split_ifs with h
+  · exact Or.inr ⟨h.1, h.2, rfl⟩
+  · exact Or.inl (by omega)
+
+section bounds
+
+variable {n j : ℕ}
+
+/-- census values used below, as `omega`-friendly facts (`n ≥ 4096`) -/
+theorem census_vals (hn : 4096 ≤ n) :
+    ((colKeys n).countP (fun k => decide (colLen n k = 3)) = (n / 2 + 1) / 2 - (n / 4 + 1) / 2) ∧
+    ((colKeys n).countP (fun k => decide (colLen n k = 5)) = (n / 8 + 1) / 2 - (n / 16 + 1) / 2) ∧
+    ((colKeys n).countP (fun k => decide (colLen n k = 6)) = (n / 16 + 1) / 2 - (n / 32 + 1) / 2) ∧
+    ((colKeys n).countP (fun k => decide (7 ≤ colLen n k)) = (n / 32 + 1) / 2 - 1) ∧
+    ((colKeys n).countP (fun k => decide (9 ≤ colLen n k)) = (n / 128 + 1) / 2 - 1) ∧
+    ((colKeys n).countP (fun k => decide (10 ≤ colLen n k)) = (n / 256 + 1) / 2 - 1) := by
+  have c3 := census n 3 (by norm_num)
+  have c5 := census n 5 (by norm_num)
+  have c6 := census n 6 (by norm_num)
+  have g7 := census_ge n 7 (by norm_num)
+  have g9 := census_ge n 9 (by norm_num)
+  have g10 := census_ge n 10 (by norm_num)
+  simp only [← List.countP_eq_length_filter] at c3 c5 c6 g7 g9 g10
+  norm_num at c3 c5 c6 g7 g9 g10
+  have e2 : 2 * n / 4 = n / 2 := by omega
+  have e3 : 2 * n / 8 = n / 4 := by omega
+  have e4 : 2 * n / 16 = n / 8 := by omega
+  have e5 : 2 * n / 32 = n / 16 := by omega
+  have e6 : 2 * n / 64 = n / 32 := by omega
+  have e8 : 2 * n / 256 = n / 128 := by omega
+  have e9 : 2 * n / 512 = n / 256 := by omega
+  rw [e2, e3] at c3; rw [e4, e5] at c5; rw [e5, e6] at c6; rw [e6] at g7; rw [e8] at g9
+  rw [e9] at g10
+  have m3 : max (n / 4) 2 = n / 4 := by omega
+  have m5 : max (n / 16) 2 = n / 16 := by omega
+  have m6 : max (n / 32) 2 = n / 32 := by omega
+  rw [m3] at c3; rw [m5] at c5; rw [m6] at c6
+  exact ⟨c3, c5, c6, g7, g9, g10⟩
+
+/-- **`T ≥ N/16 − 2`** -/
+theorem cntT_ge (hn : 4096 ≤ n) (hj : n % 4 = 1 → 7 ≤ colLen n j) :
+    2 * n ≤ 16 * (cntT n j + 2) := by
+  obtain ⟨c3, -⟩ := census_vals hn
+  have h : (colKeys n).countP (fun k => decide (colLen n k = 3)) ≤
+      (colKeys n).countP (fun k => decide (freeLen n j k % 4 = 3)) := by
+    apply List.countP_mono_left
+    intro k _ hk
+    simp only [decide_eq_true_eq] at hk ⊢
+    rcases freeLen_cases n j k with h | ⟨h1, rfl, _⟩
+    · omega
+    · have := hj h1; omega
+  unfold cntT; rw [← List.countP_eq_length_filter]; omega
+
+/-- **`5N/64 − 2 ≤ m ≤ 11N/128 + 4`** -/
+theorem cntM_bounds (hn : 4096 ≤ n) (hj : n % 4 = 1 → 7 ≤ colLen n j) :
+    5 * (2 * n) ≤ 64 * (cntM n j + 2) ∧ 128 * cntM n j ≤ 11 * (2 * n) + 4 * 128 := by
+  obtain ⟨c3, c5, -, g7, -⟩ := census_vals hn
+  have hlo := countP_add_le (fun k => decide (freeLen n j k % 2 = 1))
+    (fun k => decide (colLen n k = 3)) (fun k => decide (colLen n k = 5)) (colKeys n)
+    (fun k _ hk => by
+      simp only [decide_eq_true_eq, decide_eq_false_iff_not] at hk ⊢
+      rcases freeLen_cases n j k with h | ⟨h1, rfl, _⟩
+      · omega
+      · have := hj h1; omega)
+    (fun k _ hk => by
+      simp only [decide_eq_true_eq] at hk ⊢
+      rcases freeLen_cases n j k with h | ⟨h1, rfl, _⟩
+      · omega
+      · have := hj h1; omega)
+  have hhi := countP_le_of_imp3 (fun k => decide (freeLen n j k % 2 = 1))
+    (fun k => decide (colLen n k = 3)) (fun k => decide (colLen n k = 5))
+    (fun k => decide (7 ≤ colLen n k)) (colKeys n)
+    (fun k hk hr => by
+      simp only [decide_eq_true_eq] at hr ⊢
+      have h3 := three_le_colLen hk
+      rcases freeLen_cases n j k with h | ⟨h1, rfl, _⟩
+      · omega
+      · have := hj h1; omega)
+  unfold cntM; rw [← List.countP_eq_length_filter]
+  constructor <;> omega
+
+/-- **`F ≤ 9N/512 + 3`** -/
+theorem cntF_le (hn : 4096 ≤ n) (hj : n % 4 = 1 → 7 ≤ colLen n j) :
+    512 * cntF n j ≤ 9 * (2 * n) + 3 * 512 := by
+  obtain ⟨-, c5, -, -, g9, -⟩ := census_vals hn
+  have hhi := countP_le_of_imp3 (fun k => decide (freeLen n j k % 4 = 1))
+    (fun k => decide (colLen n k = 5)) (fun k => decide (9 ≤ colLen n k))
+    (fun _ => false) (colKeys n)
+    (fun k hk hr => by
+      simp only [decide_eq_true_eq] at hr ⊢
+      have h3 := three_le_colLen hk
+      rcases freeLen_cases n j k with h | ⟨h1, rfl, _⟩
+      · omega
+      · have := hj h1; omega)
+  have hz : (colKeys n).countP (fun _ => false) = 0 := by simp
+  unfold cntF; rw [← List.countP_eq_length_filter]
+  omega
+
+/-- **`H ≤ 9N/1024 + 3`** -/
+theorem cntH_le (hn : 4096 ≤ n) (hj : n % 4 = 1 → 7 ≤ colLen n j) :
+    1024 * cntH n j ≤ 9 * (2 * n) + 3 * 1024 := by
+  obtain ⟨-, -, c6, -, -, g10⟩ := census_vals hn
+  have h1 := countP_eq_le_one n j
+  have hhi := countP_le_of_imp3 (fun k => decide (freeLen n j k % 4 = 2))
+    (fun k => decide (colLen n k = 6)) (fun k => decide (10 ≤ colLen n k))
+    (fun k => decide (k = j)) (colKeys n)
+    (fun k hk hr => by
+      simp only [decide_eq_true_eq] at hr ⊢
+      have h3 := three_le_colLen hk
+      rcases freeLen_cases n j k with h | ⟨h1, rfl, _⟩
+      · omega
+      · exact Or.inr (Or.inr rfl))
+  unfold cntH; rw [← List.countP_eq_length_filter]
+  omega
+
+end bounds
+
+/-- `m = T + F` -/
+theorem cntM_eq (n j : ℕ) : cntM n j = cntT n j + cntF n j := by
+  unfold cntM cntT cntF
+  simp only [← List.countP_eq_length_filter]
+  induction colKeys n with
+  | nil => simp
+  | cons a l ih =>
+      simp only [List.countP_cons, ih, decide_eq_true_eq]
+      have : freeLen n j a % 4 = 0 ∨ freeLen n j a % 4 = 1 ∨ freeLen n j a % 4 = 2 ∨
+          freeLen n j a % 4 = 3 := by omega
+      rcases this with h | h | h | h
+      · have h2 : freeLen n j a % 2 = 0 := by omega
+        simp [h, h2]
+      · have h2 : freeLen n j a % 2 = 1 := by omega
+        simp [h, h2]; omega
+      · have h2 : freeLen n j a % 2 = 0 := by omega
+        simp [h, h2]
+      · have h2 : freeLen n j a % 2 = 1 := by omega
+        simp [h, h2]; omega
+
+theorem count_ruleL (L a : ℕ) : (ruleL L).count a =
+    (if a = 3 ∧ L % 4 = 3 then 1 else 0) + (if a = 5 ∧ L % 4 = 1 then 1 else 0) +
+    (if a = 6 ∧ L % 4 = 2 then 1 else 0) + (if a = 4 then quadsL L else 0) := by
+  have ha : a = 3 ∨ a = 4 ∨ a = 5 ∨ a = 6 ∨ (a ≠ 3 ∧ a ≠ 4 ∧ a ≠ 5 ∧ a ≠ 6) := by omega
+  have h4 : L % 4 = 0 ∨ L % 4 = 1 ∨ L % 4 = 2 ∨ L % 4 = 3 := by omega
+  rcases h4 with h | h | h | h
+  · have e : ruleL L = List.replicate (L / 4) 4 := by simp [ruleL, h]
+    have q : quadsL L = L / 4 := by simp [quadsL, h]
+    rw [e, q]
+    rcases ha with rfl | rfl | rfl | rfl | ⟨h3, h4', h5, h6⟩
+    · simp [h, List.count_replicate]
+    · simp [h, List.count_replicate]
+    · simp [h, List.count_replicate]
+    · simp [h, List.count_replicate]
+    · simp [h, List.count_replicate, h3, h4', h5, h6, Ne.symm h4']
+  · have e : ruleL L = 5 :: List.replicate ((L - 5) / 4) 4 := by simp [ruleL, h]
+    have q : quadsL L = (L - 5) / 4 := by simp [quadsL, h]
+    rw [e, q]
+    rcases ha with rfl | rfl | rfl | rfl | ⟨h3, h4', h5, h6⟩
+    · simp [h, List.count_cons, List.count_replicate]
+    · simp [h, List.count_cons, List.count_replicate]
+    · simp [h, List.count_cons, List.count_replicate]
+    · simp [h, List.count_cons, List.count_replicate]
+    · simp [h, List.count_cons, List.count_replicate, h3, h4', h5, h6, Ne.symm h4', Ne.symm h5]
+  · have e : ruleL L = 6 :: List.replicate ((L - 6) / 4) 4 := by simp [ruleL, h]
+    have q : quadsL L = (L - 6) / 4 := by simp [quadsL, h]
+    rw [e, q]
+    rcases ha with rfl | rfl | rfl | rfl | ⟨h3, h4', h5, h6⟩
+    · simp [h, List.count_cons, List.count_replicate]
+    · simp [h, List.count_cons, List.count_replicate]
+    · simp [h, List.count_cons, List.count_replicate]
+    · simp [h, List.count_cons, List.count_replicate]
+    · simp [h, List.count_cons, List.count_replicate, h3, h4', h5, h6, Ne.symm h4', Ne.symm h6]
+  · have e : ruleL L = 3 :: List.replicate ((L - 3) / 4) 4 := by simp [ruleL, h]
+    have q : quadsL L = (L - 3) / 4 := by simp [quadsL, h]
+    rw [e, q]
+    rcases ha with rfl | rfl | rfl | rfl | ⟨h3, h4', h5, h6⟩
+    · simp [h, List.count_cons, List.count_replicate]
+    · simp [h, List.count_cons, List.count_replicate]
+    · simp [h, List.count_cons, List.count_replicate]
+    · simp [h, List.count_cons, List.count_replicate]
+    · simp [h, List.count_cons, List.count_replicate, h3, h4', h5, h6, Ne.symm h4', Ne.symm h3]
+
+theorem sum_map_ite {α : Type*} (p : α → Prop) [DecidablePred p] : ∀ l : List α,
+    (l.map (fun x => if p x then 1 else 0)).sum = l.countP (fun x => decide (p x))
+  | [] => by simp
+  | a :: l => by
+      simp only [List.map_cons, List.sum_cons, List.countP_cons, sum_map_ite p l, decide_eq_true_eq]
+      split <;> omega
+
+theorem sum_map_add4 {α : Type*} (f g h i : α → ℕ) : ∀ l : List α,
+    (l.map (fun x => f x + g x + h x + i x)).sum =
+      (l.map f).sum + (l.map g).sum + (l.map h).sum + (l.map i).sum
+  | [] => by simp
+  | a :: l => by simp only [List.map_cons, List.sum_cons, sum_map_add4 f g h i l]; omega
+
+/-- **The demand multiset of Design L**: `T` triples, `F` fives, `H` sixes and `Q` quads. -/
+theorem demandL_perm (n j : ℕ) :
+    ((colKeys n).flatMap (demandL n j)).Perm
+      (List.replicate (cntT n j) 3 ++ List.replicate (cntF n j) 5 ++
+        List.replicate (cntH n j) 6 ++ List.replicate (cntQ n j) 4) := by
+  rw [List.perm_iff_count]
+  intro a
+  rw [List.count_flatMap]
+  have e : (List.count a ∘ demandL n j) = fun k =>
+      (if a = 3 ∧ freeLen n j k % 4 = 3 then 1 else 0) +
+      (if a = 5 ∧ freeLen n j k % 4 = 1 then 1 else 0) +
+      (if a = 6 ∧ freeLen n j k % 4 = 2 then 1 else 0) +
+      (if a = 4 then quadsL (freeLen n j k) else 0) := by
+    funext k; simp only [Function.comp, demandL, demandOf, count_ruleL]
+  rw [e, sum_map_add4, sum_map_ite, sum_map_ite, sum_map_ite]
+  simp only [List.count_append, List.count_replicate]
+  unfold cntT cntF cntH cntQ
+  simp only [← List.countP_eq_length_filter]
+  by_cases h3 : a = 3
+  · subst h3; simp
+  by_cases h4 : a = 4
+  · subst h4; simp
+  by_cases h5 : a = 5
+  · subst h5; simp
+  by_cases h6 : a = 6
+  · subst h6; simp
+  simp [h3, h4, h5, h6, Ne.symm h3, Ne.symm h4, Ne.symm h5, Ne.symm h6]
+
+#print axioms cntT_ge
+#print axioms cntM_bounds
+#print axioms cntF_le
+#print axioms cntH_le
+#print axioms cntM_eq
+#print axioms demandL_perm
 #print axioms census
 #print axioms census_ge
 #print axioms census_three

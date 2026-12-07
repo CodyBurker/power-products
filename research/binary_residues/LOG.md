@@ -93,5 +93,31 @@ Dropped by instruction of main (owned elsewhere): O1_baseEnum and `length_expLis
    rule-independent). If E1L (exp/binary-e1layout) defined its own demand function, adopt it.
 4. Report to main when §1 and §2 are LEAN.
 
+## 2026-12-07 01:30 UTC — resumed: census verified, Design L root and counts (LEAN)
+
+Design L (exp/binary-design, DESIGN.md) is the target. All of the following checked with
+`lake env lean`; every `#print axioms` shows propext, Classical.choice, Quot.sound only
+(`cntM_eq`: propext, Quot.sound). No `sorryAx` anywhere in `Residues.lean` or `Demand.lean`.
+
+* `Demand.lean` §1 census is LEAN (the unverified fix of `div_pow_le_half` was correct):
+  `census`, `census_ge`, `census_three`.
+* `Residues.lean`: `pL n` (Design L v4 root: s = Nat.sqrt (87·(2n)/128), p = s if odd else s−1),
+  `pL_spec'` (odd, ≥ 73, 81N + 16·128 ≤ 128p² ≤ 87N), `pL_spec` (with `Odd`), `ghost_field_pL`
+  (v2 ghost field, 2n < 4·oddPart p², isExp n p²), `colLen_pL` (≥ 7). Note: `pOf` (√(5N/8)) was
+  the root of the first verify.py; v4 uses `pL` because (N/2, 5N/8] is occupied.
+* `Demand.lean` §3 (Design L counts, by free length `freeLen n j k`; hypothesis for n ≡ 1:
+  `7 ≤ colLen n j`, which `colLen_pL` supplies):
+  - defs `cntT`, `cntF`, `cntH`, `cntM` (filter lengths for free length ≡ 3, ≡ 1, ≡ 2 mod 4, odd),
+    `quadsL`, `cntQ`;
+  - `cntM_eq : cntM = cntT + cntF`;
+  - `cntT_ge : 2n ≤ 16 (T + 2)` (T ≥ N/16 − 2);
+  - `cntM_bounds : 5·2n ≤ 64 (m + 2) ∧ 128 m ≤ 11·2n + 4·128` (5N/64 − 2 ≤ m ≤ 11N/128 + 4);
+  - `cntF_le : 512 F ≤ 9·2n + 3·512`; `cntH_le : 1024 H ≤ 9·2n + 3·1024`;
+    all for n ≥ 4096 — exactly DESIGN.md §3's constants;
+  - `demandL_perm : (colKeys n).flatMap (demandL n j) ~ replicate T 3 ++ replicate F 5 ++
+    replicate H 6 ++ replicate Q 4` (no hypotheses);
+  - helpers `census_vals`, `countP_le_of_imp3`, `countP_add_le`, `count_ruleL`, `freeLen_cases`,
+    `nodup_colKeys`.
+
 Dead ends: `decide` cannot evaluate `Nat.sqrt` in the kernel (`bOf 4096 = 29` by `decide` fails);
 use `#eval`, or `Nat.eq_sqrt` if a kernel proof of a specific value is ever needed.
