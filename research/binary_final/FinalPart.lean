@@ -191,6 +191,95 @@ end PowerProducts.DesignL
 
 #print axioms PowerProducts.DesignL.designL_len1
 
+/-! # Part 10: `sizesMatch` for Design L, reduced to `qNeed n ≤ (allq n).length` (LEAN)
+
+Uses `BinaryDemand.designL_ineqs_D` and `BinaryDemand.designL_demand_perm` (Demand.lean of
+`exp/binary-residues` 62be555, pasted above; its definitions are verbatim copies of
+`DesignL.lean`'s, so they agree with ours by `rfl`). -/
+
+namespace PowerProducts.DesignL
+
+open PowerProducts PowerProducts.BinaryObligations
+
+theorem map_length_replicate (l : List SignedGroup) (k : ℕ) (h : ∀ g ∈ l, g.length = k) :
+    l.map List.length = List.replicate l.length k := by
+  rw [List.eq_replicate_iff]
+  refine ⟨by simp, ?_⟩
+  intro b hb
+  simp only [List.mem_map] at hb
+  obtain ⟨g, hg, rfl⟩ := hb
+  exact h g hg
+
+theorem allq_len4 (n : ℕ) : ∀ g ∈ allq n, g.length = 4 := by
+  intro g hg
+  simp only [allq, List.mem_append] at hg
+  rcases hg with (hg | hg) | hg
+  · simp only [coins, List.mem_cons, List.mem_nil_iff, or_false] at hg
+    rcases hg with rfl | rfl | rfl <;> rfl
+  · simp only [looses, List.mem_append] at hg
+    rcases hg with hg | hg
+    · obtain ⟨A, B, rfl⟩ := pairUp_fst _ _ g hg; rfl
+    · obtain ⟨A, B, rfl⟩ := pairUp_fst _ _ g hg; rfl
+  · simp only [quads, List.mem_flatMap] at hg
+    obtain ⟨r, -, hg⟩ := hg
+    simp only [runQuads, List.mem_map] at hg
+    obtain ⟨i, -, rfl⟩ := hg
+    rfl
+
+theorem groups_lengths (n : ℕ) (hq : qNeed n ≤ (allq n).length) :
+    (designL n).groups.map List.length =
+      List.replicate (FD n) 5 ++ List.replicate (HD n) 6 ++ List.replicate (cD n) 3 ++
+        List.replicate (aD n - FD n) 3 ++ List.replicate (qNeed n) 4 := by
+  have hC : ∀ sw : Bool, (if sw then ctrsSw n else ctrs n).map List.length =
+      List.replicate (cD n) 3 := by
+    intro sw
+    rw [map_length_replicate _ 3]
+    · cases sw <;> simp [ctrs, ctrsSw]
+    · intro g hg
+      cases sw
+      · simp only [Bool.false_eq_true, ite_false, ctrs, List.mem_map] at hg
+        obtain ⟨j, -, rfl⟩ := hg; rfl
+      · simp only [ite_true, ctrsSw, List.mem_map] at hg
+        obtain ⟨j, -, rfl⟩ := hg
+        split_ifs <;> rfl
+  have hF : (fives n).map List.length = List.replicate (FD n) 5 := by
+    rw [map_length_replicate _ 5]
+    · simp [fives]
+    · intro g hg; simp only [fives, List.mem_map] at hg; obtain ⟨i, -, rfl⟩ := hg; rfl
+  have hH : (sixes n).map List.length = List.replicate (HD n) 6 := by
+    rw [map_length_replicate _ 6]
+    · simp [sixes]
+    · intro g hg; simp only [sixes, List.mem_map] at hg; obtain ⟨i, -, rfl⟩ := hg; rfl
+  have hT : (triples n).map List.length = List.replicate (aD n - FD n) 3 := by
+    rw [map_length_replicate _ 3]
+    · simp [triples]
+    · intro g hg; simp only [triples, List.mem_map] at hg; obtain ⟨i, -, rfl⟩ := hg; rfl
+  have hQ : ((allq n).take (qNeed n)).map List.length = List.replicate (qNeed n) 4 := by
+    rw [map_length_replicate _ 4]
+    · simp [List.length_take]; omega
+    · intro g hg; exact allq_len4 n g (List.mem_of_mem_take hg)
+  simp only [designL, designL0, atoms, List.map_append, hF, hH, hC, hT, hQ, List.append_assoc]
+
+/-- **sizesMatch** for Design L, given that the runs supply enough 4-groups -/
+theorem designL_sizesMatch (n : ℕ) (hn : 4096 ≤ n) (hq : qNeed n ≤ (allq n).length) :
+    ((designL n).groups.map List.length).Perm ((colKeys n).flatMap (designL n).demand) := by
+  have hI := BinaryDemand.designL_ineqs_D hn
+  have hcm : cD n ≤ mD n := hI.1
+  have hfa : FD n ≤ aD n := hI.2.1
+  have hD : ((colKeys n).flatMap (designL n).demand).Perm
+      (List.replicate (FD n) 5 ++ List.replicate (HD n) 6 ++
+        List.replicate (mD n - FD n) 3 ++ List.replicate (qNeed n) 4) :=
+    BinaryDemand.designL_demand_perm n
+  rw [groups_lengths n hq]
+  refine List.Perm.trans (List.Perm.of_eq ?_) hD.symm
+  have h3 : cD n + (aD n - FD n) = mD n - FD n := by unfold aD at *; omega
+  rw [List.append_assoc (List.replicate (FD n) 5 ++ List.replicate (HD n) 6)
+    (List.replicate (cD n) 3), ← List.replicate_add, h3]
+
+end PowerProducts.DesignL
+
+#print axioms PowerProducts.DesignL.designL_sizesMatch
+
 namespace PowerProducts.DesignL
 
 open PowerProducts PowerProducts.BinaryObligations
@@ -198,8 +287,8 @@ open PowerProducts PowerProducts.BinaryObligations
 /-- **The obligations still open for Design L** (OPEN; paper proofs in B's PROOF.md on
 `exp/binary-design`; TESTED at 3226 values of `n`, see `exp/binary-referee`). -/
 structure DesignLOpen (n : ℕ) : Prop where
-  /-- group lengths = column demands (PROOF.md §4; needs `qNeed n ≤ (allq n).length`) -/
-  sizesMatch : ((designL n).groups.map List.length).Perm ((colKeys n).flatMap (designL n).demand)
+  /-- the runs supply enough 4-groups (PROOF.md Lemma 3; implies sizesMatch, `designL_sizesMatch`) -/
+  quadSupply : qNeed n ≤ (allq n).length
   /-- exact cover (PROOF.md Lemma 2; `Cover.cover_of_surj_partition` reduces it to surjectivity) -/
   cover : (partExps n (toPart (designL n))).Perm (expList n (designL n).j)
   /-- the level chain (PROOF.md (K′): `4c ≤ 8 + 8·count 8 + 16·count 16`) -/
@@ -209,8 +298,8 @@ theorem designL_partitionOK (n : ℕ) (hn : 4096 ≤ n) (h : DesignLOpen n) :
     PartitionOK n (toPart (designL n)) 1 (levelsL n) where
   len := ⟨fun k hk => by
       have := designL_len_cols n hn k hk
-      convert this using 2 <;> rfl, designL_len1 n hn h.sizesMatch h.cover⟩
-  sizesMatch := h.sizesMatch
+      convert this using 2 <;> rfl, designL_len1 n hn (designL_sizesMatch n hn h.quadSupply) h.cover⟩
+  sizesMatch := (designL_sizesMatch n hn h.quadSupply)
   ghost := fun _ => designL_ghost n hn
   zero := designL_zero n hn
   cover := h.cover
@@ -220,10 +309,10 @@ theorem designL_partitionOK (n : ℕ) (hn : 4096 ≤ n) (h : DesignLOpen n) :
   lvDistinct := designL_lvDistinct n _ _ _ hn
   bankLv := designL_bankLv n hn
   chain := h.chain
-  maxBound := designL_maxBound n hn (designL_len1 n hn h.sizesMatch h.cover) h.sizesMatch h.cover
+  maxBound := designL_maxBound n hn (designL_len1 n hn (designL_sizesMatch n hn h.quadSupply) h.cover) (designL_sizesMatch n hn h.quadSupply) h.cover
   parity := designL_parity n hn
 
-/-- **Design L, end to end**: if the three open fields hold for every `n ≥ 4096`, then every
+/-- **Design L, end to end**: if the three open obligations hold for every `n ≥ 4096`, then every
 `n ≥ 4096` has a solution. O1 is discharged by `Cover.O1_baseEnum_proof`; len1 and maxBound follow from
 sizesMatch and cover (`designL_len1`, `designL_maxBound`). -/
 theorem binary_of_designLOpen (h : ∀ n, 4096 ≤ n → DesignLOpen n) : BinaryTheorem :=

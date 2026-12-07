@@ -7,5 +7,6 @@ cd "$(dirname "$0")"
 { cat Obligations.lean; grep -v '^import ' DesignL.lean; } > DesignLCheck.lean
 # Builds DesignLFinal.lean = Compose.lean + DesignL.lean (Obligations defs already in Compose)
 #   + CoverPart.lean (Cover.lean of exp/binary-cover 3dfbf2f minus its copied-defs sections)
+#   + DemandPart.lean (Demand.lean of exp/binary-residues 62be555, own namespace BinaryDemand)
 #   + FinalPart.lean
-{ cat Compose.lean; grep -v '^import ' DesignL.lean; grep -v '^import ' CoverPart.lean; cat FinalPart.lean; } > DesignLFinal.lean
+{ cat Compose.lean; grep -v '^import ' DesignL.lean; grep -v '^import ' CoverPart.lean; cat DemandPart.lean; cat FinalPart.lean; } > DesignLFinal.lean

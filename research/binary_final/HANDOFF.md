@@ -135,9 +135,18 @@ sections). Compiles with 0 errors; axioms [propext, Classical.choice, Quot.sound
 - `DesignL.binary_of_designLOpen : (∀ n, 4096 ≤ n → DesignLOpen n) → BinaryTheorem`.
   O1 is discharged by `Cover.O1_baseEnum_proof`; zero, len (k ≥ 3), ghost, bank1/2/4, lvDistinct,
   bankLv and parity are discharged by the DesignL theorems, in `designL_partitionOK`.
-- `DesignLOpen n` = exactly the THREE fields still OPEN, as PartitionOK fields of `designL n` with
-  m = 1 and `levelsL n = [(count 8, 8), (count 16, 16), (c − 1, 4c)]`:
-  `sizesMatch`, `cover`, `chain` (needs (K′)).
+- `DesignLOpen n` = exactly THREE obligations still OPEN (m = 1,
+  `levelsL n = [(count 8, 8), (count 16, 16), (c − 1, 4c)]`):
+  `quadSupply : qNeed n ≤ (allq n).length` (PROOF.md Lemma 3), `cover` (PROOF.md Lemma 2),
+  `chain : LevelChain 8 (levelsL n)` (PROOF.md (K′): 4c ≤ 8 + 8·count 8 + 16·count 16).
+- sizesMatch is LEAN from quadSupply (`designL_sizesMatch`, FinalPart.lean Part 10), using L2's
+  `BinaryDemand.designL_ineqs_D` and `designL_demand_perm` (DemandPart.lean = Demand.lean of
+  exp/binary-residues 62be555, pasted in its own namespace; its defs agree with ours by rfl).
+- Suggested routes: quadSupply and cover both follow from the run-length chain (L2's
+  `designL_chains`, `designL_cut`, `designL_J`; B's RunCut.lean `runPieces_eq`). For quadSupply use
+  the cell count `designL_cell_count_D` + `total_cells` (O1) + `designL_J` (junk ≤ 12 < colLen n 1):
+  4·|allq| ≥ cells − junk ≥ 4·qNeed. For chain, L2's `designL_K'` bounds the step-2 block quads;
+  show they lie in `allq.take qNeed` (they come last in `allq`; only the surplus is dropped).
 - len1 is LEAN (`designL_len1`): cover gives |partExps| = |expList| = n (`Cover.length_expList`),
   sizesMatch + len (k ≥ 3) give the column cells, `Cover.column_demand_count` closes by omega.
 - maxBound is LEAN (`designL_maxBound`, FinalPart.lean): from cover (every entry ≤ 2n), len1 (junk
