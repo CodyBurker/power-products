@@ -1,0 +1,8 @@
+pure design, n mod 4 != 1, N in 8192 2000000
+  K8_bound      violations [0, None]  worst margin 65.521484375 at N=8252
+  tier1         violations [0, None]  worst margin 1272 at N=8192
+  tier2         violations [0, None]  worst margin 154234 at N=8222
+  junk_le_12    violations [0, None]  worst margin 1 at N=32812
+  junk_le_cells violations [0, None]  worst margin 4 at N=8196
+  mod4          violations [0, None]  worst margin 0 at N=8192
+  minrun        violations [0, None]  worst margin 85 at N=8196

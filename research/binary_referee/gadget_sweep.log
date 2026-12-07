@@ -1,0 +1,13 @@
+n = 1 mod 4, N in 8192 2000000 cases 248976
+  p2_lo       violations [0, None]  worst margin 222 at N=8562
+  p2_hi       violations [0, None]  worst margin 92 at N=8570
+  crude_hi    violations [248976, 8194]  worst margin -6.5 at N=8194
+  p_col       violations [0, None]  worst margin 1965 at N=8194
+  p2_nonbase  violations [0, None]  worst margin 18993 at N=8562
+  Lp_eff      violations [0, None]  worst margin 3 at N=8194
+  e_in_R1     violations [0, None]  worst margin 174 at N=8194
+  a_ge_F      violations [0, None]  worst margin 289 at N=8194
+  V_chain     violations [0, None]  worst margin 796 at N=8194
+  B_chain1    violations [0, None]  worst margin 648 at N=8194
+  B_chain2    violations [0, None]  worst margin 618 at N=8226
+  B_top       violations [0, None]  worst margin 344 at N=8210

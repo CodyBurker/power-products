@@ -48,6 +48,56 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
 - Outcome (TESTED): all hold at all 34 n. `O1_baseEnum` (both sides enumerated) holds at all 34 n.
 - Not tested: any n outside S1; the v2 interface (square gadget), see later entries.
 
+### 4. GAP (interface mismatch, expected) — Design L has no size-2 item: `bank2` fails at every n
+- Object: `LayoutOK.bank2` (Obligations.lean v3, binary-final d6da37d) against Design L
+  (`origin/exp/binary-design:research/binary_design/DESIGN.md`, 46f7a39).
+- Test: `design_l.py --sample` (log `sample_designL.log`), 56 n. Count of size 2 is 0 and count of
+  size 1 is 3 at all 56.
+- PAPER (by hand): a (1,3)-square {y, y+4 | y+1, y+3} has x-independent sizes 1, 5, 7 only, so
+  no reordering of the three coin squares gives a 2.
+- Fix: interface alternative "three 1s" (1+1+1+4m is the same bank as 1+2+4m), or add one
+  (1,4)-square (coin 2, `sq14_coin2`) to the design.
+
+### 5. CLEARED (56 n) — Design L, all other v3 `LayoutOK` fields
+- Object: Design L piece table (DESIGN.md §2, §4, §5) through my own builder `design_l.py`
+  (B's verify.py not read) and `lean_defs_v3.py`.
+- Sample: S1 (34 n) + 22 n ≡ 1 (mod 4) on both sides of the p-switch thresholds 27N/32 = p²,
+  p ∈ {85, 87, 89, 121, 211, 301, 399} (n = 4277..94345).
+- TESTED: `len`, `ghost` (j = p), `zero`, `cover`, `bank1`, `bank4` (m = 1), `lvDistinct`,
+  `bankLv`, `chain`, `maxBound`, `parity` hold at all 56 n with levels
+  [(K8, 8), (K16, 16), (c or c−1, 4c)]; parity by one C-triple switch at 26 n. Margins:
+  4m+4+8·K8 − 4c ≥ 1272; total/max ≥ 3.18 (n = 4101). Direct completeness holds at all 56.
+  Free set = six named runs + hole (+ element 1) exactly at all n with n mod 4 ≠ 1.
+- Not tested: `PartitionOK`/`sizesMatch` (not transcribed); n outside the 56.
+- Under-specified in DESIGN.md (my choices, see `design_l.py` header): for n ≡ 1 whether m, F, H
+  use column p's shortened length (I did), that the six-run moves up by 4 with the coin block,
+  which quads are surplus, the orders of A-triples, fives, sixes, loose quads.
+
+### 6. CLEARED (exact sweep, every even N in [8192, 2·10^6]) — DESIGN.md §3 and §5 inequalities
+- Object: count bounds (m, F, H, T), I1–I6, the chain conditions they stand for, tier 1, tier 2,
+  K8 ≥ (59N/512 − 65)/4, junk ≤ 12, junk ≤ column-1 cells, cells − junk ≡ 0 (mod 4).
+- Test: `design_l.py --ineq 8192 2000000` (log `ineq_designL.log`), `k8_sweep.py` (pure design,
+  n mod 4 ≠ 1; log `k8_sweep.log`), `gadget_sweep.py` (n ≡ 1 mod 4, 248976 cases; log
+  `gadget_sweep.log`), all with real floor counts.
+- TESTED: 0 violations of anything. Smallest margins: H ≤ 9N/1024+3 by 5.8 (N = 8736);
+  F ≤ 9N/512+3 by 9.8 (N = 8464); I2 by 82 (N = 8212); I3 by 166; junk ≤ 12 by 1 (junk = 11 at
+  N = 32812); column-1 cells − junk ≥ 4; shortest free run 85 elements (N = 8196).
+  Gadget: p² inside M″ with margins ≥ 222 (low end) and ≥ 92 (high end, N = 8570); e ∈ R1.
+- PAPER (slopes, by hand): m ≈ N/12 against 5N/64 and 11N/128; F ≈ N/60 against 9N/512;
+  H ≈ N/120 against 9N/1024; a ≈ 5N/96. From the crude counts alone: I1 margin 0.0293N − 5,
+  I2 N/128 − 7, I3 N/64 − 15, I4 11N/128 − 70, I5 7N/128 − 20, I6 9N/128 − 65. All positive at
+  N = 8192; I2 is the tightest (57).
+- Not tested: N > 2·10^6 (covered only by the slope argument).
+
+### 7. GAP (proof level) — the gadget's `p² ≤ 3σ+2a−4` does not follow from the §3 crude counts
+- Object: DESIGN.md §4 ("p = greatest odd with p² ≤ 27N/32, a hole inside M″") with §3's
+  m ≥ 5N/64 − 2.
+- Argument: a ≥ 3N/64 − 2 gives only 3σ+2a−4 ≥ 27N/32 − 6.5, so the top of M″ can sit below
+  27N/32 as far as the crude bound knows (`gadget_sweep.py`, `crude_hi` = −6.5 at every n).
+  The statement itself is true with real counts (finding 6).
+- Fix: use m ≥ c3 + c5 + c7 ≥ 5N/64 + N/256 − 3 (margin N/128 − O(1)), or lower the cut to
+  e.g. p² ≤ 13N/16.
+
 ## Dated log
 
 ### 2026-12-06 20:36 UTC — start
