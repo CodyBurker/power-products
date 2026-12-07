@@ -424,6 +424,30 @@ theorem designL_parity (n : ℕ) (hn : 4096 ≤ n) : Even (dSizes n (designL n))
     rw [Nat.even_iff]
     omega
 
+/-! ## 5d. `ghost` (LEAN): the root `p` of Design L v4 -/
+
+/-- **ghost** for Design L v4 (Lemma 5 of PROOF.md, the part the interface needs). -/
+theorem designL_ghost (n : ℕ) (hn : 4096 ≤ n) :
+    pD n ∈ colKeys n ∧ 2 * n < 4 * (pD n * pD n) ∧ pD n * pD n ≤ 2 * n := by
+  obtain ⟨_, h8⟩ := pD_bounds n hn
+  set X := 87 * (2 * n) / 128 with hX
+  set s := Nat.sqrt X with hs
+  set p := pD n with hpd
+  have hs1 : s * s ≤ X := Nat.sqrt_le X
+  have hs2 : X < (s + 1) * (s + 1) := Nat.lt_succ_sqrt X
+  have h74 : 74 ≤ s := by
+    rw [hs]; apply Nat.le_sqrt.2; rw [hX]; omega
+  have hp : p ≤ s ∧ s ≤ p + 1 ∧ p % 2 = 1 := by
+    rw [hpd]; unfold pD; rw [← hX, ← hs]; split_ifs <;> omega
+  have e1 : p * p ≤ s * s := Nat.mul_le_mul hp.1 hp.1
+  have e2 : (s + 1) * (s + 1) ≤ (p + 2) * (p + 2) := Nat.mul_le_mul (by omega) (by omega)
+  have e3 : (p + 2) * (p + 2) = p * p + 4 * p + 4 := by ring
+  have e4 : 73 * p ≤ p * p := Nat.mul_le_mul_right p (by omega)
+  refine ⟨?_, by omega, by omega⟩
+  simp only [colKeys, List.mem_filter, List.mem_range, Bool.and_eq_true, beq_iff_eq,
+    decide_eq_true_eq]
+  omega
+
 /-! ## 6. TESTED: numerical check of the remaining fields on sample `n` (`#eval`) -/
 
 def srt (l : List ℕ) : List ℕ := l.mergeSort (fun a b => decide (a ≤ b))
@@ -457,5 +481,6 @@ def report (n : ℕ) : String :=
 #print axioms designL_len_cols
 #print axioms designL_lvDistinct
 #print axioms designL_parity
+#print axioms designL_ghost
 
 end PowerProducts.DesignL
