@@ -995,6 +995,27 @@ theorem designL_K {n : ℕ} (hn : 4096 ≤ n) : 4 * cD n + 2 * colLen n 1 ≤ 8 
   unfold cD at hK ⊢
   omega
 
+/-- **(K′)** and the level chain of `PROOF.md` §5 ("Fit to `LayoutOK`", m = 1, levels
+`[(K₈′, 8), (K₁₆′, 16), (c′, 4c)]`): if `s` step-2 block quads are dissolved into column 1
+(`4·s ≤ L₁`, as column 1 has at most `L₁` cells), the remaining `K₈′ = K₈ − s` eights satisfy
+`4c ≤ 8·K₈′ + 8`, `16 ≤ 8 + 8·K₈′` and `8 ≤ 4·1 + 4`. -/
+theorem designL_K' {n : ℕ} (hn : 4096 ≤ n) {s : ℕ} (hs : 4 * s ≤ colLen n 1) :
+    4 * cD n ≤ 8 * (K8 n - s) + 8 ∧ 16 ≤ 8 + 8 * (K8 n - s) ∧ 8 ≤ 4 * 1 + 4 := by
+  have h := designL_K hn
+  have hc : 256 ≤ cD n := by unfold cD; omega
+  omega
+
+/-- bridge to `DesignL.quads = (runs n).flatMap runQuads`, where
+`runQuads r = (List.range (runCount r / 4)).map fun t => quad (r.1 + 4 * r.2.2 * t) r.2.2`:
+the block quads of the step-2 runs number `K8 n` (stated for an arbitrary map `f` so that
+`quad` need not be copied). -/
+theorem K8_eq {α : Type} (f : ℕ × ℕ × ℕ → ℕ → α) (n : ℕ) :
+    (((runs n).filter (fun r => r.2.2 == 2)).flatMap
+      (fun r => (List.range (runCount r / 4)).map (f r))).length = K8 n := by
+  simp [K8, List.length_flatMap]
+
+#print axioms designL_K'
+#print axioms K8_eq
 #print axioms designL_junk_le
 #print axioms designL_J
 #print axioms designL_K

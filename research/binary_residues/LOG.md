@@ -169,17 +169,66 @@ Natural-number statements written with additions. File checks clean, standard ax
   - `designL_cell_count_D (hn) (htot)`: 3(m−F) + 5F + 6H + 4·qNeed + colLen n 1 + gad n + (n+1)/2
     = n + 2((n+2)/4).
 
-## RESUME / next steps
+## 2026-12-07 01:55 UTC — Design L: ghost, junk bound (J), eights count (K), (K′) (LEAN)
 
-* Everything in `Residues.lean` and `Demand.lean` checks clean; nothing is pending in them.
-* Open on the demand side: a closed form or lower bound for `cntQ` if the supply side wants one
-  (it equals (Σ freeLen − 3T − 5F − 6H)/4 by `demandL_cells`); the junk half of
-  `PartitionOK.len` (`start1 n + junk.length = colLen n 1`) belongs to the supply side.
-* At integration: instantiate `total_cells` with X's `O1_baseEnum_proof`, feed it to
-  `designL_cell_count`; feed `designL_counts` to B's `DesignL.ineqs`/`chains`
-  (or use `designL_ineqs` directly); `hj` comes from `colLen_pL` and `ghost_field_pL`.
-* `ruleE1`/`demandE1`/`bOf`/`jOf`/`eOf`/`pOf` are for E1's design or the first Design L
-  verifier and are not needed by Design L v4.
+`Demand.lean` §4 end and §5, vocabulary of `binary_final/DesignL.lean` (run-cutting definitions
+`SignedGroup`, `loose`, `xi`, `x1`, `hole`, `runs`, `runCount`, `runRest`, `runSpare`, `runJunk`,
+`pairUp`, `spares`, `junkRaw` copied verbatim from exp/binary-final d61bb27). The file checks
+clean; every theorem below has axioms within `propext`, `Classical.choice`, `Quot.sound`.
+
+* `designL_ghost (hn : 4096 ≤ n)`: pD n ∈ colKeys n ∧ 2n < 4·(pD n)² ∧ (pD n)² ≤ 2n
+  (the `ghost` field for j = pD n: p is a column key and p² is an exponent of B₀'s complement).
+* (J) `designL_junk_le (n)`: (junkRaw n).length ≤ 12, no hypothesis. Count: [n ≡ 2] + gad n ≤ 1,
+  hole 1, one single per run (6 + gad n runs), 2 + 2 cells from odd spare pairs of step 2 and 4;
+  total ≤ 1 + 1 + 6 + 4 = 12 (uses [n ≡ 2] and ε exclusive).
+  `designL_J (hn)`: (junkRaw n).length + 2 ≤ colLen n 1 (with `colLen_one`: 14 ≤ colLen n 1).
+* (K) `K8 n` := Σ over the step-2 runs of `runCount r / 4` (number of block quads of odd numbers,
+  each of size 8 by A's `quads_defect`); `K8_ge`: the quads of R2, U, M″ alone are ≤ K8;
+  `designL_K (hn)`: 4·cD n + 2·colLen n 1 ≤ 8·K8 n + 8. Proof: `omega` on the three run counts
+  with `designL_counts_D`, `sig_tau_bounds`, `colLen_one` (512·L₁ ≤ N). This is PROOF.md §5 (K)
+  with the room that (K′) needs.
+* (K′) `designL_K' (hn) (hs : 4·s ≤ colLen n 1)`: 4·cD n ≤ 8·(K8 n − s) + 8 ∧
+  16 ≤ 8 + 8·(K8 n − s) ∧ 8 ≤ 4·1 + 4: the three `chain` inequalities of `LayoutOK` for m = 1 and
+  levels [(K₈′, 8), (K₁₆′, 16), (c′, 4c)] when s block quads are dissolved into column 1.
+* `K8_eq (f) (n)`: the list obtained by `flatMap`ping `(List.range (runCount r / 4)).map (f r)`
+  over the step-2 runs has length K8 n; with f r t = quad (r.1 + 4·r.2.2·t) r.2.2 this is the
+  number of step-2 groups in A's `quads n` (`quad` is not copied here).
+
+## RESUME / next steps (written 2026-12-07 01:55 UTC)
+
+State: `Residues.lean` and `Demand.lean` check clean one file at a time
+(`lake env lean research/binary_residues/<File>.lean` from the repository root); no `sorry`;
+nothing half-done in either file. Branch `exp/binary-residues`, directory
+`research/binary_residues/`. All Design L results need only `4096 ≤ n`.
+
+What a successor should do, in order:
+1. Integration (agent A, `research/binary_final/`): research files cannot import each other, so
+   either move `Demand.lean` §4–§5 next to `DesignL.lean` or copy the theorems. The copied
+   definitions agree verbatim with `DesignL.lean` at d61bb27; re-diff if A changes them
+   (in particular `runs`: K8_ge and runs_length depend on its exact shape).
+2. `PartitionOK.len`, junk half (`start1 n + (junk1 n).length = colLen n 1`): NOT done. It needs
+   the supply count: 3·|triples| + 3·|ctrs| + 5·|fives| + 6·|sixes| + 4·|allq| + |junkRaw|
+   = number of exponents − gad n, i.e. PROOF.md §6 "Count" plus Lemma 3 (coverage
+   cardinalities). With that, `designL_cell_count_D` gives
+   (junkRaw n).length + 4·((allq n).length − qNeed n) + start1 n = colLen n 1, and hence
+   s := (allq n).length − qNeed n satisfies 4·s ≤ colLen n 1, the hypothesis of `designL_K'`.
+   It also needs qNeed n ≤ (allq n).length (enough quads): PAPER in PROOF.md, not in Lean.
+3. Bridging (K′) to `bankLv`: A's `designL0` gives the columns `(allq n).take (qNeed n)` and
+   dissolves `(allq n).drop (qNeed n)`; the dropped groups are a suffix of `quads n` (first M′,
+   then M″, W′, …), so the eights kept number ≥ K8 n − s. To be shown in Lean: the number of
+   groups of size 8 in `designL n` is K₈′ with K8 n − s ≤ K₈′ (use `K8_eq`, `quads_defect`, and
+   note that a loose quad or coin may also have size 8: coins have sizes 1, 2, 4; loose quads
+   have defect A − B + 2d and must be counted wherever they land).
+4. `sizesMatch`, supply half: (atoms ++ taken quads).map length ~ the right-hand side of
+   `designL_demand_perm`; needs |fives| = FD, |sixes| = HD, |ctrs| + |triples| = mD − FD
+   (definitional via `List.length_map`, `List.length_range` if `triples` has aD entries:
+   aD + cD = mD by `designL_ineqs_D`'s cD ≤ mD) and item 2's qNeed ≤ |allq|.
+5. `total_cells` (Residues.lean) is conditional on `O1_baseEnum`: instantiate with X's
+   `O1_baseEnum_proof` (exp/binary-cover) and pass the result as `htot` to
+   `designL_cell_count_D`.
+6. Not needed by Design L v4 (kept as alternatives): `ruleE1`, `demandE1`, `bOf`/`jOf`/`eOf`
+   (E1's design, a = 3b), `pOf` (first verifier's root √(5N/8)).
 
 Dead ends: `decide` cannot evaluate `Nat.sqrt` in the kernel (`bOf 4096 = 29` by `decide` fails);
 use `#eval`, or `Nat.eq_sqrt` if a kernel proof of a specific value is ever needed.
+`unfold a b at h ⊢` fails if `a` does not occur in every location: unfold per location.
