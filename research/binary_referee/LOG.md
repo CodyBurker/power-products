@@ -192,6 +192,18 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
 - Not checked: `O1_baseEnum` itself is still a hypothesis (exp/binary-cover), and nothing proves
   `PartitionOK n (designL n)` yet; `DesignLCheck.lean` not compiled by me.
 
+### 13. CLEARED — `Cover.lean` (binary-cover 3dfbf2f): `O1_baseEnum_proof` proves the interface's O1
+- Test: (i) the definitions `oddPart`, `isBase`, `expList`, `colKeys`, `colLen`, `start1`,
+  `Layout`, `colStart`, `layoutExps`, `O1_baseEnum` in `Cover.lean` are textually identical
+  (comments and whitespace removed) to those of `Obligations.lean` at binary-final 8753637;
+  `O2_exactCover_proof`'s statement equals `O2_exactCover` (read by eye);
+  (ii) LEAN: compiled by me (`lake env lean`, exit 0, 0 errors):
+  `'PowerProducts.Cover.O1_baseEnum_proof' depends on axioms: [propext, Classical.choice,
+  Quot.sound]`, same for `O2_exactCover_proof`; all 28 axiom reports are standard.
+- Caveat (MINOR): the proof lives in namespace `PowerProducts.Cover` with its own copies of the
+  definitions, so the final file must re-state or re-prove it against
+  `PowerProducts.BinaryObligations.O1_baseEnum`; identical text makes that a copy, not new work.
+
 ## Dated log
 
 ### 2026-12-06 20:36 UTC — start
@@ -232,7 +244,20 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
 - `e1_uniform_v2.py`: E1's uniform.py patched for the gadget (drop T1 triple a = 3b², column 3b one
   cell shorter, 3j ghost removed). UNTESTED: it has not been executed yet.
 
-## RESUME (paused 21:27 UTC on owner quota; resume after 01:10 UTC)
+### 2026-12-07 01:15–01:35 UTC — resumed; target switched to Design L (coordinator's decision)
+- E1 is now the fallback; the E1 v2-gadget attack prepared on 12-06 (`e1_uniform_v2.py`) was never
+  run and is superseded.
+- TESTED / PAPER / LEAN items of this session are findings 4–12 above. Scripts: `lean_defs_v3.py`,
+  `design_l.py` (my builder, v3 table with `--v3`, v4 by default), `summ_l.py`, `gadget_sweep.py`
+  and `k8_sweep.py` (v3 table), `v4_sweep.py`, `designL_lean.py` (A's Lean definitions),
+  `designL_lean_random.py`. Logs: `sample_designL.log` (v3 table), `sample_designL_v4.log`,
+  `ineq_designL.log`, `gadget_sweep.log`, `k8_sweep.log`, `v4_sweep.log`,
+  `sample_designL_lean.log`, `designL_lean_random.log`.
+- LEAN (compiled by me from the branch files, `lake env lean`, exit 0, 0 errors):
+  `Compose.lean` at binary-final 8753637: `composition` and `binary_of_partition` depend on
+  [propext, Classical.choice, Quot.sound]; all 22 `#print axioms` lines are standard.
+
+## RESUME (older, superseded: paused 21:27 UTC on owner quota; resume after 01:10 UTC)
 1. v2 square-gadget attack at n ≡ 1 (mod 4): write `lean_defs_v2.py` (copy `lean_defs.py`, change
    `isBase` to `x == j*j`, `colStart` = 1 iff n%4==1 and k==j, `layoutExps` += [e, 2e], no ghost
    size, `ghost` field = j ∈ colKeys ∧ 2n < 4j² ∧ j² ≤ 2n; or the v3 file if A has pushed it);
