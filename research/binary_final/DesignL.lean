@@ -367,6 +367,63 @@ theorem designL_len_cols (n : ℕ) (hn : 4096 ≤ n) : ∀ k ∈ colKeys n,
   · have hl : leff n k = colLen n k := by unfold leff; rw [if_neg hp]; simp
     rw [hl, demandOf_sum _ hL, if_neg hp]; simp
 
+/-! ## 5c. `lvDistinct` and `parity` (LEAN) -/
+
+theorem cD_ge (n : ℕ) (hn : 4096 ≤ n) : 256 ≤ cD n := by unfold cD; omega
+
+/-- **lvDistinct** for the Design L levels -/
+theorem designL_lvDistinct (n K8 K16 c' : ℕ) (hn : 4096 ≤ n) :
+    ([(K8, 8), (K16, 16), (c', 4 * cD n)].map Prod.snd).Nodup := by
+  have := cD_ge n hn
+  simp <;> omega
+
+theorem natAbs_eq_of {z : ℤ} {k : ℕ} (h : z = k) : z.natAbs = k := by rw [h]; rfl
+
+theorem ctrsSw_sum (n : ℕ) (hn : 4096 ≤ n) :
+    ((ctrsSw n).map fun g => (gDefect g).natAbs).sum + 4 * cD n =
+    ((ctrs n).map fun g => (gDefect g).natAbs).sum + (3 * tau n - 8 * cD n + 6) := by
+  have hc := cD_ge n hn
+  have ht : 8 * cD n ≤ 3 * tau n := by unfold cD tau; omega
+  have h0 : (gDefect (ctrSw (cS n 0) (cV n 0) (cB n 0))).natAbs = 3 * tau n - 8 * cD n + 6 :=
+    natAbs_eq_of (by rw [ctrSw0_defect n hn]; push_cast [ht]; ring)
+  have h1 : (gDefect (ctr (cS n 0) (cV n 0) (cB n 0))).natAbs = 4 * cD n :=
+    natAbs_eq_of (by
+      rw [ctrs_defect n hn _ (by
+        simp only [ctrs, List.mem_map, List.mem_range]; exact ⟨0, by omega, rfl⟩)]
+      push_cast; ring)
+  obtain ⟨c', hc'⟩ : ∃ c', cD n = c' + 1 := ⟨cD n - 1, by omega⟩
+  unfold ctrsSw ctrs
+  rw [hc', List.range_succ_eq_map]
+  simp only [List.map_cons, List.sum_cons, List.map_map, ↓reduceIte, if_true]
+  rw [← hc', h0, h1]
+  have htail : ((List.range c').map ((fun g => (gDefect g).natAbs) ∘
+        (fun j => if j = 0 then ctrSw (cS n j) (cV n j) (cB n j) else ctr (cS n j) (cV n j) (cB n j))
+        ∘ Nat.succ)) =
+      (List.range c').map ((fun g => (gDefect g).natAbs) ∘
+        (fun j => ctr (cS n j) (cV n j) (cB n j)) ∘ Nat.succ) := by
+    apply List.map_congr_left
+    intro j _
+    simp
+  rw [htail]
+  omega
+
+/-- **parity** (LEAN): the total defect of Design L is even. -/
+theorem designL_parity (n : ℕ) (hn : 4096 ≤ n) : Even (dSizes n (designL n)).sum := by
+  unfold designL
+  cases hsw : needSw n
+  · unfold needSw at hsw
+    rw [Nat.even_iff]
+    simpa using hsw
+  · unfold needSw at hsw
+    have hodd : (dSizes n (designL0 n false)).sum % 2 = 1 := by simpa using hsw
+    have key := ctrsSw_sum n hn
+    have ht : 8 * cD n ≤ 3 * tau n := by unfold cD tau; omega
+    have htau : tau n % 2 = 1 := by unfold tau; omega
+    simp only [dSizes, designL0, atoms, Bool.false_eq_true, ↓reduceIte, List.map_append,
+      List.sum_append] at hodd ⊢
+    rw [Nat.even_iff]
+    omega
+
 /-! ## 6. TESTED: numerical check of the remaining fields on sample `n` (`#eval`) -/
 
 def srt (l : List ℕ) : List ℕ := l.mergeSort (fun a b => decide (a ≤ b))
@@ -398,5 +455,7 @@ def report (n : ℕ) : String :=
 #print axioms coins_defect
 #print axioms quads_defect
 #print axioms designL_len_cols
+#print axioms designL_lvDistinct
+#print axioms designL_parity
 
 end PowerProducts.DesignL

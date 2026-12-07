@@ -120,11 +120,11 @@ or a lower bound from the run lengths. Every statement is for `4096 ≤ n`.
 | bank1 | `1 ∈ partSizes n P` | coin 1 | `coins_defect` + `List.mem_append`. coin 1 ∈ `allq.take qNeed` needs qNeed ≥ 3 (the coins are the first three of `allq`; `qNeed ≥ 3` from the K3 bound, trivial) | OPEN, easy |
 | bank2 | `2 ∈ partSizes n P ∨ …` (left) | coin 2 | same | OPEN, easy |
 | bank4 | `1 ≤ (partSizes n P).count 4` | coin 4 | `List.count_pos_iff` + same | OPEN, easy |
-| lvDistinct | `[8, 16, 4c].Nodup` | c ≥ 256 | `simp; omega` (cD n ≥ 256) | OPEN, trivial |
+| lvDistinct | `[8, 16, 4c].Nodup` | c ≥ 256 | `designL_lvDistinct` (here) | **LEAN** |
 | bankLv | `K8 ≤ count 8`, `K16 ≤ count 16`, `c - 1 ≤ count (4c)` | counts | For 4c: the c C-triples (minus the switched one) map to 4c (`ctrs_defect`), so `List.count` ≥ via `List.Sublist.count_le` on the sublist `ctrs`/`ctrsSw.tail`. 8/16 likewise from `quads_defect`, with K8 := #step-2 quads in `allq.take qNeed`. **Choose K8 := count 8 itself (bankLv trivial) and prove the chain lower bound (K′) on it.** | OPEN |
 | chain | `LevelChain 8 [(K8,8),(K16,16),(c−1,4c)]` | (K′) | unfolds to `4 < 8 ≤ 8`, `16 ≤ 8 + 8K8`, `4c ≤ 8 + 8K8 + 16K16`. Needs **(K′): 8K8 + 8 ≥ 4c**, a lower bound on step-2 block quads in the columns: count elements of odd runs (Lemma 1, C1–C3), lose ≤ 3 per run, subtract surplus ≤ L₁/4 | OPEN, medium (the counting lemma) |
 | maxBound | `∀ d ∈ partSizes n P, d ≤ 8 + 8K8 + 16K16 + 4c(c−1)` | (T) | every group size < 2N (formulas of §5, `omega` with I1–I6). Junk singletons are pos·x ≤ (L₁−1)·N, **including the dissolved surplus quads** (pos ≤ colLen n 1 − 1). Then `Ineq.tierT` with 512·L₁ ≤ N (`Nat.log` bound) | OPEN, medium |
-| parity | `Even (partSizes n P).sum` | §5 Parity | `designL = designL0 n (needSw n)`. Case `needSw`: false means the unswitched sum is even. True: the sizes list differs by replacing 4c with b′+2s′ = 3τ − 8c + 6 (odd, `ctrSw0_defect`; τ odd). Prove `partSizes (sw = true) ~ (4c ↦ 3τ−8c+6)` by `List.map` over `range` with `if j = 0`, then `Nat.even_add`. | OPEN, easy–medium |
+| parity | `Even (dSizes n (designL n)).sum` (= `partSizes` after transport) | §5 Parity | `designL_parity` (here), via `ctrsSw_sum`: switched sum + 4c = unswitched sum + (3τ − 8c + 6) | **LEAN** |
 | bank/cover glue | `n % 4 = 1 → P.e = eD n`, `2e` in V | §6 | by `rfl` | — |
 
 Column 1: no interface change is needed. PROOF.md §5, "Column 1 as single cells", shows that the dissolved surplus quads keep (K′) and (T). `junk1` lists J sorted first and then the surplus cells, which matches PROOF.md.
