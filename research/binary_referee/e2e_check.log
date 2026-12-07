@@ -1,0 +1,14 @@
+4096 0 referee-builder perm True pairs 4096 left pairs 2049 2-adic residual 0 unbalanced primes [] SOLUTION
+4096 0 A-lean-defs    perm True pairs 4096 left pairs 2082 2-adic residual 0 unbalanced primes [] SOLUTION
+4097 1 referee-builder perm True pairs 4097 left pairs 2050 2-adic residual 0 unbalanced primes [] SOLUTION
+4097 1 A-lean-defs    perm True pairs 4097 left pairs 2050 2-adic residual 0 unbalanced primes [] SOLUTION
+4098 2 referee-builder perm True pairs 4098 left pairs 2049 2-adic residual 0 unbalanced primes [] SOLUTION
+4098 2 A-lean-defs    perm True pairs 4098 left pairs 2014 2-adic residual 0 unbalanced primes [] SOLUTION
+4099 3 referee-builder perm True pairs 4099 left pairs 2050 2-adic residual 0 unbalanced primes [] SOLUTION
+4099 3 A-lean-defs    perm True pairs 4099 left pairs 2016 2-adic residual 0 unbalanced primes [] SOLUTION
+8193 1 referee-builder perm True pairs 8193 left pairs 4097 2-adic residual 0 unbalanced primes [] SOLUTION
+8193 1 A-lean-defs    perm True pairs 8193 left pairs 4095 2-adic residual 0 unbalanced primes [] SOLUTION
+16386 2 referee-builder perm True pairs 16386 left pairs 8193 2-adic residual 0 unbalanced primes [] SOLUTION
+16386 2 A-lean-defs    perm True pairs 16386 left pairs 8190 2-adic residual 0 unbalanced primes [] SOLUTION
+50001 1 referee-builder perm True pairs 50001 left pairs 25001 2-adic residual 0 unbalanced primes [] SOLUTION
+50001 1 A-lean-defs    perm True pairs 50001 left pairs 24854 2-adic residual 0 unbalanced primes [] SOLUTION

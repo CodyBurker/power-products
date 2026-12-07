@@ -204,6 +204,17 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
   definitions, so the final file must re-state or re-prove it against
   `PowerProducts.BinaryObligations.O1_baseEnum`; identical text makes that a copy, not new work.
 
+### 14. CLEARED (7 n) — end to end: Design L v4 layouts are genuine solutions
+- Object: the meaning of the whole chain, independent of my `LayoutOK`/`PartitionOK`
+  transcriptions: `e2e_check.py` (log `e2e_check.log`) places every group on its cells
+  (column k from `colStart`, column 1 from `start1`, gadget pair (p², e) | (p, 2e)), picks flips
+  greedily by decreasing size, and checks with a factorisation of every base that
+  1..2n is used exactly once and that every prime has equal exponent sums on both sides.
+- TESTED: n = 4096, 4097, 4098, 4099, 8193, 16386, 50001, for my builder's layout and for A's
+  `DesignL.lean` partition assigned to columns: all 14 are solutions (2-adic residual 0, no
+  unbalanced prime, n pairs).
+- Not tested: other n.
+
 ## Dated log
 
 ### 2026-12-06 20:36 UTC — start
