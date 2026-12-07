@@ -1,0 +1,9 @@
+"n=4096 okB=true fields=[true, true, true, true, true, true, true, true, true, true, true, true, true, true] levels=[(284, 8), (51, 16), (255, 1024)]"
+"n=4097 okB=true fields=[true, true, true, true, true, true, true, true, true, true, true, true, true, true] levels=[(283, 8), (50, 16), (255, 1024)]"
+"n=4098 okB=true fields=[true, true, true, true, true, true, true, true, true, true, true, true, true, true] levels=[(286, 8), (50, 16), (255, 1024)]"
+"n=4099 okB=true fields=[true, true, true, true, true, true, true, true, true, true, true, true, true, true] levels=[(284, 8), (51, 16), (255, 1024)]"
+"n=5001 okB=true fields=[true, true, true, true, true, true, true, true, true, true, true, true, true, true] levels=[(348, 8), (61, 16), (311, 1248)]"
+"n=6002 okB=true fields=[true, true, true, true, true, true, true, true, true, true, true, true, true, true] levels=[(420, 8), (74, 16), (374, 1500)]"
+"n=10001 okB=true fields=[true, true, true, true, true, true, true, true, true, true, true, true, true, true] levels=[(701, 8), (124, 16), (624, 2500)]"
+'PowerProducts.RefEval.okB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit 0

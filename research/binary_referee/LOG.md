@@ -302,6 +302,31 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
 - `HANDOFF.md` (5e6b87f) still lists O1 as "OPEN (assigned elsewhere)" although
   `Cover.O1_baseEnum_proof` exists on exp/binary-cover with textually identical definitions.
 
+### 20. CLEARED (7 + second batch n, evaluated inside Lean) — the real `PartitionOK` holds for A's `designL n`
+- Object: the remaining weak point of findings 10 and 15 (my Python reading of the `PartitionOK`
+  predicates). `mk_parteval.py` generates a scratch Lean file = `DesignLCheck.lean` (binary-final
+  5e6b87f; its interface part is byte-identical to `Obligations.lean`, which is also a substring
+  of `Compose.lean`) ++ the verbatim text of `Partition`, `Partition.frame`, `partExps`,
+  `partSizes`, `PartitionOK` cut from `PartitionPart.lean` (asserted to be a substring of
+  `Compose.lean`) ++ a Bool evaluator `okB` (one `decide` per field, `chainB` for `LevelChain`).
+- LEAN (scratch file, compiled by me, exit 0, 0 errors):
+  `RefEval.okB_sound : okB n P m levels = true → PartitionOK n P m levels`, axioms
+  [propext, Classical.choice, Quot.sound]. So `okB` cannot say `true` on a partition that is not
+  `PartitionOK` (for the structure exactly as in `PartitionPart.lean`).
+- TESTED (Lean `#eval`, i.e. compiled evaluation, not a kernel proof; log `parteval_lean.log`):
+  `okB n (designL n) 1 [(count 8, 8), (count 16, 16), (c − 1, 4c)] = true`, all 14 conjuncts
+  true, at n = 4096, 4097, 4098, 4099, 5001, 6002, 10001. Levels printed, e.g. n = 4096:
+  [(284, 8), (51, 16), (255, 1024)]. Second batch: see `parteval_lean2.log` and the dated log.
+- Meaning: at these n the hypothesis of `binary_of_partition` is true for `designL` with m = 1 and
+  those levels; what is missing for a proof is a derivation for all n ≥ 4096 (finding 19), not
+  any property of the construction. `designL` there is `DPartition` mapped field by field to
+  `Partition` (`toP`).
+- To regenerate: `git show origin/exp/binary-final:research/binary_final/DesignLCheck.lean`,
+  `…/PartitionPart.lean`, `…/Compose.lean` into a directory D as `bf_DesignLCheck_5e6b87f.lean`,
+  `bf_PartitionPart.lean`, `bf_Compose.lean`; `python mk_parteval.py D D/out.lean <n…>`;
+  `lake env lean D/out.lean` (about 10 s per n near 4096, quadratic in n).
+- Not tested: other n; `native_decide`/kernel `decide` deliberately not used.
+
 ## Dated log
 
 ### 2026-12-06 20:36 UTC — start
@@ -362,6 +387,33 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
   binary-cover 3dfbf2f.
 - PROOF.md diff 55970b7 → 357e3b4 read: only the "column 1 as single cells" paragraph ((K′)),
   the "Fit to `LayoutOK`" paragraph and labels are new; no error found (finding 16).
+
+## RESUME (written 2026-12-07 ≈01:50 UTC; a fresh referee can start here)
+State: nothing falsified in Design L v4. Findings 1, 4, 7 were real gaps and are resolved by
+interface v3/v4 and Design L v4. Open referee work, most valuable first:
+1. Each time A (exp/binary-final) pushes a new `PartitionOK` field proof for `designL`: check that
+   the statement is the field of `PartitionPart.lean` verbatim (no weakened copy, no extra
+   hypothesis beyond `4096 ≤ n`), that `DPartition`/`dSizes`/`dExps` have been replaced by or
+   proved equal to `Partition`/`partSizes`/`partExps`, compile the file alone
+   (`lake env lean`), read every `#print axioms` line. `mk_parteval.py` builds a scratch file
+   whose `okB_sound` ties a Bool evaluator to the real `PartitionOK`; extend its n list.
+2. `chain` needs (K′) (8K₈′ + 8 ≥ 4c): only PAPER + TESTED (finding 16). When a Lean counting
+   lemma for run lengths appears, check it counts quads actually placed in columns
+   (`allq.take qNeed`), not all of `allq`; `bankLv` must be "≥ c − 1" for 4c (finding 10).
+3. `sizesMatch` needs qNeed ≤ |allq| (surplus ≥ 0). TESTED only: cells₁ − junk ≥ 4 on
+   N ∈ [8192, 2·10^6] (`v4_sweep.py`), surplus 1–3 quads at small n. This is the thinnest
+   margin in the design; the hand argument is PROOF.md Lemma 3 (junk ≤ 12 ≤ 14 ≤ L₁ plus the
+   cell count `designL_cell_count_D`); re-check it against any change of the piece table.
+4. Integration: O1 (`Cover.O1_baseEnum_proof`, exp/binary-cover), L2's `Demand.lean`
+   (namespace `BinaryDemand`), B's `Atoms.lean`/`Ineq.lean` all carry local copies of the
+   definitions. In the final single file confirm there is exactly one copy of each definition,
+   that the final theorem is `BinaryTheorem`/`Solution n` of the immutable `PowerProducts.lean`,
+   and run `scripts/check.sh`.
+5. Not done: E1 fallback under the v2 square gadget (`e1_uniform_v2.py` never run); sweeps
+   beyond N = 2·10^6; `PartitionOK` runs for n > 60000 beyond a handful of n.
+Re-run commands (each < 10 min, one process): `python design_l.py` (67-n sample, my builder),
+`python v4_sweep.py 8192 2000000`, `python designL_lean.py`, `python designL_lean_random.py 480`,
+`python e2e_check.py <n…>`, `python cmp_eval.py`.
 
 ## RESUME (older, superseded: paused 21:27 UTC on owner quota; resume after 01:10 UTC)
 1. v2 square-gadget attack at n ≡ 1 (mod 4): write `lean_defs_v2.py` (copy `lean_defs.py`, change
