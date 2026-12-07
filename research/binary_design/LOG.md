@@ -83,6 +83,17 @@ filling; the level chain with (K), (T), Lemma 4, parity; residues, Count, Lemma 
 failure for n ≥ 1094); no attempt to lower n₀ = 4096. The paper proof has not been read by a
 second person; (K) and Count are the places where an off-by-one is most likely.
 
+## 2026-12-07 01:30 UTC — fit to the Lean interface v4 (`LayoutOK`)
+
+Read `research/binary_final/Obligations.lean` (exp/binary-final, d6da37d and later): column 1 is
+a list of single cells (`Layout.junk`), sizes are `(gDefect g).natAbs` and position · exponent.
+`verify.py` now builds column 1 that way (junk in increasing order, then the elements of the
+surplus quads) and checks `bank1`, `bank2` (2 ∈ sizes), `bank4` with m = 1, `lvDistinct`,
+`chain` for levels (K₈′, 8), (K₁₆′, 16), (c′, 4c), `maxBound` and `parity` (field `iface`).
+PAPER: PROOF.md §5 ((K′) and "Fit to LayoutOK"). TESTED in this final form: every n in
+[4096, 6000]; n = 4094..4098, 8190..8194, 32766..32770, 65534..65538; n = 7001 + 33331t ≤ 10^6:
+no failure, junk ≤ 11, no asserted inequality or interface field violated.
+
 ## Next steps
 1. Lean: the obligations table in `PROOF.md` §8 (rows 3–9 are open).
 2. If the bank's interface objects to the extra size-1 item for n ≡ 2, put the exponent 1 on
