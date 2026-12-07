@@ -79,3 +79,27 @@ Open, in dependency order (owner at pause → what to do on resume):
    certificates ≤ 5397 in a separate Lake library + check script + clean build (not started).
 8. Design decision (B exp/binary-design "Design L (two Langford runs)", B2 exp/binary-design2):
    pending their paused reports; default is E1 with the v2 gadget and the v3 bank.
+
+## Resume (2026-12-07 01:15 UTC, after the session-limit reset)
+
+- Pause results since 20:47: A pushed interface v3 (chain of coin levels; `smaller_of_levels`,
+  `five8_ok`; composition and `binary_of_partition` re-proven) at exp/binary-final d6da37d.
+  X: `cover_of_surj_partition` (PartitionOK form) LEAN at exp/binary-cover 3dfbf2f. P: family
+  surjectivity lemmas (T1, T1′, T2, F, runs, dominoes, quads) LEAN at exp/binary-pieces 27fd8da.
+  L2: Demand.lean (`ruleE1`, `ruleL`, `len_demandE1`, `len_demandL` LEAN; census still uses
+  sorry, to be fixed) at exp/binary-residues eac5550; `pOf` for Design L's gadget. E1L:
+  PIECES.md (closed-form E1 table, no greedy step, TESTED 4096..5400 and step 97 to 60000) at
+  exp/binary-e1layout 7aff181. R: v3 bank chain cleared on sample + sweep (exp/binary-referee
+  7f54239). B2: no route structurally better than explicit families (exp/binary-design2).
+  M1 stopped on the rate limit before its first push: its work is lost; restart from scratch.
+- **Design decision (main, 01:15 UTC): Design L** (B, exp/binary-design 46f7a39, DESIGN.md: two
+  Langford runs; one identity s + v = b in two orientations; every piece an interval with affine
+  formulas; no residues mod 3 or 6; no scanning; junk ≤ 12 by counting runs; three-tier absorber).
+  Reason: fewest ideas and cases, and membership/coverage become `omega` goals. Risks: final form
+  TESTED only on n ∈ [4096, 4300]; base coins 1,1,1,4 need an interface tweak (v4); n ≡ 1 root p
+  must match L2's `pOf`. Fallback: E1 via E1L's PIECES.md.
+- Active until 02:10 UTC (4 agents): B (validate Design L on [4301, 6000] + spread n to 10^6;
+  write PROOF.md), R (independent falsification of Design L against the v3 Lean transcription;
+  I1–I6 at their boundaries), A (interface v4 base coins; DesignL.lean definitions + `zero`),
+  L2 (remove sorry from Demand.lean; Design L counts m, F, H, T). Paused with resume notes:
+  X, P, L1, E1L, E2–E5, P(paper).
