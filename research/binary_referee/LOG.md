@@ -204,7 +204,7 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
   definitions, so the final file must re-state or re-prove it against
   `PowerProducts.BinaryObligations.O1_baseEnum`; identical text makes that a copy, not new work.
 
-### 14. CLEARED (7 n) — end to end: Design L v4 layouts are genuine solutions
+### 14. CLEARED (16 n) — end to end: Design L v4 layouts are genuine solutions
 - Object: the meaning of the whole chain, independent of my `LayoutOK`/`PartitionOK`
   transcriptions: `e2e_check.py` (log `e2e_check.log`) places every group on its cells
   (column k from `colStart`, column 1 from `start1`, gadget pair (p², e) | (p, 2e)), picks flips
@@ -213,7 +213,94 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
 - TESTED: n = 4096, 4097, 4098, 4099, 8193, 16386, 50001, for my builder's layout and for A's
   `DesignL.lean` partition assigned to columns: all 14 are solutions (2-adic residual 0, no
   unbalanced prime, n pairs).
-- Not tested: other n.
+- TESTED, second batch (`e2e_check2.log`): n = 4101, 4137, 4141, 8229, 9729 (the n ≡ 1 cases
+  where finding 16's margins are tightest: shortest M′ halves, junk = 11, p² floor margin 0.36),
+  131073, 250001, 250002, 500003: all 18 are solutions.
+- Not tested: other n. The check proves equal prime exponent sums and exact use of 1..2n; it
+  does not re-check any side condition of `Solution n` beyond that (the Lean `composition`
+  theorem is what links `LayoutOK` to `Solution n`).
+
+### 15. CLEARED (3159 random n in [4096, 60000]) — A's `DesignL.lean` definitions, all 13 `PartitionOK` fields
+- Object: same transcription as finding 10 (`designL_lean.py`, interface v4 `PartitionOK` with
+  L2's `ruleL` demand), run on uniformly random n with an 8-minute budget
+  (`designL_lean_random.py 480`, log `designL_lean_random.log`).
+- TESTED: 3159 n (781 / 832 / 799 / 747 by n mod 4), largest n = 59991: 0 failures of any field
+  (len, sizesMatch, ghost, zero, cover, bank1, bank2, bank4, lvDistinct, bankLv, chain, maxBound,
+  parity). Worst total/max size = 3.49 at n = 4106.
+- The definitions of `DesignL.lean` at binary-final 8ee1f7a and 5e6b87f are unchanged from the
+  8753637 draft I transcribed (diff read: only proofs, `#eval report`, `designL_len_cols` added).
+- Not tested: n > 60000 other than the 67-n sample of finding 10 (largest 91169).
+
+### 16. CLEARED (exact sweep, every even N in [8192, 2·10^6], 995905 cases) — PROOF.md C1–C5, (K), (K′), 512·L₁ ≤ N
+- Object: the count bounds of PROOF.md (binary-design 357e3b4) in their literal form, with m, F, H
+  counted on effective column lengths (column p one cell shorter when n ≡ 1 mod 4); `v4_sweep.py`
+  (extended), log `v4_sweep.log`. 0 violations of anything. Worst margins:
+  C1 m ≥ 5N/64 − 3: 42.7 (N = 8234); m ≤ 11N/128 + 4: 24.2 (N = 8276);
+  C2 F ≥ 1: F ≥ 136; F ≤ 9N/512 + 3: 9.8 (N = 8464); C3 H ≤ 9N/1024 + 3: 4.8 (N = 8738);
+  C4 m − F ≥ N/16 − 2: 34.4 (N = 8202); C5 a ≥ 3N/64 − 3: 43.0; a ≤ 7N/128 + 5: 24.6;
+  (K) 4·K₈ ≥ 17N/128 − 57.5: 104.7 (N = 8258); Lean-ready form 17N ≤ 64(8K₈ + 116): 13470;
+  512·L₁ ≤ N: 1024 (N = 8192); (T) 4c(c−1) − (L₁−1)N ≥ 154234; 8 + 8K₈ − 4c ≥ 1256 (N = 8194);
+  junk ≤ 11; p² ≤ 87N/128 has margin as small as 0.36 (N = 19458, as it must: p is a floor).
+- (K′) (PROOF.md, "column 1 as single cells"): at most L₁/4 ≤ 5 surplus quads are dissolved, so
+  8 + 8K₈′ − 4c ≥ 1256 − 2·L₁ ≥ 1214 on the whole range whichever quads are the surplus. TESTED.
+  PAPER (re-derived by hand): 8K₈′ + 8 ≥ 17N/64 − 115 − N/256 + 8 = 67N/256 − 107 ≥ N/8 once
+  N ≥ 783 (PROOF.md says 818, which is sufficient); uses (K) and 512·L₁ ≤ N only.
+- Not tested: N > 2·10^6 (slopes: every margin above grows linearly in N by the hand bounds of
+  finding 11, except the p² floor margin, which is ≥ 0 by definition of p).
+
+### 17. CLEARED — L2's `Demand.lean` (binary-residues cb9c0a3): the count hypotheses of `Ineq.lean` are discharged in Lean
+- LEAN (compiled by me from a scratch copy, `lake env lean`, exit 0, 0 errors, linter warnings
+  only): all 27 `#print axioms` lines are within [propext, Classical.choice, Quot.sound]. No
+  `sorry`/`native_decide`/`axiom` in the file. Theorems whose statements I read against PROOF.md:
+  `designL_counts_D` (C1–C4, in fact m ≥ 5N/64 − 2), `designL_ineqs_D` (c ≤ m and I1–I6),
+  `sig_tau_bounds`, `designL_chains` (the five chain inequalities of Lemma 2 with ε = `gad n`),
+  `designL_tierT_nat` ((L₁−1)·2n ≤ 4c(c−1)), `designL_psq` (p odd, p ≥ 73, 4p ≤ N,
+  81N + 2048 ≤ 128p² ≤ 87N, τ+2c+4F+2 < p², p²+3 < x0), `designL_demand_perm`, `designL_len`,
+  `designL_cell_count_D`. Only hypothesis: `4096 ≤ n` (plus `htot` = conclusion of
+  `Residues.total_cells`, i.e. O1, for the cell count). None is vacuous: n = 4096 satisfies it.
+- Definitions: `sig, tau, pD, gad, leff, mD, FD, HD, cD, aD, x0, demandOf(D), qNeed` are textually
+  identical (comments and whitespace stripped) to `DesignL.lean` at binary-final 5e6b87f, and
+  `colKeys, colLen` to `Obligations.lean`. Statements agree with my exact sweeps (findings 9, 16).
+- Consequences for the open fields: `ghost` (p ∈ colKeys n, 2n < 4p², p² ≤ 2n) follows from
+  `designL_psq` by `omega` (128p² ≥ 81N gives 4p² > N; 128p² ≤ 87N gives p² ≤ N).
+- MINOR: (i) separate namespace `PowerProducts.BinaryDemand` with copied definitions: the
+  theorems must be restated (or the definitions unified) at integration; (ii) the chain
+  inequalities are the weak forms (each free run may be empty). That is enough for
+  disjointness and cover, but NOT for `chain`/(K′), which needs run lengths: (K)/(K′) is still
+  PAPER + TESTED only.
+
+### 18. CLEARED — `Ineq.lean`, `Atoms.lean` (binary-design), `DesignLCheck.lean` (binary-final)
+- LEAN (compiled by me, exit 0, 0 errors): `Ineq.lean` at 55970b7: `DesignL.ineqs`, `chains`
+  depend on [propext, Quot.sound]; `tierT`, `psq` additionally on Classical.choice.
+  `DesignLCheck.lean` at 8753637 and again at 5e6b87f: `designL_zero`, `ctrs_defect`,
+  `coins_defect`, `quads_defect` depend on [propext, Quot.sound]; `designL_len_cols` (5e6b87f)
+  on [propext, Classical.choice, Quot.sound]. Lean's own `#eval report n` at
+  n = 4096, 4097, 4098, 4099, 5001, 6002, 10001 prints zero = cover = lenk = len1 = sizes =
+  parity = true (TESTED inside Lean, by evaluation, not a proof).
+- LEAN (compiled by me, exit 0, 0 errors): `Atoms.lean` (357e3b4): `cTriple`, `cTriple_switch`,
+  `aTriple (h : s ≤ v)`, `five`, `six`, `blockQuad` (4d), `dominoQuad`, `coin1`, `coin2`,
+  `coin4` all depend on [propext, Quot.sound]; each states `ZeroSum` and the `gDefect` of
+  PROOF.md §3's table, on verbatim local copies of the interface definitions (so they too must
+  be restated against `Obligations.lean`). They agree with the sizes my own builder produces
+  (finding 8) and with A's `tri/five/ctr/six/quad/loose` lemmas.
+- Fidelity of my Python transcription of A's definitions (`cmp_eval.py`, log `cmp_eval.log`):
+  at those 7 n the values m, F, H, c, a, p, `needSw`, `qNeed`, |junk1| computed by
+  `designL_lean.py` equal the ones Lean prints, and |allq| is consistent (qNeed + dissolved
+  surplus). So findings 10 and 15 are statements about the Lean definitions, up to errors in my
+  transcription of the `PartitionOK` predicates themselves (those were only read, not evaluated
+  in Lean). The surplus is small: |allq| − qNeed = 3, 1, 1, 3, 1, 1, 2 at those n.
+
+### 19. OPEN (status, not an error) — what is still not LEAN for Design L as of binary-final 5e6b87f
+- `binary_of_partition` needs O1 and `∀ n ≥ 4096, ∃ P m levels, PartitionOK n P m levels`.
+  LEAN so far for `designL`: `zero` (`designL_zero`), `len` for columns k ≥ 3
+  (`designL_len_cols`), and on other branches O1 (finding 13) and the arithmetic of finding 17.
+- NOT LEAN (TESTED by me on the ranges of findings 10, 15, 16; PAPER in PROOF.md): `len` for
+  column 1, `sizesMatch` (needs qNeed ≤ |allq|), `ghost` (one `omega` from L2), `cover` (the
+  bulk: Lemma 2), `bank1`, `bank2`, `bank4`, `lvDistinct`, `bankLv`, `chain` (needs (K′), a
+  counting lemma on run lengths), `maxBound`, `parity`. So the binary design does not yet give
+  `BinaryTheorem` in Lean; no evidence against any of these fields was found.
+- `HANDOFF.md` (5e6b87f) still lists O1 as "OPEN (assigned elsewhere)" although
+  `Cover.O1_baseEnum_proof` exists on exp/binary-cover with textually identical definitions.
 
 ## Dated log
 
@@ -267,6 +354,14 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
 - LEAN (compiled by me from the branch files, `lake env lean`, exit 0, 0 errors):
   `Compose.lean` at binary-final 8753637: `composition` and `binary_of_partition` depend on
   [propext, Classical.choice, Quot.sound]; all 22 `#print axioms` lines are standard.
+
+### 01:35–01:50 UTC — PartitionOK random run, PROOF.md count bounds, L2's Demand.lean, compiles
+- Findings 15–19 above. New scripts: `cmp_eval.py`; logs `designL_lean_random.log`,
+  `v4_sweep.log` (extended run), `cmp_eval.log`, `e2e_check2.log`.
+- Fetched heads: binary-final 5e6b87f, binary-design 357e3b4, binary-residues cb9c0a3,
+  binary-cover 3dfbf2f.
+- PROOF.md diff 55970b7 → 357e3b4 read: only the "column 1 as single cells" paragraph ((K′)),
+  the "Fit to `LayoutOK`" paragraph and labels are new; no error found (finding 16).
 
 ## RESUME (older, superseded: paused 21:27 UTC on owner quota; resume after 01:10 UTC)
 1. v2 square-gadget attack at n ≡ 1 (mod 4): write `lean_defs_v2.py` (copy `lean_defs.py`, change

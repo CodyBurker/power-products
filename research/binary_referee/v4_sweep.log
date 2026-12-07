@@ -1,5 +1,16 @@
 Design L v4, even N in 8192 2000000 cases 995905
   B_top          violations [0, None]  worst margin 332 at N=8212
+  C1_hi          violations [0, None]  worst margin 24.21875 at N=8276
+  C1_lo          violations [0, None]  worst margin 42.71875 at N=8234
+  C2_hi          violations [0, None]  worst margin 9.78125 at N=8464
+  C2_lo          violations [0, None]  worst margin 135 at N=8192
+  C3             violations [0, None]  worst margin 4.798828125 at N=8738
+  C4             violations [0, None]  worst margin 34.375 at N=8202
+  C5_hi          violations [0, None]  worst margin 24.59375 at N=8276
+  C5_lo          violations [0, None]  worst margin 43.03125 at N=8234
+  K_claim        violations [0, None]  worst margin 104.734375 at N=8258
+  K_lean_form    violations [0, None]  worst margin 13470 at N=8258
+  L1_le_N512     violations [0, None]  worst margin 1024 at N=8192
   Lp_eff_ge3     violations [0, None]  worst margin 3 at N=8194
   a_ge_F         violations [0, None]  worst margin 289 at N=8194
   e_exp          violations [0, None]  worst margin 174 at N=8194
