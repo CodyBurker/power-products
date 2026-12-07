@@ -143,6 +143,22 @@ Design L (exp/binary-design, DESIGN.md) is the target. All of the following chec
     conclusion of `Residues.total_cells` (passed as a hypothesis: files cannot import each other);
   - `colLen_one`: n ≥ 4096 → 14 ≤ colLen n 1 ∧ 512·colLen n 1 ≤ 2n (PROOF.md §5 (T), (J)).
 
+## 2026-12-07 01:40 UTC — B's Ineq.lean discharged: chains, (T), Lemma 5 (LEAN)
+
+`Demand.lean` §4, vocabulary of `binary_final/DesignL.lean` (defs `sig`, `tau`, `pD`, `gad`,
+`leff`, `mD`, `FD`, `HD`, `cD`, `aD`, `x0` copied verbatim). Only hypothesis: `4096 ≤ n`.
+Natural-number statements written with additions. File checks clean, standard axioms.
+* `pD_spec` (copy of `pL_spec'`), `pD_col` (64p ≤ N, p ∈ colKeys n, 7 ≤ colLen n p);
+  bridges `leff_eq`, `mD_eq`, `FD_eq`, `HD_eq` (to `freeLen`, `cntM`, `cntF`, `cntH` at j = pD n).
+* `designL_counts_D`: ∃ T, m = T + F ∧ C1–C4 for `mD`, `FD`, `HD`.
+* `designL_ineqs_D`: cD ≤ mD and I1–I6 for `aD`, `cD`, `FD`, `HD`.
+* `sig_tau_bounds`: N < 4σ ≤ N + 8, N − 2 ≤ 2τ ≤ N, σ and τ odd.
+* `designL_chains`: the five conclusions of B's `DesignL.chains` with ε = `gad n`.
+* `tierT_core` (verbatim copy of B's `DesignL.tierT`), `designL_tierT` (ℤ),
+  `designL_tierT_nat`: (colLen n 1 − 1)·2n ≤ 4·cD·(cD − 1).
+* `designL_psq`: p odd, p ≥ 73, 4p ≤ N, 81N + 2048 ≤ 128p² ≤ 87N,
+  τ + 2c + 4F + 2 < p² and p² + 3 < x0 (p² strictly inside M′).
+
 ## RESUME / next steps
 
 * Everything in `Residues.lean` and `Demand.lean` checks clean; nothing is pending in them.

@@ -647,6 +647,178 @@ theorem colLen_one {n : ℕ} (hn : 4096 ≤ n) : 14 ≤ colLen n 1 ∧ 512 * col
   rw [e] at h
   exact ⟨by omega, by omega⟩
 
+/-! ## §4 Design L v4: I1–I6, chains, (T) and Lemma 5 with no hypotheses but `4096 ≤ n`
+
+Vocabulary: the parameter definitions of `research/binary_final/DesignL.lean` (branch
+`exp/binary-final`), copied verbatim below (`sig`, `tau`, `pD`, `gad`, `leff`, `mD`, `FD`, `HD`,
+`cD`, `aD`, `x0`). The statements are those of `research/binary_design/Ineq.lean` (branch
+`exp/binary-design` 55970b7: `DesignL.ineqs`, `chains`, `tierT`, `psq`) and `PROOF.md` Lemma 5,
+with the count bounds C1–C5 and the bounds on σ, τ, p discharged. Natural-number forms, written
+with additions only (no truncated subtraction except inside `aD`, where `cD ≤ mD` is proved). -/
+
+/-- `σ`: least odd `> N/4` (verbatim from `DesignL.lean`) -/
+def sig (n : ℕ) : ℕ := 2 * n / 4 + 1 + (2 * n / 4) % 2
+/-- `τ`: greatest odd `≤ N/2` -/
+def tau (n : ℕ) : ℕ := n - 1 + n % 2
+/-- the square-gadget root of Design L v4 (= `Residues.pL`) -/
+def pD (n : ℕ) : ℕ :=
+  if Nat.sqrt (87 * (2 * n) / 128) % 2 = 1 then Nat.sqrt (87 * (2 * n) / 128)
+  else Nat.sqrt (87 * (2 * n) / 128) - 1
+/-- `1` iff the square gadget is used (`n ≡ 1 mod 4`) -/
+def gad (n : ℕ) : ℕ := if n % 4 = 1 then 1 else 0
+/-- effective length of column `k` (column `p` loses cell 0 to the gadget) -/
+def leff (n k : ℕ) : ℕ := colLen n k - (if n % 4 = 1 ∧ k = pD n then 1 else 0)
+def mD (n : ℕ) : ℕ := ((colKeys n).filter (fun k => leff n k % 2 == 1)).length
+def FD (n : ℕ) : ℕ := ((colKeys n).filter (fun k => leff n k % 4 == 1)).length
+def HD (n : ℕ) : ℕ := ((colKeys n).filter (fun k => leff n k % 4 == 2)).length
+def cD (n : ℕ) : ℕ := 2 * n / 32
+def aD (n : ℕ) : ℕ := mD n - cD n
+def x0 (n : ℕ) : ℕ := 2 * sig n + 4 * aD n + 4 * gad n
+
+/-- `p = pD n` is odd, `≥ 73`, `81N/128 + 16 ≤ p² ≤ 87N/128` (copy of `Residues.pL_spec'`) -/
+theorem pD_spec {n : ℕ} (hn : 4096 ≤ n) :
+    pD n % 2 = 1 ∧ 73 ≤ pD n ∧ 81 * (2 * n) + 16 * 128 ≤ 128 * (pD n * pD n) ∧
+      128 * (pD n * pD n) ≤ 87 * (2 * n) := by
+  set s := Nat.sqrt (87 * (2 * n) / 128) with hs
+  have h74 : 74 ≤ s := by
+    rw [hs, Nat.le_sqrt]; omega
+  have hle : s * s ≤ 87 * (2 * n) / 128 := Nat.sqrt_le _
+  have hlt : 87 * (2 * n) / 128 < (s + 1) * (s + 1) := Nat.lt_succ_sqrt _
+  have hb1 : pD n ≤ s := by unfold pD; split <;> omega
+  have hb2 : s ≤ pD n + 1 := by unfold pD; split <;> omega
+  have hodd : pD n % 2 = 1 := by unfold pD; split <;> omega
+  refine ⟨hodd, by omega, ?_, ?_⟩
+  · have h1 : (s + 1) * (s + 1) ≤ (pD n + 2) * (pD n + 2) :=
+      Nat.mul_le_mul (by omega) (by omega)
+    have h2 : 87 * (2 * n) < 128 * ((pD n + 2) * (pD n + 2)) := by omega
+    obtain ⟨c, hc⟩ : ∃ c, pD n = c + 73 := ⟨pD n - 73, by omega⟩
+    rw [hc] at h2 ⊢
+    nlinarith [sq_nonneg c]
+  · have : pD n * pD n ≤ s * s := Nat.mul_le_mul hb1 hb1
+    omega
+
+/-- `4p ≤ 64p ≤ N`, `p ∈ colKeys n`, and column `p` has at least 7 cells -/
+theorem pD_col {n : ℕ} (hn : 4096 ≤ n) :
+    64 * pD n ≤ 2 * n ∧ pD n ∈ colKeys n ∧ 7 ≤ colLen n (pD n) := by
+  obtain ⟨hodd, h73, hlo, hhi⟩ := pD_spec hn
+  have hb : 73 * pD n ≤ pD n * pD n := Nat.mul_le_mul_right _ h73
+  have h64 : 64 * pD n ≤ 2 * n := by omega
+  refine ⟨h64, mem_colKeys.mpr ⟨hodd, by omega, by omega⟩, ?_⟩
+  have := (mul_pow_le_iff (n := n) (k := pD n) (by omega) (by omega) 6).mp (by omega)
+  omega
+
+theorem leff_eq (n k : ℕ) : leff n k = freeLen n (pD n) k := rfl
+
+theorem mD_eq (n : ℕ) : mD n = cntM n (pD n) := by
+  unfold mD cntM; congr 1
+
+theorem FD_eq (n : ℕ) : FD n = cntF n (pD n) := by
+  unfold FD cntF; congr 1
+
+theorem HD_eq (n : ℕ) : HD n = cntH n (pD n) := by
+  unfold HD cntH; congr 1
+
+/-- **C1–C4 for Design L's own `mD`, `FD`, `HD`** (`T = mD − FD` is the witness `cntT`):
+`m = T + F`, `5N/64 − 2 ≤ m ≤ 11N/128 + 4`, `1 ≤ F ≤ 9N/512 + 3`, `H ≤ 9N/1024 + 3`,
+`T ≥ N/16 − 2`. -/
+theorem designL_counts_D {n : ℕ} (hn : 4096 ≤ n) :
+    ∃ T : ℕ, mD n = T + FD n ∧ 5 * (2 * n) ≤ 64 * (mD n + 2) ∧
+      128 * mD n ≤ 11 * (2 * n) + 4 * 128 ∧ 1 ≤ FD n ∧ 512 * FD n ≤ 9 * (2 * n) + 3 * 512 ∧
+      1024 * HD n ≤ 9 * (2 * n) + 3 * 1024 ∧ 2 * n ≤ 16 * (T + 2) := by
+  have hj : n % 4 = 1 → 7 ≤ colLen n (pD n) := fun _ => (pD_col hn).2.2
+  refine ⟨cntT n (pD n), ?_, ?_, ?_, ?_, ?_, ?_, cntT_ge hn hj⟩
+  · rw [mD_eq, FD_eq]; exact cntM_eq n _
+  · rw [mD_eq]; exact (cntM_bounds hn hj).1
+  · rw [mD_eq]; exact (cntM_bounds hn hj).2
+  · rw [FD_eq]; exact cntF_pos hn hj
+  · rw [FD_eq]; exact cntF_le hn hj
+  · rw [HD_eq]; exact cntH_le hn hj
+
+/-- **I1–I6** (`DesignL.ineqs`) for `a = aD n`, `c = cD n`, `F = FD n`, `H = HD n`, `N = 2n`,
+and `c ≤ m` (so `aD` is a true difference). -/
+theorem designL_ineqs_D {n : ℕ} (hn : 4096 ≤ n) :
+    cD n ≤ mD n ∧ FD n ≤ aD n ∧ 16 * aD n + 32 ≤ 2 * n ∧ 8 * aD n + 16 * cD n + 20 ≤ 2 * n ∧
+      8 * aD n + 8 * cD n + 16 * HD n + 60 ≤ 2 * n ∧ 2 * cD n + 4 * FD n + 2 ≤ 4 * aD n ∧
+      8 * aD n + 32 * HD n + 124 ≤ 2 * n := by
+  obtain ⟨T, h1, h2, h3, h4, h5, h6, h7⟩ := designL_counts_D hn
+  unfold aD cD
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+
+/-- bounds on σ, τ: `N < 4σ ≤ N + 8`, `N − 2 ≤ 2τ ≤ N`; both odd -/
+theorem sig_tau_bounds (n : ℕ) (hn : 1 ≤ n) :
+    2 * n < 4 * sig n ∧ 4 * sig n ≤ 2 * n + 8 ∧ 2 * tau n ≤ 2 * n ∧ 2 * n ≤ 2 * tau n + 2 ∧
+      sig n % 2 = 1 ∧ tau n % 2 = 1 := by
+  unfold sig tau
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+
+/-- **Chains** (`DesignL.chains`, `PROOF.md` Lemma 2: S3, V5, B3, B6, B9/B10) with `ε = gad n`:
+* `σ + 2a + 2ε ≤ τ − 4c + 2`;
+* `(2σ + 4a + 4ε + 8H) + 4 ≤ 2τ − 4c`;
+* `τ + 2c + 4F + 2 ≤ (2σ + 4a + 4ε) − 1`;
+* `(2σ + 4a + 4ε + 8H) + 17 ≤ 3σ + 2a − 4`;
+* `3σ + 4a − 2 ≤ N − 1`. -/
+theorem designL_chains {n : ℕ} (hn : 4096 ≤ n) :
+    sig n + 2 * aD n + 2 * gad n + 4 * cD n ≤ tau n + 2 ∧
+    2 * sig n + 4 * aD n + 4 * gad n + 8 * HD n + 4 + 4 * cD n ≤ 2 * tau n ∧
+    tau n + 2 * cD n + 4 * FD n + 2 + 1 ≤ 2 * sig n + 4 * aD n + 4 * gad n ∧
+    2 * sig n + 4 * aD n + 4 * gad n + 8 * HD n + 17 + 4 ≤ 3 * sig n + 2 * aD n ∧
+    3 * sig n + 4 * aD n ≤ 2 * n + 1 := by
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6⟩ := designL_ineqs_D hn
+  obtain ⟨s1, s2, t1, t2, -, -⟩ := sig_tau_bounds n (by omega)
+  have hg : gad n ≤ 1 := by unfold gad; split <;> omega
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> omega
+
+/-- arithmetic core of (T), verbatim from `Ineq.lean` (`DesignL.tierT`) -/
+theorem tierT_core (N c L : ℤ) (hN : 8192 ≤ N) (hc1 : 32 * c ≤ N) (hc2 : N < 32 * (c + 1))
+    (hL : 512 * L ≤ N) : (L - 1) * N ≤ 4 * c * (c - 1) := by
+  have hc : 255 ≤ c := by omega
+  have h1 : 512 * ((L - 1) * N) ≤ N * N := by nlinarith
+  have h2 : N * N ≤ (32 * c + 31) * (32 * c + 31) := by nlinarith
+  nlinarith
+
+/-- **(T)** (`PROOF.md` §5): `(L₁ − 1)·N ≤ 4c(c − 1)` with `L₁ = colLen n 1`, `c = cD n`. -/
+theorem designL_tierT {n : ℕ} (hn : 4096 ≤ n) :
+    ((colLen n 1 : ℤ) - 1) * (2 * n : ℤ) ≤ 4 * (cD n : ℤ) * ((cD n : ℤ) - 1) := by
+  obtain ⟨-, hL⟩ := colLen_one hn
+  apply tierT_core
+  · omega
+  · unfold cD; omega
+  · unfold cD; omega
+  · omega
+
+/-- (T) in natural numbers -/
+theorem designL_tierT_nat {n : ℕ} (hn : 4096 ≤ n) :
+    (colLen n 1 - 1) * (2 * n) ≤ 4 * cD n * (cD n - 1) := by
+  have h := designL_tierT hn
+  have h14 := (colLen_one hn).1
+  have hc : 1 ≤ cD n := by unfold cD; omega
+  have e1 : ((colLen n 1 - 1 : ℕ) : ℤ) = (colLen n 1 : ℤ) - 1 := by omega
+  have e2 : ((cD n - 1 : ℕ) : ℤ) = (cD n : ℤ) - 1 := by omega
+  have : (((colLen n 1 - 1) * (2 * n) : ℕ) : ℤ) ≤ ((4 * cD n * (cD n - 1) : ℕ) : ℤ) := by
+    push_cast [e1, e2]; exact h
+  exact_mod_cast this
+
+/-- **Lemma 5** (`PROOF.md` §6; `DesignL.psq`): for `N = 2n ≥ 8192` the root `p = pD n` is odd,
+`p ≥ 73`, `4p ≤ N`, `81N/128 + 16 ≤ p² ≤ 87N/128`, and `p²` lies strictly inside
+`M′ = [τ + 2c + 4F + 2, x₀ − 3]`: `τ + 2c + 4F + 2 < p²` and `p² < x₀ − 3`. -/
+theorem designL_psq {n : ℕ} (hn : 4096 ≤ n) :
+    pD n % 2 = 1 ∧ 73 ≤ pD n ∧ 4 * pD n ≤ 2 * n ∧
+    81 * (2 * n) + 16 * 128 ≤ 128 * (pD n * pD n) ∧ 128 * (pD n * pD n) ≤ 87 * (2 * n) ∧
+    tau n + 2 * cD n + 4 * FD n + 2 < pD n * pD n ∧ pD n * pD n + 3 < x0 n := by
+  obtain ⟨hodd, h73, hlo, hhi⟩ := pD_spec hn
+  obtain ⟨h64, -, -⟩ := pD_col hn
+  obtain ⟨T, h1, h2, h3, h4, h5, h6, h7⟩ := designL_counts_D hn
+  obtain ⟨s1, s2, t1, t2, -, -⟩ := sig_tau_bounds n (by omega)
+  refine ⟨hodd, h73, by omega, hlo, hhi, ?_, ?_⟩
+  · unfold cD; omega
+  · unfold x0 aD cD; omega
+
+#print axioms designL_counts_D
+#print axioms designL_ineqs_D
+#print axioms designL_chains
+#print axioms designL_tierT
+#print axioms designL_tierT_nat
+#print axioms designL_psq
 #print axioms designL_cell_count
 #print axioms colLen_one
 #print axioms cntF_pos
