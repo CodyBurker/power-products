@@ -148,7 +148,8 @@ structure LayoutOK (n : ℕ) (L : Layout) (m : ℕ) (levels : List (ℕ × ℕ))
   /-- **bank** (absorber): defects 1 and 2, `m` defects 4, and for each level `(c, w)` at least
   `c` defects `w`; level values distinct; the levels form a chain from `4m + 4` -/
   bank1 : 1 ∈ layoutSizes n L
-  bank2 : 2 ∈ layoutSizes n L
+  /-- base coins `1, 2` or `1, 1, 1` (interface v4) -/
+  bank2 : 2 ∈ layoutSizes n L ∨ 3 ≤ (layoutSizes n L).count 1
   bank4 : m ≤ (layoutSizes n L).count 4
   lvDistinct : (levels.map Prod.snd).Nodup
   bankLv : ∀ q ∈ levels, q.1 ≤ (layoutSizes n L).count q.2

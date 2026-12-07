@@ -48,7 +48,7 @@ structure PartitionOK (n : ℕ) (P : Partition) (m : ℕ) (levels : List (ℕ ×
   /-- (exact cover) the exponents used are exactly `expList n P.j` -/
   cover : (partExps n P).Perm (expList n P.j)
   bank1 : 1 ∈ partSizes n P
-  bank2 : 2 ∈ partSizes n P
+  bank2 : 2 ∈ partSizes n P ∨ 3 ≤ (partSizes n P).count 1
   bank4 : m ≤ (partSizes n P).count 4
   lvDistinct : (levels.map Prod.snd).Nodup
   bankLv : ∀ q ∈ levels, q.1 ≤ (partSizes n P).count q.2
@@ -127,7 +127,7 @@ theorem layout_of_partition (n : ℕ) (P : Partition) (m : ℕ) (levels : List (
   have hmem : ∀ k ∈ colKeys n, ∀ g ∈ A k, g ∈ P.groups := fun k hk g hg =>
     hAp.subset (List.mem_flatMap.2 ⟨k, hk, hg⟩)
   refine ⟨L, ⟨?_, h.len.2⟩, h.ghost, ?_, hex.trans h.cover, hsz.symm.subset h.bank1,
-    hsz.symm.subset h.bank2, ?_, h.lvDistinct, ?_, h.chain, ?_, ?_⟩
+    h.bank2.imp (fun h' => hsz.symm.subset h') (fun h' => by rw [hsz.count_eq]; exact h'), ?_, h.lvDistinct, ?_, h.chain, ?_, ?_⟩
   · intro k hk
     rw [hstart, ← h.len.1 k hk, ← hA k hk]; try rfl
   · exact fun k hk g hg => h.zero g (hmem k hk g hg)

@@ -382,12 +382,27 @@ theorem lvList_count_mem : ∀ (L : List (ℕ × ℕ)), (L.map Prod.snd).Nodup �
 
 /-- **Coin levels ⇒ completeness condition.** -/
 theorem smaller_of_levels (l : List ℕ) (m : ℕ) (levels : List (ℕ × ℕ))
-    (h1 : 1 ∈ l) (h2 : 2 ∈ l) (h4 : m ≤ l.count 4) (hd : (levels.map Prod.snd).Nodup)
+    (h1 : 1 ∈ l) (h2 : 2 ∈ l ∨ 3 ≤ l.count 1) (h4 : m ≤ l.count 4)
+    (hd : (levels.map Prod.snd).Nodup)
     (hlv : ∀ q ∈ levels, q.1 ≤ l.count q.2) (hch : LevelChain (4 * m + 4) levels)
     (hmax : ∀ d ∈ l, d ≤ 4 * m + 4 + levelTotal levels) :
     ∀ d ∈ l, d ≤ 1 + (l.filter (fun x => decide (x < d))).sum := by
   have c1 : 1 ≤ l.count 1 := List.count_pos_iff.2 h1
-  have c2 : 1 ≤ l.count 2 := List.count_pos_iff.2 h2
+  -- the base coins: `1, 2` or `1, 1, 1`
+  obtain ⟨base, hbs, hb⟩ : ∃ base : List ℕ, base.sum = 3 ∧
+      ∀ x ∈ base, 1 ≤ x ∧ x ≤ 2 ∧ base.count x ≤ l.count x := by
+    rcases h2 with h2 | h2
+    · have c2 : 1 ≤ l.count 2 := List.count_pos_iff.2 h2
+      refine ⟨[1, 2], rfl, ?_⟩
+      intro x hx; simp at hx
+      rcases hx with rfl | rfl
+      · exact ⟨le_rfl, by omega, by simpa using c1⟩
+      · exact ⟨by omega, le_rfl, by simpa using c2⟩
+    · refine ⟨[1, 1, 1], rfl, ?_⟩
+      intro x hx; simp at hx; subst hx
+      exact ⟨le_rfl, by omega, by simpa using h2⟩
+  have hbase0 : ∀ x, 2 < x → base.count x = 0 := fun x hx =>
+    List.count_eq_zero_of_not_mem (fun h => by have := (hb x h).2.1; omega)
   have hgt := chain_gt levels _ hch
   intro d hdl
   by_cases hd1 : d ≤ 1
@@ -397,12 +412,9 @@ theorem smaller_of_levels (l : List ℕ) (m : ℕ) (levels : List (ℕ × ℕ))
       intro x hx; simp at hx; subst hx; refine ⟨by omega, ?_⟩; simpa using c1)
     simp at this; omega
   by_cases hd4 : d ≤ 4
-  · have := BinaryFinal.sum_le_filter l [1, 2] d (by
-      intro x hx; simp at hx
-      rcases hx with rfl | rfl
-      · exact ⟨by omega, by simpa using c1⟩
-      · exact ⟨by omega, by simpa using c2⟩)
-    simp at this; omega
+  · have := BinaryFinal.sum_le_filter l base d (by
+      intro x hx; have := hb x hx; exact ⟨by omega, this.2.2⟩)
+    omega
   set F := levels.filter (fun q => decide (q.2 < d)) with hF
   have hFsub : F.Sublist levels := List.filter_sublist
   have hFd : (F.map Prod.snd).Nodup := hd.sublist (hFsub.map Prod.snd)
@@ -414,30 +426,28 @@ theorem smaller_of_levels (l : List ℕ) (m : ℕ) (levels : List (ℕ × ℕ))
       intro hm
       obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hm
       have := hFgt q hq; omega)
-  have hsum := BinaryFinal.sum_le_filter l ([1, 2] ++ List.replicate m 4 ++ lvList F) d (by
+  have hsum := BinaryFinal.sum_le_filter l (base ++ List.replicate m 4 ++ lvList F) d (by
     intro x hx
-    simp only [List.mem_append, List.mem_cons, List.mem_replicate, List.not_mem_nil,
-      or_false] at hx
-    rcases hx with ((rfl | rfl) | ⟨-, rfl⟩) | hx
+    simp only [List.mem_append, List.mem_replicate] at hx
+    rcases hx with (hx | ⟨-, rfl⟩) | hx
+    · have hx' := hb x hx
+      refine ⟨by omega, ?_⟩
+      have a4 : (4 == x) = false := by simp; omega
+      simp only [List.count_append, List.count_replicate, a4, hlow x (by omega)]
+      simp; exact hx'.2.2
     · refine ⟨by omega, ?_⟩
-      simp [List.count_replicate, hlow 1 (by omega)]; omega
-    · refine ⟨by omega, ?_⟩
-      simp [List.count_replicate, hlow 2 (by omega)]; omega
-    · refine ⟨by omega, ?_⟩
-      simp [List.count_replicate, hlow 4 (by omega)]; omega
+      simp only [List.count_append, List.count_replicate, hbase0 4 (by omega), hlow 4 le_rfl]
+      simp; exact h4
     · obtain ⟨q, hq, hxq⟩ := List.mem_flatMap.1 hx
       rw [List.eq_of_mem_replicate hxq]
       have hq4 := hFgt q hq
       refine ⟨hFlt q hq, ?_⟩
-      have a1 : (1 == q.2) = false := by simp; omega
-      have a2 : (2 == q.2) = false := by simp; omega
       have a4 : (4 == q.2) = false := by simp; omega
-      simp only [List.count_append, List.count_cons, List.count_nil, List.count_replicate,
-        a1, a2, a4, lvList_count_mem F hFd q hq]
+      simp only [List.count_append, List.count_replicate, a4, hbase0 q.2 (by omega),
+        lvList_count_mem F hFd q hq]
       simp
       exact hlv q (hFsub.subset hq))
-  simp only [List.sum_append, List.sum_cons, List.sum_nil, List.sum_replicate, smul_eq_mul,
-    lvList_sum] at hsum
+  simp only [List.sum_append, List.sum_replicate, smul_eq_mul, lvList_sum, hbs] at hsum
   have hb := chain_bound levels (4 * m + 4) d hch (hmax d hdl)
   rw [← hF] at hb
   omega
@@ -583,7 +593,7 @@ theorem composition : Composition := by
   · -- completeness, from the chain of coin levels
     rw [hsizes]
     apply smaller_of_levels _ m levels (List.mem_append_left _ h.bank1)
-      (List.mem_append_left _ h.bank2)
+      (h.bank2.imp (List.mem_append_left _) (fun h' => by rw [List.count_append]; omega))
       (by rw [List.count_append]; exact le_add_right h.bank4) h.lvDistinct
       (fun q hq => by rw [List.count_append]; exact le_add_right (h.bankLv q hq)) h.chain
     intro d hd
