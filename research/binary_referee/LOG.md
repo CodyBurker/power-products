@@ -134,6 +134,24 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
   DOES follow from the crude bounds; finding 7's gap is closed.
 - Not tested: N > 2·10^6 (slope argument only).
 
+### 10. CLEARED (67 n) — A's Lean draft `DesignL.lean`: `PartitionOK` (interface v4), all 13 fields
+- Object: `origin/exp/binary-final:research/binary_final/DesignL.lean` (8753637) definitions
+  `designL n` (`sig`, `tau`, `pD`, `leff`, `mD`, `FD`, `HD`, `cD`, `aD`, `x0`, `xi`, `x1`, `hole`,
+  `eD`, `triples`, `fives`, `ctrs`/`ctrsSw`, `sixes`, `coins`, `runs`, `runQuads`, `runSpare`,
+  `runJunk`, `pairUp`, `demandOf`, `qNeed`, `junk1`, `needSw`) against `PartitionOK`
+  (`PartitionPart.lean`, bank2 = `2 ∈ sizes ∨ 3 ≤ count 1`).
+- Test: `designL_lean.py --sample` (log `sample_designL_lean.log`): a Python transcription with
+  Lean's truncated subtraction, evaluated at the same 67 n as finding 8.
+- TESTED: `len`, `sizesMatch`, `ghost`, `zero`, `cover`, `bank1`, `bank2`, `bank4`, `lvDistinct`,
+  `bankLv`, `chain`, `maxBound`, `parity` hold at all 67 n with m = 1 and levels
+  [(#8, 8), (#16, 16), (#4c, 4c)]; total/max ≥ 3.5. `demandOf L = ruleL L` (L2's `Demand.lean`)
+  for all L < 200. Pieces agree with my independent builder at all 67 n: same parameters
+  (m, F, H, c, a, x0, p, e, σ, τ), every Lean atom is one of my column groups, every Lean
+  coin/block quad is one of my groups or lies inside my junk, and the 4-group + junk element
+  multisets are equal (loose-quad pairing and the choice of surplus quads differ, as allowed).
+- Not tested: anything in Lean itself (I did not compile DesignL.lean); n outside the sample
+  (random run in progress, see dated log).
+
 ## Dated log
 
 ### 2026-12-06 20:36 UTC — start
