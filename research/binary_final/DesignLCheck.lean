@@ -499,6 +499,54 @@ theorem triples_defect (n : ℕ) : ∀ i, gDefect (tri (sig n + 2 * i) (2 * sig 
 theorem sixes_defect (n : ℕ) : ∀ j, gDefect (six (x0 n - 1 + 8 * j)) =
     -(((x0 n - 1 + 8 * j : ℕ) : ℤ) + 11) := fun _ => six_defect _
 
+/-! ## 5b. The `len` field for columns `k ≥ 3` (LEAN) -/
+
+theorem demandOf_sum (L : ℕ) (h : 3 ≤ L) : (demandOf L).sum = L := by
+  unfold demandOf; split_ifs <;> simp [List.sum_replicate] <;> omega
+
+theorem colLen_ge_of (n k t : ℕ) (hk : 1 ≤ k) (h : 2 ^ t * k ≤ 2 * n) : t + 1 ≤ colLen n k := by
+  unfold colLen
+  have h1 : 2 ^ t ≤ 2 * n / k := (Nat.le_div_iff_mul_le (by omega)).2 h
+  have h2 : t ≤ Nat.log 2 (2 * n / k) := Nat.le_log_of_pow_le (by norm_num) h1
+  omega
+
+theorem mem_colKeys {n k : ℕ} (hk : k ∈ colKeys n) : k % 2 = 1 ∧ 3 ≤ k ∧ 4 * k ≤ 2 * n := by
+  simp only [colKeys, List.mem_filter, List.mem_range, Bool.and_eq_true, beq_iff_eq,
+    decide_eq_true_eq] at hk
+  omega
+
+theorem pD_bounds (n : ℕ) (hn : 4096 ≤ n) : 1 ≤ pD n ∧ 8 * pD n ≤ 2 * n := by
+  set s := Nat.sqrt (87 * (2 * n) / 128) with hs
+  have hs1 := Nat.sqrt_le' (87 * (2 * n) / 128)
+  have hs2 := Nat.lt_succ_sqrt' (87 * (2 * n) / 128)
+  rw [← hs] at hs1 hs2
+  have hp : pD n ≤ s ∧ s ≤ pD n + 1 := by unfold pD; rw [← hs]; split_ifs <;> omega
+  have hd := Nat.div_mul_le_self (87 * (2 * n)) 128
+  have hd2 := Nat.lt_div_mul_add (a := 87 * (2 * n)) (b := 128) (by norm_num)
+  have hs3 : 2 ≤ s := by
+    by_contra h
+    interval_cases s <;> simp at hs2 <;> omega
+  refine ⟨by omega, ?_⟩
+  by_contra h
+  have h8 : 2 * n < 8 * s := by omega
+  have : 4 * n * n < 64 * (s * s) := by nlinarith
+  nlinarith
+
+/-- **len**, columns `k ≥ 3` (LEAN): each demand fills its column after the gadget cell. -/
+theorem designL_len_cols (n : ℕ) (hn : 4096 ≤ n) : ∀ k ∈ colKeys n,
+    (if n % 4 = 1 ∧ k = pD n then 1 else 0) + ((designL n).demand k).sum = colLen n k := by
+  intro k hk
+  obtain ⟨_, hk3, hk4⟩ := mem_colKeys hk
+  have hL : 3 ≤ colLen n k := colLen_ge_of n k 2 (by omega) (by simpa using hk4)
+  show (if n % 4 = 1 ∧ k = pD n then 1 else 0) + (demandOf (leff n k)).sum = colLen n k
+  by_cases hp : n % 4 = 1 ∧ k = pD n
+  · obtain ⟨h1, h8⟩ := pD_bounds n hn
+    have hL4 : 4 ≤ colLen n k := colLen_ge_of n k 3 (by omega) (by rw [hp.2]; simpa using h8)
+    have hl : leff n k = colLen n k - 1 := by unfold leff; rw [if_pos hp]
+    rw [hl, demandOf_sum _ (by omega), if_pos hp]; omega
+  · have hl : leff n k = colLen n k := by unfold leff; rw [if_neg hp]; simp
+    rw [hl, demandOf_sum _ hL, if_neg hp]; simp
+
 /-! ## 6. TESTED: numerical check of the remaining fields on sample `n` (`#eval`) -/
 
 def srt (l : List ℕ) : List ℕ := l.mergeSort (fun a b => decide (a ≤ b))
@@ -529,5 +577,6 @@ def report (n : ℕ) : String :=
 #print axioms ctrs_defect
 #print axioms coins_defect
 #print axioms quads_defect
+#print axioms designL_len_cols
 
 end PowerProducts.DesignL
