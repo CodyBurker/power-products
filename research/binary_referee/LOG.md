@@ -316,7 +316,8 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
 - TESTED (Lean `#eval`, i.e. compiled evaluation, not a kernel proof; log `parteval_lean.log`):
   `okB n (designL n) 1 [(count 8, 8), (count 16, 16), (c − 1, 4c)] = true`, all 14 conjuncts
   true, at n = 4096, 4097, 4098, 4099, 5001, 6002, 10001. Levels printed, e.g. n = 4096:
-  [(284, 8), (51, 16), (255, 1024)]. Second batch: see `parteval_lean2.log` and the dated log.
+  [(284, 8), (51, 16), (255, 1024)]. A second batch (14 more n) was cut off by the wrap-up and
+  is NOT recorded (see the dated log).
 - Meaning: at these n the hypothesis of `binary_of_partition` is true for `designL` with m = 1 and
   those levels; what is missing for a proof is a derivation for all n ≥ 4096 (finding 19), not
   any property of the construction. `designL` there is `DPartition` mapped field by field to
@@ -388,7 +389,28 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
 - PROOF.md diff 55970b7 → 357e3b4 read: only the "column 1 as single cells" paragraph ((K′)),
   the "Fit to `LayoutOK`" paragraph and labels are new; no error found (finding 16).
 
+### 01:50 UTC — wrap-up ordered by the coordinator (early); what was read but NOT checked
+- New commits seen at the last fetch, statements READ ONLY, not compiled by me:
+  binary-final b98da15 (`designL_ghost`, `designL_parity`, `designL_lvDistinct`, `ctrsSw_sum`
+  in `DesignL.lean`; the statements match the `ghost`, `parity`, `lvDistinct` fields, `parity`
+  being about `dSizes` of `DPartition`, same text as `partSizes`);
+  binary-residues a80718c (`designL_K : 4c + 2·L₁ ≤ 8·K8 + 8`, `designL_K'`, `designL_junk_le`
+  (≤ 12), `designL_J`, `designL_cut`, `designL_cut_junk`, a second `designL_ghost`);
+  binary-design 478dd1b (`RunCut.lean`, not read).
+- MINOR (by reading, CONJ until someone checks it in Lean): `runCount r = (hi − lo)/d + 1` uses
+  truncated subtraction, so an empty run (hi < lo) counts as 1 element and would emit a phantom
+  junk cell `lo`. L2's `designL_chains` proves only the weak forms `lo ≤ hi + d` for R1, W, M′,
+  M″, U, which allow an empty run. The `cover` proof therefore needs the strict forms
+  `lo ≤ hi` for every run. They are true with large margins (TESTED, finding 9: every run has
+  ≥ 61 elements for N ≥ 8192) and follow from C1–C5 by the same `omega`; for the two halves of
+  M′, `designL_psq` plus parity already gives them.
+- The second in-Lean `PartitionOK` batch (n = 4100, 4101, 4102, 4103, 4106, 4137, 4141, 8190,
+  8229, 9729, 16385, 16386, 20003, 30000) was stopped unfinished; nothing from it is claimed.
+
 ## RESUME (written 2026-12-07 ≈01:50 UTC; a fresh referee can start here)
+0. First: compile `Demand.lean` (binary-residues a80718c), `DesignLCheck.lean` (binary-final
+   b98da15) and `RunCut.lean` (binary-design 478dd1b) alone and read the axiom lines; re-run the
+   second `mk_parteval.py` batch listed in the dated log.
 State: nothing falsified in Design L v4. Findings 1, 4, 7 were real gaps and are resolved by
 interface v3/v4 and Design L v4. Open referee work, most valuable first:
 1. Each time A (exp/binary-final) pushes a new `PartitionOK` field proof for `designL`: check that
