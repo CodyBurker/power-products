@@ -314,6 +314,62 @@ theorem isExp_pair {n e : ℕ} (hodd : e % 2 = 1) (hlo : 2 * n < 4 * e) (_hhi : 
     have e2 : 2 * e % 4 = 2 := by omega
     simp [e1, e2]; omega
 
+/-! ### The root of Design L v4: `p² ∈ [81N/128 + 16, 87N/128]` (inside the free run M′) -/
+
+/-- Design L v4 root: `s = ⌊√(87N/128)⌋`, `p = s` if `s` is odd, else `s − 1` (`N = 2n`) -/
+def pL (n : ℕ) : ℕ :=
+  if Nat.sqrt (87 * (2 * n) / 128) % 2 = 1 then Nat.sqrt (87 * (2 * n) / 128)
+  else Nat.sqrt (87 * (2 * n) / 128) - 1
+
+/-- `p = pL n` is odd, `≥ 73`, and `81N/128 + 16 ≤ p² ≤ 87N/128`, for `n ≥ 4096`. -/
+theorem pL_spec' {n : ℕ} (hn : 4096 ≤ n) :
+    pL n % 2 = 1 ∧ 73 ≤ pL n ∧ 81 * (2 * n) + 16 * 128 ≤ 128 * (pL n * pL n) ∧
+      128 * (pL n * pL n) ≤ 87 * (2 * n) := by
+  set s := Nat.sqrt (87 * (2 * n) / 128) with hs
+  have h74 : 74 ≤ s := by
+    rw [hs, Nat.le_sqrt]; omega
+  have hle : s * s ≤ 87 * (2 * n) / 128 := Nat.sqrt_le _
+  have hlt : 87 * (2 * n) / 128 < (s + 1) * (s + 1) := Nat.lt_succ_sqrt _
+  have hb1 : pL n ≤ s := by unfold pL; split <;> omega
+  have hb2 : s ≤ pL n + 1 := by unfold pL; split <;> omega
+  have hodd : pL n % 2 = 1 := by unfold pL; split <;> omega
+  refine ⟨hodd, by omega, ?_, ?_⟩
+  · have h1 : (s + 1) * (s + 1) ≤ (pL n + 2) * (pL n + 2) :=
+      Nat.mul_le_mul (by omega) (by omega)
+    have h2 : 87 * (2 * n) < 128 * ((pL n + 2) * (pL n + 2)) := by omega
+    obtain ⟨c, hc⟩ : ∃ c, pL n = c + 73 := ⟨pL n - 73, by omega⟩
+    rw [hc] at h2 ⊢
+    nlinarith [sq_nonneg c]
+  · have : pL n * pL n ≤ s * s := Nat.mul_le_mul hb1 hb1
+    omega
+
+/-- **`pL_spec`** in the form asked by the coordinator (`N = 2n`). -/
+theorem pL_spec {n : ℕ} (hn : 4096 ≤ n) :
+    Odd (pL n) ∧ 81 * (2 * n) + 16 * 128 ≤ 128 * (pL n * pL n) ∧
+      128 * (pL n * pL n) ≤ 87 * (2 * n) := by
+  obtain ⟨h1, _, h2, h3⟩ := pL_spec' hn
+  exact ⟨Nat.odd_iff.mpr h1, h2, h3⟩
+
+/-- the v2 `LayoutOK.ghost` field for `L.j = pL n`; `p²` is odd, an exponent of the pure design
+and not a binary base -/
+theorem ghost_field_pL {n : ℕ} (hn : 4096 ≤ n) :
+    (pL n ∈ colKeys n ∧ 2 * n < 4 * (pL n * pL n) ∧ pL n * pL n ≤ 2 * n) ∧
+      2 * n < 4 * oddPart (pL n * pL n) ∧ isExp n (pL n * pL n) = true := by
+  obtain ⟨hodd, h73, hlo, hhi⟩ := pL_spec' hn
+  have hb : 73 * pL n ≤ pL n * pL n := Nat.mul_le_mul_right _ h73
+  exact ghost_field_of hodd (by omega) (by omega) (by omega) (by omega)
+
+/-- column `pL n` has at least 7 cells (`64 p ≤ 2n`) -/
+theorem colLen_pL {n : ℕ} (hn : 4096 ≤ n) : 7 ≤ colLen n (pL n) := by
+  obtain ⟨hodd, h73, hlo, hhi⟩ := pL_spec' hn
+  have hb : 73 * pL n ≤ pL n * pL n := Nat.mul_le_mul_right _ h73
+  have hj : pL n * 2 ^ 6 ≤ 2 * n := by omega
+  have := (mul_pow_le_iff (n := n) (k := pL n) (by omega) (by omega) 6).mp hj
+  omega
+
+#print axioms pL_spec
+#print axioms ghost_field_pL
+#print axioms colLen_pL
 #print axioms pOf_spec
 #print axioms ghost_field_pOf
 #print axioms ghost_field_of
