@@ -4766,15 +4766,79 @@ namespace PowerProducts.DesignL
 
 open PowerProducts PowerProducts.BinaryObligations
 
-/-- **The obligations still open for Design L** (OPEN; paper proofs in B's PROOF.md on
+/-! ## 11. chain from the quad slack (LEAN)
+
+The step-2 block quads (defect 8) number `K₈`; at most `|allq| - qNeed` quads are not taken into the
+groups, so if `4·(|allq| - qNeed) ≤ L₁` then `BinaryDemand.designL_K'` gives the chain. -/
+
+theorem count8_runQuads : ∀ rs : List (ℕ × ℕ × ℕ),
+    ((rs.filter (fun r => r.2.2 == 2)).map (fun r => runCount r / 4)).sum ≤
+      ((rs.flatMap runQuads).map (fun g => (gDefect g).natAbs)).count 8
+  | [] => by simp
+  | r :: rs => by
+      have ih := count8_runQuads rs
+      rw [List.flatMap_cons, List.map_append, List.count_append]
+      by_cases h2 : r.2.2 = 2
+      · have hall : ((runQuads r).map (fun g => (gDefect g).natAbs)).count 8 = runCount r / 4 := by
+          rw [List.count_eq_length.mpr]
+          · simp [runQuads]
+          · intro b hb
+            simp only [runQuads, List.map_map, List.mem_map, List.mem_range, Function.comp] at hb
+            obtain ⟨t, -, rfl⟩ := hb
+            rw [quad_defect, h2]; simp
+        rw [List.filter_cons_of_pos (by simpa using h2), List.map_cons, List.sum_cons, hall]
+        omega
+      · rw [List.filter_cons_of_neg (by simpa using h2)]
+        omega
+
+theorem count_take_ge (l : List ℕ) (k a : ℕ) : l.count a ≤ (l.take k).count a + (l.length - k) := by
+  have h := List.take_append_drop k l
+  have h2 : l.count a = (l.take k).count a + (l.drop k).count a := by
+    rw [← List.count_append, h]
+  have h3 := List.count_le_length (a := a) (l := l.drop k)
+  rw [List.length_drop] at h3
+  omega
+
+theorem K8_le_count (n : ℕ) :
+    BinaryDemand.K8 n ≤ (((allq n).map (fun g => (gDefect g).natAbs))).count 8 := by
+  have h := count8_runQuads (runs n)
+  have hK : BinaryDemand.K8 n = (((runs n).filter (fun r => r.2.2 == 2)).map (fun r => runCount r / 4)).sum := rfl
+  rw [hK]
+  refine h.trans ?_
+  unfold allq quads
+  simp only [List.map_append, List.count_append]
+  omega
+
+theorem designL_chain_of_slack (n : ℕ) (hn : 4096 ≤ n)
+    (hs : 4 * ((allq n).length - qNeed n) ≤ colLen n 1) : LevelChain (4 * 1 + 4) (levelsL n) := by
+  set s := (allq n).length - qNeed n
+  have hK := BinaryDemand.designL_K' hn hs
+  have h8 : BinaryDemand.K8 n - s ≤ (dSizes n (designL n)).count 8 := by
+    have h1 := K8_le_count n
+    have h2 := count_take_ge ((allq n).map (fun g => (gDefect g).natAbs)) (qNeed n) 8
+    rw [List.length_map] at h2
+    have h3 : (((allq n).map (fun g => (gDefect g).natAbs)).take (qNeed n)).count 8 ≤
+        (dSizes n (designL n)).count 8 := by
+      rw [← List.map_take]
+      unfold dSizes designL designL0
+      simp only [List.map_append, List.count_append]
+      omega
+    omega
+  have hc : 256 ≤ cD n := by unfold cD; omega
+  have hcc : BinaryDemand.cD n = cD n := rfl
+  rw [hcc] at hK
+  simp only [levelsL, LevelChain]
+  refine ⟨by norm_num, le_refl _, by norm_num, by omega, by omega, by omega, trivial⟩
+
+/-- **The obligations still open for Design L** (OPEN: quadSupply, slack, cover; paper proofs in B's PROOF.md on
 `exp/binary-design`; TESTED at 3226 values of `n`, see `exp/binary-referee`). -/
 structure DesignLOpen (n : ℕ) : Prop where
   /-- the runs supply enough 4-groups (PROOF.md Lemma 3; implies sizesMatch, `designL_sizesMatch`) -/
   quadSupply : qNeed n ≤ (allq n).length
+  /-- the leftover 4-groups fit in column 1 (implies the chain, `designL_chain_of_slack`) -/
+  slack : 4 * ((allq n).length - qNeed n) ≤ colLen n 1
   /-- exact cover (PROOF.md Lemma 2; `Cover.cover_of_surj_partition` reduces it to surjectivity) -/
   cover : (partExps n (toPart (designL n))).Perm (expList n (designL n).j)
-  /-- the level chain (PROOF.md (K′): `4c ≤ 8 + 8·count 8 + 16·count 16`) -/
-  chain : LevelChain (4 * 1 + 4) (levelsL n)
 
 theorem designL_partitionOK (n : ℕ) (hn : 4096 ≤ n) (h : DesignLOpen n) :
     PartitionOK n (toPart (designL n)) 1 (levelsL n) where
@@ -4790,7 +4854,7 @@ theorem designL_partitionOK (n : ℕ) (hn : 4096 ≤ n) (h : DesignLOpen n) :
   bank4 := (designL_bank n hn).2.2
   lvDistinct := designL_lvDistinct n _ _ _ hn
   bankLv := designL_bankLv n hn
-  chain := h.chain
+  chain := designL_chain_of_slack n hn h.slack
   maxBound := designL_maxBound n hn (designL_len1 n hn (designL_sizesMatch n hn h.quadSupply) h.cover) (designL_sizesMatch n hn h.quadSupply) h.cover
   parity := designL_parity n hn
 
@@ -4805,3 +4869,8 @@ end PowerProducts.DesignL
 
 #print axioms PowerProducts.DesignL.designL_partitionOK
 #print axioms PowerProducts.DesignL.binary_of_designLOpen
+#print axioms PowerProducts.DesignL.designL_chain_of_slack
+
+-- TESTED: slack values (|allq| - qNeed, colLen 1) on sample n
+#eval [4096, 4097, 4098, 4099, 5000, 6001, 7002, 8003].map fun n =>
+  (n, (PowerProducts.DesignL.allq n).length, PowerProducts.DesignL.qNeed n, PowerProducts.BinaryObligations.colLen n 1)

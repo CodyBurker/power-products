@@ -136,17 +136,22 @@ sections). Compiles with 0 errors; axioms [propext, Classical.choice, Quot.sound
   O1 is discharged by `Cover.O1_baseEnum_proof`; zero, len (k ≥ 3), ghost, bank1/2/4, lvDistinct,
   bankLv and parity are discharged by the DesignL theorems, in `designL_partitionOK`.
 - `DesignLOpen n` = exactly THREE obligations still OPEN (m = 1,
-  `levelsL n = [(count 8, 8), (count 16, 16), (c − 1, 4c)]`):
-  `quadSupply : qNeed n ≤ (allq n).length` (PROOF.md Lemma 3), `cover` (PROOF.md Lemma 2),
-  `chain : LevelChain 8 (levelsL n)` (PROOF.md (K′): 4c ≤ 8 + 8·count 8 + 16·count 16).
+  `levelsL n = [(count 8, 8), (count 16, 16), (c − 1, 4c)]`), two of them pure counting:
+  `quadSupply : qNeed n ≤ (allq n).length` (PROOF.md Lemma 3),
+  `slack : 4·(|allq n| − qNeed n) ≤ colLen n 1` (leftover quads fit in column 1), and `cover`
+  (PROOF.md Lemma 2). TESTED on samples: |allq| − qNeed ∈ {1, 2, 3}, colLen n 1 = 14.
+- chain is LEAN from slack (`designL_chain_of_slack`, FinalPart.lean §11): the step-2 block quads
+  (defect 8, `count8_runQuads`) number `K8`; `take qNeed` drops at most `|allq| − qNeed` of them
+  (`count_take_ge`); then L2's `BinaryDemand.designL_K'`.
 - sizesMatch is LEAN from quadSupply (`designL_sizesMatch`, FinalPart.lean Part 10), using L2's
   `BinaryDemand.designL_ineqs_D` and `designL_demand_perm` (DemandPart.lean = Demand.lean of
   exp/binary-residues 62be555, pasted in its own namespace; its defs agree with ours by rfl).
-- Suggested routes: quadSupply and cover both follow from the run-length chain (L2's
-  `designL_chains`, `designL_cut`, `designL_J`; B's RunCut.lean `runPieces_eq`). For quadSupply use
-  the cell count `designL_cell_count_D` + `total_cells` (O1) + `designL_J` (junk ≤ 12 < colLen n 1):
-  4·|allq| ≥ cells − junk ≥ 4·qNeed. For chain, L2's `designL_K'` bounds the step-2 block quads;
-  show they lie in `allq.take qNeed` (they come last in `allq`; only the surplus is dropped).
+- Suggested route for quadSupply + slack together (= `qNeed ≤ |allq| ≤ qNeed + L₁/4`): an exact
+  formula for |allq| = 3 + |looses| + |quads|. L2's `designL_cut_junk` gives
+  `4·(|quads| + |looses|) + |junkRaw| = Σ runCount + 1 + ζ`; compare with the cell count
+  `designL_cell_count_D` (+ `total_cells` from O1) after a closed form for Σ runCount over the
+  6 + gad runs (each runCount is an affine function of n's parameters; `designL_chains` gives the
+  run endpoints' order). `designL_junk_le` (junk ≤ 12) closes both directions.
 - len1 is LEAN (`designL_len1`): cover gives |partExps| = |expList| = n (`Cover.length_expList`),
   sizesMatch + len (k ≥ 3) give the column cells, `Cover.column_demand_count` closes by omega.
 - maxBound is LEAN (`designL_maxBound`, FinalPart.lean): from cover (every entry ≤ 2n), len1 (junk
