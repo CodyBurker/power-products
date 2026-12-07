@@ -254,7 +254,46 @@ theorem mem_runPieces (r : ℕ × ℕ × ℕ) (hd : 0 < r.2.2) (hlo : r.1 ≤ r.
   rw [← mem_run_interval r.2.2 r.1 r.2.1 x hd hlo, run_eq_range', ← runCount, ← runPieces_eq]
   simp only [List.mem_append, or_assoc]
 
+/-! ## Pairing the spare dominoes (`loose`, `pairUp` copied verbatim from `DesignL.lean`) -/
+
+def loose (A B d : ℕ) : SignedGroup := [(A + d, true), (A, false), (B + d, false), (B, true)]
+
+def pairUp (d : ℕ) : List ℕ → List SignedGroup × List ℕ
+  | A :: B :: l => (loose A B d :: (pairUp d l).1, (pairUp d l).2)
+  | [A] => ([], [A, A + d])
+  | [] => ([], [])
+
+/-- the loose quads and the left-over cells use exactly the cells of the spare dominoes -/
+theorem pairUp_perm (d : ℕ) : ∀ l : List ℕ,
+    List.Perm (exps (pairUp d l).1 ++ (pairUp d l).2) (l.flatMap fun A => [A, A + d])
+  | A :: B :: l => by
+      have ih := pairUp_perm d l
+      have h1 : List.Perm [A + d, A, B + d, B] [A, A + d, B, B + d] :=
+        (List.Perm.swap A (A + d) _).trans (((List.Perm.swap B (B + d) []).cons _).cons _)
+      have h2 := h1.append ih
+      simp only [pairUp, exps, loose, List.flatMap_cons, List.map_cons, List.map_nil,
+        List.cons_append, List.nil_append] at h2 ⊢
+      exact h2
+  | [A] => by simp [pairUp, exps]
+  | [] => by simp [pairUp, exps]
+
+/-- the number of loose quads -/
+theorem pairUp_fst_length (d : ℕ) : ∀ l : List ℕ, (pairUp d l).1.length = l.length / 2
+  | A :: B :: l => by simp [pairUp, pairUp_fst_length d l]; omega
+  | [A] => by simp [pairUp]
+  | [] => by simp [pairUp]
+
+/-- at most one domino is left over, and only if the number of spare dominoes is odd -/
+theorem pairUp_snd_length (d : ℕ) : ∀ l : List ℕ, (pairUp d l).2.length = 2 * (l.length % 2)
+  | A :: B :: l => by simp [pairUp, pairUp_snd_length d l]; omega
+  | [A] => by simp [pairUp]
+  | [] => by simp [pairUp]
+
 end DesignL.RunCut
+
+#print axioms DesignL.RunCut.pairUp_perm
+#print axioms DesignL.RunCut.pairUp_fst_length
+#print axioms DesignL.RunCut.pairUp_snd_length
 
 #print axioms DesignL.RunCut.runPieces_eq
 #print axioms DesignL.RunCut.mem_runPieces

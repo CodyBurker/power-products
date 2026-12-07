@@ -120,9 +120,17 @@ for in that directory's HANDOFF.md); `mem_runPieces`: the same as membership in
 `propext`, `Classical.choice`, `Quot.sound`. The definitions are copies, so the statements are
 about copies until the file is rebased on `Obligations.lean` / `DesignL.lean`.
 
-**PAPER** (not in Lean): the pairing of the spare dominoes of all runs into loose quads (at most
-one odd and one even domino left over); this is `pairUp` in `DesignL.lean` and has no coverage
-lemma yet.
+**LEAN** (`RunCut.lean`, same check; obligation row 5′, pairing of the spare dominoes of one
+step d, on verbatim copies of `loose` and `pairUp` of `DesignL.lean`): `pairUp_perm`:
+exps (pairUp d l).1 ++ (pairUp d l).2 is a permutation of l.flatMap (A ↦ [A, A+d]);
+`pairUp_fst_length`: (pairUp d l).1.length = l.length / 2; `pairUp_snd_length`:
+(pairUp d l).2.length = 2 · (l.length % 2). `#print axioms`: within `propext`,
+`Classical.choice`, `Quot.sound`.
+
+**PAPER** (not in Lean): that the left-over cells of the two steps together with the singles of
+all runs number at most 12 (bound (J) of `PROOF.md` §4); it follows from `remainder_cases` and
+`pairUp_snd_length` by counting 6 + ε runs (one single each), the hole h, one left-over domino
+per step and the exponent 1 for n ≡ 2, but that count is not formalised.
 
 Checked on `origin/exp/binary-final` (2026-12-07 01:35 UTC): `DesignL.lean` there already has the
 atoms against the bank's originals (`tri`, `five`, `ctr`, `ctrSw`, `six`, `quad`, `loose` with

@@ -20,7 +20,10 @@ LEAN = kernel-checked in `Ineq.lean`, `Atoms.lean` or `RunCut.lean` of this dire
   empty, a single, a domino, or a domino and a single; `mem_run_interval`: the run is
   {x : lo ≤ x ≤ hi, d | x − lo}. `runPieces_eq` and `mem_runPieces` state the same for the
   definitions `runQuads`, `runSpare`, `runJunk` of `DesignL.lean` (copied verbatim). Axioms within
-  `propext`, `Classical.choice`, `Quot.sound`. Not in Lean: the pairing of the spare dominoes.
+  `propext`, `Classical.choice`, `Quot.sound`. The pairing of the spare dominoes of one step
+  (`pairUp` of `DesignL.lean`, copied verbatim): `pairUp_perm` (the loose quads and the left-over
+  cells are a permutation of the cells of the dominoes), `pairUp_fst_length` (⌊k/2⌋ loose quads),
+  `pairUp_snd_length` (2·(k mod 2) left-over cells).
 
 Everything else here is PAPER.
 
@@ -281,7 +284,7 @@ exponent 1 (n ≡ 2) and the square gadget (n ≡ 1). No residues other than par
 | 3 | Lemma 1 and C1–C4 (cardinalities of odd numbers in dyadic intervals) | `Finset.card` + `omega` | medium |
 | 4 | Lemma 2: chain lines well-formed, disjoint, covering S, V, B | `omega` per line, case n mod 4 | medium (bulk) |
 | 5 | run cutting: q block quads, spare domino, single | induction on a list | **done** for one run (`RunCut.lean`: `cut_cover`, `cutQuads_ok`, `remainder_cases`, `runPieces_eq`) |
-| 5′ | pairing the spare dominoes of all runs: ≤ 1 odd and ≤ 1 even domino left over; coverage of `pairUp` | induction on a list | easy, open |
+| 5′ | pairing the spare dominoes of one step d: ⌊k/2⌋ loose quads, one domino left over iff k is odd; the cells used are those of the k dominoes | induction on a list | **done** (`RunCut.lean`: `pairUp_perm`, `pairUp_fst_length`, `pairUp_snd_length`) |
 | 6 | (J) and C₁ ≥ 13 | `omega`, `Nat.log2` bound | easy |
 | 7 | Count (§6) and Lemma 3 | cardinalities | medium–hard |
 | 8 | filling columns from the atom lists | list bookkeeping | medium |
