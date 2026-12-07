@@ -885,6 +885,120 @@ theorem designL_cell_count_D {n : ℕ} (hn : 4096 ≤ n)
   unfold gad
   exact h
 
+/-- the `ghost` field of `PartitionOK`/`LayoutOK` for `P.j = pD n` (stated for every `n ≥ 4096`,
+so in particular when `n % 4 = 1`) -/
+theorem designL_ghost {n : ℕ} (hn : 4096 ≤ n) :
+    pD n ∈ colKeys n ∧ 2 * n < 4 * (pD n * pD n) ∧ pD n * pD n ≤ 2 * n := by
+  obtain ⟨-, -, hlo, hhi⟩ := pD_spec hn
+  exact ⟨(pD_col hn).2.1, by omega, by omega⟩
+
+/-! ## §5 Design L v4: the junk bound (J) and the eights count (K)
+
+Run-cutting definitions copied verbatim from `binary_final/DesignL.lean` (`xi`, `x1`, `hole`,
+`loose`, `runs`, `runCount`, `runRest`, `runSpare`, `runJunk`, `pairUp`, `spares`, `junkRaw`). -/
+
+abbrev SignedGroup := List (ℕ × Bool)
+
+def loose (A B d : ℕ) : SignedGroup := [(A + d, true), (A, false), (B + d, false), (B, true)]
+
+def xi (n : ℕ) : ℕ := tau n + 2 * cD n + 2
+def x1 (n : ℕ) : ℕ := x0 n + 8 * HD n
+def hole (n : ℕ) : ℕ := 3 * sig n + 4 * aD n - 2 * FD n - 2
+
+/-- the free runs `(lo, hi, d)`: R1, R2, U, W, M″, M′ (M′ split at `p²` with the gadget) -/
+def runs (n : ℕ) : List (ℕ × ℕ × ℕ) :=
+  [(sig n + 2 * aD n + 2 * gad n, tau n - 4 * cD n, 2), (tau n - 2 * cD n + 2, tau n, 2),
+   (3 * sig n + 4 * aD n, 2 * n - 1, 2), (x1 n + 8, 2 * tau n - 4 * cD n, 4),
+   (x1 n + 19, 3 * sig n + 2 * aD n - 4, 2)] ++
+  (if n % 4 = 1 then
+    [(xi n + 4 * FD n, pD n * pD n - 2, 2), (pD n * pD n + 2, x0 n - 3, 2)]
+  else [(xi n + 4 * FD n, x0 n - 3, 2)])
+
+def runCount (r : ℕ × ℕ × ℕ) : ℕ := (r.2.1 - r.1) / r.2.2 + 1
+def runRest (r : ℕ × ℕ × ℕ) : ℕ := r.1 + 4 * r.2.2 * (runCount r / 4)
+def runSpare (r : ℕ × ℕ × ℕ) : List ℕ := if 2 ≤ runCount r % 4 then [runRest r] else []
+def runJunk (r : ℕ × ℕ × ℕ) : List ℕ :=
+  if runCount r % 4 = 1 then [runRest r]
+  else if runCount r % 4 = 3 then [runRest r + 2 * r.2.2] else []
+
+def pairUp (d : ℕ) : List ℕ → List SignedGroup × List ℕ
+  | A :: B :: l => (loose A B d :: (pairUp d l).1, (pairUp d l).2)
+  | [A] => ([], [A, A + d])
+  | [] => ([], [])
+
+def spares (n d : ℕ) : List ℕ := ((runs n).filter (fun r => r.2.2 == d)).flatMap runSpare
+
+def junkRaw (n : ℕ) : List ℕ :=
+  (if n % 4 = 2 then [1] else []) ++ [hole n] ++ (runs n).flatMap runJunk ++
+    (pairUp 2 (spares n 2)).2 ++ (pairUp 4 (spares n 4)).2
+
+theorem pairUp_snd_length (d : ℕ) : ∀ l : List ℕ, ((pairUp d l).2).length ≤ 2
+  | [] => by simp [pairUp]
+  | [_] => by simp [pairUp]
+  | _ :: _ :: l => by simpa [pairUp] using pairUp_snd_length d l
+
+theorem length_flatMap_le_length {α β : Type*} (f : α → List β) (hf : ∀ a, (f a).length ≤ 1) :
+    ∀ l : List α, (l.flatMap f).length ≤ l.length
+  | [] => by simp
+  | a :: l => by
+      have := length_flatMap_le_length f hf l
+      have := hf a
+      simp only [List.flatMap_cons, List.length_append, List.length_cons]; omega
+
+theorem runJunk_length (r : ℕ × ℕ × ℕ) : (runJunk r).length ≤ 1 := by
+  unfold runJunk; split_ifs <;> simp
+
+theorem runs_length (n : ℕ) : (runs n).length = 6 + gad n := by
+  unfold runs gad; split_ifs <;> simp
+
+/-- **(J), first half**: the junk of Design L has at most 12 elements (for every `n`):
+`ζ + 1 (hole) + (6 + ε) singles + 2 + 2 (unpaired dominoes)`, and `ζ + ε ≤ 1`. -/
+theorem designL_junk_le (n : ℕ) : (junkRaw n).length ≤ 12 := by
+  have h1 := length_flatMap_le_length runJunk runJunk_length (runs n)
+  have h2 := runs_length n
+  have h3 := pairUp_snd_length 2 (spares n 2)
+  have h4 := pairUp_snd_length 4 (spares n 4)
+  have h5 : (if n % 4 = 2 then [1] else ([] : List ℕ)).length + gad n ≤ 1 := by
+    unfold gad; split_ifs <;> simp <;> omega
+  unfold junkRaw
+  simp only [List.length_append, List.length_cons, List.length_nil]
+  omega
+
+/-- **(J)**: for `n ≥ 4096` the junk fits in column 1 with two cells to spare
+(`L₁ ≥ 14`, and column 1 offers `L₁ − ζ ≥ 13` cells): `|J| + 2 ≤ colLen n 1`. -/
+theorem designL_J {n : ℕ} (hn : 4096 ≤ n) : (junkRaw n).length + 2 ≤ colLen n 1 := by
+  have h1 := designL_junk_le n
+  have h2 := (colLen_one hn).1
+  omega
+
+/-- `K₈`: the number of block quads of odd numbers (step 2, size 8) cut from the free runs -/
+def K8 (n : ℕ) : ℕ := (((runs n).filter (fun r => r.2.2 == 2)).map (fun r => runCount r / 4)).sum
+
+/-- the block quads of R2, U and M″ alone -/
+theorem K8_ge (n : ℕ) :
+    runCount (tau n - 2 * cD n + 2, tau n, 2) / 4 + runCount (3 * sig n + 4 * aD n, 2 * n - 1, 2) / 4
+      + runCount (x1 n + 19, 3 * sig n + 2 * aD n - 4, 2) / 4 ≤ K8 n := by
+  unfold K8 runs
+  by_cases h : n % 4 = 1 <;> simp [h, List.filter] <;> omega
+
+/-- **(K)** (`PROOF.md` §5), with room for the surplus quads: `4c + 2·L₁ ≤ 8·K₈ + 8`.
+So after removing up to `L₁/4` surplus quads from the eights, `4c ≤ 8·K₈' + 8` still holds. -/
+theorem designL_K {n : ℕ} (hn : 4096 ≤ n) : 4 * cD n + 2 * colLen n 1 ≤ 8 * K8 n + 8 := by
+  have hK := K8_ge n
+  obtain ⟨T, h1, h2, h3, h4, h5, h6, h7⟩ := designL_counts_D hn
+  obtain ⟨s1, s2, t1, t2, -, -⟩ := sig_tau_bounds n (by omega)
+  obtain ⟨-, hL⟩ := colLen_one hn
+  have hg : gad n ≤ 1 := by unfold gad; split <;> omega
+  simp only [runCount] at hK
+  unfold x1 x0 at hK
+  unfold aD at hK
+  unfold cD at hK ⊢
+  omega
+
+#print axioms designL_junk_le
+#print axioms designL_J
+#print axioms designL_K
+#print axioms designL_ghost
 #print axioms designL_cell_count_D
 #print axioms designL_demand_perm
 #print axioms designL_len
