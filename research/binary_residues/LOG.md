@@ -242,3 +242,26 @@ What a successor should do, in order:
 Dead ends: `decide` cannot evaluate `Nat.sqrt` in the kernel (`bOf 4096 = 29` by `decide` fails);
 use `#eval`, or `Nat.eq_sqrt` if a kernel proof of a specific value is ever needed.
 `unfold a b at h ⊢` fails if `a` does not occur in every location: unfold per location.
+
+### Final state at wrap-up (2026-12-07 01:45 UTC, coordinator's early stop)
+
+Exact Lean statements of (J) and (K) (`Demand.lean` §5, LEAN, axioms propext / Classical.choice /
+Quot.sound):
+* (J) `theorem designL_junk_le (n : ℕ) : (junkRaw n).length ≤ 12`
+  `theorem designL_J {n : ℕ} (hn : 4096 ≤ n) : (junkRaw n).length + 2 ≤ colLen n 1`
+* (K) `def K8 (n : ℕ) : ℕ := (((runs n).filter (fun r => r.2.2 == 2)).map (fun r => runCount r / 4)).sum`
+  `theorem designL_K {n : ℕ} (hn : 4096 ≤ n) : 4 * cD n + 2 * colLen n 1 ≤ 8 * K8 n + 8`
+  `theorem designL_K' {n : ℕ} (hn : 4096 ≤ n) {s : ℕ} (hs : 4 * s ≤ colLen n 1) :`
+  `    4 * cD n ≤ 8 * (K8 n - s) + 8 ∧ 16 ≤ 8 + 8 * (K8 n - s) ∧ 8 ≤ 4 * 1 + 4`
+
+Next step that was started but NOT written into the file (PAPER: checked by hand for
+n ≡ 0 mod 4 only; not TESTED, not LEAN):
+  `designL_run_count {n} (hn : 4096 ≤ n) : ((runs n).map runCount).sum + 13`
+  `  + 2 * (if n % 4 = 2 then 1 else 0) + 3 * mD n + 2 * FD n + 6 * HD n + gad n + (n + 1) / 2`
+  `  = n + 2 * ((n + 2) / 4)`.
+Intended proof: unfold `runs`, `runCount`, `x1`, `x0`, `xi`, `aD`, `sig`, `tau`, `gad`; case split on
+n % 4 = 1 and n % 4 = 2; `omega` with `designL_ineqs_D` (cD ≤ mD), `designL_chains` (lo ≤ hi for
+every run), `designL_psq` and `pD n * pD n % 2 = 1` (`Nat.mul_mod`). Together with
+`designL_cut_junk` and `designL_cell_count_D` it gives the junk half of `PartitionOK.len`:
+start1 n + |junkRaw n| + 4·(|allq n| − qNeed n) = colLen n 1, provided qNeed n ≤ |allq n|
+(|allq| = 3 coins + |looses| + |quads|), which is still PAPER.
