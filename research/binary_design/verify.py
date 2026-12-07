@@ -27,6 +27,9 @@ Column 1 takes the junk and the surplus quads.
 Checks: the free set equals the named runs exactly; the inequalities of PROOF.md hold
 literally (`paper`); and, independently of the design, 1..N is used exactly once and for
 every prime q the sum over pairs of side * v_q(base) * exponent is 0.
+Column 1 is treated as in the Lean interface (research/binary_final/Obligations.lean on
+exp/binary-final): single cells only; the fields bank1, bank2, bank4, chain, maxBound, parity
+of `LayoutOK` are checked with m = 1 and levels (K8, 8), (K16, 16), (c', 4c) (`iface`).
 
 Usage: python3 verify.py LO HI [STEP]
 """
@@ -157,11 +160,12 @@ def build(n):
         if x <= hi:
             junk.append(x)
     for d in (2, 4):
-        D = spare[d]
+        D = sorted(spare[d])
         while len(D) >= 2:
             A, Bq = D.pop(0), D.pop(0)
             loose.append([(A + d, -1), (A, 1), (Bq + d, 1), (Bq, -1)])
         junk += [y for A in D for y in (A, A + d)]
+    K8_all = sum(1 for g in quads if g[0][0] % 2)          # odd block quads formed
     allq = coins1 + [coin4] + loose + quads
     nat = len(junk)
     cells1 = cols[1]
@@ -196,12 +200,12 @@ def build(n):
             if switch is None and len(g) == 3 and g[1][1] == -1 and g[2][0] - g[0][0] == 4 * c:
                 switch = (len(items) - 1, cells[pos:pos + 3], g)
             pos += len(g)
-    for cc, xx in zip(cells1, sorted(junk)):
+    # column 1 as in the Lean interface (Obligations.lean, `Layout.junk`): single cells only,
+    # the junk in increasing order and then the elements of the surplus quads
+    surplus = len(allq)
+    col1 = sorted(junk) + [xx for g in allq for xx, _ in g]
+    for cc, xx in zip(cells1, col1):
         items.append([(cc, xx)])
-    pos = len(junk)
-    for g in allq:
-        items.append(place(cells1[pos:pos + 4], g))
-        pos += 4
 
     def size(it):
         return abs(sum(v2(b) * fx for b, fx in it))
@@ -228,9 +232,15 @@ def build(n):
             f[b] = sg * fx
     if t:
         raise Fail(f"D = {t}")
-    # ---- the inequalities used in the paper proof (DESIGN.md), checked literally
+    # ---- the inequalities used in the paper proof (PROOF.md), checked literally
     L1 = len(cols[1])
     tier3 = max(s for s in sizes if s not in (1, 2, 4, 8, 16, 4 * c))
+    # the fields of `LayoutOK` (Obligations.lean, interface v4) with m = 1 and three levels
+    levels = [(sizes.count(8), 8), (sizes.count(16), 16), (sizes.count(4 * c), 4 * c)]
+    bank, chain_ok = 8, True
+    for cnt, w in levels:
+        chain_ok = chain_ok and 4 < w <= bank
+        bank += cnt * w
     paper = dict(
         counts=(5 * N <= 64 * (m + 3) and 128 * (m - 4) <= 11 * N and 512 * (F - 3) <= 9 * N
                 and 1024 * (H - 3) <= 9 * N and 16 * (T + 2) >= N),
@@ -239,7 +249,11 @@ def build(n):
         I6=(2 * a + 8 * H <= N // 4 - 31),
         junk=(nat <= 12 and nat <= L1),
         base=(sizes.count(1) >= 1 and sizes.count(2) >= 1 and sizes.count(4) >= 1),
-        coins=(8 + 8 * sizes.count(8) >= 4 * c and 17 * N <= 64 * (8 * sizes.count(8) + 116)),
+        coins=(8 + 8 * sizes.count(8) >= 4 * c and 17 * N <= 64 * (8 * K8_all + 116)
+               and sizes.count(8) >= K8_all - surplus and 4 * surplus <= L1),
+        iface=(1 in sizes and 2 in sizes and sizes.count(4) >= 1 and chain_ok
+               and len({w for _, w in levels}) == 3 and max(sizes) <= bank
+               and sum(sizes) % 2 == 0),
         psq=(p is None or 81 * N + 16 * 128 <= 128 * p * p <= 87 * N),
         tier2=(4 * c * (sizes.count(4 * c)) >= tier3 - 1 and sizes.count(4 * c) >= c - 1),
         tier3=(tier3 <= (L1 + 1) * N))

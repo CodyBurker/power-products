@@ -207,6 +207,25 @@ flips with Σ ± size = 0, which is (D). ∎
 (K) is PAPER; formalisation-ready: `∀ N ≥ 8192, 17*N ≤ 64*(8*K₈ + 116)` given the run lengths
 (TESTED literally).
 
+**Column 1 as single cells (the form of the Lean interface).** The bank's `Layout.junk` lists
+the exponents of column 1 cell by cell, so the surplus quads may be dissolved: column 1 is J in
+increasing order followed by the elements of the surplus quads, each cell an item of size
+position · exponent ≤ (L₁−1)·N. Nothing above changes except that the surplus quads no longer
+count as coins. There are (C₁ − |J|)/4 ≤ L₁/4 ≤ N/2048 of them, so with K₈′ the number of
+size-8 quads in the columns k ≥ 3,
+
+  (K′) 8K₈′ + 8 ≥ 17N/64 − 115 − N/256 + 8 ≥ N/8 ≥ 4c   (N ≥ 818).
+
+The parity switch is decided on the sizes of this form. PAPER; TESTED (`iface` in `verify.py`).
+
+**Fit to `LayoutOK` (interface v4 of `research/binary_final/Obligations.lean`).** Take m = 1
+and levels = [(K₈′, 8), (K₁₆′, 16), (c′, 4c)] with c′ ∈ {c−1, c}. Then: `bank1` (coin 1),
+`bank2` (coin 2, the first alternative), `bank4` (coin 4), `lvDistinct` (8, 16, 4c distinct as
+c ≥ 256), `bankLv` (by the counts), `chain` (8 ≤ 4m+4 = 8; 16 ≤ 8 + 8K₈′; 4c ≤ 8 + 8K₈′ by (K′)),
+`maxBound` (every size ≤ (L₁−1)N ≤ 4c(c−1) ≤ 4c·c′ by (T)), `parity` (the switch), `ghost`
+(Lemma 5 and 4p ≤ N), `zero` (the table of §3), `cover` (Lemma 2 and §6), `len` (§4).
+For n ≡ 2 the exponent 1 is the first entry of `junk` (position `start1 n` = 1, size 1).
+
 ## 6. Residues (PAPER)
 
 **Count.** |S| = (τ−σ)/2 + 1 and |B| = n − (τ+1)/2, so |E₀| = 2|S| + |B| = n, n+1, n−1, n for
