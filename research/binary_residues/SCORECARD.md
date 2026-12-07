@@ -21,11 +21,20 @@ design with one T1 triple handed to the gadget and column 3b one cell shorter.
 | constants | 9 (a = 3b), existence of b for N ≥ 2003 (proved for n ≥ 4096) |
 | pages | ¼ (replaces E1's 3j ghost: two ghost columns, 7 special exponents) |
 
-## Status
+## Status (updated 2026-12-07 01:35 UTC)
+
+Target design is Design L (exp/binary-design); its root is `pL n` (p² ∈ [81N/128 + 16, 87N/128]),
+not a = 3b (the T1-triple instance belongs to E1's design and is kept only as an alternative).
 
 * LEAN (`Residues.lean`): gadget identity and item (`sq_gadget`, `sqItem_valid`, `sqItem_size`),
   choice function `bOf`/`jOf`/`eOf` with `bOf_spec`, `gadget_spec`, `ghost_field`, `gadget_exps`,
-  `colLen_jOf`; `mul_pow_le_iff`; `base_iff_not_isExp`; `oddPart` lemmas.
+  `colLen_jOf`; `mul_pow_le_iff`; `base_iff_not_isExp`; `oddPart` lemmas; Design L root `pL`,
+  `pL_spec`, `ghost_field_pL`, `colLen_pL`; general `ghost_field_of`, `isExp_pair`.
+* LEAN (`Demand.lean`): column-length census (`census`, `census_ge`, `census_three`); column rules
+  `ruleL` (Design L), `ruleE1`; `len_demandL` (columns half of `PartitionOK.len`); Design L counts
+  `cntT/cntF/cntH/cntM/cntQ` with DESIGN.md §3's bounds (`cntT_ge`, `cntM_bounds`, `cntF_le`,
+  `cntH_le`, `cntM_eq`); demand multiset `demandL_perm`; cell identities `demandL_cells`,
+  `sum_freeLen`.
 * PAPER (`LOG.md`): what is forced; no uniform base set; minimality of the pair gadget.
 * Owned elsewhere: base count (P), O1_baseEnum and length_expList (X), Composition (A).
 

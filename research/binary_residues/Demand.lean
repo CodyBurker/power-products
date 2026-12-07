@@ -515,6 +515,66 @@ theorem demandL_perm (n j : ℕ) :
   · subst h6; simp
   simp [h3, h4, h5, h6, Ne.symm h3, Ne.symm h4, Ne.symm h5, Ne.symm h6]
 
+theorem sum_flatMap_eq (f : ℕ → List ℕ) (g : ℕ → ℕ) : ∀ l : List ℕ,
+    (∀ k ∈ l, (f k).sum = g k) → (l.flatMap f).sum = (l.map g).sum
+  | [], _ => by simp
+  | a :: l, h => by
+      rw [List.flatMap_cons, List.sum_append, List.map_cons, List.sum_cons,
+        h a List.mem_cons_self, sum_flatMap_eq f g l (fun k hk => h k (List.mem_cons_of_mem _ hk))]
+
+/-- **Cell identity of Design L**: the demanded atoms fill exactly the free cells of the columns
+`k ≥ 3`: `3T + 5F + 6H + 4Q = Σ_k freeLen`. -/
+theorem demandL_cells {n j : ℕ} (hj : n % 4 = 1 → 4 ≤ colLen n j) :
+    3 * cntT n j + 5 * cntF n j + 6 * cntH n j + 4 * cntQ n j =
+      ((colKeys n).map (freeLen n j)).sum := by
+  have h := (demandL_perm n j).sum_eq
+  have h2 : ((colKeys n).flatMap (demandL n j)).sum = ((colKeys n).map (freeLen n j)).sum :=
+    sum_flatMap_eq _ _ _ (fun k hk => by
+      unfold demandL demandOf
+      exact ruleL_sum (three_le_freeLen hk hj).1)
+  simp only [List.sum_append, List.sum_replicate, smul_eq_mul] at h
+  omega
+
+/-- the free cells: `Σ_k freeLen = Σ_k colLen − [n ≡ 1 mod 4]` (the gadget uses one cell of
+column `j ∈ colKeys n`) -/
+theorem sum_freeLen {n j : ℕ} (hj : n % 4 = 1 → j ∈ colKeys n) :
+    ((colKeys n).map (freeLen n j)).sum + (if n % 4 = 1 then 1 else 0) =
+      ((colKeys n).map (colLen n)).sum := by
+  have key : ∀ l : List ℕ, l.Nodup → (∀ k ∈ l, 1 ≤ colLen n k) →
+      (l.map (freeLen n j)).sum + (if n % 4 = 1 ∧ j ∈ l then 1 else 0) = (l.map (colLen n)).sum := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons a l ih =>
+        intro hnd h1
+        have hnd' := List.nodup_cons.mp hnd
+        have ih' := ih hnd'.2 (fun k hk => h1 k (List.mem_cons_of_mem _ hk))
+        have ha := h1 a List.mem_cons_self
+        simp only [List.map_cons, List.sum_cons, List.mem_cons]
+        rcases freeLen_cases n j a with h | ⟨hn1, rfl, h⟩
+        · by_cases hc : n % 4 = 1 ∧ j = a
+          · exfalso
+            have : freeLen n j a = colLen n a - 1 := by
+              unfold freeLen cStart; rw [if_pos ⟨hc.1, hc.2.symm⟩]
+            omega
+          · have e : (n % 4 = 1 ∧ (j = a ∨ j ∈ l)) ↔ (n % 4 = 1 ∧ j ∈ l) := by
+              constructor
+              · rintro ⟨h1', h2 | h2⟩
+                · exact absurd ⟨h1', h2⟩ hc
+                · exact ⟨h1', h2⟩
+              · rintro ⟨h1', h2⟩; exact ⟨h1', Or.inr h2⟩
+            simp only [e]; omega
+        · have hnot : ¬ (n % 4 = 1 ∧ a ∈ l) := fun hc => hnd'.1 hc.2
+          rw [if_neg hnot] at ih'
+          simp only [hn1, true_or, and_self, if_true]
+          omega
+  have := key (colKeys n) (nodup_colKeys n) (fun k hk => by have := three_le_colLen hk; omega)
+  by_cases h1 : n % 4 = 1
+  · simpa [h1, hj h1] using this
+  · simpa [h1] using this
+
+#print axioms demandL_cells
+#print axioms sum_freeLen
 #print axioms cntT_ge
 #print axioms cntM_bounds
 #print axioms cntF_le

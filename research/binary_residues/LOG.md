@@ -117,7 +117,13 @@ Design L (exp/binary-design, DESIGN.md) is the target. All of the following chec
   - `demandL_perm : (colKeys n).flatMap (demandL n j) ~ replicate T 3 ++ replicate F 5 ++
     replicate H 6 ++ replicate Q 4` (no hypotheses);
   - helpers `census_vals`, `countP_le_of_imp3`, `countP_add_le`, `count_ruleL`, `freeLen_cases`,
-    `nodup_colKeys`.
+    `nodup_colKeys`;
+  - `demandL_cells` (hyp. n%4=1 → 4 ≤ colLen n j): 3T + 5F + 6H + 4Q = Σ_{k ∈ colKeys} freeLen;
+  - `sum_freeLen` (hyp. n%4=1 → j ∈ colKeys n): Σ freeLen + [n ≡ 1 mod 4] = Σ colLen.
+
+Not done (next steps, if wanted): Σ_{k ∈ colKeys} colLen n k + colLen n 1 = n + δ (follows from
+X's O1 and the base count, owned by X/P); closed form of `cntQ`; `ruleE1` multiset (E1 is no
+longer the target).
 
 Dead ends: `decide` cannot evaluate `Nat.sqrt` in the kernel (`bOf 4096 = 29` by `decide` fails);
 use `#eval`, or `Nat.eq_sqrt` if a kernel proof of a specific value is ever needed.
