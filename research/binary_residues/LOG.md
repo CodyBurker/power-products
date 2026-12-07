@@ -143,7 +143,7 @@ Design L (exp/binary-design, DESIGN.md) is the target. All of the following chec
     conclusion of `Residues.total_cells` (passed as a hypothesis: files cannot import each other);
   - `colLen_one`: n ≥ 4096 → 14 ≤ colLen n 1 ∧ 512·colLen n 1 ≤ 2n (PROOF.md §5 (T), (J)).
 
-## 2026-12-07 01:40 UTC — B's Ineq.lean discharged: chains, (T), Lemma 5 (LEAN)
+## 2026-12-07 ≈01:28 UTC (time approximate) — B's Ineq.lean discharged: chains, (T), Lemma 5 (LEAN)
 
 `Demand.lean` §4, vocabulary of `binary_final/DesignL.lean` (defs `sig`, `tau`, `pD`, `gad`,
 `leff`, `mD`, `FD`, `HD`, `cD`, `aD`, `x0` copied verbatim). Only hypothesis: `4096 ≤ n`.
@@ -159,7 +159,7 @@ Natural-number statements written with additions. File checks clean, standard ax
 * `designL_psq`: p odd, p ≥ 73, 4p ≤ N, 81N + 2048 ≤ 128p² ≤ 87N,
   τ + 2c + 4F + 2 < p² and p² + 3 < x0 (p² strictly inside M′).
 
-* Added 01:45 UTC (LEAN, standard axioms), still `Demand.lean` §4:
+* Added ≈01:34 UTC (LEAN, standard axioms), still `Demand.lean` §4:
   - `demandOfD`, `qNeed` (verbatim copies of `DesignL.demandOf`, `DesignL.qNeed`),
     `demandOfD_eq : demandOfD L = ruleL L`, `qNeed_eq : qNeed n = cntQ n (pD n)`;
   - `designL_demand_perm (n)`: (colKeys n).flatMap (fun k => demandOfD (leff n k)) ~
@@ -169,7 +169,7 @@ Natural-number statements written with additions. File checks clean, standard ax
   - `designL_cell_count_D (hn) (htot)`: 3(m−F) + 5F + 6H + 4·qNeed + colLen n 1 + gad n + (n+1)/2
     = n + 2((n+2)/4).
 
-## 2026-12-07 01:55 UTC — Design L: ghost, junk bound (J), eights count (K), (K′) (LEAN)
+## 2026-12-07 01:40 UTC — Design L: ghost, junk bound (J), eights count (K), (K′) (LEAN)
 
 `Demand.lean` §4 end and §5, vocabulary of `binary_final/DesignL.lean` (run-cutting definitions
 `SignedGroup`, `loose`, `xi`, `x1`, `hole`, `runs`, `runCount`, `runRest`, `runSpare`, `runJunk`,
@@ -194,7 +194,15 @@ clean; every theorem below has axioms within `propext`, `Classical.choice`, `Quo
   over the step-2 runs has length K8 n; with f r t = quad (r.1 + 4·r.2.2·t) r.2.2 this is the
   number of step-2 groups in A's `quads n` (`quad` is not copied here).
 
-## RESUME / next steps (written 2026-12-07 01:55 UTC)
+* Run cutting conserves elements (step towards the supply count), LEAN, standard axioms:
+  `run_conservation`: 4·(runCount r / 4) + 2·|runSpare r| + |runJunk r| = runCount r;
+  `pairUp_conservation`: 4·|(pairUp d l).1| + |(pairUp d l).2| = 2·|l|; `runs_step` (every run
+  has step 2 or 4); `designL_cut (n)` and `designL_cut_junk (n)`:
+  4·Σ_runs (runCount r / 4) + 4·(|pairUp 2 …|.1 + |pairUp 4 …|.1) + |junkRaw n|
+  = Σ_runs runCount r + 1 + [n ≡ 2], i.e. 4·(|quads| + |looses|) + |junkRaw| = free elements
+  + hole + ζ. No hypothesis on n.
+
+## RESUME / next steps (written 2026-12-07 01:43 UTC)
 
 State: `Residues.lean` and `Demand.lean` check clean one file at a time
 (`lake env lean research/binary_residues/<File>.lean` from the repository root); no `sorry`;
@@ -206,7 +214,9 @@ What a successor should do, in order:
    either move `Demand.lean` §4–§5 next to `DesignL.lean` or copy the theorems. The copied
    definitions agree verbatim with `DesignL.lean` at d61bb27; re-diff if A changes them
    (in particular `runs`: K8_ge and runs_length depend on its exact shape).
-2. `PartitionOK.len`, junk half (`start1 n + (junk1 n).length = colLen n 1`): NOT done. It needs
+2. `PartitionOK.len`, junk half (`start1 n + (junk1 n).length = colLen n 1`): NOT done. With
+   `designL_cut_junk` what remains is Σ_runs runCount r in closed form (the six or seven run
+   lengths plus the atoms and coins cover the exponents: PROOF.md §6 Count, Lemma 3). It needs
    the supply count: 3·|triples| + 3·|ctrs| + 5·|fives| + 6·|sixes| + 4·|allq| + |junkRaw|
    = number of exponents − gad n, i.e. PROOF.md §6 "Count" plus Lemma 3 (coverage
    cardinalities). With that, `designL_cell_count_D` gives

@@ -1014,6 +1014,67 @@ theorem K8_eq {α : Type} (f : ℕ × ℕ × ℕ → ℕ → α) (n : ℕ) :
       (fun r => (List.range (runCount r / 4)).map (f r))).length = K8 n := by
   simp [K8, List.length_flatMap]
 
+/-! ### Run cutting conserves elements (a step towards the supply count / junk half of `len`) -/
+
+/-- a run is cut into block quads, at most one spare pair and at most one single -/
+theorem run_conservation (r : ℕ × ℕ × ℕ) :
+    4 * (runCount r / 4) + 2 * (runSpare r).length + (runJunk r).length = runCount r := by
+  unfold runSpare runJunk
+  split_ifs <;> simp <;> omega
+
+/-- pairing spare pairs: every spare pair ends in a loose quad or as two junk cells -/
+theorem pairUp_conservation (d : ℕ) :
+    ∀ l : List ℕ, 4 * (pairUp d l).1.length + (pairUp d l).2.length = 2 * l.length
+  | [] => by simp [pairUp]
+  | [_] => by simp [pairUp]
+  | _ :: _ :: l => by
+      have := pairUp_conservation d l
+      simp only [pairUp, List.length_cons]; omega
+
+theorem cut_conservation : ∀ rs : List (ℕ × ℕ × ℕ), (∀ r ∈ rs, r.2.2 = 2 ∨ r.2.2 = 4) →
+    4 * (rs.map (fun r => runCount r / 4)).sum
+      + 2 * ((rs.filter (fun r => r.2.2 == 2)).flatMap runSpare).length
+      + 2 * ((rs.filter (fun r => r.2.2 == 4)).flatMap runSpare).length
+      + (rs.flatMap runJunk).length = (rs.map runCount).sum
+  | [], _ => by simp
+  | r :: rs, h => by
+      have ih := cut_conservation rs (fun x hx => h x (List.mem_cons_of_mem _ hx))
+      have hr := run_conservation r
+      rcases h r (by simp) with h2 | h4
+      · simp [List.filter_cons, h2] at ih ⊢; omega
+      · simp [List.filter_cons, h4] at ih ⊢; omega
+
+theorem runs_step (n : ℕ) : ∀ r ∈ runs n, r.2.2 = 2 ∨ r.2.2 = 4 := by
+  unfold runs; split_ifs <;> simp
+
+/-- **Run cutting conserves elements**: the elements of the free runs are exactly the cells of
+the block quads (`DesignL.quads`), of the loose quads (`DesignL.looses`) and the run part of the
+junk. -/
+theorem designL_cut (n : ℕ) :
+    4 * ((runs n).map (fun r => runCount r / 4)).sum
+      + 4 * (pairUp 2 (spares n 2)).1.length + 4 * (pairUp 4 (spares n 4)).1.length
+      + ((runs n).flatMap runJunk).length
+      + (pairUp 2 (spares n 2)).2.length + (pairUp 4 (spares n 4)).2.length
+      = ((runs n).map runCount).sum := by
+  have h := cut_conservation (runs n) (runs_step n)
+  have h2 := pairUp_conservation 2 (spares n 2)
+  have h4 := pairUp_conservation 4 (spares n 4)
+  simp only [spares] at h2 h4 ⊢
+  omega
+
+/-- the same with `junkRaw`: `4·(|quads| + |looses|) + |junkRaw| = Σ runCount + 1 + ζ`
+(the hole, and the element 1 for `n ≡ 2`). -/
+theorem designL_cut_junk (n : ℕ) :
+    4 * ((runs n).map (fun r => runCount r / 4)).sum
+      + 4 * ((pairUp 2 (spares n 2)).1.length + (pairUp 4 (spares n 4)).1.length)
+      + (junkRaw n).length
+      = ((runs n).map runCount).sum + 1 + (if n % 4 = 2 then 1 else 0) := by
+  have h := designL_cut n
+  unfold junkRaw
+  split_ifs <;> simp only [List.length_append, List.length_cons, List.length_nil] <;> omega
+
+#print axioms designL_cut
+#print axioms designL_cut_junk
 #print axioms designL_K'
 #print axioms K8_eq
 #print axioms designL_junk_le

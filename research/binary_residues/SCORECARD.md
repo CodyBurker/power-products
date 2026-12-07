@@ -21,7 +21,7 @@ design with one T1 triple handed to the gadget and column 3b one cell shorter.
 | constants | 9 (a = 3b), existence of b for N ≥ 2003 (proved for n ≥ 4096) |
 | pages | ¼ (replaces E1's 3j ghost: two ghost columns, 7 special exponents) |
 
-## Status (updated 2026-12-07 01:55 UTC)
+## Status (updated 2026-12-07 01:43 UTC)
 
 Target design is Design L (exp/binary-design); its root is `pL n` (p² ∈ [81N/128 + 16, 87N/128]),
 not a = 3b (the T1-triple instance belongs to E1's design and is kept only as an alternative).
@@ -39,7 +39,7 @@ not a = 3b (the T1-triple instance belongs to E1's design and is kept only as an
   `designL_counts_D`, `designL_ineqs_D` (I1–I6), `designL_chains`, `designL_tierT(_nat)` ((T)),
   `designL_psq` (Lemma 5), `designL_ghost`, `designL_demand_perm` (rhs of `sizesMatch`),
   `designL_len` (columns half of `len`), `designL_cell_count_D`, (J) `designL_junk_le`,
-  `designL_J`, (K) `designL_K`, (K′) `designL_K'`, `K8_eq`; base count `count_B0` and
+  `designL_J`, (K) `designL_K`, (K′) `designL_K'`, `K8_eq`, run cutting `designL_cut(_junk)`; base count `count_B0` and
   `total_cells` (given `O1_baseEnum`) in `Residues.lean`.
 * Not done (see RESUME in `LOG.md`): junk half of `len` (needs the supply count), the supply
   half of `sizesMatch`, counting the size-8 groups of `designL` against `K8`.
