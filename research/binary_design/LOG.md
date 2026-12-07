@@ -137,6 +137,23 @@ atoms against the bank's originals (`tri`, `five`, `ctr`, `ctrSw`, `six`, `quad`
 `_zero` and `_defect` theorems), with the two sides swapped relative to `Atoms.lean`. So
 `Atoms.lean` is not restated.
 
+**CONJ** (`TierK_WIP.lean`, never compiled: the one check run was killed for lack of memory):
+the statement `tierK`, (K′) of `PROOF.md` §5 in natural numbers over the run list of
+`research/binary_final/DesignL.lean`: from the bounds on σ, τ, c, m, F, H, 4s ≤ L, 512L ≤ N and
+(sum of `runCount r / 4` over the odd runs) ≤ K + s it concludes 4c ≤ 8K + 8, by `omega`.
+`Ineq.lean` is unchanged (four theorems).
+
+## RESUME (written 2026-12-07 01:44 UTC, at the coordinator's wrap-up order)
+- Pushed and kernel-checked: `Ineq.lean`, `Atoms.lean`, `RunCut.lean` (rows 1, 2, 5, 5′ of
+  `PROOF.md` §8).
+- First thing to do: check `TierK_WIP.lean` alone (nothing else running); if it passes, move
+  `tierK` into `Ineq.lean`; if `omega` runs out of memory, use the weakening named in its header.
+- Then, in this order: rebase `RunCut.lean` on the originals in `research/binary_final/`
+  (its definitions are verbatim copies; `quad` is called `quadA`); the bound (J) from
+  `remainder_cases` and `pairUp_snd_length`; counts C1–C4 (row 3); chain coverage (row 4).
+- `Atoms.lean` needs no restating: `research/binary_final/DesignL.lean` has the atoms against
+  the originals, with the two sides swapped.
+
 ## Next steps
 1. Lean: the obligations table in `PROOF.md` §8 (rows 3, 4, 5′, 6–10 are open).
 2. If the bank's interface objects to the extra size-1 item for n ≡ 2, put the exponent 1 on
