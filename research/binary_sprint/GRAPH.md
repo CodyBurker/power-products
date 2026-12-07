@@ -103,3 +103,32 @@ Open, in dependency order (owner at pause → what to do on resume):
   I1–I6 at their boundaries), A (interface v4 base coins; DesignL.lean definitions + `zero`),
   L2 (remove sorry from Demand.lean; Design L counts m, F, H, T). Paused with resume notes:
   X, P, L1, E1L, E2–E5, P(paper).
+
+## Final state of the sprint (2026-12-07 01:45 UTC; stopped early on the session limit)
+
+Target construction: **Design L v4** (exp/binary-design 357e3b4: DESIGN.md, PROOF.md = full paper
+proof, verify.py, Ineq.lean, Atoms.lean). Referee R re-derived every numbered claim of PROOF.md
+by hand: no error (exp/binary-referee e389609, LOG.md findings 1–19).
+
+LEAN (standard axioms only, compiled independently by R):
+- exp/binary-final (8753637 / later): interface v4 (`bank2 : 2 ∈ sizes ∨ 3 ≤ count 1`),
+  `composition`, `binary_of_partition : O1_baseEnum → (∀ n ≥ 4096, ∃ P m levels,
+  PartitionOK n P m levels) → ∀ n ≥ 4096, Nonempty (Solution n)`; DesignL.lean = `designL n`
+  (the construction) with `zero` and `len` for columns k ≥ 3.
+- exp/binary-cover 3dfbf2f: `O1_baseEnum_proof`, `O2_exactCover_proof`, `cover_of_surj_partition`.
+- exp/binary-residues cb9c0a3+: `pL` (gadget root), `designL_counts_D`, `designL_ineqs_D`,
+  `designL_chains`, `designL_tierT`, `designL_psq`, `designL_demand_perm`, `designL_len`,
+  `designL_cell_count_D`, `total_cells` (from O1), `colLen_one`.
+- exp/binary-design: Ineq.lean (I1–I6, chains, tierT, psq), Atoms.lean (atom identities; local defs).
+
+TESTED: A's Lean `designL` meets all 13 PartitionOK fields at 3159 random n ∈ [4096, 60000] and
+67 targeted n; PROOF.md's inequalities for every even N ∈ [8192, 2·10^6]; genuine solutions
+prime by prime at 16 n up to 500003.
+
+OPEN (Lean) for `∀ n ≥ 4096, PartitionOK n (designL n) …`: len (column 1), sizesMatch
+(qNeed ≤ number of quads supplied), ghost (follows from `designL_psq` by omega), cover (via
+`cover_of_surj_partition`: surjectivity from the chains), bank1/2/4, lvDistinct, bankLv (prove
+"≥ c − 1", never exact), chain ((K′) eights count), maxBound, parity. Then F1 and F2 (alternative
+final theorem with certificates ≤ 5397, separate Lake library, check script, clean build).
+Exact statements and routes: research/binary_final/HANDOFF.md (exp/binary-final) and the RESUME
+sections on exp/binary-residues, exp/binary-design, exp/binary-referee.
