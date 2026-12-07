@@ -121,6 +121,12 @@ Design L (exp/binary-design, DESIGN.md) is the target. All of the following chec
   - `demandL_cells` (hyp. n%4=1 → 4 ≤ colLen n j): 3T + 5F + 6H + 4Q = Σ_{k ∈ colKeys} freeLen;
   - `sum_freeLen` (hyp. n%4=1 → j ∈ colKeys n): Σ freeLen + [n ≡ 1 mod 4] = Σ colLen.
 
+  - `cntF_pos` (F ≥ 1); `designL_counts`: C1–C5 of exp/binary-design PROOF.md §2 over ℤ in the
+    exact shape of the hypotheses of `DesignL.ineqs` (B's `Ineq.lean`), with c = 2n/32 (C1's lower
+    bound with −2, stronger than B's −3); `designL_ineqs`: I1–I6 with no count hypotheses
+    (N = 2n, m = cntM, F = cntF, H = cntH, c = 2n/32, a = m − c). This discharges the count
+    hypotheses that `Ineq.lean` left as PAPER.
+
 Not done (next steps, if wanted): Σ_{k ∈ colKeys} colLen n k + colLen n 1 = n + δ (follows from
 X's O1 and the base count, owned by X/P); closed form of `cntQ`; `ruleE1` multiset (E1 is no
 longer the target).

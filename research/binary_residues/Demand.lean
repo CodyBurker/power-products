@@ -573,6 +573,54 @@ theorem sum_freeLen {n j : ℕ} (hj : n % 4 = 1 → j ∈ colKeys n) :
   · simpa [h1, hj h1] using this
   · simpa [h1] using this
 
+/-- **`F ≥ 1`** (C2 of `PROOF.md`): there is a column of free length 5 -/
+theorem cntF_pos {n j : ℕ} (hn : 4096 ≤ n) (hj : n % 4 = 1 → 7 ≤ colLen n j) : 1 ≤ cntF n j := by
+  obtain ⟨-, c5, -⟩ := census_vals hn
+  have h : (colKeys n).countP (fun k => decide (colLen n k = 5)) ≤
+      (colKeys n).countP (fun k => decide (freeLen n j k % 4 = 1)) := by
+    apply List.countP_mono_left
+    intro k _ hk
+    simp only [decide_eq_true_eq] at hk ⊢
+    rcases freeLen_cases n j k with h | ⟨h1, rfl, _⟩
+    · omega
+    · have := hj h1; omega
+  unfold cntF; rw [← List.countP_eq_length_filter]; omega
+
+/-- **The count bounds C1–C5 of Design L** (`exp/binary-design`, `PROOF.md` §2), over `ℤ` in the
+exact shape of the hypotheses of `DesignL.ineqs` (`Ineq.lean`), with `N = 2n`, `m = cntM`,
+`F = cntF`, `H = cntH`, `T = cntT`, `c = N / 32`, `a = m − c`. (C1's lower bound holds with
+`− 2` in place of `− 3`.) -/
+theorem designL_counts {n j : ℕ} (hn : 4096 ≤ n) (hj : n % 4 = 1 → 7 ≤ colLen n j) :
+    (cntM n j : ℤ) = cntT n j + cntF n j ∧
+    32 * ((2 * n / 32 : ℕ) : ℤ) ≤ 2 * n ∧ (2 * n : ℤ) < 32 * (((2 * n / 32 : ℕ) : ℤ) + 1) ∧
+    5 * (2 * n : ℤ) ≤ 64 * ((cntM n j : ℤ) + 2) ∧
+    128 * ((cntM n j : ℤ) - 4) ≤ 11 * (2 * n) ∧
+    1 ≤ (cntF n j : ℤ) ∧ 512 * ((cntF n j : ℤ) - 3) ≤ 9 * (2 * n) ∧
+    1024 * ((cntH n j : ℤ) - 3) ≤ 9 * (2 * n) ∧
+    (2 * n : ℤ) ≤ 16 * ((cntT n j : ℤ) + 2) := by
+  have h1 := cntM_eq n j
+  have h2 := cntM_bounds hn hj
+  have h3 := cntF_le hn hj
+  have h4 := cntH_le hn hj
+  have h5 := cntT_ge hn hj
+  have h6 := cntF_pos hn hj
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+
+/-- **I1–I6 of Design L** (`PROOF.md` §2), now without count hypotheses: with `c = ⌊N/32⌋`,
+`a = m − c` (integers), `F ≤ a`, `16a ≤ N − 32`, `8a + 16c ≤ N − 20`, `8a + 8c + 16H ≤ N − 60`,
+`2c + 4F + 2 ≤ 4a`, `8a + 32H ≤ N − 124`. -/
+theorem designL_ineqs {n j : ℕ} (hn : 4096 ≤ n) (hj : n % 4 = 1 → 7 ≤ colLen n j)
+    (N m F H c a : ℤ) (hN : N = 2 * n) (hm : m = cntM n j) (hF : F = cntF n j)
+    (hH : H = cntH n j) (hc : c = ((2 * n / 32 : ℕ) : ℤ)) (ha : a = m - c) :
+    F ≤ a ∧ 16 * a ≤ N - 32 ∧ 8 * a + 16 * c ≤ N - 20 ∧ 8 * a + 8 * c + 16 * H ≤ N - 60
+      ∧ 2 * c + 4 * F + 2 ≤ 4 * a ∧ 8 * a + 32 * H ≤ N - 124 := by
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := designL_counts hn hj
+  subst hN hm hF hH hc ha
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+
+#print axioms cntF_pos
+#print axioms designL_counts
+#print axioms designL_ineqs
 #print axioms demandL_cells
 #print axioms sum_freeLen
 #print axioms cntT_ge
