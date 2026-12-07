@@ -47,30 +47,30 @@ def loose (A B d : ℕ) : SignedGroup := [(A + d, true), (A, false), (B + d, fal
 section shapes
 variable (s v b x y w d A B : ℕ)
 
-theorem tri_zero : ZeroSum (tri s v) := by simp [ZeroSum, lhsSum, rhsSum, tri]; omega
-theorem five_zero : ZeroSum (five x s v) := by simp [ZeroSum, lhsSum, rhsSum, five]; omega
+theorem tri_zero : ZeroSum (tri s v) := by simp [ZeroSum, lhsSum, rhsSum, tri] <;> omega
+theorem five_zero : ZeroSum (five x s v) := by simp [ZeroSum, lhsSum, rhsSum, five] <;> omega
 theorem ctr_zero (h : s + b = v) : ZeroSum (ctr s v b) := by
-  simp [ZeroSum, lhsSum, rhsSum, ctr]; omega
+  simp [ZeroSum, lhsSum, rhsSum, ctr] <;> omega
 theorem ctrSw_zero (h : s + b = v) : ZeroSum (ctrSw s v b) := by
-  simp [ZeroSum, lhsSum, rhsSum, ctrSw]; omega
-theorem six_zero : ZeroSum (six y) := by simp [ZeroSum, lhsSum, rhsSum, six]; omega
-theorem quad_zero : ZeroSum (quad x d) := by simp [ZeroSum, lhsSum, rhsSum, quad]; omega
-theorem loose_zero : ZeroSum (loose A B d) := by simp [ZeroSum, lhsSum, rhsSum, loose]; omega
+  simp [ZeroSum, lhsSum, rhsSum, ctrSw] <;> omega
+theorem six_zero : ZeroSum (six y) := by simp [ZeroSum, lhsSum, rhsSum, six] <;> omega
+theorem quad_zero : ZeroSum (quad x d) := by simp [ZeroSum, lhsSum, rhsSum, quad] <;> omega
+theorem loose_zero : ZeroSum (loose A B d) := by simp [ZeroSum, lhsSum, rhsSum, loose] <;> omega
 
 theorem tri_defect : gDefect (tri s v) = (v : ℤ) - s := by
-  simp [gDefect, defectAt, tri]; push_cast; ring
+  simp [gDefect, defectAt, tri] <;> push_cast <;> ring
 theorem five_defect : gDefect (five x s v) = (v : ℤ) - s - x - 6 := by
-  simp [gDefect, defectAt, five]; push_cast; ring
+  simp [gDefect, defectAt, five] <;> push_cast <;> ring
 theorem ctr_defect : gDefect (ctr s v b) = 2 * (b : ℤ) - v := by
-  simp [gDefect, defectAt, ctr]; push_cast; ring
+  simp [gDefect, defectAt, ctr] <;> push_cast <;> ring
 theorem ctrSw_defect : gDefect (ctrSw s v b) = (b : ℤ) + 2 * s := by
-  simp [gDefect, defectAt, ctrSw]; push_cast; ring
+  simp [gDefect, defectAt, ctrSw] <;> push_cast <;> ring
 theorem six_defect : gDefect (six y) = -((y : ℤ) + 11) := by
-  simp [gDefect, defectAt, six]; push_cast; ring
+  simp [gDefect, defectAt, six] <;> push_cast <;> ring
 theorem quad_defect : gDefect (quad x d) = 4 * (d : ℤ) := by
-  simp [gDefect, defectAt, quad]; push_cast; ring
+  simp [gDefect, defectAt, quad] <;> push_cast <;> ring
 theorem loose_defect : gDefect (loose A B d) = (A : ℤ) - B + 2 * d := by
-  simp [gDefect, defectAt, loose]; push_cast; ring
+  simp [gDefect, defectAt, loose] <;> push_cast <;> ring
 
 end shapes
 
@@ -234,7 +234,8 @@ theorem pairUp_fst (d : ℕ) : ∀ l : List ℕ, ∀ g ∈ (pairUp d l).1, ∃ A
 theorem allq_zero (n : ℕ) : ∀ g ∈ allq n, ZeroSum g := by
   intro g hg
   simp only [allq, coins, looses, quads, List.mem_append, List.mem_map, List.mem_range,
-    List.mem_singleton, List.mem_flatMap, runQuads] at hg
+    List.mem_cons, List.mem_singleton, List.mem_flatMap, runQuads, List.not_mem_nil, or_false]
+    at hg
   rcases hg with ((rfl | rfl | rfl) | hg | hg) | ⟨r, -, t, -, rfl⟩
   · exact loose_zero _ _ _
   · exact loose_zero _ _ _
@@ -277,8 +278,7 @@ theorem ctrs_defect (n : ℕ) (hn : 4096 ≤ n) : ∀ g ∈ ctrs n, gDefect g = 
   obtain ⟨j, hj, rfl⟩ := hg
   rw [ctr_defect]
   have := cS_add n j hn hj
-  have h2 : cV n j + 4 * cD n = 2 * cB n j + 4 := by unfold cV cB cD tau at *; omega
-  have h3 : 1 ≤ cD n := by unfold cD; omega
+  have h2 : cV n j + 4 * cD n = 2 * cB n j := by unfold cV cB cD tau at *; omega
   zify at h2 ⊢; omega
 
 /-- the switched C-triple (`j = 0`): `b' + 2s' = 3τ - 8c + 6`, odd -/
@@ -290,18 +290,22 @@ theorem ctrSw0_defect (n : ℕ) (hn : 4096 ≤ n) :
   zify at h1 h2; omega
 
 theorem coins_defect (n : ℕ) : (coins n).map (fun g => gDefect g) = [-1, -2, 4] := by
-  simp only [coins, List.map_cons, List.map_nil, loose_defect]
-  push_cast; ring_nf
+  have h : 1 ≤ x1 n := by unfold x1 x0 sig; omega
+  obtain ⟨y, hy⟩ : ∃ y, x1 n = y + 1 := ⟨x1 n - 1, by omega⟩
+  simp only [coins, List.map_cons, List.map_nil, loose_defect, hy, Nat.add_sub_cancel]
+  push_cast
+  simp only [List.cons.injEq, and_true]
+  refine ⟨by ring, by ring, by ring⟩
+
+theorem runs_step (n : ℕ) : ∀ r ∈ runs n, r.2.2 = 2 ∨ r.2.2 = 4 := by
+  unfold runs; split_ifs <;> simp
 
 theorem quads_defect (n : ℕ) : ∀ g ∈ quads n, (gDefect g).natAbs = 8 ∨ (gDefect g).natAbs = 16 := by
   intro g hg
   simp only [quads, List.mem_flatMap, runQuads, List.mem_map, List.mem_range] at hg
   obtain ⟨r, hr, t, -, rfl⟩ := hg
   rw [quad_defect]
-  have : r.2.2 = 2 ∨ r.2.2 = 4 := by
-    simp only [runs, List.mem_append, List.mem_cons, List.mem_singleton] at hr
-    split_ifs at hr <;> simp at hr <;> rcases hr with h | h | h | h | h | h | h <;> simp_all
-  rcases this with h | h <;> rw [h] <;> simp
+  rcases runs_step n r hr with h | h <;> rw [h] <;> simp
 
 theorem fives_defect (n : ℕ) : ∀ i < FD n,
     gDefect (five (xi n + 4 * i) (sig n + 2 * i) (2 * sig n + 4 * (aD n - 1 - i))) =
@@ -314,5 +318,36 @@ theorem triples_defect (n : ℕ) : ∀ i, gDefect (tri (sig n + 2 * i) (2 * sig 
 
 theorem sixes_defect (n : ℕ) : ∀ j, gDefect (six (x0 n - 1 + 8 * j)) =
     -(((x0 n - 1 + 8 * j : ℕ) : ℤ) + 11) := fun _ => six_defect _
+
+/-! ## 6. TESTED: numerical check of the remaining fields on sample `n` (`#eval`) -/
+
+def srt (l : List ℕ) : List ℕ := l.mergeSort (fun a b => decide (a ≤ b))
+
+def dExps (n : ℕ) (P : DPartition) : List ℕ :=
+  (P.groups.flatMap id).map Prod.fst ++ P.junk ++ (if n % 4 = 1 then [P.e, 2 * P.e] else [])
+
+def report (n : ℕ) : String :=
+  let P := designL n
+  let zero := P.groups.all (fun g => lhsSum g == rhsSum g)
+  let cover := srt (dExps n P) == srt (expList n P.j)
+  let lenk := (colKeys n).all (fun k =>
+    (if n % 4 = 1 ∧ k = P.j then 1 else 0) + (P.demand k).sum == colLen n k)
+  let len1 := start1 n + P.junk.length == colLen n 1
+  let sm := srt (P.groups.map List.length) == srt ((colKeys n).flatMap P.demand)
+  let par := (dSizes n P).sum % 2 == 0
+  s!"n={n} zero={zero} cover={cover} lenk={lenk} len1={len1} sizes={sm} parity={par} m={mD n} F={FD n} H={HD n} c={cD n} a={aD n} junkRaw={(junkRaw n).length} junk1={P.junk.length} q={(allq n).length} qNeed={qNeed n} sw={needSw n} p={pD n}"
+
+#eval report 4096
+#eval report 4097
+#eval report 4098
+#eval report 4099
+#eval report 5001
+#eval report 6002
+#eval report 10001
+
+#print axioms designL_zero
+#print axioms ctrs_defect
+#print axioms coins_defect
+#print axioms quads_defect
 
 end PowerProducts.DesignL

@@ -53,12 +53,70 @@ Defect conventions: `gDefect g = Σ_right pos·e − Σ_left pos·e` from positi
 group it is independent of the start position (`defectAt_zeroSum`). Junk cell at position i with
 exponent e has size i·e. The square gadget has defect 0 and does not appear in the size lists.
 
+## Design L v4 in Lean (`DesignL.lean`, checked via `DesignLCheck.lean`)
+`DesignLCheck.lean = Obligations.lean ++ DesignL.lean` (built by `assemble.sh`). Namespace
+`PowerProducts.DesignL`. Design L v4 is taken from the coordinator's message of 2026-12-07, together with DESIGN.md §2
+and `verify.py` (46f7a39). The v4 `verify.py` was not yet pushed.
+- Definitions (LEAN, computable). Parameters: `sig` σ, `tau` τ, `pD` p (√(87N/128), odd), `gad` ε,
+  `leff`, `mD`, `FD`, `HD`, `cD`, `aD`, `x0`, `x1 = x0 + 8H`, `xi`, `hole`, `eD`.
+  Pieces: `triples`, `fives`, `ctrs` and `ctrsSw` (C-run, with the switch applied to j = 0), `sixes`, and
+  `coins` (three `loose` dominoes giving sizes 1, 2, 4). Free runs: `runs`, `runQuads`, `runSpare`,
+  `runJunk`, `pairUp`, `looses`, `quads`, `allq`, `junkRaw`, `demandOf`, `qNeed`, `atoms`, `junk1`.
+  Partition: `designL n : DPartition`, a local copy of `Partition`, with `needSw` deciding the switch.
+- Generic shapes with zero-sum and exact-defect lemmas (LEAN):
+  - `tri` v − s
+  - `five` v − s − x − 6
+  - `ctr` 2b − v
+  - `ctrSw` b + 2s
+  - `six` −(y + 11)
+  - `quad` 4d
+  - `loose` A − B + 2d
+- Instantiated (LEAN):
+  - `designL_zero` (n ≥ 4096): every group is zero-sum. **This is the `zero` field.**
+  - `ctrs_defect`: every C-triple has defect 4c.
+  - `ctrSw0_defect`: the switched triple has b′ + 2s′ = 3τ − 8c + 6.
+  - `coins_defect`: [−1, −2, 4].
+  - `quads_defect`: sizes 8 or 16.
+  - `fives_defect`, `triples_defect`, `sixes_defect`: the affine formulas.
+- **Correction to the design text (TESTED).** For n ≡ 1 (mod 4), p² ≤ 87N/128 lies in M′ = B[ξ+4F, x0−3], not in M″, so M′ is the
+  run split at p². For example, n = 4097 gives p² = 5329 ∈ [5155, 5801]. Runs as defined:
+  - R1 = [σ+2a+2ε, τ−4c]
+  - R2 = [τ−2c+2, τ]
+  - U = [3σ+4a, N−1]
+  - W′ = V[x1+8, 2τ−4c] (step 4)
+  - M″ = [x1+19, 3σ+2a−4]
+  - M′ = [ξ+4F, x0−3], split at p² when n ≡ 1 (mod 4)
+- **Column 1 (interface gap).** The frozen interface allows only singletons in column 1. Design L puts the junk (≤ 12) plus the
+  leftover 4-groups (1 to 3 of them) there. `junk1` therefore lists those quads' cells as singletons, with sizes pos·x up to about 13N. The
+  absorber's maxBound, parity and completeness have to be re-checked for that multiset. Alternatively, interface v5 could allow
+  zero-sum groups in column 1.
+- **TESTED.** A Python mirror of the Lean definitions (`designl_mirror.py <n…>`) gives cover = zero = column-1 length = true for
+  n = 4096..4099, 5001, 6002, 7003, 10001, 20001, 40001, 65537. The Lean `#eval report n` at the end of
+  DesignL.lean gives zero = cover = len (k ≥ 3 and column 1) = sizesMatch = parity = true for n = 4096, 4097,
+  4098, 4099, 5001, 6002, 10001 (01:26 UTC). Theorems are axiom-clean ([propext, Quot.sound]). The leftover quads in column 1 are
+  block quads (|allq| − qNeed = 1..3), never coins.
+
+### Remaining fields for `designL` (precise statements; OPEN)
+For n ≥ 4096, with P = designL n, m = 1 (Design L v4 levels: one four, then (K8, 8), (K16, 16),
+(c or c − 1, 4c)), proved over P transported to `Partition`:
+- `len`:
+  - ∀ k ∈ colKeys n: `colStart + (demandOf (leff n k)).sum = colLen n k`. This is pure arithmetic: demandOf L sums to L for every L ≥ 3, and leff ≥ 3 holds because colLen ≥ 3 for 4k ≤ N.
+  - `start1 n + (junk1 n).length = colLen n 1`, which is junk count + 4·(|allq| − qNeed) = L1. This is counting.
+- `sizesMatch`: the multiset of group lengths equals the flatMap of demands. #atoms by residue: F fives, H sixes, c + (a − F) = T triples. qNeed ≤ |allq|. This is counting, and it needs the equalities F = #fives, H = #sixes and T = c + a − F.
+- `ghost` (n ≡ 1): pD n ∈ colKeys n, N < 4p², p² ≤ N. L2's `ghost_field_of` gives this from the √(87N/128) bounds.
+- `cover`: `partExps ~ expList n p`. This is an exact cover by the explicit intervals. The plan is O2 (`Cover.O2_exactCover_proof`) with one predicate per piece family.
+- `bank1`: coin 1 is present. `bank2`: coin 2 is present (v4). `bank4`: m = 1 ≤ count 4, from the coin of size 4.
+- `bankLv` and `chain`: ≥ K8 eights and ≥ K16 sixteens from `quads_defect`, with ≥ c − 1 copies of 4c from `ctrs_defect`. `LevelChain 8 [(K8,8),(K16,16),(c−1,4c)]` needs 8 ≤ 8, 16 ≤ 8 + 8·K8, and 4c ≤ 8 + 8K8 + 16K16.
+- `maxBound`: every size ≤ 8 + 8K8 + 16K16 + 4c(c−1). The largest sizes are the junk singletons, at most 13·N.
+- `parity`: by construction of `needSw`. The switch changes the parity because b′ is odd.
+
 ## Check commands
 ```
 export PATH=$HOME/.elan/bin:$PATH; cd /home/user/power-products
 lake env lean <ABS>/research/binary_final/Obligations.lean
 bash <ABS>/research/binary_final/assemble.sh
 lake env lean <ABS>/research/binary_final/Compose.lean   # #print axioms at the end
+lake env lean <ABS>/research/binary_final/DesignLCheck.lean
 ```
 
 ## Next
