@@ -135,9 +135,11 @@ sections). Compiles with 0 errors; axioms [propext, Classical.choice, Quot.sound
 - `DesignL.binary_of_designLOpen : (∀ n, 4096 ≤ n → DesignLOpen n) → BinaryTheorem`.
   O1 is discharged by `Cover.O1_baseEnum_proof`; zero, len (k ≥ 3), ghost, bank1/2/4, lvDistinct,
   bankLv and parity are discharged by the DesignL theorems, in `designL_partitionOK`.
-- `DesignLOpen n` = exactly the FOUR fields still OPEN, as PartitionOK fields of `designL n` with
+- `DesignLOpen n` = exactly the THREE fields still OPEN, as PartitionOK fields of `designL n` with
   m = 1 and `levelsL n = [(count 8, 8), (count 16, 16), (c − 1, 4c)]`:
-  `len1`, `sizesMatch`, `cover`, `chain` (needs (K′)).
+  `sizesMatch`, `cover`, `chain` (needs (K′)).
+- len1 is LEAN (`designL_len1`): cover gives |partExps| = |expList| = n (`Cover.length_expList`),
+  sizesMatch + len (k ≥ 3) give the column cells, `Cover.column_demand_count` closes by omega.
 - maxBound is LEAN (`designL_maxBound`, FinalPart.lean): from cover (every entry ≤ 2n), len1 (junk
   positions < colLen n 1), sizesMatch (group length ≤ 6), `colLen_one_le` (512·L₁ ≤ 2n) and
   c = 2n/32: groups ≤ 15·2n, junk ≤ L₁·2n, both ≤ (c−1)·4c.

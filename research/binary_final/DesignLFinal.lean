@@ -3375,7 +3375,7 @@ end Axioms
 
 `binary_of_designLOpen` proves `BinaryTheorem` (every `n ≥ 4096` has a solution) from the
 `PartitionOK` fields of `designL n` that are not yet proven, collected in `DesignLOpen`.
-Everything else (O1, zero, len for columns `k ≥ 3`, ghost, bank1/2/4, lvDistinct, bankLv, maxBound,
+Everything else (O1, zero, len for columns `k ≥ 3`, ghost, bank1/2/4, lvDistinct, bankLv, len1, maxBound,
 parity) is discharged here by theorems above. -/
 
 namespace PowerProducts.DesignL
@@ -3513,6 +3513,56 @@ end PowerProducts.DesignL
 
 #print axioms PowerProducts.DesignL.designL_maxBound
 
+/-! ## Part 9b: `len1` from `cover` and `sizesMatch` (LEAN): a counting argument -/
+
+namespace PowerProducts.DesignL
+
+open PowerProducts PowerProducts.BinaryObligations
+
+/-- **len (column 1)** for Design L: the exponent count `n` (from `cover`, O1 and the base
+count) minus the cells of the columns `k ≥ 3` (from `sizesMatch` and `len` for `k ≥ 3`). -/
+theorem designL_len1 (n : ℕ) (hn : 4096 ≤ n)
+    (hsz : ((designL n).groups.map List.length).Perm ((colKeys n).flatMap (designL n).demand))
+    (hcov : (partExps n (toPart (designL n))).Perm (expList n (designL n).j)) :
+    start1 n + (designL n).junk.length = colLen n 1 := by
+  have hghost := designL_ghost n hn
+  have hj : n % 4 = 1 → ((designL n).j * (designL n).j) % 2 = 1 ∧
+      n < 2 * ((designL n).j * (designL n).j) ∧ (designL n).j * (designL n).j ≤ 2 * n := by
+    intro _
+    have hjeq : (designL n).j = pD n := rfl
+    rw [hjeq]
+    obtain ⟨hmem, h2, h3⟩ := hghost
+    have hodd := (mem_colKeys hmem).1
+    refine ⟨?_, by omega, h3⟩
+    rw [Nat.mul_mod, hodd]
+  have hlenE := Cover.length_expList (show 2 ≤ n by omega) hj
+  have hP := hcov.length_eq
+  have hg : (((toPart (designL n)).groups.flatMap id).map Prod.fst).length =
+      ((colKeys n).map (fun k => ((designL n).demand k).sum)).sum := by
+    rw [List.length_map, List.length_flatMap, ← Cover.sum_flatMap_eq, ← hsz.sum_eq]
+    rfl
+  have hlen : (partExps n (toPart (designL n))).length =
+      (((toPart (designL n)).groups.flatMap id).map Prod.fst).length +
+      (designL n).junk.length + (if n % 4 = 1 then 2 else 0) := by
+    unfold partExps
+    rw [List.length_append, List.length_append]
+    congr 1
+    split_ifs <;> rfl
+  have hcols : ∀ k ∈ colKeys n, (if n % 4 = 1 ∧ k = (designL n).j then 1 else 0) +
+      ((designL n).demand k).sum = colLen n k := by
+    intro k hk
+    have := designL_len_cols n hn k hk
+    convert this using 2 <;> rfl
+  have h1 : start1 n ≤ colLen n 1 := by unfold start1 colLen; split_ifs <;> omega
+  have hcount := Cover.column_demand_count (j := (designL n).j) (show 2 ≤ n by omega)
+    (fun k => ((designL n).demand k).sum) (colLen n 1 - start1 n) hcols (by omega)
+    (fun _ => hghost.1)
+  omega
+
+end PowerProducts.DesignL
+
+#print axioms PowerProducts.DesignL.designL_len1
+
 namespace PowerProducts.DesignL
 
 open PowerProducts PowerProducts.BinaryObligations
@@ -3520,8 +3570,6 @@ open PowerProducts PowerProducts.BinaryObligations
 /-- **The obligations still open for Design L** (OPEN; paper proofs in B's PROOF.md on
 `exp/binary-design`; TESTED at 3226 values of `n`, see `exp/binary-referee`). -/
 structure DesignLOpen (n : ℕ) : Prop where
-  /-- column 1 is filled exactly by the junk (PROOF.md Lemma 3 / §6) -/
-  len1 : start1 n + (designL n).junk.length = colLen n 1
   /-- group lengths = column demands (PROOF.md §4; needs `qNeed n ≤ (allq n).length`) -/
   sizesMatch : ((designL n).groups.map List.length).Perm ((colKeys n).flatMap (designL n).demand)
   /-- exact cover (PROOF.md Lemma 2; `Cover.cover_of_surj_partition` reduces it to surjectivity) -/
@@ -3533,7 +3581,7 @@ theorem designL_partitionOK (n : ℕ) (hn : 4096 ≤ n) (h : DesignLOpen n) :
     PartitionOK n (toPart (designL n)) 1 (levelsL n) where
   len := ⟨fun k hk => by
       have := designL_len_cols n hn k hk
-      convert this using 2 <;> rfl, h.len1⟩
+      convert this using 2 <;> rfl, designL_len1 n hn h.sizesMatch h.cover⟩
   sizesMatch := h.sizesMatch
   ghost := fun _ => designL_ghost n hn
   zero := designL_zero n hn
@@ -3544,12 +3592,12 @@ theorem designL_partitionOK (n : ℕ) (hn : 4096 ≤ n) (h : DesignLOpen n) :
   lvDistinct := designL_lvDistinct n _ _ _ hn
   bankLv := designL_bankLv n hn
   chain := h.chain
-  maxBound := designL_maxBound n hn h.len1 h.sizesMatch h.cover
+  maxBound := designL_maxBound n hn (designL_len1 n hn h.sizesMatch h.cover) h.sizesMatch h.cover
   parity := designL_parity n hn
 
-/-- **Design L, end to end**: if the four open fields hold for every `n ≥ 4096`, then every
-`n ≥ 4096` has a solution. O1 is discharged by `Cover.O1_baseEnum_proof`; maxBound follows from len1, sizesMatch
-and cover (`designL_maxBound`). -/
+/-- **Design L, end to end**: if the three open fields hold for every `n ≥ 4096`, then every
+`n ≥ 4096` has a solution. O1 is discharged by `Cover.O1_baseEnum_proof`; len1 and maxBound follow from
+sizesMatch and cover (`designL_len1`, `designL_maxBound`). -/
 theorem binary_of_designLOpen (h : ∀ n, 4096 ≤ n → DesignLOpen n) : BinaryTheorem :=
   binary_of_partition Cover.O1_baseEnum_proof fun n hn =>
     ⟨toPart (designL n), 1, levelsL n, designL_partitionOK n hn (h n hn)⟩
