@@ -706,6 +706,66 @@ theorem designL_bank (n : ℕ) (hn : 4096 ≤ n) :
 
 #print axioms designL_bank
 
+/-! ## 5f. `bankLv` (LEAN): levels `[(count 8, 8), (count 16, 16), (c - 1, 4c)]` -/
+
+theorem ctrsX_count (n : ℕ) (hn : 4096 ≤ n) (sw : Bool) :
+    cD n - 1 ≤ ((if sw then ctrsSw n else ctrs n).map (fun g => (gDefect g).natAbs)).count (4 * cD n) := by
+  have hc := cD_ge n hn
+  obtain ⟨k, hk⟩ : ∃ k, cD n = k + 1 := ⟨cD n - 1, by omega⟩
+  set T : List SignedGroup :=
+    (List.range k).map fun j => ctr (cS n (j + 1)) (cV n (j + 1)) (cB n (j + 1)) with hT
+  have hTmem : ∀ g ∈ T, (gDefect g).natAbs = 4 * cD n := by
+    intro g hg
+    have hg' : g ∈ ctrs n := by
+      simp only [hT, List.mem_map, List.mem_range] at hg
+      obtain ⟨j, hj, rfl⟩ := hg
+      simp only [ctrs, List.mem_map, List.mem_range]
+      exact ⟨j + 1, by omega, rfl⟩
+    rw [ctrs_defect n hn g hg']
+    rfl
+  have hsplit : ∃ X, (if sw then ctrsSw n else ctrs n) = X :: T := by
+    cases sw
+    · refine ⟨ctr (cS n 0) (cV n 0) (cB n 0), ?_⟩
+      simp only [Bool.false_eq_true, ite_false, ctrs, hk, List.range_succ_eq_map, List.map_cons,
+        List.map_map, hT]
+      rfl
+    · refine ⟨ctrSw (cS n 0) (cV n 0) (cB n 0), ?_⟩
+      simp only [ite_true, ctrsSw, hk, List.range_succ_eq_map, List.map_cons, List.map_map, hT]
+      simp
+  obtain ⟨X, hX⟩ := hsplit
+  rw [hX, List.map_cons]
+  have hcnt : (T.map (fun g => (gDefect g).natAbs)).count (4 * cD n) = k := by
+    rw [List.count_eq_length.mpr]
+    · simp [hT]
+    · intro b hb
+      simp only [List.mem_map] at hb
+      obtain ⟨g, hg, rfl⟩ := hb
+      exact (hTmem g hg).symm
+  have := (List.sublist_cons_self (gDefect X).natAbs
+    (T.map (fun g => (gDefect g).natAbs))).count_le (4 * cD n)
+  omega
+
+theorem ctrsX_sub (n : ℕ) (sw : Bool) :
+    ((if sw then ctrsSw n else ctrs n).map (fun g => (gDefect g).natAbs)).Sublist
+      (dSizes n (designL0 n sw)) := by
+  unfold dSizes designL0 atoms
+  simp only [List.map_append, List.append_assoc]
+  exact (List.sublist_append_left _ _).trans
+    ((List.sublist_append_right _ _).trans (List.sublist_append_right _ _))
+
+/-- **bankLv** for Design L with levels `[(count 8, 8), (count 16, 16), (c - 1, 4c)]` -/
+theorem designL_bankLv (n : ℕ) (hn : 4096 ≤ n) :
+    ∀ q ∈ [((dSizes n (designL n)).count 8, 8), ((dSizes n (designL n)).count 16, 16),
+      (cD n - 1, 4 * cD n)], q.1 ≤ (dSizes n (designL n)).count q.2 := by
+  intro q hq
+  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hq
+  rcases hq with rfl | rfl | rfl
+  · exact le_refl _
+  · exact le_refl _
+  · exact (ctrsX_count n hn (needSw n)).trans ((ctrsX_sub n (needSw n)).count_le _)
+
+#print axioms designL_bankLv
+
 /-! ## 6. TESTED: numerical check of the remaining fields on sample `n` (`#eval`) -/
 
 def srt (l : List ℕ) : List ℕ := l.mergeSort (fun a b => decide (a ≤ b))
