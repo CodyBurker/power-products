@@ -135,9 +135,12 @@ sections). Compiles with 0 errors; axioms [propext, Classical.choice, Quot.sound
 - `DesignL.binary_of_designLOpen : (∀ n, 4096 ≤ n → DesignLOpen n) → BinaryTheorem`.
   O1 is discharged by `Cover.O1_baseEnum_proof`; zero, len (k ≥ 3), ghost, bank1/2/4, lvDistinct,
   bankLv and parity are discharged by the DesignL theorems, in `designL_partitionOK`.
-- `DesignLOpen n` = exactly the five fields still OPEN, as PartitionOK fields of `designL n` with
+- `DesignLOpen n` = exactly the FOUR fields still OPEN, as PartitionOK fields of `designL n` with
   m = 1 and `levelsL n = [(count 8, 8), (count 16, 16), (c − 1, 4c)]`:
-  `len1`, `sizesMatch`, `cover`, `chain` (needs (K′)), `maxBound` (needs (T)).
+  `len1`, `sizesMatch`, `cover`, `chain` (needs (K′)).
+- maxBound is LEAN (`designL_maxBound`, FinalPart.lean): from cover (every entry ≤ 2n), len1 (junk
+  positions < colLen n 1), sizesMatch (group length ≤ 6), `colLen_one_le` (512·L₁ ≤ 2n) and
+  c = 2n/32: groups ≤ 15·2n, junk ≤ L₁·2n, both ≤ (c−1)·4c.
   Proving `∀ n ≥ 4096, DesignLOpen n` gives `BinaryTheorem`, hence with the certificates ≤ 5397
   the unchanged `PowerProductConjecture` (F2: separate Lake library + check script, not done).
 - Useful existing LEAN pieces for the five (all on copies of these definitions; re-diff first):
