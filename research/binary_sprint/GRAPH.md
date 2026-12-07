@@ -142,3 +142,19 @@ sections on exp/binary-residues, exp/binary-design, exp/binary-referee.
   copies of A's defs; TierK_WIP.lean never compiled (OOM).
 - exp/binary-referee 4d084d2: real PartitionOK holds for `designL n` evaluated inside Lean at 7 n
   (`okB_sound` kernel-checked; evaluation, not proof). Nothing falsified; findings 1–20.
+
+### Solo addendum (02:40 UTC, exp/binary-final 9746d5d)
+End to end, LEAN with standard axioms only (DesignLFinal.lean, assembled by `assemble.sh`,
+0 errors, no sorry/native_decide/axiom):
+`binary_of_designLOpen : (∀ n ≥ 4096, DesignLOpen n) → BinaryTheorem`.
+- O1 discharged (`Cover.O1_baseEnum_proof`, from exp/binary-cover 3dfbf2f, CoverPart.lean).
+- 11 of 13 PartitionOK fields LEAN unconditionally or from the open ones: zero, ghost, lvDistinct,
+  parity, bank1/2/4 (`designL_bank`), bankLv (`designL_bankLv`), len for k ≥ 3, len1
+  (`designL_len1`, from sizesMatch + cover), maxBound (`designL_maxBound`), sizesMatch
+  (`designL_sizesMatch`, from quadSupply), chain (`designL_chain_of_slack`, from slack).
+- STILL OPEN (`DesignLOpen n`), three statements, two of them pure counting:
+  `quadSupply : qNeed n ≤ |allq n|`, `slack : 4·(|allq n| − qNeed n) ≤ colLen n 1`, and `cover`.
+  TESTED: |allq| − qNeed ∈ {1, 2, 3} and colLen n 1 = 14 on samples.
+  Routes: research/binary_final/HANDOFF.md on exp/binary-final.
+- Then F1 (`BinaryTheorem` unconditional) and F2 (alternative final theorem with certificates
+  ≤ 5397). The master proof `power_products_proven` is untouched.
