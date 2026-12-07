@@ -245,7 +245,7 @@ def build(n):
         counts=(5 * N <= 64 * (m + 3) and 128 * (m - 4) <= 11 * N and 512 * (F - 3) <= 9 * N
                 and 1024 * (H - 3) <= 9 * N and 16 * (T + 2) >= N),
         I1=(a >= F), I2=(a <= N // 16 - 2), I3=(2 * a + 4 * c <= N // 4 - 5),
-        I4=(4 * a + 4 * c + 8 * H <= N // 2 - 30), I5=(2 * c + 4 * F <= 4 * a),
+        I4=(4 * a + 4 * c + 8 * H <= N // 2 - 30), I5=(2 * c + 4 * F + 2 <= 4 * a),
         I6=(2 * a + 8 * H <= N // 4 - 31),
         junk=(nat <= 12 and nat <= L1),
         base=(sizes.count(1) >= 1 and sizes.count(2) >= 1 and sizes.count(4) >= 1),

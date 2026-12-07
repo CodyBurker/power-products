@@ -170,8 +170,8 @@ hands them out to the columns in decreasing k, and the tail is the surplus. This
 
 ## 5. The 2-adic balance (D) (PAPER, given the absorber LEAN-elsewhere)
 
-Items: every atom, and every junk cell of column 1 (the exponent e on the cell 2^i is an item of
-size i·e ≤ (L₁−1)·N). Flipping all signs of an item keeps (Z) and negates its contribution to
+Items: every atom, and every junk cell of column 1 (the exponent x on the cell 2^i is an item of
+size i·x ≤ (L₁−1)·N). Flipping all signs of an item keeps (Z) and negates its contribution to
 Σ position · signed exponent. The gadget pair of §6 contributes 0.
 
 **Level chain.**
