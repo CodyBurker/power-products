@@ -152,6 +152,46 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
 - Not tested: anything in Lean itself (I did not compile DesignL.lean); n outside the sample
   (random run in progress, see dated log).
 
+### 11. CLEARED (read line by line, by hand) — B's `PROOF.md` (Design L v4, binary-design 55970b7)
+- Object: every numbered claim of PROOF.md §1–§6 and the four statements of `Ineq.lean`
+  (`ineqs`, `chains`, `tierT`, `psq`; statements read, proofs not).
+- PAPER (re-derived by hand, all agree):
+  - §1 table of (σ, τ) per n mod 4; Lemma 1; K₃, K₅, K₆ and the tail counts; C1–C5 including the
+    effect of the shortened column; I1–I6 with their thresholds (896, 960, 815, 476, 925);
+  - Lemma 2 well-formedness S3, V5, B3, B6, B7, B9/B10 (each implied with room to spare);
+    I also checked the cases the text leaves implicit: e = σ+2a ≤ τ−4c follows from S3 with
+    ε = 1; B7 needs exactly I1;
+  - every atom of the §3 table: sum identity and size for the stated order and signs
+    (C-triple 4c, A-triple v−s, five v−s−ξ−6, six −(y+11), coins 1, −2, 4, block quad 4d,
+    loose quad A−B+2d);
+  - (J) ≤ 12; Lemma 3; (K): used odd elements = 2m+2F+4H+11+2ε, |S|+|B| ≥ 3N/8 − ½,
+    4K₈ ≥ 17N/128 − 57.5, threshold N ≥ 818; (T) with L₁ ≤ N/512; Lemma 4; parity switch;
+  - §6 Count per residue; Lemma 5: (p+2)² ≥ (s+1)² > 87N/128, the step 4p+21 ≤ 6p²/87 is tight
+    at p = 63 (273 ≤ 273.7; false at p = 61), p ≥ 73 from s ≥ 74, M′ ends.
+- `Ineq.lean` statements match the paper and are not vacuous (the real parameters satisfy the
+  hypotheses, see finding 9); `ineqs` indeed needs neither m's lower bound nor F's upper bound
+  (I5 follows from T ≥ N/16 − 2 because a − F = T − c); `psq` is true for p ≥ 60 by my algebra
+  (6p² − 324p − 1797 ≥ 0).
+- Outcome: no error found. Remarks, none of them a gap:
+  (a) the proof's level chain is "≥" counts throughout, as it must be (finding 10's remarks);
+  (b) what is PAPER only and has no Lean counterpart yet: Lemma 1/C1–C5, Lemma 2 coverage,
+  run cutting, Lemma 3, (K) from run lengths, 512·L₁ ≤ N, Lemma 5 around `psq`.
+- Not checked: `verify.py` (deliberately not read); the Lean proofs inside `Ineq.lean`
+  (I did not compile it).
+
+### 12. CLEARED — `Compose.lean` (binary-final 8753637) is what it says
+- Test: (i) regenerated `Compose.lean` from `BinaryFinal.lean` + `Obligations.lean` (imports
+  stripped) + `ComposePart.lean` + `PartitionPart.lean` as in `assemble.sh`: byte-identical to
+  the committed file, so `composition : Composition` and `binary_of_partition` are stated with
+  exactly the interface definitions; (ii) no `sorry`, `admit`, `native_decide`, `axiom`,
+  `implemented_by`, `@[extern` in the file (text scan); (iii) LEAN: I compiled the file
+  (`lake env lean`, exit 0): `'PowerProducts.BinaryObligations.composition' depends on axioms:
+  [propext, Classical.choice, Quot.sound]` and the same for `binary_of_partition`.
+- By hand (v1, still valid for v4): no hidden hypothesis between `LayoutOK` + `O1_baseEnum` and
+  `Solution n`; `binary_of_partition` needs only `O1_baseEnum` and `PartitionOK` for n ≥ 4096.
+- Not checked: `O1_baseEnum` itself is still a hypothesis (exp/binary-cover), and nothing proves
+  `PartitionOK n (designL n)` yet; `DesignLCheck.lean` not compiled by me.
+
 ## Dated log
 
 ### 2026-12-06 20:36 UTC — start

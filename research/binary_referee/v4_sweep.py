@@ -76,6 +76,19 @@ def main(Nlo, Nhi):
         junk = singles + 1 + 2 * (dom2 % 2) + 2 * (dom4 % 2) + (1 if n % 4 == 2 else 0)
         L1 = N.bit_length()
         cells1 = L1 - (1 if n % 4 == 2 else 0)
+        # PROOF.md (K): 4*K8 >= 17N/128 - 57.5, i.e. 17N <= 64*(8*K8 + 116) up to rounding
+        mg['K_claim'] = float(4 * K8 - (Fr(17 * N, 128) - Fr(115, 2)))
+        mg['K_lean_form'] = 64 * (8 * K8 + 116) - 17 * N
+        # PROOF.md C1-C5 with the shortened column
+        mg['C1_lo'] = float(m - (Fr(5 * N, 64) - 3))
+        mg['C1_hi'] = float(Fr(11 * N, 128) + 4 - m)
+        mg['C2_lo'] = F - 1
+        mg['C2_hi'] = float(Fr(9 * N, 512) + 3 - F)
+        mg['C3'] = float(Fr(9 * N, 1024) + 3 - H)
+        mg['C4'] = float((m - F) - (Fr(N, 16) - 2))
+        mg['C5_lo'] = float(a - (Fr(3 * N, 64) - 3))
+        mg['C5_hi'] = float(Fr(7 * N, 128) + 5 - a)
+        mg['L1_le_N512'] = N - 512 * L1
         mg['tier1'] = 7 + 8 * K8 - (4 * c - 1)
         mg['tier2'] = 4 * c * (c - 1) - N * (L1 - 1)
         mg['junk_le_12'] = 12 - junk
