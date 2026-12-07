@@ -132,3 +132,13 @@ OPEN (Lean) for `∀ n ≥ 4096, PartitionOK n (designL n) …`: len (column 1),
 final theorem with certificates ≤ 5397, separate Lake library, check script, clean build).
 Exact statements and routes: research/binary_final/HANDOFF.md (exp/binary-final) and the RESUME
 sections on exp/binary-residues, exp/binary-design, exp/binary-referee.
+
+### Addendum (01:55 UTC, final agent reports)
+- exp/binary-final 77a4b91: also LEAN `designL_ghost`, `designL_lvDistinct`, `designL_parity`
+  (so 5 of 13 PartitionOK fields for designL); bank1/2/4 drafted in DesignLBankWIP.lean (not compiling).
+- exp/binary-residues 62be555: LEAN `designL_junk_le` (≤ 12), `designL_J`, `designL_K`, `designL_K'`
+  (eights chain), `designL_cut`, `designL_cut_junk`, `K8_eq`.
+- exp/binary-design 8f17607: LEAN RunCut.lean (generic run cutting, `runPieces_eq`, `pairUp_perm`) on
+  copies of A's defs; TierK_WIP.lean never compiled (OOM).
+- exp/binary-referee 4d084d2: real PartitionOK holds for `designL n` evaluated inside Lean at 7 n
+  (`okB_sound` kernel-checked; evaluation, not proof). Nothing falsified; findings 1–20.
