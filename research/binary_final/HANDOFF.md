@@ -38,7 +38,7 @@ Interface v3 (2026-12-06): the coin bank is a chain of levels (`LevelChain`, `le
 ## Obligation list
 | ID | Statement | Kind | Status |
 |----|-----------|------|--------|
-| O1 `O1_baseEnum` | cells k·2^i (k ∈ colKeys, i < colLen) ++ 2^i (i < colLen n 1) ~ {x ∈ [1,2n] : 4·oddPart x ≤ 2n} | pure arithmetic, construction-independent | OPEN (assigned elsewhere) |
+| O1 `O1_baseEnum` | cells k·2^i (k ∈ colKeys, i < colLen) ++ 2^i (i < colLen n 1) ~ {x ∈ [1,2n] : 4·oddPart x ≤ 2n} | pure arithmetic, construction-independent | **LEAN** on exp/binary-cover 3dfbf2f (`Cover.O1_baseEnum_proof`) |
 | O2 `O2_exactCover` | pieces with predicates ⇒ perm | generic | LEAN on exp/binary-cover 02d8011 (`Cover.O2_exactCover_proof`); not needed by Composition, a tool for `cover` |
 | C `Composition` | O1 → LayoutOK n L m t w → Solution n | spine | **LEAN** (`Compose.lean`) |
 | P `binary_of_partition` | O1 → PartitionOK for n ≥ n0 → BinaryTheorem | spine | **LEAN** (`Compose.lean`) |
@@ -98,7 +98,8 @@ and `verify.py` (46f7a39). The v4 `verify.py` was not yet pushed.
   block quads (|allq| − qNeed = 1..3), never coins.
 
 ### Remaining `PartitionOK` fields for `designL` (precise statements, paper sketch, tactic route)
-Paper source: B's `PROOF.md` v4 on `exp/binary-design` (357e3b4). Lemma numbers below are its numbers.
+Paper source: B's `PROOF.md` v4 on `exp/binary-design` (357e3b4). LEAN here (DesignL.lean, axioms clean): zero, len (k ≥ 3), ghost, lvDistinct, parity.
+OPEN: len (col 1), sizesMatch, cover, bank1/2/4 (WIP), bankLv, chain (K′), maxBound (T), plus the `DPartition`→`Partition` bridge. Lemma numbers below are its numbers.
 B's `Ineq.lean` has `ineqs`, `chains`, `tierT` and `psq`, and B's `Atoms.lean` has ten atom lemmas, which duplicate §1 here.
 Let `P := designL n`, transported to `Partition` as `⟨P.groups, P.demand, P.junk, P.j, P.e⟩` (the
 same field names). Take `m := 1` and `levels := [(K8, 8), (K16, 16), (c - 1, 4 * cD n)]`, where `K8`/`K16` are the
@@ -117,9 +118,7 @@ or a lower bound from the run lengths. Every statement is for `4096 ≤ n`.
 | ghost | `n % 4 = 1 → pD n ∈ colKeys n ∧ 2n < 4·pD n² ∧ pD n² ≤ 2n` | Lemma 5 | `designL_ghost` (here; holds for all n ≥ 4096, via `Nat.sqrt_le`, `Nat.lt_succ_sqrt`, `omega` with p·p as an atom) | **LEAN** |
 | zero | `∀ g ∈ P.groups, ZeroSum g` | §3 | `designL_zero` (here) | **LEAN** |
 | cover | `(partExps n P).Perm (expList n p)` | Lemma 2 + §4 + §6 | `Cover.O2_exactCover_proof` (exp/binary-cover) with one predicate per chain line. Elements of `fives`, `ctrs`, … are `List.mem_map` images of affine maps on `List.range`. Run pieces (`runQuads`, `runSpare`, `runJunk`) partition `[lo, hi]` step d: a lemma `runPieces_perm : (runQuads r).flatMap … ++ spare cells ++ junk ~ List.range' lo (runCount r) d`, proved by `List.range'_append` and induction on q. Then **one lemma per chain (S, V, B)**: `omega` per line endpoint, with inequalities I1–I6 (`Ineq.ineqs`/`chains`) as hypotheses. | OPEN, the bulk |
-| bank1 | `1 ∈ partSizes n P` | coin 1 | `coins_defect` + `List.mem_append`. coin 1 ∈ `allq.take qNeed` needs qNeed ≥ 3 (the coins are the first three of `allq`; `qNeed ≥ 3` from the K3 bound, trivial) | OPEN, easy |
-| bank2 | `2 ∈ partSizes n P ∨ …` (left) | coin 2 | same | OPEN, easy |
-| bank4 | `1 ≤ (partSizes n P).count 4` | coin 4 | `List.count_pos_iff` + same | OPEN, easy |
+| bank1/bank2/bank4 | `1 ∈ dSizes n (designL n) ∧ 2 ∈ dSizes n (designL n) ∧ 1 ≤ (dSizes n (designL n)).count 4` | coins 1, 2, 4 (PROOF.md §5 "Fit to LayoutOK") | the coins are the first 3 of `allq`, so they lie in `allq.take qNeed` once `3 ≤ qNeed` (columns 3 and 5 have leff ≥ 11, hence ≥ 2 fours each). Then `loose_defect`. Draft: `DesignLBankWIP.lean` (does not compile yet) | WIP |
 | lvDistinct | `[8, 16, 4c].Nodup` | c ≥ 256 | `designL_lvDistinct` (here) | **LEAN** |
 | bankLv | `K8 ≤ count 8`, `K16 ≤ count 16`, `c - 1 ≤ count (4c)` | counts | For 4c: the c C-triples (minus the switched one) map to 4c (`ctrs_defect`), so `List.count` ≥ via `List.Sublist.count_le` on the sublist `ctrs`/`ctrsSw.tail`. 8/16 likewise from `quads_defect`, with K8 := #step-2 quads in `allq.take qNeed`. **Choose K8 := count 8 itself (bankLv trivial) and prove the chain lower bound (K′) on it.** | OPEN |
 | chain | `LevelChain 8 [(K8,8),(K16,16),(c−1,4c)]` | (K′) | unfolds to `4 < 8 ≤ 8`, `16 ≤ 8 + 8K8`, `4c ≤ 8 + 8K8 + 16K16`. Needs **(K′): 8K8 + 8 ≥ 4c**, a lower bound on step-2 block quads in the columns: count elements of odd runs (Lemma 1, C1–C3), lose ≤ 3 per run, subtract surplus ≤ L₁/4 | OPEN, medium (the counting lemma) |
@@ -139,7 +138,7 @@ lake env lean <ABS>/research/binary_final/DesignLCheck.lean
 ```
 
 ## Next
-1. O1 (base enumeration).
+1. (O1 done: exp/binary-cover 3dfbf2f `Cover.O1_baseEnum_proof`.)
 2. The remaining `PartitionOK` fields for `designL`, in the table above. In order: ghost, bank*, lvDistinct,
    parity (easy); sizesMatch, maxBound; then cover (bulk) and chain (K′).
 3. Bridge `DPartition` to `Partition` (one-liner) once DesignL is appended to Compose.lean.
