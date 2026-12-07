@@ -7,6 +7,13 @@ junk order (descending exponents); which quads are surplus (loose first, then V 
 blocks); for n = 1 mod 4 the counts m, F, H use the EFFECTIVE length L_p - 1 of column p, the coin
 block and the six-run start at x0 + 4.
 
+VERSION = 4 (default; set with --v3 as first argument for the 46f7a39 table): "Design L v4" as
+described by the coordinator on 2026-12-07 (B's PROOF.md not yet pushed): x0 = 2*sigma+4a+4*eps,
+eps = [n = 1 mod 4]; sixes {y+1, y+2, y+6 | y, y+4, y+5}, y = x0-1+8j; x1 = x0+8H; coin block
+{x1, x1+4 | x1+1, x1+3} (1), {x1+9, x1+17 | x1+11, x1+15} (2), {x1-1, x1+13 | x1+5, x1+7} (4);
+gadget root p = s or s-1 (odd), s = isqrt(87N/128), e = sigma+2a, 2e = x0-4, p^2 inside
+M' = B[tau+2c+4F+2, x0-3]; M'' = B[x1+19, 3*sigma+2a-4]; W = V[x1+8, 2*tau-4c].
+
 usage: design_l.py --sample | design_l.py n [n ...] | design_l.py --ineq Nlo Nhi
 """
 import sys
@@ -14,6 +21,9 @@ import time
 import random
 from collections import Counter
 import lean_defs_v3 as LD
+
+
+VERSION = 4
 
 
 class Fail(Exception):
@@ -30,9 +40,15 @@ def build(n):
     eff = {k: LD.colLen(n, k) for k in keys}
     p = e = 0
     if n % 4 == 1:
-        p = 1
-        while 32 * (p + 2) * (p + 2) <= 27 * N:
-            p += 2
+        if VERSION == 4:
+            from math import isqrt
+            p = isqrt(87 * N // 128)
+            if p % 2 == 0:
+                p -= 1
+        else:
+            p = 1
+            while 32 * (p + 2) * (p + 2) <= 27 * N:
+                p += 2
         if p not in eff:
             raise Fail("p not a column")
         eff[p] -= 1
@@ -43,10 +59,13 @@ def build(n):
     c = N // 32
     a = m - c
     x0 = 2 * sigma + 4 * a
-    xc = x0            # start of the coin block
+    xc = x0            # start of the coin block (v3)
     if n % 4 == 1:
         e = sigma + 2 * a
         xc = x0 + 4
+    if VERSION == 4:
+        x0 = 2 * sigma + 4 * a + (4 if n % 4 == 1 else 0)
+        x1 = x0 + 8 * H
     E = set(LD.expList(n, p))
     used = set()
     pools = dict(T=[], F=[], H=[], Q=[])
@@ -89,20 +108,39 @@ def build(n):
         take(g, 'C-triple')
         ctriples.append(g)
     coins = []
-    for t in range(3):
-        y = xc + 8 * t
-        g = [(y + 3, False), (y + 4, True), (y, True), (y + 1, False)]
+    if VERSION == 4:
+        for j in range(H):
+            y = x0 - 1 + 8 * j
+            g = [(y, False), (y + 1, True), (y + 2, True), (y + 4, False), (y + 5, False), (y + 6, True)]
+            take(g, 'six')
+            pools['H'].append(g)
+        g = [(x1 + 3, False), (x1 + 4, True), (x1, True), (x1 + 1, False)]
         take(g, 'coin1')
         coins.append(g)
-    q = xc + 5
-    g = [(q + 2, False), (q, True), (q + 10, True), (q + 8, False)]
-    take(g, 'coin4')
-    coins.append(g)
-    for j in range(H):
-        y = xc + 21 + 8 * j
-        g = [(y, False), (y + 2, True), (y + 3, True), (y + 4, False), (y + 6, True), (y + 7, False)]
-        take(g, 'six')
-        pools['H'].append(g)
+        g = [(x1 + 11, False), (x1 + 9, True), (x1 + 17, True), (x1 + 15, False)]
+        take(g, 'coin2')
+        coins.append(g)
+        g = [(x1 + 7, False), (x1 + 13, True), (x1 - 1, True), (x1 + 5, False)]
+        take(g, 'coin4')
+        coins.append(g)
+        for g, d in zip(coins, (1, 2, 4)):
+            if abs(LD.gDefect(g)) != d:
+                raise Fail(f"coin {d} has size {abs(LD.gDefect(g))}")
+    else:
+        for t in range(3):
+            y = xc + 8 * t
+            g = [(y + 3, False), (y + 4, True), (y, True), (y + 1, False)]
+            take(g, 'coin1')
+            coins.append(g)
+        q = xc + 5
+        g = [(q + 2, False), (q, True), (q + 10, True), (q + 8, False)]
+        take(g, 'coin4')
+        coins.append(g)
+        for j in range(H):
+            y = xc + 21 + 8 * j
+            g = [(y, False), (y + 2, True), (y + 3, True), (y + 4, False), (y + 6, True), (y + 7, False)]
+            take(g, 'six')
+            pools['H'].append(g)
     # ---- free runs
     free = sorted(E - used)
     classes = {'S': [x for x in free if x % 2 and x <= tau], 'B': [x for x in free if x % 2 and x > tau],
@@ -186,7 +224,24 @@ def build(n):
     assert not any(pools.values())
     Lay = dict(groups=groups, junk=junk, j=p, e=e)
     named = None
-    if n % 4 != 1:
+    if VERSION == 4:
+        named = {('S', sigma + 2 * a + (2 if n % 4 == 1 else 0), tau - 4 * c), ('S', tau - 2 * c + 2, tau),
+                 ('B', x1 + 19, 3 * sigma + 2 * a - 4),
+                 ('B', 3 * sigma + 4 * a, N - 1), ('V', x1 + 8, 2 * tau - 4 * c),
+                 ('B', 3 * sigma + 4 * a - 2 * F - 2, 3 * sigma + 4 * a - 2 * F - 2)}
+        lo, hi = tau + 2 * c + 4 * F + 2, x0 - 3
+        if n % 4 == 1:
+            if not (lo <= p * p <= hi):
+                raise Fail(f"p^2 = {p * p} not inside M' = [{lo}, {hi}]")
+            named |= {('B', lo, p * p - 2), ('B', p * p + 2, hi)}
+        else:
+            named.add(('B', lo, hi))
+        if n % 4 == 2:
+            named.add(('S', 1, 1))
+        named = {r for r in named if r[1] <= r[2]}
+        got = {(nm, r[0], r[-1]) for nm, d, r in runs}
+        named = (named == got, sorted(named ^ got))
+    elif n % 4 != 1:
         named = {('S', sigma + 2 * a, tau - 4 * c), ('S', tau - 2 * c + 2, tau),
                  ('B', tau + 2 * c + 4 * F + 2, x0 - 1), ('B', x0 + 21 + 8 * H, 3 * sigma + 2 * a - 4),
                  ('B', 3 * sigma + 4 * a, N - 1), ('V', x0 + 24 + 8 * H, 2 * tau - 4 * c),
@@ -323,8 +378,8 @@ SAMPLE = (list(range(4096, 4104)) + list(range(5396, 5401)) + list(range(8190, 8
 def gadget_boundaries():
     """n = 1 mod 4 around the thresholds 27N/32 = p^2 (p switches) for a few odd p"""
     out = []
-    for p in (85, 87, 89, 121, 211, 301, 399):
-        n0 = -(-16 * p * p // 27)          # least n with 27*2n/32 >= p^2
+    for p in (75, 77, 79, 85, 87, 89, 121, 211, 301, 399):
+        n0 = -(-64 * p * p // 87) if VERSION == 4 else -(-16 * p * p // 27)   # p switches near n0
         for n in range(n0 - 6, n0 + 7):
             if n % 4 == 1 and n >= 4096:
                 out.append(n)
@@ -333,6 +388,9 @@ def gadget_boundaries():
 
 if __name__ == "__main__":
     t0 = time.time()
+    if sys.argv[1] == '--v3':
+        VERSION = 3
+        del sys.argv[1]
     if sys.argv[1] == '--ineq':
         ineq_sweep(int(sys.argv[2]), int(sys.argv[3]))
     else:

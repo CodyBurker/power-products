@@ -98,6 +98,42 @@ mod 4: 83340, 14528, 40944, 91169, 47085, 76765, 51042, 56266, 37538, 8467, 6493
 - Fix: use m ≥ c3 + c5 + c7 ≥ 5N/64 + N/256 − 3 (margin N/128 − O(1)), or lower the cut to
   e.g. p² ≤ 13N/16.
 
+  SUPERSEDED by Design L v4 (gadget root moved into M′), see finding 9.
+
+### 8. CLEARED (67 n) — Design L v4: every v3 `LayoutOK` field, `bank2` included
+- Object: "Design L v4" as described to me by the coordinator (B's PROOF.md not yet pushed;
+  binary-design still at 46f7a39): sixes {y+1, y+2, y+6 | y, y+4, y+5}, y = x0−1+8j, before the
+  coin block; x1 = x0+8H; coins {x1, x1+4 | x1+1, x1+3} (1), {x1+9, x1+17 | x1+11, x1+15} (2),
+  {x1−1, x1+13 | x1+5, x1+7} (4); x0 = 2σ+4a+4ε; gadget root p = odd of isqrt(87N/128).
+- Test: `design_l.py --sample` (VERSION = 4; log `sample_designL_v4.log`): S1 (34 n) + 33
+  n ≡ 1 (mod 4) on both sides of the p switches 87N/128 = p², p ∈ {75, 77, 79, 85, 87, 89, 121,
+  211, 301, 399} (n = 4133..117117).
+- TESTED: all twelve fields hold at all 67 n with m = 1 and levels
+  [(K8, 8), (K16, 16), (c or c−1, 4c)]; sizes 1, 2, 4 each occur exactly once (orders:
+  sq13 for coin 1; (x1+11, x1+9, x1+17, x1+15) with sides (R, L, L, R) for coin 2;
+  (x1+7, x1+13, x1−1, x1+5) with sides (R, L, L, R) for coin 4). Free set = named runs + hole
+  (+ element 1; M′ split at p² for n ≡ 1) exactly at all 67 n. Margins: 4m+4+8·K8 − 4c ≥ 1256;
+  total/max ≥ 3.77 (n = 4101).
+- PAPER (by hand): {a, a+14 | a+6, a+8} has x-independent sizes 4, 10, 20, 22 only.
+- Not tested: `PartitionOK`/`sizesMatch`; B's own orders (PROOF.md not available).
+
+### 9. CLEARED (exact sweep, every even N in [8192, 2·10^6], 995905 cases) — Design L v4 chains and gadget
+- Test: `v4_sweep.py 8192 2000000` (log `v4_sweep.log`), real floor counts, m/F/H with column p
+  shortened for n ≡ 1.
+- TESTED: 0 violations. Every free run has ≥ 61 elements (shortest: lower part of M′ at
+  N = 8274); p² inside M′ with margins ≥ 122 (low) and ≥ 242 (high); the claimed window
+  81N/128+16 ≤ p² ≤ 87N/128 holds (low margin ≥ 77); p is a column with effective length ≥ 6;
+  tier 1 margin ≥ 1256, tier 2 ≥ 154234; junk ≤ 11; column-1 cells − junk ≥ 4 and ≡ 0 (mod 4).
+- PAPER (by hand, from the §3 crude counts only): for n ≡ 1, τ = N/2 and
+  M′ low end = τ+2c+4F+2 ≤ N/2 + N/16 + 4(9N/512+2) + 2 = 81N/128 + 10 (F with the shortened
+  column is still ≤ c5 + #{odd ≤ N/256} ≤ 9N/512 + 2, because L_p ≥ 7 for N ≥ 8192);
+  M′ high end = x0−3 = 2σ+4a+1 ≥ N/2+2+4(3N/64−2) = 88N/128 − 6 ≥ 87N/128 once N ≥ 768
+  (m with the shortened column is still ≥ c3 + c5 ≥ 5N/64 − 2);
+  p ≥ s−1 > √(87N/128) − 2 gives p² > 87N/128 − 3.298√N + 4 ≥ 81N/128 + 16 iff
+  6N/128 ≥ 3.298√N + 12, true for N ≥ 8192 (384 vs 310.5) and increasing. So the v4 placement
+  DOES follow from the crude bounds; finding 7's gap is closed.
+- Not tested: N > 2·10^6 (slope argument only).
+
 ## Dated log
 
 ### 2026-12-06 20:36 UTC — start
