@@ -104,7 +104,32 @@ stated `gDefect`. `#print axioms` for all ten: `propext`, `Quot.sound`. The defi
 `SignedGroup`, `lhsSum`, `rhsSum`, `ZeroSum`, `defectAt`, `gDefect` are copied from the bank's
 `Obligations.lean` into the namespace `DesignL`, so these are statements about copies.
 
+**LEAN** (`RunCut.lean`, namespace `DesignL.RunCut`, checked with `lake env lean`, no `sorry`,
+no warnings; obligation row 5 for one run with arbitrary step d): `run d lo n` is the list
+lo, lo+d, … (n terms); `mem_run_interval`: for 0 < d and lo ≤ hi, x ∈ run d lo ((hi−lo)/d+1) ↔
+lo ≤ x ≤ hi ∧ d ∣ x − lo; `cut_cover`: run d lo len = exps (cutQuads d lo (len/4)) ++
+remainder d lo len; `mem_cut` (membership form); `cutQuads_length` (= len/4);
+`remainder_length` (= len % 4); `cutQuads_ok` (every quad is `ZeroSum` with |gDefect| = 4d);
+`remainder_cases` (remainder is [], [r], [r, r+d] or [r, r+d, r+2d] according to len % 4).
+In the form of `research/binary_final/DesignL.lean` (its `quad`, `runCount`, `runQuads`,
+`runRest`, `runSpare`, `runJunk` copied verbatim; `quad` is copied as `quadA`):
+`runPieces_eq`: exponents of `runQuads r` ++ cells {A, A+d} of `runSpare r` ++ `runJunk r`
+= `List.range' lo (runCount r) d` (an equality of lists, which gives the `runPieces_perm` asked
+for in that directory's HANDOFF.md); `mem_runPieces`: the same as membership in
+{x : lo ≤ x ≤ hi, d ∣ x − lo}; `runQuads_length`. `#print axioms` for ten theorems: within
+`propext`, `Classical.choice`, `Quot.sound`. The definitions are copies, so the statements are
+about copies until the file is rebased on `Obligations.lean` / `DesignL.lean`.
+
+**PAPER** (not in Lean): the pairing of the spare dominoes of all runs into loose quads (at most
+one odd and one even domino left over); this is `pairUp` in `DesignL.lean` and has no coverage
+lemma yet.
+
+Checked on `origin/exp/binary-final` (2026-12-07 01:35 UTC): `DesignL.lean` there already has the
+atoms against the bank's originals (`tri`, `five`, `ctr`, `ctrSw`, `six`, `quad`, `loose` with
+`_zero` and `_defect` theorems), with the two sides swapped relative to `Atoms.lean`. So
+`Atoms.lean` is not restated.
+
 ## Next steps
-1. Lean: the obligations table in `PROOF.md` §8 (rows 3–9 are open).
+1. Lean: the obligations table in `PROOF.md` §8 (rows 3, 4, 5′, 6–10 are open).
 2. If the bank's interface objects to the extra size-1 item for n ≡ 2, put the exponent 1 on
    the last cell of column 1 instead of the first.

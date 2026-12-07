@@ -180,7 +180,85 @@ theorem remainder_cases (d lo len : ℕ) :
   generalize len % 4 = r at h
   interval_cases r <;> simp [run]
 
+/-! ## The form used in `research/binary_final/DesignL.lean`
+
+Verbatim copies of `quad`, `runCount`, `runQuads`, `runRest`, `runSpare`, `runJunk` (there a run
+is a triple `(lo, hi, d)`, and `quad` has the opposite side convention). `runPieces_eq` is the
+lemma asked for in HANDOFF.md (`runPieces_perm`), as an equality of lists. -/
+
+def quadA (x d : ℕ) : SignedGroup := [(x, false), (x + d, true), (x + 2 * d, true), (x + 3 * d, false)]
+
+def runCount (r : ℕ × ℕ × ℕ) : ℕ := (r.2.1 - r.1) / r.2.2 + 1
+
+def runQuads (r : ℕ × ℕ × ℕ) : List SignedGroup :=
+  (List.range (runCount r / 4)).map fun t => quadA (r.1 + 4 * r.2.2 * t) r.2.2
+
+def runRest (r : ℕ × ℕ × ℕ) : ℕ := r.1 + 4 * r.2.2 * (runCount r / 4)
+
+def runSpare (r : ℕ × ℕ × ℕ) : List ℕ := if 2 ≤ runCount r % 4 then [runRest r] else []
+
+def runJunk (r : ℕ × ℕ × ℕ) : List ℕ :=
+  if runCount r % 4 = 1 then [runRest r]
+  else if runCount r % 4 = 3 then [runRest r + 2 * r.2.2] else []
+
+theorem run_eq_range' (d : ℕ) : ∀ (n lo : ℕ), run d lo n = List.range' lo n d
+  | 0, lo => by simp [run]
+  | n + 1, lo => by simp [run, List.range'_succ, run_eq_range' d n]
+
+theorem quadA_exps (x d : ℕ) : (quadA x d).map Prod.fst = run d x 4 := by
+  have h2 : x + 2 * d = x + d + d := by ring
+  have h3 : x + 3 * d = x + d + d + d := by ring
+  show [x, x + d, x + 2 * d, x + 3 * d] = [x, x + d, x + d + d, x + d + d + d]
+  rw [h2, h3]
+
+theorem rangeQuads_exps (d lo : ℕ) : ∀ q : ℕ,
+    ((List.range q).map fun t => quadA (lo + 4 * d * t) d).flatMap (fun g => g.map Prod.fst)
+      = run d lo (4 * q)
+  | 0 => by simp [run]
+  | q + 1 => by
+      have h : 4 * (q + 1) = 4 * q + 4 := by ring
+      have e : lo + d * (4 * q) = lo + 4 * d * q := by ring
+      rw [List.range_succ, List.map_append, List.flatMap_append, rangeQuads_exps d lo q, h,
+        run_add, e]
+      simp [quadA_exps]
+
+/-- the number of block quads of a run -/
+theorem runQuads_length (r : ℕ × ℕ × ℕ) : (runQuads r).length = runCount r / 4 := by
+  simp [runQuads]
+
+/-- **(a)** for a run `(lo, hi, d)`: the exponents of the block quads, then the two cells of the
+spare domino (if any), then the single (if any), are exactly `lo, lo+d, …` (`runCount` terms). -/
+theorem runPieces_eq (r : ℕ × ℕ × ℕ) :
+    (runQuads r).flatMap (fun g => g.map Prod.fst) ++
+        (runSpare r).flatMap (fun A => [A, A + r.2.2]) ++ runJunk r
+      = List.range' r.1 (runCount r) r.2.2 := by
+  obtain ⟨lo, hi, d⟩ := r
+  simp only [runQuads, runSpare, runJunk, runRest]
+  set c := runCount (lo, hi, d) with hc
+  have h : c = 4 * (c / 4) + c % 4 := (Nat.div_add_mod c 4).symm
+  have e : lo + d * (4 * (c / 4)) = lo + 4 * d * (c / 4) := by ring
+  rw [← run_eq_range', rangeQuads_exps]
+  conv_rhs => rw [h, run_add, e]
+  rw [List.append_assoc]
+  congr 1
+  have h4 : c % 4 < 4 := Nat.mod_lt _ (by norm_num)
+  generalize c % 4 = t at h4 ⊢
+  interval_cases t <;> simp [run]
+  omega
+
+/-- membership form of `runPieces_eq`, with the interval description of the run -/
+theorem mem_runPieces (r : ℕ × ℕ × ℕ) (hd : 0 < r.2.2) (hlo : r.1 ≤ r.2.1) (x : ℕ) :
+    (x ∈ (runQuads r).flatMap (fun g => g.map Prod.fst) ∨
+        x ∈ (runSpare r).flatMap (fun A => [A, A + r.2.2]) ∨ x ∈ runJunk r)
+      ↔ r.1 ≤ x ∧ x ≤ r.2.1 ∧ r.2.2 ∣ (x - r.1) := by
+  rw [← mem_run_interval r.2.2 r.1 r.2.1 x hd hlo, run_eq_range', ← runCount, ← runPieces_eq]
+  simp only [List.mem_append, or_assoc]
+
 end DesignL.RunCut
+
+#print axioms DesignL.RunCut.runPieces_eq
+#print axioms DesignL.RunCut.mem_runPieces
+#print axioms DesignL.RunCut.runQuads_length
 
 #print axioms DesignL.RunCut.mem_run_interval
 #print axioms DesignL.RunCut.cut_cover

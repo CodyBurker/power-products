@@ -3,7 +3,7 @@
 This file is authoritative for Design L; `verify.py` implements exactly this version and asserts
 every numbered inequality literally. Labels: PAPER = proved here by hand; TESTED = checked by
 `verify.py` on the ranges of §9; LEAN-elsewhere = taken from the Lean bank (not re-proved here);
-LEAN = kernel-checked in `Ineq.lean` or `Atoms.lean` of this directory. What is LEAN:
+LEAN = kernel-checked in `Ineq.lean`, `Atoms.lean` or `RunCut.lean` of this directory. What is LEAN:
 * `Ineq.lean`: four arithmetic lemmas (`DesignL.ineqs`, `chains`, `tierT`, `psq`; `#print axioms`:
   `propext`, `Quot.sound` for the first two, plus `Classical.choice` for the last two). They take
   the count bounds C1–C5 and the bounds on σ, τ as hypotheses.
@@ -11,7 +11,16 @@ LEAN = kernel-checked in `Ineq.lean` or `Atoms.lean` of this directory. What is 
   bank's representation (`ZeroSum`, `gDefect`; the definitions are copied verbatim from
   `Obligations.lean`, so the theorems must be restated against the originals). Ten theorems
   (`cTriple`, `cTriple_switch`, `aTriple`, `five`, `six`, `blockQuad`, `dominoQuad`, `coin1`,
-  `coin2`, `coin4`); axioms `propext`, `Quot.sound`.
+  `coin2`, `coin4`); axioms `propext`, `Quot.sound`. (The integration file
+  `research/binary_final/DesignL.lean` has the same atoms against the originals, with the two
+  sides swapped; nothing needs restating.)
+* `RunCut.lean`: the cutting of one run (§4) for an arbitrary step d. `cut_cover`: the run of
+  length len is the list of exponents of ⌊len/4⌋ block quads followed by a remainder of len mod 4
+  terms; `cutQuads_ok`: each quad is zero-sum of size 4d; `remainder_cases`: the remainder is
+  empty, a single, a domino, or a domino and a single; `mem_run_interval`: the run is
+  {x : lo ≤ x ≤ hi, d | x − lo}. `runPieces_eq` and `mem_runPieces` state the same for the
+  definitions `runQuads`, `runSpare`, `runJunk` of `DesignL.lean` (copied verbatim). Axioms within
+  `propext`, `Classical.choice`, `Quot.sound`. Not in Lean: the pairing of the spare dominoes.
 
 Everything else here is PAPER.
 
@@ -271,7 +280,8 @@ exponent 1 (n ≡ 2) and the square gadget (n ≡ 1). No residues other than par
 | 2 | I1–I6 from C1–C5; chain inequalities; (T); core of Lemma 5 | `omega`, `nlinarith` | **done** (`Ineq.lean`) |
 | 3 | Lemma 1 and C1–C4 (cardinalities of odd numbers in dyadic intervals) | `Finset.card` + `omega` | medium |
 | 4 | Lemma 2: chain lines well-formed, disjoint, covering S, V, B | `omega` per line, case n mod 4 | medium (bulk) |
-| 5 | run cutting: q block quads, spare domino, single; ≤ 1 spare odd domino after pairing | induction on a list | medium |
+| 5 | run cutting: q block quads, spare domino, single | induction on a list | **done** for one run (`RunCut.lean`: `cut_cover`, `cutQuads_ok`, `remainder_cases`, `runPieces_eq`) |
+| 5′ | pairing the spare dominoes of all runs: ≤ 1 odd and ≤ 1 even domino left over; coverage of `pairUp` | induction on a list | easy, open |
 | 6 | (J) and C₁ ≥ 13 | `omega`, `Nat.log2` bound | easy |
 | 7 | Count (§6) and Lemma 3 | cardinalities | medium–hard |
 | 8 | filling columns from the atom lists | list bookkeeping | medium |
