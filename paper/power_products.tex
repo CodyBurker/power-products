@@ -1029,8 +1029,9 @@ Section~\ref{sec:small} & \lean{solution\_of\_le\_5397} & \file{Certs/UpTo.lean}
 \emph{The threshold.} The bound $n\ge 4096$ is a convenience. The inequalities of
 Lemma~\ref{lem:ineq} hold from $N\approx 1000$; the estimates that use $N\ge 8192$ are
 $C_1\ge 13$, $p\ge 73$ in Lemma~\ref{lem:root}, and Lemma~\ref{lem:max}. A computer run of the
-construction exactly as described (\file{paper/checks/construct.py}) succeeds for every $n$
-with $1914\le n\le 4095$ (and fails for some smaller $n$). A proof for this range would replace
+construction exactly as described (\file{paper/checks/construct.py}, which also checks every
+$n$ with $4096\le n\le 20000$ and samples beyond) succeeds for every $n$ with
+$1914\le n\le 4095$, and fails for some smaller $n$. A proof for this range would replace
 about half of the verified solutions by hand-checkable mathematics, but some explicit solutions
 for small $n$ seem unavoidable with this method.
 

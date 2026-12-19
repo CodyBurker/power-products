@@ -23,7 +23,7 @@ Labels as in `research/binary_final/AGENT_RULES.md`: LEAN, TESTED, PAPER, OPEN.
   for all n in [4096, 10^6]; max |J| = 11. ~25 s.
 - `checks/construct.py`: independent re-implementation from the PAPER text (not verify.py):
   builds bases/exponents, families, runs, filling, parity switch, coin chain, signs; checks
-  1..2n used once and every prime balanced. All n in [4096, 20000] run in background
+  1..2n used once and every prime balanced. All n in [4096, 20000]: 15905 values, 0 failures
   (`checks/construct_4096_20000.log`), plus samples up to 131071, all residues. Also succeeds
   for every n in [1914, 4095] (some failures below 1914; quoted in Section 9).
 - `checks/example12.py`: the n = 12 example of Section 2.
