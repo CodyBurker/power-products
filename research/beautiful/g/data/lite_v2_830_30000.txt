@@ -11,3 +11,12 @@
 11000 0 ok {'paper_ok': True, 'N': 22000, 'm': 1835, 'F': 368, 'H': 182, 'a': 920, 'c': 915, 'junk': 7, 'L1': 15, 'bank': 776, 'Bcap': 7760, 'maxsize': 131994, 'quads': 915, 'surplus': 2}
 12000 0 ok {'paper_ok': True, 'N': 24000, 'm': 2001, 'F': 401, 'H': 198, 'a': 1002, 'c': 999, 'junk': 7, 'L1': 15, 'bank': 848, 'Bcap': 8480, 'maxsize': 143994, 'quads': 1000, 'surplus': 2}
 13000 0 ok {'paper_ok': True, 'N': 26000, 'm': 2167, 'F': 434, 'H': 216, 'a': 1084, 'c': 1083, 'junk': 7, 'L1': 15, 'bank': 918, 'Bcap': 9180, 'maxsize': 155994, 'quads': 1082, 'surplus': 2}
+14000 0 ok {'paper_ok': True, 'N': 28000, 'm': 2333, 'F': 466, 'H': 233, 'a': 1166, 'c': 1167, 'junk': 7, 'L1': 15, 'bank': 989, 'Bcap': 9890, 'maxsize': 167994, 'quads': 1166, 'surplus': 2}
+15000 0 ok {'paper_ok': True, 'N': 30000, 'm': 2501, 'F': 501, 'H': 250, 'a': 1252, 'c': 1249, 'junk': 7, 'L1': 15, 'bank': 1059, 'Bcap': 10590, 'maxsize': 179994, 'quads': 1247, 'surplus': 2}
+16000 0 ok {'paper_ok': True, 'N': 32000, 'm': 2667, 'F': 534, 'H': 266, 'a': 1334, 'c': 1333, 'junk': 7, 'L1': 15, 'bank': 1131, 'Bcap': 11310, 'maxsize': 191994, 'quads': 1332, 'surplus': 2}
+17000 0 ok {'paper_ok': True, 'N': 34000, 'm': 2834, 'F': 567, 'H': 282, 'a': 1418, 'c': 1416, 'junk': 4, 'L1': 16, 'bank': 1204, 'Bcap': 12040, 'maxsize': 101997, 'quads': 1417, 'surplus': 3}
+18000 0 ok {'paper_ok': True, 'N': 36000, 'm': 2998, 'F': 599, 'H': 300, 'a': 1496, 'c': 1502, 'junk': 4, 'L1': 16, 'bank': 1275, 'Bcap': 12750, 'maxsize': 107997, 'quads': 1501, 'surplus': 3}
+19000 0 ok {'paper_ok': True, 'N': 38000, 'm': 3168, 'F': 634, 'H': 316, 'a': 1586, 'c': 1582, 'junk': 4, 'L1': 16, 'bank': 1344, 'Bcap': 13440, 'maxsize': 113997, 'quads': 1582, 'surplus': 3}
+20000 0 ok {'paper_ok': True, 'N': 40000, 'm': 3334, 'F': 667, 'H': 332, 'a': 1668, 'c': 1666, 'junk': 4, 'L1': 16, 'bank': 1416, 'Bcap': 14160, 'maxsize': 119997, 'quads': 1667, 'surplus': 3}
+21000 0 ok {'paper_ok': True, 'N': 42000, 'm': 3500, 'F': 700, 'H': 350, 'a': 1750, 'c': 1750, 'junk': 4, 'L1': 16, 'bank': 1486, 'Bcap': 14860, 'maxsize': 125997, 'quads': 1749, 'surplus': 3}
+22000 0 ok {'paper_ok': True, 'N': 44000, 'm': 3664, 'F': 732, 'H': 368, 'a': 1828, 'c': 1836, 'junk': 4, 'L1': 16, 'bank': 1558, 'Bcap': 15580, 'maxsize': 131997, 'quads': 1833, 'surplus': 3}
