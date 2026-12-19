@@ -21,3 +21,14 @@ Labels: LEAN / PAPER / TESTED (range, script) / CONJ / NEG. Dated entries, newes
   reachable sets. So a RESERVE is necessary and, once present, grows.
 * `frontier.py`: the upward closure of F(N) (what the arithmetic needs, since excess odd tiles
   can be dissolved) is EXACTLY 5 inequalities — TESTED N ∈ {512,1000,1024,2000,2048,3000,4096,6000}.
+* `margin.py`: closed forms of the five right-hand sides g_u(L) (4-periodic in L, exceptions only
+  for L ≤ 11) checked vs brute force L ≤ 200; doubling defect
+  e_u(N) = Σ_{set bits j<top} Δ²g_u(j+1) + g_u(top) TESTED for every even N ≤ 3000 (g_u := 0 for
+  L ≤ 2). Second differences of a 4-periodic function: cancel over 4 doublings.
+* PAPER (`PROOF.md`): Lemma 1 (charges: 3 → −1, 5 → +1; a column takes a set of odd tiles iff it
+  fits and its charge ≡ L mod 4); Theorem 2 (packing with discard ⇔ 5 inequalities; proof by the
+  convex "cheapest exchange first" staircase with slopes −3, −1, −1/3); Theorem 3 (reserve
+  R(N) = 4ℓ(N) + 4K + 7 self-sustaining under N → 2N, 2N+2 with boundary cost K).
+* `reserve.py`, `chains.py`: maximal reserve cap(N) = 2, 7, 15, 31, 63 at N = 2^10..2^14 (≈ N/260).
+  From the max-reserve inventory, all 2^9 digit sequences keep every reserve ≥ 0 for every even
+  N0 ∈ [988, 2048] (K = 0); failures only for N0 ≤ 986. (A run with K = 1 was stopped: CPU rule.)
