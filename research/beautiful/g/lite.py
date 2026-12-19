@@ -205,7 +205,8 @@ def build(n, opts=None):
     if len(bank) < 2:
         raise Fail("bank too small")
     # parity switch: if the total is odd, reorder one A-triple (s, b, v) -> (b, v, s): size 2s+v
-    if sum(dsum(it) for it in nonbank) % 2:
+    switched = bool(sum(dsum(it) for it in nonbank) % 2)
+    if switched:
         for it in nonbank:
             g = it['vals']
             if len(g) == 3 and g[1][1] == -1 and g[0][1] == 1 and (g[2][0] - g[0][0]) % 2:
@@ -278,9 +279,18 @@ def build(n, opts=None):
     paper = dict(bank=(4 * c <= 10 * len(bank)), top=(sz[-1][0] <= L1 * N),
                  level=(L1 * N <= 10 * len(bank) + 4 * c * c),
                  junk=(len(junk) <= 12 + (1 if p else 0)))
+    S_size = (tau - sigma) // 2 + 1
+    if opts.get('cnat'):
+        # the chain inequalities of LITE.md, literally
+        paper.update(
+            V=(m + 2 * H + eps <= S_size),
+            O1=(tau + 2 * c + 2 <= x0 - 1 and (not p or tau + 2 * c + 2 <= p * p <= x0 - 3)),
+            O2=(2 * a + 8 * H + 4 * eps + 1 <= sigma),
+            O3=(4 * a <= N + 1 - 3 * sigma),
+            F=(F <= a))
     if opts.get('strict') and not all(paper.values()):
         raise Fail(f"paper condition violated {paper}")
-    info = dict(paper_ok=all(paper.values()), N=N, m=m, F=F, H=H, a=a, c=c, junk=len(junk), L1=len(cells1), bank=len(bank),
+    info = dict(paper_ok=all(paper.values()), switched=switched, N=N, m=m, F=F, H=H, a=a, c=c, junk=len(junk), L1=len(cells1), bank=len(bank),
                 Bcap=Bcap, maxsize=sz[-1][0], quads=len(quads), surplus=len(surplus))
     return f, info
 
