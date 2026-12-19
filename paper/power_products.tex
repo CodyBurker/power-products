@@ -454,11 +454,480 @@ defects, whose sum is $\sum\eta_jd_j=0$. For $n\equiv 1\pmod 4$ the gadget is or
 \end{proof}
 
 \section{Design L}\label{sec:designL}
-\emph{To be written.}
-\begin{figure}[ht]\caption{The three chains (placeholder).}\label{fig:chains}\end{figure}
+
+\emph{What and why.} We now fix $n\ge 4096$ (so $N\ge 8192$) and fill the columns. A column of
+$L$ cells is filled by one group of length $3$, $5$, $6$ or none, according as
+$L\equiv 3,1,2,0\pmod 4$, followed by quads (groups of length $4$). So we need a supply of
+triples, fives and sixes in exactly the numbers demanded by the column lengths, and enough
+quads; whatever is left over goes to column~$1$. All groups are built from one relation,
+\[
+  s+v=b\qquad (s\in S,\ v\in V,\ b\in B),
+\]
+used in two \emph{runs}: in the A-run $s$ increases by $2$ while $v$ decreases by $4$, so $b$
+decreases by $2$ and runs through consecutive odd numbers; in the C-run all three increase. A
+five is a relation off by $2$ corrected by a domino, and sixes and quads are made of short
+progressions. Every family occupies an interval of $S$, $V$ or $B$, the free intervals are cut
+into quads, and the proof is bookkeeping: interval endpoints
+(Lemma~\ref{lem:chains}), a few inequalities between counts (Lemmas~\ref{lem:counts}
+and~\ref{lem:ineq}), and one exact count (Lemma~\ref{lem:count}). Readers may skim the proofs of
+this section on a first reading.
+
+\emph{Running example.} We illustrate every definition with $n=4096$, $N=8192$
+(Table~\ref{tab:running} and Figure~\ref{fig:chains}). The numbers were computed by
+\file{paper/checks/running\_example.py}.
+
+\subsection{Counting the columns}
+Let $\varepsilon,\zeta$ be as in Lemma~\ref{lem:exponents}, and let $p$ be the number chosen in
+Definition~\ref{def:root} below when $\varepsilon=1$. Over the columns $k\ge 3$ we count, with the
+effective lengths $L'_k$ of Definition~\ref{def:adjust}:
+\[
+  m=\#\{k: L'_k\text{ odd}\},\ \ F=\#\{k: L'_k\equiv 1\},\ \ H=\#\{k: L'_k\equiv 2\},\ \
+  T=\#\{k: L'_k\equiv 3\}=m-F,
+\]
+congruences modulo $4$. Writing $L'_k=t_k+4q_k$ with $t_k=0,5,6,3$ for
+$L'_k\equiv 0,1,2,3\pmod 4$ (possible since $L'_k\ge 3$), the columns demand $T$ triples, $F$
+fives, $H$ sixes and
+\[
+  Q_d=\sum_{k\ge 3} q_k \quad\text{quads.}
+\]
+
+\begin{lemma}\label{lem:odd}
+Let $u>0$ be real. The number of odd integers in $(u,2u]$ lies strictly between $u/2-1$ and
+$u/2+1$, and the number of odd integers $k$ with $3\le k\le u$ is less than $u/2$.
+\end{lemma}
+
+\begin{proof}
+The interval $(u,2u]$ contains $t=\lfloor 2u\rfloor-\lfloor u\rfloor$ integers, and
+$u-1<t<u+1$. Among $t$ consecutive integers, between $(t-1)/2$ and $(t+1)/2$ are odd. The odd
+integers in $[1,u]$ number at most $(u+1)/2$; without $k=1$, at most $(u-1)/2$.
+\end{proof}
+
+Let $K_j$ be the number of columns $k\ge 3$ with $L_k=j$. By~\eqref{eq:Lk} and
+Lemma~\ref{lem:odd} with $u=N/2^{j}$,
+\begin{equation}\label{eq:Kj}
+  \frac{N}{2^{j+1}}-1<K_j<\frac{N}{2^{j+1}}+1\quad(j=3,5,6),\qquad
+  \#\{k\ge 3: L_k\ge j\}<\frac{N}{2^{j}} .
+\end{equation}
+(For $j\le 6$ the interval $(N/2^{j},N/2^{j-1}]$ does not contain $1$.)
+
+\begin{lemma}[counts]\label{lem:counts}
+For $N\ge 8192$, with $c=\lfloor N/32\rfloor$:
+\begin{align*}
+  &\text{(C1)}\ \ \tfrac{5N}{64}-3<m<\tfrac{11N}{128}+3, &&
+  \text{(C2)}\ \ F<\tfrac{9N}{512}+2, &&
+  \text{(C3)}\ \ H<\tfrac{9N}{1024}+2,\\
+  &\text{(C4)}\ \ T>\tfrac{N}{16}-2, &&
+  \text{(C5)}\ \ \tfrac{N}{32}-1<c\le\tfrac{N}{32}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+First replace $L'$ by $L$. Odd lengths are $3,5,7,\dots$, so
+$K_3+K_5\le m\le K_3+K_5+\#\{L_k\ge 7\}$; lengths $\equiv 1$ are $5,9,\dots$, so
+$F\le K_5+\#\{L_k\ge 9\}$; similarly $H\le K_6+\#\{L_k\ge 10\}$ and $T\ge K_3$. Shortening the
+single column $p$ (when $\varepsilon=1$) changes each of $m,F,H,T$ by at most $1$. Now insert
+\eqref{eq:Kj}: $m<\frac{N}{16}+1+\frac{N}{64}+1+\frac{N}{128}+1$,
+$m>\frac{N}{16}-1+\frac{N}{64}-1-1$, $F<\frac{N}{64}+1+\frac{N}{512}+1$,
+$H<\frac{N}{128}+1+\frac{N}{1024}+1$, $T>\frac N{16}-1-1$. (C5) is the definition of the
+floor.
+\end{proof}
+
+\subsection{Parameters}
+Besides $\sigma,\tau$ (Lemma~\ref{lem:exponents}) and $m,F,H$ we use
+\[
+  c=\lfloor N/32\rfloor,\qquad a=m-c,\qquad x_0=2\sigma+4a+4\varepsilon,\qquad x_1=x_0+8H,\qquad
+  \xi=\tau+2c+2,
+\]
+and the \emph{hole} $h=3\sigma+4a-2F-2$; when $\varepsilon=1$ also $e=\sigma+2a$. Note
+$x_0\equiv 2\pmod 4$ because $\sigma$ is odd.
+
+\begin{lemma}[inequalities]\label{lem:ineq}
+For $N\ge 8192$:
+\begin{align*}
+ &\text{(I1)}\ \ F\le a, &&\text{(I2)}\ \ 4a\le N/4-5, &&\text{(I3)}\ \ 2a+4c\le N/4-3,\\
+ &\text{(I4)}\ \ 4a+4c+8H\le N/2-14, &&\text{(I5)}\ \ 2c+4F+2\le 4a, &&\text{(I6)}\ \ 2a+8H+25\le N/4.
+\end{align*}
+In particular $a\ge 0$.
+\end{lemma}
+
+\begin{proof}
+All from Lemma~\ref{lem:counts}. (I1): $a-F=m-F-c=T-c>N/16-2-N/32\ge 0$.
+(I2): $4a=4m-4c<\frac{44N}{128}+12-\frac{4N}{32}+4=\frac{7N}{32}+16\le \frac N4-5$.
+(I3): $2a+4c=2m+2c<\frac{22N}{128}+6+\frac{N}{16}=\frac{30N}{128}+6\le\frac N4-3$.
+(I4): $4a+4c+8H=4m+8H<\frac{44N}{128}+12+\frac{72N}{1024}+16=\frac{424N}{1024}+28\le
+\frac N2-14$.
+(I5): $4a-4F-2c-2=4(T-c)-2c-2=4T-6c-2>\frac N4-8-\frac{6N}{32}-2=\frac{N}{16}-10\ge 0$.
+(I6): $2a+8H+25=2m-2c+8H+25<\frac{22N}{128}+6-\frac{N}{16}+2+\frac{9N}{128}+16+25
+=\frac{23N}{128}+49\le\frac N4$.
+Each final step needs only $N\ge 1000$.
+\end{proof}
+
+\subsection{The square root \texorpdfstring{$p$}{p}}
+
+\begin{definition}\label{def:root}
+For $n\equiv 1\pmod 4$ let $p$ be the greatest odd integer with $p^{2}\le 87N/128$.
+\end{definition}
+
+\begin{lemma}[root]\label{lem:root}
+Let $n\equiv 1\pmod 4$, $N\ge 8192$. Then $p\ge 73$, $8p\le N$, and
+\[
+  \tfrac{81N}{128}+16\;\le\;p^{2}\;\le\;\tfrac{87N}{128};
+\]
+in particular $N/4<p^{2}\le N$ and $L'_p=L_p-1\ge 3$. Moreover $\xi+4F\le p^{2}\le x_0-3$.
+\end{lemma}
+
+\begin{proof}
+Since $73^{2}=5329\le 87\cdot 8192/128=5568$, $p\ge 73$. From $p^{2}<N$ we get
+$p<\sqrt N\le N/8$. By maximality $(p+2)^{2}>87N/128$, i.e.\ $128p^{2}>87N-512p-512$. Also
+$6N\ge 6\cdot 128p^{2}/87>8p^{2}\ge 8\cdot 73p\ge 512p+2560$, so
+$128p^{2}>87N-6N+2048$, which is the lower bound. The cell $8p\le N$ exists, so $L_p\ge 4$.
+For the last claim, by Lemma~\ref{lem:counts},
+$\xi+4F=\tau+2c+4F+2<\frac N2+\frac N{16}+\frac{36N}{512}+10=\frac{81N}{128}+10<p^{2}$;
+and since $2\sigma>N/2$ and $a=m-c>\frac{5N}{64}-3-\frac N{32}=\frac{3N}{64}-3$,
+$x_0-3\ge 2\sigma+4a-3>\frac N2+\frac{3N}{16}-15=\frac{88N}{128}-15\ge\frac{87N}{128}\ge p^{2}$.
+\end{proof}
+
+\subsection{The families}
+All groups are instances of the shapes of Table~\ref{tab:shapes}, with entries given by affine
+functions of an index.
+
+\smallskip\noindent\textbf{A-run} ($0\le i<a$). Put
+\[
+  s_i=\sigma+2i\in S,\qquad v_i=2\sigma+4(a-1-i)\in V,\qquad b_i=s_i+v_i=3\sigma+4a-4-2i\in B .
+\]
+For $F\le i<a$ the \emph{A-triple} is $T(s_i,v_i)=(s_i,\ov{b_i},v_i)$, of defect $v_i-s_i$. For
+$0\le i<F$ the \emph{five} is $\Phi(\xi_i;s_i,v_i)=(\xi_i+2,\ov{\xi_i},s_i,\ov{b_i+2},v_i)$ with
+$\xi_i=\xi+4i$; it uses $s_i,v_i$, the domino $\xi_i,\xi_i+2$ and $b_i+2$.
+
+\smallskip\noindent\textbf{C-run} ($0\le j<c$). Put
+\[
+  b'_j=\tau+2+2j\in B,\qquad v'_j=2\tau-4(c-1-j)\in V,\qquad s'_j=v'_j-b'_j=\tau-4c+2+2j\in S .
+\]
+The \emph{C-triple} is $T(s'_j,b'_j)=(s'_j,\ov{v'_j},b'_j)$; its defect is $b'_j-s'_j=4c$ for
+every $j$. This is the source of the large coins of Section~\ref{sec:balance}.
+
+\smallskip\noindent\textbf{Sixes} ($0\le j<H$). With $y_j=x_0-1+8j$ (so $y_j\equiv 1\pmod 4$), the
+six $X(y_j)$ uses the odd numbers $y_j,y_j+2,y_j+4,y_j+6\in B$ and $y_j+1,y_j+5\in V$.
+
+\smallskip\noindent\textbf{Coins.} Three loose quads:
+\[
+  \Lambda(x_1,x_1+3,1),\quad \Lambda(x_1+9,x_1+15,2),\quad \Lambda(x_1-1,x_1+7,6),
+\]
+of defects $-1,-2,4$ (Table~\ref{tab:shapes}). They use $x_1,x_1+4\in V$ and the ten
+consecutive odd numbers $x_1-1,x_1+1,\dots,x_1+17$.
+
+\smallskip\noindent\textbf{Hole and gadget.} The hole $h$ is not used by any family; if
+$\varepsilon=1$, the gadget uses $e=\sigma+2a\in S$, $2e\in V$, and $p^{2}\in B$.
+
+\subsection{The chains}
+Each of $S$, $V$, $B$ is cut into consecutive blocks; Table~\ref{tab:chains} lists them in
+increasing order. A block $[\ell,u]$ of a chain of step $d$ ($d=2$ in $S$ and $B$, $d=4$ in $V$)
+means $\{\ell,\ell+d,\dots,u\}$; it is \emph{well formed} if $\ell\le u+d$, and empty if
+$\ell=u+d$. The blocks named $R_1,R_2,W,M',M'',U$ are \emph{free runs}.
+
+\begin{table}[ht]
+\caption{The chains: blocks of $S$, $V$ and $B$ in increasing order (lines marked $\varepsilon$
+exist only for $n\equiv1\pmod 4$).}\label{tab:chains}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+ & block & content & $n=4096$ & size there\\
+\midrule
+S1 & $[\sigma,\ \sigma+2a-2]$ & $s_i$, $i<a$ & $[2049,2899]$ & $426$\\
+S2 & $\{\sigma+2a\}$ ($\varepsilon$) & $e$ & --- & \\
+S3 & $[\sigma+2a+2\varepsilon,\ \tau-4c]$ & free run $R_1$ & $[2901,3071]$ & $86$\\
+S4 & $[\tau-4c+2,\ \tau-2c]$ & $s'_j$, $j<c$ & $[3073,3583]$ & $256$\\
+S5 & $[\tau-2c+2,\ \tau]$ & free run $R_2$ & $[3585,4095]$ & $256$\\
+\midrule
+V1 & $[2\sigma,\ 2\sigma+4a-4]$ & $v_i$, $i<a$ & $[4098,5798]$ & $426$\\
+V2 & $\{2\sigma+4a\}$ ($\varepsilon$) & $2e$ & --- & \\
+V3 & $[x_0,\ x_1-4]$ & sixes: $y_j+1,\,y_j+5$ & $[5802,6342]$ & $136$\\
+V4 & $[x_1,\ x_1+4]$ & coins: $x_1,\,x_1+4$ & $[6346,6350]$ & $2$\\
+V5 & $[x_1+8,\ 2\tau-4c]$ & free run $W$ & $[6354,7166]$ & $204$\\
+V6 & $[2\tau-4c+4,\ 2\tau]$ & $v'_j$, $j<c$ & $[7170,8190]$ & $256$\\
+\midrule
+B1 & $[\tau+2,\ \tau+2c]$ & $b'_j$, $j<c$ & $[4097,4607]$ & $256$\\
+B2 & $[\xi,\ \xi+4F-2]$ & $\xi_i,\,\xi_i+2$, $i<F$ & $[4609,5151]$ & $272$\\
+B3 & $[\xi+4F,\ x_0-3]$ & free run $M'$ (without $p^{2}$ if $\varepsilon$) & $[5153,5799]$ & $324$\\
+B4 & $[x_0-1,\ x_1-3]$ & sixes: $y_j,\dots,y_j+6$ odd & $[5801,6343]$ & $272$\\
+B5 & $[x_1-1,\ x_1+17]$ & coins: ten odd numbers & $[6345,6363]$ & $10$\\
+B6 & $[x_1+19,\ 3\sigma+2a-4]$ & free run $M''$ & $[6365,6995]$ & $316$\\
+B7 & $[3\sigma+2a-2,\ h-2]$ & $b_i$, $F\le i<a$ & $[6997,7575]$ & $290$\\
+B8 & $\{h\}$ & the hole & $\{7577\}$ & $1$\\
+B9 & $[h+2,\ 3\sigma+4a-2]$ & $b_i+2$, $i<F$ & $[7579,7849]$ & $136$\\
+B10 & $[3\sigma+4a,\ N-1]$ & free run $U$ & $[7851,8191]$ & $171$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{0.0028cm}
+\begin{picture}(4500,1350)(-400,-120)
+\linethickness{0.4pt}
+\put(-400,1080){\makebox(0,0)[l]{\small $S$\,{\scriptsize($\times2$)}}}
+\put(-300,580){\makebox(0,0)[l]{\small $V$}}
+\put(-300,80){\makebox(0,0)[l]{\small $B$}}
+\put(1,1000){\textcolor{black!20}{\rule{1702\unitlength}{230\unitlength}}}
+\put(1,1000){\framebox(1702,230){\scriptsize $s_i$}}
+\put(1705,1000){\framebox(342,230){\scriptsize $R_1$}}
+\put(2049,1000){\textcolor{black!20}{\rule{1022\unitlength}{230\unitlength}}}
+\put(2049,1000){\framebox(1022,230){\scriptsize $s'_j$}}
+\put(3073,1000){\framebox(1022,230){\scriptsize $R_2$}}
+\put(1,500){\textcolor{black!20}{\rule{1702\unitlength}{230\unitlength}}}
+\put(1,500){\framebox(1702,230){\scriptsize $v_i$}}
+\put(1705,500){\textcolor{black!20}{\rule{542\unitlength}{230\unitlength}}}
+\put(1705,500){\framebox(542,230){\scriptsize sixes}}
+\put(2249,500){\textcolor{black!20}{\rule{10\unitlength}{230\unitlength}}}
+\put(2249,500){\framebox(10,230){\scriptsize }}
+\put(2257,500){\framebox(814,230){\scriptsize $W$}}
+\put(3073,500){\textcolor{black!20}{\rule{1022\unitlength}{230\unitlength}}}
+\put(3073,500){\framebox(1022,230){\scriptsize $v'_j$}}
+\put(0,0){\textcolor{black!20}{\rule{512\unitlength}{230\unitlength}}}
+\put(0,0){\framebox(512,230){\scriptsize $b'_j$}}
+\put(512,0){\textcolor{black!20}{\rule{544\unitlength}{230\unitlength}}}
+\put(512,0){\framebox(544,230){\scriptsize $\xi_i,\xi_i{+}2$}}
+\put(1056,0){\framebox(648,230){\scriptsize $M'$}}
+\put(1704,0){\textcolor{black!20}{\rule{544\unitlength}{230\unitlength}}}
+\put(1704,0){\framebox(544,230){\scriptsize sixes}}
+\put(2248,0){\textcolor{black!20}{\rule{20\unitlength}{230\unitlength}}}
+\put(2248,0){\framebox(20,230){\scriptsize }}
+\put(2268,0){\framebox(632,230){\scriptsize $M''$}}
+\put(2900,0){\textcolor{black!20}{\rule{580\unitlength}{230\unitlength}}}
+\put(2900,0){\framebox(580,230){\scriptsize $b_i$}}
+\put(3480,0){\textcolor{black!20}{\rule{10\unitlength}{230\unitlength}}}
+\put(3480,0){\framebox(10,230){\scriptsize }}
+\put(3482,0){\textcolor{black!20}{\rule{272\unitlength}{230\unitlength}}}
+\put(3482,0){\framebox(272,230){\scriptsize $b_i{+}2$}}
+\put(3754,0){\framebox(342,230){\scriptsize $U$}}
+\put(2249,-60){\makebox(0,0)[t]{\scriptsize coins}}
+\put(2258,-5){\line(0,-1){30}}
+\put(3480,-60){\makebox(0,0)[t]{\scriptsize $h$}}
+\put(3484,-5){\line(0,-1){30}}
+\put(2249,440){\makebox(0,0)[t]{\scriptsize coins}}
+\end{picture}
+\caption{The chains for $n=4096$, drawn to scale on the number line from $\tau+2=4097$ to
+$N-1=8191$; the row $S$ is drawn at twice its values, so that $s$ and $v=2s$ line up. Shaded:
+blocks used by the families (A-run $s_i,v_i,b_i$; C-run $s'_j,v'_j,b'_j$; fives; sixes; coins;
+hole $h$). White: the free runs, which are cut into quads. The A-run pairs the increasing $s_i$
+with the decreasing $v_i$, so the sums $b_i=s_i+v_i$ fill a block of consecutive odd numbers.}
+\label{fig:chains}
+\end{figure}
+
+\begin{lemma}[chains]\label{lem:chains}
+For $N\ge 8192$, every block of Table~\ref{tab:chains} is well formed, and each of $S$, $V$, $B$
+is the disjoint union of its blocks. Consequently the plain exponents are the disjoint union of
+the entries of the A-triples, fives, C-triples, sixes and coins, the six free runs, the hole
+$h$, and, if $\varepsilon=1$, the numbers $e$, $2e$ and $p^{2}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Contents.} Each family fills its blocks exactly: as $i$ runs over $0,\dots,a-1$, $s_i$ runs
+through S1 and $v_i$ through V1 (downwards); $b_i$ for $F\le i<a$ runs from
+$3\sigma+4a-4-2F=h-2$ down to $3\sigma+2a-2$ (B7), and $b_i+2$ for $i<F$ from $3\sigma+4a-2$
+down to $3\sigma+4a-2F=h+2$ (B9); $\xi_i,\xi_i+2$ for $i<F$ are $\xi,\xi+2,\dots,\xi+4F-2$ (B2);
+$s'_j$, $v'_j$, $b'_j$ fill S4, V6, B1; the six $X(y_j)$ takes $x_0+8j$ and $x_0+8j+4$ from V3
+and $x_0-1+8j,\dots,x_0+5+8j$ from B4, so the sixes fill V3 and B4 exactly; the coins fill V4
+and B5.
+
+\emph{Adjacency.} In each chain the first block starts at the first element ($\sigma$, $2\sigma$,
+$\tau+2$), the last ends at the last element ($\tau$, $2\tau$, $N-1$), and each block starts one
+step after the previous one ends; this is read off from Table~\ref{tab:chains} (for instance
+$\sigma+2a-2+2=\sigma+2a$, and the next block starts at $\sigma+2a+2\varepsilon$). In particular
+all blocks of a chain lie in the right residue class.
+
+\emph{Well formed.} The blocks of the families have $a,c,F,H\ge 0$ and $a-F\ge 0$ (I1) elements.
+For the remaining blocks we use $N/4<\sigma\le N/4+2$, $N/2-1\le\tau\le N/2$, $2\sigma\ge N/2+1$
+and Lemma~\ref{lem:ineq}:
+\begin{itemize}
+\item S3: $\sigma+2a+2\varepsilon\le\tau-4c+2$ follows from $\frac N4+4+2a\le\frac N2+1-4c$, i.e.\ (I3);
+\item V5: $x_1+8\le 2\tau-4c+4$, i.e.\ $2\sigma+4a+4\varepsilon+8H+4\le 2\tau-4c$, follows from
+$\frac N2+12+4a+8H\le N-2-4c$, i.e.\ (I4);
+\item B3: $\xi+4F\le x_0-1$ follows from $\frac N2+2c+4F+2\le \frac N2+4a$, i.e.\ (I5);
+\item B6: $x_1+19\le 3\sigma+2a-2$ is $2a+8H+4\varepsilon+21\le\sigma$, which follows from (I6);
+\item B7 has $a-F\ge 0$ elements (I1);
+\item B10: $3\sigma+4a\le N+1$ follows from $\frac{3N}4+6+4a\le N+1$, i.e.\ (I2).
+\end{itemize}
+Adjacent well-formed blocks are disjoint and their union is the whole chain. The last sentence
+of the lemma follows from Lemma~\ref{lem:exponents}, with Lemma~\ref{lem:root} for $p^{2}\in$
+B3.
+\end{proof}
+
+\subsection{Cutting the free runs}
+A \emph{run} is a block $\{\ell,\ell+d,\dots,u\}$ with $\ell$ elements written $4q+r$
+($0\le r\le 3$). We cut it from the left: $q$ block quads $Q(\ell+4dt,d)$, $t<q$ (defect $4d$);
+then, if $r\ge 2$, a \emph{spare domino} $\{\ell+4dq,\ \ell+4dq+d\}$; then, if $r$ is odd, a
+\emph{single}, the last element $u$. There are $5+\varepsilon$ odd runs ($d=2$): $R_1$, $R_2$,
+$M''$, $U$ and $M'$, which for $\varepsilon=1$ is split by $p^{2}$ into
+$M'_1=[\xi+4F,\,p^{2}-2]$ and $M'_2=[p^{2}+2,\,x_0-3]$; and one run of step $4$, $W$. The spare
+dominoes of the odd runs are paired up (in any way) into loose quads $\Lambda(A,B,2)$; at most one
+is left. The spare domino of $W$, if any, is left.
+
+The \emph{junk} $J$ consists of the singles, the cells of the left-over dominoes, the hole $h$,
+and, if $\zeta=1$, the exponent $1$. Let $Q_s$ be the number of quads produced: the $3$ coins,
+the block quads and the loose quads.
+
+\begin{lemma}\label{lem:junk}
+$|J|\le 12$, and column~$1$ has $C_1\ge 13$ cells.
+\end{lemma}
+
+\begin{proof}
+At most one single per run ($6+\varepsilon$), at most two left-over dominoes ($4$ cells), the
+hole, and $\zeta$: $|J|\le 11+\varepsilon+\zeta\le 12$, as $\varepsilon\zeta=0$. And
+$C_1=L_1-\zeta\ge 14-1$ because $N\ge 2^{13}$ gives $L_1=\lfloor\log_2N\rfloor+1\ge 14$.
+\end{proof}
+
+\subsection{The exact count}
+
+\begin{lemma}[count]\label{lem:count}
+$4(Q_s-Q_d)=C_1-|J|$. In particular $Q_s\ge Q_d$, and the number $Q_s-Q_d$ of \emph{surplus
+quads} is at most $C_1/4$.
+\end{lemma}
+
+\begin{proof}
+We count the exponents and the cells that remain after the gadget is removed. By
+Lemma~\ref{lem:chains} and the cutting, $\Eset$ without the gadget exponents $e,2e$ is the
+disjoint union of the entries of $(a-F)+c=T$ triples, $F$ fives, $H$ sixes, $Q_s$ quads, and $J$
+(the exponent $1$ for $\zeta=1$ is in $J$; the number $p^2$ for $\varepsilon=1$ is a base). So it has
+$3T+5F+6H+4Q_s+|J|$ elements. The cells of $\Bset$ other than $p$ and $p^{2}$ are those of the
+columns $k\ge 3$ (with $C'_p$) and of column~$1$, in number
+$\sum_{k\ge3}L'_k+C_1=3T+5F+6H+4Q_d+C_1$. Since $|\Bset|=|\Eset|=n$ and the gadget removes two
+elements from each side, the two counts agree. Then $|J|\le 12<13\le C_1$ gives the rest.
+\end{proof}
+
+\subsection{Filling the columns}
+Column $k\ge 3$ (from position $1$ for $k=p$ when $\varepsilon=1$, from position $0$ otherwise)
+receives one group of length $t_k$ (a triple, a five, or a six; nothing if $t_k=0$) followed by
+$q_k$ quads. The families supply exactly $T$ triples, $F$ fives and $H$ sixes, and there are
+$Q_s\ge Q_d$ quads (Lemma~\ref{lem:count}); which triple or quad goes to which column does not
+matter. Column~$1$ receives the junk $J$, one exponent per cell, from position $\zeta$, followed
+by the $Q_s-Q_d$ surplus quads, each on four consecutive cells; by Lemma~\ref{lem:count} this
+fills column~$1$ exactly.
+
+\begin{proposition}\label{prop:filling}
+For $n\ge 4096$ this filling uses every exponent of $\Eset$ other than the gadget exponents
+exactly once, fills every cell of $\Bset$ other than the gadget cells exactly once, and every
+group on a column $k\ge 3$ is zero-sum. Hence, with any orientations, (G) and (Z) of
+Proposition~\ref{prop:reduction} hold.
+\end{proposition}
+
+\begin{proof}
+The first two claims are Lemma~\ref{lem:chains}, the cutting, and the count of cells in each
+column. The groups are zero-sum by Table~\ref{tab:shapes} (the C-triples because
+$s'_j+b'_j=v'_j$). (Z) follows by Lemma~\ref{lem:defect}.
+\end{proof}
+
+\begin{table}[ht]
+\caption{Running example $n=4096$, $N=8192$ ($\varepsilon=\zeta=0$).}\label{tab:running}
+\renewcommand{\arraystretch}{1.15}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+parameters & $\sigma=2049$, $\tau=4095$, $c=256$, $L_1=14$\\
+column lengths $j$ & $3,4,5,6,7,8,9,10,11,12$\\
+columns $K_j$ & $512,256,128,64,32,16,8,4,2,1$\\
+counts & $m=682$, $F=136$, $H=68$, $T=546$, $Q_d=339$\\
+derived & $a=426$, $x_0=5802$, $x_1=6346$, $\xi=4609$, $h=7577$\\
+runs (elements) & $R_1{:}\,86$, $R_2{:}\,256$, $M'{:}\,324$, $M''{:}\,316$, $U{:}\,171$, $W{:}\,204$\\
+block quads & $21+64+81+79+42=287$ of step $2$, $51$ of step $4$\\
+spare dominoes & $\{2985,2987\}$ ($R_1$), $\{8187,8189\}$ ($U$)\\
+loose quads & one: $\Lambda(2985,8187,2)$\\
+junk & $J=\{7577,8191\}$ (the hole and the single of $U$)\\
+quads & $Q_s=3+1+287+51=342$; surplus $Q_s-Q_d=3$; $4\cdot 3=14-2=C_1-|J|$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $n=4096$ (Table~\ref{tab:running}) the columns of length $3$, $7$, $11$ take the $546$
+triples ($a-F=290$ A-triples and $c=256$ C-triples), the columns of length $5$ and $9$ the $136$ fives, those of length $6$ and $10$ the
+$68$ sixes, and the $339$ demanded quads come from the $342$ produced; column~$1$, with cells
+$1,2,\dots,2^{13}$, takes $7577$ and $8191$ and then three surplus quads.
 
 \section{The balance of the prime 2}\label{sec:balance}
-\emph{To be written.}
+
+\emph{What and why.} By Proposition~\ref{prop:filling} only condition (D) is left, and by
+Corollary~\ref{cor:absorber} it suffices to check the hypotheses of the absorber for the sizes
+of the items: a coin chain $1,2,4,8^{K},w^{M}$ with (chain) and (max), and an even total. The
+coins $1,2,4$ are the three coin quads; the $8$'s are the block quads of the odd runs; the
+$w$'s are the C-triples, $w=4c$. Everything else is merely bounded.
+
+The items are: the groups on the columns $k\ge 3$, the surplus quads on column~$1$, and the cells
+of column~$1$ carrying the junk. Their sizes include
+\begin{itemize}
+\item $1,2,4$: the three coins (Table~\ref{tab:shapes}: $|x_1-(x_1+3)+2|=1$,
+$|(x_1+9)-(x_1+15)+4|=2$, $|(x_1-1)-(x_1+7)+12|=4$);
+\item $8$: each of the $K$ block quads of the odd runs (step $2$), wherever it is placed;
+\item $4c$: each of the $c$ C-triples.
+\end{itemize}
+
+\begin{lemma}[enough eights]\label{lem:K}
+$K>\frac{17N}{512}-13$; in particular $K\ge 1$ and $8K+8\ge 4c$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:exponents} (its table of $|S|,|B|$), $|S|+|B|\ge \frac{3N}{8}-\frac12$. The
+families, the hole and the gadget use $2m+2F+4H+11+2\varepsilon$ odd numbers: two for each of the
+$a-F$ A-triples and the $c$ C-triples ($2(a-F+c)=2m-2F$), four for each five and each six, ten
+for the coins, one hole, and $e,p^{2}$ if $\varepsilon=1$. By Lemma~\ref{lem:counts} the odd
+runs therefore contain together
+\[
+  O>\tfrac{3N}{8}-\tfrac12-\bigl(\tfrac{22N}{128}+6\bigr)-\bigl(\tfrac{18N}{512}+4\bigr)
+  -\bigl(\tfrac{36N}{1024}+8\bigr)-13=\tfrac{17N}{128}-31.5
+\]
+elements. A run of $\ell$ elements gives $\lfloor\ell/4\rfloor\ge(\ell-3)/4$ block quads, and
+there are at most $6$ odd runs, so $4K\ge O-18>\frac{17N}{128}-49.5$. Finally
+$8K+8>\frac{17N}{64}-91\ge\frac N8\ge 4c$ for $N\ge 8192$.
+\end{proof}
+
+\begin{lemma}[sizes are bounded]\label{lem:max}
+Every item has size at most $N^{2}/512$, and $N^{2}/512\le 4c(c-1)$.
+\end{lemma}
+
+\begin{proof}
+A group has length at most $6$ and entries at most $N$, so its size is at most $15N$
+(Lemma~\ref{lem:groupbound}), and $15N\le N^{2}/512$ since $N\ge 8192>15\cdot 512$. A junk cell
+$2^{i}$ with exponent $x$ has size $ix\le(L_1-1)N$. Write $L_1=t+1$ with $t=\lfloor\log_2N\rfloor
+\ge 13$; then $N\ge 2^{t}\ge 512(t+1)=512L_1$ (true for $t=13$, and the left side doubles while
+the right side grows by $512$ when $t$ increases by $1$). Hence $ix\le N^2/512$. Lastly, by (C5),
+$4c(c-1)>4(\frac N{32}-1)(\frac N{32}-2)=\frac{N^{2}}{256}-\frac{3N}8+8\ge\frac{N^{2}}{512}$.
+\end{proof}
+
+\begin{lemma}[parity switch]\label{lem:parity}
+If the sum of all sizes is odd, replace the C-triple $T(s'_0,b'_0)$ by the switched triple
+$T^{\ast}(s'_0,b'_0)=(\ov{v'_0},b'_0,s'_0)$ on the same cells. It is still zero-sum with the
+same entries, and its size $b'_0+2s'_0=3\tau-8c+6$ is odd and at most $2N$, so the sum of all
+sizes becomes even.
+\end{lemma}
+
+\begin{proof}
+By Table~\ref{tab:shapes} the size changes from $4c$ to $b'_0+2s'_0=(\tau+2)+2(\tau-4c+2)$, which
+is odd since $\tau$ is odd, and is at most $3\tau\le 3N/2$. The total changes by an odd
+number.
+\end{proof}
+
+\begin{theorem}\label{thm:large}
+For every $n\ge 4096$ the numbers $1,\dots,2n$ admit a solution.
+\end{theorem}
+
+\begin{proof}
+Fill the columns as in Proposition~\ref{prop:filling}, and apply Lemma~\ref{lem:parity} if
+necessary, so that the sum of the sizes is even. Take the coin chain consisting of the three
+coins, the $K$ block quads of step $2$ (size $8$), and $M=c-1$ C-triples other than
+$T(s'_0,b'_0)$ (size $w=4c$). (chain), $4c\le 8+8K$, is Lemma~\ref{lem:K}, and (max) holds
+because every size is at most $4c(c-1)\le 8+8K+4c(c-1)$ (Lemma~\ref{lem:max}). By
+Corollary~\ref{cor:absorber} there is a solution.
+\end{proof}
+
+For $n=4096$: $K=287$, so $8K+8=2304\ge 4c=1024$; the coin chain sums to
+$7+8\cdot 287+1024\cdot 255=263423$, while no size exceeds $N^{2}/512=131072$.
+
+\begin{remark}[on the formal version]\label{rem:col1}
+In the Lean development column~$1$ holds single cells only: the surplus quads are dissolved
+into their four cells, each an item of size at most $(L_1-1)N$. Then only the block quads
+placed on columns $k\ge 3$ count as eights, at most $Q_s-Q_d\le C_1/4\le N/2048$ fewer; the
+proof of Lemma~\ref{lem:K} has room for this ($\frac{17N}{64}-91-\frac{N}{256}\ge\frac N8$). The
+Lean development also adds the step-$4$ block quads as a level $16$ of the coin chain, which is
+not needed here.
+\end{remark}
 
 \section{Small \texorpdfstring{$n$}{n}}\label{sec:small}
 \emph{To be written.}
