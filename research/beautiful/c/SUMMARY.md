@@ -3,7 +3,8 @@
 ## Strongest results
 1. **Balance layer closed (PAPER, TESTED `balance.py`; BALANCE.md).** In the three-layer frame
    (Σ_T D(T) = 0 is the whole 2-adic condition): if the tiling contains one AP quad
-   {x, x+3d | x+d, x+2d} of each step d = 2, 4, …, 2^J with 2^J ≥ 3N/40 + 1, and one triple,
+   {x, x+3d | x+d, x+2d} of each step d = 2, 4, …, 2^J with 2^J ≥ 3N/40 + 1 (two per scale when
+   the parity switch is used; one suffices otherwise), and one triple,
    then mirror choices give Σ D = 0. Ingredients: (a) adjustable quad D ∈ {0, ±3d, ±4d, ±5d}
    independent of x (sign pattern + − − + has zero 0th and 1st moments); (b) ladder reach
    10(2^J − 1), one quad per scale (J ≥ 2); (c) greedy balance-scale lemma |S| ≤ max weight;

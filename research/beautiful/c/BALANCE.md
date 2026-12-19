@@ -10,7 +10,7 @@ D(T) depends on the tile and its internal order only. Labels: PAPER (proof here)
 All three lemmas hold (PAPER), with two sharpenings: **one AP quad per scale suffices** (the
 orchestrator's "two per scale" is twice what is needed), and **every tile of size 3, 4, 5 with
 entries in E(N) has an order with |D| < 3N/4** (PAPER), so a ladder with top step
-2^J ≥ 3N/40 + 1 always closes; such a power of two always fits in the odd run (N/4, N) (needs
+2^J ≥ 3N/40 + 1 always closes (two quads per scale if the parity switch is needed, §2); such a power of two always fits in the odd run (N/4, N) (needs
 only 3·2^J ≤ 3N/4 − 4, and the window [3N/40 + 1, N/4 − 4/3] has ratio > 2 for N > 34). Layer (L)
 needs **no inductive invariant at all** beyond "there is a ladder": it is re-solved from scratch
 in every generation by a greedy balance, so bounded re-tilings cost nothing. The ladder
@@ -93,12 +93,17 @@ quads/fives at N = 64, 128, 256 (max ratios 0.49, 0.54, 0.39); continuous hill-c
 entries in [N/4, N]: 1/2 (triples, 2v2 quads, fives), 2/3 (3v1 quads); the explicit five
 order: worst 0.66 N (`five_bound_check`).
 
-**Balance lemma (PAPER).** Suppose the tiling contains a ladder (one AP quad of each step 2, …,
-2^J, 2^J ≥ 3N/40 + 1) and at least one triple. Order every non-ladder tile by the bounds above;
-if Σ D is odd, put one triple in its even order (|D| = 2s + v < 3N) and place it first. Greedy
-mirroring of the non-ladder tiles leaves an even S with |S| ≤ 3N/4 (Greedy (a), (b); (b) needs
-Σ of the other |D|'s ≥ 3N, true as soon as there are a few dozen tiles). The ladder realises
-−S (Ladder lemma, R_J ≥ 10·3N/40 = 3N/4). Hence Σ_T D(T) = 0. ∎
+**Balance lemma (PAPER).** Suppose the tiling contains at least one triple and a ladder with
+two AP quads of each step 2, …, 2^J, 2^J ≥ 3N/40 + 1 (reach 20(2^J − 1) ≥ 3N/2). Order every
+non-ladder tile by the bounds above; if Σ D is odd, put one triple in its even order: its
+|D| = 2s + v = s + b < 3N/2 (s < N/2 because v > N/2). Greedy mirroring of the other non-ladder
+tiles gives |S| ≤ 3N/4 (Greedy (a)); adding the switched triple last on the lighter pan gives
+an even S with |S| ≤ max(3N/4, 3N/2) = 3N/2. The ladder realises −S. Hence Σ_T D(T) = 0. ∎
+*Variant with one quad per scale* (reach 10(2^J − 1) ≥ 3N/4): place the switched triple
+first; by Greedy (b) the end result is ≤ 3N/4 provided the other non-ladder |D|'s sum to at
+least 3N/4 (always true in practice: hundreds of tiles; not proved without data on the tiling,
+since single |D|'s can be tiny). Without a parity switch (Σ D already even) one quad per scale
+suffices unconditionally.
 TESTED end to end (`pipeline`): random disjoint triples of E(N), N = 256, 1024, 2048, 3 seeds.
 
 **Does the ladder fit?** Rung j is {x_j + k·2^j : k = 0..3}, x_j odd in (N/4, N − 3·2^j); the
