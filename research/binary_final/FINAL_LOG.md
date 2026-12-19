@@ -19,3 +19,4 @@ Owner of: `PowerProductsBinary.lean`, `lakefile.toml` (library `PowerProductsBin
   partial def, @[extern], unsafe); (d) 324 theorems, all within {propext, Classical.choice,
   Quot.sound}; `binary_of_designLOpen` printed; `binaryTheorem` not yet defined (skipped with a
   note; only listed main theorems may be skipped, any other unknown name fails).
+- `research/binary_final/LEAN_MAP.md` v1 (top-down map, statuses as of 22:30).
