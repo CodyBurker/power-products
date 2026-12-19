@@ -298,10 +298,160 @@ of the paper does the same for every $n\ge 4096$: fill the columns with zero-sum
 every exponent once, put the leftovers into column $1$, and choose signs.
 
 \section{Signed groups and their defects}\label{sec:groups}
-\emph{To be written.}
+
+\emph{What and why.} Condition (Z) is local: it only asks that each column be filled with
+exponents whose signed sum is zero. We fill columns with short blocks of this kind. This
+section records how a block contributes to (D); the answer is a single integer per block,
+independent of where the block sits.
+
+\begin{definition}\label{def:group}
+A \emph{signed group} is a finite sequence $g=(g_0,g_1,\dots,g_{\ell-1})$ of nonzero integers;
+$|g_0|,\dots,|g_{\ell-1}|$ are its \emph{entries} and $\ell$ its \emph{length}. It is
+\emph{zero-sum} if $g_0+\dots+g_{\ell-1}=0$. Its \emph{defect} is
+\[
+  \delta(g)=\sum_{j=0}^{\ell-1} j\,g_j .
+\]
+We write negative terms with a bar: $(s,\ov{s+v},v)$ means $(s,-(s+v),v)$.
+\emph{Placing} $g$ on a column $k$ from position $i_0$ means: the cell $k\,2^{i_0+j}$ gets the
+exponent $|g_j|$ and the sign of $g_j$, for $j=0,\dots,\ell-1$. \emph{Flipping} $g$ means
+replacing it by $-g=(-g_0,\dots,-g_{\ell-1})$, i.e.\ exchanging the sides of all its pairs.
+\end{definition}
+
+\begin{lemma}\label{lem:defect}
+If a zero-sum group $g$ is placed on any column from any position $i_0$, its cells have signed
+exponent sum $0$ and contribute exactly $\delta(g)$ to the sum in~(D). Flipping $g$ keeps it
+zero-sum and negates its defect.
+\end{lemma}
+
+\begin{proof}
+The cell of position $i_0+j$ contributes $(i_0+j)g_j$, and
+$\sum_j (i_0+j)g_j=i_0\sum_j g_j+\delta(g)=\delta(g)$. Clearly $\delta(-g)=-\delta(g)$.
+\end{proof}
+
+So once the columns are filled with zero-sum groups, (Z) holds whatever the orientations, and
+(D) becomes a condition on signed defects only. A single cell of column~$1$ at position $i$ with
+exponent $x$ is the group $(x)$ placed from position $i$; it is not zero-sum, which is harmless
+because column~$1$ is exempt from~(Z), and it contributes $\pm ix$.
+
+Table~\ref{tab:shapes} lists all the group shapes used later. Each line is verified by adding
+the terms (zero-sum) and by computing $\sum_j j g_j$ (defect); the second computation is
+shown below the table.
+
+\begin{table}[ht]
+\caption{The group shapes. All are zero-sum; the last column is the defect.}\label{tab:shapes}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+shape & signed group (placement order) & defect $\delta$\\
+\midrule
+triple $T(x,y)$ & $(x,\ \ov{x+y},\ y)$ & $y-x$\\
+switched triple $T^{\ast}(x,y)$ & $(\ov{x+y},\ y,\ x)$ & $y+2x$\\
+five $\Phi(\xi;s,v)$ & $(\xi+2,\ \ov{\xi},\ s,\ \ov{s+v+2},\ v)$ & $v-s-\xi-6$\\
+six $X(y)$ & $(y+2,\ \ov{y},\ \ov{y+4},\ y+6,\ y+1,\ \ov{y+5})$ & $-(y+11)$\\
+block quad $Q(x,d)$ & $(x,\ \ov{x+d},\ \ov{x+2d},\ x+3d)$ & $4d$\\
+loose quad $\Lambda(A,B,d)$ & $(\ov{A+d},\ A,\ B+d,\ \ov{B})$ & $A-B+2d$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\small The defects, line by line: $-(x+y)+2y$; $\ y+2x$; $\ -\xi+2s-3(s+v+2)+4v$;
+$\ -y-2(y+4)+3(y+6)+4(y+1)-5(y+5)$; $\ -(x+d)-2(x+2d)+3(x+3d)$; $\ A+2(B+d)-3B$.}
+\end{table}
+
+A block quad uses four consecutive terms $x,x+d,x+2d,x+3d$ of a progression of step $d$; a loose
+quad uses two \emph{dominoes} $\{A,A+d\}$ and $\{B,B+d\}$ of the same difference $d$. A six uses
+the six numbers $y,y+1,y+2,y+4,y+5,y+6$ of a window of length $7$. For example, the block quad
+$Q(15,2)=(15,\ov{17},\ov{19},21)$ of Section~\ref{sec:example12} has defect $8$, and the triple
+$T(9,14)=(9,\ov{23},14)$ has defect $5$.
+
+\begin{lemma}\label{lem:groupbound}
+A signed group of length at most $6$ with entries at most $N$ has $|\delta|\le 15N$.
+\end{lemma}
+
+\begin{proof}
+$|\delta|\le (0+1+2+3+4+5)N$.
+\end{proof}
 
 \section{The absorber}\label{sec:absorber}
-\emph{To be written.}
+
+\emph{What and why.} After the columns are filled, we must choose an orientation for every group
+(and every cell of column~$1$) so that the signed defects add up to $0$. The defects are
+integers of very different sizes, and almost all of them are uncontrolled. The tool is the
+classical notion of a complete sequence: a few small, controlled defects ($1,2,4,8,\dots$) can
+absorb any combination of the large ones.
+
+\begin{definition}\label{def:complete}
+A finite sequence $(d_1,\dots,d_r)$ of nonnegative integers is \emph{complete} if
+$d_j\le 1+d_1+\dots+d_{j-1}$ for every $j$.
+\end{definition}
+
+For example $(1,2,4,8,8,8)$ is complete, and so is any sequence obtained from a complete one by
+appending terms that are at most $1$ plus the sum of everything before them.
+
+\begin{lemma}\label{lem:complete}
+Let $(d_1,\dots,d_r)$ be complete with sum $\Sigma$. Every integer $t$ with $|t|\le\Sigma$ and
+$t\equiv\Sigma\pmod 2$ can be written as $t=\eta_1d_1+\dots+\eta_rd_r$ with
+$\eta_j\in\{+1,-1\}$.
+\end{lemma}
+
+\begin{proof}
+Induction on $r$; for $r=0$ we have $t=\Sigma=0$. Let $r\ge 1$ and $\Sigma'=\Sigma-d_r$, the sum
+of the complete sequence $(d_1,\dots,d_{r-1})$. Put $\eta_r=+1$ if $t\ge 0$ and $\eta_r=-1$
+otherwise, and $t'=t-\eta_rd_r$. Then $t'\equiv \Sigma-d_r=\Sigma'\pmod 2$. If $|t|\ge d_r$ then
+$|t'|=|t|-d_r\le \Sigma'$. If $|t|<d_r$ then $|t'|=d_r-|t|\le d_r\le \Sigma'+1$ by completeness,
+and $|t'|\ne\Sigma'+1$ by parity, so again $|t'|\le\Sigma'$. By induction
+$t'=\sum_{j<r}\eta_jd_j$, hence $t=\sum_{j\le r}\eta_jd_j$.
+\end{proof}
+
+\begin{example}
+The sequence $(1,2,4,8,8,21)$ is complete ($21\le 1+23$) with even sum $44$. The proof, run
+with $t=0$, chooses $+21$, then $-8,-8,-4,-2$ and finally $+1$: indeed
+$21-8-8-4-2+1=0$.
+\end{example}
+
+We use Lemma~\ref{lem:complete} with $t=0$ in the following form. A \emph{coin chain} consists
+of one $1$, one $2$, one $4$, $K$ copies of $8$ and $M$ copies of a number $w$.
+
+\begin{proposition}[absorber]\label{prop:absorber}
+Let $d_1,\dots,d_r\ge 0$ be integers with even sum. Suppose that among them there are distinct
+indices carrying the values of a coin chain $1,2,4,8^{K},w^{M}$ with $K\ge 1$ and
+\[
+  w\le 8+8K, \tag{chain}
+\]
+and that every $d_j$ satisfies
+\[
+  d_j\le 8+8K+Mw. \tag{max}
+\]
+Then there are signs $\eta_j\in\{\pm1\}$ with $\sum_j\eta_jd_j=0$.
+\end{proposition}
+
+\begin{proof}
+Order the $d_j$ so that the coin chain comes first, as $1,2,4,8,\dots,8,w,\dots,w$, and the other
+terms follow in any order. This sequence is complete: $1\le 1$, $2\le 2$, $4\le 4$, each $8$ is
+at most $1+7$, each $w$ is at most $1+(7+8K)$ by (chain), and each later term is at most
+$1+(7+8K+Mw)$ by (max), which is $1$ plus the sum of the chain. Apply Lemma~\ref{lem:complete}
+with $t=0$, which is allowed because the total is even.
+\end{proof}
+
+The following corollary is the form in which the absorber is used. An \emph{item} is either a
+zero-sum group placed on a column $k\ge 3$, or a group or a single cell placed on column $1$;
+its \emph{size} is the absolute value of its defect (of $ix$ for a single cell $2^{i}$ with
+exponent $x$).
+
+\begin{corollary}\label{cor:absorber}
+Suppose that the cells of $\Bset$ other than the gadget cells are filled with items, using every
+exponent of $\Eset$ other than the gadget exponents exactly once, that every item on a column
+$k\ge 3$ is zero-sum, and that the sizes of the items satisfy the hypotheses of
+Proposition~\ref{prop:absorber}. Then there is a solution for $n$.
+\end{corollary}
+
+\begin{proof}
+Take the signs $\eta$ of Proposition~\ref{prop:absorber} and orient every item so that its
+defect is $\eta$ times its size (flip it if necessary). The groups on columns $k\ge 3$ remain
+zero-sum, so (Z) holds (Lemma~\ref{lem:defect}); the contributions to (D) are the oriented
+defects, whose sum is $\sum\eta_jd_j=0$. For $n\equiv 1\pmod 4$ the gadget is oriented as in
+(G). Proposition~\ref{prop:reduction} gives the solution.
+\end{proof}
 
 \section{Design L}\label{sec:designL}
 \emph{To be written.}
