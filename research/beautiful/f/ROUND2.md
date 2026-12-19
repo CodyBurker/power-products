@@ -54,3 +54,39 @@ d ≤ N/10, x ∈ (N/2, N − 3d]); it never touches the small exponents S = odd
 does not compete with the triples (each triple needs ≥ 1 element of S, T9; |S| ≈ N/8 ≥ p ≈ 0.0823 N).
 Evens: each triple has exactly 1 even, each five 1 or 3; p + q ≈ 0.1 N ≤ N/8 evens: compatible, with
 ≈ 0.025 N evens left for (2,2)/(0,4) quads or (2,3) fives.
+
+## C. Forcedness: "each obstacle forces the next invention" (storyboard chain)
+
+Each step states what ANY solution / any tiled design must contain, with its assumption.
+1. **Cancel every odd prime.** Simplest sufficient rule: each odd part k has zero signed exponent
+   sum (Z). [choice; only n ≡ 1 mod 4 is forced to break it, step 9]
+2. **A zero-sum group needs ≥ 3 numbers** (1 or 2 distinct positive numbers never cancel). Hence
+   under Z only columns with ≥ 3 cells can hold bases: the bases are FORCED to be B(N) and the
+   exponents E(N) = cells of the columns with ≤ 2 cells (T1). Count: exactly half (density
+   1 − 1/4 − 2/8), because the smallest identity a + b = c has 3 terms.
+3. **The shortest columns (3 cells) force a + b = c**, and a sum of two numbers > N/4 that stays
+   ≤ N needs a summand < N/2: a **second scale** is forced (T9c). The small exponents are exactly
+   twice the 3-columns (|S| = 2c₃ ± 2, T9d): the supply is critical.
+4. **Columns of height 5 force a 5-term group** (5 is not 3 + something ≥ 3), with signs 3 against 2
+   (T3); q ≥ #(height-5 columns) ≈ N/64. Every L ≥ 6 is a sum of 3s and 4s: no larger tile is forced.
+5. **Powers of two do not cancel inside a column:** a 3-column is never 2-adically balanced,
+   |D| ≥ 4, and |D| = 4 exactly for (m−2, −2m, m+2) (T4, the R4 rule, forced by minimality). So the
+   2-adic sum must be cancelled ACROSS tiles: a global steering is forced.
+6. **Self-cancellation cannot do it alone** (T11): if every 5- and 6-column were self-cancelling,
+   ≥ N/8 + N/192 even exponents would be needed, only N/8 exist. Some tiles must carry genuine,
+   steerable D.
+7. **The smallest translation-invariant ("coin") tile is a quad** (B2): D independent of the
+   position on the number line needs balanced signs (even size) and Σ pos·sign = 0; size 4 is
+   minimal and the sign-by-position pattern is forced to be + − − + / − + + −. With an AP the
+   values are {0, ±3d, ±4d, ±5d} (B1): two coins per scale make a complete purse (ladder).
+8. **Parity** (T5): the zero-sum tiles hold an even number of odd exponents; when #odd(E) is odd
+   (n ≡ 4, 7 mod 8 in the exact classes) one odd exponent must stay outside every tile: the pair
+   1^z on the cell 1 is forced as the parity outlet.
+9. **n ≡ 1 (mod 4) is one base short:** any solution must break Z, in ≥ 2 odd parts, and with
+   exactly 2 they are powers of one m: the square gadget (m², m) is the minimal possibility (T2).
+   In the frame its column must be tall enough (A3).
+10. **n ≡ 2 (mod 4) has one base too many:** one cell must become an exponent; using the number 1
+   works iff n ≡ 2 (mod 8); for n ≡ 6 (mod 8) parity forbids it (A2) and another cell (e.g. the top
+   of column 1) is used.
+Not forced (honest list): the ladder itself (T10: balanced designs exist without it at small N),
+R4 (only minimal), the exact inventory (only B's polytope), the particular families of triples.
