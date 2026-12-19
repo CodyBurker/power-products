@@ -1,6 +1,7 @@
 # HANDOFF — how to resume the beautiful-proof program after a context reset or a new session
 
-1. Read `MISSION.md` (verbatim owner text), then `STATUS.md`, `RESEARCH_PLAN.md`, then
+1. Read `MISSION.md` and `MISSION_ADJUSTMENT_1.md` (verbatim owner texts), then `SYNTHESIS_1.md`,
+   `STATUS.md`, `RESEARCH_PLAN.md`, then
    `DISCOVERIES.md`, `CONJECTURES.md`, `OBSTRUCTIONS.md`, `ELEGANCE_SCORECARD.md`, `BEST_PROOF.md`.
 2. `git fetch --all --prune`; the agents' work is on `origin/exp/beauty-a` … `exp/beauty-h`, each
    with `research/beautiful/<x>/LOG.md` and `SUMMARY.md` (read the SUMMARY files first:

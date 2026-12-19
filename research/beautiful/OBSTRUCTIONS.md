@@ -19,3 +19,22 @@ construction into the failure of an approach (MISSION §11).
 ## New obstructions (newest last)
 
 (none yet)
+
+### Round 1 (2026-12-19). Each entry: statement — assumption that it needs.
+- C4 / T11 (Agents C, F; PAPER for N > 2115, TESTED 496 ≤ N ≤ 40000): no design in which every
+  tile is self-cancelling — any tile alphabet; only the even-exponent budget is used.
+- T4 (F): a length-3 column is never 2-adically balanced — column rule.
+- T5 (F): an odd new exponent cannot be absorbed by re-tiling alone; column 1 carries the parity.
+- T6/T7 (F): no family of column-rule designs is closed under n → 2n+1 (n ≡ 1 needs the square);
+  corrections at heights 3–6, 8 are never local to the doubled pair.
+- T8 (F): the minimal triple {m−2, m+2 | 2m} on all length-3 columns is impossible for
+  N mod 32 ∈ {4, 6, 12, 20}.
+- T9 (F): with minimal triples everywhere, 6-/7-groups are forced.
+- B-NEG (B): with exactly doubling supply and no creation of odd tiles, a zero-reserve inventory
+  dies at the first positive digit correction; children of quads never yield a 3 + 5.
+- N-A1..3 (A): pair-local moves cannot feed the tallest column; no canonical history-free packing.
+- H-F2, H-F7 (H): a column 1 holding only odd singles cannot fill column 3 after doubling; at
+  N = 32 the doubled tiles cannot be repacked at 64 without changing a tile (base needs
+  flexible columns).
+- E (E): reflection x ↦ N+1−x fixes no solution (n ≤ 8); quads alone cover at most 4/15 (one
+  level) / 0.556 (two levels) of the demand.

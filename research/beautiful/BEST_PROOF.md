@@ -10,3 +10,7 @@ four residue classes, a square gadget, three chains of intervals) and the thresh
 **Challenger: the doubling recursion.** Not a proof yet. See DEPENDENCIES.md for what is open,
 and the agents' SUMMARY.md files. This file is rewritten whenever a candidate becomes a complete
 PAPER proof that survives adversarial review.
+
+**After round 1 (2026-12-19):** still Design L. Two challengers share the frame of
+`SYNTHESIS_1.md` (tiles / clock / ladder): an explicit tiling (O1) and the recursive tiling (O2).
+Neither is a complete PAPER proof yet.

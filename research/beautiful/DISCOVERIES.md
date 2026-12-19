@@ -74,3 +74,44 @@ All PAPER (proofs in that file) and TESTED (ranges there); independent scripts.
 - F8 (R1, R3 confirmed; R3 strengthened). |E(2n)| = n, n+1, n−1, n for n ≡ 0, 1, 2, 3 (mod 4);
   for n ≡ 1 (mod 4) every solution, with no design assumption, has a base a with 4·odd(a) > N
   and hence couples two columns through a shared prime.
+
+
+### 2026-12-19, round 1 (all agents; details and proofs on the branches; see SYNTHESIS_1.md)
+- U1 (Agents H, C, D independently; PAPER; TESTED N < 2^13 incl. odd N). The map
+  Φ(2^i·m) = {2^i(2m−1), 2^i(2m+1)} on the whole board is injective with image {1..2N} up to one
+  lost and one orphan cell per block of 1s of N (D's frontier theorem: K_i(2M) = 2K_i(M) + 1 +
+  2(b_{i−1} − b_i); checked by F for M < 2^14). On exponents it is the split, on cells it sends
+  column m to columns 2m ± 1 level by level, column 1 to columns 1 and 3. The cell-wise doubled
+  design has total torque exactly 4·D(N). "The board 1…2n is two interleaved copies of 1…n,
+  torn once per block of binary 1s."
+- D-ends (Agent D; TESTED N < 2000). E = one run of consecutive odd numbers ∪ one step-4 run of
+  numbers ≡ 2 (mod 4); every transition changes E by ≤ 1 element at each of the four run ends
+  (table in d/LOG.md). Δ = |E| − |B| obeys Δ(2N) = 2Δ(N) + 2ε₁ − 4ε₂.
+- B-clock (Agent B; PAPER; TESTED N ≤ 8000; cross-checked by F). Charge = size − 4. Packing
+  theorem: an inventory (≤ p threes, ≤ q fives, fours free) fits the columns iff
+  q − p ≡ ΣL (mod 4) and five linear inequalities hold (SYNTHESIS_1 §1). Exceptional heights
+  {3, 5, 6, 7, 11} only. Doubling law for the demands (digit corrections cancel over 4
+  generations) and reserve theorem μ' ≥ 2μ − e − K.
+- A-propagation (Agent A; PAPER; TESTED chains to N ≈ 2^75). Height law (one rule per set bit);
+  Theorem A: with a constant bank of 8- and 9-columns, copy swaps, a feed and ≤ 5 switch flips
+  per generation keep all columns packed under N → 2N and N → 2N+2 (given the arithmetic
+  interfaces). Alphabet {3, 4, 5} is forced.
+- C-shadows (Agent C; PAPER). δ of a twin pair depends only on the 1/2-pattern (shadow) of the
+  tile; parity of D(T) is translation invariant ("even tiles") and hereditary; mirrored twins of
+  one-parity quads give free ±4, ±8.
+- F-forced (Agent F; PAPER unless said). T1 the base set is forced under the column rule (the
+  threshold N/4 is not a choice; density 1/2 comes from 3-term identities); T2 for n ≡ 1 (mod 4)
+  the square (m², m) is the minimal exception; T4 a triple is never balanced, |D| ≥ 4 with
+  equality exactly for {m−2, m+2 | 2m}; T5 column 1 must carry the parity; T9 with minimal
+  triples the 6-/7-groups are a forced price; T10 (TESTED N ≤ 176) designs exist with all
+  columns of length ≥ 4 self-balanced; N1 corrected (17+19+21 = 27+30).
+- G-quads (Agent G; TESTED brute force; made precise by the orchestrator). The AP quad
+  {x, x+3d | x+d, x+2d} with side pattern + − − + has D ∈ {0, ±3d, ±4d, ±5d} independent of x.
+  Every triple contains a small exponent (odd, ≤ N/2); one orientation has capacity ≈ N/16,
+  both ≈ N/10. Design L-lite v1 (no coins, no levels) TESTED n ∈ [1914, 4200].
+- E-small (Agent E; TESTED). All solutions for n ≤ 7 enumerated (1, 2, 2, 77, 214 up to side
+  swap = half of Hoffman's counts); numbers with a prime factor > N/3 are never bases; one-ratio
+  skeletons have base density (3r − 2)/r³ = 1/2 exactly for r = 2.
+- Frame (orchestrator; PAPER, elementary; SYNTHESIS_1 §1–§4). A solution = tiling of E (T) +
+  inventory fits the heights (C) + Σ D(T) = 0 (L); the three layers are independent. Ladder: two
+  AP quads per dyadic step realise every even value up to 10·2^J and replicate under doubling.

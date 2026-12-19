@@ -44,3 +44,18 @@ H5, H6 open.
 ## From the agents (newest last)
 
 (none yet)
+
+
+## After round 1 (2026-12-19; see SYNTHESIS_1.md)
+- H5 answered (Agent D): generalised instances = arbitrary staircases; the split is an exact
+  self-map of that class. H7 confirmed in the frame (cell 1 is the free slot; for n ≡ 2 the
+  number 1 is an exponent). H8 confirmed as far as stated (D-ends, dominoes).
+- K1 (orchestrator, PAPER sketch, unchecked): Ladder and Balance lemmas of SYNTHESIS_1 §2.
+- K2 (orchestrator, CONJECTURE): explicit tiling of E by triples s + v = b, off-by-2 fives,
+  domino quads and a ladder with (p, q) in B's polytope, for every n ≥ n₀ in all four classes
+  (open problem O1).
+- K3 (orchestrator, CONJECTURE): Q(n) = "tiling with margin and ladder" satisfies
+  Q(n) ⇒ Q(2n) ∧ Q(2n+1) with a bounded re-tiling at the chain ends (open problem O2).
+- K4 (Agent F, CONJECTURE): T8's class n ≡ 3 (mod 16) and the old N3 failure are one mechanism.
+- K5 (Agent E, CONJECTURE): a number is forced to be an exponent in every solution iff it has a
+  prime factor > N/3 (TESTED n = 6, 7).

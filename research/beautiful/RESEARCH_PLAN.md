@@ -42,3 +42,12 @@ translation-invariant zero-sum tiles into binary columns; the split x ↦ 2x ± 
 tile inventory exactly; the column demands double up to digit corrections; a reserve of
 flexible columns absorbs the corrections; opposite orientations of siblings make the 2-adic
 balance cheap; residues and N → 2N + 2 are states of a small automaton.
+
+
+## Round 2 (2026-12-20; owner's MISSION_ADJUSTMENT_1.md; reasoning in SYNTHESIS_1 §7)
+Allocation: 35% recursion (D, X), 35% L-lite and simplification (G, F), 15% alternatives (E),
+10% obstructions and review (F, H), 5% synthesis (orchestrator, H). Open problems O1–O6 and the
+roster are in SYNTHESIS_1 §6 and STATUS.md. Working hypothesis replaced by the frame
+(SYNTHESIS_1 §1): tiles / clock / ladder; L-lite and the recursion both supply the tiling.
+Order of value: O1 gives the first complete simplified proof (baseline); O2 gives the
+explanation and is the Tier A/S target; neither is dropped when the other succeeds.
