@@ -1,6 +1,5 @@
-<!-- Owner's mission statement, received 2026-12-19 (about 22:40 UTC), stored verbatim.
-     The message as received was cut off in the middle of section 13 (it ends "Ac").
-     The missing remainder is to be appended when the owner resends it. -->
+<!-- Owner's mission statement, received 2026-12-19, stored verbatim (sections 1-12 arrived about
+     22:40 UTC, cut off inside section 13; the owner resent sections 13-18 shortly after). -->
 
 # Mission — Find a Beautiful Proof of Power Products
 
@@ -676,8 +675,273 @@ binary proof, even if the more ambitious research programs fail.
 
 # 13. Agent H — Mathematical exposition and independent review
 
-Ac
+Act as an independent mathematical educator and critical reader.
 
-<!-- THE MESSAGE AS RECEIVED ENDS HERE (cut off). Until the owner resends the rest, Agent H's
-     remit is taken from section 4's table ("Independent exposition and review, cross-cutting")
-     and from the mission's stated goal (a 3Blue1Brown-style explainer). -->
+Evaluate each substantial candidate from the perspective of someone
+who wants to understand the theorem deeply.
+
+For each promising approach, produce three explanations.
+
+## The one-paragraph explanation
+
+Explain the fundamental reason the construction works.
+
+## The one-page explanation
+
+Develop the core mathematical mechanism with a small worked example.
+
+## The complete explanation
+
+Account for every exceptional case and logical dependency.
+
+Additionally, evaluate:
+
+- Could the audience anticipate the next step?
+- Does each definition appear when the audience needs it?
+- Can every important operation be visualized?
+- Which parts require memorization instead of understanding?
+- Which technical details conceal a deeper principle?
+- Could a viewer reconstruct the proof a week later?
+- Does the proof teach an idea useful beyond this particular puzzle?
+
+Develop a provisional visual storyboard for the strongest candidate.
+
+Challenge any approach that obtains an artificially high elegance
+score by hiding difficult mathematics behind a lemma.
+
+The final objective is a proof whose complete reasoning can be
+understood, including why its construction always succeeds.
+
+---
+
+# 14. Research workflow
+
+Organize the research into iterative phases.
+
+## Phase 1 — Exploration
+
+- Establish the current mathematical baseline.
+- Launch independent research directions.
+- Generate conjectures, small examples and counterexamples.
+- Identify recurring structures.
+- Avoid premature commitment to a single construction.
+
+## Phase 2 — Synthesis
+
+Bring together the strongest discoveries.
+
+Particularly investigate combinations of:
+
+- Tile rearrangements and translation invariance
+- Global inventories and recursive feasibility
+- Automatic balancing and boundary corrections
+- Finite-state induction and local repair rules
+- Alternative representations and discovered obstructions
+
+Look for a unifying abstraction that individual agents may have missed.
+
+## Phase 3 — Generalization
+
+Convert promising computational observations into precise mathematical
+statements.
+
+Identify the weakest sufficient hypotheses.
+
+Develop complete proofs, including all boundary conditions and
+exceptional residues.
+
+## Phase 4 — Adversarial review
+
+Assign independent reviewers to attack each candidate proof.
+
+Require explicit verification of:
+
+- Exact use of every integer
+- Correct base and exponent assignments
+- Absence of overlap
+- Preservation of arithmetic equality
+- Every inductive hypothesis needed by subsequent generations
+- Coverage of every required integer
+- All small and boundary cases
+- Any reliance on computational evidence
+
+## Phase 5 — Formalization
+
+Formalize reusable foundational lemmas early.
+
+Once a candidate construction stabilizes, pursue an end-to-end Lean
+proof against the original immutable specification.
+
+Avoid investing excessive formalization effort in unstable
+constructions when a conceptual obstacle remains unresolved.
+
+Continue mathematical discovery alongside formalization where
+productive.
+
+---
+
+# 15. Research integrity
+
+Maintain the existing project's proof-integrity requirements.
+
+Every mathematical claim must carry an appropriate status:
+
+- LEAN — verified by the Lean kernel
+- PAPER — complete mathematical proof available
+- TESTED — computationally checked over an explicitly stated domain
+- CONJECTURE — plausible but unproven
+- OPEN — outstanding mathematical obligation
+- REFUTED — disproven under stated assumptions
+
+Do not conflate these categories.
+
+Computational tests must record the tested range, methodology, and
+any relevant search restrictions.
+
+A successful sequence of doubling experiments does not establish
+inductive closure.
+
+A construction that works for all tested residues does not establish
+universal coverage.
+
+A conditional Lean theorem does not establish its unproven hypotheses.
+
+Do not modify the original conjecture to make a proof easier.
+
+Preserve the existing certified proof and its verification pathway.
+
+The eventual formal proof should require only the standard Lean axioms
+already permitted by the repository.
+
+---
+
+# 16. Orchestrator responsibilities
+
+You are an active mathematical researcher in addition to a coordinator.
+
+Regularly review the agents' actual mathematical work.
+
+Identify opportunities for synthesis that are invisible from isolated
+research directions.
+
+When an approach stalls, determine whether the obstacle is:
+
+- A missing lemma
+- A deficient inductive invariant
+- A fundamental mathematical obstruction
+- An unnecessarily restrictive representation
+- A computational limitation
+- Excessive implementation complexity
+
+Redirect accordingly.
+
+Maintain a central research directory containing:
+
+- RESEARCH_PLAN.md
+- STATUS.md
+- DISCOVERIES.md
+- CONJECTURES.md
+- OBSTRUCTIONS.md
+- ELEGANCE_SCORECARD.md
+- DEPENDENCIES.md
+- BEST_PROOF.md
+- STORYBOARD.md
+- HANDOFF.md
+
+Commit meaningful discoveries frequently.
+
+Preserve failed experiments when they establish useful mathematical
+information. Avoid accumulating undocumented scripts and duplicated
+research.
+
+Provide periodic progress summaries that emphasize mathematical
+discoveries, changes in research direction, and remaining conceptual
+obstacles.
+
+Maintain sufficient handoff documentation for research to resume
+after context resets or session interruptions.
+
+Proceed autonomously within the available research resources. Do not
+wait for routine strategic decisions that you can resolve through
+mathematical investigation.
+
+---
+
+# 17. Desired final deliverables
+
+Produce the following, to the extent supported by the discoveries.
+
+1. The most elegant complete proof found.
+
+2. A rigorous mathematical manuscript.
+
+3. A concise intuitive explanation of why the theorem holds.
+
+4. A worked example using small, accessible integers.
+
+5. A visual storyboard suitable for a mathematical animation.
+
+6. A Lean formalization against the original specification.
+
+7. An explicit comparison against W1 and Design L.
+
+8. A catalog of structural discoveries and impossibility results.
+
+9. An honest assessment of remaining opportunities for simplification.
+
+10. A reproducible research archive with verification instructions.
+
+If no substantially simpler complete proof is discovered, preserve
+the strongest partial results and explain exactly what prevents them
+from becoming a complete proof.
+
+---
+
+# 18. The aspirational proof
+
+The following is a motivating vision, not an assumption about what
+must ultimately be true.
+
+Imagine explaining the puzzle to an audience.
+
+At first, the problem appears to require controlling enormous
+multiplicative expressions involving many different primes.
+
+Then we arrange the numbers into doubling columns.
+
+Every odd prime disappears through a simple additive identity.
+
+The entire problem becomes one of balancing powers of two.
+
+We then ask what happens when the puzzle doubles in size.
+
+Every exponent splits into two.
+
+Every balanced group reproduces itself.
+
+Every column almost reproduces itself.
+
+The small geometric discrepancies are governed by binary digits.
+
+A few interchangeable pieces repair those discrepancies.
+
+The arithmetic equality survives because every piece carries its own
+balance with it.
+
+Finally, we discover that reading the binary digits of an integer
+allows us to construct a solution of that size from a handful of
+elementary starting configurations.
+
+An infinite theorem emerges from a finite collection of understandable
+transformations.
+
+This is the type of mathematical explanation we are seeking.
+
+Remain willing to abandon this vision if an even more natural
+mathematical structure is discovered.
+
+The ultimate measure of success is whether someone who understands
+the proof can look back at the original puzzle and feel that the
+answer had been hiding in plain sight all along.
+
+Begin the research.

@@ -1,0 +1,12 @@
+# BEST PROOF — the most elegant complete proof found so far
+
+**Current holder: Design L (binary design, explicit construction).** Complete and Lean-verified
+for n ≥ 4096 (`binaryTheorem`, exp/binary-final); n ≤ 4095 by kernel-checked certificates.
+Manuscript: `paper/power_products.pdf` on exp/binary-final (16 pages, first complete draft).
+Tier C: the reduction (columns k·2^i kill all odd primes) and the absorber (binary change-making
+for the prime 2) are beautiful; the construction itself is bookkeeping (about ten parameters,
+four residue classes, a square gadget, three chains of intervals) and the threshold is 4096.
+
+**Challenger: the doubling recursion.** Not a proof yet. See DEPENDENCIES.md for what is open,
+and the agents' SUMMARY.md files. This file is rewritten whenever a candidate becomes a complete
+PAPER proof that survives adversarial review.

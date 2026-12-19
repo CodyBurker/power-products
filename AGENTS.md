@@ -9,9 +9,10 @@ The conjecture is proven in Lean (master, `power_products_proven`; and the binar
 `exp/binary-final`). The standing mission is now **`research/beautiful/MISSION.md`** (the owner's
 text, verbatim): discover a substantially more elegant proof (target Tier A, stretch Tier S), fit
 for a 3Blue1Brown-style explainer, with a portfolio of research agents A–H. Read it first, then
-`research/beautiful/STATE.md` (the orchestrator's running state: research map, agents, branches,
-findings, next steps), and keep STATE.md current. Never modify or compromise the certified proofs.
-After a context compaction or in a new session: re-read both files before doing anything else.
+`research/beautiful/HANDOFF.md` and `STATUS.md` (the orchestrator's running state; the central
+directory also holds RESEARCH_PLAN, DISCOVERIES, CONJECTURES, OBSTRUCTIONS, ELEGANCE_SCORECARD,
+DEPENDENCIES, BEST_PROOF, STORYBOARD), and keep them current. Never modify or compromise the certified proofs.
+After a context compaction or in a new session: re-read MISSION.md, HANDOFF.md and STATUS.md before doing anything else.
 
 ## Start here (every session)
 
