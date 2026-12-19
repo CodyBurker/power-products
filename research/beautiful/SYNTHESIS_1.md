@@ -136,3 +136,37 @@ explanation of the bulk and O1 carries the proof); (b) the ladder needs AP quads
 ≈ N/10 disjoint from the triples' material: to be checked in O1/O3; (c) B's packing proof relies
 on a cited lattice-polygon theorem for the no-discard version: the "with discard" version used
 here has a self-contained staircase proof, to be re-checked by H.
+
+## 8. Errata and review findings (2026-12-20, after Agents C, D, E, G, H reported)
+
+- §1 (C), **discard gap (Agent H's review, h/REVIEW_ROUND2.md)**: B's packing theorem is correct
+  and self-contained in its "with discard" form, but the frame cannot discard: every exponent
+  must sit on a cell, and unused odd tiles can in general NOT be re-cut into quads (at N = 32,
+  666 of 1398 disjoint (3-tile, 5-tile) pairs cannot). Layer (C) therefore needs an *exact*
+  statement: either the inventory is generated exactly (explicit tiling: one odd tile per column
+  by L mod 4, as in G's TILING.md), or a surplus lemma (neutral packs {3,5}, {3,3,3,3},
+  {5,5,5,5} replacing 2, 3, 5 fours of one column). Open for the recursion; assigned to B.
+- §2: the parity move is large (the parity-changing order of a triple has |D| = 2s + v between
+  N and 3N/2). Use Agent C's statement (c/BALANCE.md): one triple + two AP quads per step up to
+  2^J ≥ 3N/40 + 1; one quad per step suffices when no parity switch is needed.
+- §4, class n ≡ 1: the tile a + 2e = b + c on three cells of column p is not translation
+  invariant (its three cells sum to ∓2e): it must sit at the bottom of column p, with
+  L_p − 3 ∈ {0} ∪ [3, ∞).
+- Frame lemma: state t ≥ 3 and the class restriction explicitly (H). Otherwise confirmed (H),
+  with a fully explicit worked example at N = 64 (h/REVIEW_ROUND2.md).
+- Layer (T), two sources now exist: G's explicit tiling (g/TILING.md: Theorem G, 2n ≥ 6352,
+  PAPER outline + TESTED; alphabet 3, 4, 5, 6 with one odd tile per column, so no packing theorem
+  is needed) and D's recursive tiling (d/RULES_T.md, TESTED; table found by search; terminal
+  lemma for n ≡ 1 and base window open).
+- Orchestrator's observation (to be checked): **the two are the same object.** A run of triples
+  (s + 2i) + (v − 4i) = (b − 2i) is given by three intervals of the chains, and Φ maps a chain
+  interval [a, b] onto the interval [2a − d, 2b + d]; so the children of a run of m triples are,
+  as a set, a run of 2m triples (re-cut), exactly as for run quads. An *interval design* (the
+  chains cut into intervals, grouped into runs) is carried by Φ to an interval design whose
+  interior boundaries are exact images; only the four chain ends move (D's end table). G's
+  formulas describe the scale-invariant picture directly; D's recursion says why it is
+  scale-invariant and why rounding errors never accumulate.
+- Scores after round 2 (Agent H): Design L 45 (Tier C); explicit tiling ≈ 61 (Tier B); recursive
+  tiling ≈ 66 as a target (Tier B, not a proof yet). For Tier A (≈ 75–80) H asks for: chain ends
+  mended by one domino identity instead of a table; n ≡ 1 and n ≡ 2 each by one visibly forced
+  move; clock + exact packing; a small base; the ladder presented as the quad identity itself.
