@@ -115,3 +115,19 @@ All PAPER (proofs in that file) and TESTED (ranges there); independent scripts.
 - Frame (orchestrator; PAPER, elementary; SYNTHESIS_1 §1–§4). A solution = tiling of E (T) +
   inventory fits the heights (C) + Σ D(T) = 0 (L); the three layers are independent. Ladder: two
   AP quads per dyadic step realise every even value up to 10·2^J and replicate under doubling.
+- E-round-2 (Agent E; PAPER unless said; `exp/beauty-e`, e/frameworks.md, 6ab6e14).
+  K2 "V is the currency": a zero-sum tile has an even number of odd elements, so every tile of
+  odd size contains an even exponent; the even exponents are V = {x ≡ 2 mod 4 in (N/2, N]},
+  |V| = N/8; hence p + q ≤ N/8 against the demand p + q ≥ N/10 (20% slack, one line). Triples in
+  E have exactly three types: s + s′ = v, s + v = b (v < 3N/4), s + b = v (v > 3N/4); one
+  arithmetic family has capacity N/16 < 0.082 N, so two types must be mixed. No Skolem/Langford
+  theorem is needed (sparse selection). Parity: Σ E(N) is odd exactly for n ≡ 1, 2, 4, 7 (mod 8)
+  (TESTED n < 4000) — the parity law T5 is a second mod-4 phenomenon, independent of the count
+  classes. Q (quotient tower): a configuration with columns of any length is a solution iff
+  D = 0 and the column imbalances form a multiplicative relation ∏ k^{c_k} = 1 among odd numbers;
+  Design L's exceptions are the two smallest relations. W: a column's signed exponents are a
+  closed walk and the 2-adic contribution is minus its area (reverse or flip negates it).
+  Exact solution counts n = 3..10 reproduced (2, 4, 2, 118, 375, 5582, 83995, 1246054 = the
+  counts now on Friedman's page, convention: sides unordered, 1^b on either side); the older
+  numbers in `research/literature.md` are outdated. K5 (forced exponents = numbers with a prime
+  factor > N/3) TESTED exhaustively n = 6..10.
