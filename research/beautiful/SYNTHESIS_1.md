@@ -1,0 +1,138 @@
+# SYNTHESIS 1 — after round 1 (orchestrator, 2026-12-19 ~23:50 UTC)
+
+Sources: the round-1 files on `exp/beauty-a` … `exp/beauty-h` (read them with
+`git fetch -q origin && git show origin/exp/beauty-<x>:research/beautiful/<x>/SUMMARY.md`), and the
+owner's `MISSION_ADJUSTMENT_1.md`. Status labels as in RULES.md. Statements marked (orch) are the
+orchestrator's own and are **not yet independently checked**: attack them.
+
+## 1. The unifying abstraction: three layers that do not interact
+
+Notation: N = 2n; E = E(N) exponents (odd part > N/4); base columns k·2^i (k odd, 4k ≤ N);
+column 1 = powers of two. A *tile* is a zero-sum signed group of exponents, of size 3, 4 or 5,
+with an order of its elements; D(T) = Σ (position)·(sign)·(exponent), positions 0, 1, 2, ….
+
+**Frame lemma (orch; PAPER, elementary).** Suppose
+- (T) E minus one exponent z is partitioned into tiles (classes n ≡ 0, 3 mod 4; the other two
+  classes are in §4);
+- (C) the tiles can be placed on the columns: every column k ≥ 3 is a stack of whole tiles, and
+  so is column 1 without its cell 1 (levels 1..t); z sits on the cell 1;
+- (L) Σ_T D(T) = 0.
+Then the pairs (cell, exponent) with the tile signs are a solution for n.
+Proof: zero sum per column kills every odd prime. The exponent of 2 is Σ level·sign·exponent;
+inside a zero-sum tile the offset of the tile cancels, so the tile contributes D(T) wherever it
+sits; the cell 1 has level 0 (and 1^z = 1). ∎
+
+The three conditions are independent of each other:
+- (T) is pure arithmetic about the set E: no columns, no levels.
+- (C) is pure geometry: tiles of equal size are interchangeable, so only the **inventory**
+  (p = number of 3-tiles, q = number of 5-tiles) matters. Agent B's packing theorem (PAPER;
+  TESTED every even N ≤ 8000; cross-checked by Agent F on 468 728 random instances) says exactly
+  when an inventory fits a multiset of heights: q − p ≡ ΣL (mod 4) (the *clock*: a 3 turns a
+  4-hour clock back, a 5 forward) and five linear inequalities
+  p ≥ f₃, q ≥ f₅, p + q ≥ n₁ + 2n₂ + n₃, 3p + q ≥ n₁ + 2n₂ + 3n₃ + 4n₆, p + 3q ≥ 3n₁ + 2n₂ + n₃.
+  For the true heights (column 1 counted as height t) these read, asymptotically (orch, computed
+  for N = 2^10 … 2^16): p ≥ 0.0823 N, q ≥ N/64, p + q ≥ N/10, 3p + q ≥ 0.2646 N, p + 3q ≥ N/7.5;
+  the cheapest point is (p, q) ≈ (0.0823 N, 0.0177 N). No exact layout is ever needed.
+- (L) depends only on the tiles and their internal orders, not on where they sit.
+
+Consequence for the whole program: **Design L, Design L-lite and the doubling recursion are three
+ways of supplying layer (T)**; layers (C) and (L) can be proved once, as two lemmas.
+
+## 2. Layer (L): the ladder (orch; PAPER sketch, value sets checked by brute force)
+
+- Agent G's observation, made precise: the quad {x, x+3d | x+d, x+2d} (an arithmetic progression,
+  outer against inner) placed with the side pattern + − − + or − + + − has
+  D ∈ {0, ±3d, ±4d, ±5d}, independent of x. (Other side patterns give values depending on x.)
+- Two such quads of step d reach every multiple of d in [−10d, 10d].
+- **Ladder lemma.** If the tiling contains two AP quads of each step d = 2, 4, 8, …, 2^J, the
+  ladder alone realises every even value of absolute value ≤ 10·2^J (greedy from the top step).
+- **Balance lemma.** Mirroring a tile (reversing its order) negates D. Choose mirror or not for
+  the non-ladder tiles greedily (always against the running sum): |Σ| ≤ M = max |D(T)|. A triple
+  {s, v | b} has D ∈ ±{v − s, 2s + v, s + 2v} of both parities (never 0: Agent F's T4), so one
+  triple fixes the parity. Hence (L) holds as soon as 10·2^J ≥ M + (parity move), M = O(N).
+- **The ladder replicates itself.** The children of an AP quad of odd numbers with step d are two
+  AP quads of step 2d (children of x + kd are 2x + 2kd ∓ 1), with doubled values. The 8 children
+  of a step-2 quad are 8 consecutive odd numbers and can be re-cut into two step-2 quads. So "two
+  quads per scale" at N becomes "two quads per scale" at 2N after one re-cut: the coin purse
+  doubles its own denominations. (Design L's coins 1, 2, 4 and levels 8, 16, 4c are a hand-made
+  version of this.)
+- Why something like the ladder is unavoidable: T4 (a triple is never balanced, |D| ≥ 4),
+  T11/C4 (no tile alphabet makes every tile self-cancelling: the even exponents run out,
+  N/8 + N/192 > N/8). So a nonzero total has to be steered; quads are the cheapest steerable tile.
+
+## 3. Doubling in the frame (PAPER + TESTED, Agents H, C, D, F, A, B)
+
+- Φ(2^i·m) = {2^i(2m − 1), 2^i(2m + 1)} acts on the whole board (U1 = C3 = frontier theorem):
+  exponents x ↦ 2x ± d(x), cells (k, i) ↦ (2k ± 1, i), column 1 ↦ columns 1 and 3. It is
+  injective and its image is {1..2N} up to one lost and one orphan cell per block of 1s of N.
+- Layer (T): every tile has two child tiles (S2, LEAN); types are conserved (F4).
+- Layer (C): the inventory doubles exactly; the demand doubles up to digit corrections that
+  cancel over 4 generations (B's doubling law); a reserve μ ≥ 4·(binary digits) + 4K + 7 is kept
+  forever (B's reserve theorem, μ' ≥ 2μ − e − K). Agent A's Theorem A is the constructive,
+  visual version (copy swaps, a constant bank, ≤ 5 switch flips per generation). In the frame,
+  column 1 is an ordinary column, so A's interface (F) and obstruction N-A2 disappear.
+- Layer (L): co-oriented children give exactly 4·Σ D (F6, U1); the ladder moves up one scale.
+- What is **not** automatic (the arithmetic interface, the real open problem):
+  (i) the four ends of the exponent chains move by ≤ 1 element per transition (D's end table;
+  F2 residue table); (ii) the free exponent z has two odd children (parity law T5: an odd number
+  of odd exponents forces one untiled odd exponent); (iii) n → 2n + 1 adds 2N+1, 2N+2 and no
+  column (F1); (iv) the classes n ≡ 1, 2 (mod 4).
+  Tools: any two "dominoes" of equal difference form a quad (H2/F7: children of one exponent are
+  a domino of difference 2d; chain neighbours are dominoes too), e.g. {b+2, 2z−1 | b, 2z+1};
+  runs are split-invariant and re-cuttable (H8); a five is an off-by-2 triple plus a domino
+  {s, v, x | b, x+2} with s + v = b + 2.
+
+## 4. The four residue classes in the frame (orch; consistent with R1, T1, T2, H7)
+
+Count the cell 1 separately and let 1 be an honorary exponent: E⁺ = E ∪ {1}, B⁻ = base cells
+other than 1. Then |E⁺| − |B⁻| = 2, 4, 0, 2 for n ≡ 0, 1, 2, 3 (mod 4):
+- n ≡ 0, 3: leave out {1, z} (the pair 1^z);
+- n ≡ 2: nothing is left out: the number 1 is an exponent inside a tile, e.g. {1, v | v + 1};
+- n ≡ 1: leave out {1, z} and two more: an exponent e sits on a square p² (forced and minimal by
+  T2); column p then carries one tile a + 2e = b + c on three cells.
+In every class column 1 contributes one ordinary column of height t to layer (C).
+
+## 5. Ruled out — do not spend more effort here
+
+- Every tile self-cancelling (C4, T11): impossible for any alphabet. → steer a global sum.
+- R4 (minimal defect) preserved by the split (T10b), R4 everywhere for N ≡ 4, 6, 12, 20 mod 32
+  (T8), canonical history-free packings (N-A3), pair-local corrections at heights 3–6, 8 (T7),
+  odd tiles created from the children of quads (B), designs closed under n → 2n+1 inside the
+  column rule (T6/T7: n ≡ 1 needs the square).
+- Doubling without a reserve: dies at the first positive digit correction (B: N₀ = 512 → 4096).
+- Z-designs with a different threshold (T1: the base set is forced).
+
+## 6. Open problems for round 2 (owner's allocation in brackets)
+
+- **O1 Explicit tiling, "L-lite in the frame" [35%, Agent G; forcedness by Agent F].** Give
+  layer (T) directly: families of triples (one identity s + v = b, two orientations) and fives,
+  quads from dominoes, a ladder; (p, q) inside B's polytope (≈ 18% slack against the triple
+  capacity ≈ N/10: a *single counting argument with room*, instead of Design L's exact counts
+  and layouts); all four classes. Then: which pieces can still be removed, and can every piece be
+  shown forced (T1, T2, T4, T9, T11, capacity)?
+- **O2 Recursive tiling [35%, Agent D; engine by new Agent X].** Q(n) = "a tiling with margin
+  μ in B's polytope and a ladder". Prove Q(n) ⇒ Q(2n) ∧ Q(2n+1): the eight class transitions,
+  each a bounded re-tiling at the chain ends; show the repairs keep the margin and the ladder.
+- **O3 Balance layer [Agent C].** Complete proof of §2 including parity, the bound M, existence
+  and disjointness of the ladder inside E, and replication under Φ.
+- **O4 Compatibility [Agent X].** An executable end-to-end engine with an exact check against the
+  original statement, run over long random chains through all classes; record every failure.
+- **O5 Adversarial review and storyboard [Agents F, H].** Attack §1–§4; H writes the
+  "discover it with the presenter" storyboard and scores the candidates.
+- **O6 Independent representations [15%, Agent E].** Continues.
+- Formalization: nothing new yet (the frame lemma is close to `BinaryDesign/Compose.lean`; B's
+  packing theorem is a short, stable Lean target once O1 or O2 closes).
+
+## 7. On the owner's proposed direction (reasoning, as requested)
+
+I agree, with one sharpening. The hybrid is not a third proof next to L-lite and the recursion:
+in the frame of §1 the adjustable quads (layer L) and the interchangeable tiles (layer C) are
+shared lemmas, and L-lite and the recursion differ only in how they produce the tiling (T). So
+the cheapest route to a *complete* simplified proof is O1 (explicit T + the two lemmas), and the
+route to the *explanation* ("why does a tiling exist?") is O2. Both are pursued; O1 is the
+baseline to establish first, O2 the deeper target (owner's §5: do not settle).
+Risks: (a) O2's eight transitions may be bookkeeping-heavy (then the recursion stays an
+explanation of the bulk and O1 carries the proof); (b) the ladder needs AP quads up to step
+≈ N/10 disjoint from the triples' material: to be checked in O1/O3; (c) B's packing proof relies
+on a cited lattice-polygon theorem for the no-discard version: the "with discard" version used
+here has a self-contained staircase proof, to be re-checked by H.

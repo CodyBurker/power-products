@@ -1,0 +1,148 @@
+# DISCOVERIES — established results of the beautiful-proof program
+
+Statuses (MISSION §15): LEAN, PAPER, TESTED (domain stated), CONJECTURE, OPEN, REFUTED.
+Only LEAN / PAPER / TESTED items belong here; conjectures go to CONJECTURES.md, impossibility
+results to OBSTRUCTIONS.md. Newest findings are appended to the log at the end.
+
+Notation: N = 2n. Bases = {x ≤ N : odd(x) ≤ N/4}, in columns k, 2k, 4k, … (k odd ≤ N/4), column
+length L(k) = ⌊log2(N/k)⌋ + 1 ≥ 3; column 1 = powers of two. Exponents
+E(N) = {x ≤ N : odd(x) > N/4} = odd(N/4, N] ∪ 2·odd(N/4, N/2]. A *tile* = signed zero-sum group
+of exponents placed on consecutive cells of one column; its 2-adic contribution D = Σ i·sᵢxᵢ does
+not depend on where it starts.
+
+## Baseline (2026-12-19)
+
+### Lean-verified
+- The conjecture, all n ≥ 3: `power_products_proven` (master; W1 construction + certificates ≤ 5397).
+- Binary Design L: `PowerProducts.DesignL.binaryTheorem` (every n ≥ 4096), library `BinaryDesign/`
+  on `exp/binary-final`; audit `scripts/check_binary.sh`. All-n version `power_products_binary`
+  (binaryTheorem + certificates 3..4095) written, compile pending the certificate build.
+- Binary reduction: columns with zero signed exponent sum + total 2-adic defect 0 ⇒ equal products
+  (`BinaryDesign/Compose.lean`; earlier `research/elegant/Binary.lean` `column_design_balanced`).
+- 1-D absorber: given a complete sequence of tile sizes (coins 1, 2, 4, levels) and parity, the
+  orientations can be chosen with total defect 0 (`Absorber1D` in Compose.lean).
+- Split (doubling) facts, `research/elegant_induction/Split.lean` on `exp/elegant-induction`:
+  S1 `split_mem/surj/inj`: for N ≡ 0 (mod 8), (x, ±) ↦ 2x ± d(x) (d = 1 for odd x, 2 for x ≡ 2 mod 4)
+  is a bijection E(N) × {±} → E(2N); S2 `group_split`: every zero-sum signed group splits into two
+  zero-sum children (signs εᵢ with Σ sᵢεᵢdᵢ = 0 exist).
+- Universal identities (R6, `research/elegant/Binary.lean`): `gp_ap_balanced`,
+  `parallelogram_balanced`, `triple_balanced`. Atom identities of Design L (DesignL.lean §1).
+
+### Established on paper (PAPER)
+- R1: |bases| = n + δ, δ = 0, −1, +1, 0 for n ≡ 0, 1, 2, 3 (mod 4) (so |E(N)| = n − δ).
+- R3 rigidity: under the column zero-sum rule, for n ≡ 1 (mod 4) the pure binary scheme is
+  impossible (one base short); Design L fixes it with the square gadget (p²)^e = p^(2e); for
+  n ≡ 2 one cell is surplus (the exponent 1 goes to column 1).
+- R4: explicit local rule for the columns of length 3.
+- S3 column-length mismatch under doubling: with c_{≥L}(N) = #{odd k ≤ N/2^(L−1)},
+  c_{≥L}(2N) − 2c_{≥L}(N) = b_{L−2} − b_{L−1} (bᵢ = binary digits of N): the multiset of column
+  lengths at 2N is twice that at N, corrected once per set bit j of N by
+  (j+1, j+1) → (j, j+2); for the top bit the two columns are the two halves of column 1.
+- Design L v4 (`research/binary_final/ref/PROOF.md`), now fully LEAN.
+
+### Computationally tested (TESTED)
+- Doubling chains 64→1024, 72→1152, 88→1408, 120→1920, 104→1664 (`doubling.py`): split all groups,
+  one CP-SAT rebalancing per set bit with ≤ 3 helper groups, D by local search: every step worked.
+- Binary designs exist for every n in [8, 67] except 9 (CP-SAT); n = 6, 7 infeasible in the binary
+  scheme; n = 3, 4, 8, 10–24, 27 by a pure model.
+- Explicit families + repair window, n = 10..1500 (≈ 97% first seed).
+
+
+## Findings log (newest last)
+
+### 2026-12-19, Agent F: foundations verified (`exp/beauty-f`, `research/beautiful/f/FOUNDATIONS.md`, 4a53203)
+All PAPER (proofs in that file) and TESTED (ranges there); independent scripts.
+- F1 (odd transition). For every even N: E(2N+2) = E(2N) ∪ {2N+1, 2N+2}; bases and columns at
+  2N+2 are those at 2N. So n → 2n+1 changes no column: it adds two exponents.
+- F2 (split boundary). S(N) = {2x ± d(x) : x ∈ E(N)} has no repetitions and S = E(2N) for
+  N ≡ 0; = E(2N) ∪ {N/2, N, 2N+2} for N ≡ 2; = E(2N) \ {N/2+1, N+2} for N ≡ 4;
+  = E(2N) ∪ {2N+2} for N ≡ 6 (mod 8).
+- F3 (columns). Counting every odd k ≤ N as a column (lengths 1, 2 = exponent cells):
+  c_L(2N) − 2c_L(N) = b_{L−2} − 2b_{L−1} + b_L for every even N, every L ≥ 1 (hint H1 confirmed);
+  the column of k at 2N is the column of k at N plus one cell on top.
+- F4 (type conservation). The split preserves d; each child has its parent's type
+  (a, b) = (#odd, #≡2 mod 4); a is even; every triple has type (2, 1) and splits uniquely;
+  the number of split sign vectors is σ(a, b) = Σ_q C(b, q)·C(a, a/2 + b − 2q).
+- F5 (tile sizes). Sizes 1, 2 impossible; lengths 3, 4, 5 force one tile of that size; size 5
+  is necessary; size ≥ 6 never necessary; with {3,4,5} every L ≥ 8 has ≥ 2 decompositions
+  (hint H3 corrected: with larger tiles allowed, flexibility starts at L = 6).
+- F6 (defects). If each child keeps the parent's relative positions: D(H±) = 2D(G) ± δ,
+  δ = Σ pᵢsᵢεᵢdᵢ; co-oriented children keep a balanced design balanced on the split part with no
+  correction; flipping one child gives ±2δ (hint H4 confirmed under this assumption only).
+- F7 (H2 confirmed). Two exponents with equal d give a zero-sum quad among their children; the
+  two children of one element never form a zero-sum group.
+- F8 (R1, R3 confirmed; R3 strengthened). |E(2n)| = n, n+1, n−1, n for n ≡ 0, 1, 2, 3 (mod 4);
+  for n ≡ 1 (mod 4) every solution, with no design assumption, has a base a with 4·odd(a) > N
+  and hence couples two columns through a shared prime.
+
+
+### 2026-12-19, round 1 (all agents; details and proofs on the branches; see SYNTHESIS_1.md)
+- U1 (Agents H, C, D independently; PAPER; TESTED N < 2^13 incl. odd N). The map
+  Φ(2^i·m) = {2^i(2m−1), 2^i(2m+1)} on the whole board is injective with image {1..2N} up to one
+  lost and one orphan cell per block of 1s of N (D's frontier theorem: K_i(2M) = 2K_i(M) + 1 +
+  2(b_{i−1} − b_i); checked by F for M < 2^14). On exponents it is the split, on cells it sends
+  column m to columns 2m ± 1 level by level, column 1 to columns 1 and 3. The cell-wise doubled
+  design has total torque exactly 4·D(N). "The board 1…2n is two interleaved copies of 1…n,
+  torn once per block of binary 1s."
+- D-ends (Agent D; TESTED N < 2000). E = one run of consecutive odd numbers ∪ one step-4 run of
+  numbers ≡ 2 (mod 4); every transition changes E by ≤ 1 element at each of the four run ends
+  (table in d/LOG.md). Δ = |E| − |B| obeys Δ(2N) = 2Δ(N) + 2ε₁ − 4ε₂.
+- B-clock (Agent B; PAPER; TESTED N ≤ 8000; cross-checked by F). Charge = size − 4. Packing
+  theorem: an inventory (≤ p threes, ≤ q fives, fours free) fits the columns iff
+  q − p ≡ ΣL (mod 4) and five linear inequalities hold (SYNTHESIS_1 §1). Exceptional heights
+  {3, 5, 6, 7, 11} only. Doubling law for the demands (digit corrections cancel over 4
+  generations) and reserve theorem μ' ≥ 2μ − e − K.
+- A-propagation (Agent A; PAPER; TESTED chains to N ≈ 2^75). Height law (one rule per set bit);
+  Theorem A: with a constant bank of 8- and 9-columns, copy swaps, a feed and ≤ 5 switch flips
+  per generation keep all columns packed under N → 2N and N → 2N+2 (given the arithmetic
+  interfaces). Alphabet {3, 4, 5} is forced.
+- C-shadows (Agent C; PAPER). δ of a twin pair depends only on the 1/2-pattern (shadow) of the
+  tile; parity of D(T) is translation invariant ("even tiles") and hereditary; mirrored twins of
+  one-parity quads give free ±4, ±8.
+- F-forced (Agent F; PAPER unless said). T1 the base set is forced under the column rule (the
+  threshold N/4 is not a choice; density 1/2 comes from 3-term identities); T2 for n ≡ 1 (mod 4)
+  the square (m², m) is the minimal exception; T4 a triple is never balanced, |D| ≥ 4 with
+  equality exactly for {m−2, m+2 | 2m}; T5 column 1 must carry the parity; T9 with minimal
+  triples the 6-/7-groups are a forced price; T10 (TESTED N ≤ 176) designs exist with all
+  columns of length ≥ 4 self-balanced; N1 corrected (17+19+21 = 27+30).
+- G-quads (Agent G; TESTED brute force; made precise by the orchestrator). The AP quad
+  {x, x+3d | x+d, x+2d} with side pattern + − − + has D ∈ {0, ±3d, ±4d, ±5d} independent of x.
+  Every triple contains a small exponent (odd, ≤ N/2); one orientation has capacity ≈ N/16,
+  both ≈ N/10. Design L-lite v1 (no coins, no levels) TESTED n ∈ [1914, 4200].
+- E-small (Agent E; TESTED). All solutions for n ≤ 7 enumerated (1, 2, 2, 77, 214 up to side
+  swap = half of Hoffman's counts); numbers with a prime factor > N/3 are never bases; one-ratio
+  skeletons have base density (3r − 2)/r³ = 1/2 exactly for r = 2.
+- Frame (orchestrator; PAPER, elementary; SYNTHESIS_1 §1–§4). A solution = tiling of E (T) +
+  inventory fits the heights (C) + Σ D(T) = 0 (L); the three layers are independent. Ladder: two
+  AP quads per dyadic step realise every even value up to 10·2^J and replicate under doubling.
+- E-round-2 (Agent E; PAPER unless said; `exp/beauty-e`, e/frameworks.md, 6ab6e14).
+  K2 "V is the currency": a zero-sum tile has an even number of odd elements, so every tile of
+  odd size contains an even exponent; the even exponents are V = {x ≡ 2 mod 4 in (N/2, N]},
+  |V| = N/8; hence p + q ≤ N/8 against the demand p + q ≥ N/10 (20% slack, one line). Triples in
+  E have exactly three types: s + s′ = v, s + v = b (v < 3N/4), s + b = v (v > 3N/4); one
+  arithmetic family has capacity N/16 < 0.082 N, so two types must be mixed. No Skolem/Langford
+  theorem is needed (sparse selection). Parity: Σ E(N) is odd exactly for n ≡ 1, 2, 4, 7 (mod 8)
+  (TESTED n < 4000) — the parity law T5 is a second mod-4 phenomenon, independent of the count
+  classes. Q (quotient tower): a configuration with columns of any length is a solution iff
+  D = 0 and the column imbalances form a multiplicative relation ∏ k^{c_k} = 1 among odd numbers;
+  Design L's exceptions are the two smallest relations. W: a column's signed exponents are a
+  closed walk and the 2-adic contribution is minus its area (reverse or flip negates it).
+  Exact solution counts n = 3..10 reproduced (2, 4, 2, 118, 375, 5582, 83995, 1246054 = the
+  counts now on Friedman's page, convention: sides unordered, 1^b on either side); the older
+  numbers in `research/literature.md` are outdated. K5 (forced exponents = numbers with a prime
+  factor > N/3) TESTED exhaustively n = 6..10.
+- C-balance (Agent C, round 2; PAPER + TESTED `balance.py`; `exp/beauty-c`, c/BALANCE.md, 8835d80).
+  Layer (L) is proved on paper and is memoryless (re-solved from scratch each generation):
+  (1) the AP quad with side pattern + − − + has D ∈ {0, ±3d, ±4d, ±5d} independent of x because
+  Σs = 0 and Σp·s = 0 (Prouhet–Thue–Morse property); (2) one quad per step 2, …, 2^J (J ≥ 2)
+  reaches every even value up to 10(2^J − 1), two per step 20(2^J − 1); (3) every tile of size
+  3, 4, 5 in E(N) has an order with |D| < 3N/4, so greedy mirroring leaves |Σ| ≤ 3N/4; (4) parity
+  of Σ D = number of odd exponents on odd levels, switched by re-ordering one triple (cost
+  ≤ 3N/2); (5) Balance lemma: one triple + two AP quads per step up to 2^J ≥ 3N/40 + 1 give
+  Σ D = 0 unconditionally; a power of two always fits the window [3N/40 + 1, N/4 − 4/3] for
+  N > 34; the ladder is ≈ 8·log₂ N scattered odd exponents; (6) under Φ a step-d quad becomes
+  two step-2d quads with doubled D, the bottom rung is re-cut from 8 consecutive odd children,
+  the +2 step changes no rung; ladder elements kept in [σ+2, N−3] have all children in E(2N).
+  Correction to SYNTHESIS_1 §2: one quad per scale suffices without the parity switch; two per
+  scale make the lemma unconditional. Also: the + − − + pattern cancels any four consecutive
+  tiles of a family whose D is affine in the index.

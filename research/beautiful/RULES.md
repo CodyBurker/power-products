@@ -1,6 +1,6 @@
 # Rules for the research agents of the beautiful-proof program
 
-Read `research/beautiful/MISSION.md` (your section and §1–§5) and `research/beautiful/STATE.md`
+Read `research/beautiful/MISSION.md` (your section and §1–§5) and `research/beautiful/STATUS.md`, `DISCOVERIES.md`, `CONJECTURES.md`, `OBSTRUCTIONS.md`
 (research map, hints) before starting.
 
 ## Integrity
@@ -9,7 +9,7 @@ Read `research/beautiful/MISSION.md` (your section and §1–§5) and `research/
   directory `research/beautiful/<x>/`.
 - Label every claim: LEAN (kernel-checked; `#print axioms` shows only propext, Classical.choice,
   Quot.sound; no sorry/admit/native_decide/axiom), PAPER (complete hand proof written in your
-  files), TESTED (computation; state the exact range and the script), CONJ, NEG (impossibility:
+  files), TESTED (computation; state the exact range and the script), CONJECTURE, OPEN, REFUTED or obstruction (impossibility:
   state the assumptions precisely; do not generalize a failed construction into a failed
   approach). Never upgrade a label without the evidence. Keep three things separate: elegance,
   mathematical confidence, formalization status.

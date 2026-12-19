@@ -1,0 +1,53 @@
+# RESEARCH PLAN (orchestrator; MISSION §4, §14)
+
+## Phases
+1. Exploration (started 2026-12-19 ~22:55 UTC): eight independent agents, first round, no
+   cross-talk except Agent F's FOUNDATIONS.md (verified statements of the doubling facts).
+2. Synthesis: the orchestrator reads every SUMMARY.md, writes the cross-agent picture into
+   DISCOVERIES / CONJECTURES / OBSTRUCTIONS, looks for the unifying abstraction, and resumes
+   agents with each other's established results. Combinations to try (MISSION §14): tile
+   rearrangements + translation invariance; inventories + recursive feasibility; automatic
+   balance + boundary corrections; finite-state induction + local repairs; alternative
+   representations + obstructions.
+3. Generalization: turn observations into precise statements with weakest hypotheses and
+   complete proofs (all residues, all boundaries).
+4. Adversarial review: independent reviewers attack each candidate (checklist of MISSION §14,
+   Phase 4); Agent H's three explanations and scorecard.
+5. Formalization: reusable lemmas early (Split.lean exists); end-to-end Lean against the
+   immutable spec only once a construction is stable.
+
+## Portfolio (allocation per MISSION §4; adjusted as evidence develops)
+| Agent | Direction (MISSION §) | Branch | Log |
+|---|---|---|---|
+| A | Local tile rearrangements (§6) | exp/beauty-a | research/beautiful/a/LOG.md |
+| B | Global tile inventory (§7) | exp/beauty-b | research/beautiful/b/LOG.md |
+| C | Automatic power-of-two balance (§8) | exp/beauty-c | research/beautiful/c/LOG.md |
+| D | Strong induction, finite states (§9) | exp/beauty-d | research/beautiful/d/LOG.md |
+| E | Alternative representations (§10) | exp/beauty-e | research/beautiful/e/LOG.md |
+| F | Structural impossibility (§11) | exp/beauty-f | research/beautiful/f/LOG.md |
+| G | Simplification of Design L (§12) | exp/beauty-g | research/beautiful/g/LOG.md |
+| H | Exposition and independent review (§13, cut off) | exp/beauty-h | research/beautiful/h/LOG.md |
+
+Each agent keeps `research/beautiful/<x>/SUMMARY.md` (continuously updated findings).
+
+
+Round protocol: each agent works until it has a substantial first-round result, updates its
+SUMMARY.md, pushes, and reports; the orchestrator then synthesizes and resumes it with new input
+(agents can be resumed with their context intact while this session lives; after a session loss,
+relaunch from the branch: LOG.md + SUMMARY.md are the handoff).
+
+## Working hypothesis (to be attacked, not assumed)
+The four properties of MISSION §5 are one recursive structure: a solution is a packing of
+translation-invariant zero-sum tiles into binary columns; the split x ↦ 2x ± d(x) doubles the
+tile inventory exactly; the column demands double up to digit corrections; a reserve of
+flexible columns absorbs the corrections; opposite orientations of siblings make the 2-adic
+balance cheap; residues and N → 2N + 2 are states of a small automaton.
+
+
+## Round 2 (2026-12-20; owner's MISSION_ADJUSTMENT_1.md; reasoning in SYNTHESIS_1 §7)
+Allocation: 35% recursion (D, X), 35% L-lite and simplification (G, F), 15% alternatives (E),
+10% obstructions and review (F, H), 5% synthesis (orchestrator, H). Open problems O1–O6 and the
+roster are in SYNTHESIS_1 §6 and STATUS.md. Working hypothesis replaced by the frame
+(SYNTHESIS_1 §1): tiles / clock / ladder; L-lite and the recursion both supply the tiling.
+Order of value: O1 gives the first complete simplified proof (baseline); O2 gives the
+explanation and is the Tier A/S target; neither is dropped when the other succeeds.
