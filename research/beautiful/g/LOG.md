@@ -32,3 +32,24 @@ First implementation `lite.py` (Design L-lite v1: no coin block, no levels, domi
 two chains, bank = odd block quads): TESTED, no failure for n in [4096, 4200]; for n in
 [100, 4096] the last failure is n = 1913 (all failures are layout collisions "element not free",
 i.e. the chain inequalities, never the absorber). Wider sweep running.
+
+## 2026-12-19 ~23:50 UTC — lite v2
+
+* v1 sweep finished: every n in [1914, 20000], 0 failures, max junk 11.
+* Fives borrowing any free odd domino ("pool", removes ξ): threshold drops from 1914 to ≈ 322
+  (all failures above 110 are n ≡ 1, p² collisions).
+* c = |S| − m − ε (S used exactly: A-run, e, C-run, top c free): works, with the square root
+  constant moved from 87/128 to 84/128 = 21/32 (the window for p² is now ≈ [7N/12, 2N/3]).
+  Constants tried (TESTED, n ≤ 8000 step 4, n ≡ 1): 80 → last failure 2597, 82 → 1441,
+  83 → 1053, 84 → 829, 85 → 3381, 86 → 7957.
+* v2 = pool + cnat + 21/32 + strict paper asserts: no failure in [830, 2000]; parity switch used
+  for 286/570 n in [830, 1400).
+* Chain inequalities of v2 in closed form: (V) m + 2H + ε ≤ |S|; (O1) τ+2c+2 ≤ x₀−1 (and p²
+  window); (O2) 2a + 8H + 4ε + 1 ≤ σ; (O3) 4a ≤ N + 1 − 3σ; (F) F ≤ a. Hand derivation from
+  the dyadic count bounds (m ≥ K₃+K₅+K₇−1 ≥ 21N/256 − 4, m ≤ 11N/128 + 4.5, H ≤ 9N/1024 + 2.5,
+  F ≤ 9N/512 + 2.5, |S| = N/8 ± 1): (V) N ≥ 536; (O1) N ≥ 683; (O2) N ≥ 547; (O3) N ≥ 784;
+  (F) N ≥ 536; p-window upper end p² ≤ x₀ − 3 needs m ≥ K₃+…+K₁₁ − 1 and then N ≥ ≈ 5632.
+  The p-window is the only tight one (crude bound gives x₀ ≥ 21N/32 + N/102 − 55).
+* Bank lemma and greedy lemma written in SUMMARY.md R2 (PAPER).
+* NEG notes: capacity per orientation ≤ N/16 (PAPER); 3+3 for sixes is first-order critical
+  (N/10 = N/10) under A/C-only triples (heuristic; SSV triples might add capacity).

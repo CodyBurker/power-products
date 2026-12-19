@@ -3,3 +3,8 @@
 3000 0 ok {'paper_ok': True, 'N': 6000, 'm': 501, 'F': 100, 'H': 50, 'a': 252, 'c': 249, 'junk': 5, 'L1': 13, 'bank': 210, 'Bcap': 2100, 'maxsize': 23996, 'quads': 248, 'surplus': 2}
 4000 0 ok {'paper_ok': True, 'N': 8000, 'm': 667, 'F': 133, 'H': 66, 'a': 334, 'c': 333, 'junk': 5, 'L1': 13, 'bank': 282, 'Bcap': 2820, 'maxsize': 31996, 'quads': 333, 'surplus': 2}
 5000 0 ok {'paper_ok': True, 'N': 10000, 'm': 834, 'F': 167, 'H': 83, 'a': 418, 'c': 416, 'junk': 6, 'L1': 14, 'bank': 353, 'Bcap': 3530, 'maxsize': 49995, 'quads': 415, 'surplus': 2}
+6000 0 ok {'paper_ok': True, 'N': 12000, 'm': 998, 'F': 198, 'H': 100, 'a': 496, 'c': 502, 'junk': 6, 'L1': 14, 'bank': 425, 'Bcap': 4250, 'maxsize': 59995, 'quads': 501, 'surplus': 2}
+7000 0 ok {'paper_ok': True, 'N': 14000, 'm': 1166, 'F': 233, 'H': 117, 'a': 582, 'c': 584, 'junk': 6, 'L1': 14, 'bank': 495, 'Bcap': 4950, 'maxsize': 69995, 'quads': 582, 'surplus': 2}
+8000 0 ok {'paper_ok': True, 'N': 16000, 'm': 1332, 'F': 266, 'H': 133, 'a': 664, 'c': 668, 'junk': 6, 'L1': 14, 'bank': 567, 'Bcap': 5670, 'maxsize': 79995, 'quads': 667, 'surplus': 2}
+9000 0 ok {'paper_ok': True, 'N': 18000, 'm': 1501, 'F': 300, 'H': 149, 'a': 752, 'c': 749, 'junk': 7, 'L1': 15, 'bank': 636, 'Bcap': 6360, 'maxsize': 107994, 'quads': 749, 'surplus': 2}
+10000 0 ok {'paper_ok': True, 'N': 20000, 'm': 1665, 'F': 332, 'H': 167, 'a': 830, 'c': 835, 'junk': 7, 'L1': 15, 'bank': 706, 'Bcap': 7060, 'maxsize': 119994, 'quads': 833, 'surplus': 2}
