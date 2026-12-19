@@ -49,6 +49,8 @@ lake build BinaryDesign.YourFile                  # build its .olean so that oth
 - Definitions: `BinaryDesign/DesignL.lean` (namespace `PowerProducts.DesignL`); L2's copies in
   `BinaryDesign/Demand.lean` (namespace `PowerProducts.BinaryDemand`) agree with them by `rfl`
   (`sig`, `tau`, `cD`, `aD`, `runs`, `runCount`, `qNeed`, ... : `show`/`rfl`/`change` converts).
+  EXCEPTION: the recursive `pairUp` (hence `junkRaw`, `looses`) is not `rfl`-equal; use
+  `DesignL.pairUp_eq`, `DesignL.junkRaw_eq` (Count.lean).
 - Paper proof: `research/binary_final/ref/PROOF.md` (Design L v4), reference implementation
   `ref/verify.py`; state and routes: `research/binary_final/HANDOFF.md`; statements to prove:
   `BinaryDesign/Spec.lean`.
