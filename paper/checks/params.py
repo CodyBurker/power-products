@@ -74,10 +74,10 @@ def check(n):
     need(N - 2 <= 2 * tau <= N and tau % 2 == 1, "tau")
     need(x0 % 4 == 2, "x0 mod 4")
     # counts (C1)-(C5), in integer form
-    need(5 * N - 192 <= 64 * m and 128 * m <= 11 * N + 512, "C1")
-    need(512 * F <= 9 * N + 1536, "C2")
-    need(1024 * H <= 9 * N + 3072, "C3")
-    need(16 * T >= N - 32, "C4")
+    need(5 * N - 192 < 64 * m and 128 * m < 11 * N + 384, "C1")
+    need(512 * F < 9 * N + 1024, "C2")
+    need(1024 * H < 9 * N + 2048, "C3")
+    need(16 * T > N - 32, "C4")
     need(N - 32 < 32 * c <= N, "C5")
     # (I1)-(I6)
     need(a >= F, "I1")
@@ -108,6 +108,7 @@ def check(n):
         need(p % 2 == 1 and p >= 73 and 8 * p <= N and N < 4 * p * p and p * p <= N, "root basic")
         need(81 * N + 2048 <= 128 * p * p <= 87 * N, "root window")
         need(xi + 4 * F <= p * p <= x0 - 3, "p^2 in M'")
+        need(128 * (xi + 4 * F) < 81 * N + 1280 and 128 * (x0 - 3) > 88 * N - 1920, "root bounds")
         need((N // p).bit_length() >= 4, "L_p >= 4")
     # runs
     odd_runs = [(sigma + 2 * a + 2 * eps, tau - 4 * c), (tau - 2 * c + 2, tau),
@@ -145,9 +146,11 @@ def check(n):
     need(8 * nSB >= 3 * N - 4, "|S|+|B| >= 3N/8 - 1/2")
     K8 = quads8 - surplus
     need(8 * K8 + 8 >= 4 * c, "K")
-    need(128 * 4 * quads8 >= 17 * N - 128 * 58, "odd quads >= 17N/512 - ...")
+    need(512 * quads8 > 17 * N - 512 * 13, "K > 17N/512 - 13")
+    need(256 * odd_free > 34 * N - 256 * 31.5, "O > 17N/128 - 31.5")
     # size bounds
     need(512 * L1 <= N, "512 L1 <= N")
+    need(64 * a > 3 * N - 192, "a > 3N/64 - 3")
     need(512 * 4 * c * (c - 1) >= N * N, "4c(c-1) >= N^2/512")
     need(15 * 512 <= N, "15N <= N^2/512")
     # switched C-triple size odd
