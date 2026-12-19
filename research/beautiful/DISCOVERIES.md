@@ -131,3 +131,18 @@ All PAPER (proofs in that file) and TESTED (ranges there); independent scripts.
   counts now on Friedman's page, convention: sides unordered, 1^b on either side); the older
   numbers in `research/literature.md` are outdated. K5 (forced exponents = numbers with a prime
   factor > N/3) TESTED exhaustively n = 6..10.
+- C-balance (Agent C, round 2; PAPER + TESTED `balance.py`; `exp/beauty-c`, c/BALANCE.md, 8835d80).
+  Layer (L) is proved on paper and is memoryless (re-solved from scratch each generation):
+  (1) the AP quad with side pattern + − − + has D ∈ {0, ±3d, ±4d, ±5d} independent of x because
+  Σs = 0 and Σp·s = 0 (Prouhet–Thue–Morse property); (2) one quad per step 2, …, 2^J (J ≥ 2)
+  reaches every even value up to 10(2^J − 1), two per step 20(2^J − 1); (3) every tile of size
+  3, 4, 5 in E(N) has an order with |D| < 3N/4, so greedy mirroring leaves |Σ| ≤ 3N/4; (4) parity
+  of Σ D = number of odd exponents on odd levels, switched by re-ordering one triple (cost
+  ≤ 3N/2); (5) Balance lemma: one triple + two AP quads per step up to 2^J ≥ 3N/40 + 1 give
+  Σ D = 0 unconditionally; a power of two always fits the window [3N/40 + 1, N/4 − 4/3] for
+  N > 34; the ladder is ≈ 8·log₂ N scattered odd exponents; (6) under Φ a step-d quad becomes
+  two step-2d quads with doubled D, the bottom rung is re-cut from 8 consecutive odd children,
+  the +2 step changes no rung; ladder elements kept in [σ+2, N−3] have all children in E(2N).
+  Correction to SYNTHESIS_1 §2: one quad per scale suffices without the parity switch; two per
+  scale make the lemma unconditional. Also: the + − − + pattern cancels any four consecutive
+  tiles of a family whose D is affine in the index.

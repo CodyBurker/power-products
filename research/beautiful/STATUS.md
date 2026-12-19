@@ -29,8 +29,8 @@ Round 2 starting with the owner's adjusted allocation.
 | F | O1 forcedness (why each piece is unavoidable) + adversarial attack on the frame | exp/beauty-f |
 | D | O2 recursive tiling: Q(n) ⇒ Q(2n) ∧ Q(2n+1), eight transitions | exp/beauty-d |
 | X (new) | O4 end-to-end hybrid engine, exact checks, long random chains | exp/beauty-x |
-| C | O3 balance layer: ladder + parity, complete proof, replication | exp/beauty-c |
-| E | O6 independent representations (continues) | exp/beauty-e |
+| C | O3 balance layer: DONE on paper (c/BALANCE.md, 8835d80); idle | exp/beauty-c |
+| E | O6: round 2 reported (V is the currency; no better representation found); idle | exp/beauty-e |
 | H | O5 review of the frame and of B's/A's proofs; storyboard; scorecard | exp/beauty-h |
 | A, B | round 1 complete; idle (resume for constructive packing / Lean target) | exp/beauty-a, -b |
 
