@@ -3,6 +3,16 @@
 `CHARTER.md` is authoritative on integrity, git and documentation rules. The research order is
 the one in `research/plan_review.md`, adopted by the owner on 2026-12-05.
 
+## CURRENT MISSION (owner, 2026-12-19): find a beautiful proof
+
+The conjecture is proven in Lean (master, `power_products_proven`; and the binary Design L,
+`exp/binary-final`). The standing mission is now **`research/beautiful/MISSION.md`** (the owner's
+text, verbatim): discover a substantially more elegant proof (target Tier A, stretch Tier S), fit
+for a 3Blue1Brown-style explainer, with a portfolio of research agents A–H. Read it first, then
+`research/beautiful/STATE.md` (the orchestrator's running state: research map, agents, branches,
+findings, next steps), and keep STATE.md current. Never modify or compromise the certified proofs.
+After a context compaction or in a new session: re-read both files before doing anything else.
+
 ## Start here (every session)
 
 1. `git fetch --all --prune`, then `git branch -r` and `git log --oneline --all -n 20 --decorate`.
