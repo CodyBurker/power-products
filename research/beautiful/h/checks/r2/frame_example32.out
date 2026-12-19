@@ -1,0 +1,10 @@
+=== N = 32 (n = 16), free exponent z = 30 on the cell 1 ===
+  column 1: 5-tile [-27, 22, 9, 25, -29] (D = -1) on cells [2, 4, 8, 16, 32]
+  column 3: ladder quad [-21, 23, 17, -19] (D = 0) on cells [3, 6, 12, 24]
+  column 5: 3-tile [-18, 31, -13] (D = 5) on cells [5, 10, 20]
+  column 7: 3-tile [-11, 26, -15] (D = -4) on cells [7, 14, 28]
+  parity triple [11, 15, 26] placed as [-15, 26, -11]; greedy mirrored total of the non-ladder tiles = 0; ladder supplies 0
+  total D = 0
+  LHS: 1^30 * 4^22 * 6^23 * 8^9 * 10^31 * 12^17 * 14^26 * 16^25
+  RHS: 2^27 * 3^21 * 5^18 * 7^11 * 20^13 * 24^19 * 28^15 * 32^29
+  products equal (exact big-integer check): True
