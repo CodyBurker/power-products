@@ -25,3 +25,9 @@ globs = ["Certs.+"]
 [[lean_lib]]
 name = "PowerProductsFinal"
 roots = ["PowerProductsFinal"]
+
+# The binary design (alternative, more elegant proof for n >= 4096; exp/binary-final).
+# Build with `lake build BinaryDesign`.
+[[lean_lib]]
+name = "BinaryDesign"
+globs = ["BinaryDesign.+"]
