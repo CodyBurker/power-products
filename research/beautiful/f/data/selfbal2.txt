@@ -36,3 +36,7 @@
 152 ['--r4'] OPTIMAL
 158 ['--r4'] OPTIMAL
 160 ['--r4'] OPTIMAL
+166 ['--r4'] UNKNOWN
+168 ['--r4'] OPTIMAL
+174 ['--r4'] OPTIMAL
+176 ['--r4'] OPTIMAL

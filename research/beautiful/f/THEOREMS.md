@@ -146,8 +146,29 @@ use all of S up to ≤ 3 elements, so at most 3 triples exist elsewhere: **all b
 length 6 must be a single 6-group and all but ≤ 3 of length 7 a single 7-group** (6 = 3+3 and
 7 = 3+4 need triples). Conversely, every triple placed outside the length-3 columns forces a
 length-3 column with one summand b > N/2 (a + b = c ≤ N, a ∈ S), and t such columns have pairwise
-distinct b > N/2 and a < N/2, so their total defect Σ|b − a| grows at least quadratically in t
-(≥ t² roughly). **Trade-off:** 6/7-groups (Design L's 6-groups, R7's double 7-gadgets) are the
+distinct b > N/2 and a < N/2, so their total defect is Σ(b − a) ≥ t(t+1) (Σb ≥ tN/2 + t(t+1)/2, Σa ≤ tN/2 − t(t+1)/2). **Trade-off:** 6/7-groups (Design L's 6-groups, R7's double 7-gadgets) are the
 price of minimal-defect length-3 columns; removing them requires a larger 2-adic correction.
 This is the precise sense in which "more than one multiplicative scale is unavoidable": triples
 need two dyadic scales, and the small scale is exactly saturated by the length-3 columns.
+
+## T10. Global 2-adic correction is not necessary (TESTED); the split is not minimal-defect (PAPER)
+
+(a) TESTED (`selfbal2.py`, data/selfbal2*.txt). For every N ≡ 0, 6 (mod 8) in [16, 174] except
+N ≡ 6 (mod 32) (and the tiny N = 14), there is a Z-design in which **every column of length ≥ 4
+is 2-adically self-balanced (D_k = 0), every length-3 column is R4 (D = ±4) and column 1 has
+|D₁| ≤ 4**; for N = 38, 70, 102, 134 (≡ 6 mod 32, where T8 forbids R4 everywhere) the strong
+variant holds instead: every column of length ≥ 4 and column 1 have D = 0, and the length-3 columns'
+defects sum to 0. (UNKNOWN within 90 s: N = 166 with --r4, expected infeasible by T8.) Every
+solution is re-checked independently (permutation of E(N), zero sums, D-values). So the absorber
+is not forced: the 2-adic balance can be made **column-local**, the only non-local step being
+the cancellation of the ±4's of the length-3 columns in pairs (column 1 takes the parity).
+Universal self-balanced 4-tile seen in the solutions: (x+4, −x, −(x+12), x+8) at positions 0..3
+(sum 0 and D = 0 identically in x). Odd sizes need two scales (T6, T9) but are not obstructed.
+(b) PAPER. The unique split of the R4 triple {a, a+4 | 2a+4} is {2a+1, 2a+9 | 4a+10} and
+{2a−1, 2a+7 | 4a+6}: gap 8, |D| = 8. In general a split doubles every gap (D(H±) = 2D ± δ, and for
+the R4 triple in its middle arrangement δ = 0, so both children have D = 2D(G) exactly).
+**Minimal-defect designs are not split-invariant; split designs are self-similar** (all geometry
+scales by 2; total balance is inherited exactly by co-orientation, or cancelled pairwise by
+anti-orientation when δ = 0 as for R4 triples). Recursions should not try to preserve R4.
+(c) PAPER. Arithmetic of R4: the triple is {m−2, m+2 | 2m} with m odd, i.e. "two small exponents
+symmetric about m, and 2m"; the even exponents are exactly V = 2·S (doubles of the small ones).
