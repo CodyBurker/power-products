@@ -16,3 +16,13 @@ Goal: `PowerProducts.DesignL.designL_intervals (n) (hn : 4096 ≤ n) : Intervals
 - Lesson: `omega` on a goal that is a 5-way disjunction with ~20 hypotheses (several truncated
   subtractions) times out; give the disjunct explicitly (`Or.inr (Or.inl …)`) and keep contexts
   small (one lemma per chain line).
+- LEAN: `BinaryDesign/Intervals.lean` — `intervals_facts` (all endpoint facts in DesignL's
+  vocabulary, from `BinaryDemand.designL_ineqs_D`, `sig_tau_bounds`, `designL_psq`) and
+  **`designL_intervals (n) (hn : 4096 ≤ n) : IntervalsSpec n`**; axioms
+  `[propext, Classical.choice, Quot.sound]`. `lake build BinaryDesign.Intervals` OK (14 s).
+  Proof = chain walk S, V, B of PROOF.md Lemma 2 by `by_cases` on the line endpoints.
+- No discrepancy found between PROOF.md Lemma 2 and the Lean definitions (runs, hole, eD, the
+  M′ split at p² all as in the paper; p² odd, so M′ minus p² is exactly the two split runs).
+- Test: `research/binary_final/tests/intervals_test.lean` (instantiation at n = 4097, coin
+  offsets 0,1,2,4,5,6,8,…,18 relative to x₁ − 1).
+- Nothing OPEN for IntervalsSpec.

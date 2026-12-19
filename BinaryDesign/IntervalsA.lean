@@ -215,3 +215,7 @@ theorem line_V4 {n x : ℕ} (h1 : x1 n ≤ x) (h2 : x ≤ x1 n + 4) (hx : x % 4 
   exact mem_coins (by omega)
 
 end PowerProducts.DesignL
+
+#print axioms PowerProducts.DesignL.line_S1
+#print axioms PowerProducts.DesignL.line_B4
+#print axioms PowerProducts.DesignL.line_B5
