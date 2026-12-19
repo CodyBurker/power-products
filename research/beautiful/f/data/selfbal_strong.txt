@@ -1,0 +1,9 @@
+14 ['--l4', '--col1', '--l3pair', '90'] INFEASIBLE
+16 ['--l4', '--col1', '--l3pair', '90'] INFEASIBLE
+22 ['--l4', '--col1', '--l3pair', '90'] OPTIMAL
+24 ['--l4', '--col1', '--l3pair', '90'] INFEASIBLE
+30 ['--l4', '--col1', '--l3pair', '90'] OPTIMAL
+32 ['--l4', '--col1', '--l3pair', '90'] OPTIMAL
+38 ['--l4', '--col1', '--l3pair', '90'] OPTIMAL
+40 ['--l4', '--col1', '--l3pair', '90'] OPTIMAL
+46 ['--l4', '--col1', '--l3pair', '90'] UNKNOWN

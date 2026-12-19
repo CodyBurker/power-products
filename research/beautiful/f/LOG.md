@@ -8,3 +8,14 @@ boundary table for N mod 8 and for 2N+2), S2 (exact count σ(a,b), type conserva
 flexibility from L = 6; size 5 necessary, ≥ 6 never necessary), H4 (placement assumption P;
 co-oriented children preserve balance exactly), R3 (holds for all solutions in a weaker form).
 All confirmed; no claim refuted; H3 corrected in detail.
+
+## 2026-12-19 — round 1 of the impossibility program
+THEOREMS.md T1–T7 (PAPER): base set forced under Z (exponent threshold is not a choice; density
+1/2 is the arithmetic of the 3-term identity); n ≡ 1 mod 4 needs |U| ≥ 2 unbalanced odd columns in
+ANY solution, and |U| = 2 forces powers of one m (square gadget = minimal); sizes 3,4,5 necessary
+and sufficient; length-3 columns never self-balanced, |D| ≥ 4 with equality exactly the R4 shapes;
+column 1 is the forced parity absorber; N1 corrected (false for size 5); local doubling
+corrections need a reserve at lengths 3,4,5,6,8.
+negs1.py (tables), selfbal.py (CP-SAT: columns of length ≥ 4 and column 1 with D = 0, length-3
+columns summing to 0): strong model OPTIMAL at N = 22, 30, 32, 38, 40; INFEASIBLE at 14, 16, 24;
+UNKNOWN (90 s) at 46 — model too slow, being improved.

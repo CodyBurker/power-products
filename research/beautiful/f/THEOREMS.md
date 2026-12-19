@@ -1,0 +1,111 @@
+# Agent F — structural theorems and impossibility results (with proofs)
+
+Notation as in FOUNDATIONS.md. A *solution* is any partition of [1, N] into n pairs (a, e) with
+two sides and equal products. For a solution and odd k ≥ 3 let S_k = Σ s·e over the pairs whose
+base has odd part k (s = ±1 the side). **Assumption Z (column design):** S_k = 0 for every odd
+k ≥ 3. Under Z the products agree iff the 2-adic total D = Σ s·e·v₂(a) is 0 (R2, LEAN).
+A *tile* is a zero-sum signed set of exponents on consecutive cells of one column.
+
+---
+
+## T1. Why exactly half: the base set is forced, and |E(N)| = N/2 is the arithmetic of "3 cells". PAPER
+
+(a) Under Z, a column with 1 or 2 bases has S_k = ±e or ±e ± e' ≠ 0 (distinct positive
+exponents). Hence every odd k ≥ 3 that carries a base carries ≥ 3, so its column has length
+≥ 3, i.e. k ≤ N/4: **the bases lie in B(N)**. With |B(N)| = n + δ (R1):
+n ≡ 0, 3 (mod 4): bases = B(N) exactly, exponents = E(N) exactly (no choice at all);
+n ≡ 2: bases = B(N) minus one cell; n ≡ 1: impossible.
+So within column designs the exponent set (threshold N/4) is **not a design choice**; any
+"different base/exponent split" (truncated columns, other thresholds) must violate Z.
+(b) Why |E(N)| ≈ N/2: E(N) = cells of the columns with ≤ 2 cells = odd numbers in (N/4, N] (3/8
+of [1, N]) plus doubles of odd numbers in (N/4, N/2] (1/8). If the minimal zero-sum group size
+were m (instead of 3), the exponents would be the columns with ≤ m−1 cells, of density
+1 − 2^{−(m−1)} − (m−1)/2^m: m = 2: 1/4, **m = 3: 1/2**, m = 4: 11/16. The theorem lives exactly
+at the size of the smallest identity a + b = c.
+
+## T2. n ≡ 1 (mod 4): a cross-column coupling is unavoidable, and the square gadget is the minimal one. PAPER
+
+No assumption (any solution). Let U = {odd k ≥ 3 : S_k ≠ 0}.
+(i) Some base a has 4·odd(a) > N (there are n > n − 1 = |B(N)| bases); its column has ≤ 2
+cells, so S_{odd(a)} ≠ 0: U ≠ ∅.
+(ii) For every odd prime p, Σ_k S_k v_p(k) = 0 (p-adic balance; column 1 has no odd primes).
+So U ≠ ∅ forces |U| ≥ 2.
+(iii) If |U| = 2, U = {k, k'}, then S_k v(k) = −S_{k'} v(k') (prime-exponent vectors), so v(k), v(k')
+are parallel: **k = m^u, k' = m^w for one integer m** (u ≠ w).
+So the minimal possible violation of Z involves exactly two columns that are powers of one
+number; Design L's square gadget (base m² ∈ (N/4, N] coupled to column m: (m²)^e = m^{2e}, i.e.
+S_m = −2S_{m²}) is of this minimal type, and the older "3j" gadget (U = {3j, j, 3}) is not minimal.
+The gadget is not "a second prime" but "a second column of the same radical".
+Necessary condition for |U| = 2: some power m^u (u ≥ 2, m odd ≥ 3) lies in (N/4, N] with m^w ≤ N/4
+carrying a column — true for all N ≥ 36 (take m = the largest odd integer with m² ≤ N, then
+m² > N/4 because (m+2)² > N; m ≤ √N ≤ N/4 for N ≥ 16).
+
+## T3. Necessary tile sizes. PAPER
+
+Under Z: zero-sum groups have size ≥ 3. A column of length 5 can only be one group of size 5
+(5 is not a sum of parts ≥ 3 otherwise); length 3 and 4 likewise force one group. Every L ≥ 6
+is a sum of 3s and 4s. So **sizes 3, 4, 5 are necessary and sufficient as a size inventory;
+5 cannot be avoided by any rearrangement inside Z** (columns of length 5 exist for N ≥ 16).
+Pairing two columns (dropping Z for them) can only help when the two are powers of one m (T2(iii)),
+so a length-5 column k ∈ (N/32, N/16] can avoid its 5-group only if k = m^u with column m^w
+also unbalanced — impossible for all but O(√N) of the ≈ N/64 length-5 columns.
+Sign patterns forced by E(N) ⊂ (N/4, N]: a 5-group is 3 against 2 (4 against 1 would need four
+elements summing to ≤ N, each > N/4); a 4-group is 2 against 2 or 3 against 1 with ≥ 2 elements
+< N/2; a triple a + b = c has min(a, b) < N/2. Types (a = #odd, b = #(2 mod 4)): triples (2,1);
+5-groups (4,1) or (2,3); 4-groups (4,0), (2,2), (0,4).
+
+## T4. Length-3 columns are never self-balanced; R4 is the unique minimal-defect choice. PAPER
+
+A length-3 column holds a + b = c (a < b). Its 2-adic defect over positions {0,1,2}: with c in the
+middle D = ±(b − a); with c at an end |D| ≥ a + 2b... (≥ 2a + b > 0). So **D ≠ 0 always**
+(no column of length 3 balances itself; inter-column compensation is unavoidable under Z).
+If 4 | N: when c is even (c ≡ 2 mod 4, a, b odd) a ≡ b (mod 4) so b − a ∈ {4, 8, …}; when c is
+odd, the even summand exceeds N/2, so b − a ≥ 2·(N/2 + 2) − N = 4 and b − a is odd, ≥ 5.
+**Hence |D| ≥ 4 for every length-3 column, with equality iff the column is (a, −(2a+4), a+4)
+with the sum in the middle** — exactly the R4 local rule (2k∓1, 2k±3, 4k±2). So R4 is not an
+arbitrary choice: it is the unique way to make every length-3 column minimally unbalanced, and
+then the length-3 columns cancel in pairs (reverse one of each pair); one ±4 remains iff their
+number is odd. Tiles of size 4 and 5 *can* be self-balanced (examples at N = 64: positions 0..3
+(−19, 17, 23, −21); positions 0..4 (17, −19, 21, −53, 34); `negs1.py`).
+
+## T5. Parity: column 1 is forced to be the parity absorber. PAPER, TESTED n < 400
+
+The elements of a union of zero-sum groups have even sum (Σ y ≡ Σ s y = 0 mod 2), so they contain
+an even number of odd elements. Under Z all exponents outside column 1 are in zero-sum columns.
+Hence **#(odd exponents in column 1) ≡ #(odd exponents of the design) (mod 2)**. For the exact
+designs (exponents = E(N)) this number is #odd ∩ (N/4, N], which is odd iff n ≡ 1, 2, 4, 7 (mod 8)
+(`negs1.py`). Consequences: (a) for n ≡ 4, 7 (mod 8) column 1 cannot be tiled by zero-sum tiles;
+(b) **an odd new element (e.g. 2N+1 in the transition N → 2N+2) can never be absorbed into the
+tiles by any re-partition of tile elements alone**: some element must move between column 1 and the
+tiles (re-signing a zero-sum set changes its sum by an even amount). In particular the step
+n → 2n+1 always touches column 1 or removes another odd exponent (the gadget base m² in T2).
+
+## T6. N1 corrected. PAPER
+"A zero-sum group of odd size cannot live in a window of ratio < 2" is false for sizes ≥ 5:
+17 + 19 + 21 = 27 + 30 in E(64), ratio 30/17 < 1.77. Correct statement: a zero-sum group of size
+2m+1 with elements in [t, rt) needs r > (m+1)/m (p ≥ m+1 positives: (m+1)t ≤ Σ⁺ = Σ⁻ < m r t).
+For triples r > 2 (two scales), for 5-groups only r > 3/2.
+
+## T7. Doubling corrections: which are pure tile re-packings. PAPER (+ exhaustive table, `negs1.py`)
+
+Setting: N ≡ 0 (mod 8), every tile split and both children placed co-oriented with the parent's
+relative positions (assumption P). Then (FOUNDATIONS, H4) D(2N) = 4·D(N) on the split part, and
+tiles may be moved between any columns of equal-enough length without changing D (translation
+invariance). The base cells at 2N: |B(2N)| = 2|B(N)| + 3b₁ − 2b₂ (bits of N) — conserved for
+N ≡ 0 mod 8 — and the length multiset (column 1 excluded) changes, relative to two copies, by
+(j+1, j+1) → (j, j+2) for each set non-top bit j of N, plus one new column of length t (top bit t),
+which with column 1 (t+1 → t+2 cells) receives the 2(t+1) children of column 1.
+(a) A correction (j+1, j+1) → (j, j+2) can be done **inside the doubled pair** (moving the
+doubled tiles X ∪ X only) iff X ∪ X has a sub-multiset of sum j. With tiles in {3, 4, 5} this
+**always fails for column length j+1 ∈ {3, 4, 5, 6, 8}** and for homogeneous X; it always succeeds
+for j+1 ∈ {7, 11, 14, 17, 19} (table in `negs1.py`). So short corrections need a *reserve*:
+exchange with other columns (e.g. (4,4) → (3,5) needs a column containing {3,5} to become {4,4};
+(5,5) → (4,6) needs {3,3,4} → {5,5}; (6,6) → (5,7) needs {3,3,3} → {4,5}).
+(b) Reserves double under the split (2T), corrections consume O(1) per set bit, so a reserve of a
+few tiles of each pattern, once present, is never exhausted along a doubling chain. The inventory
+closure under N → 2N (N ≡ 0 mod 8) is therefore **not obstructed** by sizes; the only non-free
+parts are column 1 + the new top column, and the boundary elements of the other residues.
+(c) The odd transition never changes the columns (FOUNDATIONS); for n even it lands in n ≡ 1
+(mod 4), where Z is impossible (T1): **no family of Z-designs is closed under n → 2n+1**; a gadget
+(T2) must be inserted at every n ≡ 1 (mod 4) and removed again at both children (2n ≡ 2,
+2n+1 ≡ 3 mod 4 admit Z-designs), so a gadget is never inherited.
