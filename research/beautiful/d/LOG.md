@@ -44,3 +44,23 @@ Genuine minus split image, at the four ends (Olo, Ohi, Clo, Chi):
 | 6 | (0,0,0,−1) | (0,+1,0,0) |
 
 So every transition changes E only by ≤ 1 element at each of the four run ends.
+
+## 2026-12-19/20 — round 1 experiments with generic repairs (chain.py, chain1.py)
+
+Bounded-dissolution chains (split everything, dissolve tiles near the four ends and on the
+frontier, CP-SAT re-fill with tiles of FIXED sizes per hole): fail already at 64 → 128/130.
+Exact reasons: (a) column-1 singles chosen freely have large children that only fit in quads
+(fix: tile column 1 like every other column — now part of the frame); (b) holes of prescribed
+size need one element ≡ 2 (mod 4) per triple and the repair pool lacks them (type shortage).
+Both are artifacts of prescribing tile sizes per column; in the frame of SYNTHESIS_1 sizes are
+free (B's polytope), so these scripts are superseded.
+
+## 2026-12-20 — round 2: the recursive tiling (task O2)
+
+- Gadget lemma reduction (PAPER): with run-quad reserves at the four chain ends, the step re-tiles
+  only the extreme elements; the new gadget depends on N' and r' only; r' = 2r + c (mod 4).
+- Site-parity obstruction (PAPER): quarter sites cannot repair the transitions out of n ≡ 1.
+- Eighth sites (5N/8 on O, 7N/8 on C) fix it (gadget2.py).
+- verify_all.py: 256/256 (transition, r', class mod 128) cases verified at 21 values each,
+  2^12..2^30; interior blocks also with shifts ±1. small.py: direct check N' ∈ [344, 1200).
+- Written up in RULES_T.md. Open: terminal lemma n ≡ 1, base window.
