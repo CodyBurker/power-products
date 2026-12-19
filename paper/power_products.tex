@@ -1,0 +1,339 @@
+% power_products.tex -- a proof of Friedman's Power Products problem by a binary design.
+% Build: `make` in this directory (pdflatex, twice).  Referee checks: paper/checks/*.py.
+% Log of gaps and doubts: paper/NOTES.md.
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={Equal power products from 1, ..., 2n},
+  pdfauthor={[author name to be supplied by the repository owner]},
+  pdfsubject={Mathematics: combinatorial number theory},
+  pdfkeywords={power products, binary design, complete sequences, Lean 4}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{maintheorem}{Main Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---- status of the formalization of the binary design (updated by the main session) ----
+\newcommand{\leanstatus}{the reduction, the absorber and all of Design~L except the exact
+count and cover lemmas are formalized; the remaining lemmas are in progress}
+% ---- where the data and the Lean development live (to be supplied by the owner) ----
+\newcommand{\repo}{[repository to be supplied]}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Bset}{\mathcal{B}}
+\newcommand{\Eset}{\mathcal{E}}
+\newcommand{\skim}{\par\smallskip\noindent\emph{Reading note.}\ }
+
+\begin{document}
+
+\title{Equal power products from $1,\dots,2n$}
+\author{[author name to be supplied by the repository owner]}
+\date{\today}
+
+\begin{abstract}
+In December 2000 Erich Friedman asked whether, for every $n\ge 3$, the numbers $1,2,\dots,2n$
+can be grouped into $n$ ordered pairs $(a,b)$ and the pairs distributed on two sides so that
+the products of the powers $a^{b}$ on the two sides are equal. We prove that this is always
+possible. For $n\ge 4096$ we give an explicit construction, the \emph{binary design}, in which
+only the prime~$2$ needs any global care: the numbers with small odd part are used as bases and
+arranged in columns $k,2k,4k,\dots$, the exponents placed in each column cancel, and the
+remaining power of~$2$ is balanced by choosing orientations with the help of a complete
+sequence. Every step can be checked by hand. The values $3\le n\le 4095$ are settled by
+explicit solutions that were verified by computer in the Lean~4 proof assistant.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+For $n=3$ the six numbers $1,\dots,6$ satisfy
+\[
+  4^{3} \;=\; 2^{6}\cdot 1^{5},
+\]
+both sides being $64$: the numbers are grouped into the pairs $(4,3)$, $(2,6)$, $(1,5)$, each
+pair $(a,b)$ is read as the power $a^{b}$, and the powers are distributed on two sides with
+equal products. Erich Friedman's \emph{Math Magic} problem of the month for December
+2000~\cite{friedman} shows solutions of this kind for $n=3,\dots,22$ (credited there to
+Fondanaiche, Owen, Sundquist and Lapierre), gives counts of solutions for $n\le 9$ found by
+Hoffman, and asks: \emph{can this always be done with the numbers from $1$ to $2n$, for
+$n\ge 3$?}
+
+\begin{maintheorem}
+For every integer $n\ge 3$ the numbers $1,2,\dots,2n$ can be partitioned into $n$ ordered pairs
+$(a_1,b_1),\dots,(a_n,b_n)$, and the index set $\{1,\dots,n\}$ into two parts $R$ and $L$, so
+that
+\[
+  \prod_{i\in R} a_i^{\,b_i} \;=\; \prod_{i\in L} a_i^{\,b_i}.
+\]
+\end{maintheorem}
+
+We call $a_i$ the \emph{base} and $b_i$ the \emph{exponent} of the pair, and $R$, $L$ the right
+and the left side. We are not aware of a proof in the literature; a search (Friedman's page,
+which was last updated in December 2000, the OEIS, and general web searches) found none.
+
+\subsection{The idea in one paragraph}
+Write every base as $k\cdot 2^{i}$ with $k$ odd. If, for every odd $k\ge 3$, the exponents
+carried by the bases with odd part $k$ add up to the same total on both sides, then every odd
+prime occurs to the same power on both sides, whatever the sides look like otherwise
+(Lemma~\ref{lem:reduction}). Only the prime $2$ is left, and its exponent on each side is
+$\sum i\cdot b$. So we choose as bases the numbers whose odd part is at most $2n/4$, arranged in
+\emph{columns} $k,2k,4k,\dots$, and fill each column with small groups of exponents whose signed
+sum is zero (e.g.\ $s$ and $v$ on one side, $s+v$ on the other). Each group, placed on
+consecutive cells of a column, shifts the exponent of $2$ by a fixed integer, its
+\emph{defect}, which does not depend on where in the column it sits, and flipping all sides of
+a group negates its defect. The whole difficulty is then one-dimensional: choose a sign for each
+group so that the signed defects sum to zero. This is possible as soon as the defects contain a
+\emph{complete} sequence $1,2,4,8,8,\dots$ large enough to absorb everything else
+(Section~\ref{sec:absorber}). The construction of Section~\ref{sec:designL}, Design~L, supplies
+such groups explicitly; every family of groups occupies an interval of an arithmetic
+progression, and the proof is a bookkeeping of interval endpoints and of a few counts.
+
+\subsection{What is checked by computer}
+Two separate questions arise: is the mathematics of this paper correct, and is the Main Theorem
+true. For the second, there is a complete machine-checked proof: the statement
+$\forall n\ge 3$ above, written in the Lean~4 proof assistant~\cite{lean4} with the
+Mathlib library~\cite{mathlib}, has been proved and checked by the Lean kernel using only the
+three standard axioms (propositional extensionality, choice, quotient soundness). That first
+formal proof uses an older and much longer construction for large $n$, which we do not describe
+here. For the binary design of this paper, \leanstatus; Section~\ref{sec:formal} gives the
+details. The values $3\le n\le 4095$ rest on explicit solutions, one for each $n$, that were
+found by computer search and verified by the Lean kernel; they cannot reasonably be checked by
+hand, and Section~\ref{sec:small} explains how a reader can re-run the check.
+
+\subsection{Reading guide}
+The sections depend on each other linearly.
+\begin{itemize}
+\item Section~\ref{sec:reduction} (\emph{the reduction}; carries an idea) turns the problem into
+two linear conditions (Z) and (D) on signed exponents, and works one small case completely by
+hand.
+\item Section~\ref{sec:groups} (\emph{groups and defects}; short) introduces the zero-sum groups
+and the table of all group shapes used later.
+\item Section~\ref{sec:absorber} (\emph{the absorber}; carries an idea) shows how to satisfy (D)
+by flipping groups, using complete sequences.
+\item Section~\ref{sec:designL} (\emph{Design L}; mostly bookkeeping) defines the construction for
+$n\ge 4096$ and proves that it uses every exponent exactly once and fills every column. On a
+first reading, look at the running example and Figure~\ref{fig:chains}, read the statements,
+and skim the proofs: they consist of interval endpoints and estimates of counts.
+\item Section~\ref{sec:balance} (\emph{the balance of the prime $2$}; short) verifies the
+hypotheses of the absorber for Design~L and completes the proof for $n\ge 4096$.
+\item Section~\ref{sec:small} treats $3\le n\le 4095$, Section~\ref{sec:formal} describes the
+formalization, and Section~\ref{sec:remarks} lists questions.
+\end{itemize}
+The prerequisites are prime factorization, congruences, arithmetic progressions, floors,
+induction and elementary counting. Table~\ref{tab:notation} at the end lists the notation.
+
+\section{The binary reduction}\label{sec:reduction}
+
+\emph{What and why.} Equality of two products of powers means that every prime occurs to the
+same total power on both sides. We arrange the bases so that every odd prime balances
+automatically, column by column; then a single integer equation, for the prime $2$, remains.
+
+\subsection{Bases, exponents and columns}
+Throughout, $n\ge 2$ and $N=2n$. Every integer $x\ge 1$ is uniquely $x=k\cdot 2^{i}$ with $k$
+odd; we call $k=\odd(x)$ the \emph{odd part} of $x$ and $i=v_2(x)$ its \emph{position} (it is
+the exponent of the prime $2$ in $x$).
+
+\begin{definition}\label{def:bases}
+The \emph{plain bases} are the $x\in\{1,\dots,N\}$ with $4\,\odd(x)\le N$; the \emph{plain
+exponents} are the other elements of $\{1,\dots,N\}$. For odd $k$ with $4k\le N$, the
+\emph{column} of $k$ is
+\[
+  C_k=(k,\,2k,\,4k,\,\dots,\,k\,2^{L_k-1}),\qquad L_k=\lfloor \log_2(N/k)\rfloor+1,
+\]
+the list of the $L_k$ multiples $k\cdot 2^{i}\le N$; the cell $k\cdot 2^{i}$ has position $i$.
+\end{definition}
+
+So the plain bases are the disjoint union of the columns. Column~$1$ consists of the powers of
+two $1,2,\dots,2^{L_1-1}$, with $L_1=\lfloor\log_2 N\rfloor+1$. Since $4k\le N$, every column
+has $L_k\ge 3$; more precisely
+\begin{equation}\label{eq:Lk}
+  L_k=j \iff N/2^{j}<k\le N/2^{j-1}.
+\end{equation}
+
+\begin{lemma}\label{lem:exponents}
+Let $\sigma$ be the least odd integer $>N/4$ and $\tau$ the greatest odd integer $\le N/2$.
+The plain exponents are the disjoint union of
+\[
+  S=\{\sigma,\sigma+2,\dots,\tau\},\qquad V=2S=\{2\sigma,2\sigma+4,\dots,2\tau\},\qquad
+  B=\{\tau+2,\tau+4,\dots,N-1\},
+\]
+the odd numbers in $(N/4,N/2]$, the numbers $\equiv 2\pmod 4$ in $(N/2,N]$, and the odd numbers
+in $(N/2,N]$. Their number is $2|S|+|B| = n+\varepsilon-\zeta$, where
+$\varepsilon=1$ if $n\equiv 1\pmod 4$, $\zeta=1$ if $n\equiv 2\pmod 4$, and $\varepsilon$,
+$\zeta$ are $0$ otherwise. Explicitly, for $n=4q+r$,
+\[
+  (\sigma,\tau)=(2q+1,\,4q-1),\ (2q+1,\,4q+1),\ (2q+3,\,4q+1),\ (2q+3,\,4q+3)
+  \quad\text{for } r=0,1,2,3.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x=k\,2^{i}\le N$ with $k$ odd and $4k>N$. If $i\ge 2$ then $x\ge 4k>N$, impossible. If
+$i=0$, $x=k$ is odd and $>N/4$. If $i=1$, $x=2k$ with $N/4<k\le N/2$. This gives $S\cup B$ and
+$V$; they are disjoint by parity and residue mod~$4$. The formulas for $\sigma,\tau$ are read off
+from $N/4=n/2$ and $N/2=n$. Then $|S|=(\tau-\sigma)/2+1$ and $|B|=(N-1-\tau)/2$, which for
+$r=0,1,2,3$ give $(|S|,|B|)=(q,2q),(q+1,2q),(q,2q+1),(q+1,2q+1)$ and
+$2|S|+|B|=n,\,n+1,\,n-1,\,n$.
+\end{proof}
+
+A solution needs exactly $n$ bases and $n$ exponents. By Lemma~\ref{lem:exponents} the plain
+split already has this property when $n\equiv 0,3\pmod 4$. In the other two cases we move one
+number across.
+
+\begin{definition}[the actual bases and exponents]\label{def:adjust}
+Let $\Bset$, $\Eset$ be the plain bases and exponents, modified as follows.
+\begin{itemize}
+\item If $n\equiv 2\pmod 4$: the number $1$ becomes an exponent. Column~$1$ is then
+$(2,4,\dots,2^{L_1-1})$, with positions $1,\dots,L_1-1$.
+\item If $n\equiv 1\pmod 4$: an odd number $p$ is fixed with $3\le p$, $8p\le N$ and
+$N/4<p^{2}\le N$ (Lemma~\ref{lem:root} chooses it). Then $p^{2}$, a plain exponent, becomes a
+base. It will carry an exponent $e$ on one side while the cell $p$ (position $0$ of column $p$)
+carries $2e$ on the other side; as $(p^{2})^{e}=p^{2e}$, this \emph{square gadget} balances by
+itself. The remaining cells $2p,4p,\dots$ of column $p$ form the \emph{shortened column}
+$C'_p$.
+\end{itemize}
+In all cases $|\Bset|=|\Eset|=n$. We write $L'_k$ for the number of cells of column $k$ that are
+not used by the gadget: $L'_k=L_k$, except $L'_p=L_p-1$ when $n\equiv1\pmod 4$. Column~$1$ has
+$C_1=L_1-\zeta$ cells.
+\end{definition}
+
+\subsection{The reduction lemma}
+We describe a candidate solution by assigning to each base $b$ its exponent $x(b)$ and a sign
+$s(b)\in\{+1,-1\}$: the pair $(b,x(b))$ goes to the right side if $s(b)=+1$ and to the left side
+if $s(b)=-1$. Equivalently, we attach the \emph{signed exponent} $s(b)x(b)$ to the cell~$b$.
+
+\begin{lemma}[reduction]\label{lem:reduction}
+Let $b_1,\dots,b_r\ge 1$, $x_1,\dots,x_r\ge 0$ and $s_1,\dots,s_r\in\{\pm 1\}$. Suppose that
+\begin{itemize}
+\item[(Z)] for every odd $k\ge 3$: $\displaystyle\sum_{j:\ \odd(b_j)=k} s_j x_j=0$, and
+\item[(D)] $\displaystyle\sum_{j=1}^{r} s_j\, v_2(b_j)\, x_j=0$.
+\end{itemize}
+Then $\prod_{s_j=+1} b_j^{x_j}=\prod_{s_j=-1} b_j^{x_j}$.
+\end{lemma}
+
+\begin{proof}
+The quotient of the two products is
+\[
+  \prod_{j} b_j^{\,s_jx_j}
+  =\prod_{j}\bigl(\odd(b_j)\bigr)^{s_jx_j}\cdot 2^{\sum_j s_j v_2(b_j)x_j}
+  =\prod_{k\text{ odd}} k^{\sum_{\odd(b_j)=k}s_jx_j}\cdot 2^{0}=1,
+\]
+because the inner sums vanish for $k\ge 3$ by (Z), and $k=1$ contributes $1$.
+\end{proof}
+
+Different odd parts need not be coprime ($3$ and $9$, say); the lemma does not care, because it
+balances each column separately. Applied to our bases it reads as follows.
+
+\begin{proposition}\label{prop:reduction}
+Let $n\ge 2$. Suppose every base $b\in\Bset$ receives an exponent $x(b)\in\Eset$, each exponent
+being used exactly once, and a sign $s(b)$, such that
+\begin{itemize}
+\item[(G)] if $n\equiv1\pmod 4$: $x(p^{2})=e$, $x(p)=2e$ for some $e$, and $s(p^{2})=-s(p)$;
+\item[(Z)] for each column $k\ge 3$, the signed exponents on its cells (on $C'_p$ for $k=p$)
+sum to $0$;
+\item[(D)] $\sum s(b)\,v_2(b)\,x(b)=0$, the sum over all cells of all columns, column~$1$
+included, the gadget cells excluded.
+\end{itemize}
+Then the pairs $(b,x(b))$ with $s(b)=+1$ and those with $s(b)=-1$ form a solution for $n$.
+\end{proposition}
+
+\begin{proof}
+The $n$ pairs use each of $1,\dots,N$ exactly once, since $\Bset$ and $\Eset$ partition
+$\{1,\dots,N\}$. Lemma~\ref{lem:reduction}, applied to all pairs except the gadget pairs, shows
+that their two sides have equal products (column~$1$ has odd part~$1$ and is not constrained by
+(Z)). The gadget contributes $(p^2)^e$ to one side and $p^{2e}$, the same number, to the other.
+\end{proof}
+
+Note the asymmetry: column~$1$ is free in (Z) but counts in (D). It will receive the
+\emph{leftovers} of the construction.
+
+\subsection{A complete small example}\label{sec:example12}
+Take $n=12$, $N=24$. The plain bases are the numbers with odd part at most $6$:
+\[
+  C_1=(1,2,4,8,16),\qquad C_3=(3,6,12,24),\qquad C_5=(5,10,20),
+\]
+twelve in all, and the exponents are the odd numbers $7,9,\dots,23$ together with
+$14,18,22$ (here $\sigma=7$, $\tau=11$, $S=\{7,9,11\}$, $V=\{14,18,22\}$,
+$B=\{13,\dots,23\}$). We fill the columns as follows.
+\begin{itemize}
+\item Column $5$ receives the \emph{triple} $9+14=23$: signed exponents $(+9,-23,+14)$ on
+$(5,10,20)$. Its signed sum is $0$, and its contribution to (D) is
+$0\cdot 9-1\cdot 23+2\cdot 14=5$.
+\item Column $3$ receives the \emph{block quad} $15+21=17+19$, placed as $(+15,-17,-19,+21)$ on
+$(3,6,12,24)$: signed sum $0$, contribution $-17-2\cdot19+3\cdot 21=8$.
+\item Column $1$ receives the leftovers $7,11,13,18,22$ in increasing order on $(1,2,4,8,16)$;
+the cell $2^{i}$ with exponent $x$ contributes $\pm i x$, i.e.\ $0, 11, 26, 54, 88$.
+\end{itemize}
+(Z) holds in columns $3$ and $5$ whatever the overall signs of the two groups are. For (D) we may
+flip any group or any cell of column~$1$ (exchange its sides), which negates its contribution;
+we need signs with
+\[
+  \pm 5\pm 8\pm 0\pm 11\pm 26\pm 54\pm 88=0,
+\]
+for instance $5-8+11+26+54-88=0$. Flipping the quad of column $3$ and the cell $16$ accordingly
+gives the solution
+\[
+  5^{9}\cdot 20^{14}\cdot 6^{17}\cdot 12^{19}\cdot 2^{11}\cdot 4^{13}\cdot 8^{18}
+  \;=\; 10^{23}\cdot 3^{15}\cdot 24^{21}\cdot 16^{22}\cdot 1^{7},
+\]
+both sides being $2^{174}3^{36}5^{23}$ (checked in \file{paper/checks/example12.py}). The rest
+of the paper does the same for every $n\ge 4096$: fill the columns with zero-sum groups using
+every exponent once, put the leftovers into column $1$, and choose signs.
+
+\section{Signed groups and their defects}\label{sec:groups}
+\emph{To be written.}
+
+\section{The absorber}\label{sec:absorber}
+\emph{To be written.}
+
+\section{Design L}\label{sec:designL}
+\emph{To be written.}
+\begin{figure}[ht]\caption{The three chains (placeholder).}\label{fig:chains}\end{figure}
+
+\section{The balance of the prime 2}\label{sec:balance}
+\emph{To be written.}
+
+\section{Small \texorpdfstring{$n$}{n}}\label{sec:small}
+\emph{To be written.}
+
+\section{Formalization}\label{sec:formal}
+\emph{To be written.}
+
+\section{Remarks}\label{sec:remarks}
+\emph{To be written.}
+
+\begin{table}[ht]\caption{Notation (placeholder).}\label{tab:notation}\end{table}
+
+\section*{Acknowledgements}
+The construction and its proof were developed, and the formalization was written, with the
+assistance of an AI system (Claude, by Anthropic); all formal statements were checked by the
+Lean~4 kernel with the Mathlib library.
+
+\begin{thebibliography}{9}
+\bibitem{friedman} E.~Friedman, \emph{Power Products}, Math Magic, problem of the month,
+  December 2000, \url{https://erich-friedman.github.io/mathmagic/1200.html}.
+\bibitem{lean4} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming
+  language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699,
+  Springer, 2021, 625--635.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proc. 9th
+  ACM SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP 2020), 367--381.
+\end{thebibliography}
+
+\end{document}
