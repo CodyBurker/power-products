@@ -26,3 +26,44 @@ Owner of: `PowerProductsBinary.lean`, `lakefile.toml` (library `PowerProductsBin
   (ii) the final `power_products_of_binary` proof compiles against `BinaryDesign.Compose` with a stub
   for `solution_of_le_4099`. Full compile waits for `Certs.Range1819_1843 … Range4075_4099`
   (main checkout build was at N01834 at 22:40, ascending).
+- 22:50: Intervals LEAN (7913423, `designL_intervals`). `check_binary.sh` main-theorem list now
+  also has `binary_of_specs`, `designL_runCut`, `designL_intervals`, `designL_count` (skipped while
+  undefined). Run (not --full): 10 tracked modules build, 11 files clean, 357 theorems audited,
+  all within {propext, Classical.choice, Quot.sound}; skipped: designL_count, binaryTheorem.
+  Only `BinaryDesign/Count.lean` (CountSpec) is OPEN (uncommitted, early, 85 lines at 22:45).
+
+## Handoff: how to finish (for the main session)
+
+1. When `Count.lean` proves `designL_count (n) (hn : 4096 ≤ n) : CountSpec n` (check the exact
+   name/signature; `binary_of_specs` needs `∀ n, 4096 ≤ n → CountSpec n`), create
+   `BinaryDesign/Main.lean`:
+   ```lean
+   import BinaryDesign.Glue
+   import BinaryDesign.Count
+   import BinaryDesign.Intervals
+
+   /-! # The binary theorem (LEAN): every `n ≥ 4096` has a solution, by Design L. -/
+
+   namespace PowerProducts.DesignL
+
+   open PowerProducts PowerProducts.BinaryObligations
+
+   theorem binaryTheorem : BinaryTheorem := binary_of_specs designL_count designL_intervals
+
+   end PowerProducts.DesignL
+
+   #print axioms PowerProducts.DesignL.binaryTheorem
+   ```
+   `lake build BinaryDesign.Main`.
+2. In `PowerProductsBinary.lean`: add `import BinaryDesign.Main` after `import BinaryDesign.Compose`,
+   and before `end PowerProducts`:
+   ```lean
+   /-- **The Power Products conjecture**, via the binary design. -/
+   theorem power_products_binary : PowerProductConjecture :=
+     power_products_of_binary DesignL.binaryTheorem
+   ```
+   plus `#print axioms PowerProducts.power_products_binary` at the end.
+3. Once `/home/user/power-products/.lake/build/lib/lean/Certs/Range4075_4099.olean` (and all
+   Range files ≤ 4099) exist: in the worktree `cp -rn /home/user/power-products/.lake/build/. .lake/build/`,
+   then `lake env lean PowerProductsBinary.lean` and `scripts/check_binary.sh --full`
+   (the script already lists `binaryTheorem`, `power_products_of_binary`, `power_products_binary`).

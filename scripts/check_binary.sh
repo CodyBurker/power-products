@@ -21,6 +21,10 @@ export PATH="$HOME/.elan/bin:$PATH"
 # ---- main theorems (edit when new top-level theorems exist) ----------------------------------
 MAIN_THEOREMS=(
   PowerProducts.DesignL.binary_of_designLOpen
+  PowerProducts.DesignL.binary_of_specs
+  PowerProducts.DesignL.designL_runCut
+  PowerProducts.DesignL.designL_intervals
+  PowerProducts.DesignL.designL_count
   PowerProducts.DesignL.binaryTheorem
 )
 # checked only with --full (they live in PowerProductsBinary.lean, which imports the certificates)
