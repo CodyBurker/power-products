@@ -39,7 +39,6 @@ is formalized, and its final compilation is in progress}
 \newcommand{\sgn}{\operatorname{sgn}}
 \newcommand{\Bset}{\mathcal{B}}
 \newcommand{\Eset}{\mathcal{E}}
-\newcommand{\skim}{\par\smallskip\noindent\emph{Reading note.}\ }
 
 \begin{document}
 
@@ -93,8 +92,9 @@ which was last updated in December 2000, the OEIS, and general web searches) fou
 Write every base as $k\cdot 2^{i}$ with $k$ odd. If, for every odd $k\ge 3$, the exponents
 carried by the bases with odd part $k$ add up to the same total on both sides, then every odd
 prime occurs to the same power on both sides, whatever the sides look like otherwise
-(Lemma~\ref{lem:reduction}). Only the prime $2$ is left, and its exponent on each side is
-$\sum i\cdot b$. So we choose as bases the numbers whose odd part is at most $2n/4$, arranged in
+(Lemma~\ref{lem:reduction}). Only the prime $2$ is left, and its exponent on a side is the sum
+of $i\cdot b$ over the pairs $(k2^{i},b)$ of that side. So we choose as bases the numbers whose
+odd part is at most $n/2$, arranged in
 \emph{columns} $k,2k,4k,\dots$, and fill each column with small groups of exponents whose signed
 sum is zero (e.g.\ $s$ and $v$ on one side, $s+v$ on the other). Each group, placed on
 consecutive cells of a column, shifts the exponent of $2$ by a fixed integer, its
@@ -477,6 +477,26 @@ this section on a first reading.
 (Table~\ref{tab:running} and Figure~\ref{fig:chains}). The numbers were computed by
 \file{paper/checks/running\_example.py}.
 
+\begin{table}[t]
+\caption{Running example $n=4096$, $N=8192$ ($\varepsilon=\zeta=0$).}\label{tab:running}
+\renewcommand{\arraystretch}{1.15}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+parameters & $\sigma=2049$, $\tau=4095$, $c=256$, $L_1=14$\\
+column lengths $j$ & $3,4,5,6,7,8,9,10,11,12$\\
+columns $K_j$ & $512,256,128,64,32,16,8,4,2,1$\\
+counts & $m=682$, $F=136$, $H=68$, $T=546$, $Q_d=339$\\
+derived & $a=426$, $x_0=5802$, $x_1=6346$, $\xi=4609$, $h=7577$\\
+runs (elements) & $R_1{:}\,86$, $R_2{:}\,256$, $M'{:}\,324$, $M''{:}\,316$, $U{:}\,171$, $W{:}\,204$\\
+block quads & $21+64+81+79+42=287$ of step $2$, $51$ of step $4$\\
+spare dominoes & $\{2985,2987\}$ ($R_1$), $\{8187,8189\}$ ($U$)\\
+loose quads & one: $\Lambda(2985,8187,2)$\\
+junk & $J=\{7577,8191\}$ (the hole and the single of $U$)\\
+quads & $Q_s=3+1+287+51=342$; surplus $Q_s-Q_d=3$; $4\cdot 3=14-2=C_1-|J|$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Counting the columns}
 Let $\varepsilon,\zeta$ be as in Lemma~\ref{lem:exponents}, and let $p$ be the number chosen in
 Definition~\ref{def:root} below when $\varepsilon=1$. Over the columns $k\ge 3$ we count, with the
@@ -818,25 +838,7 @@ column. The groups are zero-sum by Table~\ref{tab:shapes} (the C-triples because
 $s'_j+b'_j=v'_j$). (Z) follows by Lemma~\ref{lem:defect}.
 \end{proof}
 
-\begin{table}[ht]
-\caption{Running example $n=4096$, $N=8192$ ($\varepsilon=\zeta=0$).}\label{tab:running}
-\renewcommand{\arraystretch}{1.15}\small
-\begin{tabular}{@{}ll@{}}
-\toprule
-parameters & $\sigma=2049$, $\tau=4095$, $c=256$, $L_1=14$\\
-column lengths $j$ & $3,4,5,6,7,8,9,10,11,12$\\
-columns $K_j$ & $512,256,128,64,32,16,8,4,2,1$\\
-counts & $m=682$, $F=136$, $H=68$, $T=546$, $Q_d=339$\\
-derived & $a=426$, $x_0=5802$, $x_1=6346$, $\xi=4609$, $h=7577$\\
-runs (elements) & $R_1{:}\,86$, $R_2{:}\,256$, $M'{:}\,324$, $M''{:}\,316$, $U{:}\,171$, $W{:}\,204$\\
-block quads & $21+64+81+79+42=287$ of step $2$, $51$ of step $4$\\
-spare dominoes & $\{2985,2987\}$ ($R_1$), $\{8187,8189\}$ ($U$)\\
-loose quads & one: $\Lambda(2985,8187,2)$\\
-junk & $J=\{7577,8191\}$ (the hole and the single of $U$)\\
-quads & $Q_s=3+1+287+51=342$; surplus $Q_s-Q_d=3$; $4\cdot 3=14-2=C_1-|J|$\\
-\bottomrule
-\end{tabular}
-\end{table}
+
 
 For $n=4096$ (Table~\ref{tab:running}) the columns of length $3$, $7$, $11$ take the $546$
 triples ($a-F=290$ A-triples and $c=256$ C-triples), the columns of length $5$ and $9$ the $136$ fives, those of length $6$ and $10$ the
