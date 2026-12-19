@@ -29,9 +29,13 @@ Also re-verified: Agent D's frontier theorem (M < 2^14), Agent B's packing theor
 - **T9 (PAPER)** Small exponents S = odd ∩ (N/4, N/2], |S| = 2c₃ ± 2; no triple inside one dyadic scale;
   with R4 everywhere, all but ≤ 3 columns of length 6 / 7 must be single 6- / 7-groups. Avoiding them
   costs total length-3 defect ≥ t(t+1). This is why Design L has 6-groups (and R7 7-gadgets).
-- **T10 (TESTED N ≡ 0, 6 mod 8, 16 ≤ N ≤ 174)** Designs exist with every column of length ≥ 4
+- **T10 (TESTED every N ≡ 0, 6 mod 8 in [16, 176] and N = 200; 256, 302 UNKNOWN at 240 s)** Designs exist with every column of length ≥ 4
   2-adically self-balanced, length-3 columns ±4 and |D₁| ≤ 4 (strong variant for N ≡ 6 mod 32):
   **global correction is not necessary**. Split ≠ minimal defect (gaps double), PAPER.
+- **T11 (PAPER N > 2115, TESTED 496 ≤ N ≤ 40000)** NEG for Agent C's "all tiles self-cancelling":
+  if every length-5 column and every single-6-group length-6 column is self-cancelling, the needed
+  evens (≡ 2 mod 4 exponents) are ≥ N/8 + N/192 > N/8 available — for ANY tile alphabet. A linear
+  number (≳ N/384) of non-self-cancelling tiles is unavoidable; their δ (|δ| ∈ {1,2}) must be signed.
 - **T3, T6, T7 (PAPER)** sizes {3,4,5} necessary and sufficient as inventory; N1 corrected (false for
   size 5: 17+19+21 = 27+30); doubling corrections at lengths 3, 4, 5, 6, 8 are never pair-local (need a
   reserve; B made this quantitative); no family of Z-designs is closed under n → 2n+1 (n even lands in
@@ -58,6 +62,8 @@ Open: universal self-balanced families for sizes 5, 6, 7 that tile the long colu
   the total balance exactly. Anti-oriented R4 children cancel exactly (δ = 0).
 - The n ≡ 3 (mod 16) family is the canonical hard residue for local rules (T8, N3).
 - Column 1 is forced to carry parity (T5); every n → 2n+1 step must touch it or the gadget.
+- Agent C: fully automatic balance by self-cancelling shadows is impossible for N ≥ 496 (T11);
+  the lengths 3, 5, 6 alone already use all N/8 even exponents.
 - 6/7-groups are a price, not an accident (T9).
 
 Branch `exp/beauty-f`.

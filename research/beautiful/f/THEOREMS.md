@@ -153,7 +153,7 @@ need two dyadic scales, and the small scale is exactly saturated by the length-3
 
 ## T10. Global 2-adic correction is not necessary (TESTED); the split is not minimal-defect (PAPER)
 
-(a) TESTED (`selfbal2.py`, data/selfbal2*.txt). For every N ≡ 0, 6 (mod 8) in [16, 174] except
+(a) TESTED (`selfbal2.py`, data/selfbal2*.txt). For every N ≡ 0, 6 (mod 8) in [16, 176] and N = 200 (N = 256, 302: UNKNOWN in 240 s, solver limit) except
 N ≡ 6 (mod 32) (and the tiny N = 14), there is a Z-design in which **every column of length ≥ 4
 is 2-adically self-balanced (D_k = 0), every length-3 column is R4 (D = ±4) and column 1 has
 |D₁| ≤ 4**; for N = 38, 70, 102, 134 (≡ 6 mod 32, where T8 forbids R4 everywhere) the strong
