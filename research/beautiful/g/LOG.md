@@ -62,3 +62,17 @@ give sizes 0, 6, 8, 10 for every x), `bank` (K ≥ 2 coins from {0, ±6, ±8, ±
 |t| ≤ 10K; induction on K, base K = 2 by 21 cases), `greedy` (items each ≤ B + sum of the later
 ones: signs exist with |r + Σ ±d| ≤ B, from any start |r| ≤ B + Σ d). Together: the absorber of
 lite v2 is LEAN modulo the bookkeeping that the design's items satisfy the hypotheses.
+
+## 2026-12-19 (round 2; note: earlier entry times "~23:50", "~00:20" were guesses — the true clock
+was ~23:15–23:30 UTC)
+
+* Orchestrator's round-2 brief (SYNTHESIS_1, MISSION_ADJUSTMENT_1): recast lite in the three-layer
+  frame. Delivered TILING.md: counting lemma (Lemma C) + margin table; tiles from three identities.
+* Square rule changed to the constant-free-looking p² ≤ 5N/8 (middle of the window (7N/12, 2N/3)).
+* `counts.py`: Lemma C error ≤ 0.31·log₂N on all even N ≤ 20000 and sampled N ≤ 2·10⁶.
+* `ineq.py 100 200000`: last failing N per inequality at a corner of the error box:
+  (O1p) 6350, (J) 4094, (Bk) 2402, (Lv) 1836, (O1) 906, (V) 884, (O2) 884, (F) 850, (O3) 780.
+  So N₀ = 6352 for the paper proof.
+* Agent E's facts integrated: V-currency = my (V); single AP family capacity N/16.
+* Decision: keep the six (S-free, local) rather than {3,4,5} with S-free two-scale fives;
+  reason in SUMMARY §2.

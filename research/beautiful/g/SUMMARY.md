@@ -1,87 +1,89 @@
-# Agent G — Simplification of Design L: SUMMARY (round 1, 2026-12-19)
+# Agent G — Simplification of Design L: SUMMARY (round 2, 2026-12-19)
 
-Branch `exp/beauty-g`, files in `research/beautiful/g/`: `LITE.md` (the design, one page + proof
-obligations), `lite.py` (implementation + independent exact checker), `verify_L.py` (Design L v4
-baseline, unchanged copy), `LOG.md`, `data/` (sweep outputs).
+Branch `exp/beauty-g`, directory `research/beautiful/g/`:
+`TILING.md` (round-2 deliverable: the proof in the three-layer frame), `tiling.py` (build + exact
+check), `LITE.md` (round-1 statement), `lite.py` (implementation, options), `Bank.lean` (LEAN),
+`ineq.py` (threshold corner check), `counts.py` (counting lemma check), `verify_L.py` (Design L v4
+baseline, unchanged), `LOG.md`, `data/`.
 
 ## 1. Strongest results
 
-**R1. Design L-lite v2** (`LITE.md`; `python3 lite.py LO HI --v2`). Design L without the coin
-block, without the absorber levels 8/16/4c, without the ξ-run, without the loose/block quad
-distinction, with two chains instead of three and with the free parameter c replaced by
-c = |S| − m − ε (so S is used exactly bottom-up: A-run, e, C-run, top c free).
-TESTED: every n in [830, 7000+] (sweep to 30000 running, `data/lite_v2_830_30000.txt`), 0 failures,
-with the paper conditions asserted literally (`strict`); checker = 1..2n used once and every
-prime balanced (exact). Failures below 830 are all n ≡ 1 (p² collides) or n < 90.
-v1 (c = ⌊N/32⌋, fives with the ξ-run, no coins): TESTED every n in [1914, 20000], 0 failures
-(`data/lite_v1_1914_20000.txt`).
+* **Theorem G (TILING.md)**: every n with 2n ≥ 6352 has a solution, by an explicit tiling.
+  Status: PAPER for the structure (identities, chains, packing, balance), with the inequality
+  threshold by a finite corner check (`ineq.py`, every even N ≤ 2·10⁵) plus a margin argument
+  beyond; cites the binary reduction (LEAN elsewhere) and Design L's Count (PAPER).
+  TESTED: see §5.
+* **LEAN** (`Bank.lean`, axioms propext/Classical.choice/Quot.sound, no sorry): `blockQuad_sizes`
+  (orders of {x, x+6 | x+2, x+4} giving sizes 0, 6, 8, 10 for all x), `bank` (K ≥ 2 such coins reach
+  every even |t| ≤ 10K), `greedy` (largest-first mirroring leaves a residual ≤ B).
+* **Counting lemma (PAPER, TESTED)**: |m − N/12|, |F − N/60|, |H − N/120| ≤ ½log₂N + 2.
+  Every obligation of the proof is a linear inequality whose density form has a margin ≥ N/40.
+* Round 1 (still valid): Design L-lite v1/v2 (LITE.md), v1 TESTED n ∈ [1914, 20000], v2 TESTED
+  n ∈ [830, 24000+] (`data/lite_v2_830_30000.txt`, 0 failures).
 
-**R2. Coins are not needed (PAPER).** The odd block quad {x, x+6 | x+2, x+4}, ordered on four
-consecutive cells, has position-independent 2-adic size 0, ±6, ±8 or ±10 (all 24 orders checked;
-in general {x, x+3d | x+d, x+2d} gives 0, 3d, 4d, 5d). Lemma: K ≥ 2 such quads reach every even
-t with |t| ≤ 10K (t = 10q + r; r = 2 = 8 − 6, r = 4 = 10 − 6 or 6 + 8, ...). With the greedy lemma
-(process items largest first; if each d ≤ B + Σ smaller, the residual ends in [−B, B]) this is the
-whole absorber: one bridge condition (c C-triples of size 4c with 4c ≤ 10K, L₁N ≤ 10K + 4c²)
-and one parity switch.
+## 2. Obstructions and forced pieces
 
-**R3. Structure facts (PAPER, one-liners):**
-* E = S ⊔ U, U = {x ∈ (N/2, N] : 4 ∤ x}; V = 2S is exactly U's even part; S ∪ B is one
-  progression. The six is "the six exponents of an 8-window [y, y+7], y ≡ 1 (mod 4)".
-* Every zero-sum triple of exponents contains exactly one element of V and at least one of S
-  (types s+v=b, s+b=v, s+s′=v). The first two are s with a U-domino (v, b), |b − v| = s: the A-run (b − v = s) and the C-run (v − b = s) are one
-  identity in two orientations.
-* The base set is forced: a column with ≤ 2 cells cannot be zero-sum, so every x with odd part
-  > N/4 must be an exponent; hence bases ⊆ {odd part ≤ N/4}, which has n + δ elements. This
-  is R3 rigidity (n ≡ 1 needs a merge such as the square gadget) seen from the other side.
-* A five is a triple ⊕ a quad sharing b: {s, v | b} + {b, x+2 | b+2, x} = {s, v, x+2 | b+2, x}.
+* NEG (PAPER): one triple orientation holds ≤ N/16 + O(1) triples (sum of the three runs; Agent E
+  gets the same for a single AP family). Demand m ≈ N/12 ⇒ two orientations (s+v = b, s+b = v)
+  are forced.
+* V-currency (Agent E, PAPER): every odd tile contains a V element, |V| = N/8. In my design this is
+  exactly inequality (V): m + 2H + ε ≤ |S| (a six costs 2 V like 3+3). Slack N/40.
+* S-scarcity (my heuristic, not a theorem): every triple also needs an S element. With the
+  alphabet {3,4,5} and fives built on a triple core, the S-demand is p + q ≥ N/10 (B's (3)), which
+  is the asymptotic joint capacity N/10 of A+C runs (sum argument): no slack. Hence one S-free odd
+  or even tile is needed: either S-free fives (they exist, but are two-scale: plus side ≈ N/2,
+  minus side ≈ 3N/4, e.g. a folded run + a split run + a V-run) or the S-free six = the 8-window.
+  I keep the six: it is local and needs no parameter. B's packing theorem is not needed then:
+  the inventory (m − F, F, H) is generated exactly.
+* TESTED: the parity switch is needed for about half of all n (286 of 570 in [830, 1400)).
+* The hole is an artifact of shifting the fives by one slot (any one-slot shift of a run leaves
+  one hole); harmless (one junk cell).
 
-## 2. Obstructions / necessity (label, assumptions)
+## 3. The owner's questions (MISSION_ADJUSTMENT_1 §1)
 
-* NEG (PAPER): one orientation holds at most ≈ N/16 triples: t A-triples need 3σ + 4(t−1) ≤ N−1;
-  t C-triples need t ≤ (τ−σ+2)/4 (sum of the three runs). Assumption: distinct exponents.
-  With Design L's demand rule (one triple or five per odd column) the demand is m ≈ N/12
-  (m ≥ 21N/256 − 4), so **two orientations are necessary** for N ≥ 260.
-* NEG-heuristic (asymptotic, A/C triples only): replacing each six by two triples raises the
-  S-demand to m + 2H ≈ N/12 + N/60 = N/10, which equals the asymptotic joint A+C capacity N/10
-  (sum argument). No slack; SSV triples (s + s′ = v) may add capacity (crude bound ≈ 0.1025N).
-  So the S-free six is the natural fix, not an artifact. Not a theorem.
-* TESTED: the parity switch is genuinely needed: total parity odd for 286 of the 570 n in
-  [830, 1400). (Parity of D depends only on internal orders, not on signs.)
-* Necessary atom sizes: 3, 4, 5 (columns of those lengths, PAPER); 6 only via the capacity
-  heuristic above.
+1. *Can the remaining special-purpose components be eliminated?* Eliminated so far: coins 1, 2, 4
+   and their block, levels 8/16/4c (one bridge inequality left), ξ-run, loose/block distinction,
+   the free parameter c, one of three chains. Left: the square gadget and the exponent 1 (forced
+   moves across the base/exponent divide, T2/R3), the parity triple (needed half the time), the
+   hole (artifact). I see no way to remove these within the column rule.
+2. *One or two parameterized identities?* Three: (i) **AP + AP = AP** (x_i + y_i = z_i; both
+   triple runs; the A-run folds S against V, the C-run translates), (ii) **domino − domino = 0**
+   (A + (B+d) = (A+d) + B: all quads, and a five = triple ⊕ quad sharing b), (iii) **the 8-window**
+   (the six exponents of [y, y+7], y ≡ 1 mod 4, are zero-sum). The balance uses (ii) again: AP
+   quads reordered are coins 0, 6, 8, 10.
+3. *Reflections/interval partitions instead of bookkeeping?* Yes for layout: each chain is cut into
+   consecutive intervals (TILING §4); S is consumed bottom-up with no gap; the free parts are cut
+   into dominoes and quads by one rule. The A-run is a reflection (s up, v down).
+4. *One counting argument?* Yes: Lemma C (every count = density ± ½log₂N + 2) and a table of five
+   density inequalities with margins N/40, N/24, N/10, N/12, N/40 (TILING §4), plus (J), (Bk), (Lv).
+5. *Without arbitrary-looking constants?* Mostly: the constants are the forced thresholds N/4,
+   N/2, the densities 1/12, 1/60, 1/120, 1/8, the coin values 0, 6, 8, 10; c is determined
+   (S used exactly); the only chosen constant is 5N/8 for the square (the middle of the free
+   window (7N/12, 2N/3); "any odd square in the window" works). The threshold N₀ = 6352 is not
+   conceptual (tested threshold much lower).
 
-## 3. Architecture I believe in most
+## 4. Architecture I believe in most
 
-Design L-lite v2 as in LITE.md. Concept count against Design L v4:
+TILING.md: (T) three identities, five families on interval chains; (C) one tile per column by
+L mod 4; (L) greedy + parity + bank. Scorecard (honest): elegance: clean bookkeeping, no new idea
+(tier C+); confidence: PAPER outline complete modulo cited Count and binary reduction, TESTED
+widely; formalization: bank/greedy LEAN, the rest would reuse BinaryDesign (Atoms, RunCut,
+Absorber1D) with simpler statements. The explanation of WHY a tiling exists (as opposed to this
+construction) is not given by this route: that is O2 (recursion).
 
-| | Design L v4 | Lite v2 |
-|---|---|---|
-| atom types | 9 (A-, C-triple, five, six, block quad, loose quad, coins 1, 2, 4) | 4 (triple in 2 orientations, five, six, quad) |
-| named parameters | σ, τ, m, F, H, c, a, x₀, x₁, ξ, p (+ K₈, K₁₆ levels) | σ, τ, m, F, H, a, c, x₀, p (c, a derived, no free choice) |
-| chains / free runs | 3 chains, 6 runs (+1) | 2 chains, 5 runs (+1) |
-| exceptional cells | 12 coin-block cells, hole, e, 2e, p², 1, switch | hole, e, 2e, p², 1, switch |
-| inequalities | C1–C5, I1–I6, J, K, K′, T, Lemma 5 (≈ 17) | V, O1–O3, F, J, Bank (2), p-window (≈ 9) |
-| absorber | complete sequence 1, 2, 4, 8, 16, 4c + insertion lemma | bank lemma + greedy (2 short lemmas) |
-| TESTED threshold | n ≥ 4096 | n ≥ 830 |
-| residue cases | n mod 4 + parity | same (n ≡ 1 square gadget, n ≡ 2 exponent 1, parity switch) |
+## 5. TESTED ranges (exact checker: 1..2n once, every prime balanced)
 
-Scorecard (honest): elegance — a clear improvement in bookkeeping, not a new idea (tier C → C+);
-mathematical confidence — TESTED only, paper derivation of the chain inequalities in outline
-(LITE.md, asymptotic margins N/40 or more, the p-window is the tightest: paper threshold
-N ≈ 5600 with count bounds up to K₁₁); formalization — none; most of Design L's Lean
-(Atoms, RunCut, Absorber1D) would carry over, plus a new 10-line bank lemma.
+* `lite.py --v2` (p² ≤ 21N/32): every n in [830, 24000+], 0 failures (sweep log in data/).
+* `tiling.py` (p² ≤ 5N/8): see LOG.md (running).
+* `ineq.py`: all corners satisfied for every even N ∈ [6352, 2·10⁵].
+* `counts.py`: counting error ≤ 0.31 log₂N, N ≤ 2·10⁶ (sampled above 20000).
 
-## 4. For the other agents
+## 6. For other agents
 
-* Agents C/H (absorber): coins are unnecessary; block quads with free internal order give every
-  even residual; only parity needs a switch (any A-triple: v − s odd vs 2s + v even).
-* Agents B/F: S (odd numbers in (N/4, N/2]) is the scarce resource; every triple uses one; demand
-  m ≈ N/12, single-orientation capacity N/16, joint ≈ N/10; V-chain condition is m + 2H + ε ≤ |S|.
-* Agent E: the base set is forced (columns of length ≤ 2 are impossible), so any reformulation
-  must live inside the exponent set E = S ⊔ U.
-
-## 5. Next steps
-
-Finish the v2 sweep and sample n up to 10⁶; write the paper derivation of O1/p-window with
-explicit count bounds; try to drop the C-run's role as bridge (A-triple sizes form an AP of step 6
-starting near N/6, which is ≤ 10K already); try an explicit "fives take the top 2F odd numbers".
+* Agents C/H: the balance layer needs only the step-2 AP quads plus one bridge (c C-triples of
+  equal size 4c, or the A-triples, whose sizes are an AP of step 6 starting near N/6); no ladder
+  of higher steps is needed when column 1 holds loose junk; with column 1 as an ordinary tiled
+  column a ladder is one option, but the bridge works too.
+* Agent F: please attack Lemma C's constant and (Bk)'s lower bound on K (TILING §6).
+* Agent D/X (recursion): the AP quads of step 2 are abundant (≈ 7N/240), so a reserve of coins is
+  free at every scale; the parity switch is a single triple re-order.
