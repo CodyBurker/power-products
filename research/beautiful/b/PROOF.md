@@ -76,8 +76,7 @@ Q_t = f₅ ≤ q by (2). Otherwise P_t ≤ p < P_{t+1} and the step t → t+1 li
 In every case (P_t, Q_t) ≤ (p, q): pack with that option choice and leave the rest unused.
 The unused charge is (q − Q_t) − (p − P_t) ≡ ΣL − ΣL ≡ 0. ∎
 
-TESTED (`frontier.py`, `sweep_frontier.py`): for every even N in [8, 1200] and sampled N up to
-8000 the upward closure of the exact feasible set (computed by DP) equals the set cut out by
+TESTED (`frontier.py`, `sweep_frontier.py`): for every even N in [8, 8000] the upward closure of the exact feasible set (computed by DP) equals the set cut out by
 (1)–(5) and the congruence; the closed forms of the right-hand sides were checked against brute
 force for L ≤ 200 (`margin.py`).
 
@@ -88,7 +87,7 @@ a convex staircase with three slopes −3, −1, −1/3: the three ways of buyin
 
 **Exact version (TESTED, cited theorem).** Without discarding, the exactly packable inventories
 are precisely the lattice points (in the coset c − a ≡ ΣL mod 4) of the Minkowski sum of the
-column polygons conv(D_L) (`region.py`, every even N ≤ 1200 and sampled N ≤ 4000). This is the
+column polygons conv(D_L) (`region.py`, `sweep_frontier.py`: every even N ≤ 8000). This is the
 2-dimensional lattice-polygon Minkowski property (Haase–Nill–Paffenholz–Santos, *Lattice points
 in Minkowski sums*, 2008, for lattice polygons; not re-proved here). Edge directions of all
 conv(D_L) are the seven elementary exchanges 3333↔444, 5555↔44444, 35↔44,
