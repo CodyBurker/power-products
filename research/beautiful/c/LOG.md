@@ -74,3 +74,20 @@ Every mirrored twin pair of a one-parity quad offers 2δ ∈ {0, ±4, ±8} (odd)
 of 4 in [−N/4, N/4] (complete sequence of 4s and 8s; the 0 option kills the count-parity
 issue). The 2-adic balance at 2N therefore holds iff the re-tiled tiles can be ordered with
 Σ D(T) ≡ 0 (mod 4) and |Σ D(T)| ≤ N/4 (roughly). No coins, levels, absorber or switch.
+
+## 2026-12-20 — twin_double experiment, then switch to O3 (orchestrator, round 2)
+
+twin_double.py (cellwise doubling with mirrored twins, CP-SAT re-tiling of the transition
+columns): N = 64 (seed design with D = −500, i.e. NOT balanced) → 128: twin part 0, columns 1
+and 3 re-tiled with D = 0 by themselves → D(128) = 0 (TESTED, one run). 128 → 256 failed in
+the packing (the children of column 1 are all odd, the new lengths 9, 7 need ≡2 exponents,
+which are all locked in their own columns under the self-cancelling / even rules): a layer-(C)/(T)
+issue, not a 2-adic one. Stopped on the orchestrator's instruction (C4 + F's T11 close the
+self-cancelling programme).
+
+O3 → BALANCE.md (PAPER, TESTED balance.py): ladder lemma (one AP quad per scale suffices,
+reach 10(2^J − 1)); greedy lemma (three forms); parity via one triple; PAPER bound
+|D| < 3N/4 for every tile of size 3–5 in E(N) with an explicit order; ladder window
+3N/40 + 1 ≤ 2^J ≤ N/4 always non-empty; replication (rungs double, bottom re-cut, chain ends
+avoided, +2 step inert); alternatives (Thue–Morse, spread form, twin reservoir) and the
+recommendation: layer (L) is memoryless — re-solved each generation by the greedy.
