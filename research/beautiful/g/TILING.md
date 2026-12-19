@@ -134,6 +134,13 @@ The *size* of a placed tile is Σ offset · signed value; it does not depend on 
   K ≈ 7N/240 and 10K ≈ 0.29N ≥ 4c ≈ N/6.
 Then the greedy residual is even and of absolute value ≤ 10K; the bank cancels it.
 
+*Relation to Agent C's balance lemma* (BALANCE.md on exp/beauty-c): C's black box needs every item
+to have an order with |D| < 3N/4 and a ladder of AP quads of steps 2, …, 2^J ≥ 3N/40. Here column 1
+holds loose junk cells of size up to (L₁−1)N, which violates the first hypothesis; the bridge
+(c C-triples of equal size 4c) replaces the upper rungs of the ladder. Both routes need only the
+step-2 rung from the tiling's ordinary quads. If column 1 were tiled too, C's lemma would apply
+with a ladder carved from the free odd runs.
+
 ## 7. Constants and where they come from
 
 | constant | origin |

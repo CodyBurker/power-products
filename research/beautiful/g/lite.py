@@ -342,15 +342,19 @@ def check(n, f, big=False):
     if bad:
         return f"primes unbalanced {bad[:5]}"
     if big:
-        L = 1
-        R = 1
-        for b, e in f.items():
-            if e > 0:
-                L *= b ** e
-            else:
-                R *= b ** (-e)
-        if L != R:
-            return "big-int products differ"
+        # independent of the factorisation: compare the two products modulo five large primes
+        # (the exact test is the prime-exponent balance above; full big-int products are too
+        # slow for n in the thousands)
+        for P in (2305843009213693951, 4611686018427387847, 9223372036854775783,
+                  1000000000000000003, 999999999999999989):
+            L = R = 1
+            for b, e in f.items():
+                if e > 0:
+                    L = L * pow(b, e, P) % P
+                else:
+                    R = R * pow(b, -e, P) % P
+            if L != R:
+                return f"products differ mod {P}"
     return "ok"
 
 

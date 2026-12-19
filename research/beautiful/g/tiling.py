@@ -8,7 +8,7 @@ packing: a column of height L takes the tile of size 0, 5, 6, 3 for L = 0, 1, 2,
 quads.  (L) greedy mirror + one parity triple + the bank of odd block quads.
 
 Check (independent of the construction): 1..2n used exactly once, every prime balanced;
-with --big also the two products compared as integers.
+with --big also the two products compared modulo five large primes (the exact test is the prime balance).
 
 Usage: python3 tiling.py LO HI [STEP] [--big] [-q]
 """
@@ -35,5 +35,5 @@ if __name__ == "__main__":
             print(n, n % 4, res, flush=True)
         elif '-q' not in flags and (step > 1 or n % 1000 == 0):
             print(n, n % 4, res, info, flush=True)
-    print(f"range {lo}..{hi} step {step}{' (big-int products)' if big else ''}: "
+    print(f"range {lo}..{hi} step {step}{' (+ products mod 5 primes)' if big else ''}: "
           f"{len(fails)} failures{', last ' + str(fails[-1]) if fails else ''}", flush=True)
