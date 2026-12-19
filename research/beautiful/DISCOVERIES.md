@@ -50,4 +50,27 @@ not depend on where it starts.
 
 ## Findings log (newest last)
 
-(none yet)
+### 2026-12-19, Agent F: foundations verified (`exp/beauty-f`, `research/beautiful/f/FOUNDATIONS.md`, 4a53203)
+All PAPER (proofs in that file) and TESTED (ranges there); independent scripts.
+- F1 (odd transition). For every even N: E(2N+2) = E(2N) ∪ {2N+1, 2N+2}; bases and columns at
+  2N+2 are those at 2N. So n → 2n+1 changes no column: it adds two exponents.
+- F2 (split boundary). S(N) = {2x ± d(x) : x ∈ E(N)} has no repetitions and S = E(2N) for
+  N ≡ 0; = E(2N) ∪ {N/2, N, 2N+2} for N ≡ 2; = E(2N) \ {N/2+1, N+2} for N ≡ 4;
+  = E(2N) ∪ {2N+2} for N ≡ 6 (mod 8).
+- F3 (columns). Counting every odd k ≤ N as a column (lengths 1, 2 = exponent cells):
+  c_L(2N) − 2c_L(N) = b_{L−2} − 2b_{L−1} + b_L for every even N, every L ≥ 1 (hint H1 confirmed);
+  the column of k at 2N is the column of k at N plus one cell on top.
+- F4 (type conservation). The split preserves d; each child has its parent's type
+  (a, b) = (#odd, #≡2 mod 4); a is even; every triple has type (2, 1) and splits uniquely;
+  the number of split sign vectors is σ(a, b) = Σ_q C(b, q)·C(a, a/2 + b − 2q).
+- F5 (tile sizes). Sizes 1, 2 impossible; lengths 3, 4, 5 force one tile of that size; size 5
+  is necessary; size ≥ 6 never necessary; with {3,4,5} every L ≥ 8 has ≥ 2 decompositions
+  (hint H3 corrected: with larger tiles allowed, flexibility starts at L = 6).
+- F6 (defects). If each child keeps the parent's relative positions: D(H±) = 2D(G) ± δ,
+  δ = Σ pᵢsᵢεᵢdᵢ; co-oriented children keep a balanced design balanced on the split part with no
+  correction; flipping one child gives ±2δ (hint H4 confirmed under this assumption only).
+- F7 (H2 confirmed). Two exponents with equal d give a zero-sum quad among their children; the
+  two children of one element never form a zero-sum group.
+- F8 (R1, R3 confirmed; R3 strengthened). |E(2n)| = n, n+1, n−1, n for n ≡ 0, 1, 2, 3 (mod 4);
+  for n ≡ 1 (mod 4) every solution, with no design assumption, has a base a with 4·odd(a) > N
+  and hence couples two columns through a shared prime.

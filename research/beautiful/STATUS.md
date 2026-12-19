@@ -25,7 +25,8 @@ Phase 1 (exploration), first round running.
 Each agent keeps `research/beautiful/<x>/SUMMARY.md` (continuously updated findings).
 
 
-All eight were launched 2026-12-19 ~22:55 UTC (Opus sub-agents, isolated worktrees). No first-round
+All eight were launched 2026-12-19 (Opus sub-agents, isolated worktrees). Agent F delivered
+FOUNDATIONS.md (see DISCOVERIES); it was forwarded to A, B, C, D with hints H7, H8. No first-round
 report yet.
 
 ## Old obligations still being closed (certified proofs; not part of the research)

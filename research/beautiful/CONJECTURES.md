@@ -27,6 +27,20 @@ OBSTRUCTIONS.md (with the counterexample).
   two could expose which of Design L's components are artifacts.
 
 
+Status after Agent F's check (2026-12-19): H1, H2, H4 confirmed (H4 under the placement
+assumption "children keep the parent's relative positions"); H3 corrected (see DISCOVERIES F5).
+H5, H6 open.
+
+- H7 (orchestrator, CONJECTURE). The cell 1 = 2^0 of column 1 has position 0, hence weight 0 in
+  the 2-adic defect, and 1^b = 1: it is a free slot for one arbitrary exponent, or 1 itself can
+  serve as an exponent. This may be the natural reason behind the residues n ≡ 0, 2, 3.
+- H8 (orchestrator, CONJECTURE). Runs are split-invariant: the children of a run of consecutive
+  odd numbers form a run of consecutive odd numbers twice as long (likewise step-4 runs of
+  numbers ≡ 2 mod 4); four consecutive run terms form a zero-sum quad; the boundary elements of
+  F2 sit at the ends of the three intervals of E. Candidate invariant: free run material at the
+  interval ends, re-cuttable, doubling in length each generation, absorbs the O(1) boundary
+  corrections.
+
 ## From the agents (newest last)
 
 (none yet)
