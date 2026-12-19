@@ -9,7 +9,7 @@ Full statements and proofs: `PROOF.md`. Log: `LOG.md`. Scripts: `columns.py`, `p
    A column of height L takes a given set of 3s and 5s (completed by 4s) iff they fit and their
    net charge ≡ L (mod 4). Each column is a 4-hour clock; a 3 turns it back, a 5 forward.
 
-2. **Packing theorem (PAPER; TESTED vs exact DP for every even N ≤ 8000).** With
+2. **Packing theorem (PAPER; TESTED vs exact DP for every even N ≤ 8000 and 123 sampled N ≤ 20000).** With
    n_r = #columns of height ≡ r (mod 4), f₃ = #{L ∈ {3,7,11}} + 2#{L = 6}, f₅ = #{L = 5},
    n₆ = #{L = 6}: the columns can be filled with fours, ≤ p threes and ≤ q fives (unused odd tiles
    of total charge ≡ 0 mod 4, to be dissolved into 4s) iff q − p ≡ ΣL (mod 4) and

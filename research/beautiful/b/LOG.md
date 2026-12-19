@@ -41,3 +41,4 @@ Labels: LEAN / PAPER / TESTED (range, script) / CONJ / NEG. Dated entries, newes
   parents; for a quad x + y = z + w the triple sums are ±w, ±(2x − w), … which are small only in
   degenerate cases. So within the split framework odd tiles are conserved (doubled), not created:
   the reserve must come from the base design.
+* sweep extended: also N = 8002 + 98k ≤ 20000 (123 values): no failure (frontier and polygon).
