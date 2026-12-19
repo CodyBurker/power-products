@@ -31,3 +31,10 @@ roots = ["PowerProductsFinal"]
 [[lean_lib]]
 name = "BinaryDesign"
 globs = ["BinaryDesign.+"]
+
+# The conjecture via the binary design: certificates for 3 <= n <= 4095 + BinaryTheorem (n >= 4096).
+# Depends on PowerProductsCerts (range files up to 4099 only) and BinaryDesign;
+# build with `lake build PowerProductsBinary`, audit with `scripts/check_binary.sh --full`.
+[[lean_lib]]
+name = "PowerProductsBinary"
+roots = ["PowerProductsBinary"]
