@@ -53,3 +53,12 @@ i.e. the chain inequalities, never the absorber). Wider sweep running.
 * Bank lemma and greedy lemma written in SUMMARY.md R2 (PAPER).
 * NEG notes: capacity per orientation ≤ N/16 (PAPER); 3+3 for sixes is first-order critical
   (N/10 = N/10) under A/C-only triples (heuristic; SSV triples might add capacity).
+
+## 2026-12-20 ~00:20 UTC — Bank.lean (LEAN)
+
+`Bank.lean` (compiles with `lake env lean`, no sorry/admit/native_decide; `#print axioms`:
+propext, Classical.choice, Quot.sound): `blockQuad_sizes` (the four orders of {x, x+6 | x+2, x+4}
+give sizes 0, 6, 8, 10 for every x), `bank` (K ≥ 2 coins from {0, ±6, ±8, ±10} reach every even t,
+|t| ≤ 10K; induction on K, base K = 2 by 21 cases), `greedy` (items each ≤ B + sum of the later
+ones: signs exist with |r + Σ ±d| ≤ B, from any start |r| ≤ B + Σ d). Together: the absorber of
+lite v2 is LEAN modulo the bookkeeping that the design's items satisfy the hypotheses.
