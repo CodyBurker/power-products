@@ -12,3 +12,10 @@ Owner of: `PowerProductsBinary.lean`, `lakefile.toml` (library `PowerProductsBin
   `solution_of_le_K` theorems with K ≤ 4099). NOT YET COMPILED (waiting for the certificate build in
   the main checkout).
 - `lakefile.toml`: library `PowerProductsBinary` (roots = ["PowerProductsBinary"]) appended.
+- `scripts/check_binary.sh` written and run (not `--full`): (a) spec checksum OK, existing proof
+  identical to origin/master 81b5596; (b) tracked BinaryDesign modules build (Compose, Cover,
+  Demand, DesignL, Final, Glue, RunCut, Spec); (c) 9 files clean (scanner strips nested block
+  comments, docstrings, line comments, strings; tested on a planted file: catches sorry, axiom,
+  partial def, @[extern], unsafe); (d) 324 theorems, all within {propext, Classical.choice,
+  Quot.sound}; `binary_of_designLOpen` printed; `binaryTheorem` not yet defined (skipped with a
+  note; only listed main theorems may be skipped, any other unknown name fails).
