@@ -42,3 +42,10 @@ lineage (fixed by the flip).
 TESTED: N0 = m·2^(k−2), m ∈ {4,5,6,7}, k = 15..23, 3 seeds, 50 generations, random 2N / 2N+2: all
 OK (k ≤ 14 fails only because the fresh column is too short to be rainbow). N0 ∈ [16384, 17384]
 step 8, 40 generations: 126/126 OK. Theorem A written with full proof in PROOF.md.
+
+## 2026-12-19 — robustness check and threshold
+`scheme.py` now checks (T) exactly (all top columns good, all robust except one Bup at height t−1).
+`scheme.py sample 14 30 60 2000`: 2000 random N0 ∈ [2^14, 2^30), 60 generations: all OK.
+With (F) forced rainbow: 1500 random N0 ∈ [2^15, 2^18), 50 generations: all OK; below t = 15 the
+initial top columns cannot be robust (heights 11–14 have no rainbow packing), hence Theorem A is
+stated for t ≥ 15. (An earlier exhaustive sweep N0 ∈ [16384, 65536] was killed by its timeout.)

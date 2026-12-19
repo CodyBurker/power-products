@@ -20,13 +20,15 @@ greedy), `scheme.py` (exact implementation of Theorem A with invariant checks).
    * (B) bank: ≥3 columns 8:{3,5}, ≥2 8:{4,4}, ≥3 9:{4,5}, ≥1 9:{3,3,3};
    * (M) every height 10 ≤ h ≤ t−2 has ≥ 2 *good* columns (two atoms of consecutive sizes);
    * (T) the top columns (heights t−1, t) are good, all robust except the last B-swapped one;
-   propagates through N → 2N and N → 2N+2, for t ≥ 12, using per generation only:
+   propagates through N → 2N and N → 2N+2, for t ≥ 15, using per generation only:
    copy swaps (two copies of a good column exchange a and a+1), the **feed** (the fresh column from
    column 1 takes the climbing role by one unit exchange with a copy of the old tallest column),
    and **at most five switch flips** (8: {3,5}↔{4,4}, 9: {4,5}↔{3,3,3}), independently of N.
    TESTED: random chains (each step 2N or 2N+2 with prob 1/2), 50–60 generations (N up to 2^75),
    from canonical starts at N0 = m·2^k, m ∈ {4,5,6,7} (all four top-bit patterns), k = 15..23,
-   3 seeds: all OK; N0 ∈ [16384, 17384] step 8: 126/126 OK; larger sweep in LOG.
+   3 seeds: all OK; N0 ∈ [16384, 17384] step 8: 126/126 OK; 2000 random N0 ∈ [2^14, 2^30),
+   60 generations, with the exact (T) robustness check: 2000/2000 OK; with (F) forced rainbow,
+   1500 random N0 ∈ [2^15, 2^18), 50 generations: all OK.
    The bank needs a constant number of columns because doubling replenishes it (2c − out ≥ c).
 
 3. **Lemma 3 — PAPER.** The rigid heights 4, 5, 6 need the inventory changes u, w − u, −w
@@ -68,5 +70,5 @@ component; the overall proof's tier depends on (F), (Bd) and the 2-adic balance.
 
 ## Open / next
 * Prove (F) from the arithmetic of column 1 (pilot atoms + sibling 4-atoms) jointly with C/D.
-* Lower the threshold t ≥ 12 / 21; check whether (M) can be weakened to one good column.
+* Lower the threshold t ≥ 15 / 21; check whether (M) can be weakened to one good column.
 * Visual: an animation of one generation (twin columns, one swap per binary digit).

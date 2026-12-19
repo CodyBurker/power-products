@@ -73,7 +73,8 @@ binary digit climbing through heights 4, 5, 6 borrows and returns the same odd a
     forming a column F that is *rainbow* (contains 3, 4 and 5). In the model: x = (−t) mod 4
     three-atoms (copies of "seed" atoms kept in column 1) and 4-atoms (two same-type sibling pairs,
     H2), after which one 8-flip {3,5} → {4,4} exchanges two 4s of F for a 3 and a 5; F is rainbow
-    as soon as t − 3x ≥ 12, e.g. for every t ≥ 21.
+    as soon as t − 3x ≥ 12, e.g. for every t ≥ 21 (for 15 ≤ t ≤ 20 column 1 must deliver some
+    other rainbow composition, e.g. with a pilot 5-atom).
 (Bd) Boundary: bit 1 of N delivers one new {3} column; bit 2 turns two {3} columns into one {4}
     column (these change the number of base cells; they belong to the exponent/base boundary).
 
@@ -83,7 +84,8 @@ column 9:{3,3,3}. (M) for every 10 ≤ h ≤ t − 2 at least two good columns o
 column of height t − 1; robust means good and (≥ 2 threes, or a 3 and a 5, or a 5 and ≥ 2 fours).
 (Rainbow ⇒ robust.)
 
-**Theorem A.** If t ≥ 12 (so that heights 4..9 lie below t − 2), Inv(N), (F) and (Bd) hold, then
+**Theorem A.** If t ≥ 15 (heights 4..9 lie below t − 2, and rainbow columns of heights t, t+1
+exist: a rainbow height must be 12 or ≥ 15), Inv(N), (F) and (Bd) hold, then
 the doubled packing can be rearranged, using only copy swaps, the feed move below and at most five
 switch flips, into a packing of 2N (equivalently of 2N + 2) satisfying Inv(2N).
 

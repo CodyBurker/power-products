@@ -48,6 +48,11 @@ def good(s):
     return s[1] > 0 and (s[0] > 0 or s[2] > 0)
 
 
+def robust(s):
+    p, q, r = s
+    return good(s) and (p >= 2 or (p >= 1 and r >= 1) or (r >= 1 and q >= 2))
+
+
 def heights(N):
     c = Counter()
     L = 3
@@ -163,9 +168,14 @@ def check(B, top, N):
         g = sum(m for s, m in B.items() if h(s) == hh and good(s))
         if g < 2:
             raise Fail('middle height %d has %d good' % (hh, g))
+    nonrob = []
     for s, a in top:
         if not good(s):
             raise Fail('top column %s' % (s,))
+        if not robust(s):
+            nonrob.append((s, a))
+    if len(nonrob) > 1 or (nonrob and h(nonrob[0][0]) != t - 1):
+        raise Fail('top robustness %s' % (top,))
     hc = Counter()
     for s, m in B.items():
         hc[h(s)] += m
@@ -246,6 +256,24 @@ def run(N0, G, seed, verbose=False):
             print(N.bit_length(), [c for c in top], [B[S35], B[S44], B[S45], B[S333]])
     return N
 
+
+if __name__ == '__main__' and sys.argv[1] == 'sample':
+    # random sample of N0 in [2^a, 2^b), G generations, prints progress
+    a, b, G, K = map(int, sys.argv[2:6])
+    rng = random.Random(12345)
+    res = Counter()
+    for i in range(K):
+        N0 = rng.randrange(1 << a, 1 << b) & ~7
+        try:
+            run(N0, G, i)
+            res['OK'] += 1
+        except Fail as e:
+            res[str(e)[:40]] += 1
+            print('FAIL', N0, i, e, flush=True)
+        if (i + 1) % 500 == 0:
+            print(i + 1, dict(res), flush=True)
+    print('final', dict(res))
+    sys.exit()
 
 if __name__ == '__main__':
     lo, hi, G, S = map(int, sys.argv[1:5])
