@@ -19,3 +19,12 @@ corrections need a reserve at lengths 3,4,5,6,8.
 negs1.py (tables), selfbal.py (CP-SAT: columns of length ≥ 4 and column 1 with D = 0, length-3
 columns summing to 0): strong model OPTIMAL at N = 22, 30, 32, 38, 40; INFEASIBLE at 14, 16, 24;
 UNKNOWN (90 s) at 46 — model too slow, being improved.
+
+## 2026-12-19 — local 2-adic balance; T8 (R4 everywhere fails exactly at N ≡ 4, 6, 12, 20 mod 32)
+selfbal2.py (one int per cell + AllDifferent; much faster). With --r4 (every length-3 column
+D = ±4, every column of length ≥ 4 D = 0, column 1 |D| ≤ 4): OPTIMAL for all N ≡ 0, 6 (mod 8) in
+[16, 144] except INFEASIBLE at 14, 38, 70, 102, 134 (= 6 mod 32). Explained by T8: the R4 shape for all
+length-3 columns is a perfect matching of two paths of odd length when N ≡ 6 mod 32
+(r4match.py: fails exactly for N mod 32 ∈ {4, 6, 12, 20}, N ≤ 3000). Without forcing R4 (strong
+model: L ≥ 4 and column 1 self-balanced, length-3 columns summing to 0) N = 38 is OPTIMAL.
+Example structure: universal self-balanced 4-tile (x, −(x−4), −(x+8), x+4) appears spontaneously.

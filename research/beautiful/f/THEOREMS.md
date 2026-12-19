@@ -59,9 +59,11 @@ elements summing to ≤ N, each > N/4); a 4-group is 2 against 2 or 3 against 1 
 A length-3 column holds a + b = c (a < b). Its 2-adic defect over positions {0,1,2}: with c in the
 middle D = ±(b − a); with c at an end |D| ≥ a + 2b... (≥ 2a + b > 0). So **D ≠ 0 always**
 (no column of length 3 balances itself; inter-column compensation is unavoidable under Z).
-If 4 | N: when c is even (c ≡ 2 mod 4, a, b odd) a ≡ b (mod 4) so b − a ∈ {4, 8, …}; when c is
-odd, the even summand exceeds N/2, so b − a ≥ 2·(N/2 + 2) − N = 4 and b − a is odd, ≥ 5.
-**Hence |D| ≥ 4 for every length-3 column, with equality iff the column is (a, −(2a+4), a+4)
+If N ≢ 2 (mod 8): when c is even (c ≡ 2 mod 4, a, b odd) a ≡ b (mod 4) so b − a ∈ {4, 8, …}; when c is
+odd, the even summand y ≡ 2 (mod 4) has odd part > N/4, so y ≥ N/2 + 2 (4 | N) resp. y ≥ N/2 + 3
+(N ≡ 6 mod 8), hence b − a ≥ 2y − N ≥ 4 and b − a is odd, ≥ 5. (For N ≡ 2 (mod 8) — the gadget
+class n ≡ 1 mod 4 — the single boundary triple (N/2 − 2) + (N/2 + 1) = N − 1 has |D| = 3.)
+**Hence (N ≢ 2 mod 8) |D| ≥ 4 for every length-3 column, with equality iff the column is (a, −(2a+4), a+4)
 with the sum in the middle** — exactly the R4 local rule (2k∓1, 2k±3, 4k±2). So R4 is not an
 arbitrary choice: it is the unique way to make every length-3 column minimally unbalanced, and
 then the length-3 columns cancel in pairs (reverse one of each pair); one ±4 remains iff their
@@ -109,3 +111,22 @@ parts are column 1 + the new top column, and the boundary elements of the other 
 (mod 4), where Z is impossible (T1): **no family of Z-designs is closed under n → 2n+1**; a gadget
 (T2) must be inserted at every n ≡ 1 (mod 4) and removed again at both children (2n ≡ 2,
 2n+1 ≡ 3 mod 4 admit Z-designs), so a gadget is never inherited.
+
+## T8. The minimal-defect (R4) tiling of all length-3 columns exists iff N mod 32 ∉ {4, 6, 12, 20}. PAPER (N ≡ 6 mod 32) + TESTED (all even N in [12, 3000], `r4match.py`; all quantities are floor-linear in N, so period 32 holds)
+
+By T4, |D| = 4 forces the shape {a, a+4 | 2a+4}, a odd, a > N/4, 2a + 4 ≤ N. The summands are odd
+numbers in (N/4, N/2 + 2], in two chains (≡ 1 and ≡ 3 mod 4) with edges a — a+4; the c₃ length-3
+columns need c₃ disjoint edges. Supply and demand are exactly critical (slack 0 or ±1).
+Proof for N = 32m + 6 (n ≡ 3 mod 16): c₃ = #odd k ∈ (4m + 3/4, 8m + 3/2] = 2m + 1; summands lie in
+[8m+3, 16m+5], i.e. 4m + 2 = 2c₃ numbers, so all must be used; but each chain
+(8m+3, 8m+7, …, 16m+3) and (8m+5, …, 16m+5) has 2m + 1 elements — odd — and a path of odd length
+has no perfect matching. ∎
+**Consequences.** (i) For n ≡ 3 (mod 16) every Z-design has a length-3 column with |D| ≥ 5
+(next values after 4: c even ⇒ |D| ≥ 8, c odd ⇒ |D| ≥ 5). Same residue class as N3 (R4 + the local
+L = 4 rule infeasible exactly at n = 19, 35, 51); N3's model let unserved boundary columns use any
+triple, so whether the two mechanisms coincide is CONJ (both are "exactly critical rule + odd
+chain" phenomena).
+(ii) In the Z-exact classes (N ≡ 0, 6 mod 8) the only failing class is N ≡ 6 (mod 32); in the
+surplus class n ≡ 2 (N ≡ 4 mod 8) it fails unless N ≡ 28 (mod 32).
+(iii) Where it works, the slack is 0 for half the residues: the R4 rule is a perfect matching of a
+path — rigid, with no spare small odd exponents.
