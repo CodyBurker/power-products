@@ -1,0 +1,23 @@
+OK   paper solution n=3
+OK   paper solution n=4
+OK   paper solution n=5
+OK   paper solution n=6
+OK   paper solution n=12
+OK   n=12 common value 2^174 3^36 5^23
+OK   n=3 both sides 64
+OK   R1 |bases| = n + (0,-1,+1,0) for n mod 4, n in [2,4000]
+OK   column of odd k has length <= 2 iff k > N/4 (every even N <= 2000)
+OK   S1 split is a bijection E(N)x{+-} -> E(2N) for every N = 0 mod 8, N <= 4000
+     N=34 (mod 8 = 2): split image has extra [17, 34, 70], misses [], duplicates 0
+     N=36 (mod 8 = 4): split image has extra [], misses [19, 38], duplicates 0
+     N=38 (mod 8 = 6): split image has extra [78], misses [], duplicates 0
+OK   S1 boundary patterns of the LOG for N = 2,4,6 mod 8 (all even N <= 4000)
+OK   9+14=23 -> 17+30=47, 19+26=45
+OK   children: 9->17,19; 14->26,30; 23->45,47
+OK   S2 every zero-sum signed group (size 2..5, distinct entries <=40, none = 0 mod 4) splits (19062 groups)
+OK   H1/S3 c_L(2N) - 2 c_L(N) = b_{L-2} - 2 b_{L-1} + b_L for all L >= 3, every even N <= 8000
+OK   translation invariance of the defect of [9, -23, 14]: D = 5
+OK   translation invariance of the defect of [15, -17, -19, 21]: D = 8
+OK   children of (9,-23,14): D = 13, 7; parent 5; D+ + D- = 4D, D+ - D- = 6
+
+FAILURES: none

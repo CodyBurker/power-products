@@ -1,0 +1,8 @@
+Phi: injective; |missing| = |extra| = #runs of 1-bits, all even N < 2^14: True
+  N=32 (0b100000): missing [64], extra [96]
+  N=40 (0b101000): missing [64, 80], extra [88, 96]
+  N=64 (0b1000000): missing [128], extra [192]
+  N=100 (0b1100100): missing [128, 200], extra [204, 224]
+  N=1000 (0b1111101000): missing [1024, 2000], extra [2008, 2016]
+  N=1022 (0b1111111110): missing [1024], extra [2046]
+  N=1024 (0b10000000000): missing [2048], extra [3072]

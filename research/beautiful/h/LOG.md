@@ -24,3 +24,23 @@ EXPLAINABILITY_AUDIT.md, REVIEW_PROTOCOL.md, REVIEW_FINDINGS.md.
   group of odd length needs an element ≡ 2 mod 4). Children inherit the type (odd ↦ odd,
   2 mod 4 ↦ 2 mod 4): the residue content of column 1 is part of any doubling invariant.
 - REVIEW_PROTOCOL.md first version.
+
+## 2026-12-19 ~23:45 UTC — doubling chain 32→64→128→256; "one rule doubles the whole grid"
+
+- `checks/running_example.py` (≈3 min; output `running_example.out`): a binary design at N = 32
+  (n = 16) and three doublings to N = 64, 128, 256, each obtained by: split every tile of every
+  column k ≥ 3 (S2) into two columns of the same length; the 2(t+1) children of the column-1
+  exponents fill the new column 1 (t+2 cells) and the new column 3 (t cells, chosen zero-sum);
+  torque rebalanced by sign choice (DP). Every design verified by exact big-integer products.
+  Needed a DFS: a column-1 content of only odd numbers kills the next odd-length column 3.
+- **U1 (TESTED all even N < 2^14, `checks/grid_split.py`; proof is a short floor computation,
+  not yet written):** Φ(2^i·m) = {2^i(2m−1), 2^i(2m+1)} (m odd) — keep the power of two, split
+  the odd part — maps {1..N}×{±} injectively onto {1..2N} up to exactly one missing number and
+  one number > 2N per *run of consecutive 1-bits* of N. On exponents Φ is S1; on bases it sends
+  column k to columns 2k−1, 2k+1 cell by cell (same positions). For N = 2^t: missing {2N},
+  extra {3N}. (`checks/column_split.py`: with this natural pairing a child column is one cell
+  longer/shorter only once per run of 1-bits — the S3 per-bit corrections telescope along runs.)
+- Consequence (PAPER, one line): if each cell's two children sit at the same position with the
+  same sign, the torque is exactly 4·D(N) — no translation invariance needed, column-1 singles
+  included. The cell-wise doubled design fails only at (a) the run-of-ones boundary cells and
+  (b) column 3 = child of column 1, which falls under the zero-sum rule.
