@@ -24,8 +24,9 @@
 \newtheorem{remark}[theorem]{Remark}
 
 % ---- status of the formalization of the binary design (updated by the main session) ----
-\newcommand{\leanstatus}{the reduction, the absorber and all of Design~L except the exact
-count and cover lemmas are formalized; the remaining lemmas are in progress}
+\newcommand{\leanstatus}{the theorem for $n\ge 4096$ (Theorem~\ref{thm:large}) is completely
+formalized and kernel-checked; its combination with the certificates into the full statement
+is formalized, and its final compilation is in progress}
 % ---- where the data and the Lean development live (to be supplied by the owner) ----
 \newcommand{\repo}{[repository to be supplied]}
 
@@ -930,15 +931,154 @@ not needed here.
 \end{remark}
 
 \section{Small \texorpdfstring{$n$}{n}}\label{sec:small}
-\emph{To be written.}
+
+For $3\le n\le 4095$ we do not have a hand proof. These values are covered by explicit
+solutions, one for each $n$, which were found by computer search and are stored in the
+repository \repo. The smallest ones are
+\begin{align*}
+  n=3:&\quad 4^{3}=2^{6}\cdot 1^{5},\\
+  n=4:&\quad 8^{5}\cdot 1^{7}=2^{3}\cdot 4^{6},\\
+  n=5:&\quad 2^{7}\cdot 4^{3}\cdot 9^{5}=6^{10}\cdot 8^{1},\\
+  n=6:&\quad 1^{12}\cdot 2^{11}\cdot 3^{10}\cdot 6^{4}=9^{7}\cdot 8^{5},
+\end{align*}
+which the reader can check by hand (for $n=5$ both sides are $2^{13}3^{10}$, for $n=6$ both are
+$2^{15}3^{14}$). For larger $n$ the solutions are long lists of pairs; nobody should be expected
+to check them by hand.
+
+\emph{What is checked, and by whom.} For each $n$ with $3\le n\le 5397$ the repository contains
+a Lean file stating \lean{Nonempty (Solution n)}, where \lean{Solution n}
+(file \file{PowerProducts.lean}) consists of two lists of pairs together with proofs that the
+$2n$ numbers occurring are exactly $1,\dots,2n$ and that the two products are equal. The Lean
+kernel checks these proofs by evaluation, either directly on the lists or through compact
+encodings whose decoding is itself proved correct in Lean. The theorem
+\lean{solution\_of\_le\_5397} (file \file{Certs/UpTo.lean}) collects them; a missing $n$ would
+be a compile error. The search programs that found the solutions are not trusted and not needed.
+
+\emph{How to re-run the check.} With the Lean toolchain installed as described in the
+repository's \file{README.md} (\lean{elan}, then \lean{lake exe cache get} for the prebuilt
+Mathlib), the command \lean{lake build PowerProductsFinal} rebuilds and re-checks every
+certificate and the final theorem. Independently of Lean, the script
+\file{paper/checks/small\_n.py} (plain Python, no libraries) reads the stored solutions for
+$3\le n\le 4095$ and checks both conditions by prime factorization of the bases; it confirms
+$4091$ of the $4093$ values within seconds (the two remaining values, $n=1792,1793$, are stored
+only in the compact Lean encoding).
+
+\begin{proof}[Proof of the Main Theorem]
+For $n\ge 4096$ by Theorem~\ref{thm:large}, for $3\le n\le 4095$ by the verified explicit
+solutions.
+\end{proof}
 
 \section{Formalization}\label{sec:formal}
-\emph{To be written.}
 
-\section{Remarks}\label{sec:remarks}
-\emph{To be written.}
+The statement of the Main Theorem is formalized in the file \file{PowerProducts.lean} of the
+repository as
+\begin{center}
+\lean{PowerProductConjecture : Prop := }$\forall$\,\lean{n : Nat, n} $\ge$ \lean{3} $\to$ \lean{Nonempty (Solution n)}
+\end{center}
+(in Lean's core language only), and this file is never modified; its checksum is recorded. A
+complete formal proof of \lean{PowerProductConjecture}, the theorem
+\lean{power\_products\_proven} (file \file{PowerProductsFinal.lean}), is checked by the Lean
+kernel and depends only on the axioms \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}. It combines the certificates of Section~\ref{sec:small} with an older
+construction for $n\ge 5398$, which is not the one described in this paper.
 
-\begin{table}[ht]\caption{Notation (placeholder).}\label{tab:notation}\end{table}
+For the binary design of this paper, \leanstatus. The development is the Lean library
+\file{BinaryDesign}; Table~\ref{tab:leanmap} maps the statements of this paper to Lean names, and
+the file \file{research/binary\_final/LEAN\_MAP.md} of the repository gives the complete map with
+the status of every item. Three differences of organization are worth noting. (i) In Lean,
+column~$1$ holds single cells only (Remark~\ref{rem:col1}). (ii) Lean derives the disjointness
+of the cover from a count: once every exponent is shown to lie in some group, in a run or in the
+junk, and the total number of entries is shown to equal the number of exponents, the cover is
+exact (\lean{cover\_of\_surj\_partition}); the paper instead reads disjointness off the chains.
+(iii) Lean proves the count of Lemma~\ref{lem:count} directly, from a closed formula for the
+total length of the free runs, rather than by comparing with $|\Bset|=|\Eset|$.
+
+\begin{table}[ht]
+\caption{Paper statements and Lean names (library \file{BinaryDesign}; files under
+\file{BinaryDesign/}).}\label{tab:leanmap}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright}p{3.4cm}>{\raggedright}p{6.8cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+paper & Lean name & file\\
+\midrule
+Lemma~\ref{lem:reduction}, Prop.~\ref{prop:reduction} & \lean{colItem\_valid}, \lean{balanced\_of\_items2}, \lean{composition} & \file{Compose}\\
+Lemma~\ref{lem:defect} & \lean{defectAt\_zeroSum} & \file{Compose}\\
+Table~\ref{tab:shapes} & \lean{tri\_zero}, \lean{tri\_defect}, \dots, \lean{loose\_defect} & \file{DesignL}\\
+Lemma~\ref{lem:complete}, Prop.~\ref{prop:absorber} & \lean{complete\_reach}, \lean{absorber\_zero}, \lean{smaller\_of\_levels} & \file{Compose}\\
+Cor.~\ref{cor:absorber} & \lean{binary\_of\_partition} & \file{Compose}\\
+Lemma~\ref{lem:exponents}, columns & \lean{O1\_baseEnum\_proof}, \lean{length\_expList} & \file{Cover}\\
+Lemmas~\ref{lem:counts}, \ref{lem:ineq} & \lean{designL\_counts\_D}, \lean{designL\_ineqs\_D} & \file{Demand}\\
+Lemma~\ref{lem:root} & \lean{designL\_ghost}, \lean{pD\_bounds} & \file{DesignL}\\
+Lemma~\ref{lem:chains} & \lean{designL\_intervals} & \file{Intervals}\\
+cutting the runs & \lean{designL\_runCut} & \file{RunCut}\\
+Lemma~\ref{lem:count} & \lean{designL\_count}, \lean{count\_identity} & \file{Count}\\
+Prop.~\ref{prop:filling} & \lean{designL\_zero}, \lean{designL\_len\_cols}, \lean{designL\_sizesMatch} & \file{DesignL}, \file{Final}\\
+Lemmas~\ref{lem:K}, \ref{lem:max}, \ref{lem:parity} & \lean{designL\_chain\_of\_slack}, \lean{designL\_maxBound}, \lean{designL\_parity} & \file{Final}, \file{DesignL}\\
+Theorem~\ref{thm:large} & \lean{binaryTheorem}; \lean{binary\_of\_specs} & \file{Main}, \file{Glue}\\
+Main Theorem & \lean{power\_products\_binary} (final compilation in progress) & \file{PowerProducts}\linebreak[0]\file{Binary.lean}\\
+Section~\ref{sec:small} & \lean{solution\_of\_le\_5397} & \file{Certs/UpTo.lean}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Remarks and questions}\label{sec:remarks}
+
+\emph{The threshold.} The bound $n\ge 4096$ is a convenience. The inequalities of
+Lemma~\ref{lem:ineq} hold from $N\approx 1000$; the estimates that use $N\ge 8192$ are
+$C_1\ge 13$, $p\ge 73$ in Lemma~\ref{lem:root}, and Lemma~\ref{lem:max}. A computer run of the
+construction exactly as described (\file{paper/checks/construct.py}) succeeds for every $n$
+with $1914\le n\le 4095$ (and fails for some smaller $n$). A proof for this range would replace
+about half of the verified solutions by hand-checkable mathematics, but some explicit solutions
+for small $n$ seem unavoidable with this method.
+
+\emph{Other primes.} Only the prime $2$ needed a global argument. One may ask for designs in
+which the bases are arranged by a different prime, or for the number of solutions, which
+Friedman also asked about and which grows quickly with $n$ (Hoffman's counts on Friedman's page
+are $2,4,4,154,428,11938,173476$ for $n=3,\dots,9$).
+
+\emph{Variants.} The method uses little about the set $\{1,\dots,2n\}$: the exponents with large
+odd part must split into zero-sum groups of the sizes demanded by the columns, with a complete
+coin chain among the defects. It would be interesting to know which other sets of numbers can be
+treated in the same way.
+
+\begin{table}[p]
+\caption{Notation.}\label{tab:notation}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright}p{2.6cm}>{\raggedright}p{8.4cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}
+\toprule
+symbol & meaning & defined in\\
+\midrule
+$n$, $N$ & the problem size; $N=2n$ & \S\ref{sec:reduction}\\
+$\odd(x)$, $v_2(x)$ & odd part and position of $x=\odd(x)\,2^{v_2(x)}$ & \S\ref{sec:reduction}\\
+$C_k$, $L_k$ & column of odd $k\le N/4$: cells $k,2k,\dots$; its length & Def.~\ref{def:bases}\\
+$L_1$, $C_1$ & length of column $1$; its number of usable cells, $L_1-\zeta$ & Def.~\ref{def:adjust}\\
+$\sigma$, $\tau$ & least odd $>N/4$; greatest odd $\le N/2$ & Lemma~\ref{lem:exponents}\\
+$S$, $V$, $B$ & odd numbers in $(N/4,N/2]$; $2S$; odd numbers in $(N/2,N]$ & Lemma~\ref{lem:exponents}\\
+$\varepsilon$, $\zeta$ & $[n\equiv1 \bmod 4]$, $[n\equiv 2\bmod 4]$ & Lemma~\ref{lem:exponents}\\
+$\Bset$, $\Eset$ & bases and exponents after the adjustments & Def.~\ref{def:adjust}\\
+$p$, $e$ & square gadget $(p^2)^e=p^{2e}$ for $n\equiv 1 \bmod 4$ & Def.~\ref{def:root}, \S\ref{sec:designL}\\
+$L'_k$, $C'_p$ & column length without the gadget cell; shortened column $p$ & Def.~\ref{def:adjust}\\
+(G), (Z), (D) & gadget, zero-sum per column, balance of the prime $2$ & Prop.~\ref{prop:reduction}\\
+$g$, $\delta(g)$, $\ov{x}$ & signed group, its defect; $\ov x$ a negative term & Def.~\ref{def:group}\\
+$T,T^\ast,\Phi,X,Q,\Lambda$ & triple, switched triple, five, six, block quad, loose quad & Table~\ref{tab:shapes}\\
+complete & $d_j\le 1+d_1+\dots+d_{j-1}$ for all $j$ & Def.~\ref{def:complete}\\
+$K$, $M$, $w$ & coin chain $1,2,4,8^K,w^M$ & Prop.~\ref{prop:absorber}\\
+$m$, $F$, $H$, $T$ & numbers of columns $k\ge3$ with $L'_k$ odd, $\equiv1$, $\equiv2$, $\equiv3 \pmod 4$ & \S\ref{sec:designL}\\
+$K_j$ & number of columns $k\ge3$ with $L_k=j$ & \eqref{eq:Kj}\\
+$t_k$, $q_k$, $Q_d$ & $L'_k=t_k+4q_k$; demanded quads $Q_d=\sum q_k$ & \S\ref{sec:designL}\\
+$c$, $a$ & $\lfloor N/32\rfloor$; $m-c$ & \S\ref{sec:designL}\\
+$x_0$, $x_1$, $\xi$, $h$ & $2\sigma+4a+4\varepsilon$; $x_0+8H$; $\tau+2c+2$; the hole $3\sigma+4a-2F-2$ & \S\ref{sec:designL}\\
+$s_i,v_i,b_i$ & A-run, $i<a$ & \S\ref{sec:designL}\\
+$s'_j,v'_j,b'_j$ & C-run, $j<c$ & \S\ref{sec:designL}\\
+$\xi_i$, $y_j$ & $\xi+4i$ (fives); $x_0-1+8j$ (sixes) & \S\ref{sec:designL}\\
+$R_1,R_2,W$, $M',M'',U$ & free runs & Table~\ref{tab:chains}\\
+$J$, $Q_s$ & junk; number of quads produced & \S\ref{sec:designL}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 
 \section*{Acknowledgements}
 The construction and its proof were developed, and the formalization was written, with the
