@@ -20,3 +20,9 @@ Owner of: `PowerProductsBinary.lean`, `lakefile.toml` (library `PowerProductsBin
   Quot.sound}; `binary_of_designLOpen` printed; `binaryTheorem` not yet defined (skipped with a
   note; only listed main theorems may be skipped, any other unknown name fails).
 - `research/binary_final/LEAN_MAP.md` v1 (top-down map, statuses as of 22:30).
+- Partial compile checks of `PowerProductsBinary.lean` (scratch copies, not committed):
+  (i) the copied chain with imports up to `Range1794_1818` + a reduction at 1818/1819 compiles
+  against the main checkout's certificate oleans, axioms [propext, Classical.choice, Quot.sound];
+  (ii) the final `power_products_of_binary` proof compiles against `BinaryDesign.Compose` with a stub
+  for `solution_of_le_4099`. Full compile waits for `Certs.Range1819_1843 … Range4075_4099`
+  (main checkout build was at N01834 at 22:40, ascending).
