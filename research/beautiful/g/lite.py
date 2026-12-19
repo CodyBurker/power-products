@@ -59,7 +59,7 @@ def build(n, opts=None):
     tau = n - 1 + n % 2                  # greatest odd <= N/2
     p = None
     if n % 4 == 1:                       # one base too few: (p^2)^e = p^(2e)
-        p = isqrt(87 * N // 128)
+        p = isqrt(opts.get("pnum", 87) * N // 128)
         if p % 2 == 0:
             p -= 1
         if not (4 * p * p > N and 4 * p <= N and p >= 3):
@@ -72,6 +72,8 @@ def build(n, opts=None):
     H = sum(1 for L in Leff.values() if L % 4 == 2)
     T = m - F
     c = (N // 32) * opts.get('cmul', 1) if not opts.get('noC') else 0
+    if opts.get('cnat'):          # S = A-run, (e), C-run, top c elements: c = |S| - m - eps
+        c = (tau - sigma) // 2 + 1 - m - (1 if p else 0)
     a = m - c
     if a < F:
         raise Fail("a < F")
@@ -88,7 +90,10 @@ def build(n, opts=None):
     triples, fives, sixes = [], [], []
     for i in range(a):                   # A-run: s + v = b
         s, v = sigma + 2 * i, 2 * sigma + 4 * (a - 1 - i)
-        if i < F:
+        if i < F and opts.get('pooldom'):
+            take([s, v, s + v + 2])        # the domino is taken from the pool later
+            fives.append([None, None, (s, 1), (s + v + 2, -1), (v, 1)])
+        elif i < F:
             x = xi + 4 * i
             take([s, v, s + v + 2, x, x + 2])
             fives.append([(x + 2, 1), (x, -1), (s, 1), (s + v + 2, -1), (v, 1)])
@@ -122,6 +127,12 @@ def build(n, opts=None):
             else:
                 junk.append(chain[i])
                 i += 1
+        if d == 2 and opts.get('pooldom'):
+            if len(dom) < F:
+                raise Fail("not enough dominoes for the fives")
+            for fv in fives:
+                x = dom.pop()
+                fv[0], fv[1] = (x + 2, 1), (x, -1)
         for t in range(0, len(dom) - 1, 2):
             A, B = dom[t], dom[t + 1]
             quads.append((A, B, d))
@@ -263,7 +274,13 @@ def build(n, opts=None):
             if cc in f:
                 raise Fail("base used twice")
             f[cc] = it['sign'] * sg * x
-    info = dict(N=N, m=m, F=F, H=H, a=a, c=c, junk=len(junk), L1=len(cells1), bank=len(bank),
+    L1 = len(cols[1])
+    paper = dict(bank=(4 * c <= 10 * len(bank)), top=(sz[-1][0] <= L1 * N),
+                 level=(L1 * N <= 10 * len(bank) + 4 * c * c),
+                 junk=(len(junk) <= 12 + (1 if p else 0)))
+    if opts.get('strict') and not all(paper.values()):
+        raise Fail(f"paper condition violated {paper}")
+    info = dict(paper_ok=all(paper.values()), N=N, m=m, F=F, H=H, a=a, c=c, junk=len(junk), L1=len(cells1), bank=len(bank),
                 Bcap=Bcap, maxsize=sz[-1][0], quads=len(quads), surplus=len(surplus))
     return f, info
 
@@ -334,6 +351,14 @@ if __name__ == "__main__":
     for fl in flags:
         if fl.startswith('--c='):
             opts['cmul'] = int(fl[4:])
+        if fl.startswith('--p='):
+            opts['pnum'] = int(fl[4:])
+        if fl == '--v2':
+            opts.update(pooldom=True, cnat=True, pnum=84, strict=True)
+        if fl == '--cnat':
+            opts['cnat'] = True
+        if fl == '--pooldom':
+            opts['pooldom'] = True
         if fl == '--noC':
             opts['noC'] = True
     big = '--big' in flags
