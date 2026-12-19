@@ -103,6 +103,7 @@ import Certs.Range4025_4049
 import Certs.Range4050_4074
 import Certs.Range4075_4099
 import BinaryDesign.Compose
+import BinaryDesign.Main
 
 /-!
 # The Power Products conjecture via the binary design (alternative proof)
@@ -762,6 +763,12 @@ theorem power_products_of_binary (h : BinaryTheorem) : PowerProductConjecture :=
   · exact BinaryCerts.solution_of_le_4099 n hn (by omega)
   · exact h n (by unfold n0; omega)
 
+/-- **The Power Products conjecture**, via the binary design (`n ≥ 4096`) and the certificates
+(`3 ≤ n ≤ 4095`). -/
+theorem power_products_binary : PowerProductConjecture :=
+  power_products_of_binary DesignL.binaryTheorem
+
 end PowerProducts
 
 #print axioms PowerProducts.power_products_of_binary
+#print axioms PowerProducts.power_products_binary
