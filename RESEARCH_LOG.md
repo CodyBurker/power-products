@@ -928,3 +928,218 @@ basis targets) and the counting lemmas, which are checked by scripts.
   (`gap_pairing`, `gap_pairing_bound`), `PowerProducts/Twinless.lean` (`twinless_sum_bound`,
   `twinless_count_bound`, `twinless_count_lt`, `hull_packing`, `two_mul_sqrt_le`,
   `complete_append_of_suffix`, `complete_append_of_le`, `exists_signs_append_of_le`).
+
+## 2026-12-06 — M3 proof document written; threshold n₀ = 8462 (paper), audit started
+
+- `research/m3_proof.md` (sub-agent; scripts in `research/scratch/m3/proof/`). Paper threshold
+  A₀ = 16122, n₀ = 8462; binding: twin supply (T), room (R) close behind (fails alone to A = 16055).
+  Checked numerically for every A in [16122, 400000]; above 400000 on paper only (§4.3).
+  Theorem threshold = max(M3 conditions, layout prerequisite); Lean `layout` is still n ≥ 42000.
+- Owner's simplification adopted (Lemma 11): C1 stays 11; the exceptional coefficient (11..20)
+  comes only from the unique big-gap patch square and is appended after the ordinary coefficients
+  (`complete_append_of_suffix`). Old threshold with C1 = 21: A₀ = 17824 (n₀ = 9350).
+- Corrections to the prototype: patch region worst case 108 (not 104); extra twinless squares 19
+  (not 46); target table (310, 221, 105, 93). REPORT.md's "A ≥ 1.899n" is not provable as stated
+  and not needed; M3 needs room (hi − A − 100 ≥ ladder length) and an upper bound on hi, not
+  103A ≤ 100(N − j).
+- Open: `twinless_count_bound` is too weak (gives (T) only from A = 31330); a lag variant is
+  needed (sub-agent started, `research/scratch/m3/lean/TwinlessLag.lean`). Layout facts for small n:
+  sub-agent on `LayoutLow.lean` (owner's route: 49 fixed + 100 T0 tops in `gcount_linear` plus
+  interval certificates; document's route: 61-interval grid over 112 tops + upper bound L3).
+- Independent audit of the proof document started (`research/audit_m3/`). Bulk formalisation
+  waits for its verdict.
+
+## 2026-12-06 — LayoutLow and TwinlessLag moved into the library (layout prerequisite now n ≥ 8462)
+
+- `PowerProducts/LayoutLow.lean` (from `research/scratch/m3/lean/`): `layout_low (n) (hn : 8462 ≤ n)`
+  — Lemma B plus the layout facts M3 needs, as one existential: `16122 ≤ A`, the exact identity
+  `2n − coreJ r + 4·coreT r = 8·gadgetCount A`, `RoomOK A (2n − coreJ r)`, the upper bound
+  `100000·(2n − coreJ r) ≤ 107346·A + 34200000`, and `layout`'s conclusion without
+  `103A ≤ 100(N − j)`. Ingredients: `layout_m3` (layout with room as hypothesis),
+  `gcount_add_coreT` (exact core term), `gcount_upper` and `hi_upper` (upper bound on hi from a
+  50-vector list), `gadgetCount_eq_gcF` (exact count for A ≤ 40000 via 99 certified tops and an
+  inclusion–exclusion Φ), `room_all` (44 monotone grid intervals on [16122, 40000] with exact
+  counts at both ends, then `gcount_linear` above 40000), `A_ge_of_count`. Stored tables ≈ 2.5 KB.
+  The layout prerequisite of the M3 theorem is now n ≥ 8462 in Lean (was 42000) and no longer
+  binds.
+- Owner's alternative route (49 fixed + 100 T0 tops in a linear bound) checked: slope 1.0477163
+  confirmed; crossover ≈ 773,700 with the exact core term (≈ 809,000 with the −16 lemma), not
+  700,000; ≈ 1324 intervals; it needs the exact core term to start at 16920. The grid route was
+  chosen because the facts M3 actually needs only require a grid to 40000.
+- Room with the closed-form ladder bound `Dbar` holds pointwise from A ≥ 12810, so (R) is not
+  near-binding in this form; (T) twin supply is the binding condition at A₀ = 16122. Downstream
+  obligation: prove ladder length ≤ `Dbar(NEED)` for the NEED range used (`RoomOK` uses the
+  regime-1 formula for every NEED).
+- `PowerProducts/TwinlessLag.lean`: lag variant of the twinless count (`LagWindow`,
+  `lag_twinless_bound`, `lag_twinless_bound_int`, `lagWindow_D` for the residue sets D_g,
+  g = 1..10, tables kernel-checked by `table_D`), exact bound (`exact_twinless_bound`,
+  `twinless_D_exact`), odd-key subadditivity (`card_oddKeys_flatten_le`,
+  `length_eq_card_oddKeys`). Deviations from `research/m3_proof.md`: the window hypothesis in
+  §2.5 / node K is false as written for g = 6..10 (windows must start at g + 1; constant
+  E = e + 210 − d); the lag bound alone gives (T) only from A = 16570, so A₀ = 16122 needs the
+  exact bound on [16122, 16817].
+- Integration: files moved unchanged except the TwinlessLag header ("Scratch formalisation" →
+  "Formalisation"); no name clashes. `scripts/check.sh` passes. Build time (single file,
+  `lake env lean`, 4 cores): LayoutLow ≈ 29 s, TwinlessLag ≈ 64 s.
+
+## 2026-12-06 — M3 audit result, document repaired, Lean interfaces (sub-agent)
+
+- **Audit of `research/m3_proof.md`** (`research/audit_m3/findings.md`, independent sub-agent):
+  no fatal error. 237/237 independent end-to-end checks (own verifier) in [8462, 60000];
+  n₀ = 8462 reproduced (A(8461) = 16098, A(8462) = 16122); repairs R1–R11 (4 REPAIR statements/
+  plans, the rest minor).
+- **Document repaired** (all of R1–R11, list in its new section "Changes after audit"): L0
+  states the swap structure (R1, A ∈ Add, fixes R2); Lemma 6 uses `gp_aux` (R3); the "exact
+  layout" figures were a fixed-tops-only bound: true room margin at A₀ is 202, (R) fails last at
+  12761, so D2 could reach n ≈ 6700 (re-decided: still not included) (R4); exact K_g needed on
+  [16122, 16817], lag alone gives 16570 / n₀ = 8690 (R5); exact n₀ via `A_ge_of_count`, not L3
+  (R6); ladder bounds D̄, n̄sq valid for every NEED and monotone, regimes 2–3 dropped (R7);
+  numeric slips (R8); small items (R9); anchored lag windows, E = e + 210 − d (R10); §3 now
+  reports the layout facts as PROVEN (`layout_low`), §6 rewritten (R11).
+- **New finding:** the count "≤ 2 non-block squares above Atop" (twinless constant 19) needs
+  clause 6 of `gp_aux` (leftover below all squares of its gap); the corollary `gap_pairing`
+  drops it and would give 20, losing A₀ = 16122 (margin 0 there). Also a name clash for the
+  library move: `oddKeys` in scratch `WindowsTargets.lean` vs `TwinlessLag.lean`.
+- **Lean interfaces** `research/scratch/m3/lean/Interfaces.lean` (compiles, no sorry, standard
+  axioms): `LayoutM3eSpec` (checked to be exactly the type of scratch `layout_m3e`),
+  `LadderSpec`, `WindowSpec`, `TargetSpec`, `XSpec`, `TwinLowSpec`, `TwinHighSpec`, `ZSpec`;
+  `NumSpec` and the composition `m3_of_specs : LayoutM3eSpec → XSpec → TwinSpec → ZSpec →
+  ∀ n ≥ 8462, Nonempty (Solution n)` are PROVEN. Threshold unchanged: n ≥ 8462 (fallback 8818).
+
+## 2026-12-06 — M3 interfaces, LayoutM3 (L0+E) and WindowsTargets (W, T) moved into the library
+
+- **Moved** (`git mv`, proofs unchanged): `research/scratch/m3/lean/Interfaces.lean` →
+  `PowerProducts/M3Interfaces.lean` (namespace `PowerProducts.M3I`),
+  `research/scratch/m3/lean/LayoutM3.lean` → `PowerProducts/LayoutM3.lean` (`layout_m3x`,
+  `layout_m3e`, `expList_facts`, `sorted_gaps`), `research/scratch/m3/lean/WindowsTargets.lean` →
+  `PowerProducts/WindowsTargets.lean` (nodes W and T). Header comments updated (no longer
+  scratch); one comment in M3Interfaces reworded because the placeholder scan of `check.sh` matches
+  the word for a proof placeholder even inside a doc comment. No name clashes with the library
+  (the earlier `oddKeys` clash was already gone).
+- **Deduplication:** the verbatim copy of `sqP`, `SqN`, `nonBlk`, `WindowSpec`, `defX`,
+  `TargetSpec` in namespace `WTI` is deleted. New file `PowerProducts/M3Specs.lean` (imports
+  M3Interfaces, LayoutM3, WindowsTargets; acyclic) proves the interface statements directly:
+  `layoutM3eSpec : M3I.LayoutM3eSpec := layout_m3e`, `windowSpec : M3I.WindowSpec`,
+  `targetSpec : M3I.TargetSpec` (proofs as before with `WTI.` → `M3I.`; `defX_eq_sDef` moved
+  along). All standard axioms; `scripts/check.sh` passes.
+- **Consequence:** `M3I.m3_of_specs` is PROVEN in the library, so the M3 theorem
+  (`∀ n ≥ 8462, Nonempty (Solution n)`) now reduces to `M3I.XSpec`, `M3I.ZSpec` and
+  `M3I.TwinSpec` (= G-T `TwinLowSpec` + closed form `TwinHighSpec`, via `twinSpec_of`), with
+  `LadderSpec`, `WindowSpec` (proven), `TargetSpec` (proven) as inputs of X / Z.
+- **W/T facts now in the library:** 35 double + 10 odd windows (kernel-checked once at offset 0,
+  translated); worst-case patch 108 attained at gaps [1..9, 19] (`patchLen_worst`), 2816
+  configurations checked (`cfg_all`); target table (310, 221, 105, 93) over the 45 non-AB types
+  from the 46 non-AB fixed tiles (`tile_type_facts`, `tgt_table`, `target_bound_ty`).
+- Build time of the four modules (`lake build`, 4 cores): M3Interfaces ≈ 9 s, LayoutM3 ≈ 11 s,
+  WindowsTargets ≈ 21 s, M3Specs ≈ 5 s (≈ 46 s total, ≈ 33 s wall).
+
+## 2026-12-06 — Ladder (node N) and TwinGrid (G-T, F-(T)) moved into the library; LadderSpec corrected
+
+- **Moved** (`git mv`): `research/scratch/m3/lean/Ladder.lean` → `PowerProducts/Ladder.lean`,
+  `research/scratch/m3/lean/TwinGrid.lean` → `PowerProducts/TwinGrid.lean`. Header comments
+  updated; no name clashes with the library (grep over every def/theorem/abbrev/structure name).
+  `PowerProducts/M3Specs.lean` imports both and adds `ladderSpec : M3I.LadderSpec`
+  (`:= ladderSpec_gt`) and `m3_of_xz : M3I.XSpec → M3I.ZSpec → ∀ n ≥ 8462, Nonempty (Solution n)`
+  (`m3_of_specs layoutM3eSpec · twinSpec ·`). `twinLowSpec`, `twinHighSpec`, `twinSpec` stay in
+  TwinGrid.lean (not restated). All standard axioms; `scripts/check.sh` passes.
+- **Ladder:** `ladder_exists` (Lemma 5): instead of the document's regime table, the invariant
+  `c ≡ 0 (mod 4), 476 ≤ c, 12179 + 119 (c − 476) ≤ S` of the states after the first max rung
+  (equality at (476, 12179); max rungs preserve it since 476 j ≤ j (c + 2j)) gives
+  `D ≤ Dbar NEED` with the regime-1 closed form in all regimes. `ladder_exists_mono` is R7
+  (D ≤ Dbar NEED', nsq ≤ nsqBar NEED' for NEED ≤ NEED').
+- **Interface correction (approved by the supervisor):** `M3I.LadderSpec` was false for this
+  design at the single value NEED = 12179: the spec asked Σ Q ≥ NEED with D ≤ Dbar 12179 = 476,
+  i.e. 42 squares, whose Q's sum to at most 12178 (the document's Lemma 10 needs only
+  Σ Q + 1 ≥ NEED, which the rung-0 1 supplies). It now reads `∀ NEED, 12179 < NEED → …` (body
+  unchanged). Harmless: the only consumer X uses NEED ≈ 0.88 A ≥ 14000; `m3_of_specs` does not use
+  LadderSpec directly. (Scratch `ExpPartitionM3.lean` uses `LadderSpec` as a hypothesis and must
+  supply `12179 < NEED` when it applies it.)
+- **TwinGrid:** `twinLowSpec` on the 4 intervals [16122,16183], [16184,16279], [16280,16493],
+  [16494,16817] (exact greedy K_g), margins 0, 0, 0, 7 (threshold A₀ = 16122 exact).
+  `twinHighSpec` without square roots: from the lag bound `105 k² − β_g k ≤ d_g s` and
+  (k − u_g)² ≥ 0 at fixed u = (165, 163, 161, 159, 157, 152, 82, 64, 36, 20),
+  `k (210 u_g − β_g) ≤ d_g s + 105 u_g²`, so (T) becomes linear in A (slope 0.0365), holds from
+  A ≥ 16864, proved by `linarith` from 16900 and one exact interval on [16818, 16899] (margin 25).
+  This replaces the document's κ/Γ closed form.
+- **Consequence:** the M3 theorem (∀ n ≥ 8462) now reduces to `M3I.XSpec` and `M3I.ZSpec` only.
+- Build time (`lake build`, single module): Ladder ≈ 6.5 s, TwinGrid ≈ 9.4 s, M3Specs ≈ 5.1 s
+  (was ≈ 5 s), M3Interfaces ≈ 5.6 s (unchanged).
+
+## 2026-12-06 — Node X (`exp_partition_m3`) PROVEN; only Z remains for M3
+
+- `PowerProducts/ExpPartitionM3.lean` (sub-agent): `xSpec_of (hL : LadderSpec) (hW : WindowSpec) :
+  XSpec` and `xSpec : M3I.XSpec`. Cut-off B = hi − D (room gives B ≥ A + 100 ≥ Atop); `gp_aux` on the
+  elements of E up to B, keeping its clause 6; leftovers to `WindowSpec` (parity of leftover gaps
+  from |L| ≡ 0 mod 4 and the even number of odd cells in (B, hi]); twinless count ≤ Σ k_g + 18
+  (≤ 3 irregular gap squares, ≤ |LP| + 5 ≤ 15 window shapes); admissibility of q via `inR_iff`.
+  k_g = number of distinct shapes of regular gap-g squares (≥ the odd-multiplicity count; harmless,
+  `TwinSpec` bounds every k with a `HullFit`). X's NEED > 12179 always (restricted LadderSpec OK).
+- `scripts/check.sh` passes. With `m3_of_xz`, the M3 theorem (all n ≥ 8462) now depends only on
+  `M3I.ZSpec` (balance, sub-agent at work).
+
+## 2026-12-06 — Milestone M3: Lean proves the conjecture for every n ≥ 8462
+
+- Node Z (sub-agent): `PowerProducts/LemmaZM3.lean`, `lemmaZ_m3 : M3I.ZSpec` exactly as stated, no
+  extra hypotheses (Lemma 11 `signs_small` via `complete_append_of_le`/`complete_cons`; `absorb_m3`
+  adapted from M1's `absorb_all` with `plus_gadgets`, `parity_fix`, `absorb`; `gad_split` with
+  `lz_extract`, `exists_key_pairs`; `twin_count` with the odd-key lemmas; (T) gives exactly
+  #twin pairs ≥ #non-AB pairs). Reuses the certified M1 balance library throughout.
+- `PowerProducts/M3.lean`: **`power_products_ge_8462 (n) (hn : 8462 ≤ n) : Nonempty (Solution n)`**
+  = `m3_of_x xSpec`. `scripts/check.sh` passes; axioms propext, Classical.choice, Quot.sound.
+- Threshold history: 2⁵⁶ + 10⁶ (M1) → 2⁵⁶ + 42000 (layout bound) → 8462 (M3). The audited paper
+  threshold n₀ = 8462 is exact for this design ((T) margin 0 at A₀ = 16122).
+- Remaining for the full conjecture: per-n Lean certificates for 1000 < n < 8462 (cube pipeline,
+  branch `cert/finite-range`) and `Main.lean` combining `solution_of_le_1000`, the certificate range
+  and `power_products_ge_8462`.
+
+## 2026-12-06 — W1 route at n ≥ 5214 wired (handoff)
+
+`LayoutW 5214 10010 412` proven (w0/layout c86f46d); `w1_5214` composes it with LadPick,
+TwinCount, NumW and ZSpecW (m4/structure 6188c67). Stage-1 twin bound TB(10010) = 470 needs a
+premise (twinlessNB Rest + 91 ≤ |Rest|) that W1 discharges from gadget counts (margin 217). H1's
+negative result: nothing worst-case provable below n ≈ 3400. Fill below A for room 210 via
+5-runs of class-run cells in E (≥ 67 per 5%-interval, 55 needed). See the handoff table in PROGRESS.md.
+
+## 2026-12-06 — M4 stage 1 in the library: Lean proves the conjecture for every n ≥ 6698
+
+- Copied from `m4/lean` a1fa62b (`research/m4/lean/M4/*.lean`, unchanged except imports
+  `M4.X` → `PowerProducts.M4.X`) into `PowerProducts/M4/`: `Quads`, `Interfaces`, `Ladder`,
+  `Layout`, `XSpec`, `Twin`, `TwQ`, `LemmaZ4`; the headline in `PowerProducts/M4.lean`:
+  **`power_products_ge_6698 (n) (hn : 6698 ≤ n) : Nonempty (Solution n)`**
+  = `M4I.m4_of_specs layoutSpec4 xSpec4 twinSpec4 twQSpec lemmaZ_q_m3`. No namespace clashes
+  (`M4Q`, `M4I`, `M4L`, `M4Lay`, `M4X`, `M4T`, `M4Z`, `M4ZQ` are new). Picked up by the
+  `PowerProducts.+` glob. `scripts/check.sh` passes; axioms propext, Classical.choice, Quot.sound.
+- Threshold history: 2⁵⁶ + 10⁶ (M1) → 2⁵⁶ + 42000 → 8462 (M3) → 6698 (M4 stage 1).
+  `PowerProducts/M3.lean` is unchanged (regression baseline).
+- Remaining for the full conjecture: per-n certificates for 1001 ≤ n ≤ 6697
+  (`research/local_agent_cert_prompt.md` updated) and the final `Main.lean`.
+
+## 2026-12-06 — W1 in the library: Lean proves the conjecture for every n ≥ 5398
+
+- Copied from `m4/structure` 4e49d07 (`research/m4/structure/lean/`) into `PowerProducts/W1/`:
+  pinned copies `LayoutW1`, `TwinW1`, `RunTable`, `ERun`, `FloatLadder`, `PoolLadder` and the W1
+  chain `W1Interfaces`, `W1U`, `LadW1`, `W1Closed`, `W1Final`. Changes: imports renamed to
+  `PowerProducts.W1.*`, `#print axioms` lines dropped, one comment updated; proofs unchanged.
+  `CellsP` and `TopSeed` are not imported. None of the pinned copies duplicates a library module
+  (namespaces `W1L`, `M4W`, `FLD`, `ER`, `FL`, `PL`, `W1` are new), so no renaming was needed.
+- Headline `PowerProducts/W1.lean`: **`power_products_ge_5398 (n) (hn : 5398 ≤ n) : Nonempty
+  (Solution n)`** = `W1.power_products_ge_5398` (W1 for 5398 ≤ n < 6698 with
+  `LayoutW 5398 10332 457`, `ladPickU_33`, `M4W.twinCountQ`, `numWU_q`, `lemmaZ_q_m3`;
+  `power_products_ge_6698` above). Picked up by the `PowerProducts.+` glob. `scripts/check.sh`
+  passes; axioms propext, Classical.choice, Quot.sound.
+- Threshold history: … → 8462 (M3) → 6698 (M4 stage 1) → 5398 (W1). M3.lean and M4.lean unchanged.
+- Remaining for the full conjecture: per-n certificates for 1001 ≤ n ≤ 5397
+  (`research/local_agent_cert_prompt.md` updated) and the final `Main.lean`.
+
+## 2026-12-06 — The Power Products conjecture is proven in Lean
+
+`PowerProducts.power_products_proven : PowerProductConjecture` (`PowerProductsFinal.lean`).
+Finite part: `solution_of_le_5397` from Hermes's `cert/finite-range` (68e38cf; 4397 per-n
+certificates for 1001..5397, 797 cube-gadget and 3600 square-design, chained in `Certs/UpTo.lean`)
+plus `solution_of_le_1000`. General part: `power_products_ge_5398` (master 825cfca).
+Integration on `integrate/final`. The first clean build failed only at the final module:
+`Certs/Decode.lean` and `PowerProducts/Gadget.lean` both defined `PowerProducts.rough` (first
+rename to `roughB` clashed with `TwinlessLag.lean`; now `certDecodeRough7`). `Certs/W0_3000.lean`
+(unused, duplicate `certified_n_3000`) removed. Clean build of 5ba90de from a fresh clone:
+2 h 11 min, peak 9.9 GB system memory with 4 parallel Lean processes; check_final.sh, check.sh,
+check_certs.sh pass; axioms propext, Classical.choice, Quot.sound. Write-up: FINAL_PROOF.md.

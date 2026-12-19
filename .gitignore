@@ -3,3 +3,23 @@ __pycache__/
 *.pyc
 /.venv/
 /.claude/
+
+# Lean build artifacts
+*.olean
+*.ilean
+*.trace
+*.c
+*.o
+*.a
+*.so
+build/
+
+# Temporary databases and caches
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.cache/
+tmp/
+data/tmp/

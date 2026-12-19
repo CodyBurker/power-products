@@ -1,0 +1,160 @@
+# Binary-proof sprint: critical-path dependency graph
+
+Goal: `∀ n ≥ n₀, Nonempty (Solution n)` by the binary design in Lean (n₀ ≤ 5398; current target
+n₀ = 4096), then an alternative final theorem `PowerProductConjecture` using the existing
+certificates below n₀. Standard axioms only. Master's certified proof stays untouched.
+Hard stop 9:40 pm ET (02:40 UTC). Status labels: LEAN / PAPER / TESTED / CONJ / OPEN.
+Interface: `exp/binary-final`, `research/binary_final/Obligations.lean` (frozen at c5e6c24).
+
+Updated: 2026-12-06 20:45 UTC (rev. 2)
+
+| ID | Obligation | Depends on | Agent / branch | Status |
+|----|-----------|------------|----------------|--------|
+| S0 | `binary_solution` (conditional theorem at column-group level), `complete_of_smaller`, `smaller_of_bank`, atom identities + defects (T1, T2, F, quad, six, junk, ghost) | Binary.lean, Absorber1D.lean | A / exp/binary-final | LEAN |
+| C  | `Composition`: O1 → LayoutOK → Solution n | S0, O2 | A / exp/binary-final | in progress |
+| O1 | `O1_baseEnum`: column cells = {x ≤ 2n : 4·oddPart x ≤ 2n} | — | X / exp/binary-cover | in progress |
+| O2 | `O2_exactCover`: generic nodup+membership ⟹ permutation; pieces toolkit (`Cover.Piece`, `perm_of_pieces`, `perm_of_cover`) | — | X / exp/binary-cover 02d8011 | LEAN |
+| O3 | `mem_expList` in omega-friendly form; generic AP pieces | — | X / exp/binary-cover | in progress (after O1) |
+| R1 | Residue classes: base count n + δ(n mod 4); `expList n j` = complement; ghost arithmetic; or a uniform alternative | — | L2 / exp/binary-residues | in progress |
+| A1 | Absorber fields (bank1/2/4/W, wRange, maxBound, parity) reduced to counting conditions on a layout | S0 | L1 / exp/binary-atoms | in progress |
+| D  | Design decision: E1 as is, B's refinement, or B2's structural route | — | B / exp/binary-design, B2 / exp/binary-design2 | due ≈ 22:00 UTC |
+| P0 | Piece table of the construction in closed form (PIECES.md), validated against uniform.py | D (soft) | E1L / exp/binary-e1layout | in progress |
+| M1 | Novel mathematics on paper: demand/supply counts, leftover (junk ≤ L1) bound, parity, bank sizes, max defect, with explicit floor inequalities for N ≥ 8192 | P0 (soft) | M1 / exp/binary-math | in progress |
+| L0 | `e1Layout n` definition in Lean | P0, interface | E1L | OPEN |
+| Lz | LayoutOK.zero, LayoutOK.len | L0, S0 | E1L | OPEN |
+| Lc1 | Family pieces in Lean (T1, T2, F, dominoes as `Cover.Piece`, parametrised ranges; in-expList and disjointness lemmas) | O2, O3 (soft), P0 (soft) | P / exp/binary-pieces | in progress |
+| Lc | LayoutOK.cover for e1Layout: assemble the pieces, global coverage, junk | L0, Lc1, M1 | unassigned | OPEN |
+| Lb | LayoutOK.bank*, wRange, maxBound, parity for e1Layout | L0, A1, M1 | unassigned | OPEN |
+| Lg | LayoutOK.ghost (n ≡ 1 mod 4) | L0, R1 | unassigned | OPEN |
+| F1 | Unconditional `binary_ge : ∀ n ≥ 4096, Nonempty (Solution n)` | C, O1, Lz, Lc, Lb, Lg | A | OPEN |
+| F2 | Alternative final theorem (certificates ≤ 5397 + F1), separate Lake library, check script, clean build | F1 | integration | OPEN |
+| V  | Referee: try to falsify interface satisfiability, floors/ceilings, boundaries, disjointness, parity, hidden assumptions | interface, P0, M1 | R / exp/binary-referee | in progress |
+| W  | Manuscript from the Lean proof (statement → Lean theorem map) | F1 (Section 2), S0 | parked: exp/paper b971e5d (6-page draft, Section 2 placeholder, LEAN_MAP.md; base count `card_B0_mod4` LEAN in BaseCount.lean) | resumes after F1 |
+
+Paused, preserved: E3 `exp/elegant-identities`, E4 `exp/elegant-induction`. Finished: E2
+`exp/elegant-odd`, E5 `exp/elegant-absorber`.
+
+## Decisions
+
+- 2026-12-06 20:50 UTC. **Interface v2: square gadget for n ≡ 1 (mod 4)** (found by L2, PAPER; Lean
+  in progress on exp/binary-residues). The extra base is j² with j = 3b, b odd, 3N/4 < 9b² ≤ N
+  (N = 2n); one exact pair (9b², 3b²) | (3b, 6b²), since (j²)^e = j^(2e). Defect 0, no flipping,
+  one column touched. The design for n ≡ 1 is the pure design minus the single T1 triple
+  {9b² | 3b², 6b²}; column 3b starts at position 1. This replaces the 3j ghost (two special
+  columns, seven special exponents, two ghost sums, a defect to absorb). `Layout` loses gj and g3;
+  `ghost` becomes `L.j ∈ colKeys n ∧ 2n < 4j² ∧ j² ≤ 2n`. A updates Obligations.lean; all agents
+  notified. Row Lg reduces to: existence of b for n ≥ 4096 (L2) and `bOf n`.
+
+## Pause state (2026-12-06 20:47 UTC; owner's session limit nearly exhausted, resets 01:10 UTC)
+
+All agents except M1 (and E1L for a few minutes) were told to push and stop. Resume after
+01:10 UTC at reduced width (4–5 agents). State of the critical path:
+
+| Item | Status | Where |
+|------|--------|-------|
+| Conditional theorem `binary_of_partition : O1_baseEnum → (∀ n ≥ 4096, ∃ P m t w, PartitionOK n P m t w) → ∀ n ≥ 4096, Nonempty (Solution n)`; `composition` (LayoutOK form) | LEAN | exp/binary-final 1fa1262, research/binary_final/Compose.lean (generated by assemble.sh) |
+| Interface v2 (square gadget for n ≡ 1 mod 4) | LEAN (frozen) | exp/binary-final a6b1c0e, Obligations.lean |
+| O1 `O1_baseEnum_proof`, O2, `mem_expList` (linear), `length_expList`, `cover_of_surj` (cover from `len` + surjectivity only; LayoutOK form), `Piece.ap`, `Piece.family`, tactic `pieces_omega` | LEAN | exp/binary-cover dccc111, research/binary_cover/Cover.lean |
+| Square gadget: `bOf`, `jOf`, `eOf`, `gadget_spec`, `ghost_field`, `gadget_exps`, `colLen_jOf`, `sqItem_valid` (n ≥ 4096) | LEAN | exp/binary-residues, research/binary_residues/Residues.lean |
+| Base count `card_B0_mod4` | LEAN | exp/paper b971e5d, research/paper/BaseCount.lean |
+| Signed-group calculus (shift invariance, composition, bounds) | LEAN | exp/binary-atoms 0fce552 |
+| Referee finding 1 (GAP): single-w bank unsatisfiable for about half of n (e.g. 4097). Fix: bank chain 1, 2, m×4 (m ≥ 1), #F×8 (fives ordered (x+2, y, v, y+4, x), defect −8), t2×2h (T2). TESTED at 34 sample n; 8·#F + 8 − 2h ≥ 84 exactly on [4096, 10^6] | TESTED + PAPER sketch | exp/binary-referee, research/binary_referee/LOG.md |
+
+Open, in dependency order (owner at pause → what to do on resume):
+
+1. **v3 bank chain in `PartitionOK`/`LayoutOK`** (A, exp/binary-final): generalise `smaller_of_bank`
+   to two levels above the fours: t1×w1, t2×w2 with 4 < w1 ≤ 4m+4, w1 < w2 ≤ 4m+4+t1·w1,
+   max ≤ 4m+4+t1·w1+t2·w2; re-prove `binary_of_partition`. Add the five-with-defect-8 atom.
+2. **PIECES.md + `e1Partition n`** (E1L, exp/binary-e1layout): flat list of zero-sum groups in
+   closed form (T1, T2, F, quads, sixes), deterministic pairing (no greedy), junk list, j = jOf n,
+   e = eOf n. Fields `zero`, supply counts.
+3. **Demand side** (L2, exp/binary-residues, new Demand.lean): column-length census, `demandE1`,
+   field `len`, demand counts c3..c6 in closed form. Then `sizesMatch` = supply counts = demand counts.
+4. **cover** (X + P): `cover_of_surj` in PartitionOK form; per-family surjectivity lemmas
+   (exp/binary-pieces, Families.lean); the global statement "every exponent of the linear
+   description lies in a family, the junk or the gadget".
+5. **bank fields + parity** for e1Partition (L1 + whoever is free), from M1's paper proofs.
+6. **M1's MATH.md** (exp/binary-math): paper proofs of 2–5 with explicit floor inequalities.
+7. **F1** `binary_ge : ∀ n ≥ 4096, Nonempty (Solution n)`; **F2** alternative final theorem with the
+   certificates ≤ 5397 in a separate Lake library + check script + clean build (not started).
+8. Design decision (B exp/binary-design "Design L (two Langford runs)", B2 exp/binary-design2):
+   pending their paused reports; default is E1 with the v2 gadget and the v3 bank.
+
+## Resume (2026-12-07 01:15 UTC, after the session-limit reset)
+
+- Pause results since 20:47: A pushed interface v3 (chain of coin levels; `smaller_of_levels`,
+  `five8_ok`; composition and `binary_of_partition` re-proven) at exp/binary-final d6da37d.
+  X: `cover_of_surj_partition` (PartitionOK form) LEAN at exp/binary-cover 3dfbf2f. P: family
+  surjectivity lemmas (T1, T1′, T2, F, runs, dominoes, quads) LEAN at exp/binary-pieces 27fd8da.
+  L2: Demand.lean (`ruleE1`, `ruleL`, `len_demandE1`, `len_demandL` LEAN; census still uses
+  sorry, to be fixed) at exp/binary-residues eac5550; `pOf` for Design L's gadget. E1L:
+  PIECES.md (closed-form E1 table, no greedy step, TESTED 4096..5400 and step 97 to 60000) at
+  exp/binary-e1layout 7aff181. R: v3 bank chain cleared on sample + sweep (exp/binary-referee
+  7f54239). B2: no route structurally better than explicit families (exp/binary-design2).
+  M1 stopped on the rate limit before its first push: its work is lost; restart from scratch.
+- **Design decision (main, 01:15 UTC): Design L** (B, exp/binary-design 46f7a39, DESIGN.md: two
+  Langford runs; one identity s + v = b in two orientations; every piece an interval with affine
+  formulas; no residues mod 3 or 6; no scanning; junk ≤ 12 by counting runs; three-tier absorber).
+  Reason: fewest ideas and cases, and membership/coverage become `omega` goals. Risks: final form
+  TESTED only on n ∈ [4096, 4300]; base coins 1,1,1,4 need an interface tweak (v4); n ≡ 1 root p
+  must match L2's `pOf`. Fallback: E1 via E1L's PIECES.md.
+- Active until 02:10 UTC (4 agents): B (validate Design L on [4301, 6000] + spread n to 10^6;
+  write PROOF.md), R (independent falsification of Design L against the v3 Lean transcription;
+  I1–I6 at their boundaries), A (interface v4 base coins; DesignL.lean definitions + `zero`),
+  L2 (remove sorry from Demand.lean; Design L counts m, F, H, T). Paused with resume notes:
+  X, P, L1, E1L, E2–E5, P(paper).
+
+## Final state of the sprint (2026-12-07 01:45 UTC; stopped early on the session limit)
+
+Target construction: **Design L v4** (exp/binary-design 357e3b4: DESIGN.md, PROOF.md = full paper
+proof, verify.py, Ineq.lean, Atoms.lean). Referee R re-derived every numbered claim of PROOF.md
+by hand: no error (exp/binary-referee e389609, LOG.md findings 1–19).
+
+LEAN (standard axioms only, compiled independently by R):
+- exp/binary-final (8753637 / later): interface v4 (`bank2 : 2 ∈ sizes ∨ 3 ≤ count 1`),
+  `composition`, `binary_of_partition : O1_baseEnum → (∀ n ≥ 4096, ∃ P m levels,
+  PartitionOK n P m levels) → ∀ n ≥ 4096, Nonempty (Solution n)`; DesignL.lean = `designL n`
+  (the construction) with `zero` and `len` for columns k ≥ 3.
+- exp/binary-cover 3dfbf2f: `O1_baseEnum_proof`, `O2_exactCover_proof`, `cover_of_surj_partition`.
+- exp/binary-residues cb9c0a3+: `pL` (gadget root), `designL_counts_D`, `designL_ineqs_D`,
+  `designL_chains`, `designL_tierT`, `designL_psq`, `designL_demand_perm`, `designL_len`,
+  `designL_cell_count_D`, `total_cells` (from O1), `colLen_one`.
+- exp/binary-design: Ineq.lean (I1–I6, chains, tierT, psq), Atoms.lean (atom identities; local defs).
+
+TESTED: A's Lean `designL` meets all 13 PartitionOK fields at 3159 random n ∈ [4096, 60000] and
+67 targeted n; PROOF.md's inequalities for every even N ∈ [8192, 2·10^6]; genuine solutions
+prime by prime at 16 n up to 500003.
+
+OPEN (Lean) for `∀ n ≥ 4096, PartitionOK n (designL n) …`: len (column 1), sizesMatch
+(qNeed ≤ number of quads supplied), ghost (follows from `designL_psq` by omega), cover (via
+`cover_of_surj_partition`: surjectivity from the chains), bank1/2/4, lvDistinct, bankLv (prove
+"≥ c − 1", never exact), chain ((K′) eights count), maxBound, parity. Then F1 and F2 (alternative
+final theorem with certificates ≤ 5397, separate Lake library, check script, clean build).
+Exact statements and routes: research/binary_final/HANDOFF.md (exp/binary-final) and the RESUME
+sections on exp/binary-residues, exp/binary-design, exp/binary-referee.
+
+### Addendum (01:55 UTC, final agent reports)
+- exp/binary-final 77a4b91: also LEAN `designL_ghost`, `designL_lvDistinct`, `designL_parity`
+  (so 5 of 13 PartitionOK fields for designL); bank1/2/4 drafted in DesignLBankWIP.lean (not compiling).
+- exp/binary-residues 62be555: LEAN `designL_junk_le` (≤ 12), `designL_J`, `designL_K`, `designL_K'`
+  (eights chain), `designL_cut`, `designL_cut_junk`, `K8_eq`.
+- exp/binary-design 8f17607: LEAN RunCut.lean (generic run cutting, `runPieces_eq`, `pairUp_perm`) on
+  copies of A's defs; TierK_WIP.lean never compiled (OOM).
+- exp/binary-referee 4d084d2: real PartitionOK holds for `designL n` evaluated inside Lean at 7 n
+  (`okB_sound` kernel-checked; evaluation, not proof). Nothing falsified; findings 1–20.
+
+### Solo addendum (02:40 UTC, exp/binary-final 9746d5d)
+End to end, LEAN with standard axioms only (DesignLFinal.lean, assembled by `assemble.sh`,
+0 errors, no sorry/native_decide/axiom):
+`binary_of_designLOpen : (∀ n ≥ 4096, DesignLOpen n) → BinaryTheorem`.
+- O1 discharged (`Cover.O1_baseEnum_proof`, from exp/binary-cover 3dfbf2f, CoverPart.lean).
+- 11 of 13 PartitionOK fields LEAN unconditionally or from the open ones: zero, ghost, lvDistinct,
+  parity, bank1/2/4 (`designL_bank`), bankLv (`designL_bankLv`), len for k ≥ 3, len1
+  (`designL_len1`, from sizesMatch + cover), maxBound (`designL_maxBound`), sizesMatch
+  (`designL_sizesMatch`, from quadSupply), chain (`designL_chain_of_slack`, from slack).
+- STILL OPEN (`DesignLOpen n`), three statements, two of them pure counting:
+  `quadSupply : qNeed n ≤ |allq n|`, `slack : 4·(|allq n| − qNeed n) ≤ colLen n 1`, and `cover`.
+  TESTED: |allq| − qNeed ∈ {1, 2, 3} and colLen n 1 = 14 on samples.
+  Routes: research/binary_final/HANDOFF.md on exp/binary-final.
+- Then F1 (`BinaryTheorem` unconditional) and F2 (alternative final theorem with certificates
+  ≤ 5397). The master proof `power_products_proven` is untouched.

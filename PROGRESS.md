@@ -3,11 +3,34 @@
 **Read this first.** Then `research/plan_review.md` (the plan in force) and the tail of
 `RESEARCH_LOG.md`. Keep this file short and current; history belongs in the log.
 
-_Last updated: 2026-12-05 (research run 1 in progress)._
+_Last updated: 2026-12-06 (the conjecture is PROVEN in Lean: `power_products_proven`)._
 
 ## Status of the main conjecture
 
-`PowerProductConjecture` (∀ n ≥ 3, `Nonempty (Solution n)`): **UNRESOLVED in Lean**.
+`PowerProductConjecture` (∀ n ≥ 3, `Nonempty (Solution n)`): **PROVEN in Lean (2026-12-06).**
+
+`PowerProducts.power_products_proven : PowerProductConjecture` (`PowerProductsFinal.lean`, Lake
+library `PowerProductsFinal`) combines `solution_of_le_5397` (per-n certificates, `Certs/UpTo.lean`,
+from `cert/finite-range`) with `power_products_ge_5398`. Clean build from a fresh clone of the audited
+commit `5ba90de`: `lake build PowerProductsFinal` 2 h 11 min on 4 cores; `scripts/check_final.sh`,
+`scripts/check.sh` and `scripts/check_certs.sh` all pass; transitive axioms propext,
+Classical.choice, Quot.sound only; `PowerProducts.lean` unchanged (SHA256SUMS). See
+**`FINAL_PROOF.md`**. Everything below is the history of how the pieces were obtained.
+
+**General threshold now 5398, Lean-certified (2026-12-06): `power_products_ge_5398 : ∀ n ≥ 5398,
+Nonempty (Solution n)` is PROVEN in Lean** (`PowerProducts/W1.lean`, modules `PowerProducts/W1/*.lean`;
+W1 route for 5398 ≤ n < 6698, M4 stage 1 above; axioms propext, Classical.choice, Quot.sound only;
+`scripts/check.sh` passes). With `solution_of_le_1000`, **the only gap left is 1000 < n < 5398**.
+Threshold history: 2⁵⁶ + 10⁶ (M1) → 2⁵⁶ + 42000 → 8462 (M3) → 6698 (M4 stage 1) → 5398 (W1).
+`power_products_ge_8462` (M3.lean) and `power_products_ge_6698` (M4.lean) stay in the library as
+regression baselines.
+
+**Milestone M3 reached 2026-12-06: `power_products_ge_8462 : ∀ n ≥ 8462, Nonempty (Solution n)` is
+PROVEN in Lean** (`PowerProducts/M3.lean`; construction M3, `research/m3_proof.md`, audited;
+axioms propext, Classical.choice, Quot.sound only; `scripts/check.sh` passes). Together with
+`solution_of_le_1000`, **the only gap left for the full conjecture is 1000 < n < 8462**, to be closed
+by per-n Lean certificates (branch `cert/finite-range`, `research/local_agent_cert_prompt.md`) and a
+final `Main.lean` combining the three ranges.
 
 **Milestone M1 reached 2026-12-05: `power_products_large : ∃ N₀, ∀ n ≥ N₀, Nonempty (Solution n)`
 is PROVEN in Lean** (`PowerProducts/Large.lean`; axioms propext, Classical.choice, Quot.sound only;
@@ -42,6 +65,16 @@ is `research/plan_full_lean.md`.
 | (B1) class structure: x ≤ A is a non-base iff its rough index lies in [Φ(A/max τ), Φ(A/s)) (`nonbase_iff_index`); for rough k: k ≤ y ↔ Φ(k) ≤ Φ(y) | PROVEN (standard axioms) | `PowerProducts/Classes.lean` |
 | **`power_products_ge`: ∀ n ≥ 2⁵⁶ + 42000, `Nonempty (Solution n)`; `power_products_large`** (construction M1) | PROVEN (standard axioms) | `PowerProducts/Large.lean`, `research/asymptotic_proof.md` |
 | M3 pieces: `gap_pairing`, `gap_pairing_bound` (sorted even list → equal-gap squares + ≤ 1 leftover pair per gap, ordered hulls); `twinless_count_bound`, `hull_packing`, `two_mul_sqrt_le`, `complete_append_of_le`, `exists_signs_append_of_le` | PROVEN (standard axioms) | `PowerProducts/GapPairing.lean`, `PowerProducts/Twinless.lean` |
+| Node X `xSpec : M3I.XSpec` (exponent partition M3: ladder cut-off, gap pairing with clause 6, windows, twinless count ≤ Σk_g + 18) | PROVEN (standard axioms) | `PowerProducts/ExpPartitionM3.lean` |
+| Node Z `lemmaZ_m3 : M3I.ZSpec` (balance: Lemma 11 signs with C1 = 11, absorber, twin pairs, targets); **`power_products_ge_8462`** | PROVEN (standard axioms) | `PowerProducts/LemmaZM3.lean`, `PowerProducts/M3.lean` |
+| **Layout for M3 from n ≥ 8462: `layout_low (n) (hn : 8462 ≤ n)`** — one existential with `16122 ≤ A`, exact identity `2n − coreJ r + 4·coreT r = 8·gadgetCount A`, `RoomOK A (2n − coreJ r)`, `100000·(2n − coreJ r) ≤ 107346·A + 34200000`, and `layout`'s conclusion without `103A ≤ 100(N − j)`; ingredients `layout_m3`, `gcount_add_coreT`, `gcount_upper`, `hi_upper`, `gadgetCount_eq_gcF` (exact count for A ≤ 40000, 99 tops), `room_all` (44 grid intervals on [16122, 40000], `gcount_linear` above), `A_ge_of_count` | PROVEN (standard axioms) | `PowerProducts/LayoutLow.lean` |
+| M3 twinless count, lag and exact variants: `LagWindow`, `lag_twinless_bound`, `lag_twinless_bound_int`, `lagWindow_D` (D_g, g = 1..10; tables by `table_D`), `exact_twinless_bound`, `twinless_D_exact`; odd-key subadditivity `card_oddKeys_flatten_le`, `length_eq_card_oddKeys` | PROVEN (standard axioms) | `PowerProducts/TwinlessLag.lean` |
+| M3 paper proof: all n ≥ 8462 (A ≥ 16122) | CONJECTURED (paper proof, numerically CHECKED for A ≤ 400000; **audited 2026-12-06: no fatal error, 237/237 independent end-to-end checks in [8462, 60000], n₀ = 8462 reproduced; repaired for R1–R11**; layout facts PROVEN, `layout_low`) | `research/m3_proof.md` (section "Changes after audit"), `research/audit_m3/findings.md` |
+| **M3 Lean interfaces** (`PowerProducts.M3I`): a `Spec` (Prop) per node (`LayoutM3eSpec`, `LadderSpec`, `WindowSpec`, `TargetSpec`, `XSpec`, `TwinLowSpec`, `TwinHighSpec`, `TwinSpec`, `ZSpec`; `NumSpec` proven) and the composition **`m3_of_specs : LayoutM3eSpec → XSpec → TwinSpec → ZSpec → ∀ n ≥ 8462, Nonempty (Solution n)`** | composition PROVEN (standard axioms), in the library; L0+E, W, T, N, G-T, F-(T) discharged (rows below); **remaining nodes: only X (`XSpec`) and Z (`ZSpec`)**: `m3_of_xz : XSpec → ZSpec → ∀ n ≥ 8462, Nonempty (Solution n)` (`M3Specs.lean`). `LadderSpec` restricted to NEED > 12179 (2026-12-06; false for this design at NEED = 12179, unused there) | `PowerProducts/M3Interfaces.lean`, `research/m3_proof.md` §6 |
+| M3 node L0+E: `layout_m3x` (layout with swap structure, R1), `layout_m3e` (+ node E facts), `expList_facts` (Lemmas 1, 2, 3, 3′), `sorted_gaps` (Lemma 3 for a sorted enumeration); `layoutM3eSpec : M3I.LayoutM3eSpec` | PROVEN (standard axioms) | `PowerProducts/LayoutM3.lean`, `PowerProducts/M3Specs.lean` |
+| M3 nodes W, T: windows (35 double + 10 odd, kernel-checked), `patch_lemma` (leftover pairs + patch of 108 covered by squares; worst case 108 at gaps [1..9, 19], 2816 configurations, `cfg_all`), target table (310, 221, 105, 93) over the 45 non-AB types (`target_bound_ty`, `tgt_table`); `windowSpec : M3I.WindowSpec`, `targetSpec : M3I.TargetSpec` | PROVEN (standard axioms) | `PowerProducts/WindowsTargets.lean`, `PowerProducts/M3Specs.lean` |
+| M3 node N (ladder, Lemmas 4–5, R7): `coreLad_at`, `nest_step` (Lemma 4), `ladder_exists` (Lemma 5; invariant c ≡ 0 mod 4, 476 ≤ c, 12179 + 119(c − 476) ≤ S replaces the regime table), `ladder_exists_mono` (R7), `ladderSpec : M3I.LadderSpec` (NEED > 12179) | PROVEN (standard axioms) | `PowerProducts/Ladder.lean`, `PowerProducts/M3Specs.lean` |
+| M3 nodes G-T and F-(T): `twinLowSpec` ((T) on [16122, 16817], exact greedy K_g, 4 intervals, margins 0, 0, 0, 7), `twinHighSpec` ((T) for A ≥ 16818: closed form linear in A via (k − u_g)² ≥ 0, no square roots; exact interval [16818, 16899], `linarith` from 16900), `twinSpec : M3I.TwinSpec` | PROVEN (standard axioms) | `PowerProducts/TwinGrid.lean` |
 | Basic library: `prodPow` algebra (append, perm, `= List.prod`), `isPermOfRange_iff` (↔ `List.Perm` of `range' 1 m`), `Solution.ofPerm`, `Solution.swap`, `Solution.length` | PROVEN (standard axioms only) | `PowerProducts/Basic.lean` |
 | Cube gadget: multiplicative 3-cube of bases + additive 3-cube of exponents, sides by parity, is balanced (`cube_balanced`); balanced gadgets combine (`prodPow_flatMap_balanced`) | PROVEN (propext only) | `PowerProducts/Cube.lean`, `research/cube_gadgets.md` |
 | Cube-gadget construction (≈ 99% cubes + 32-number CP-SAT repair) solves n = 2000, 2200, …, 3400 | COMPUTATIONALLY VERIFIED | `scripts/cube_construct.py` |
@@ -157,3 +190,36 @@ None.
 ## Latest relevant commit
 
 See `git log -1 master`. This file is updated in the same commit as the work it describes.
+
+## M4 / W1 handoff (2026-12-06, session credits nearly exhausted)
+
+Goal: lower the general Lean threshold below 8462. M3 (`power_products_ge_8462`) stays the
+verified fallback. **Stage 1 is on `master` since 2026-12-06: `power_products_ge_6698`
+(`PowerProducts/M4.lean`, from `m4/lean` a1fa62b).** **W1 is on `master` since 2026-12-06:
+`power_products_ge_5398` (`PowerProducts/W1.lean`, from `m4/structure` 4e49d07); the rows below are
+DONE for the 5398 route** (room 457 at A₀ = 10332; the 5214 / 3198 routes remain open further work).
+
+| Node | Branch / files | State |
+|------|----------------|-------|
+| W1 composition, room 412 route | `m4/structure`, research/m4/structure/lean/W1Closed.lean (`w1_5214`, `w1_5214_m3table`) | DONE (W1Final, in library as PowerProducts/W1/) |
+| Layout `LayoutW 5214 10010 412`, `LayoutW 3198 6180 210` | `w0/layout`, research/m4/w0/layout/LayoutW1.lean | proven (both sharp); `LayoutW 5398 10332 457` DONE in library |
+| LadPick (ladder; pool form wanted, A₀ = 10010 first) | `w0/absorber` (H3) | DONE (`ladPickU_33`, pool_ladder_A9) |
+| TwinCountQ (premise twinlessNB Rest + 91 ≤ |Rest|) + LemmaZ4 (ZSpecW twQ) | `m4/lean`, research/m4/lean/ (tb_check.py: TB(10010) = 470) | DONE (`M4W.twinCountQ`, `lemmaZ_q_m3`) |
+| TwinCountQ premise from gadget count over A ∈ [10010, 16121] | `m4/structure` | DONE for the 5398 route (`numWU_q`) |
+| Fill below A for room 210 (n ≥ 3198) | `m4/structure`, plan in w0_proof.md §11 | Lean steps 1–3 started |
+| Greedy X lemma (H2) | `w0/lean-small` | lower priority |
+
+Numbers: (T) for W1 at A₀ = 10010 holds when TB + LB ≤ 721 (constant form); TB(10010) = 470, so
+LB ≤ 251; real ladders use ≤ 45. Each branch's STATUS.md says what is proven and the next step.
+Once all nodes close: integrate into `PowerProducts/` and prove `power_products_ge_5214`; run
+`scripts/check.sh`; audit; lower the certificate target in research/local_agent_cert_prompt.md.
+
+## Final integration (done, 2026-12-06)
+
+Branch `integrate/final`: master 825cfca + `cert/finite-range` 68e38cf (merge cb8a8d2) + the final
+module and `scripts/check_final.sh` (0dcbde0) + two name-clash fixes (9cf062a, 5ba90de:
+`Certs/Decode.lean`'s `rough` renamed to `certDecodeRough7`; unused `Certs/W0_3000.lean` removed).
+A first clean build of 0dcbde0 compiled every dependency but failed at the final import with the
+`rough` clash; the clean build of 5ba90de passed. Merged to master. Possible next research (not
+needed for the proof): lower the general threshold further (W1 room 446, 210 route from n ≥ 3198),
+shrink or speed up the certificates.

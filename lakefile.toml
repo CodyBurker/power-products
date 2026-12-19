@@ -13,3 +13,15 @@ rev = "v4.36.0"
 [[lean_lib]]
 name = "PowerProducts"
 globs = ["PowerProducts", "PowerProducts.+"]
+
+# Compact certificates for the finite range 1001..10000 (scripts/cube_pack.py).
+# Separate library so that `lake build` / scripts/check.sh stay fast.
+[[lean_lib]]
+name = "PowerProductsCerts"
+globs = ["Certs.+"]
+
+# The final theorem `PowerProducts.power_products_proven : PowerProductConjecture`.
+# Depends on both libraries above; build with `lake build PowerProductsFinal`.
+[[lean_lib]]
+name = "PowerProductsFinal"
+roots = ["PowerProductsFinal"]
