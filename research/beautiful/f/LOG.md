@@ -34,3 +34,9 @@ T9 (small-exponent budget: why 6/7-groups), T10 (local balance TESTED to N = 174
 at N ≡ 6 mod 32: 38, 70, 102, 134 OPTIMAL; split doubles gaps). Verified D's frontier theorem
 (M < 2^14, all i) and B's packing Theorem 2 on random multisets (check_b_packing.py, 468 728 cases,
 0 mismatches). SUMMARY.md written.
+
+## 2026-12-20 — T11: all-self-cancelling designs are impossible (even-exponent budget)
+shadows.py re-derives C's C2 table (sizes 3–5 agree; sizes 6–8 counted). shadows2.py: min evens of an
+SC tile of size s ≤ 8 is (−s) mod 4 (fails at s = 9: one even can be SC). sc_budget.py: if every
+length-5 and single-6-group length-6 column is SC, evens needed ≈ N/8 + N/192 > N/8 available; deficit
+for every Z-exact N ≥ 496 (≤ 40000) and on paper for N > 2115. Forward to Agent C.

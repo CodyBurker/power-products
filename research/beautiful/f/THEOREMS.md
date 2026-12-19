@@ -172,3 +172,27 @@ scales by 2; total balance is inherited exactly by co-orientation, or cancelled 
 anti-orientation when δ = 0 as for R4 triples). Recursions should not try to preserve R4.
 (c) PAPER. Arithmetic of R4: the triple is {m−2, m+2 | 2m} with m odd, i.e. "two small exponents
 symmetric about m, and 2m"; the even exponents are exactly V = 2·S (doubles of the small ones).
+
+## T11. NEG for "every tile self-cancelling" (Agent C's C2 programme): the even exponents run out by a factor 1 + 1/24. PAPER (N > 2115) + TESTED (N ≤ 40000: holds for every N ≥ 496, N ≡ 0, 6 mod 8)
+
+Definitions (Agent C): the shadow of a tile is its vertical sequence of d-values (1 = odd, 2 = ≡ 2 mod 4);
+the tile is *self-cancelling* (SC) if some split signing t has Σ t_p d_p = 0 and Σ p t_p d_p = 0
+(then the mirrored twin children cancel exactly, independently of D).
+**Assumptions:** Z; exponents = E(N) (n ≡ 0, 3 mod 4); every column of length 5, and every column of
+length 6 that is a single 6-group, is SC. (Nothing is assumed about other columns, tile sizes,
+contiguity, or column 1.)
+**Facts.** (a) Every column with odd L contains an odd number (≥ 1) of evens (a zero-sum set has an
+even number of odd elements). (b) A length-3 column has exactly one even. (c) SC 5-shadows are exactly
+(1,2,2,2,1) and (2,1,2,1,2) (`shadows.py`, agrees with C2): 3 evens. (d) An all-odd 6-group is never SC
+(Σt = 0 and Σpt = 0 need the positions 0..5 split into two halves of equal sum 15/2); so a length-6
+column has ≥ 2 evens. Hence the evens needed are
+  ≥ c₃ + 3c₅ + 2c₆ + Σ_{L odd ≥ 7} c_L ≈ N(1/16 + 3/64 + 1/64 + 1/192) = N/8 + N/192,
+while there are only #odd ∩ (N/4, N/2] ≈ N/8 evens. With c_L ≥ N/2^{L+1} − 1 the deficit is
+positive for N > 2115; exact counts (`sc_budget.py`) show it for every N ≡ 0, 6 (mod 8) in [496, 40000].
+(The lengths 3, 5, 6 alone consume exactly N/8 = all evens asymptotically.)
+**Conclusion.** No design with all tiles self-cancelling exists for N ≥ 496, whatever the tile
+alphabet. At least ≈ N/384 length-5/6 columns must be non-SC (each saves ≤ 2 evens; e.g. type-(4,1)
+5-groups); their δ's must then be balanced by other means (co-orientation, signs). The obstruction
+disappears if one drops "all SC" for a linear number of tiles, or uses co-oriented children (which
+inherit D exactly). For size-9 tiles one even suffices for SC (`shadows.py`), so the parity pattern
+min #evens = (−s) mod 4, true for s ≤ 8, does not persist — but (a)–(d) suffice.
