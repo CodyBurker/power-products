@@ -158,3 +158,17 @@ End to end, LEAN with standard axioms only (DesignLFinal.lean, assembled by `ass
   Routes: research/binary_final/HANDOFF.md on exp/binary-final.
 - Then F1 (`BinaryTheorem` unconditional) and F2 (alternative final theorem with certificates
   ≤ 5397). The master proof `power_products_proven` is untouched.
+
+### Sprint 2 (2026-12-19, exp/binary-final 6e6e578)
+- LEAN, unconditional, standard axioms only: `PowerProducts.DesignL.binaryTheorem : BinaryTheorem`
+  (every n ≥ 4096 has a solution), `BinaryDesign/Main.lean`. The binary design is now a Lake
+  library `BinaryDesign/` on exp/binary-final (`lake build BinaryDesign`); audit:
+  `scripts/check_binary.sh` (passes: spec untouched, build, placeholder scan, 373 theorems with
+  axioms within propext / Classical.choice / Quot.sound).
+- The three obligations of 2026-12-07 were closed as `CountSpec` (`designL_count`, Count.lean:
+  exact count, gives quadSupply, slack and column-1 length), `IntervalsSpec`
+  (`designL_intervals`), `RunCutSpec` (`designL_runCut`), combined in Glue.lean.
+- PENDING: `PowerProducts.power_products_binary : PowerProductConjecture`
+  (`PowerProductsBinary.lean`: binaryTheorem + certificates 3..4095) is written; its compile
+  waits for the certificate library build, then `scripts/check_binary.sh --full`, then merge
+  to master. Paper: `paper/` on exp/binary-final (in progress).
