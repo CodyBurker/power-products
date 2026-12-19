@@ -298,5 +298,204 @@ def main():
         print(N, bin(N), 'D =', check(N, d), flush=True)
 
 
+
+
+# ---------------------------------------------------------------------------------------------
+# faster re-tiling: (1) zero-sum grouping for a plan, (2) orders/orientations by a DP on D.
+
+def compositions(L, parts=(3, 4, 5)):
+    if L == 0:
+        yield ()
+        return
+    for p in parts:
+        if p <= L:
+            for rest in compositions(L - p, parts):
+                yield (p,) + rest
+
+
+def group(elems, sizes, timeout=10.0, seed=0):
+    m = cp_model.CpModel()
+    P = {(i, g): m.NewBoolVar('') for i in range(len(elems)) for g in range(len(sizes))}
+    Q = {(i, g): m.NewBoolVar('') for i in range(len(elems)) for g in range(len(sizes))}
+    for i in range(len(elems)):
+        m.AddExactlyOne([P[i, g] for g in range(len(sizes))] + [Q[i, g] for g in range(len(sizes))])
+    for g, sz in enumerate(sizes):
+        m.Add(sum(P[i, g] + Q[i, g] for i in range(len(elems))) == sz)
+        m.Add(sum(x * (P[i, g] - Q[i, g]) for i, x in enumerate(elems)) == 0)
+        # parity: an even number of odd entries is automatic from zero-sum
+    s = cp_model.CpSolver()
+    s.parameters.max_time_in_seconds = timeout
+    s.parameters.num_workers = 1
+    s.parameters.random_seed = seed
+    if s.Solve(m) not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return None
+    out = [[] for _ in sizes]
+    for (i, g), v in P.items():
+        if s.Value(v):
+            out[g].append((elems[i], 1))
+    for (i, g), v in Q.items():
+        if s.Value(v):
+            out[g].append((elems[i], -1))
+    return out
+
+
+def tile_options(grp, hered):
+    """all (D, ordered tile) for orders and orientations of a zero-sum group, D relative."""
+    opts = {}
+    for perm in itertools.permutations(grp):
+        for sg in (1, -1):
+            t = [(x, sg * s) for x, s in perm]
+            if hered == 'even' and sum(1 for p, (x, _) in enumerate(t) if p % 2 and x % 2) % 2:
+                continue
+            if hered == 'sc' and 0 not in A(tuple(dval(x) for x, _ in t)):
+                continue
+            dd = sum(p * s * x for p, (x, s) in enumerate(t))
+            opts.setdefault(dd, t)
+    return opts
+
+
+def retile(cols, elems, need, hered, seed=0, max_plans=12, timeout=5.0):
+    """cols: k -> length.  need: required D of the region (None = anything).
+    Returns (tiles dict, D_region, info) with D_region == need if possible, else closest."""
+    rng = random.Random(seed)
+    ks = sorted(cols)
+    plans = list(itertools.product(*[list(compositions(cols[k])) for k in ks]))
+    rng.shuffle(plans)
+    best = None
+    tried = 0
+    ne = sum(1 for x in elems if x % 2 == 0)
+
+    def typeok(sizes):
+        t3, t4, t5 = sizes.count(3), sizes.count(4), sizes.count(5)
+        return t3 + t5 <= ne <= t3 + 4 * t4 + 3 * t5 and (ne - t3 - t5) % 2 == 0
+    plans = [pl for pl in plans if typeok([s for p in pl for s in p])]
+    for pl in plans[:max_plans]:
+        sizes = [s for p in pl for s in p]
+        g = group(elems, sizes, timeout, seed)
+        tried += 1
+        if g is None:
+            continue
+        optss = [tile_options(gr, hered) for gr in g]
+        if any(not o for o in optss):
+            continue
+        # DP over tiles: reachable sums
+        reach = {0: []}
+        for o in optss:
+            nr = {}
+            for sm, ch in reach.items():
+                for dd in o:
+                    if sm + dd not in nr:
+                        nr[sm + dd] = ch + [dd]
+            reach = nr
+        tgt = need if need is not None else 0
+        sm = min(reach, key=lambda v: abs(v - tgt))
+        if best is None or abs(sm - tgt) < abs(best[1] - tgt):
+            choice = reach[sm]
+            tiles = {k: [] for k in ks}
+            j = 0
+            for k, p in zip(ks, pl):
+                h = 0
+                for sz in p:
+                    tiles[k].append((h, optss[j][choice[j]]))
+                    h += sz
+                    j += 1
+            best = (tiles, sm, {'plans_tried': tried, 'reach_size': len(reach)})
+        if need is None or sm == need:
+            break
+    return best
+
+
+def double2(N, design, hered, log, seed=0, max_help=6):
+    """as double(), with retile(); D = 0 asked of the re-tiled region alone, then with coins."""
+    M = 2 * N
+    new = {k: [] for k in range(1, N // 2 + 1, 2)}
+    pairinfo = []
+    for k, tiles in design.items():
+        for h, t in tiles:
+            dl, eps = best_split(t)
+            pairinfo.append((k, h, t, dl))
+            hp = [(2 * x + e * dval(x), s) for (x, s), e in zip(t, eps)]
+            hm = [(2 * x - e * dval(x), s) for (x, s), e in zip(t, eps)]
+            new[2 * k + 1].append((h, hp))
+            new[2 * k - 1].append((h, hm[::-1]))
+    bad = [k for k in new if sum(len(t) for _, t in new[k]) != collen(M, k)]
+    log['bad'] = list(bad)
+    rng = random.Random(seed)
+    MINE = {0: 0, 1: 1, 2: 2, 3: 1}
+
+    def surplus(k):
+        ne = sum(1 for _, t in new[k] for x, _ in t if x % 2 == 0)
+        return ne - MINE[collen(M, k) % 4]
+    pool = [k for k in new if k not in bad and 4 <= collen(M, k) <= 7]
+    while True:
+        fixed = {k: v for k, v in new.items() if k not in bad}
+        fixedD = Dof(fixed)
+        elems = [x for k in bad for _, t in new[k] for x, _ in t]
+        cols = {k: collen(M, k) for k in bad}
+        r = retile(cols, elems, -fixedD, hered, seed)
+        if r is not None:
+            break
+        if len(bad) - len(log['bad']) >= max_help or not pool:
+            log['fail'] = 'no re-tiling'
+            return None
+        pool.sort(key=lambda k: (-surplus(k), rng.random()))
+        bad.append(pool.pop(0))
+    log['helpers'] = [k for k in bad if k not in log['bad']]
+    log['cells_retiled'] = len(elems)
+    log['twin_part'] = fixedD
+    log['region_D'] = r[1]
+    log['D_after'] = fixedD + r[1]
+    log.update(r[2])
+    for k in bad:
+        fixed[k] = r[0][k]
+    tot = fixedD + r[1]
+    if tot != 0:
+        # coins: intact one-parity quad pairs change 2*delta by a multiple of 4 (<= 8 each)
+        pairs = [(k, h, t, dl) for (k, h, t, dl) in pairinfo
+                 if 2 * k - 1 not in bad and 2 * k + 1 not in bad]
+        used = 0
+        for k, h, t, dl in pairs:
+            if tot == 0:
+                break
+            opts = {}
+            for eps in splits_of(t):
+                d2 = delta_of(t, eps)
+                for sg in (1, -1):
+                    opts.setdefault(sg * 2 * d2 - 2 * dl, (eps, sg))
+            v = min(opts, key=lambda v: abs(tot + v))
+            if abs(tot + v) >= abs(tot):
+                continue
+            eps, sg = opts[v]
+            hp = [(2 * x + e * dval(x), s) for (x, s), e in zip(t, eps)]
+            hm = [(2 * x - e * dval(x), s) for (x, s), e in zip(t, eps)]
+            pc, mc = (hp, hm[::-1]) if sg == 1 else (hp[::-1], hm)
+            fixed[2 * k + 1] = [(hh, pc if hh == h else tt) for hh, tt in fixed[2 * k + 1]]
+            fixed[2 * k - 1] = [(hh, mc if hh == h else tt) for hh, tt in fixed[2 * k - 1]]
+            tot += v
+            used += 1
+        log['coin_pairs_used'] = used
+    return fixed
+
+
+def main2():
+    N0 = int(sys.argv[2])
+    steps = int(sys.argv[3])
+    hered = 'even' if '--even' in sys.argv else ('sc' if '--hered' in sys.argv else None)
+    seed = int(sys.argv[sys.argv.index('--seed') + 1]) if '--seed' in sys.argv else 0
+    d = initial(N0, 'sc' if hered else None, seed=seed)
+    N = N0
+    print(N, bin(N), 'D =', check(N, d), flush=True)
+    for _ in range(steps):
+        log = {}
+        d2 = double2(N, d, hered, log, seed=seed)
+        print('  ', log, flush=True)
+        if d2 is None:
+            print(2 * N, 'FAIL')
+            return
+        N *= 2
+        d = d2
+        print(N, bin(N), 'D =', check(N, d), flush=True)
+
+
 if __name__ == '__main__':
-    main()
+    main2() if sys.argv[1] == 'v2' else main()
