@@ -29,3 +29,16 @@ column (8: {3,5}↔{4,4}; 9: {4,5}↔{3,3,3}; 10: {3,3,4}↔{5,5}).
   ad-hoc greedy were bookkeeping artifacts (10-switch exhausted; pure-4 fresh columns).
 Sweep N0 ∈ [2048, 6144] step 8, 2 seeds, 40 generations: 1010/1026 OK, 16 artifacts at height 10.
 These motivated the clean scheme (`scheme.py`).
+
+## 2026-12-19 — the clean scheme and Theorem A (`scheme.py`, `PROOF.md`)
+
+Rules: rigid table for heights 4–9 with a bank of 8/9-switches; copy swap of a good column for
+10 ≤ h ≤ t−2; at the top the fresh column F (column-1 material: x ≡ −t mod 4 three-atoms + 4-atoms,
+then one 8-flip to install a 5) is fed by the old tallest column (one 3↔4 exchange) and becomes the
+new tallest; the B-swap at height t−1 uses the youngest column, choosing a so that the upgraded copy
+stays good. Bugs on the way: B-swap with a = 4 first made {3^x,4^(y−3),5^2}-type columns lose all
+4s (fixed: choose a keeping Bup good); fresh columns without a 5 and with < 3 threes fail the
+lineage (fixed by the flip).
+TESTED: N0 = m·2^(k−2), m ∈ {4,5,6,7}, k = 15..23, 3 seeds, 50 generations, random 2N / 2N+2: all
+OK (k ≤ 14 fails only because the fresh column is too short to be rainbow). N0 ∈ [16384, 17384]
+step 8, 40 generations: 126/126 OK. Theorem A written with full proof in PROOF.md.
