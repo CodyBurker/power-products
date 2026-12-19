@@ -180,3 +180,18 @@ lake env lean <ABS>/research/binary_final/DesignLCheck.lean
 2. The remaining `PartitionOK` fields for `designL`, in the table above. In order: ghost, bank*, lvDistinct,
    parity (easy); sizesMatch, maxBound; then cover (bulk) and chain (K′).
 3. Bridge `DPartition` to `Partition` (one-liner) once DesignL is appended to Compose.lean.
+
+## Sprint 2 (2026-12-19/20, main session = coordinator)
+- The binary design is now a Lake library: `BinaryDesign/` (Compose, DesignL, Cover, Demand, Final,
+  Spec), `lake build BinaryDesign`. The `research/binary_final/*.lean` parts and `assemble.sh` are
+  the old single-file form (kept, no longer the source of truth).
+- `BinaryDesign/Spec.lean` splits the open obligations into three statements, TESTED at 8 values of
+  n (`tests/SpecTest.lean`): `CountSpec` (exact count: gives quadSupply, slack AND column-1 length;
+  note `designL_len1` assumes cover, so it cannot be used on the way to cover), `IntervalsSpec`,
+  `RunCutSpec`.
+- Agents (rules: `AGENT_RULES.md`): COUNT → `BinaryDesign/Count.lean`; INTERVALS →
+  `BinaryDesign/Intervals*.lean`; RUNCUT → `BinaryDesign/RunCut.lean`, `Glue.lean`
+  (`designL_open_of_specs`, `binary_of_specs`); FINAL → `PowerProductsBinary.lean`,
+  `scripts/check_binary.sh`, `LEAN_MAP.md`, `BinaryDesign/Main.lean`; PAPER → `paper/`.
+- Certificates: `lake build PowerProductsFinal` runs in the main checkout (master content); copy
+  `.lake/build` products into this worktree afterwards (`cp -rn`).
