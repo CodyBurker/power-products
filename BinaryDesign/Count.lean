@@ -138,6 +138,68 @@ theorem runs_sum {n : ℕ} (hn : 4096 ≤ n) :
     clear * - hc
     omega
 
+/-- L2's copy of `pairUp` agrees with ours (structural recursion: not by `rfl`) -/
+theorem pairUp_eq (d : ℕ) : ∀ l : List ℕ, BinaryDemand.pairUp d l = pairUp d l
+  | [] => by rw [BinaryDemand.pairUp, pairUp]
+  | [_] => by rw [BinaryDemand.pairUp, pairUp]
+  | _ :: _ :: l => by rw [BinaryDemand.pairUp, pairUp, pairUp_eq d l]; rfl
+
+theorem junkRaw_eq (n : ℕ) : BinaryDemand.junkRaw n = junkRaw n := by
+  unfold BinaryDemand.junkRaw junkRaw
+  rw [pairUp_eq, pairUp_eq]
+  rfl
+
+/-- run cutting conserves elements (`BinaryDemand.designL_cut_junk`) in `DesignL`'s vocabulary -/
+theorem count_cut (n : ℕ) :
+    4 * ((runs n).map (fun r => runCount r / 4)).sum
+      + 4 * ((pairUp 2 (spares n 2)).1.length + (pairUp 4 (spares n 4)).1.length)
+      + (junkRaw n).length
+      = ((runs n).map runCount).sum + 1 + start1 n := by
+  have h := BinaryDemand.designL_cut_junk n
+  rw [pairUp_eq, pairUp_eq, junkRaw_eq] at h
+  exact h
+
+/-- `|allq| = 3 + |looses| + Σ ⌊runCount/4⌋` -/
+theorem allq_length (n : ℕ) :
+    (allq n).length = 3 + ((pairUp 2 (spares n 2)).1.length + (pairUp 4 (spares n 4)).1.length)
+      + ((runs n).map (fun r => runCount r / 4)).sum := by
+  simp [allq, coins, looses, quads, runQuads, List.length_flatMap]
+  omega
+
+/-- the cell count of Design L (`BinaryDemand.designL_cell_count_D` with O1's total) -/
+theorem count_cells {n : ℕ} (hn : 4096 ≤ n) :
+    3 * (mD n - FD n) + 5 * FD n + 6 * HD n + 4 * qNeed n + colLen n 1 + gad n + (n + 1) / 2 =
+      n + 2 * ((n + 2) / 4) := by
+  have htot : ((BinaryDemand.colKeys n).map (BinaryDemand.colLen n)).sum +
+      BinaryDemand.colLen n 1 = (n / 2 + 1) / 2 + (n + 2) / 4 + n / 2 :=
+    Cover.sum_colLen (n := n) (by omega)
+  exact BinaryDemand.designL_cell_count_D hn (by omega)
+
+/-- the junk fits in column 1 with two cells to spare (`BinaryDemand.designL_J`) -/
+theorem count_J {n : ℕ} (hn : 4096 ≤ n) : (junkRaw n).length + 2 ≤ colLen n 1 := by
+  have h := BinaryDemand.designL_J hn
+  rw [junkRaw_eq] at h
+  exact h
+
+/-- **The cell count identity** `4·|allq| + |junkRaw| + ζ = 4·qNeed + L₁`. -/
+theorem count_identity {n : ℕ} (hn : 4096 ≤ n) :
+    4 * (allq n).length + (junkRaw n).length + start1 n = 4 * qNeed n + colLen n 1 := by
+  have h1 := runs_sum hn
+  have h2 := count_cut n
+  have h3 := allq_length n
+  have h4 := count_cells hn
+  omega
+
+/-- **Count** (`PROOF.md` Lemma 3): for `n ≥ 4096` the columns `k ≥ 3` find all their 4-groups
+in `allq n`, and the raw junk with the leftover 4-groups fills column 1 exactly. -/
+theorem designL_count (n : ℕ) (hn : 4096 ≤ n) : CountSpec n := by
+  have h := count_identity hn
+  have hJ := count_J hn
+  have hz : start1 n ≤ 1 := by unfold start1; split_ifs <;> omega
+  refine ⟨by omega, by omega⟩
+
 end PowerProducts.DesignL
 
 #print axioms PowerProducts.DesignL.runs_sum
+#print axioms PowerProducts.DesignL.designL_count
+#print axioms PowerProducts.DesignL.count_identity
