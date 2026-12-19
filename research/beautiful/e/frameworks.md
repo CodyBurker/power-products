@@ -180,3 +180,43 @@ Searched (web, 2026-12-19): zero-sum partitions; prescribed-sum partitions.
 Conclusion: I found no published theorem from which (Z) — signed zero-sum partition of E(N) into
 groups of prescribed sizes ≥ 3 — follows. The closest structural fact is classical (Schur triples
 ↔ Skolem), and it covers only the size-3 groups.
+
+---------------------------------------------------------------------------------------------
+
+## Framework M — the design-space map (capacities of the truncations of the tower)
+
+"Capacity" = asymptotic density of the numbers that can be bases under the stated rule; a
+scheme needs capacity ≥ 1/2. Level 1 = columns by odd part (one global moment, prime 2);
+level 2 = classes coprime to 6, rows 3-smooth (two global moments). s_j = j-th 3-smooth number.
+
+| scheme | rule per column/class | capacity | source |
+|---|---|---|---|
+| level 1, zero-sum groups | column usable iff ≥ 3 cells | **1/2 exactly** (critical) | R-density, PAPER |
+| level 1, quads only | 4⌊L/4⌋ cells per column | 4/15 ≈ 0.267 | PAPER: ½·4·Σ_i 2^{−(4i−1)} |
+| level 2, zero-sum groups | class usable iff ≥ 3 cells | 13/18 ≈ 0.722 | PAPER: ⅓(1 + Σ_{j≥4} 1/s_j) |
+| level 2, quads only | 4⌊C/4⌋ cells per class | (4/3)Σ_i 1/s_{4i} ≈ 0.5556 | PAPER + `level2_capacity.py` (N ≤ 10⁶) |
+| level 2, self-balanced parallelograms | multiplicative squares | ≤ 0.384 (N = 3000) | earlier work, RESEARCH_LOG 2026-12-05 |
+| 7-smooth rows, parallelograms | | 0.537 (N = 12000) | earlier work |
+
+Derivation (PAPER): class m (density 1/3 among m) has C(m) = j cells iff N/m ∈ [s_j, s_{j+1});
+with f(j) cells used, capacity = ⅓ Σ_j f(j)(1/s_j − 1/s_{j+1}) = ⅓ Σ_j (f(j) − f(j−1))/s_j.
+
+**Reading.** (1) *Quads only* — every exponent group a pair of chords with a common midpoint
+(Framework G: reflections only, no N1 problem, no odd columns, no tile zoo) — is impossible at
+level 1 (0.267) and possible at level 2 with slack ≈ 0.056. (2) Making the tiles also
+*self-balanced* (no global moment at all) costs too much capacity at level 2 (≤ 0.384).
+(3) The binary design sits at the unique point with **one** global moment and enough capacity,
+which is why it is critical. **Trade-off (NEG-shaped, assumptions as in the table):** among
+these truncations, "one global moment" forces the critical capacity 1/2 and odd groups (size 3
+in half of the columns); "only reflection tiles" forces ≥ 2 global moments.
+
+**Candidate (CONJ, untested): level-2 quads design.** Bases: the 4⌊C(m)/4⌋ smallest members of
+each class m ≤ N/T (T ≈ 4.8 so that the count is n; the class of 3-smooth numbers fills the
+count exactly), exponents: the rest, cut into quads {x, y+d | x+d, y} from equal-difference
+pairs of the sorted list (above N/4 the gaps are ≤ 4, so ≤ 4 difference values and ≤ 4 parity
+bits), two global moments balanced by flips + the 3-smooth class as absorber. This is the
+square architecture of 2026-12-05 with 3-smooth instead of 7-smooth rows and with arbitrary
+(not multiplicative-square) base quadruples. It removes every odd tile and every mod-4 case,
+but replaces the 1-D absorber by a 2-D one whose contributions per quad are of size ~N unless
+the four cells form a lattice parallelogram (which is the capacity-0.384 restriction).
+Judgement: not more elegant than Design L; recorded so nobody re-derives it.

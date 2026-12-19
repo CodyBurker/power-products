@@ -43,3 +43,12 @@ Structure (TESTED, n = 6, 7):
   Literature: Kaplan–Lev–Roditty/Zeng zero-sum partitions (groups, no signs) and Chen–Fu–Wang–Zhou
   (prescribed sums) do not match our hypotheses; Skolem ↔ Schur-triple partitions of [1, 3m]
   (from memory) covers only size-3 groups of an interval.
+
+## 2026-12-20 ~00:05 — design-space map (Framework M)
+
+`level2_capacity.py`: level-2 quads-only capacity 0.5556 (N = 10³..10⁶), groups ≥ 3: 13/18.
+Level-1 quads-only 4/15. So "reflection tiles only" needs two global moments; "one moment"
+forces criticality and odd tiles. Checked that H1 (class model) was the repo's first idea and the
+square architecture its quads version with 7-smooth rows: the level-2 quads design is a variant,
+judged not more elegant. Reflection involution x ↦ N+1−x: no symmetric solution for n = 6, 7
+(and none among the 713 found for n = 8) — expected (it swaps smooth and rough numbers).
