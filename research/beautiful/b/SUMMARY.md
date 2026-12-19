@@ -51,7 +51,9 @@ Conceptual simplicity high (clock mod 4 + staircase); motivation natural; unifor
 independent of computation (pure paper) except the threshold where reserve ≥ need (≈ N₀ ~ 10³).
 
 ## Open / next
-* Can the arithmetic CREATE odd tiles (e.g. children of 4+4 regrouped as 3+5)? If yes, the
+* Can the arithmetic CREATE odd tiles? Children of ONE quad: never as 3+5 in 3000 random tests
+  (a zero-sum triple of children needs an almost-zero-sum parent triple, |±x±y±z| ≤ 3). Untested:
+  children of several tiles jointly, or boundary elements. If some mechanism exists, the
   reserve requirement disappears. Otherwise: which base designs carry the reserve (CP-SAT with
   objective "max 3+5 in tall columns")?
 * Generalize to alphabets with 6-, 7-tiles (charges mod 4 still work; more options per column).

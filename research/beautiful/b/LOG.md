@@ -32,3 +32,12 @@ Labels: LEAN / PAPER / TESTED (range, script) / CONJ / NEG. Dated entries, newes
 * `reserve.py`, `chains.py`: maximal reserve cap(N) = 2, 7, 15, 31, 63 at N = 2^10..2^14 (≈ N/260).
   From the max-reserve inventory, all 2^9 digit sequences keep every reserve ≥ 0 for every even
   N0 ∈ [988, 2048] (K = 0); failures only for N0 ≤ 986. (A run with K = 1 was stopped: CPU rule.)
+* `sweep_frontier.py`: frontier theorem AND polygon (Minkowski lattice) theorem hold for EVERY
+  even N in [8, 8000] (exact DP).
+* `create_odd.py` (NEG-type, TESTED): can the arithmetic create odd tiles from 4-tiles? For 3000
+  random zero-sum quads in E(1024) (types (2,2), (4,0), (0,4)), the 8 children NEVER split into a
+  zero-sum 3-set + zero-sum 5-set (0/3000). Reason (PAPER): a zero-sum signed triple of children
+  Σ s_i(2x_i + e_i d_i) = 0 forces |Σ s_i x_i| ≤ 3, i.e. an almost-zero-sum triple among the
+  parents; for a quad x + y = z + w the triple sums are ±w, ±(2x − w), … which are small only in
+  degenerate cases. So within the split framework odd tiles are conserved (doubled), not created:
+  the reserve must come from the base design.
