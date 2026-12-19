@@ -15,3 +15,19 @@ doubled inventory (p,q): (4, 2) z = 22
 R <= 0 {'N': 32, 'M': 64, 'status': 'INFEASIBLE'}
 R <= 1 {'N': 32, 'M': 64, 'status': 'OPTIMAL', 'dissolved': 1, 'forced': 0, 'kids': 8, 'pq': (3, 2), 'packed': False, 'z': 22, 'zprime': 46, 'new': [[-21, 29, 42, -50]], 'balance': 'OPTIMAL'}
 == N=32 -> M=64 
+doubled inventory (p,q): (4, 2) z = 22
+R <= 0 {'N': 32, 'M': 64, 'status': 'INFEASIBLE'}
+R <= 1 {'N': 32, 'M': 64, 'status': 'INFEASIBLE'}
+R <= 2 {'N': 32, 'M': 64, 'status': 'INFEASIBLE'}
+R <= 3 {'N': 32, 'M': 64, 'status': 'UNKNOWN'}
+R <= 4 {'N': 32, 'M': 64, 'status': 'UNKNOWN'}
+R <= 5 {'N': 32, 'M': 64, 'status': 'UNKNOWN'}
+R <= 6 {'N': 32, 'M': 64, 'status': 'UNKNOWN'}
+R <= 7 {'N': 32, 'M': 64, 'status': 'UNKNOWN'}
+R <= 8 {'N': 32, 'M': 64, 'status': 'UNKNOWN'}
+== N=40 -> M=80 --nopack
+doubled inventory (p,q): (4, 2) z = 25
+R <= 0 {'N': 40, 'M': 80, 'status': 'INFEASIBLE'}
+R <= 1 {'N': 40, 'M': 80, 'status': 'INFEASIBLE'}
+R <= 2 {'N': 40, 'M': 80, 'status': 'OPTIMAL', 'dissolved': 2, 'forced': 0, 'kids': 10, 'pq': (3, 2), 'packed': False, 'z': 25, 'zprime': 50, 'new': [[-23, -29, 42, -51, 61], [-37, 49, 65, -77]], 'balance': 'OPTIMAL'}
+== N=40 -> M=80 

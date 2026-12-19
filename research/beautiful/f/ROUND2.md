@@ -90,3 +90,43 @@ Each step states what ANY solution / any tiled design must contain, with its ass
    of column 1) is used.
 Not forced (honest list): the ladder itself (T10: balanced designs exist without it at small N),
 R4 (only minimal), the exact inventory (only B's polytope), the particular families of triples.
+11. **Triples need both orientations** (checks G's §8 claim; PAPER). A triple in E has exactly one
+   element of V = 2S and at least one of S; its types are s + v = b, s + b = v, s + s′ = v (b + b′ and
+   v + v′ are impossible). s + v = b forces v < 3N/4, s + b = v forces v > 3N/4, so each of the first
+   two types holds ≤ #V ∩ (half) ≈ N/16 triples, while the odd-height columns not served by fives
+   need ≥ m − F ≈ N/12 − N/60 = N/15 > N/16 triples (margin only N/240). So one orientation is
+   never enough, and the third type costs two small exponents.
+
+## D. Compatibility across generations (the hybrid), adversarial
+
+**D1 (PAPER) The free exponent z and parity.** In classes n ≡ 0, 3 the frame forces z odd iff
+n ≡ 4, 7 (mod 8). Per transition (cells to fill at M minus cells covered by the children):
+* n ≡ 0 (8) → 2n: z even, z' even; children of z = an even domino {2z−2, 2z+2}; +1 cell: one child
+  can be z', the other must enter a tile (possible by re-signing one tile only if it contains a
+  signed subset of sum ±(z ± 1), since adding one element u to a union of zero-sum tiles needs
+  u = 2·|signed subset sum|).
+* n ≡ 4 (8) → 2n: z odd, z' even: the two odd children MUST both enter tiles and an even z' must
+  leave one: "two odd in, one even out" (forced by T5).
+* n ≡ 3 (8) → 2n+1 (≡ 7): z even, z' odd, new 2N+1 odd: +2 cells; z' = 2N+1 forced unless the
+  even domino is split differently.
+* n ≡ 7 (8) → 2n+1: z odd, z' odd, new 2N+1: three odd free elements, two of them must be tiled.
+So EVERY transition re-tiles at least one child tile; no transition is "pure doubling + bookkeeping".
+**D2 (TESTED, `gen.py`, exact CP-SAT; one frame solution at N, fixed split signing per tile).**
+Minimal number R of child tiles dissolved so that M has a frame solution keeping all other child
+tiles intact (layers T + C; layer L checked afterwards by CP-SAT with free mirroring: always OK):
+
+| N → M | z | R arithmetic only (no packing) | R with exact packing at M |
+|---|---|---|---|
+| 24 → 48 | 15 (odd) | 2 | 4 (of 6) |
+| 32 → 64 | 22 (even) | 1 | ≥ 3 (R ≤ 2 infeasible) |
+| 40 → 80 | 25 (odd) | 2 | (see data/gen.txt) |
+
+Reading: the ARITHMETIC interface costs 1–2 tiles (z even / z odd, as D1 predicts); at small N the
+GEOMETRIC interface is the expensive one — the doubled inventory is not packable at M and most
+tiles must change size. This is Agent B's rigidity (|F| = 1 for N ≤ 256; reserve needed), seen in
+the frame. **Collision found:** at N ≤ 64 the three mechanisms are not compatible without
+re-tiling ≥ half of the tiles; the hybrid can only start above B's reserve threshold
+(N₀ ≈ 1000). Layer L never caused a failure (mirroring alone balanced every case).
+**D3 (adversarial check of G, TESTED).** `lite.build` (G's tiling, `tiling.py` options) re-checked by
+an independent script (sympy factorisation of every base, prime-by-prime balance, permutation
+check) for 34 random n in [3175, 20000]: 0 failures.
