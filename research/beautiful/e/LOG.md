@@ -52,3 +52,12 @@ forces criticality and odd tiles. Checked that H1 (class model) was the repo's f
 square architecture its quads version with 7-smooth rows: the level-2 quads design is a variant,
 judged not more elegant. Reflection involution x ↦ N+1−x: no symmetric solution for n = 6, 7
 (and none among the 713 found for n = 8) — expected (it swaps smooth and rough numbers).
+
+## 2026-12-20 ~00:30 — exact counts by meet-in-the-middle
+
+`count_mitm.py` (bases restricted to {P(x) ≤ N/3}, proven necessary; MITM over signed
+bijections): n = 5, 6, 7 → 4, 154, 428 = Hoffman. **n = 8 → 6818, not Hoffman's 11938.**
+Cross-check: for 6 base sets the per-set counts agree with CP-SAT enumeration with B fixed
+(`crosscheck8.py`). An independent total over all 8-subsets by CP-SAT is running
+(`total8_cpsat.py`). Never-bases for n = 8 = {7, 11, 13, 14} = {P(x) > N/3} (F2 holds at n = 8).
+SUMMARY.md written (first round).
