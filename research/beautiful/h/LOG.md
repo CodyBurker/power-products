@@ -44,3 +44,15 @@ EXPLAINABILITY_AUDIT.md, REVIEW_PROTOCOL.md, REVIEW_FINDINGS.md.
   same sign, the torque is exactly 4·D(N) — no translation invariance needed, column-1 singles
   included. The cell-wise doubled design fails only at (a) the run-of-ones boundary cells and
   (b) column 3 = child of column 1, which falls under the zero-sum rule.
+
+## 2026-12-20 ~00:30 UTC — round-1 deliverables complete
+
+- U1 proof written (`U1_GRID_DOUBLING.md`, PAPER) and the exact per-level boundary formula
+  TESTED for every N in [1, 2^13) (odd N included).
+- `checks/plus_two.py`: for N ≡ 0 (mod 8), E(2N+2) = split(E(N)) ⊔ {2N+1, 2N+2} (TESTED N ≤ 6000);
+  patterns for N ≡ 2, 4, 6 recorded.
+- PAPER (two cases): at N = 32, if every column incl. column 1 is tiled by zero-sum tiles, the
+  doubled inventory ({3⁸,4²} or {6²,4²,3⁴}) cannot fill heights {7,5,4,4,3,3,3,3}: pure re-packing
+  needs flexible columns.
+- EXPLAINER_BASELINE.md, EXPLAINABILITY_AUDIT.md (with WISH 1–6), REVIEW_PROTOCOL.md,
+  REVIEW_FINDINGS.md (F1–F7), SUMMARY.md.
