@@ -27,7 +27,7 @@ Round 2 starting with the owner's adjusted allocation.
 |---|---|---|
 | G | O1 explicit tiling: L-lite in the frame, fewer pieces, one counting argument | exp/beauty-g |
 | F | O1 forcedness (why each piece is unavoidable) + adversarial attack on the frame | exp/beauty-f |
-| D | O2 recursive tiling: Q(n) ⇒ Q(2n) ∧ Q(2n+1), eight transitions | exp/beauty-d |
+| D → D2 | O2: transition table complete in tests (d/RULES_T.md); D2 (new) compresses it into an End Lemma with a hand proof, terminal lemma for n ≡ 1, precise Q(n) | exp/beauty-d |
 | X (new) | O4 end-to-end hybrid engine, exact checks, long random chains | exp/beauty-x |
 | C | O3 balance layer: DONE on paper (c/BALANCE.md, 8835d80); idle | exp/beauty-c |
 | E | O6: round 2 reported (V is the currency; no better representation found); idle | exp/beauty-e |

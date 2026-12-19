@@ -146,3 +146,17 @@ All PAPER (proofs in that file) and TESTED (ranges there); independent scripts.
   Correction to SYNTHESIS_1 §2: one quad per scale suffices without the parity switch; two per
   scale make the lemma unconditional. Also: the + − − + pattern cancels any four consecutive
   tiles of a family whose D is affine in the index.
+- D-recursion (Agent D, round 2; TESTED, not yet PAPER; `exp/beauty-d`, d/RULES_T.md, cac68d5).
+  Layer (T) is recursive for all eight class transitions: tiling(N') = split of the bulk tiles
+  ∪ run quads re-cut from the children of the reserves ∪ a fixed gadget on the extreme ≤ 7
+  elements of the four chain ends (after n ≡ 1: plus 4 elements near 5N'/8 or 7N'/8). The step
+  never reads the old gadget and needs no search at run time; (p, q) changes by ≤ K = 12 against
+  (2p, 2q). Verified: 256/256 cases (transition × residue vector × parent class mod 128), each
+  tiling checked exactly at 21 sizes up to 2^30; direct solves for every even N' in [344, 8200).
+  Caveats: the gadgets were found by search case by case (a 256-case table, 16 representative
+  rows); the class n ≡ 1 is carried as a pre-gadget object with two free exponents, and the
+  terminal lemma (square p²) for a target n ≡ 1 is OPEN; a base window [n₀, 2n₀+1], n₀ ≥ 172,
+  with reserves and inventory margin is needed and not built.
+  NEG (PAPER): a repair located at quarter sites (ends, N/2, 3N/4) cannot perform 1 → 2 or
+  1 → 3 (parity of elements at α ≡ ¼ mod ½); a site at an odd eighth removes it, key tile
+  shaped {N/4, 5N/8, 5N/8 | N/2, N}.
