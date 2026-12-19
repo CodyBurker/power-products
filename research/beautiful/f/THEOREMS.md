@@ -130,3 +130,24 @@ chain" phenomena).
 surplus class n ≡ 2 (N ≡ 4 mod 8) it fails unless N ≡ 28 (mod 32).
 (iii) Where it works, the slack is 0 for half the residues: the R4 rule is a perfect matching of a
 path — rigid, with no spare small odd exponents.
+
+## T9. The small-exponent budget: why 6- and 7-groups appear (two scales, exactly exhausted). PAPER, TESTED (identity (d), even N in [16, 4000])
+
+Let S = E(N) ∩ [1, N/2] (the "small" exponents).
+(a) Every exponent ≡ 2 (mod 4) exceeds N/2 (its odd part exceeds N/4), so S = odd ∩ (N/4, N/2].
+(b) A zero-sum group inside (N/2, N] (one dyadic scale) has p positives and m negatives with
+p < 2m and m < 2p; so it has size ≥ 4 and its sign pattern is 2:2 (size 4), 3:2 (size 5), 3:3
+(size 6), 4:3 (size 7), …: **no triples within one scale**.
+(c) Every triple a + b = c in E(N) has min(a, b) < N/2, i.e. uses ≥ 1 element of S.
+(d) |S| − 2c₃ ∈ {0, 1, −2, −1, 1, 2, −1, 0} for N ≡ 0, 2, …, 14 (mod 16): the small exponents are
+**exactly twice** the length-3 columns, up to ±2.
+(e) Hence: if all length-3 columns have minimal defect (R4 shape, T4; both summands ≤ N/2 + 2), they
+use all of S up to ≤ 3 elements, so at most 3 triples exist elsewhere: **all but ≤ 3 columns of
+length 6 must be a single 6-group and all but ≤ 3 of length 7 a single 7-group** (6 = 3+3 and
+7 = 3+4 need triples). Conversely, every triple placed outside the length-3 columns forces a
+length-3 column with one summand b > N/2 (a + b = c ≤ N, a ∈ S), and t such columns have pairwise
+distinct b > N/2 and a < N/2, so their total defect Σ|b − a| grows at least quadratically in t
+(≥ t² roughly). **Trade-off:** 6/7-groups (Design L's 6-groups, R7's double 7-gadgets) are the
+price of minimal-defect length-3 columns; removing them requires a larger 2-adic correction.
+This is the precise sense in which "more than one multiplicative scale is unavoidable": triples
+need two dyadic scales, and the small scale is exactly saturated by the length-3 columns.
