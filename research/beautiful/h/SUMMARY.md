@@ -1,4 +1,21 @@
-# Agent H: summary (exposition and independent review), round 1, 2026-12-19
+# Agent H: summary (exposition and independent review), rounds 1–2, 2026-12-20
+
+## Round 2 (2026-12-20): see REVIEW_ROUND2.md and STORYBOARD.md
+- B's packing theorem (with discard): PAPER-correct, self-contained, uses only heights ≥ 3 and the
+  congruence; re-TESTED on 725 non-binary height families. GAP for its use: discarded odd tiles
+  are not re-cuttable in general (666/1398 counterexamples at N = 32); fix: exact packing with
+  surplus (neutral packs {3,5}, {3⁴}, {5⁴} replace fours), or keep surpluses in sibling families.
+- A's Theorem A: complementary to B, not implied; for the audience use B's clock + staircase and
+  A's copy swap.
+- SYNTHESIS_1: frame lemma correct; ladder correct; parity remark to be replaced by C's version;
+  n ≡ 1 ghost tile not translation-invariant (state its fixed position).
+- Worked example in the frame (mission §17.4): N = 64, every tile, column, D, greedy, ladder
+  (−12, +8), exact product check; N = 32 smallest found.
+- Scores: Design L 45 (C); explicit tiling ≈ 61 (B); recursive tiling ≈ 66 as a target (B);
+  Tier A needs: one domino identity for the chain ends, forced one-move classes, clock + exact
+  surplus lemma, a small base, ladder from the quad identity.
+
+## Round 1
 
 Branch `exp/beauty-h`, directory `research/beautiful/h/`. Statuses: LEAN, PAPER, TESTED,
 CONJECTURE, OPEN, REFUTED.

@@ -56,3 +56,19 @@ EXPLAINABILITY_AUDIT.md, REVIEW_PROTOCOL.md, REVIEW_FINDINGS.md.
   needs flexible columns.
 - EXPLAINER_BASELINE.md, EXPLAINABILITY_AUDIT.md (with WISH 1–6), REVIEW_PROTOCOL.md,
   REVIEW_FINDINGS.md (F1–F7), SUMMARY.md.
+
+## 2026-12-20 — round 2 (orchestrator's tasks: review B, A, SYNTHESIS_1; worked example; storyboard; scores)
+
+- B's Theorem 2 (with discard): staircase proof re-derived, complete and self-contained (uses only
+  heights ≥ 3 and the congruence); re-tested on 725 non-binary height multisets, 0 mismatches
+  (`checks/r2/packing_review.py`). GAP: "discard"/"4-tiles are free" is not arithmetic: 666 of
+  1398 (3-tile, 5-tile) pairs at N = 32 cannot be re-cut into two quads (`dissolve.py`); legit
+  only for complete sibling families (H2) or via an exact-packing-with-surplus lemma (proposed).
+- A's Theorem A: complementary to B (exact + constructive vs characterization + reserve); show B's
+  clock/staircase and A's copy swap, not Theorem A's invariant.
+- SYNTHESIS_1: frame lemma correct; ladder values/reach/replication correct; §2's parity remark
+  understated (use C's version); §4 n ≡ 1 ghost tile is not translation-invariant (fix statement).
+  At N = 64 only 4 disjoint s+v=b triples exist (need 6).
+- Worked examples in the frame, exact: N = 32 (smallest found) and N = 64 (ladder does −12, +8).
+- STORYBOARD.md v1 (10 scenes, obstacle → invention, honest OPEN table). Scores in REVIEW_ROUND2 §4:
+  Design L 45 (C), explicit tiling ≈ 61 (B), recursive tiling ≈ 66 target (B), Tier A conditions.
