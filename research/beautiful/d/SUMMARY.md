@@ -8,7 +8,7 @@ Branch `exp/beauty-d`, directory `research/beautiful/d/`. Main deliverable: `RUL
    frontier path, one cell climbing per run of 1-bits of M. (Columns are now handled by B.)
 2. **End table** (TESTED, = F's S1): every transition moves each of the four chain ends by ≤ 1.
 3. **Recursive tiling, layer (T)** (TESTED 256/256 cases over all residue classes, sizes 2^12..2^30
-   and directly for N' ∈ [344, 1200); PAPER modulo writing the affine-in-class argument):
+   and directly for every N' ∈ [344, 8200); PAPER modulo writing the affine-in-class argument):
    Q(N) = tiling + a gadget of ≤ 7 extreme elements per chain end + run-quad reserves at the ends
    and at 5N/8, 7N/8. The step: split the bulk, re-cut reserves, and tile the new gadget by a FIXED
    table (≤ 4 tiles) that depends only on N' mod 256 and on r' = 2c_prev + c (mod 4).

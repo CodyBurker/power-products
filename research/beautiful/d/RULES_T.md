@@ -114,12 +114,21 @@ needed inside the recursion.
 **Terminal lemma (OPEN).** If the target n itself is ≡ 1 (mod 4), the pre-gadget object must be
 turned into a genuine solution: one free exponent e on a square p² (p² removed from its tile) and a
 column-p tile a + 2e = b + c. A square p² (p odd, √N/2 < p ≤ √N) does not sit at a fixed α, so this
-is a one-off local re-tiling near p², not a recursion step. Not done yet.
+is a one-off local re-tiling near p², not a recursion step. Not done yet. Two observations:
+(a) NEG for the naive route: if p² sits inside a run-quad reserve (a cluster at a generic α), the
+cluster must lose an odd number of elements (p²) but every tile meets a generic cluster in a
+signed-count-0, hence even, set: a repair confined to reserves cannot work; the bulk tile
+T_p ∋ p² must be used. (b) Twin trick: dissolve T_p and its twin T_p' (the two children of one
+parent tile = a union of twin dominoes); the twin w = p² ± 2 of p² can be the exponent z on the
+cell 1, the other dominoes pair into quads by equal difference; what remains is to make the weighted
+tile a + 2e = b + c from the leftover domino(s) and the two pre-gadget free exponents: the free pair
+of the class-1 gadget should be chosen for this (not done).
 
 ## 5. Range
 
 Direct solves (gadget sizes of §3, plus room for one reserve quad per end and two per block side,
-all disjoint): every N' ∈ [344, 1200) passes (`small_lo.txt`: the 108 failures below 344 are all
-window overlaps); [344, 8200) running (`small_out.txt`); 2^12..2^30 by classes (§3).
+all disjoint): every even N' ∈ [344, 8200) passes, every transition and residue vector
+(`small_out.txt`, 0 failures; `small_lo.txt`: the 108 failures below 344 are all window overlaps);
+2^12..2^30 by classes (§3).
 Base cases needed: Q(n) for n in one window [n₀, 2n₀+1] with n₀ ≥ 172, with inventory inside B's
 polytope (to be built, e.g. by Agent G's explicit tiling with the reserves imposed).
