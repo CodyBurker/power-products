@@ -1,0 +1,762 @@
+100 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+101 1 FAIL element 121 not free
+102 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+103 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+104 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+105 1 FAIL element 121 not free
+106 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+107 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+108 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+109 1 FAIL element 121 not free
+110 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+111 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+112 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+113 1 FAIL element 121 not free
+114 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+115 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+116 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+117 1 FAIL element 141 not free
+118 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+119 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+120 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+121 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': False, 'O2': True, 'O3': True, 'F': True}
+122 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+123 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+124 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+125 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': False, 'O2': True, 'O3': True, 'F': True}
+126 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+127 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+128 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+129 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': False, 'O2': True, 'O3': True, 'F': True}
+130 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+131 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+132 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+133 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': False, 'O2': True, 'O3': True, 'F': True}
+134 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+135 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+136 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+137 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+138 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+139 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+140 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+141 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+142 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+143 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+144 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+145 1 FAIL element 169 not free
+146 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+147 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+148 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+149 1 FAIL element 169 not free
+150 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+151 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+152 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+153 1 FAIL element 169 not free
+154 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+155 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+156 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+157 1 FAIL element 169 not free
+158 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+159 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+160 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+161 1 FAIL element 169 not free
+162 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+163 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+164 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+165 1 FAIL element 169 not free
+166 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+167 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+168 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+169 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': False, 'O2': True, 'O3': True, 'F': True}
+170 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+171 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+172 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+173 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': False, 'O2': True, 'O3': True, 'F': True}
+174 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+175 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+176 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+177 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': False, 'O2': True, 'O3': True, 'F': True}
+178 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+179 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+180 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+181 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+182 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+183 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+184 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+185 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+186 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+187 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+188 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+189 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+190 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+191 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+192 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+193 1 FAIL element 225 not free
+194 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+195 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+196 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+197 1 FAIL element 225 not free
+198 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+199 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+200 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+201 1 FAIL element 225 not free
+202 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+203 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+204 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+205 1 FAIL element 225 not free
+206 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+207 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+208 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+209 1 FAIL element 225 not free
+210 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+211 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+212 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+213 1 FAIL element 225 not free
+214 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+215 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+216 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+217 1 FAIL element 225 not free
+218 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+219 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+220 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+221 1 FAIL element 225 not free
+222 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+223 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+224 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+225 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': False, 'O2': True, 'O3': True, 'F': True}
+226 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+227 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+228 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+229 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': False, 'O2': True, 'O3': True, 'F': True}
+230 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+231 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+232 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+233 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+234 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+235 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+236 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+237 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+238 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+239 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+240 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+241 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+242 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+243 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+244 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+245 1 FAIL element 289 not free
+246 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+247 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+248 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+249 1 FAIL element 289 not free
+250 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+251 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+252 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+253 1 FAIL element 289 not free
+254 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+255 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+256 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+257 1 FAIL element 289 not free
+258 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+259 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+260 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+261 1 FAIL element 289 not free
+262 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+263 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+264 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+265 1 FAIL element 289 not free
+266 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+267 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+268 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+269 1 FAIL element 289 not free
+270 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+271 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+272 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+273 1 FAIL element 289 not free
+274 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+275 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+276 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+277 1 FAIL element 289 not free
+278 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+279 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+280 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+281 1 FAIL element 289 not free
+282 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+283 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+284 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+285 1 FAIL element 289 not free
+286 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+287 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+288 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+289 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+290 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+291 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+292 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+293 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+294 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+295 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+296 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+297 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+298 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+299 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+300 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+301 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+302 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+303 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+304 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+305 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+306 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+307 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+308 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+309 1 FAIL element 361 not free
+310 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+311 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+312 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+313 1 FAIL element 361 not free
+314 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+315 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+316 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+317 1 FAIL element 361 not free
+318 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+319 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+320 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+321 1 FAIL element 361 not free
+322 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+323 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+324 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+325 1 FAIL element 361 not free
+326 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+327 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+328 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+329 1 FAIL element 361 not free
+330 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+331 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+332 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+333 1 FAIL element 361 not free
+334 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+335 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+336 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+337 1 FAIL element 361 not free
+338 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+339 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+340 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+341 1 FAIL element 361 not free
+342 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+343 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+344 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+345 1 FAIL element 361 not free
+346 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+347 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+348 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+349 1 FAIL element 361 not free
+350 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+351 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+352 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+353 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+354 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+355 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+356 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+357 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+358 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+359 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+360 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+361 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+362 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+363 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+364 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+365 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+366 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+367 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+368 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+369 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+370 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+371 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+372 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+373 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+374 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+375 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+376 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+377 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+378 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+379 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+380 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+381 1 FAIL element 441 not free
+382 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+383 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+384 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+385 1 FAIL element 441 not free
+386 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+387 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+388 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+389 1 FAIL element 441 not free
+390 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+391 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+392 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+393 1 FAIL element 441 not free
+394 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+395 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+396 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+397 1 FAIL element 441 not free
+398 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+399 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+400 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+401 1 FAIL element 441 not free
+402 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+403 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+404 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+405 1 FAIL element 441 not free
+406 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+407 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+408 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+409 1 FAIL element 441 not free
+410 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+411 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+412 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+413 1 FAIL element 441 not free
+414 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+415 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+416 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+417 1 FAIL element 441 not free
+418 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+419 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+420 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+421 1 FAIL element 441 not free
+422 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+423 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+424 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+425 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+426 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+427 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+428 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+429 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+430 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+431 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+432 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+433 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+434 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+435 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+436 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+437 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+438 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+439 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+440 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+441 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+442 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+443 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+444 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+445 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+446 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+447 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+448 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+449 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+450 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+451 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+452 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+453 1 FAIL element 529 not free
+454 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+455 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+456 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+457 1 FAIL element 529 not free
+458 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+459 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+460 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+461 1 FAIL element 529 not free
+462 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+463 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+464 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+465 1 FAIL element 529 not free
+466 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+467 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+468 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+469 1 FAIL element 529 not free
+470 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+471 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+472 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+473 1 FAIL element 529 not free
+474 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+475 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+476 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+477 1 FAIL element 529 not free
+478 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+479 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+480 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+481 1 FAIL element 529 not free
+482 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+483 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+484 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+485 1 FAIL element 529 not free
+486 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+487 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+488 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+489 1 FAIL element 529 not free
+490 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+491 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+492 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+493 1 FAIL element 529 not free
+494 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+495 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+496 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+497 1 FAIL element 529 not free
+498 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+499 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+500 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+501 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+502 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+503 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+504 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+505 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+506 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+507 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+508 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+509 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+510 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+511 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+512 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+513 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+514 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+515 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+516 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+517 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+518 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+519 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+520 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+521 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+522 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+523 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+524 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+525 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+526 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+527 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+528 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+529 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+530 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+531 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+532 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+533 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+534 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+535 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+536 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+537 1 FAIL element 625 not free
+538 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+539 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+540 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+541 1 FAIL element 625 not free
+542 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+543 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+544 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+545 1 FAIL element 625 not free
+546 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+547 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+548 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+549 1 FAIL element 625 not free
+550 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+551 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+552 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+553 1 FAIL element 625 not free
+554 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+555 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+556 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+557 1 FAIL element 625 not free
+558 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+559 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+560 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+561 1 FAIL element 625 not free
+562 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+563 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+564 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+565 1 FAIL element 625 not free
+566 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+567 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+568 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+569 1 FAIL element 625 not free
+570 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+571 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+572 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+573 1 FAIL element 625 not free
+574 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+575 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+576 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+577 1 FAIL element 625 not free
+578 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+579 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+580 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+581 1 FAIL element 625 not free
+582 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+583 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+584 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+585 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+586 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+587 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+588 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+589 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+590 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+591 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+592 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+593 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+594 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+595 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+596 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+597 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+598 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+599 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+600 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+601 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+602 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+603 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+604 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+605 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+606 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+607 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+608 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+609 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+610 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+611 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+612 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+613 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+614 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+615 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+616 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+617 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+618 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+619 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+620 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+621 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+622 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+623 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+624 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+625 1 FAIL element 729 not free
+626 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+627 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+628 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+629 1 FAIL element 729 not free
+630 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+631 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+632 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+633 1 FAIL element 729 not free
+634 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+635 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+636 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+637 1 FAIL element 729 not free
+638 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+639 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+640 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+641 1 FAIL element 729 not free
+642 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+643 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+644 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+645 1 FAIL element 729 not free
+646 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+647 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+648 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+649 1 FAIL element 729 not free
+650 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+651 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+652 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+653 1 FAIL element 729 not free
+654 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+655 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+656 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+657 1 FAIL element 729 not free
+658 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+659 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+660 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+661 1 FAIL element 729 not free
+662 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+663 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+664 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+665 1 FAIL element 729 not free
+666 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+667 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+668 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+669 1 FAIL element 729 not free
+670 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+671 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+672 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+673 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+674 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+675 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+676 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+677 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+678 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+679 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+680 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+681 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+682 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+683 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+684 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+685 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+686 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+687 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+688 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+689 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+690 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+691 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+692 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+693 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+694 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+695 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+696 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+697 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+698 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+699 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+700 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+701 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+702 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+703 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+704 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+705 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+706 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+707 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+708 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+709 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+711 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+712 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+713 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+714 2 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+715 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+716 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+717 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+719 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+720 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+721 1 FAIL element 841 not free
+723 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+724 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+725 1 FAIL element 841 not free
+727 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+728 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+729 1 FAIL element 841 not free
+731 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+732 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+733 1 FAIL element 841 not free
+735 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+736 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+737 1 FAIL element 841 not free
+739 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+740 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+741 1 FAIL element 841 not free
+743 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+744 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+745 1 FAIL element 841 not free
+747 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+748 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+749 1 FAIL element 841 not free
+751 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+752 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+753 1 FAIL element 841 not free
+755 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+757 1 FAIL element 841 not free
+760 0 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+761 1 FAIL element 841 not free
+763 3 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+765 1 FAIL element 841 not free
+769 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+777 1 FAIL paper condition violated {'bank': True, 'top': True, 'level': False, 'junk': True, 'V': True, 'O1': True, 'O2': True, 'O3': True, 'F': True}
+825 1 FAIL element 961 not free
+829 1 FAIL element 961 not free
+833 1 FAIL element 961 not free
+837 1 FAIL element 961 not free
+841 1 FAIL element 961 not free
+845 1 FAIL element 961 not free
+849 1 FAIL element 961 not free
+853 1 FAIL element 961 not free
+857 1 FAIL element 961 not free
+861 1 FAIL element 961 not free
+865 1 FAIL element 961 not free
+869 1 FAIL element 961 not free
+937 1 FAIL element 1089 not free
+941 1 FAIL element 1089 not free
+945 1 FAIL element 1089 not free
+949 1 FAIL element 1089 not free
+953 1 FAIL element 1089 not free
+957 1 FAIL element 1089 not free
+961 1 FAIL element 1089 not free
+965 1 FAIL element 1089 not free
+969 1 FAIL element 1089 not free
+973 1 FAIL element 1089 not free
+977 1 FAIL element 1089 not free
+1053 1 FAIL element 1225 not free
+1057 1 FAIL element 1225 not free
+1061 1 FAIL element 1225 not free
+1065 1 FAIL element 1225 not free
+1069 1 FAIL element 1225 not free
+1073 1 FAIL element 1225 not free
+1077 1 FAIL element 1225 not free
+1081 1 FAIL element 1225 not free
+1085 1 FAIL element 1225 not free
+1089 1 FAIL element 1225 not free
+1093 1 FAIL element 1225 not free
+1173 1 FAIL element 1369 not free
+1177 1 FAIL element 1369 not free
+1181 1 FAIL element 1369 not free
+1185 1 FAIL element 1369 not free
+1189 1 FAIL element 1369 not free
+1193 1 FAIL element 1369 not free
+1197 1 FAIL element 1369 not free
+1201 1 FAIL element 1369 not free
+1205 1 FAIL element 1369 not free
+1209 1 FAIL element 1369 not free
+1213 1 FAIL element 1369 not free
+1301 1 FAIL element 1521 not free
+1305 1 FAIL element 1521 not free
+1309 1 FAIL element 1521 not free
+1313 1 FAIL element 1521 not free
+1317 1 FAIL element 1521 not free
+1321 1 FAIL element 1521 not free
+1325 1 FAIL element 1521 not free
+1329 1 FAIL element 1521 not free
+1333 1 FAIL element 1521 not free
+1337 1 FAIL element 1521 not free
+1341 1 FAIL element 1521 not free
+1437 1 FAIL element 1681 not free
+1441 1 FAIL element 1681 not free
+1445 1 FAIL element 1681 not free
+1449 1 FAIL element 1681 not free
+1453 1 FAIL element 1681 not free
+1457 1 FAIL element 1681 not free
+1461 1 FAIL element 1681 not free
+1465 1 FAIL element 1681 not free
+1469 1 FAIL element 1681 not free
+1473 1 FAIL element 1681 not free
+1477 1 FAIL element 1681 not free
+1585 1 FAIL element 1849 not free
+1589 1 FAIL element 1849 not free
+1593 1 FAIL element 1849 not free
+1597 1 FAIL element 1849 not free
+1601 1 FAIL element 1849 not free
+1605 1 FAIL element 1849 not free
+1609 1 FAIL element 1849 not free
+1613 1 FAIL element 1849 not free
+1617 1 FAIL element 1849 not free
+1733 1 FAIL element 2025 not free
+1737 1 FAIL element 2025 not free
+1741 1 FAIL element 2025 not free
+1745 1 FAIL element 2025 not free
+1749 1 FAIL element 2025 not free
+1753 1 FAIL element 2025 not free
+1757 1 FAIL element 2025 not free
+1761 1 FAIL element 2025 not free
+1765 1 FAIL element 2025 not free
+1893 1 FAIL element 2209 not free
+1897 1 FAIL element 2209 not free
+1901 1 FAIL element 2209 not free
+1905 1 FAIL element 2209 not free
+1909 1 FAIL element 2209 not free
+1913 1 FAIL element 2209 not free
+1917 1 FAIL element 2209 not free
+2057 1 FAIL element 2401 not free
+2061 1 FAIL element 2401 not free
+2065 1 FAIL element 2401 not free
+2069 1 FAIL element 2401 not free
+2073 1 FAIL element 2401 not free
+2077 1 FAIL element 2401 not free
+2229 1 FAIL element 2601 not free
+2233 1 FAIL element 2601 not free
+2237 1 FAIL element 2601 not free
+2241 1 FAIL element 2601 not free
+2245 1 FAIL element 2601 not free
+2405 1 FAIL element 2809 not free
+2409 1 FAIL element 2809 not free
+2413 1 FAIL element 2809 not free
+2417 1 FAIL element 2809 not free
+2593 1 FAIL element 3025 not free
+2597 1 FAIL element 3025 not free
+range 100..6000 step 1: 761 failures, last 2597

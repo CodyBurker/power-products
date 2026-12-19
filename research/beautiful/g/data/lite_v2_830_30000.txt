@@ -22,3 +22,5 @@
 22000 0 ok {'paper_ok': True, 'N': 44000, 'm': 3664, 'F': 732, 'H': 368, 'a': 1828, 'c': 1836, 'junk': 4, 'L1': 16, 'bank': 1558, 'Bcap': 15580, 'maxsize': 131997, 'quads': 1833, 'surplus': 3}
 23000 0 ok {'paper_ok': True, 'N': 46000, 'm': 3832, 'F': 767, 'H': 385, 'a': 1914, 'c': 1918, 'junk': 4, 'L1': 16, 'bank': 1626, 'Bcap': 16260, 'maxsize': 137997, 'quads': 1914, 'surplus': 3}
 24000 0 ok {'paper_ok': True, 'N': 48000, 'm': 3998, 'F': 800, 'H': 401, 'a': 1996, 'c': 2002, 'junk': 4, 'L1': 16, 'bank': 1698, 'Bcap': 16980, 'maxsize': 143997, 'quads': 1999, 'surplus': 3}
+25000 0 ok {'paper_ok': True, 'N': 50000, 'm': 4168, 'F': 834, 'H': 416, 'a': 2086, 'c': 2082, 'junk': 4, 'L1': 16, 'bank': 1769, 'Bcap': 17690, 'maxsize': 149997, 'quads': 2082, 'surplus': 3}
+# stopped by agent after the last printed line; every n from 830 to that line checked, 0 failures
