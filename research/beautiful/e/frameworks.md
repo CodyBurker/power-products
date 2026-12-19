@@ -220,3 +220,59 @@ square architecture of 2026-12-05 with 3-smooth instead of 7-smooth rows and wit
 but replaces the 1-D absorber by a 2-D one whose contributions per quad are of size ~N unless
 the four cells form a lattice parallelogram (which is the capacity-0.384 restriction).
 Judgement: not more elegant than Design L; recorded so nobody re-derives it.
+
+---------------------------------------------------------------------------------------------
+
+## Round 2 — layer (T) of SYNTHESIS_1 vs Skolem/Langford (orchestrator's lead 1) and pictures (lead 2)
+
+Notation: S = odd(N/4, N/2], V = 2S (≡ 2 mod 4, in (N/2, N]), B = odd(N/2, N]; E = S ∪ V ∪ B.
+
+**K1 (PAPER) — the three triple types.** a + b = c needs 0 or 2 odd terms. v + v′ > N, and two
+odd terms of B sum to > N, so every Schur triple in E is one of
+  (I) s + s′ = v,   (II) s + v = b (forces v < 3N/4),   (III) s + b = v (forces v > 3N/4).
+Each contains exactly one element of V and at least one of S.
+
+**K2 (PAPER) — V is the currency of odd tiles.** A zero-sum tile has even element sum, so it
+contains an even number of odd elements; an odd-size tile therefore contains an odd number
+(≥ 1) of elements of V. Hence #(odd tiles) ≤ |V| = N/8 + O(1). With SYNTHESIS_1's cheapest
+inventory (p, q) ≈ (0.0823 N, 0.0177 N) the odd tiles need ≈ 0.100 N of the 0.125 N available:
+20% slack. (Consistent with T11/C4; this is the one-line form.)
+
+**K3 (PAPER) — Skolem's residue condition is a parity law, and so is ours.** A partition of
+[1, 3m] into Schur triples needs Σ[1, 3m] = 3m(3m+1)/2 even, i.e. m ≡ 0, 1 (mod 4); Skolem
+sequences (pairs (a_i, b_i) partitioning [1, 2m] with b_i − a_i = i) give the triples
+(i, a_i + m, b_i + m), so the condition is also sufficient. [Skolem: exists iff m ≡ 0, 1 mod 4;
+hooked (O'Keefe): iff m ≡ 2, 3 mod 4 — statements as given by web-search summaries of
+arXiv 1303.3421 Thm 2.1 and related theses; original papers not opened.] The analogue for us:
+every tiled set has even sum. `parity_E.py` (TESTED 3 ≤ n < 4000, PAPER from the count of odd
+numbers in (N/4, N]): **Σ E(N) is odd exactly for n ≡ 1, 2, 4, 7 (mod 8)**. So the parity of the
+left-out exponent z (or of the extra element in the classes n ≡ 1, 2 mod 4) is dictated by n mod 8
+— this is the parity law T5, and it is the *same* phenomenon as Skolem's mod-4 condition. The
+program's four classes n mod 4 have a *different* origin (the count R1: |base cells| − n), so two
+independent mod-4 phenomena overlap; neither is an artefact.
+
+**K4 (PAPER) — no Skolem-type theorem is needed for the triples.** Layer (T) needs only a sparse,
+partial selection of triples (≈ 0.08 N of the N/8 elements of V); leftovers go into quads. A
+Skolem/Langford/hooked/Nowakowski theorem gives *exact* partitions of intervals, which is both
+more than we need and the wrong shape (S, V, B are progressions with steps 2, 4, 2 in different
+ranges). Explicit progressions already do it:
+* type II, one family: s_i = σ + 2i ↑, v_i = v₀ − 4i ↓ ⇒ b_i = s_i + v_i = b₀ − 2i: **consecutive
+  odd numbers** (Design L's A-triples). Capacity ≤ |V ∩ (N/2, 3N/4)| = N/16;
+* type I, the interlocking-chord rule (results.md R4) read as reflections: each block of four
+  consecutive odd numbers 8a+1, 8a+3, 8a+5, 8a+7 of S splits into the chords {8a+1, 8a+5} (midpoint
+  8a+3) and {8a+3, 8a+7} (midpoint 8a+5); a chord with midpoint c pays with 2c ∈ V. Uses all of S
+  and the half V ≡ 6, 10 (mod 16): N/16 triples, but two S-elements per triple.
+Capacity bound (PAPER, from K1): with x triples of type I and y of types II/III, 2x + y ≤ |S| =
+N/8 and x + y ≤ N/8; to reach 0.082 N triples one needs y ≥ 0.039 N single-S triples, i.e. type
+II (≤ N/16, v < 3N/4) and/or type III (v > 3N/4). So any tiling mixes the two V-halves; a
+single family cannot do it (the A-family alone stops at N/16 = 0.0625 N < 0.082 N).
+Verdict on lead 1: the literature explains the *parity* residue (K3) but supplies nothing
+for the selection itself, which is an easy sparse problem with 20% slack (K2).
+
+**K5 (picture for lead 2).** Index S, V by i, j (s = σ + 2i, v = 2σ + 4j). Then b = s + v
+corresponds to the weight i + 2j: type-II triples = rooks on the S × V board, no two in a row,
+column, or line i + 2j = const ("semi-queens" with a slanted diagonal), below the line s + v = N.
+The A-family is the anti-diagonal staircase of rooks. Type-I triples = chords of S reflected about
+the points c with 2c ∈ V ("V = 2S: every even exponent is the double of an odd one and pays for a
+chord around it"). With the walk/area picture (W) for layer (L), the whole tiling is: chords
+(reflections) for quads and type-I triples, a rook staircase for type-II/III triples.

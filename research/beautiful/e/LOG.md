@@ -61,3 +61,17 @@ Cross-check: for 6 base sets the per-set counts agree with CP-SAT enumeration wi
 (`crosscheck8.py`). An independent total over all 8-subsets by CP-SAT is running
 (`total8_cpsat.py`). Never-bases for n = 8 = {7, 11, 13, 14} = {P(x) > N/3} (F2 holds at n = 8).
 SUMMARY.md written (first round).
+
+## 2026-12-20 ~01:20 — counts confirmed against Friedman's current page; round-2 lead 1
+
+- Friedman's page (fetched 2026-12-20, "last updated 12/15/26") now shows Mike Hermsen's counts
+  2, 4, 2, 118, 375, 5582, 83995, 1246054 for n = 3..10 (the older Hoffman numbers in
+  research/literature.md are no longer there). Our exact counts (`count_mitm.py`/`count_mitm2.py`;
+  n = 8 also by an independent CP-SAT total) reproduce them **exactly for n = 3..10** under the
+  convention "sides unordered; a pair 1^b may stand on either side" (= distinct + those with base
+  1): n = 8: 3409 + 2173 = 5582; n = 9: 50286 + 33709 = 83995; n = 10: 820443 + 425611 = 1246054.
+  F2 holds for n = 8, 9, 10 (never-bases = {P(x) > N/3}).
+- Orchestrator's lead 1 (Skolem for layer T): frameworks.md K1–K5. Skolem's mod-4 condition is a
+  parity law (tiles have even sum); ours: Σ E odd iff n ≡ 1, 2, 4, 7 (mod 8) (`parity_E.py`,
+  n < 4000). The selection of triples needs no theorem (sparse, 20% slack in V); single-family
+  capacity N/16 < 0.082 N forces mixing triple types.

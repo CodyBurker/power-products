@@ -29,17 +29,28 @@ history: `LOG.md`. Labels as in RULES.md.
    zero signed sum; every x with a prime factor > N/3 is an exponent in every solution; columns
    {p, 2p, 3p} (N/4 < p ≤ N/3) are all-or-none Schur triples. Forced density ~ (5/6)/ln N → 0.
    TESTED (exhaustive n = 5..8): for n = 6, 7, 8 the never-bases are exactly {x : P(x) > N/3}
-   (n = 5 also excludes 1). CONJ: for all n ≥ 6.
+   (n = 5 also excludes 1); also n = 8, 9, 10. CONJ: for all n ≥ 6.
 6. **Walk/area picture (W), PAPER.** Column exponents bottom-to-top as steps of a walk; the
    2-adic contribution of a closed walk is minus its area; reversal and side-flip negate it,
    concatenation adds it (translation invariance). Explainer-ready.
 7. **Reflections (G), PAPER.** Quads = two chords with one midpoint (folds); Schur triples =
    chord + dilation of its midpoint; the L = 3 rule is "(m − 2) + (m + 2) = 2m". Reflection-only
    groups have even size: N1 is exactly "odd columns need a dilation".
-8. **Counts.** Hoffman's convention identified (labelled sides, base-1 pair once): TESTED n ≤ 7
-   (2, 4, 4, 154, 428). For n = 8 our exact count is 6818 (meet-in-the-middle `count_mitm.py`,
-   cross-checked base set by base set against CP-SAT), NOT Hoffman's 11938 — see open questions.
-   Counting heuristic: log #solutions ≈ n ln n − O(n) (true problem), ≈ ¾ n ln n (binary).
+8. **Exact counts, TESTED n = 3..10.** `count_mitm2.py` (bases restricted by F1, meet in the
+   middle; n = 8 also by an independent CP-SAT total) reproduces **exactly** the counts now on
+   Friedman's page (Mike Hermsen: 2, 4, 2, 118, 375, 5582, 83995, 1246054) with the convention
+   "sides unordered, a pair 1^b may stand on either side". The older numbers 2, 4, 4, 154, 428,
+   11938, 173476 quoted in research/literature.md equal 2×(distinct) for n ≤ 7 only; they are no
+   longer on the page. Distinct solutions (unordered sides): 1, 2, 2, 77, 214, 3409, 50286,
+   820443. Counting heuristic: log #solutions ≈ n ln n − O(n) (true problem), ≈ ¾ n ln n (binary).
+9b. **Round 2, layer (T) vs Skolem (frameworks.md K1–K5), PAPER.** Every Schur triple in E has
+   one of three types and exactly one element of V; every odd tile spends ≥ 1 element of V
+   (#odd tiles ≤ N/8; needed ≈ 0.100 N: 20% slack). Skolem's mod-4 condition is the parity law
+   "a tiled set has even sum"; for us Σ E is odd iff n ≡ 1, 2, 4, 7 (mod 8) — the parity law T5,
+   independent of the count classes n mod 4 (R1). No Skolem-type theorem is needed: the triples
+   are a sparse selection; one AP family has capacity N/16 < 0.082 N, so the types must mix.
+   Picture: type-II triples = a rook staircase on the S × V board; type-I = chords of S about c,
+   paid by 2c ∈ V.
 9. **Literature (C).** No published theorem found from which the signed zero-sum partition (Z)
    follows (Kaplan–Lev–Roditty/Zeng: groups, no signs; Chen–Fu–Wang–Zhou: prescribed sums;
    Skolem/O'Keefe from memory: Schur triples of [1, 3m] only).
@@ -65,7 +76,9 @@ generality 4/5. The level-2 quads design (no odd tiles, no mod-4 cases, 2-D bala
 genuinely non-binary architecture; untested, judged Tier C.
 
 ## Open questions / next steps
-- n = 8 count: 6818 (ours) vs 11938 (Hoffman). Independent CP-SAT total in progress
-  (`total8_cpsat.py`); n = 9 by `count_mitm2.py` (vectorised) vs 173476.
-- CONJ F3 (never-bases = {P(x) > N/3}) for n = 9, 10 by `count_mitm2.py`.
+- Update research/literature.md / OPEN_QUESTIONS.md item 5 with the count match (orchestrator).
+- CONJ F3 (never-bases = {P(x) > N/3}): checked n = 6..10; n = 11, 12 feasible with count_mitm2
+  (minutes).
+- Layer (T): an explicit mixed family (type II staircase + type III staircase + interlocking
+  chords) with an exact capacity count could be offered to Agent G as a one-identity tiling.
 - Prototype the level-2 quads design only if the orchestrator wants a non-binary comparison.
