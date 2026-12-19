@@ -28,3 +28,9 @@ length-3 columns is a perfect matching of two paths of odd length when N ≡ 6 m
 (r4match.py: fails exactly for N mod 32 ∈ {4, 6, 12, 20}, N ≤ 3000). Without forcing R4 (strong
 model: L ≥ 4 and column 1 self-balanced, length-3 columns summing to 0) N = 38 is OPTIMAL.
 Example structure: universal self-balanced 4-tile (x, −(x−4), −(x+8), x+4) appears spontaneously.
+
+## 2026-12-20 — T9, T10, adversarial checks of B and D
+T9 (small-exponent budget: why 6/7-groups), T10 (local balance TESTED to N = 174 incl. strong variant
+at N ≡ 6 mod 32: 38, 70, 102, 134 OPTIMAL; split doubles gaps). Verified D's frontier theorem
+(M < 2^14, all i) and B's packing Theorem 2 on random multisets (check_b_packing.py, 468 728 cases,
+0 mismatches). SUMMARY.md written.

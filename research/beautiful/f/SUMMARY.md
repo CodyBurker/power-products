@@ -1,2 +1,63 @@
-# Agent F summary (in progress)
-See FOUNDATIONS.md for the verified foundations (all confirmed; H3 corrected).
+# Agent F — SUMMARY (structural impossibility, adversarial testing). Round 1, 2026-12-19/20
+
+Files: `FOUNDATIONS.md` (verified foundations), `THEOREMS.md` (T1–T10 with proofs), `LOG.md`.
+Scripts: `foundations*.py`, `negs1.py`, `r4match.py`, `selfbal2.py` (+ `selfbal.py`, slower),
+`check_b_packing.py`; data in `data/`. Z = column rule (every odd k ≥ 3 has zero signed exponent sum).
+
+## 1. Foundations (all confirmed; FOUNDATIONS.md)
+R1 (TESTED n ≤ 20000), S1 with exact boundary table for N mod 8 and for 2N+2, S2 with the exact
+number of splits σ(a,b) and **type conservation** (odd → odd, 2 mod 4 → 2 mod 4), S3/H1 for every N
+and every L, the odd transition (changes no column; adds 2N+1, 2N+2), H2, H4 (precise placement
+assumption P; co-oriented children: D(2N) = 4D(N) exactly). H3 corrected (flexibility from L = 6;
+size 5 necessary, ≥ 6 never necessary for sizes). R3 strengthened (holds for all solutions, T2).
+Also re-verified: Agent D's frontier theorem (M < 2^14), Agent B's packing theorem on 468 728 random
+(multiset, p, q) instances (B had tested only instance multisets): 0 mismatches.
+
+## 2. Strongest results
+- **T1 (PAPER)** Under Z the base set is forced (= B(N) for n ≡ 0, 3; B(N) minus one cell for n ≡ 2;
+  impossible for n ≡ 1): the threshold N/4 is not a design choice. Density 1/2 is the arithmetic of the
+  3-term identity: with minimal identity size m the exponent density would be 1 − 2^{−(m−1)} − (m−1)/2^m
+  (1/4, **1/2**, 11/16 for m = 2, 3, 4).
+- **T2 (PAPER, any solution)** n ≡ 1 (mod 4): ≥ 2 odd parts have nonzero exponent sum; exactly 2 forces
+  them to be powers of one m. The square gadget (m², m) is the minimal possible exception.
+- **T4 (PAPER)** Length-3 columns never self-balance; |D| ≥ 4 (N ≢ 2 mod 8) with equality iff
+  {m−2, m+2 | 2m} with the sum in the middle = the R4 rule. R4 is *forced* by minimality.
+- **T5 (PAPER)** Parity: column 1 must hold #odd exponents ≡ total (mod 2) (odd iff n ≡ 1, 2, 4, 7
+  mod 8); an odd new element can never be absorbed by re-tiling alone.
+- **T8 (PAPER + TESTED N ≤ 3000)** R4 on all length-3 columns is possible iff N mod 32 ∉ {4, 6, 12, 20};
+  for N ≡ 6 mod 32 (n ≡ 3 mod 16, N3's class) two odd paths have no perfect matching.
+- **T9 (PAPER)** Small exponents S = odd ∩ (N/4, N/2], |S| = 2c₃ ± 2; no triple inside one dyadic scale;
+  with R4 everywhere, all but ≤ 3 columns of length 6 / 7 must be single 6- / 7-groups. Avoiding them
+  costs total length-3 defect ≥ t(t+1). This is why Design L has 6-groups (and R7 7-gadgets).
+- **T10 (TESTED N ≡ 0, 6 mod 8, 16 ≤ N ≤ 174)** Designs exist with every column of length ≥ 4
+  2-adically self-balanced, length-3 columns ±4 and |D₁| ≤ 4 (strong variant for N ≡ 6 mod 32):
+  **global correction is not necessary**. Split ≠ minimal defect (gaps double), PAPER.
+- **T3, T6, T7 (PAPER)** sizes {3,4,5} necessary and sufficient as inventory; N1 corrected (false for
+  size 5: 17+19+21 = 27+30); doubling corrections at lengths 3, 4, 5, 6, 8 are never pair-local (need a
+  reserve; B made this quantitative); no family of Z-designs is closed under n → 2n+1 (n even lands in
+  n ≡ 1 mod 4), and a gadget is never inherited.
+
+## 3. Obstructions met (assumptions stated in THEOREMS.md)
+Z forbids n ≡ 1 (T1/T2); length-3 columns forced unbalanced (T4); R4 impossible on N ≡ 4,6,12,20 mod 32
+(T8); triples impossible in one dyadic scale and small scale exhausted (T9); parity forces column 1
+(T5); pair-local doubling corrections impossible at lengths 3–6, 8 (T7).
+**Obstructions that disappear when an assumption is dropped:** T4/T10 — balance becomes local if
+only the length-3 columns pair up; T9 — 6/7-groups disappear if one pays 2-adic defect; T2 — any
+single square m² ∈ (N/4, N] suffices (exists for N ≥ 16); T8 — one non-R4 triple suffices.
+
+## 4. Architecture I believe in most
+A *local* proof: R4 on length-3 columns (forced by minimality), universal self-balanced tiles on all
+taller columns (D = 0 tile by tile, e.g. (x+4, −x, −(x+12), x+8)), length-3 columns cancelled in
+reversed pairs, column 1 as parity/±4 absorber, square gadget for n ≡ 1 mod 4. No global absorber.
+Scorecard (honest, unproven): simplicity 7, motivation 7, uniformity 6, visual 8, exceptions 6,
+computation-independence 5, generality 5 → ≈ Tier B; correctness confidence: TESTED only (N ≤ 174).
+Open: universal self-balanced families for sizes 5, 6, 7 that tile the long columns uniformly.
+
+## 5. For the other agents
+- Do not try to make the split preserve R4/minimal defects (T10b); co-orientation already preserves
+  the total balance exactly. Anti-oriented R4 children cancel exactly (δ = 0).
+- The n ≡ 3 (mod 16) family is the canonical hard residue for local rules (T8, N3).
+- Column 1 is forced to carry parity (T5); every n → 2n+1 step must touch it or the gadget.
+- 6/7-groups are a price, not an accident (T9).
+
+Branch `exp/beauty-f`.
