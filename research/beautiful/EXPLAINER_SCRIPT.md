@@ -1,5 +1,10 @@
 # EXPLAINER_SCRIPT — "Coins, crumbs, change": a proof of the Power Products conjecture
 
+**Recording revision · 2026-12-20.** Use the spoken and visual cues below for the next cut.
+Scene IDs and line numbers are unchanged. Where older production plans differ, follow these
+rows. Scene notes retain the mathematical sources and extra detail for the interested reader.
+The earlier review record refers to the previous wording. This edit changes exposition only.
+
 Recording script (M5a) for a 3Blue1Brown-style video, derived from the Lean-verified proof
 `PowerProducts.power_products_coins_notes` (exp/fc-lean @ 87324ff, LEAN_MAP §0d) and the
 verified worked example and close-ups (exp/example-coins @ a12a6ee, LEAN_MAP §4b).
@@ -49,14 +54,14 @@ the **Scene notes**.
 ---
 
 ### S02 — A bigger solution
-**Time:** 1:25–1:57 · **Guiding question:** What does a solution look like when n is not tiny?
+**Time:** 1:25–1:58 · **Guiding question:** What does a solution look like when n is not tiny?
 
 | SPOKEN | ON SCREEN |
 |---|---|
 | Here is a solution for n equals eleven, using the numbers one to twenty-two. | Equation fades in (Equation object, n = 11): LEFT 1¹⁴ · 3⁷ · 4¹⁵ · 8²¹ · 10²² · 12¹¹ = RIGHT 2¹⁷ · 5⁹ · 6¹⁸ · 16¹⁹ · 20¹³. |
 | Let's check the first rule: every number appears exactly once. | A strip of 22 small tiles 1–22 along the bottom; each number in the equation flashes and its tile in the strip ticks off. All 22 ticked. |
 | Now the second rule. Are these two products really equal? Each side is a number with sixty-six digits. You could multiply them out. | Each side collapses into a long digit string scrolling off screen; label "66 digits". PAUSE 3 s. |
-| But there is a far better way to check, and it turns out to be the whole idea of the proof. | Digit strings fade; the equation returns. |
+| Matching sixty-six digits settles the question. But it leaves us with a much better one. How would you find an equation like this yourself? | Digit strings fade; the equation returns. |
 
 **Scene notes.**
 * n = 11 equation: **LEAN**, [X] `N11.lhsD`, `N11.rhsD`, `N11.solution : Solution 11`, `N11.example_main`. The order of factors on screen is sorted by base; the Lean lists are in tile order (same multiset).
@@ -66,11 +71,11 @@ the **Scene notes**.
 ---
 
 ### S03 — One prime at a time
-**Time:** 1:57–3:05 · **Guiding question:** How can we compare two enormous products without multiplying them out?
+**Time:** 1:58–3:04 · **Guiding question:** How can we compare two enormous products without multiplying them out?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Every whole number is a product of primes in exactly one way. So two products are equal exactly when every prime appears the same number of times on both sides. Let's count, one prime at a time. | Text: "equal ⇔ every prime appears equally often". |
+| Let's take both sides apart. Every positive integer has a unique prime factorization. If the products agree, we should find exactly as many copies of each prime on either side. | Text: "equal ⇔ every prime appears equally often". |
 | Threes first. On the left, three to the seventh gives seven threes. Twelve contains one three, so twelve to the eleventh gives eleven more: eighteen. On the right, six to the eighteenth: eighteen threes. | Powers containing 3 light up in teal: 3⁷, 12¹¹ on LEFT, 6¹⁸ on RIGHT. Tally: "7 + 11 = 18" vs "18". Check mark. |
 | Fives. On the left, ten to the twenty-second: twenty-two fives. On the right, five to the ninth and twenty to the thirteenth: nine plus thirteen, twenty-two. | 10²² LEFT, 5⁹ and 20¹³ RIGHT light up in orange. Tally "22" vs "9 + 13 = 22". Check. |
 | And twos. Twos are everywhere, so I'll just tell you the total: one hundred thirty-seven on each side. We'll come back to the twos, because they are where the real difficulty lives. | Every even base glows faintly; tally "137" vs "137". Check, dimmed (to be explained). |
@@ -84,17 +89,17 @@ the **Scene notes**.
 ---
 
 ### S04 — Where did 7 go?
-**Time:** 3:05–5:12 · **Guiding question:** Why are some numbers bases and others exponents?
+**Time:** 3:04–5:14 · **Guiding question:** Why are some numbers bases and others exponents?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Let's lay out all twenty-two numbers in a way that shows their primes. Every number is an odd number times some power of two. Put the numbers with the same odd part in a column: one, two, four, eight, sixteen. Three, six, twelve. Five, ten, twenty. Seven, fourteen. Nine, eighteen. And so on, up to twenty-one, all by itself. | The 22 tiles rise from the strip and settle into Columns: odd part on the bottom row, doubling upward. Columns 1 (5 cells), 3, 5 (3 cells), 7, 9, 11 (2 cells), 13, 15, 17, 19, 21 (1 cell). Level numbers 0, 1, 2, 3, 4 on the left edge. |
-| Look at column five. In our solution, five, ten and twenty are all bases. Each of them contains exactly one five. Five to the ninth and twenty to the thirteenth are on the right; ten to the twenty-second is on the left. So the fives balance precisely because nine plus thirteen equals twenty-two. | Column 5 highlighted. Exponents 9 (R, red edge), 22 (L, blue edge), 13 (R) appear beside its cells. Below: "9 + 13 = 22". |
-| Now try to do the same with seven. Its column is only seven and fourteen; twenty-eight is too big. To cancel the sevens inside this column, seven and fourteen would need the same exponent, on opposite sides. But we can't use a number twice. | Column 7 highlighted; a ghost cell 28 above it, crossed out ("> 22"). Two exponent slots "e" and "e" on opposite sides; the second "e" turns red: "used twice". |
-| Think about it for a moment: how many cells does a column need before it can balance itself? | PAUSE 5 s. |
-| One cell is hopeless. Two cells force a repeated exponent. Three cells are enough: a plus b equals c, two exponents on one side and their sum on the other. | Three mini-columns of height 1, 2, 3; the first two get a red ✗, the third a green "a + b = c". |
-| So here is the plan. A column with at least three cells keeps all of its cells as bases. Every other number becomes an exponent. Seven doesn't vanish. It moves into the pool of exponents, and there it is: three to the seventh. | Columns 1, 3, 5 stay; all other tiles (7, 9, 11, 13, …, 21, and 14, 18, 22) slide right into a pool labelled "exponents". The 7 tile travels to sit as the exponent of 3. |
-| This is a choice, not a necessity. Sevens could cancel in other ways; twenty-one contains a seven, too. But the choice buys something enormous. If the exponents in every column cancel, then every odd prime cancels, all at once, whatever it is. Because every base in a column carries the same odd part. | Small note "a choice" in the corner. Column 3: 3⁷ (L), 6¹⁸ (R), 12¹¹ (L), "7 + 11 = 18" appears. A sweep across all columns: odd parts fade to grey with "cancelled". |
+| Let's start with the fives we just counted. Five, ten, twenty. Each time we double, we pick up another two, but we still have exactly one five. What if we put those three numbers in a column? Try the same thing starting at three. Then at every odd number. Every number lands somewhere, because we can always divide out its twos until we reach something odd. | Recall the three bases from S03. Grow 5 → 10 → 20, keeping the 5 highlighted inside each. Grow 3 → 6 → 12. Sort all 22 tiles into their doubling columns, with odd parts at level 0 and levels 1–4 above. |
+| Bring back just the powers that gave us those fives. Remember where the nine and thirteen came from? Those were the exponents on five and twenty. Between them, they give us twenty-two fives. So if we covered up the exponent on ten, you could tell me what it had to be. Twenty-two. Now we can run that reasoning backwards. Find two numbers and their sum, and we can balance the odd part of a three-cell column. | Return briefly to the S02 equation. Dim everything except 5⁹ and 20¹³ on the right and 10 with its exponent covered on the left. Trace the three powers to column 5. Let viewers predict before uncovering 22. Morph 9 + 13 = 22 into a + b = c. Restore the unassigned board. |
+| Try that with seven. We have seven, fourteen… and we've run out of room. Twenty-eight is too big. To balance the sevens inside this column alone, we'd have to use the same exponent twice. | Column 7 highlighted; a ghost cell 28 above it, crossed out ("> 22"). Two exponent slots "e" and "e" on opposite sides; the second "e" turns red: "used twice". |
+| How many cells do we need to balance an odd factor within one column? | PAUSE 5 s. |
+| One cell gives us nothing to pair it with. Two force a repeat. At three, we can use our addition trick. | Three mini-columns of height 1, 2, 3; the first two get a red ✗, the third a green "a + b = c". |
+| Let's try keeping the tall columns as bases and using everything else as exponents. There's our missing seven. It went upstairs, onto the three. Three to the seventh gives us seven copies of three, without a single factor of seven. | Keep columns 1, 3, 5. Move all 11 other tiles into the pool. Move 7 from the pool to 3. Expand 3⁷ briefly into seven threes. |
+| We could have tried balancing sevens across columns. Twenty-one contains a seven too. But look at what we gain this way. Every base in a column carries the same odd part. Match the exponent sums, and that entire odd part cancels, however many primes are hiding inside it. All that's left to worry about is the twos. | Move 18 and 11 from the pool to 6 and 12, then 9, 22 and 13 to 5, 10 and 20. Keep the original sides. Show 7 + 11 = 18 and 9 + 13 = 22. Fade matching odd factors. Only 14, 15, 17, 19, 21 remain in the pool. |
 
 **Scene notes.**
 * Columns, frame, odd parts: **LEAN** `isBase`, `frameBases`, `frameExps`, `column`, `oddCols`, `solution_of_columns` ([P] `LN/Columns.lean`). A base is a number whose odd part k satisfies 4k ≤ N (`isBase`) — exactly "the column has at least three cells".
@@ -106,14 +111,14 @@ the **Scene notes**.
 ---
 
 ### S05 — Two ladders, and a count
-**Time:** 5:12–6:12 · **Guiding question:** Which numbers become exponents, and are there exactly as many exponents as bases?
+**Time:** 5:14–6:16 · **Guiding question:** Which numbers become exponents, and are there exactly as many exponents as bases?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Which numbers end up as exponents? Exactly those whose column is too short: the odd numbers above a quarter of twenty-two, so seven, nine, up to twenty-one, and twice those odd numbers, as long as that is at most twenty-two: fourteen, eighteen, twenty-two. | Pool reorganises into two vertical Ladders: ladder O (odd): 7, 9, 11, …, 21, rungs spaced evenly; ladder V: 14, 18, 22, rungs twice as far apart, aligned so that 14 sits level with 7. |
-| Two ladders. The odd ladder climbs in steps of two. The even ladder climbs in steps of four. Keep them in mind; everything we build will be built on them. | Arrows "+2" on O, "+4" on V. Ladders slide to the right side of the screen and stay there. |
+| Let's put the exponents back for a moment. Which numbers did we get to choose from? To build a column three high, we need room to double twice. Five makes it. Seven doesn't. So every odd number bigger than a quarter of twenty-two becomes an exponent. And if its double fits on the board, we get that too. | Return the six assigned exponents to their slots. Contrast 5 → 10 → 20 with 7 → 14 → 28 beyond the boundary. Show the odd ladder 7, 9, …, 21 and trace 7, 9, 11 to their doubles 14, 18, 22. |
+| Think of these as two ladders. The odd numbers go up by two. Their doubles go up by four. We'll use that difference to make our addition puzzles practically solve themselves. | Arrows "+2" on O, "+4" on V. Ladders slide to the right side of the screen and stay there. |
 | Now count. For n equals eleven there are eleven bases and eleven exponents. Perfect: eleven powers. | Counters: "bases 11", "exponents 11", "n = 11" with a green check. |
-| Is that luck? Almost. In general the count is exact when n leaves remainder zero or three on division by four. When the remainder is two, there is one base too many. When it's one, there is one base too few. Off by at most one. Hold on to that; we'll fix it soon. | Table: n mod 4 = 0, 1, 2, 3 → d = 0, −1, +1, 0 ("d = bases − n"). |
+| What if we grow the board? Watch the count as we add two numbers at a time. Sometimes we're short a base. Sometimes we have one to spare. The pattern repeats every four steps, so we'll only ever need to change one number's job. | Animate n = 11, 12, 13, 14, 15 with base counts 11, 12, 12, 15, 15. Track bases minus n, then show the four residues 0, 1, 2, 3 above differences 0, −1, +1, 0. |
 
 **Scene notes.**
 * Exponents = ladders O (odd in (N/4, N]) and V (2·odd, odd in (N/4, N/2]): **LEAN** `frameExps` ([P] `LN/Columns.lean`), `sigma`, `tau` ([P] `LN/Chains.lean`). n = 11 ladders: [D] `data_n11.json` `ladder_O`, `ladder_V`.
@@ -123,12 +128,12 @@ the **Scene notes**.
 ---
 
 ### S06 — The prime 2 is a torque
-**Time:** 6:12–7:43 · **Guiding question:** The odd primes are settled. What about the twos?
+**Time:** 6:16–7:43 · **Guiding question:** The odd primes are settled. What about the twos?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| The odd primes are taken care of. Now the twos. How many twos are in a base? The cell on level j of a column is its odd number times two to the j. So it holds j twos, and raised to the exponent e, it contributes j times e twos. | Column 3 enlarged: levels 0, 1, 2. Cell 12 = 3 · 2² highlighted: "j = 2", exponent 11: "2 × 11 = 22 twos". |
-| That should remind you of something. Turn the column on its side and it's a lever. The odd number sits at the pivot. An exponent on level j pushes with arm length j. Exponents on the left push one way, exponents on the right push the other. The twos balance exactly when the total torque is zero. | Column rotates 90° into a Lever: pivot at level 0, marks at distances 1, 2. Exponents become weights: blue (left side of the equation) weights pull down, red (right side) pull up. A TorqueMeter dial appears. |
+| We've balanced the threes and the fives. Why haven't we balanced the twos? Look at twelve. It took two doublings to get there from three. So each copy of twelve carries two twos. Eleven copies give us twenty-two. We can read that straight off the board. Height times exponent. | Step from 3 to 6 to 12. Reveal 12 = 3 × 2 × 2, then 12¹¹ and 2 × 11 = 22 twos. Generalize to level j times exponent e. |
+| Distance times weight. That sounds like a lever. Tip the column sideways, put the pivot at the odd number, and let the two sides of our equation push in opposite directions. We'll call the net turning effect torque. If the levers balance altogether, we've matched the twos. | Column rotates 90° into a Lever: pivot at level 0, marks at distances 1, 2. Exponents become weights: blue (left side of the equation) weights pull down, red (right side) pull up. A TorqueMeter dial appears. |
 | Column three: seven at the pivot counts zero. Eighteen on the right, at arm one: minus eighteen. Eleven on the left, at arm two: plus twenty-two. Total: plus four. | Weights appear one by one; meter ticks 0 → −18 → +4. "torque +4". |
 | Column five: nine at the pivot, zero. Twenty-two on the left at arm one: plus twenty-two. Thirteen on the right at arm two: minus twenty-six. Total: minus four. | Column 5 lever beside it; meter 0 → +22 → −4. "torque −4". |
 | Plus four and minus four. They cancel. | The two meters slide together: +4 + (−4) = 0. PAUSE 3 s. |
@@ -142,14 +147,14 @@ the **Scene notes**.
 ---
 
 ### S07 — Tiles can slide and flip
-**Time:** 7:43–8:53 · **Guiding question:** If a balanced group of exponents moves inside a column, what happens to its torque?
+**Time:** 7:43–8:51 · **Guiding question:** If a balanced group of exponents moves inside a column, what happens to its torque?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Here's a small observation that changes everything. Call a group of exponents sitting on consecutive cells of a column, whose left ones add up to the same as its right ones, a tile. | Column 3's three exponents become one coloured Tile (rounded frame) "7, 18, 11", signed sum "+7 − 18 + 11 = 0". |
-| Slide the tile up one level. Every exponent's arm gets longer by one. So the torque changes by the sum of the exponents with their signs, which is zero. A tile's torque doesn't depend on where it sits. | The tile slides up one level on a taller ghost column; each weight's arm grows by 1; the meter stays at +4. Slide again: still +4. PAUSE 3 s. |
+| Here's a worry. Suppose we find three exponents that work together, but the only space left is halfway up a column. Will moving them spoil the balance? Let's call a group like this a tile. Its exponents add up to the same amount on either side. | Column 3's three exponents become one coloured Tile (rounded frame) "7, 18, 11", signed sum "+7 − 18 + 11 = 0". |
+| Slide it up one level. The left gains seven plus eleven extra twos. The right gains eighteen. Exactly the same gain. That's why any balanced tile keeps its torque wherever we slide it. | The tile slides up one level on a taller ghost column; each weight's arm grows by 1; the meter stays at +4. Slide again: still +4. PAUSE 3 s. |
 | Now flip the tile: swap its left and right. Its exponents still cancel. Its torque just changes sign. | Tile flips like a card (blue ↔ red): meter +4 → −4. |
-| So as tiles move, some things change and some stay fixed. The column always balances its odd primes. Sliding keeps the torque. Flipping negates it. And as we'll see, re-ordering the numbers inside a tile can change its torque, too. | Side panel "FIXED / CHANGES": slide — column sum fixed, torque fixed; flip — column sum fixed, torque ↦ −torque; re-order — column sum fixed, torque changes. |
+| So we can fit a tile into a column now and decide which way it faces later. We can even change its torque by rearranging the exponents inside it. | Side panel "FIXED / CHANGES": slide — column sum fixed, torque fixed; flip — column sum fixed, torque ↦ −torque; re-order — column sum fixed, torque changes. |
 | This splits our problem into three separate jobs. Cut the exponents into tiles. Stack the tiles into the columns. And choose which way each tile faces, so that all the torques cancel. | Three labelled boxes: "1 CUT", "2 STACK", "3 BALANCE". |
 
 **Scene notes.**
@@ -161,14 +166,14 @@ the **Scene notes**.
 ---
 
 ### S08 — The tray
-**Time:** 8:53–9:53 · **Guiding question:** Column 1 contains no odd prime. Does it need to balance at all?
+**Time:** 8:51–9:41 · **Guiding question:** Column 1 contains no odd prime. Does it need to balance at all?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Now look again at column one, the powers of two. It contains no odd prime at all. So its exponents never have to cancel each other. They only contribute torque. | Column 1 highlighted, the others dimmed. The "odd part" label at its base reads "1 — nothing to cancel". |
+| What if a number simply won't fit into a tile? Look at the column starting at one. Which odd primes would we have to balance here? None. Only the torque matters. | Column 1 highlighted, the others dimmed. The "odd part" label at its base reads "1 — nothing to cancel". |
 | That makes column one a tray. Anything that doesn't fit into a tile can be set down here, one exponent per cell. We'll call those leftovers crumbs. | Column 1 morphs into a Tray (a shelf of cells 1, 2, 4, 8, 16). |
 | In our example there is exactly one crumb: fourteen, on the cell one, at the pivot. That's one to the fourteenth, the same trick as one to the fifth at the start. The other four cells of the tray take a tile of four. | Crumb "14" drops onto cell 1; label "1¹⁴". The tile 17, 15, 21, 19 lies on cells 2–16. |
-| When there are several crumbs, we put the largest on the bottom cell, where it costs no torque at all, the next one up, and so on, alternating left, right, left, so that their pushes partly cancel and the crumbs' total torque stays small. | ILLUSTRATION label. Four generic crumb discs stack upward, alternating blue/red. |
+| With several crumbs, put the heaviest closest to the pivot and alternate sides. That keeps their combined push small. | ILLUSTRATION label. Four generic crumb discs stack upward, alternating blue/red. |
 
 **Scene notes.**
 * Free column, crumbs one per cell, largest on cell 1, sides alternate with the level (even levels left): **LEAN** `scrumbPiece`, `scrumbs`, `storque`, `Tray`, `spieces` ([P] `CoinsN/Frame.lean`), `solution_of_free_column`, `solution_of_crumbs` ([P] `FC/Crumbs.lean`).
@@ -178,15 +183,15 @@ the **Scene notes**.
 ---
 
 ### S09 — Give or take one
-**Time:** 9:53–11:22 · **Guiding question:** When the count is off by one, what changes role?
+**Time:** 9:41–10:35 · **Guiding question:** When the count is off by one, what changes role?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Remember the count was off by at most one. The tray fixes one of the two cases for free. | Table from S05 returns; row "d = +1" glows. |
-| Take n equals fourteen, numbers up to twenty-eight. There is one base too many. So the top cell of the tray, sixteen, stops being a base and becomes an exponent: a crumb. The tray now holds four crumbs: twenty-seven, twenty-five, eighteen and sixteen, on the cells one, two, four, eight, alternating sides. | Label "n = 14 (verified close-up)". Tray 1–16; the 16 cell pops out of the tray and becomes a crumb disc "16". Crumbs 27 L, 25 R, 18 L, 16 R settle on cells 1, 2, 4, 8. Power labels: 1²⁷, 2²⁵, 4¹⁸, 8¹⁶. |
-| The other case, one base too few, needs a little more. Take n equals thirty-seven, numbers up to seventy-four. We need one more base. Here's a trick. Forty-nine is odd and bigger than a quarter of seventy-four, so it would be an exponent. Promote it to a base, with exponent nineteen. On the other side, put seven to the thirty-eighth. | Label "n = 37 (verified close-up)". Ladder O: tile 49 lifts out and becomes a base; 19 (bottom of O) and 38 (bottom of V) fly over as exponents: "49¹⁹ = 7³⁸". |
-| Forty-nine is seven squared, so forty-nine to the nineteenth is exactly seven to the thirty-eighth. The pair balances on its own, and it has no twos, so no torque. Seven leaves its column, which now starts at fourteen, and still has three cells. One more base, one fewer exponent: the count is exact. | "(7²)¹⁹ = 7³⁸" with a check. Column 7 drops its bottom cell 7: cells 14, 28, 56 remain. Counters: "bases 37, exponents 37". PAUSE 3 s. |
-| Why forty-nine, and why nineteen? Honestly, it's a convenient choice: the largest odd square below seventy-four, and the bottom of the odd ladder. Other choices are possible. | Small corner note "a choice". |
+| Remember that occasional extra base? The tray gives us a place to lose one. | Table from S05 returns; row "d = +1" glows. |
+| At fourteen powers we need to lose one base. Take sixteen off the top of the tray and use it as an exponent. Done. | Label "n = 14 (verified close-up)". Tray 1–16; the 16 cell pops out of the tray and becomes a crumb disc "16". Crumbs 27 L, 25 R, 18 L, 16 R settle on cells 1, 2, 4, 8. Power labels: 1²⁷, 2²⁵, 4¹⁸, 8¹⁶. |
+| What if we're short a base? At thirty-seven powers, scan the exponents for a square. There's forty-nine. Could we use it as a base without upsetting the sevens? | Label "n = 37 (verified close-up)". Ladder O: tile 49 lifts out and becomes a base; 19 (bottom of O) and 38 (bottom of V) fly over as exponents: "49¹⁹ = 7³⁸". |
+| Forty-nine is seven squared. So raising it to the nineteenth power gives us seven to the thirty-eighth. Put those on opposite sides and they balance all by themselves. Seven was already a base. Forty-nine is our new one. | "(7²)¹⁹ = 7³⁸" with a check. Column 7 drops its bottom cell 7: cells 14, 28, 56 remain. Counters: "bases 37, exponents 37". PAUSE 3 s. |
+| The neat part is where those exponents came from. Nineteen and its double were waiting on our two ladders. | Connect 19 to 38 across the ladders. Keep the balanced pair visible beside the shortened column. |
 
 **Scene notes.**
 * d = +1: 2^t is a crumb; d = −1: square pair (p²)^σ = p^(2σ), p² the largest odd square below N, σ the bottom of O, ladders start one step higher: **LEAN** `FC.up`, `FC.dn`, `FC.start`, `FC.use`, `FC.squarePieces`, `Piece.square_valid` ([P] `FC/Crumbs.lean`, `LN/TileFrame.lean`), `Coins.root`, `Params.a0` ([P] `Coins/Layout.lean`), `CoinsN.crRaw`, `cut` ([P] `CoinsN/Layout.lean`); room for the square window `Position.sq` ([P] `Coins/Spec.lean`).
@@ -199,14 +204,14 @@ the **Scene notes**.
 ---
 
 ### S10 — Which tiles do the columns need?
-**Time:** 11:22–13:03 · **Guiding question:** How big are the tiles, and how many of each kind do we need?
+**Time:** 10:35–11:22 · **Guiding question:** How big are the tiles, and how many of each kind do we need?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Back to the jobs. Which tiles do the columns ask for? The smallest possible tile has three numbers: a plus b equals c. With four numbers we can do a plus d equals b plus c. Four evenly spaced numbers, like fifteen, seventeen, nineteen, twenty-one, always work: the outer two add up to the same as the inner two. | Tile shapes: a triple (3 cells), a quad (4 cells). "15 + 21 = 17 + 19" shown with the n = 11 tile. |
-| Fours are the easy tiles. So fill each column with fours, and look at what's left over: the height of the column, modulo four. Nothing left: done. Three left: one triple. One left: we need a tile of five. Two left: a tile of six. | A tall column of height 7 (ILLUSTRATION) fills from the top with a quad; the bottom 3 cells become a "head" slot labelled "triple". Then columns of height 5 → five, 6 → six, 4 → nothing. |
-| Here is a bigger board, n equals forty-eight, numbers up to ninety-six. Six columns have height three and need a triple. Column five has height five and needs a five. Column three has height six and needs a six. Columns seven, nine and eleven need just one tile of four. And the tray takes whatever crumbs there are, and fours. | Label "n = 48 (verified close-up)". Board of 96 numbers settles into columns 1, 3, 5, …, 23 with heads coloured: triples (13–23) green, five (col 5) purple, six (col 3) gold, quads (7, 9, 11) grey. Right: the two ladders O (25 … 95) and V (50 … 94). |
-| How many of each? Columns of height exactly three are the ones whose odd number lies between an eighth and a quarter of two n: about one in sixteen of all the numbers. Height seven, again a triple, is sixteen times rarer, height eleven sixteen times rarer still. One sixteenth, plus a sixteenth of that, and so on, adds up to one fifteenth. In the same way, about one in sixty numbers needs a five, and one in a hundred and twenty a six. | Number line 0 … 2n with bands (N/8, N/4], (N/128, N/64], … shaded; geometric series "1/16 + 1/256 + … = 1/15". Then "fives ≈ 2n/60", "sixes ≈ 2n/120". |
+| Now we need to fill the columns. What's easy to make out of evenly spaced numbers? Take four neighbours. The outside pair always adds up to the same as the inside pair. | Tile shapes: a triple (3 cells), a quad (4 cells). "15 + 21 = 17 + 19" shown with the n = 11 tile. |
+| So use fours wherever we can. Three cells left? Make a triple. One lonely cell? Borrow back a four and make a five. Two lonely cells give us a six. | A tall column of height 7 (ILLUSTRATION) fills from the top with a quad; the bottom 3 cells become a "head" slot labelled "triple". Then columns of height 5 → five, 6 → six, 4 → nothing. |
+| Let's try forty-eight powers. We need six triples, one five and one six. Everything else fits in fours or goes in the tray. | Label "n = 48 (verified close-up)". Board of 96 numbers settles into columns 1, 3, 5, …, 23 with heads coloured: triples (13–23) green, five (col 5) purple, six (col 3) gold, quads (7, 9, 11) grey. Right: the two ladders O (25 … 95) and V (50 … 94). |
+| The shopping list changes as the board grows. But we can count how many tiles we'll need just by looking at the heights of the columns. | Group the column silhouettes by colour, then move the six triple outlines beside the ladders. Keep the asymptotic count estimates in the notes. |
 
 **Scene notes.**
 * Head tile by usable height mod 4 (nothing / five / six / triple), T, F, H: **LEAN** `FC.use3`, `FC.cols3`, `classCount` ([P] `FC/Crumbs.lean`), `Params.T`, `Params.F`, `Params.H` ([P] `Coins/Layout.lean`).
@@ -218,11 +223,11 @@ the **Scene notes**.
 ---
 
 ### S11 — One slide makes all the triples
-**Time:** 13:03–14:41 · **Guiding question:** Can one motion produce every triple a + b = c at once?
+**Time:** 11:22–12:55 · **Guiding question:** Can one motion produce every triple a + b = c at once?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| We need six triples at n equals forty-eight, and about a fifteenth of two n in general. Can we make them all with one idea? | The six green triple-slots on columns 13–23 blink. PAUSE 4 s. |
+| Six triples. Could we build the first one and let the ladders do the rest? | The six green triple-slots on columns 13–23 blink. PAUSE 4 s. |
 | Here's the idea: two steps of two make a step of four. Take x on the odd ladder, and y, also on the odd ladder, a fixed distance above it. Their sum, w, is even. Now move x up by two and y up by two. Their sum moves up by four. That's exactly one step on the even ladder. | Ladders O and V side by side. A Strip (translucent bracket) marks x = 25 on O, another y = 37 on O, a third w = 62 on V. Arrows: x +2, y +2, w +4. |
 | So three strips slide up the two ladders together: twenty-five plus thirty-seven is sixty-two; twenty-seven plus thirty-nine is sixty-six; and so on, up to thirty-five plus forty-seven is eighty-two. Every step produces a new triple. | The three strips stamp a triple, then slide up five times, stamping one triple at each position (six in all): 25 + 37 = 62, 27 + 39 = 66, 29 + 41 = 70, 31 + 43 = 74, 33 + 45 = 78, 35 + 47 = 82. Each stamped triple flies to one triple column (13, 15, 17, 19, 21, 23). |
 | The gap between x and y is twelve here: just enough that the y strip starts above the x strip, and a multiple of four, so that w lands on the even ladder. | Brace between strips: "Δ = 12 ≥ 2 × 6, multiple of 4". |
@@ -237,7 +242,7 @@ the **Scene notes**.
 ---
 
 ### S12 — Fives and sixes
-**Time:** 14:41–16:06 · **Guiding question:** Can the same sliding trick make the tiles of five and six?
+**Time:** 12:55–14:10 · **Guiding question:** Can the same sliding trick make the tiles of five and six?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -246,7 +251,7 @@ the **Scene notes**.
 | At n equals forty-eight there is just one five: forty-nine plus fifty-one plus fifty-three equals sixty-seven plus eighty-six. | "49 + 51 + 53 = 67 + 86" (153 = 153). Tile flies to column 5 in the order 49, 67, 51, 86, 53 (L, R, L, R, L). |
 | And a six: a step of four against two steps of two. Fifty-four minus fifty equals sixty-five minus sixty-three, plus sixty-one minus fifty-nine. | V-domino 50, 54 and two O-dominoes {63, 65}, {59, 61}: "54 − 50 = (65 − 63) + (61 − 59)". Tile flies to column 3 in the order 50, 54, 65, 63, 61, 59. |
 | Like the triples, the fives and sixes come in families that slide, so their torques change in a perfectly regular way: all sixes have the same torque, and the fives' torques go down by two at each step. | Generic families (ILLUSTRATION): a row of five-meters reading A, A − 2, A − 4, …; a row of six-meters all equal. |
-| I'll be honest with you here. The exact shapes, and where on the ladders they sit, are choices made to fit. They work, the computer has checked that they always work for large n, but I can't tell you that they are forced. | Corner note: "chosen, not forced". |
+| We've made a few very particular choices here. We'll come back to why there's room for all these strips. | Hold the five and six beside their slots. Zoom out to reveal unused rungs. |
 
 **Scene notes.**
 * Fives aᵢ + bᵢ + cᵢ = dᵢ + wᵢ, written a, d, b, w, c, torque A − 2i: **LEAN** `fiveB`, `Params.E`, `Params.om`, `Params.de`, `Params.five` ([P] `Coins/Layout.lean`), `five_step` ([P] `CoinsN/Balance.lean`).
@@ -258,14 +263,14 @@ the **Scene notes**.
 ---
 
 ### S13 — Coins and crumbs
-**Time:** 16:06–17:29 · **Guiding question:** After the triples, fives and sixes, what is left on the ladders, and how is it tiled?
+**Time:** 14:10–15:27 · **Guiding question:** After the triples, fives and sixes, what is left on the ladders, and how is it tiled?
 
 | SPOKEN | ON SCREEN |
 |---|---|
 | After the slides, the ladders have gaps: stretches of numbers nobody has used yet. What do we do with them? | n = 48 ladders with used rungs dimmed. Free runs bright: O 55–57, O 69–95; V 58, V 90–94. PAUSE 3 s. |
 | We cut every free stretch, from the bottom, into groups of four neighbours. Four evenly spaced numbers, so they always balance. We'll call them coins. | O run 69–95 is chopped: coins 69–75, 77–83, 85–91; 93, 95 left. Each coin turns into a round Coin icon. |
 | A coin can sit in a column in an order whose torque is zero. That's what we did with fifteen, seventeen, nineteen, twenty-one at n equals eleven. But a coin on the odd ladder has other orders too, with torque six, eight or ten, or minus those. Put that in your pocket; we'll spend it at the end. | Coin 15–21 on cells 2–16 (n = 11) in order 17, 15, 21, 19 (R, L, L, R), meter 0. Then a generic O-coin cycles through orders with meters 6, 8, 10, −6, −8, −10. Coin pocketed into a "bank" icon. |
-| What's left of a stretch after cutting coins is at most three numbers. Two neighbours make a domino; a third one is a crumb. Dominoes pair up into tiles of four. And if one domino has no partner, it breaks into two crumbs. | 55, 57 (domino) and 93, 95 (domino) join into one tile of four. V: 58 alone → crumb; 90, 94 → a lone domino, cracks into two crumbs. |
+| Each stretch leaves at most three numbers. Pair up neighbours into dominoes. Two dominoes with equal gaps make another balanced four. Any stragglers go into the tray. | 55, 57 (domino) and 93, 95 (domino) join into one tile of four. V: 58 alone → crumb; 90, 94 → a lone domino, cracks into two crumbs. |
 | So at n equals forty-eight there are three crumbs: ninety-four, ninety and fifty-eight. They go into the tray, bottom up, alternating sides, and the four cells above them take the tile of four. For large n there are never more than ten crumbs, while the tray grows with n. | Tray (cells 1–64): 94 L on 1, 90 R on 2, 58 L on 4; the tile 57, 55, 95, 93 on cells 8, 16, 32, 64. Caption "crumbs ≤ 10". |
 
 **Scene notes.**
@@ -278,13 +283,13 @@ the **Scene notes**.
 ---
 
 ### S14 — Everything exactly once
-**Time:** 17:29–18:09 · **Guiding question:** Is every number used, and none twice?
+**Time:** 15:27–15:57 · **Guiding question:** Is every number used, and none twice?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Let's step back and look at the whole board for n equals forty-eight. Every one of the ninety-six numbers has exactly one job. | Full n = 48 board: 96 tiles coloured by role — bases (by column), triple members (green), five (purple), six (gold), coins (silver), domino quad (grey), crumbs (brown). |
-| Bases fill the columns, every cell exactly once. Every exponent belongs to exactly one triple, five, six, coin, tile of four, or crumb. Nothing is left over, nothing is used twice. | Sweep: each base tile pulses then lands in its cell; each exponent pulses and flies into its tile. A counter runs 1 … 96. |
-| Checking this for every n is the least glamorous part of the proof. It's bookkeeping. But it's also one of the longest parts of the computer check, and it's exactly the kind of thing a human proof tends to wave through. | Caption: "the bookkeeping: checked for every n ≥ 4096". |
+| Now follow a single number. Where did it start, and where did it end up? | Trace 37 from the odd ladder into 25 + 37 = 62, then to its exponent slot. Zoom out to all 96 numbers. |
+| We cut the ladders into pieces, then fitted those pieces into the columns. Every number has one job. | Sweep: each base tile pulses then lands in its cell; each exponent pulses and flies into its tile. A counter runs 1 … 96. |
+| A picture can show that for ninety-six numbers. For every larger board covered by the rule, the written proof tracks exactly where each strip begins and ends. That's how we know there are no gaps or overlaps. | Trace strip endpoints and highlight the leftover runs. Show “Exact coverage · Lean proof in the description” only if linked at publication. |
 
 **Scene notes.**
 * Every exponent in exactly one tile, crumb or pair; every cell filled: **LEAN** `CoverN`, `cover_n` ([P] `CoinsN/Cover.lean`), `Coins.cover_spec` ([P] `Coins/Cover.lean`), `CoverSpec` ([P] `Coins/Spec.lean`), `board_count` ([P] `CoinsN/Frame.lean`).
@@ -294,14 +299,14 @@ the **Scene notes**.
 ---
 
 ### S15 — Is there room?
-**Time:** 18:09–19:19 · **Guiding question:** Do the sliding strips fit on the ladders without colliding?
+**Time:** 15:57–16:33 · **Guiding question:** Do the sliding strips fit on the ladders without colliding?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| There's one thing we haven't checked. Do the strips actually fit on the ladders? The triples, fives and sixes all eat rungs, and the even ladder is short: it has only about one eighth of two n rungs. | ILLUSTRATION label "n = 4096 (computed, not the verified example)". Ladder V drawn as a horizontal bar of 1024 rungs. |
-| Here it is for n equals four thousand ninety-six. At the bottom, the sixes. Then a gap. Then the triples' sums, five hundred forty-six of them. Then the fives. And at the top, sixty-nine rungs to spare, out of over a thousand. | Bar fills left to right: sixes' V-dominoes 136 rungs (gold), free 137, triples' w 546 (green), fives' w 136 (purple), free 69 (white). Zoom on the last 69. |
-| So it fits, but not by much. This is the tightest of the places where the general argument needs n to be large; the supply of notes and coins, and room in the tray for the crumbs, need it too. The counts of triples, fives and sixes are only estimates, and the proof waits until n is large enough for all of these margins to be safe. | Number line of n with a marker at 4096; left of it, faded. |
-| The computer-checked proof shows that every one of these fits holds for every n from four thousand ninety-six on. | Check mark next to "n ≥ 4096". PAUSE 2 s. |
+| There's still a way this could go wrong. What if two strips reach for the same rung? The shorter ladder is where I'd worry. | ILLUSTRATION label "n = 4096 (computed, not the verified example)". Ladder V drawn as a horizontal bar of 1024 rungs. |
+| At four thousand ninety-six powers, watch the strips fill it up. At the top we have sixty-nine rungs to spare. | Bar fills left to right: sixes' V-dominoes 136 rungs (gold), free 137, triples' w 546 (green), fives' w 136 (purple), free 69 (white). Zoom on the last 69. |
+| One picture cannot guarantee they'll always fit. The proof bounds how fast each strip grows and allows for the extra rungs we might need when we round. | Number line of n with a marker at 4096; left of it, faded. |
+| From four thousand ninety-six on, even those upper bounds fit. | Check mark next to "n ≥ 4096". PAUSE 2 s. |
 
 **Scene notes.**
 * Room inequalities (I1: fives' w below the top of V; I2: d's below the top of O / below p²; I3: 8H ≤ Δ; T ≥ 1; square window) for n ≥ 4096: **LEAN** `Coins.Position` ([P] `Coins/Spec.lean`), `position_obl`, `position_spec` ([P] `Coins/Position.lean`), `k_room`, `k_room_sq` ([P] `Coins/Room.lean`), used in `rule_solutions` ([P] `CoinsN/Final.lean`).
@@ -313,17 +318,17 @@ the **Scene notes**.
 ---
 
 ### S16 — Fixed sides: plus, minus, minus, plus
-**Time:** 19:19–20:50 · **Guiding question:** How do we choose which way each tile faces, without searching?
+**Time:** 16:33–17:59 · **Guiding question:** How do we choose which way each tile faces, without searching?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Now the third job: choose a side for every tile, so that all the torques cancel. We could search. But there's a better way: let the families cancel themselves. | "3 BALANCE" box from S07 enlarges. |
+| Every number has a home. Now which side should it go on? Before trying to balance the whole board, let's see how much cancels in pairs. | "3 BALANCE" box from S07 enlarges. |
 | The triples all have the same torque. Face them alternately: plus, minus, plus, minus. They cancel in pairs. The sixes too. | Row of triple meters 12, 12, 12, 12, 12, 12 with signs + − + − + −: running sum 12, 0, 12, 0, 12, 0. |
 | The fives are more interesting: their torques go down by two each time. Say A, A minus two, A minus four, A minus six. Pause and see if you can find signs that make these four cancel. | Four meters "A", "A − 2", "A − 4", "A − 6" with empty sign slots. PAUSE 6 s. |
-| Plus, minus, minus, plus. A minus the next two plus the last: the A's cancel, and minus two minus four plus six is zero. Any list that changes by a constant step cancels in blocks of four this way. | Signs fill + − − +: "A − (A − 2) − (A − 4) + (A − 6)"; the four A's strike out, leaving "+2 + 4 − 6 = 0". Caption "+ − − + kills any arithmetic progression". |
+| Give the outer two one sign and the inner two the other. It's the very same trick we used to make tiles of four. The numbers are evenly spaced, so the two sums agree. | Signs fill + − − +: "A − (A − 2) − (A − 4) + (A − 6)"; the four A's strike out, leaving "+2 + 4 − 6 = 0". Caption "+ − − + kills any arithmetic progression". |
 | Coins sit in their torque-zero order. Crumbs alternate. So what's left over? Only the ends of the families that didn't fill a complete block, and the crumbs. A handful of tiles. | Most meters grey out; a few remain lit: leftover five, six, domino quad, crumbs. |
-| At n equals forty-eight, the triples cancel completely. What remains is the five, minus eleven, the six, one hundred sixty-four, the tile of four from the dominoes, minus thirty-four, and the crumbs, twenty-six. Total: one hundred forty-five. | n = 48 meters: −11, +164, −34, +26 → "R₀ = 145". |
-| In general, this leftover grows only in proportion to n. Keep that in mind. | Caption: "|leftover| ≤ a constant × n". |
+| On this board all six triples cancel. Add up the remaining pushes and we're still off by a hundred and forty-five. | n = 48 meters: −11, +164, −34, +26 → "R₀ = 145". |
+| However big the board gets, only a few loose ends survive. Their combined push grows at most in proportion to the size of the board. | Caption: "magnitude of leftover ≤ a constant × n". |
 
 **Scene notes.**
 * + − − + cancels arithmetic progressions in fours: **LEAN** `CoinsN.foursome`, `alt_const` ([P] `CoinsN/Signs.lean`).
@@ -334,14 +339,14 @@ the **Scene notes**.
 ---
 
 ### S17 — Notes and change
-**Time:** 20:50–21:54 · **Guiding question:** How do we pay an even leftover exactly, with no search?
+**Time:** 17:59–18:50 · **Guiding question:** How do we pay an even leftover exactly, with no search?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Before we deal with one hundred forty-five, let's see how paying works in a simpler case, n equals twenty-two. There, the families leave a leftover of thirty-four. | Label "n = 22 (verified close-up)". Three triple meters +8, −8, +8 and crumbs +26: "R₀ = 34". |
+| How finely can we adjust that push? Let's try a smaller board first. With twenty-two powers, we have thirty-four left to cancel. | Label "n = 22 (verified close-up)". Three triple meters +8, −8, +8 and crumbs +26: "R₀ = 34". |
 | Remember the banknotes. At n equals twenty-two, every triple has torque eight. Flipping one from plus to minus moves the total by sixteen. So flip as many as gets us closest to zero. Thirty-four: two notes. Thirty-four minus thirty-two leaves two. | Banknotes "8"; the two plus-side notes flip (+8 → −8): "34 − 2 × 16 = 2". |
-| What's left after the notes is never more than the torque of one triple, and it's even. Now we pay the rest in change: the coins from our pocket, re-ordered. Two is eight minus six. One coin in its torque-minus-eight order, one in its torque-six order. Two minus eight plus six. Zero. | Bank opens: coin 27–33 re-orders to (27 R, 29 L, 31 L, 33 R), meter −8; coin 35–41 to (39 R, 35 L, 41 L, 37 R), meter +6. "2 − 8 + 6 = 0". TorqueMeter swings to 0. PAUSE 3 s. |
-| The change follows a tiny table. Tens as needed, and then two is eight minus six, four is ten minus six, six is six, eight is eight. | ChangeTable: 2 = 8 − 6, 4 = 10 − 6, 6 = 6, 8 = 8, plus "10s". |
+| Two is smaller than any of our coins. Are we stuck? Spend eight in one direction and six in the other. Two minus eight plus six. Zero. | Bank opens: coin 27–33 re-orders to (27 R, 29 L, 31 L, 33 R), meter −8; coin 35–41 to (39 R, 35 L, 41 L, 37 R), meter +6. "2 − 8 + 6 = 0". TorqueMeter swings to 0. PAUSE 3 s. |
+| This works for any even amount, given enough coins. Use tens until you're down to a single digit. Four, for instance, is ten minus six. | ChangeTable: 2 = 8 − 6, 4 = 10 − 6, 6 = 6, 8 = 8, plus "10s". |
 
 **Scene notes.**
 * Notes: ⌊(|R₁| + Δ)/2Δ⌋ triples of the heavier side change side; leftover ≤ Δ, even; change by the table 10s, then (8, −6), (10, −6), (6), (8), signs opposite to r: **LEAN** `noteSign`, `notesK`, `afterNotes`, `afterNotes_le`, `afterNotes_even`, `change`, `pay`, `pay_sum`, `change_small`, `notes_and_change` ([P] `CoinsN/Change.lean`). Negative coin orders are the positive ones with sides swapped (`coinB`, `q6`, `q8`, `q10`).
@@ -350,15 +355,15 @@ the **Scene notes**.
 ---
 
 ### S18 — An odd remainder
-**Time:** 21:54–23:26 · **Guiding question:** Can an odd leftover ever be paid, and are there always enough notes?
+**Time:** 18:50–20:10 · **Guiding question:** Can an odd leftover ever be paid, and are there always enough notes?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Now back to n equals forty-eight, and its leftover, one hundred forty-five. Our tools: flipping a triple moves the total by twice twelve, and re-ordering a coin moves it by six, eight or ten. All even. And one hundred forty-five is odd. An odd number can never be paid with even coins. | "145" in large type; "even moves only: ±24, ±6, ±8, ±10" → red "odd ≠ even". PAUSE 3 s. |
-| So we need just one tile with an odd torque. Take the last triple, thirty-five plus forty-seven equals eighty-two, and write it in a different order: eighty-two at the bottom, then thirty-five, then forty-seven. Its torque becomes thirty-five plus twice forty-seven, one hundred twenty-nine, or minus that, depending on which way it faces. Odd. | The triple on column 23, shown at (35 R, 82 L, 47 R), meter −12, re-orders to (82, 35, 47): meter for the left-facing version 0·82 + 1·35 + 2·47 = 129. |
-| Its old contribution was minus twelve. We face it the way that helps: minus one hundred twenty-nine. The total goes from one hundred forty-five to twenty-eight. Even. | Final sides (82 L, 35 R, 47 R): meter −129. "145 + 12 − 129 = 28"; "R₁ = 28". |
+| Now try the same thing with a hundred and forty-five. Every flip changes the total by twenty-four. The coins give us six, eight or ten. What do all those moves have in common? | "145" in large type; "even moves only: ±24, ±6, ±8, ±10" → red "odd ≠ even". PAUSE 3 s. |
+| They're even. We could keep going forever and still be one away. But what if we moved the even exponent to the pivot? Now thirty-five pushes once, and forty-seven pushes twice in the same direction. A hundred and twenty-nine. Odd. | The triple on column 23, shown at (35 R, 82 L, 47 R), meter −12, re-orders to (82, 35, 47): meter for the left-facing version 0·82 + 1·35 + 2·47 = 129. |
+| We're replacing a push of minus twelve with minus a hundred and twenty-nine. That takes us from a hundred and forty-five to twenty-eight. | Final sides (82 L, 35 R, 47 R): meter −129. "145 + 12 − 129 = 28"; "R₁ = 28". |
 | Now we pay as before. One note: twenty-eight minus twenty-four leaves four. And four is ten minus six: one coin at minus ten, one at plus six. Zero. | First plus-side banknote flips: "28 − 24 = 4". Coin 69–75 → (69 R, 73 L, 71 L, 75 R), meter −10; coin 77–83 → (81 R, 77 L, 83 L, 79 R), meter +6. Global TorqueMeter → 0. PAUSE 3 s. |
-| And why are there always enough notes? The leftover grows like n. But the notes: about n over seven and a half triples, and each flip is worth a little more than half of n. Together that grows like n squared. For large n, the notes always win. | Two curves: "leftover ~ n" (straight line) and "total value of notes ~ n²" (parabola); the parabola dominates. |
+| Could we run out of notes? Double the size of the board and we get roughly twice as many triples, each worth roughly twice as much. That's four times the buying power against a bill that grows at most linearly. The proof checks the exact bounds, including enough small change, from four thousand ninety-six on. | Compare the linear upper bound on the bill with the quadratic growth of the notes. Label as a growth sketch. Show separate checks for flip capacity and coin supply. |
 
 **Scene notes.**
 * Parity switch (last triple written w, x, y, torque ±(x + 2y), odd; side lowering |R₀|): **LEAN** `sw`, `swSide`, `R1` ([P] `CoinsN/Layout.lean`), `triOdd_odd`, `R1_even`, `rel_triOdd` ([P] `CoinsN/Main.lean`); hypothesis "switch ⇒ T ≥ 1" in `solution_of_rule`.
@@ -370,13 +375,13 @@ the **Scene notes**.
 ---
 
 ### S19 — The whole machine
-**Time:** 23:26–24:14 · **Guiding question:** What does the finished solution for n = 48 look like?
+**Time:** 20:10–20:49 · **Guiding question:** What does the finished solution for n = 48 look like?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Let's watch the whole machine run at n equals forty-eight. Columns. Ladders. Three strips slide and stamp out triples, a five and a six. The rest is cut into coins, a tile of four, and crumbs for the tray. Everything is stacked. Families face plus, minus, minus, plus. The leftover is one hundred forty-five. One triple switches: twenty-eight. One note: four. Change: zero. | Fast replay (≈ 25 s) of S10–S18 on the n = 48 board, with the global TorqueMeter: 145 → 28 → 4 → 0. |
+| Let's put it all together. Sort the numbers. Cut the ladders into tiles. Fill the columns. Cancel what we can in groups. A hundred and forty-five left. Switch one triple. Twenty-eight. Flip another. Four. Give back six after spending ten. Zero. | Fast replay (≈ 25 s) of S10–S18 on the n = 48 board, with the global TorqueMeter: 145 → 28 → 4 → 0. |
 | And here is the result: forty-eight powers, using every number from one to ninety-six exactly once, with two products of over two thousand digits that are exactly equal. | The final n = 48 Equation (24 powers on each side) assembles from the board. Caption "2023 digits each". PAUSE 4 s. |
-| Notice what was not in this: any search. Every choice was made by a rule. | Caption: "no search: every side is given by a rule". |
+| Every move followed a rule. We never had to hunt through possible equations. | Caption: "no search: every side is given by a rule". |
 
 **Scene notes.**
 * The n = 48 solution: **LEAN** [X] `N48.lhsD`, `N48.rhsD`, `N48.solution`, `N48.example_main`, `N48.hyps` (`RuleHyps 48`), `N48.rule_instance` (via `solution_of_rule`).
@@ -386,14 +391,14 @@ the **Scene notes**.
 ---
 
 ### S20 — Every n
-**Time:** 24:14–25:29 · **Guiding question:** Does this really cover every n from 3 on?
+**Time:** 20:49–21:26 · **Guiding question:** Does this really cover every n from 3 on?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| So does this work for every n? Here's exactly what has been proved. | Number line n = 3 … ∞. |
-| For every n from four thousand ninety-six on, the construction you just saw works, and the computer has checked the general argument, inequalities and all. | Segment [4096, ∞) fills green: "the construction, proved for all n ≥ 4096". |
-| For the smaller cases, three up to four thousand ninety-five, the proof uses a list of explicit solutions, one for each n, each checked by the same computer. Those were produced earlier by a different method, not by this construction. Together, the two pieces cover every n from three on. | Segment [3, 4095] fills blue: "4093 checked certificates (earlier method)". The two segments join: "every n ≥ 3 ✓". PAUSE 2 s. |
-| The construction itself starts working much earlier. Eleven is the smallest n where its conditions hold; that's our first example, though it shows almost none of the machinery: no fives, no sixes, no switch, no notes, no change. That's why we needed the bigger examples. By computer test, the construction works for every n from one hundred eighty-one to twelve hundred, and on samples far beyond, but it fails for some smaller ones. Proved, it is from four thousand ninety-six on. So at small n we lean on the list. | Dots on the line: 11, 14, 22, 37, 48 (checked examples, gold); a shaded band 181–1200 labelled "tested: works for every n", sparse sample dots beyond it (badge `TESTED`); small red ticks below 181 "fails for 49 values". |
+| So where does that leave the original puzzle? | Number line n = 3 … ∞. |
+| From four thousand ninety-six on, one argument covers infinitely many boards. It proves there's room, every number gets used once, and the final balance is exact. | Segment [4096, ∞) fills green: "the construction, proved for all n ≥ 4096". |
+| Below that line, we have a separate solution for every size from three through four thousand ninety-five. Lean checks each one. That closes the gap. | Segment [3, 4095] fills blue: "4093 checked certificates (earlier method)". The two segments join: "every n ≥ 3 ✓". PAUSE 2 s. |
+| And our board of eleven? The rule already works there. Four thousand ninety-six is where the guarantee kicks in. Smaller boards can work beautifully too. | Keep the two proof ranges visible. Mark 11 and 48 as individual checked examples in the lower range. Avoid implying that the construction fails everywhere below the cutoff. |
 
 **Scene notes.**
 * Composition: **LEAN** `power_products_of_large_notes` (certificates for n ≤ 4095 via `CoinsNCerts.solution_of_le_4099`, construction for n ≥ 4096) and `power_products_coins_notes` ([P] `PowerProductsCoinsNotes.lean`); `CoinsN.rule_solutions : ∀ n, 4096 ≤ n → Nonempty (Solution n)` ([P] `CoinsN/Final.lean`).
@@ -404,12 +409,12 @@ the **Scene notes**.
 ---
 
 ### S21 — What "checked by a computer" means
-**Time:** 25:29–26:26 · **Guiding question:** What exactly did the computer check?
+**Time:** 21:26–21:54 · **Guiding question:** What exactly did the computer check?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| A word on what "checked by a computer" means here. The proof is written in Lean, a language in which every step of a proof is a line of code, and a small trusted core called the kernel checks that each step follows from the previous ones, down to the basic axioms of mathematics. The statement it checked is the puzzle itself, stated precisely: for every n of at least three, the numbers one to two n can be written as n powers, each number used once, with equal products. | Lean snippet: `def PowerProductConjecture : Prop := ∀ n : Nat, n ≥ 3 → Nonempty (Solution n)` and `theorem power_products_coins_notes : PowerProductConjecture`. Below: "axioms: propext, Classical.choice, Quot.sound". |
-| What the computer does not check is whether this video describes that proof faithfully. That's on me. The proof's statements in this video are each matched to a named step of the Lean proof; a few motivating remarks, like why a column needs three cells, are just remarks. | Caption "script ↔ Lean map: LEAN_MAP.md". |
+| What exactly did Lean check? Here's the statement. For every n from three on, there's a way to use each number once and make the two products equal. Lean's kernel checks the reasoning that gets us there, including the bounds we skipped over. | Lean snippet: `def PowerProductConjecture : Prop := ∀ n : Nat, n ≥ 3 → Nonempty (Solution n)` and `theorem power_products_coins_notes : PowerProductConjecture`. Below: "axioms: propext, Classical.choice, Quot.sound". |
+| The animations are my explanation. If you'd like to check a particular step, the scene notes point to the corresponding mathematics. | Caption "script ↔ Lean map: LEAN_MAP.md". |
 
 **Scene notes.**
 * **LEAN**: `PowerProductConjecture`, `Solution` ([M] `PowerProducts.lean`, immutable, checksum in `SHA256SUMS`); `power_products_coins_notes` ([P]); axiom audit "115 theorems on {propext, Classical.choice, Quot.sound}", `#print axioms` (LEAN_MAP §0d, log `data/audit_coinsn_87324ff.log`).
@@ -418,14 +423,14 @@ the **Scene notes**.
 ---
 
 ### S22 — What feels inevitable, and what is still a list
-**Time:** 26:26–27:44 · **Guiding question:** Is this the proof, or just a proof?
+**Time:** 21:54–22:33 · **Guiding question:** Is this the proof, or just a proof?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Let's be honest about what we've seen. Some of it feels inevitable. Comparing one prime at a time. Gathering numbers into columns by their odd part, which is where seven went. The twos as torque on a lever. Tiles that keep their torque as they slide and negate it as they flip. Two steps of two making a step of four. Plus, minus, minus, plus. Paying with notes. | Left panel "feels inevitable": icons of S03, S04, S06, S07, S11, S16, S17 light up one by one. |
-| And some of it is still a list. The square pair, and why that square. The shapes of the fives and sixes, and where they sit. The odd-triple switch. The little change table. The inequalities that need n to be large, and the four thousand certificates below them. | Right panel "still a list": square pair, five/six shapes, switch, change table, n ≥ 4096 + certificates. |
-| A perfect proof would make the right-hand list disappear. If you see a reason for any of these, a reason why they have to be the way they are, then you've found a better proof than this one. | The right panel dims to a question mark. PAUSE 3 s. |
-| Every n from three on. Twenty-two numbers, seven became an exponent, and the twos balanced like a lever. | Final frame: the n = 11 equation and its three levers in balance. PAUSE 4 s. Fade. |
+| Think back to those sixty-six digits. We barely needed to look at them. We counted threes and fives, turned the twos into a lever, and found a way to move its weights without changing the balance. | Dissolve the equal digit strings into the two prime tallies and the lever for column 3. Slide the tile and keep its meter at +4. |
+| There's one part I'd still love to simplify. Why should a puzzle this easy to state need thousands of individual solutions before one recipe takes over? | Show a stack of certificates beside the single construction. Label the two ranges as in S20. |
+| Could one idea cover both? | Let the boundary at 4096 fade into a question mark. PAUSE 3 s. |
+| Meanwhile, there's our seven. Right where we left it. | Return to the original equation. Trace 7 into 3⁷ and hold the balanced levers underneath. PAUSE 4 s. Fade. |
 
 **Scene notes.**
 * The "inevitable / list" split follows SYNTHESIS_3 §3 ("still told, not found": square pair and its window; shapes and places of fives and sixes; why the remainder is small enough) and the cold review (`review/cold_coins_rule/README.md`: least motivated — sixes, the five's shape and place, change table and parity switch). It is an assessment, not a mathematical claim.
@@ -433,7 +438,7 @@ the **Scene notes**.
 
 ---
 
-## Review record
+## Review record for the preceding draft
 
 * **2026-12-20, independent reviewer** (commissioned by the orchestrator; same verified versions:
   exp/fc-lean @ 87324ff, exp/example-coins @ a12a6ee). Checked: narration, visuals and Lean
@@ -462,28 +467,28 @@ transition per scene). The time ranges in the scene headers above are written by
 | scene | title | spoken words | pauses (s) | duration | range |
 |---|---|---|---|---|---|
 | S01 | The puzzle | 192 | 6 | 1:25 | 0:00–1:25 |
-| S02 | A bigger solution | 68 | 3 | 0:32 | 1:25–1:57 |
-| S03 | One prime at a time | 156 | 4 | 1:08 | 1:57–3:05 |
-| S04 | Where did 7 go? | 300 | 5 | 2:07 | 3:05–5:12 |
-| S05 | Two ladders, and a count | 143 | 0 | 0:59 | 5:12–6:12 |
-| S06 | The prime 2 is a torque | 217 | 3 | 1:32 | 6:12–7:43 |
-| S07 | Tiles can slide and flip | 161 | 3 | 1:09 | 7:43–8:53 |
-| S08 | The tray | 145 | 0 | 1:00 | 8:53–9:53 |
-| S09 | Give or take one | 211 | 3 | 1:29 | 9:53–11:22 |
-| S10 | Which tiles do the columns need? | 248 | 0 | 1:41 | 11:22–13:03 |
-| S11 | One slide makes all the triples | 228 | 4 | 1:37 | 13:03–14:41 |
-| S12 | Fives and sixes | 195 | 5 | 1:25 | 14:41–16:06 |
-| S13 | Coins and crumbs | 195 | 3 | 1:23 | 16:06–17:29 |
-| S14 | Everything exactly once | 95 | 0 | 0:40 | 17:29–18:09 |
-| S15 | Is there room? | 166 | 2 | 1:10 | 18:09–19:19 |
-| S16 | Fixed sides: plus, minus, minus, plus | 208 | 6 | 1:31 | 19:19–20:50 |
-| S17 | Notes and change | 147 | 3 | 1:04 | 20:50–21:54 |
-| S18 | An odd remainder | 209 | 6 | 1:32 | 21:54–23:26 |
-| S19 | The whole machine | 106 | 4 | 0:48 | 23:26–24:14 |
-| S20 | Every n | 178 | 2 | 1:15 | 24:14–25:29 |
-| S21 | What "checked by a computer" means | 138 | 0 | 0:57 | 25:29–26:26 |
-| S22 | What feels inevitable, and what is still a list | 172 | 7 | 1:18 | 26:26–27:44 |
-| **total** | 22 scenes | **3878** | **69** | **27:44** | |
+| S02 | A bigger solution | 71 | 3 | 0:33 | 1:25–1:58 |
+| S03 | One prime at a time | 149 | 4 | 1:06 | 1:58–3:04 |
+| S04 | Where did 7 go? | 308 | 5 | 2:10 | 3:04–5:14 |
+| S05 | Two ladders, and a count | 149 | 0 | 1:02 | 5:14–6:16 |
+| S06 | The prime 2 is a torque | 205 | 3 | 1:27 | 6:16–7:43 |
+| S07 | Tiles can slide and flip | 158 | 3 | 1:08 | 7:43–8:51 |
+| S08 | The tray | 121 | 0 | 0:50 | 8:51–9:41 |
+| S09 | Give or take one | 123 | 3 | 0:54 | 9:41–10:35 |
+| S10 | Which tiles do the columns need? | 111 | 0 | 0:46 | 10:35–11:22 |
+| S11 | One slide makes all the triples | 218 | 4 | 1:33 | 11:22–12:55 |
+| S12 | Fives and sixes | 171 | 5 | 1:15 | 12:55–14:10 |
+| S13 | Coins and crumbs | 179 | 3 | 1:17 | 14:10–15:27 |
+| S14 | Everything exactly once | 70 | 0 | 0:30 | 15:27–15:57 |
+| S15 | Is there room? | 81 | 2 | 0:36 | 15:57–16:33 |
+| S16 | Fixed sides: plus, minus, minus, plus | 195 | 6 | 1:26 | 16:33–17:59 |
+| S17 | Notes and change | 115 | 3 | 0:51 | 17:59–18:50 |
+| S18 | An odd remainder | 179 | 6 | 1:20 | 18:50–20:10 |
+| S19 | The whole machine | 82 | 4 | 0:39 | 20:10–20:49 |
+| S20 | Every n | 84 | 2 | 0:38 | 20:49–21:26 |
+| S21 | What "checked by a computer" means | 64 | 0 | 0:28 | 21:26–21:54 |
+| S22 | What feels inevitable, and what is still a list | 76 | 7 | 0:39 | 21:54–22:33 |
+| **total** | 22 scenes | **3101** | **69** | **22:33** | |
 
-Speech 25:51 at 150 wpm + pauses 1:09 + transitions 0:44 = **27:44** (27.7 min; target 20–30 min: OK).
+Speech 20:40 at 150 wpm + pauses 1:09 + transitions 0:44 = **22:33** (22.6 min; target 20–30 min: OK).
 <!-- TIMING:END -->
