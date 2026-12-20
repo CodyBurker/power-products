@@ -1,5 +1,4 @@
 import Slide.Layout
-import Slide.Spec
 import LN.LayoutBlocks
 import LN.ClosureExplicit
 
@@ -433,46 +432,29 @@ theorem kappa_eq (hσ : P.σ % 2 = 1) (hτ : P.τ % 2 = 1) (hστ : P.σ ≤ P.�
 
 end Params
 
-/-- **`BalanceSpec` from `CoverSpec`** and the numeric facts `K ≥ 2`, `|κ| ≤ 10K`,
-`M ≤ 10K + c·|κ|` (with `K = |bank|`, `M = 15N`). -/
-theorem balanceSpec_of (n : ℕ) (hcov : CoverSpec n) (hK : 2 ≤ (params n).bank.length)
-    (hκ : |(params n).κ| ≤ 10 * ((params n).bank.length : ℤ))
-    (hcκ : (params n).M ≤ 10 * ((params n).bank.length : ℤ) + (params n).c * |(params n).κ|) :
-    BalanceSpec n := by
-  have hle := (params n).hle_of_hnum (start := start n) (use := use n)
-    (fun k _ => start_add_use_le n k) hcov
-  obtain ⟨-, -, -, -, hM, hsm, hpar⟩ :=
-    (params n).balance_slide (params_sigma_odd n) hK hκ hcκ hle
-  exact ⟨hK, hM, hsm, hpar⟩
-
-
 theorem params_tau_odd {n : ℕ} (hn : 1 ≤ n) : (params n).τ % 2 = 1 := (tau_spec (by omega)).1
 
 theorem params_sigma_le_tau {n : ℕ} (hn : 4 ≤ n) : (params n).σ ≤ (params n).τ := by
   show sigma (2 * n) ≤ tau (2 * n)
   unfold sigma tau; omega
 
-/-- **`BalanceSpec` from the cover, the positions and three numeric facts about `c` and the bank**
-(`K = |bank|`, `κ = 4(c + h + ι)`, `M = 30n`): `K ≥ 2`, `4(c + h + ι) ≤ 10K`,
-`30n ≤ 10K + 4c(c + h + ι)`. -/
-theorem balanceSpec_of_numeric (n : ℕ) (hn : 4 ≤ n) (hcov : CoverSpec n) (hpos : PositionSpec n)
+/-- **The bank inputs (`BankSpec`) from numeric facts about `c` and the bank**
+(`K = |bank|`, `κ = 4(c + h + ι)`, `M = 6n`): given `c ≥ 1`, `a ≥ 1` (from `Position`),
+`K ≥ 2`, `4(c + h + ι) ≤ 10K` and `M ≤ 10K + 4c(c + h + ι)`. -/
+theorem bank_of_numeric (n : ℕ) (hn : 4 ≤ n) (hc : 1 ≤ (params n).c) (ha : 1 ≤ (params n).a)
     (hK : 2 ≤ (params n).bank.length)
     (hκ : 4 * ((params n).c + (params n).h + (params n).ι) ≤ 10 * (params n).bank.length)
-    (hcκ : 30 * n ≤ 10 * (params n).bank.length +
+    (hcκ : (params n).M ≤ 10 * ((params n).bank.length : ℤ) +
       4 * (params n).c * ((params n).c + (params n).h + (params n).ι)) :
-    BalanceSpec n := by
+    2 ≤ (params n).bank.length ∧
+    |(params n).κ| ≤ 10 * ((params n).bank.length : ℤ) ∧
+    (params n).M ≤ 10 * ((params n).bank.length : ℤ) + (params n).c * |(params n).κ| := by
   have hk := (params n).kappa_eq (params_sigma_odd n) (params_tau_odd (by omega))
-    (params_sigma_le_tau hn) hpos.c_pos (by have := hpos.F_lt_a; omega)
+    (params_sigma_le_tau hn) hc ha
   have hnn : |(params n).κ| = 4 * (((params n).c : ℤ) + (params n).h + (params n).ι) := by
     rw [hk, abs_of_nonneg (by positivity)]
-  refine balanceSpec_of n hcov hK ?_ ?_
+  refine ⟨hK, ?_, ?_⟩
   · rw [hnn]; exact_mod_cast hκ
-  · rw [hnn]
-    show (30 * ((params n).n : ℤ)) ≤ _
-    have : ((30 * n : ℕ) : ℤ) ≤ ((10 * (params n).bank.length +
-      4 * (params n).c * ((params n).c + (params n).h + (params n).ι) : ℕ) : ℤ) := by exact_mod_cast hcκ
-    push_cast at this
-    have e : (params n).n = n := rfl
-    rw [e]; nlinarith
+  · rw [hnn]; linarith
 
 end PowerProducts.Slide
