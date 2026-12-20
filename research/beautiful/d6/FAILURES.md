@@ -30,7 +30,11 @@ Status: **TESTED** (exact evaluation of the Lean definitions, no search, no fall
   c3 61, w 59, blocks 53, c5 46, c_pos 42, room 33, r1 25, wp 25, pairs 23, r23p 12, huse 9,
   hcount 5. Parity6 never fails unless Position6 fails (consistent with `ParityObl6`).
 * Side fact (TESTED, n = 8..20000): slide (h) is not a choice: **h = [n mod 8 ∈ {0,1,2,3}]**
-  (h = (S + m + ι) mod 2, and the parity of m is forced by the cell count).
+  (h = (S + m + ι) mod 2, and the parity of m is forced by the cell count). CAND argument:
+  Σ_k use(k) = 3(m − F) + 5F + 6H + 4Q ≡ m (mod 2) and Σ_k use(k) = #bases − 1 − ε − [n ≡ 6 mod 8]
+  with #bases = n, n − 1, n + 1, n for n ≡ 0, 1, 2, 3 (mod 4) (`card_bases_mod4`, LEAN); so m mod 2,
+  and S = (τ − σ)/2 + 1 mod 2, are functions of n mod 8 (the m-parity rule checked for
+  8 ≤ n < 5000, 0 failures).
 
 ## Families (by the first failing spec field) and their causes
 

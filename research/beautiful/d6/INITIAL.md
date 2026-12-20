@@ -1,49 +1,49 @@
 # D6 — INITIAL report of Agent D (structural bounds and small cases)
 
-Branch `exp/adj6-d-bounds`, directory `research/beautiful/d6/`. Partial; updated as work goes on.
-Status words: LEAN / CAND / TESTED.
+Branch `exp/adj6-d-bounds`, directory `research/beautiful/d6/`. Status words: LEAN / CAND / TESTED.
+Details: `FAILURES.md`, `INEQUALITIES.md`, `CANDIDATE_STEERED.md`, `LOG.md`; data in `data/`.
 
 ## What was done
 
-1. **A faithful executable copy of the Lean rules** (`scripts/f6.py`), cross-checked against
-   N's Lean evaluation: n = 3..4095, 0 mismatches in `works` and in every failing
-   hypothesis/spec (TESTED, `data/crosscheck_3_4095.txt`).
-2. **Classification of all failures** n = 3..20000 (`FAILURES.md`, `data/classify_*.csv`,
-   `data/failures_table.md`). TESTED.
-3. **Exact slack forms** of the position fields and an **exact digit formula** for the count m
-   (`scripts/slack.py`, `scripts/counts.py`, `scripts/thresholds.py`; `INEQUALITIES.md`). TESTED.
+1. A faithful executable copy of the Lean Free Sixes rules (`scripts/f6.py`): n = 3..4095,
+   0 mismatches with N's Lean evaluation in `works` and every failing hypothesis/spec. TESTED.
+2. Classification of every failure, n = 3..20000 (`FAILURES.md`). TESTED.
+3. Exact slack forms of the position inequalities, exact digit formula for the counts, thresholds
+   (`INEQUALITIES.md`). TESTED / CAND.
+4. Lean: lower thresholds for the position and bank layers (`lean/LowPosition.lean`). LEAN.
+5. Rule modifications by exact sweep, with a generic closure that reproduces the Lean lists
+   exactly (`scripts/gen.py`, `CANDIDATE_STEERED.md`). TESTED.
 
-## Findings so far
+## Findings
 
-* **The specs are true from n = 438 on.** For 438 ≤ n ≤ 20000 every field of `Position6`,
-  `Parity6`, `CountSpec`, `BankSpec6` and every hypothesis of the frame theorem holds (TESTED);
-  for n ≥ 4096 they are LEAN. So the Lean threshold 4096 is a property of the *proof of the
-  inequalities* (linearised log bound `tl ≤ 12 + N/8192`, margins such as `c ≥ 96`), not of the
-  construction.
-* **One cause dominates the small cases**: of the 104 failures (all ≤ 437), every one in
-  [123, 437] is "the square p² is not in R1". R1 is an interval of width ≈ n/6 just below n and
-  consecutive odd squares are ≈ 4√n apart, so the square rule *must* fail for some n ≡ 1 (mod 4)
-  below ≈ 576 — an obstruction of the rule "hole in R1", not of the construction.
-  The remaining 71 failures are ≤ 122: r4 (fold run too long, mainly n ≡ 2 mod 8, where the
-  1-triple costs a constant 15), and tiny boards (empty C-run, < 2 coins, …).
-* **The position inequalities are run lengths.** Each linear field of `Position6` is the length
-  of one free run, and equals exactly
-  `α·n + (linear in E, E_F, E_H) + γ(n mod 8)`, with E = 12m − 2n, E_F = 60F − 2n,
-  E_H = 120H − 2n, α ∈ {1/6, 1/10, 1/20} (TESTED identities, 0 mismatches n ≤ 6000). The two
-  binding ones bound m from both sides: **r23 ⇔ m ≳ 3N/40, r4 ⇔ m ≲ 3N/32** — the whole
-  position layer says "the number of odd-height columns is within N/120 of N/12", plus the
-  square field and the bank.
-* **Intrinsic counts**: 12·m_raw = N − (N mod 8) + 12·b₂ + 8·Σ_{i≥3} (−1)^i b_i (b_i the binary
-  digits of N; TESTED N ≤ 40000), equivalently m(N) = m(⌊N/4⌋) + #{odd k ∈ (N/8, N/4]}
-  (the board minus its two bottom rows is the board of N/4).
-* **Thresholds** (last n where the worst case violates a field), from the exact slack forms:
-  with Lean's own C3 bounds: r23 575, F_lt_a 463, r4 418, w 357, c_pos 106, sq (with
-  n − p² ≤ 4p + 3) 769; with the intrinsic digit bound: 175, 151, 178, 127, 66, 661; exact:
-  85, 61, 122, 59, 42, 437. So **the same specs could be proved in Lean from n ≈ 770 with the
-  existing count bounds**, and certificates would be needed only below that (vs 4096 now).
+* **The specs are true from n = 438 on** (TESTED to 20000; LEAN from 4096). 4096 is a property of
+  the proof of the inequalities, not of the construction.
+* **Failures (104, all ≤ 437) have two real causes.** (i) n ≡ 1 (mod 4): the square must lie in
+  R1, the top ≈ n/6 of (n/2, n], and consecutive odd squares are 4√n apart — every failure in
+  [123, 437] (33 values in all). (ii) The fold length a is fixed by the residue rule h ∈ {0,1}
+  and can leave its admissible window — R4 < 0 (26 values ≤ 122, γ = −15 for n ≡ 2 mod 8) or
+  R23 above x0 (n = 85). The rest (n ≤ 63) are tiny boards: empty C-run, bank of < 2 coins.
+* **The position layer has one free parameter and one invariant.** Slide h is the only linear
+  degree of freedom; h ↦ h + 2j trades 2j triples between fold and slide runs and preserves
+  c + h, κ, |W|, all parities and Σ = slack(r23) + slack(r4). With h free, the six linear
+  fields say only **a ∈ [≈ n/24, ≈ n/8]** (Lean takes a ≈ n/12); the window is non-empty for every
+  60 ≤ n ≤ 1200. (TESTED; the identities are one-line CAND.) In Lean's rule h is not even a
+  computed bit: **h = [n mod 8 ∈ {0,1,2,3}]** (TESTED to 20000; CAND: the parity of m is fixed by
+  the cell count).
+* **Intrinsic counts:** 12·m_raw = N − (N mod 8) + 12 b₂ + 8 Σ_{i≥3} (−1)^i b_i, i.e.
+  m(N) = m(⌊N/4⌋) + #{odd k ∈ (N/8, N/4]} (the board without its two bottom rows is the board of
+  N/4). TESTED N ≤ 40000.
+* **LEAN:** `linear_fields` (six linear Position6 fields, n ≥ 664), `position6_low` and
+  `bankspec6_low` (all of `PositionSpec6`, `BankSpec6` for n ≥ 2048), from the existing Lemma C3.
+  The binding inequality at 2048 is LF's AP-block budget `bank_core` (slack n/12 − O(log n)).
+* **Steered rules (TESTED):** hk (move pairs of triples until R4, R23 ≥ 0) + sq23 (put the square
+  in the odd run, R23 when R1 has no odd square): exceptions 104 → 54, largest 437 → 265, only
+  73 and 265 above 63.
+* **Negative:** centring a at n/12 (count-independent r4) breaks the square at n = odd squares.
 
-## In progress / next
+## Smallest precise statement that blocks a lower threshold
 
-* LEAN: the linear Position6 fields for n ≥ n₁ ≈ 600 from `params_counts` (no new count theory).
-* Rule modifications (exact sweeps, no search): square allowed in R23 with slide (h) choosing
-  the odd run; bank condition `hg` instead of `BankSpec6`; report the exceptional list.
+For the current rules: **r1Start ≤ p² fails at n = 437** (p = 19, p² = 361 < r1Start = 369,
+next odd square 441 > n); no argument about these rules can reach below 437. For the Lean proof
+of the existing rules the next obstruction is the AP-block budget `bank_core` (C3-worst case
+false up to n = 1661), then the square estimate n − p² ≤ 4p + 3 (≈ 770), then r23 (575).
