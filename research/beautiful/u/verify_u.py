@@ -11,6 +11,8 @@ Sections (each prints PASS/FAIL):
   6  Thue-Morse cancellation of runs (D affine in the index)
   7  non-locality: an odd tile with <= 1 element of S has two top elements far apart
   8  Phi in top coordinates
+  9  Proposition R (slide / fold), 3m - 2|S|, digit formula
+  10 doubly balanced patterns (4 | m), Thue-Morse blocks
 """
 import itertools, random, sys
 from fractions import Fraction
@@ -301,8 +303,83 @@ def sec8():
            "image = (N, 2N] up to O(log N) tops at the window ends", ok)
 
 
+# ---------------------------------------------------------------- 9
+def sec9():
+    # Proposition R: gap-free runs of triples are slides or folds; constant-D orders
+    ok = True
+    kinds = set()
+    for sx in (2, -2):
+        for sy in (2, -2):
+            for sr in (2, -2):
+                if sx + sy == 2 * sr:
+                    kinds.add(("sum", sx, sy, sr))
+                    ok &= sx == sy == sr
+                if sy - sx == 2 * sr:
+                    kinds.add(("diff", sx, sy, sr))
+                    ok &= sy == sr == -sx
+    ok &= len(kinds) == 4  # slide up/down, fold up/down
+    for _ in range(200):
+        r0 = random.randrange(201, 401, 2)
+        dl = random.randrange(4, 60, 4)
+        # slide {r-dl, r+dl | 2r}: order (x, 2r, y): D = 2*dl for every r
+        for i in range(10):
+            r = r0 + 2 * i
+            x, y, v = r - dl, r + dl, 2 * r
+            ok &= x + y == v and (0 * x - 1 * v + 2 * y) == 2 * dl
+        # fold {c-r, c+r | 2r}: order (s, v, b): D = -(2s+v) = -2c for every r
+        c = random.randrange(600, 900, 2)
+        for i in range(10):
+            r = r0 + 2 * i
+            s, b, v = c - r, c + r, 2 * r
+            ok &= s + v == b and (0 * s + 1 * v - 2 * b) == -2 * c
+    report("9a Proposition R: slopes force slide (sum type) or fold (difference type); "
+           "D = 2·radius resp. 2·centre along the run", ok)
+    # the single slide and the thirds: sign range of 3m - 2|S|
+    lo = hi = 0
+    for N in range(64, 20000, 2):
+        S = len(range((N // 4) + 1 + ((N // 4) % 2), N // 2 + 1, 2))
+        m = 0
+        for h in range(3, N.bit_length() + 2, 2):
+            m += (N >> (h - 1)) - (N >> h) - ((N // 2) >> (h - 1)) + ((N // 2) >> h)
+        lo, hi = min(lo, 3 * m - 2 * S), max(hi, 3 * m - 2 * S)
+    report("9b 3m - 2|S| takes both signs (so the single slide is critical)", lo < 0 < hi,
+           "range [%d, %d] for N < 20000" % (lo, hi))
+    # digit formula c_h = floor(N / 2^(h+1)) + b_(h-1)
+    ok = True
+    for N in range(2, 5000, 2):
+        for h in range(1, N.bit_length() + 2):
+            real = sum(1 for x in range(N // 2 + 1, N + 1) if v2(x) == h - 1) if N < 600 else \
+                (N >> (h - 1)) - (N >> h) - ((N // 2) >> (h - 1)) + ((N // 2) >> h)
+            ok &= real == (N >> (h + 1)) + ((N >> (h - 1)) & 1)
+    report("9c digit formula: #towers of height h = floor(N/2^(h+1)) + b_(h-1)", ok)
+
+
+# ---------------------------------------------------------------- 10
+def sec10():
+    ok = True
+    for m in range(2, 13):
+        exists = False
+        if m % 2 == 0:
+            for comb in itertools.combinations(range(m), m // 2):
+                if 2 * sum(comb) == m * (m - 1) // 2 and (m * (m - 1)) % 4 == 0:
+                    exists = True
+                    break
+        ok &= exists == (m % 4 == 0)
+    report("10a a doubly balanced sign pattern on m consecutive cells exists iff 4 | m", ok)
+    import sympy as sp
+    z = sp.symbols('z')
+    vals = []
+    for r in range(2, 6):
+        h = 1
+        for i in range(r):
+            h *= (1 - z ** (2 ** i))
+        vals.append((sp.diff(h, z).subs(z, 1), sp.diff(h, z, 2).subs(z, 1)))
+    report("10b Thue-Morse blocks h_r: h'(1) = 0 for r >= 2, h''(1) = 4 for r = 2 and 0 for r >= 3",
+           vals == [(0, 4), (0, 0), (0, 0), (0, 0)], str(vals))
+
+
 if __name__ == "__main__":
-    for f in (sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8):
+    for f in (sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10):
         f()
     print("ALL PASS" if ok_all else "SOME FAILED")
     sys.exit(0 if ok_all else 1)
