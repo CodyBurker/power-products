@@ -56,3 +56,40 @@ Relation to phase 1: my search (`pairs_search.py`) had both fives stretched the 
 (b + 2 twice: exact pairs exist but leave a hole in the b-block) or the baseline stretch 4 with
 a shared re-cut coin (no exact pair). The owner's exchange stretches the two fives in opposite
 directions (−d and +d) by swapping the sums: no hole, no shifted block.
+
+## Phase 2, global work (real clock; the times of the entries above from "05:00" on were estimated and run about 10 minutes ahead)
+
+**05:18 UTC** `scripts/build_pf.py` (modes fs / overlay / pairs): Agent N's builder with paired
+fives (and paired sixes). n = 87 exact check OK in every mode. `scripts/paired_sixes.py`: twelve
+consecutive odd numbers split into two sixes of equal torque (exhaustive; 144 splits). Commit 17d7974.
+
+**05:23 UTC** sweeps 39..4200: overlay 62 failures, last 437, 0 re-cuts; pairs 71 failures, last
+437, 0 re-cuts (FS: 70, last 437). All failures above 150 are FS's square failures.
+`scripts/lone.py`: after pairing all families the lone set has ≤ 6 tiles (pairs mode), least
+signed sum of order N. Steelyard balance ported to the paired inventory (last failure 874 / 858).
+Commit b5b5cca.
+
+**05:26 UTC** `lean/PairedSixes.lean` kernel-checked: sixA/sixB (ssum, D = 16 − x, balance at any
+levels, exponents = run x 2 12), slide_D_const, aPairs_D_const, fold/slide pair balance, rot_sum,
+fold_slider; later fold_trio. No sorry; axioms ⊆ {propext, Classical.choice, Quot.sound}.
+One error on the way: `ring` after a `simp` that had already closed the goal (removed).
+Commit 3acd951.
+
+**05:31 UTC** mode `cut`: parity of F and H repaired by cutting one column (8 = 3 + 5, 6 = 3 + 3)
+instead of keeping an old five / six. 39..4200: greedy balance 128 failures, last 525; steelyard
+last 858; never a re-cut. Lone set (cut): sizes 0..5, empty exactly for n ≡ 7 (mod 16).
+Commit 8269cb1.
+
+**05:37 UTC** experiments (inline snippets, `build_pf.build(n, 'cut', extra=…, hx=…)`):
+
+    # E11: for n in 1600..2111, extra in {0,1,2}x{0,1}^3: classify (fold%2, slide%2, #non-coin quads, window)
+    # E12: for n in 1600..1615, hx in 0..3: the same plus run lengths mod 4
+
+Result: the lone composition and the residues mod 4 of the free runs depend only on n mod 16;
+extra cuts that change m by 4 change nothing; those that change m by 2 (x10 = 1) leave an odd
+number of V-dominoes and the closure fails; `hx` (slide shifted by 4) toggles the first two
+O-runs mod 4 and frees n ≡ 8 (mod 16) of irregular quads. Table in `CANDIDATE_PAIRS.md` §4.
+Dead end recorded: voluntary cuts cannot normalise the runs (they move every boundary by a
+multiple of 4 or break the V-track's parity).
+
+**05:45 UTC** `PAIRED_FIVES_EVAL.md` (pursue) and `CANDIDATE_PAIRS.md` written.
