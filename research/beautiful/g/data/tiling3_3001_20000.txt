@@ -25,3 +25,10 @@
 8981 5 FAIL Fail: element 9025 not free
 9000 progress ok so far; failures 20
 9013 5 FAIL Fail: element 9025 not free
+9173 5 FAIL Fail: element 9409 not free
+9181 5 FAIL Fail: element 9409 not free
+9205 5 FAIL Fail: element 9409 not free
+9221 5 FAIL Fail: element 9409 not free
+9237 5 FAIL Fail: element 9409 not free
+9253 5 FAIL Fail: element 9409 not free
+9269 5 FAIL Fail: element 9409 not free

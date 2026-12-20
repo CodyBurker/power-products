@@ -45,12 +45,13 @@ def build1(n, opts=None):
     tau = n - 1 + n % 2
     p = None
     if n % 4 == 1:
-        p = isqrt(opts.get('pnum', 80) * N // 128)
-        if p % 2 == 0:
-            p -= 1
-        p -= 2 * opts.get('pdown', 0)
-        if not (p >= 3 and 4 * p <= N and 4 * p * p > N):
+        # p^2: the odd squares in (N/4, N], nearest to 5N/8 first; variant k takes the k-th
+        ps = [q for q in range(3, isqrt(N) + 1, 2) if 4 * q * q > N]
+        ps.sort(key=lambda q: (abs(8 * q * q - 5 * N), q))
+        k = opts.get('pk', 0)
+        if k >= len(ps):
             raise Fail("no p")
+        p = ps[k]
         cells[p] = cells[p][1:]
     Ls = {k: len(c) for k, c in cells.items()}
     if min(Ls.values()) < 3:
@@ -62,7 +63,10 @@ def build1(n, opts=None):
     one = 1 if r8 == 2 else 0       # the triple {1, v | v+1}
     mm = m - one                    # odd tiles from the two runs
     S = (tau - sigma) // 2 + 1
-    c = S - mm - eps
+    h = opts.get('h')
+    if h is None:                   # shift of the C-run's b' so that c is even
+        h = (S - mm - eps) % 2
+    c = S - mm - eps - h
     a = mm - c
     if a < F or c < 0:
         raise Fail("a < F")
@@ -84,7 +88,7 @@ def build1(n, opts=None):
             take([s, v, s + v])
             tiles.append(('tri', [(s, 1), (s + v, -1), (v, 1)]))
     for j in range(c):              # C-run  s' + b' = v'
-        b, v = tau + 2 + 2 * j, 2 * tau - 4 * (c - 1 - j)
+        b, v = tau + 2 + 2 * h + 2 * j, 2 * tau - 4 * (c - 1 - j)
         if one and j == c - 1:
             pass
         take([v - b, b, v])
@@ -184,7 +188,7 @@ def build1(n, opts=None):
     return f, info
 
 
-VARIANTS = [{}] + [{'onev': k} for k in range(1, 12)] + [{'pdown': k} for k in range(1, 6)]
+VARIANTS = [{}, {'h': 0}, {'h': 1}] + [{'onev': k} for k in range(1, 12)] + [{'pk': k} for k in range(1, 10)]
 
 
 def build(n, opts=None):
@@ -194,7 +198,7 @@ def build(n, opts=None):
     for var in VARIANTS:
         if var and 'onev' in var and n % 8 != 2:
             continue
-        if var and 'pdown' in var and n % 4 != 1:
+        if var and 'pk' in var and n % 4 != 1:
             continue
         o = dict(opts or {})
         o.update(var)
@@ -489,7 +493,7 @@ if __name__ == "__main__":
             if n % 1000 == 0:
                 print(n, "progress ok so far; failures", nfail, flush=True)
             if '-v' in flags:
-                print(n, n % 8, "ok", {k: info[k] for k in ('variant', 'repairs', 'swap', 'z', 'runsO', 'runsV')}, flush=True)
+                print(n, n % 8, "ok", {k: info[k] for k in ('variant', 'repairs', 'swap', 'z')}, flush=True)
         except Fail as ex:
             nfail += 1
             last = n
