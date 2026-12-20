@@ -121,6 +121,8 @@ def build(n, opts=None):
     diag = [x for x in pairs if x in free and (C - 2 * x) in Vfree]      # increasing x = outermost first
     a = len(diag)
     info['a'] = a
+    info['W'] = len(pairs)
+    info['c3'] = sum(1 for kk in cols if len(cols[kk]) == 3)
     # ---------------- 4a. the forced G at the square (class 1)
     Gs = []
     def makeG(xl, xr, vt, vd):
@@ -141,11 +143,14 @@ def build(n, opts=None):
     need = T3 - kG
     if need < 0:
         raise Fail("too many forced triples")
-    a1 = min(a, need)
-    if (len(free) - a1) % 2:
-        a1 -= 1
+    # LAW: the number of diagonal triples is the largest number <= a with the parity of the number
+    # of whole pairs (every other tile uses an even number of pairs).  It does not look at the demand.
+    a1 = a - (len(free) - a) % 2
     if a1 < 0:
         raise Fail("no diagonal triple to release")
+    if a1 > need:
+        raise Fail("more diagonal triples than columns that need one")
+    info['a1_old_rule'] = min(a, need) - (len(free) - min(a, need)) % 2
     released = diag[:a - a1]
     used_diag = diag[a - a1:]
     for x in used_diag:

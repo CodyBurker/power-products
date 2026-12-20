@@ -70,3 +70,20 @@ with exact verification.
 * `CANDIDATE_ANTIPODE.md` written (comparison of adjustment 6 §3, draft tally 20/12/3/5/11
   against 23/16/5/9/12, where the complexity moved, open points O1–O3).
 * Sweep 3..20000 still running (PID 28681).
+
+## 05:27–05:36 UTC — parity law, closed-form counts, proof sketch; sweep to 20000 done
+
+* The release bit is a law: a₁ = a − ((W − a) mod 2) (number of diagonal triples has the parity
+  of the number of whole pairs); it does not look at the demand. Builder changed to the law;
+  identical output to the old rule on 3..1500 (0 differences, same 187 failures).
+* Closed forms by n = 8q + r (PAPER, `PROOF_SKETCH.md` §2): a = q + (0,0,−1,0,0,1,0,0),
+  c3 = q + (0,0,1,1,0,0,1,1), W = 3q + (0,−2,0,1,1,0,2,2), released (0,0,1,1,1,1,0,0),
+  minimal triples k = T7 + (0,0,2,2,1,0,1,1). TESTED: `scripts/counts_check.py 16 2000000`:
+  1999985 ok, 0 failures; builder against closed forms on 128..1199 and 5000..5016: 1027 built,
+  0 mismatches.
+* Free doubles = one run of length ≡ 0 mod 4: PAPER (`PROOF_SKETCH.md` §3), from the base count
+  and the parity law.
+* Sweep run 1 (builder as of commit 1ba26b1, old release rule), n = 3..20000:
+  `range 3..20000: 19811 ok, 187 failures; last failure 621` (`data/sweep_3_20000_run1.txt`).
+* `PROOF_SKETCH.md` written: every obligation with status LEAN / PAPER / TESTED / OPEN. The only
+  OPEN ones are the room inequalities R1, R3, R4.

@@ -40,11 +40,11 @@ on its old side, (+y) → (−y, +2y); the sum is conserved and the size grows b
 [LEAN `flip_double`]. The loaded pairs are the top F + 2H elements of S that still have their
 double (F fives, H sixes); each five takes one plain pair from above S.
 
-**D. How many diagonal triples.** Every tile except a diagonal triple uses an even number of
-pairs. So the number of pairs outside the diagonal triples must be even. Use as many diagonal
-triples as the columns need (heights ≡ 3 mod 4), at most a; if the remainder of pairs is odd,
-leave the outermost diagonal pair open (its even exponent D0 stays in stock, next to the other
-unused doubles). [one bit; by n mod 8 it is 0,0,1,1,1,1,0,0]
+**D. How many diagonal triples (a parity law, not a table).** Every tile except a diagonal
+triple uses an even number of pairs. So the number of diagonal triples must have the parity of the
+number of pairs: use them all, or all but the outermost one (its even exponent D0 then stays in
+stock, next to the other unused doubles). The rule does not look at the columns. [By n mod 8 the
+outermost pair stays open in the classes 2, 3, 4, 5; PAPER, `PROOF_SKETCH.md` §2.]
 
 **E. Missing triples.** If the columns need k more triples than the diagonal gives
 (k = #columns of height ≡ 3 mod 4, ≥ 7, plus 0, 0, 2, 2, 1, 0, 1, 1 for n ≡ 0, …, 7 mod 8), make k
@@ -110,7 +110,7 @@ the release bit.
 **Exceptional cases.** Baseline 9: square pair, 1 + (N−2) = N−1, 1^(2^t), loose table,
 hole pair, window quad, its two forms, re-cut, parity switch. Here 5: square pair (with its
 echo, one form), 1 + (N−2) = N−1, 1^(2^t), release bit, parity switch. Eliminated: loose
-table, hole pair, window quad, two forms, re-cut. Introduced: release bit.
+table, hole pair, window quad, two forms, re-cut. Introduced: the parity law of the diagonal (one bit).
 
 **Independent choices.** Baseline 16. Here (the frame's choices are unchanged): columns
 separately; all-or-nothing bases; cell 1 kept out; five and six as single tiles; *pair from the
@@ -190,14 +190,15 @@ The numbers are a draft by the author of the candidate, not a cold review.
 
 ## 6. Precise open points
 
-* O1 (smallest blocking statement for a proof): for every n ≥ n₀ the four inequalities of §3
-  hold and a − c3 ∈ {0, 0, −1, −1, 0, 1, −1, −1} by n mod 8 (closed forms; TESTED 700 ≤ n ≤ 2400).
-  These are linear counts of the same kind as the baseline's `count_obl`, not yet written out.
+* O1 (smallest blocking statement for a proof): for every n ≥ n₀ the room inequalities R1, R3,
+  R4 of `PROOF_SKETCH.md` §5 (linear counts with O(log N) errors, of the same kind as the
+  baseline's `count_obl`). The class table itself (a, c3, the parity law, the number of minimal
+  triples) is now PAPER: `PROOF_SKETCH.md` §2, closed forms TESTED for 16 ≤ n ≤ 2·10⁶.
 * O2: a "seven" from pieces. Pieces of sum C have sizes 2 and 3, and three pieces never cancel,
   so sizes 4, 5, 6 are all one gets (PROVED on paper, elementary). A height-7 column therefore
   needs a true triple, and the fold capacity N/16 is exhausted by the diagonal: some sum-type
   triple (two small odd numbers and their sum) is unavoidable under the 3 + 4 packing.
-* O3: the release bit as a law rather than a rule.
+* O3 (settled, PAPER): the release bit is the parity law of §1.D.
 
 ## 7. Evidence record
 
