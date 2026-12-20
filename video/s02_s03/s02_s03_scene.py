@@ -526,7 +526,7 @@ class S02S03Preview(Scene):
         )
         self._wait_to(SEG["S02_L3d"]["end"] + 3.0)
 
-        # "But there is a far better way to check,"
+        # "Matching sixty-six digits settles the question." — digit strings fade; equation returns.
         self._play_at(
             SEG["S02_L4a"]["start"] + 0.02,
             *[FadeOut(o) for o in [self.digit_panels["L"][0], self.digit_panels["L"][1],
@@ -539,19 +539,25 @@ class S02S03Preview(Scene):
             *[FadeIn(o, shift=UP * 0.12) for o in self.eq_objs],
             run_time=0.80,
         )
-        # "...whole idea of the proof." — the equation settles with the equal sign glowing.
+        # "But it leaves us with a much better one." — the equation settles, equal sign glowing.
         self._play_at(
-            self._cue("S02_L4b", ["whole"], 0.34) - 0.10,
+            self._cue("S02_L4b", ["better"], 0.60) - 0.10,
             Indicate(self.eq_sign, color=GOLD, scale_factor=1.28),
             Indicate(self.left_label, color=INK, scale_factor=1.08),
             Indicate(self.right_label, color=INK, scale_factor=1.08),
             run_time=0.80,
         )
-        self._wait_to(SEG["S02_L4b"]["end"])
+        # "How would you find an equation like this yourself?" — the question lands on the equal sign.
+        self._play_at(
+            self._cue("S02_L4c", ["equation"], 0.35) - 0.10,
+            Indicate(self.eq_sign, color=GOLD, scale_factor=1.22),
+            run_time=0.85,
+        )
+        self._wait_to(SEG["S02_L4c"]["end"])
 
     # ------------------------------------------------------------------ transition
     def _transition_to_s03(self):
-        t = SEG["S02_L4b"]["end"] + 0.32
+        t = SEG["S02_L4c"]["end"] + 0.32
         self.chapter_03 = caption("03   ·   ONE PRIME AT A TIME", size=23, color=MUTED,
                                   weight="BOLD").to_corner(UL, buff=0.42)
         self._play_at(
@@ -566,7 +572,8 @@ class S02S03Preview(Scene):
 
     # ------------------------------------------------------------------ S03
     def _s03_criterion(self):
-        # L1a: 12 physically breaks into its prime factors (a discovery, not a caption).
+        # L1a "Let's take both sides apart.": 12 appears, then breaks into its prime
+        # factors as L1b names unique prime factorization (a discovery, not a caption).
         self.demo12 = NumberTile(12, size=0.82, state="base").move_to([0, -0.18, 0])
         self.demo_chips = VGroup(
             FactorChip(2, TWOS, size=0.52),
@@ -590,7 +597,7 @@ class S02S03Preview(Scene):
             run_time=0.55,
         )
         self._play_at(
-            self._cue("S03_L1a", ["product"], 0.28) - 0.05,
+            SEG["S03_L1b"]["start"] + 0.10,
             FadeOut(self.demo12, scale=0.35),
             FadeIn(self.demo_chips, scale=0.55),
             FadeIn(self.demo_dots, scale=0.5),
@@ -598,19 +605,19 @@ class S02S03Preview(Scene):
             run_time=0.80,
         )
         self._play_at(
-            self._cue("S03_L1a", ["exactly"], 0.66) - 0.10,
+            self._cue("S03_L1b", ["unique"], 0.52) - 0.10,
             Indicate(self.demo_chips, color=INK, scale_factor=1.10),
             Indicate(self.demo_caption, color=GOLD, scale_factor=1.04),
             run_time=0.72,
         )
-        self._wait_to(SEG["S03_L1a"]["end"] - 0.05)
+        self._wait_to(SEG["S03_L1b"]["end"] - 0.15)
         self._play(
             FadeOut(self.demo_chips), FadeOut(self.demo_dots),
             FadeOut(self.demo_caption),
-            run_time=0.45,
+            run_time=0.35,
         )
 
-        # L1b: the equivalence card writes on in sync with the sentence.
+        # L1c: the equivalence card writes on with the sentence.
         line1 = caption("two products are equal", size=46, color=INK).move_to([0, 0.22, 0])
         iff = MathTex(r"\Longleftrightarrow", font_size=64, color=GOLD).move_to([0, -0.33, 0])
         line2 = caption("every prime appears equally often on both sides", size=40, color=INK)
@@ -619,32 +626,21 @@ class S02S03Preview(Scene):
             line2.scale_to_fit_width(11.0)
         self.criterion = VGroup(line1, iff, line2)
         self._play_at(
-            SEG["S03_L1b"]["start"] + 0.08,
+            SEG["S03_L1c"]["start"] + 0.04,
             FadeIn(line1, shift=UP * 0.06),
-            run_time=0.55,
+            run_time=0.45,
         )
         self._play_at(
-            self._cue("S03_L1b", ["equal"], 0.20) - 0.10,
+            self._cue("S03_L1c", ["agree"], 0.16) - 0.10,
             FadeIn(iff, scale=0.7),
             run_time=0.42,
         )
         self._play_at(
-            self._cue("S03_L1b", ["every"], 0.42) - 0.12,
+            self._cue("S03_L1c", ["exactly"], 0.42) - 0.12,
             FadeIn(line2, shift=UP * 0.06),
             run_time=0.62,
         )
-        self._play_at(
-            self._cue("S03_L1b", ["same"], 0.70) - 0.05,
-            Indicate(line2, color=INK, scale_factor=1.025),
-            run_time=0.55,
-        )
-        self._wait_to(SEG["S03_L1b"]["end"] - 0.10)
-        self._play(
-            FadeOut(line1), FadeOut(iff), FadeOut(line2),
-            run_time=0.45,
-        )
-
-        # L1c: three prime badges appear; we will take them one at a time.
+        # "each prime ...": three prime badges appear; we will take them one at a time.
         self.prime_pos = {3: np.array([-0.58, PRIME_Y, 0.0]),
                           5: np.array([0.0, PRIME_Y, 0.0]),
                           2: np.array([0.58, PRIME_Y, 0.0])}
@@ -653,17 +649,21 @@ class S02S03Preview(Scene):
             for p, pos in self.prime_pos.items()
         }
         self._play_at(
-            SEG["S03_L1c"]["start"] + 0.08,
+            self._cue("S03_L1c", ["each"], 0.66) - 0.08,
             LaggedStart(*[FadeIn(self.prime_chips[p], scale=0.7) for p in (3, 5, 2)],
                         lag_ratio=0.22),
+            Indicate(line2, color=INK, scale_factor=1.025),
             run_time=0.78,
         )
         self._play_at(
-            self._cue("S03_L1c", ["prime"], 0.40) - 0.05,
-            Transform(self.prime_chips[3],
-                      FactorChip(3, TEAL, size=0.40).move_to(self.prime_pos[3])),
-            Indicate(self.prime_chips[3], color=TEAL, scale_factor=1.18),
+            self._cue("S03_L1c", ["either", "side"], 0.84) - 0.06,
+            *[Indicate(self.prime_chips[p], color=INK, scale_factor=1.12) for p in (3, 5, 2)],
             run_time=0.55,
+        )
+        self._wait_to(SEG["S03_L1c"]["end"] - 0.10)
+        self._play(
+            FadeOut(line1), FadeOut(iff), FadeOut(line2),
+            run_time=0.45,
         )
 
     def _dim_for_prime(self, active_keys, color, run_time=0.45):

@@ -15,7 +15,7 @@ Source material (master, read-only):
 **Deliverables in `video/s02_s03/build/`** (gitignored; regenerate with `render.sh`)
 
 - `S02_S03_preview.mp4` — 1920×1080, 30 fps, H.264 High / yuv420p, AAC 48 kHz stereo,
-  faststart, ~102.9 s
+  faststart, ~105.3 s
 - `S02_S03_contact_sheet.jpg` — timestamped frames from the final preview
 - `timing.json`, `narration.wav`, per-clause clips, Manim intermediates
 
@@ -25,15 +25,16 @@ Source material (master, read-only):
 |---|---|
 | 0.2–7.0 s | chapter 02; 22 ghost power slots (11 powers) appear; `n = 11`; the numbers 1–22 rise along the bottom rack, then fly into the equation as persistent base/exponent tiles |
 | 7.1–11.4 s | rule 1: numbers are checked in numerical order 1…22; each flashes in the equation and its rack slot ticks green; “every number used exactly once” |
-| 12.0–24.3 s | rule 2: the equation collapses into the two actual **66-digit products** (computed from `data_n11.json`), identical line for line; 3 s pause with “the same 66 digits”; equation returns |
-| 29.6–31.4 s | chapter 03 replaces 02 while the same equation and 22-slot rack persist |
-| 31.4–36.0 s | unique factorisation: the tile 12 physically breaks into 2 · 2 · 3 |
-| 36.0–46.2 s | equivalence card “two products are equal ⇔ every prime appears equally often on both sides”, then the three prime badges 3, 5, 2 queue up |
-| 46.2–61.1 s | **threes**: 3⁷ = 7 threes; 12 splits into 2,2,3 and its exponent 11 emits 11 more → 18; 6 splits into 2,3 and exponent 18 emits 18 → aligned 6×3 grids, check, tally row `3: 7 + 11 = 18 ✓ 18` |
-| 61.1–73.3 s | **fives**: anticipation beat with two empty “?” tally panels; 10²² → 22 fives; 5⁹ → 9, 20¹³ → 13, giving 9 + 13 = 22; aligned 22-token grids, tally row `5: 22 ✓ 9 + 13 = 22` |
-| 73.3–86.3 s | **twos**: every even base glows, small 2s stream toward paired counters that count up to **137** on each side; dimmed check and “we’ll come back”; tally row `2: 137 ✓ 137` (dimmed) |
-| 86.4–90.3 s | grey primes 7, 11, 13, 17, 19 with “no other prime divides any base” |
-| 90.3–102.9 s | “But wait…”: those numbers are in the rack; tiles 7, 11, 13, 17, 19 pulse; at “Where did seven go?” everything dims except tile 7, a gold ring and a question mark; 4 s pause; fade out |
+| 12.0–24.3 s | rule 2: the equation collapses into the two actual **66-digit products** (computed from `data_n11.json`), identical line for line; 3 s pause with “the same 66 digits” |
+| 24.3–33.2 s | “Matching sixty-six digits settles the question…”: digit strings fade, the equation returns; the equal sign glows on “better one” and pulses on “an equation like this” |
+| 33.5–35.0 s | chapter 03 replaces 02 while the same equation and 22-slot rack persist |
+| 35.0–41.8 s | unique factorisation: the tile 12 appears, then physically breaks into 2 · 2 · 3 on “Every positive integer has a unique prime factorization” |
+| 41.8–48.6 s | equivalence card “two products are equal ⇔ every prime appears equally often on both sides”, then the three prime badges 3, 5, 2 queue up on “each prime … on either side” |
+| 48.6–63.5 s | **threes**: 3⁷ = 7 threes; 12 splits into 2,2,3 and its exponent 11 emits 11 more → 18; 6 splits into 2,3 and exponent 18 emits 18 → aligned 6×3 grids, check, tally row `3: 7 + 11 = 18 ✓ 18` |
+| 63.5–75.7 s | **fives**: anticipation beat with two empty “?” tally panels; 10²² → 22 fives; 5⁹ → 9, 20¹³ → 13, giving 9 + 13 = 22; aligned 22-token grids, tally row `5: 22 ✓ 9 + 13 = 22` |
+| 75.7–88.8 s | **twos**: every even base glows, small 2s stream toward paired counters that count up to **137** on each side; dimmed check and “we’ll come back”; tally row `2: 137 ✓ 137` (dimmed) |
+| 88.8–92.7 s | grey primes 7, 11, 13, 17, 19 with “no other prime divides any base” |
+| 92.7–105.3 s | “But wait…”: those numbers are in the rack; tiles 7, 11, 13, 17, 19 pulse; at “Where did seven go?” everything dims except tile 7, a gold ring and a question mark; 4 s pause; fade out |
 
 ## Mathematical data and verification
 
@@ -54,7 +55,7 @@ data file cannot silently render.
 ## Narration and synchronization
 
 - Same local, free voice as S01: **Kokoro 0.6.1 ONNX**, voice `am_michael`, speed `0.90`.
-- S02–S03 text is split only at natural clause boundaries into 28 clips
+- S02–S03 text is split only at natural clause boundaries into 29 clips
   (`narration.py`); the module asserts that the concatenated clips reproduce the
   approved script exactly.
 - Measured clip durations and tuned gaps build `timing.json` and `narration.wav`.

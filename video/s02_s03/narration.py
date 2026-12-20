@@ -20,13 +20,13 @@ LINES = {
         "number with sixty-six digits. You could multiply them out."
     ),
     "S02_L4": (
-        "But there is a far better way to check, and it turns out to be the whole "
-        "idea of the proof."
+        "Matching sixty-six digits settles the question. But it leaves us with a "
+        "much better one. How would you find an equation like this yourself?"
     ),
     "S03_L1": (
-        "Every whole number is a product of primes in exactly one way. So two "
-        "products are equal exactly when every prime appears the same number of "
-        "times on both sides. Let's count, one prime at a time."
+        "Let's take both sides apart. Every positive integer has a unique prime "
+        "factorization. If the products agree, we should find exactly as many "
+        "copies of each prime on either side."
     ),
     "S03_L2": (
         "Threes first. On the left, three to the seventh gives seven threes. "
@@ -64,13 +64,14 @@ SEGMENTS = [
     ("S02_L3c", "S02_L3", "Each side is a number with sixty-six digits.", 0.30),
     ("S02_L3d", "S02_L3", "You could multiply them out.", 3.00),
 
-    ("S02_L4a", "S02_L4", "But there is a far better way to check,", 0.25),
-    ("S02_L4b", "S02_L4", "and it turns out to be the whole idea of the proof.", 1.80),
+    ("S02_L4a", "S02_L4", "Matching sixty-six digits settles the question.", 0.30),
+    ("S02_L4b", "S02_L4", "But it leaves us with a much better one.", 0.32),
+    ("S02_L4c", "S02_L4", "How would you find an equation like this yourself?", 1.80),
 
-    ("S03_L1a", "S03_L1", "Every whole number is a product of primes in exactly one way.", 0.35),
-    ("S03_L1b", "S03_L1", "So two products are equal exactly when every prime appears the same "
-                              "number of times on both sides.", 0.35),
-    ("S03_L1c", "S03_L1", "Let's count, one prime at a time.", 0.55),
+    ("S03_L1a", "S03_L1", "Let's take both sides apart.", 0.35),
+    ("S03_L1b", "S03_L1", "Every positive integer has a unique prime factorization.", 0.35),
+    ("S03_L1c", "S03_L1", "If the products agree, we should find exactly as many "
+                              "copies of each prime on either side.", 0.55),
 
     ("S03_L2a", "S03_L2", "Threes first.", 0.35),
     ("S03_L2b", "S03_L2", "On the left, three to the seventh gives seven threes.", 0.30),
