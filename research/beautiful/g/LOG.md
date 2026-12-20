@@ -117,3 +117,18 @@ was ~23:15–23:30 UTC)
   Gadgets: neighbour quad (square), 1-triple at Q1∩W, P-host quad, window quad.
 * tiling3.py rewritten (no search; obligations raise); old version kept as tiling3_search.py.
   v3.1 TESTED every n in [726, 3000]; failures ≤ 725 only (square window at small N).
+
+## 2026-12-20 ~04:00–06:00 UTC — round 3b: PROOF.md for CL's slide design
+
+* Owner's adjustment 3: CL's slide design primary; v3.1 fallback. Owner's adjustment 4 (relayed):
+  Lean-first; PROOF.md is the blueprint; threshold n ≥ 4096; integer forms; align with LN/LC.
+* bounds.py: every position/bank inequality linear in m, F, H; worst case over n mod 8 and the
+  0/1 slides with LC's Lean C3 constants → αN − βt − γ with α > β/630; margins at N = 8192:
+  P3 128 (binding), P2 171, P7 172, P6 176, P1 197, P4 275, P5 352, B2 308, B1 1786. Holds for
+  N ≥ 4096 too.
+* proof_check.py: search-free build from the formulas; first bug was mine (block-start of the
+  empty top block), fixed before the sweep. Sweep [4096, 30000]: all pass.
+* Observations: hole pair only for n ≡ 1 (mod 8); window-quad count = parity-switch count over
+  the range (unexplained).
+* PROOF.md §0–§10 pushed in three commits; TILING3: LN correction + G1–G4 status paragraph.
+

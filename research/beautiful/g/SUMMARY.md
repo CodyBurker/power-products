@@ -1,5 +1,30 @@
 # Agent G — Simplification of Design L: SUMMARY (round 3, 2026-12-20; round 2 below)
 
+## Round 3b — PROOF.md: the slide design (CL, primary) proved completely for n ≥ 4096
+
+* **PROOF.md** (PAPER; blueprint for Lean, owner's adjustment 4): CL's slide design, every
+  parameter a closed function of n, Lemma C3 in LC's Lean form (|12m − N| ≤ 6t + 78,
+  |60F − N| ≤ 15t + 183, |120H − N| ≤ 30t + 337), the layout partition (Lemma 3.1), position
+  inequalities P1–P7 and bank inequalities B1–B2 as integer linear inequalities provable from C3 +
+  630t ≤ N (LC `log_mul_le`) — **threshold N ≥ 8192 (n ≥ 4096), worst margin 128 (P3)**; they hold
+  already for N ≥ 4096. Parities (CL Thm 4, reproduced), closure (hole pair, window quad, fives'
+  pairs, re-cuts from the top of R4), coverage, |D| table for every tile type incl. the 1-triple
+  (N − 3), hole-pair and window quads (≤ N + 8): M = 2N; hsmall of LN's unsorted greedy holds since
+  Σ over C-triples ≥ 4c² > 2N. §8 maps every hypothesis of `solution_of_inventory_unsorted`.
+* **TESTED** (`proof_check.py`, built from PROOF.md formulas alone, every numbered statement
+  asserted, exact end-to-end check): every n in [4096, 30000], all pass
+  (data/proof_check_4096_30000.txt, "25905 values of n, ALL CHECKS PASSED"); samples to 10^6 and
+  [2048, 4095] in data/proof_check_samples.txt, data/proof_check_2048_4095.txt.
+* No flaw found in CL's construction; the flush layout (v3.1) is not better (CL N2 confirmed).
+* TILING3 §1 corrected: #bases − #exponents = 0, −2, +2, 0 (LN).
+
+### Computation records (round 3b)
+
+| result | implementation (commit) | parameters | search | range | failures | completion line |
+|---|---|---|---|---|---|---|
+| slide design, PROOF.md | `proof_check.py` @ ed67f59 | none (formulas) | no | every n in [4096, 30000] | 0 | data/proof_check_4096_30000.txt: "range 4096..30000 step 1: 25905 values of n, ALL CHECKS PASSED" / "EXIT 0" |
+| margins | `bounds.py` @ a884b2f | C3 Lean constants | — | all N ≥ 8192 (symbolic) | 0 | "ALL INEQUALITIES PROVED FOR N >= 8192" |
+
 ## Round 3 — Tiling v3.1 (`TILING3.md`, `tiling3.py`)
 
 * **Theorem G3.1** (PAPER modulo gaps G1–G4 of TILING3 §12; TESTED every n in [726, 20000]

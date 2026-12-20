@@ -698,4 +698,22 @@ The flush layout (v3.1) is not better: CL's N2 holds (P is odd for every even n 
 
 ## 10. TESTED (exact; `proof_check.py`, `bounds.py`)
 
-RESULTS_PENDING
+All checks are exact integer computations; `lite.check` verifies the end-to-end criterion
+(1..2n used exactly once; every prime's exponent balanced, via a smallest-prime-factor table).
+`proof_check.py` (commit ed67f59) builds from
+the formulas of §3–§5 only; every numbered statement is an `assert` with its number; nothing is
+retried.
+
+| run | range | result | completion line |
+|---|---|---|---|
+| main | every n in [4096, 30000] (all n mod 8) | ALL CHECKS PASSED (25905 values) | data/proof_check_4096_30000.txt: "range 4096..30000 step 1: 25905 values of n, ALL CHECKS PASSED", "EXIT 0" |
+| samples | n = 30001 + 9973j ≤ 10^6; [999993, 10^6]; [524281, 524296]; [262137, 262152] | see file | data/proof_check_samples.txt |
+| below threshold | every n in [2048, 4095] | see file | data/proof_check_2048_4095.txt |
+| margins | `bounds.py` (13), (12), (12 --sharp) | ALL INEQUALITIES PROVED FOR N ≥ 8192 (and ≥ 4096) | stdout, reproduced in §4.2/§7.3 |
+
+Main-run statistics: window quad used 12953 times; parity switch 12953 times (equal counts — observed,
+not explained; the window quad's D is odd); max re-cut blocks k = 125; hole pair only for n ≡ 1 (mod 8) (3238 times),
+never for n ≡ 5 (CL's remark, confirmed). Exact minimum margins over [4096, 30000] (value, n):
+B1 10K − κ: (1990, 4105); B2 K − 2: (333, 4105); P1: (209, 4098); P2: (203, 4100);
+P3: (134, 4102); P4: (338, 4116); P5: (402, 4097); P6: (201, 4097); P7 |R4| − 4k: (256, 4106);
+hsmall 10K + Σ_small − 2N: ≥ 1018357. All exact minima exceed the paper lower bounds of §4.2.
