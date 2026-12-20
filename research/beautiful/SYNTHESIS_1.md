@@ -191,3 +191,36 @@ here has a self-contained staircase proof, to be re-checked by H.
   coin is a quad with pattern + − − + → parity forces the free pair 1^z → n ≡ 1 forces the
   square → n ≡ 2 uses the number 1 → both triple orientations are forced (each holds ≤ N/16,
   ≈ N/15 are needed). Not forced: the ladder as such, the exact inventory, the triple families.
+
+## 9. Adversarial review R (2026-12-20; `exp/beauty-r`, r/SUMMARY.md, a502c72)
+
+Independent reviewer, own code. CONFIRMED: B's Theorem E and Corollary W (513 height multisets,
+own brute force); C's AP-quad values, ladder, greedy, parity and the bound |D| < 3N/4 for tiles
+inside E(N); D's end table, Run Lemma, γ table; D2's 16 rows as tilings (every N' of each class
+in [40, 40000)); the 64 terminal cases as tilings; the frame lemma end to end on X's tilings at
+N = 256, 260, 262 (packing and balance redone, exact integer products).
+Gaps and errors, with repairs:
+- B-G1: Theorem R's paper margins (≈ 24ℓ + 80) put the paper threshold near N₀ ≈ 2^20; 2^14 is
+  computation only. B-G2: the board for n ≡ 6 (mod 8) (loose 1, column 1 of height t − 1) is
+  missing. B-G3: the terminal piece has 2–5 cells. "Total height changes by ≤ 2" needs the
+  virtual-cell convention.
+- C1: the 3N/4 bound fails for tiles containing the number 1 (e.g. {1, v | v+1}, |D| ≈ N) and
+  fixed items cannot be mirrored; repair: start the greedy from the exceptional value,
+  M' ≤ N, final bound unchanged. C2: "one rung per step plus one spare" does not replicate the
+  two-per-scale ladder the unconditional lemma needs; repair: two per scale plus two spares, or
+  three rungs at the top scale (reach 20·2^J − 10 ≥ 3N/2 + 10). C3: the tiling layer must
+  supply the ladder (disjointness is not enough).
+- D1 (real, repaired by R): the eighth-site rows need the 4-block aligned ≡ 1 (mod 4), which
+  depends on N' mod 32; shifted-block tilings found and checked for all four rows.
+- D2 (ERROR): "R = 1 reserve quad suffices" is false (3→3 then T0 into 3→2 leaves none);
+  R = 2 is closed; rows then valid for N' > 212. D3 (ERROR): eighth-site reserves must be
+  carried in every class, not only for n ≡ 1; the 7N/8 site is never used. D4: the third
+  step-2 quad per generation for the ladder is not in Q(n).
+- **D5 (substantial): the terminal step for n ≡ 1 needs runways at α_p = p²/N, which depends on
+  the target; many targets share one base, so the base would need runways everywhere or an
+  insertion lemma — neither exists.** Smallest repair: handle targets n ≡ 1 (mod 4) by the
+  explicit design.
+- Missing for a complete inductive proof: a base window satisfying every invariant (none
+  exists yet), D5, and the small repairs above.
+Consequence: the recursion is currently an explanation with PAPER components, not a proof; the
+explicit design (G, Tiling v3) carries the candidate proof.

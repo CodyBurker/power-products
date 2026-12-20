@@ -35,6 +35,8 @@ Round 2 starting with the owner's adjusted allocation.
 | B | exact packing theorem E + exact reserve theorem R done on paper (b/EXACT.md, 71ec6a7); idle | exp/beauty-b |
 | A | round 1 complete; idle | exp/beauty-a |
 
+| R (new) | adversarial review of B/C/D layers done (r/SUMMARY.md, a502c72): cores confirmed, 2 errors + gaps in D's invariant, D5 substantial; idle | exp/beauty-r |
+
 ## Old obligations still being closed (certified proofs; not part of the research)
 - Certificate library build (main checkout, at n ≈ 2970 of 4099 at 23:21 UTC) → compile
   `PowerProductsBinary.lean`, run `scripts/check_binary.sh --full` in the exp/binary-final
