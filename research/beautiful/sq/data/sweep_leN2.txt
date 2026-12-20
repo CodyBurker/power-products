@@ -4622,3 +4622,314 @@
 18749 leN2 p=135 0.4860 R1 L=1564 off=1300 h=1 c=1562 ok 
 18753 leN2 p=135 0.4859 R1 L=1564 off=1299 h=0 c=1564 ok 
 18757 leN2 p=135 0.4858 R1 L=1566 off=1298 h=1 c=1564 FAIL Fail: free set: no closure (z / repairs / swap)
+18761 leN2 p=135 0.4857 R1 L=1564 off=1295 h=0 c=1564 ok 
+18765 leN2 p=135 0.4856 R1 L=1566 off=1294 h=1 c=1564 ok 
+18769 leN2 p=137 0.5000 R1 L=1566 off=1565 h=0 c=1566 ok 
+18773 leN2 p=137 0.4999 R1 L=1568 off=1564 h=1 c=1566 FAIL Fail: free set: no closure (z / repairs / swap)
+18777 leN2 p=137 0.4998 R1 L=1566 off=1561 h=0 c=1566 ok 
+18781 leN2 p=137 0.4997 R1 L=1568 off=1560 h=1 c=1566 ok 
+18785 leN2 p=137 0.4996 R1 L=1566 off=1557 h=0 c=1566 ok 
+18789 leN2 p=137 0.4995 R1 L=1568 off=1556 h=1 c=1566 FAIL Fail: free set: no closure (z / repairs / swap)
+18793 leN2 p=137 0.4994 R1 L=1566 off=1553 h=0 c=1566 ok 
+18797 leN2 p=137 0.4993 R1 L=1568 off=1552 h=1 c=1566 ok 
+18801 leN2 p=137 0.4991 R1 L=1568 off=1551 h=0 c=1568 ok 
+18805 leN2 p=137 0.4990 R1 L=1570 off=1550 h=1 c=1568 FAIL Fail: free set: no closure (z / repairs / swap)
+18809 leN2 p=137 0.4989 R1 L=1568 off=1547 h=0 c=1568 ok 
+18813 leN2 p=137 0.4988 R1 L=1570 off=1546 h=1 c=1568 ok 
+18817 leN2 p=137 0.4987 R1 L=1568 off=1543 h=0 c=1568 ok 
+18821 leN2 p=137 0.4986 R1 L=1570 off=1542 h=1 c=1568 FAIL Fail: free set: no closure (z / repairs / swap)
+18825 leN2 p=137 0.4985 R1 L=1568 off=1539 h=0 c=1568 ok 
+18829 leN2 p=137 0.4984 R1 L=1570 off=1538 h=1 c=1568 ok 
+18833 leN2 p=137 0.4983 R1 L=1570 off=1537 h=0 c=1570 ok 
+18837 leN2 p=137 0.4982 R1 L=1572 off=1536 h=1 c=1570 FAIL Fail: free set: no closure (z / repairs / swap)
+18841 leN2 p=137 0.4981 R1 L=1570 off=1533 h=0 c=1570 ok 
+18845 leN2 p=137 0.4980 R1 L=1572 off=1532 h=1 c=1570 ok 
+18849 leN2 p=137 0.4979 R1 L=1570 off=1529 h=0 c=1570 ok 
+18853 leN2 p=137 0.4978 R1 L=1572 off=1528 h=1 c=1570 FAIL Fail: free set: no closure (z / repairs / swap)
+18857 leN2 p=137 0.4977 R1 L=1570 off=1525 h=0 c=1570 ok 
+18861 leN2 p=137 0.4976 R1 L=1572 off=1524 h=1 c=1570 ok 
+18865 leN2 p=137 0.4975 R1 L=1572 off=1523 h=0 c=1572 ok 
+18869 leN2 p=137 0.4974 R1 L=1574 off=1522 h=1 c=1572 FAIL Fail: free set: no closure (z / repairs / swap)
+18873 leN2 p=137 0.4972 R1 L=1572 off=1519 h=0 c=1572 ok 
+18877 leN2 p=137 0.4971 R1 L=1574 off=1518 h=1 c=1572 ok 
+18881 leN2 p=137 0.4970 R1 L=1574 off=1517 h=0 c=1574 ok 
+18885 leN2 p=137 0.4969 R1 L=1576 off=1516 h=1 c=1574 FAIL Fail: free set: no closure (z / repairs / swap)
+18889 leN2 p=137 0.4968 R1 L=1574 off=1513 h=0 c=1574 ok 
+18893 leN2 p=137 0.4967 R1 L=1576 off=1512 h=1 c=1574 ok 
+18897 leN2 p=137 0.4966 R1 L=1576 off=1511 h=0 c=1576 ok 
+18901 leN2 p=137 0.4965 R1 L=1578 off=1510 h=1 c=1576 FAIL Fail: free set: no closure (z / repairs / swap)
+18905 leN2 p=137 0.4964 R1 L=1576 off=1507 h=0 c=1576 ok 
+18909 leN2 p=137 0.4963 R1 L=1578 off=1506 h=1 c=1576 ok 
+18913 leN2 p=137 0.4962 R1 L=1576 off=1503 h=0 c=1576 ok 
+18917 leN2 p=137 0.4961 R1 L=1578 off=1502 h=1 c=1576 FAIL Fail: free set: no closure (z / repairs / swap)
+18921 leN2 p=137 0.4960 R1 L=1576 off=1499 h=0 c=1576 ok 
+18925 leN2 p=137 0.4959 R1 L=1578 off=1498 h=1 c=1576 ok 
+18929 leN2 p=137 0.4958 R1 L=1578 off=1497 h=0 c=1578 ok 
+18933 leN2 p=137 0.4957 R1 L=1580 off=1496 h=1 c=1578 FAIL Fail: free set: no closure (z / repairs / swap)
+18937 leN2 p=137 0.4956 R1 L=1578 off=1493 h=0 c=1578 ok 
+18941 leN2 p=137 0.4955 R1 L=1580 off=1492 h=1 c=1578 ok 
+18945 leN2 p=137 0.4954 R1 L=1578 off=1489 h=0 c=1578 ok 
+18949 leN2 p=137 0.4953 R1 L=1580 off=1488 h=1 c=1578 FAIL Fail: free set: no closure (z / repairs / swap)
+18953 leN2 p=137 0.4951 R1 L=1578 off=1485 h=0 c=1578 ok 
+18957 leN2 p=137 0.4950 R1 L=1580 off=1484 h=1 c=1578 ok 
+18961 leN2 p=137 0.4949 R1 L=1580 off=1483 h=0 c=1580 ok 
+18965 leN2 p=137 0.4948 R1 L=1582 off=1482 h=1 c=1580 FAIL Fail: free set: no closure (z / repairs / swap)
+18969 leN2 p=137 0.4947 R1 L=1580 off=1479 h=0 c=1580 ok 
+18973 leN2 p=137 0.4946 R1 L=1582 off=1478 h=1 c=1580 ok 
+18977 leN2 p=137 0.4945 R1 L=1580 off=1475 h=0 c=1580 ok 
+18981 leN2 p=137 0.4944 R1 L=1582 off=1474 h=1 c=1580 FAIL Fail: free set: no closure (z / repairs / swap)
+18985 leN2 p=137 0.4943 R1 L=1580 off=1471 h=0 c=1580 ok 
+18989 leN2 p=137 0.4942 R1 L=1582 off=1470 h=1 c=1580 ok 
+18993 leN2 p=137 0.4941 R1 L=1582 off=1469 h=0 c=1582 ok 
+18997 leN2 p=137 0.4940 R1 L=1584 off=1468 h=1 c=1582 FAIL Fail: free set: no closure (z / repairs / swap)
+19001 leN2 p=137 0.4939 R1 L=1582 off=1465 h=0 c=1582 ok 
+19005 leN2 p=137 0.4938 R1 L=1584 off=1464 h=1 c=1582 ok 
+19009 leN2 p=137 0.4937 R1 L=1584 off=1463 h=0 c=1584 ok 
+19013 leN2 p=137 0.4936 R1 L=1586 off=1462 h=1 c=1584 FAIL Fail: free set: no closure (z / repairs / swap)
+19017 leN2 p=137 0.4935 R1 L=1584 off=1459 h=0 c=1584 ok 
+19021 leN2 p=137 0.4934 R1 L=1586 off=1458 h=1 c=1584 ok 
+19025 leN2 p=137 0.4933 R1 L=1586 off=1457 h=0 c=1586 ok 
+19029 leN2 p=137 0.4932 R1 L=1588 off=1456 h=1 c=1586 FAIL Fail: free set: no closure (z / repairs / swap)
+19033 leN2 p=137 0.4931 R1 L=1586 off=1453 h=0 c=1586 ok 
+19037 leN2 p=137 0.4930 R1 L=1588 off=1452 h=1 c=1586 ok 
+19041 leN2 p=137 0.4929 R1 L=1586 off=1449 h=0 c=1586 ok 
+19045 leN2 p=137 0.4928 R1 L=1588 off=1448 h=1 c=1586 FAIL Fail: free set: no closure (z / repairs / swap)
+19049 leN2 p=137 0.4927 R1 L=1586 off=1445 h=0 c=1586 ok 
+19053 leN2 p=137 0.4925 R1 L=1588 off=1444 h=1 c=1586 ok 
+19057 leN2 p=137 0.4924 R1 L=1588 off=1443 h=0 c=1588 ok 
+19061 leN2 p=137 0.4923 R1 L=1590 off=1442 h=1 c=1588 FAIL Fail: free set: no closure (z / repairs / swap)
+19065 leN2 p=137 0.4922 R1 L=1588 off=1439 h=0 c=1588 ok 
+19069 leN2 p=137 0.4921 R1 L=1590 off=1438 h=1 c=1588 ok 
+19073 leN2 p=137 0.4920 R1 L=1588 off=1435 h=0 c=1588 ok 
+19077 leN2 p=137 0.4919 R1 L=1590 off=1434 h=1 c=1588 FAIL Fail: free set: no closure (z / repairs / swap)
+19081 leN2 p=137 0.4918 R1 L=1588 off=1431 h=0 c=1588 ok 
+19085 leN2 p=137 0.4917 R1 L=1590 off=1430 h=1 c=1588 ok 
+19089 leN2 p=137 0.4916 R1 L=1590 off=1429 h=0 c=1590 ok 
+19093 leN2 p=137 0.4915 R1 L=1592 off=1428 h=1 c=1590 FAIL Fail: free set: no closure (z / repairs / swap)
+19097 leN2 p=137 0.4914 R1 L=1590 off=1425 h=0 c=1590 ok 
+19101 leN2 p=137 0.4913 R1 L=1592 off=1424 h=1 c=1590 ok 
+19105 leN2 p=137 0.4912 R1 L=1590 off=1421 h=0 c=1590 ok 
+19109 leN2 p=137 0.4911 R1 L=1592 off=1420 h=1 c=1590 FAIL Fail: free set: no closure (z / repairs / swap)
+19113 leN2 p=137 0.4910 R1 L=1590 off=1417 h=0 c=1590 ok 
+19117 leN2 p=137 0.4909 R1 L=1592 off=1416 h=1 c=1590 ok 
+19121 leN2 p=137 0.4908 R1 L=1592 off=1415 h=0 c=1592 ok 
+19125 leN2 p=137 0.4907 R1 L=1594 off=1414 h=1 c=1592 FAIL Fail: free set: no closure (z / repairs / swap)
+19129 leN2 p=137 0.4906 R1 L=1592 off=1411 h=0 c=1592 ok 
+19133 leN2 p=137 0.4905 R1 L=1594 off=1410 h=1 c=1592 ok 
+19137 leN2 p=137 0.4904 R1 L=1594 off=1409 h=0 c=1594 ok 
+19141 leN2 p=137 0.4903 R1 L=1596 off=1408 h=1 c=1594 FAIL Fail: free set: no closure (z / repairs / swap)
+19145 leN2 p=137 0.4902 R1 L=1594 off=1405 h=0 c=1594 ok 
+19149 leN2 p=137 0.4901 R1 L=1596 off=1404 h=1 c=1594 ok 
+19153 leN2 p=137 0.4900 R1 L=1596 off=1403 h=0 c=1596 ok 
+19157 leN2 p=137 0.4899 R1 L=1598 off=1402 h=1 c=1596 FAIL Fail: free set: no closure (z / repairs / swap)
+19161 leN2 p=137 0.4898 R1 L=1596 off=1399 h=0 c=1596 ok 
+19165 leN2 p=137 0.4897 R1 L=1598 off=1398 h=1 c=1596 ok 
+19169 leN2 p=137 0.4896 R1 L=1596 off=1395 h=0 c=1596 ok 
+19173 leN2 p=137 0.4895 R1 L=1598 off=1394 h=1 c=1596 FAIL Fail: free set: no closure (z / repairs / swap)
+19177 leN2 p=137 0.4894 R1 L=1596 off=1391 h=0 c=1596 ok 
+19181 leN2 p=137 0.4893 R1 L=1598 off=1390 h=1 c=1596 ok 
+19185 leN2 p=137 0.4892 R1 L=1598 off=1389 h=0 c=1598 ok 
+19189 leN2 p=137 0.4891 R1 L=1600 off=1388 h=1 c=1598 FAIL Fail: free set: no closure (z / repairs / swap)
+19193 leN2 p=137 0.4890 R1 L=1598 off=1385 h=0 c=1598 ok 
+19197 leN2 p=137 0.4889 R1 L=1600 off=1384 h=1 c=1598 ok 
+19201 leN2 p=137 0.4888 R1 L=1600 off=1383 h=0 c=1600 ok 
+19205 leN2 p=137 0.4886 R1 L=1602 off=1382 h=1 c=1600 FAIL Fail: free set: no closure (z / repairs / swap)
+19209 leN2 p=137 0.4885 R1 L=1600 off=1379 h=0 c=1600 ok 
+19213 leN2 p=137 0.4884 R1 L=1602 off=1378 h=1 c=1600 ok 
+19217 leN2 p=137 0.4883 R1 L=1602 off=1377 h=0 c=1602 ok 
+19221 leN2 p=137 0.4882 R1 L=1604 off=1376 h=1 c=1602 FAIL Fail: free set: no closure (z / repairs / swap)
+19225 leN2 p=137 0.4881 R1 L=1602 off=1373 h=0 c=1602 ok 
+19229 leN2 p=137 0.4880 R1 L=1604 off=1372 h=1 c=1602 ok 
+19233 leN2 p=137 0.4879 R1 L=1602 off=1369 h=0 c=1602 ok 
+19237 leN2 p=137 0.4878 R1 L=1604 off=1368 h=1 c=1602 FAIL Fail: free set: no closure (z / repairs / swap)
+19241 leN2 p=137 0.4877 R1 L=1602 off=1365 h=0 c=1602 ok 
+19245 leN2 p=137 0.4876 R1 L=1604 off=1364 h=1 c=1602 ok 
+19249 leN2 p=137 0.4875 R1 L=1604 off=1363 h=0 c=1604 ok 
+19253 leN2 p=137 0.4874 R1 L=1606 off=1362 h=1 c=1604 FAIL Fail: free set: no closure (z / repairs / swap)
+19257 leN2 p=137 0.4873 R1 L=1604 off=1359 h=0 c=1604 ok 
+19261 leN2 p=137 0.4872 R1 L=1606 off=1358 h=1 c=1604 ok 
+19265 leN2 p=137 0.4871 R1 L=1606 off=1357 h=0 c=1606 ok 
+19269 leN2 p=137 0.4870 R1 L=1608 off=1356 h=1 c=1606 FAIL Fail: free set: no closure (z / repairs / swap)
+19273 leN2 p=137 0.4869 R1 L=1606 off=1353 h=0 c=1606 ok 
+19277 leN2 p=137 0.4868 R1 L=1608 off=1352 h=1 c=1606 ok 
+19281 leN2 p=137 0.4867 R1 L=1608 off=1351 h=0 c=1608 ok 
+19285 leN2 p=137 0.4866 R1 L=1610 off=1350 h=1 c=1608 FAIL Fail: free set: no closure (z / repairs / swap)
+19289 leN2 p=137 0.4865 R1 L=1608 off=1347 h=0 c=1608 ok 
+19293 leN2 p=137 0.4864 R1 L=1610 off=1346 h=1 c=1608 ok 
+19297 leN2 p=137 0.4863 R1 L=1608 off=1343 h=0 c=1608 ok 
+19301 leN2 p=137 0.4862 R1 L=1610 off=1342 h=1 c=1608 FAIL Fail: free set: no closure (z / repairs / swap)
+19305 leN2 p=137 0.4861 R1 L=1608 off=1339 h=0 c=1608 ok 
+19309 leN2 p=137 0.4860 R1 L=1610 off=1338 h=1 c=1608 ok 
+19313 leN2 p=137 0.4859 R1 L=1610 off=1337 h=0 c=1610 ok 
+19317 leN2 p=137 0.4858 R1 L=1612 off=1336 h=1 c=1610 FAIL Fail: free set: no closure (z / repairs / swap)
+19321 leN2 p=139 0.5000 R1 L=1610 off=1609 h=0 c=1610 ok 
+19325 leN2 p=139 0.4999 R1 L=1612 off=1608 h=1 c=1610 ok 
+19329 leN2 p=139 0.4998 R1 L=1610 off=1605 h=0 c=1610 ok 
+19333 leN2 p=139 0.4997 R1 L=1612 off=1604 h=1 c=1610 FAIL Fail: free set: no closure (z / repairs / swap)
+19337 leN2 p=139 0.4996 R1 L=1610 off=1601 h=0 c=1610 ok 
+19341 leN2 p=139 0.4995 R1 L=1612 off=1600 h=1 c=1610 ok 
+19345 leN2 p=139 0.4994 R1 L=1612 off=1599 h=0 c=1612 ok 
+19349 leN2 p=139 0.4993 R1 L=1614 off=1598 h=1 c=1612 FAIL Fail: free set: no closure (z / repairs / swap)
+19353 leN2 p=139 0.4992 R1 L=1612 off=1595 h=0 c=1612 ok 
+19357 leN2 p=139 0.4991 R1 L=1614 off=1594 h=1 c=1612 ok 
+19361 leN2 p=139 0.4990 R1 L=1612 off=1591 h=0 c=1612 ok 
+19365 leN2 p=139 0.4989 R1 L=1614 off=1590 h=1 c=1612 FAIL Fail: free set: no closure (z / repairs / swap)
+19369 leN2 p=139 0.4988 R1 L=1612 off=1587 h=0 c=1612 ok 
+19373 leN2 p=139 0.4987 R1 L=1614 off=1586 h=1 c=1612 ok 
+19377 leN2 p=139 0.4986 R1 L=1614 off=1585 h=0 c=1614 ok 
+19381 leN2 p=139 0.4985 R1 L=1616 off=1584 h=1 c=1614 FAIL Fail: free set: no closure (z / repairs / swap)
+19385 leN2 p=139 0.4983 R1 L=1614 off=1581 h=0 c=1614 ok 
+19389 leN2 p=139 0.4982 R1 L=1616 off=1580 h=1 c=1614 ok 
+19393 leN2 p=139 0.4981 R1 L=1616 off=1579 h=0 c=1616 ok 
+19397 leN2 p=139 0.4980 R1 L=1618 off=1578 h=1 c=1616 FAIL Fail: free set: no closure (z / repairs / swap)
+19401 leN2 p=139 0.4979 R1 L=1616 off=1575 h=0 c=1616 ok 
+19405 leN2 p=139 0.4978 R1 L=1618 off=1574 h=1 c=1616 ok 
+19409 leN2 p=139 0.4977 R1 L=1618 off=1573 h=0 c=1618 ok 
+19413 leN2 p=139 0.4976 R1 L=1620 off=1572 h=1 c=1618 FAIL Fail: free set: no closure (z / repairs / swap)
+19417 leN2 p=139 0.4975 R1 L=1618 off=1569 h=0 c=1618 ok 
+19421 leN2 p=139 0.4974 R1 L=1620 off=1568 h=1 c=1618 ok 
+19425 leN2 p=139 0.4973 R1 L=1618 off=1565 h=0 c=1618 ok 
+19429 leN2 p=139 0.4972 R1 L=1620 off=1564 h=1 c=1618 FAIL Fail: free set: no closure (z / repairs / swap)
+19433 leN2 p=139 0.4971 R1 L=1618 off=1561 h=0 c=1618 ok 
+19437 leN2 p=139 0.4970 R1 L=1620 off=1560 h=1 c=1618 ok 
+19441 leN2 p=139 0.4969 R1 L=1620 off=1559 h=0 c=1620 ok 
+19445 leN2 p=139 0.4968 R1 L=1622 off=1558 h=1 c=1620 FAIL Fail: free set: no closure (z / repairs / swap)
+19449 leN2 p=139 0.4967 R1 L=1620 off=1555 h=0 c=1620 ok 
+19453 leN2 p=139 0.4966 R1 L=1622 off=1554 h=1 c=1620 ok 
+19457 leN2 p=139 0.4965 R1 L=1622 off=1553 h=0 c=1622 ok 
+19461 leN2 p=139 0.4964 R1 L=1624 off=1552 h=1 c=1622 FAIL Fail: free set: no closure (z / repairs / swap)
+19465 leN2 p=139 0.4963 R1 L=1622 off=1549 h=0 c=1622 ok 
+19469 leN2 p=139 0.4962 R1 L=1624 off=1548 h=1 c=1622 ok 
+19473 leN2 p=139 0.4961 R1 L=1624 off=1547 h=0 c=1624 ok 
+19477 leN2 p=139 0.4960 R1 L=1626 off=1546 h=1 c=1624 FAIL Fail: free set: no closure (z / repairs / swap)
+19481 leN2 p=139 0.4959 R1 L=1624 off=1543 h=0 c=1624 ok 
+19485 leN2 p=139 0.4958 R1 L=1626 off=1542 h=1 c=1624 ok 
+19489 leN2 p=139 0.4957 R1 L=1624 off=1539 h=0 c=1624 ok 
+19493 leN2 p=139 0.4956 R1 L=1626 off=1538 h=1 c=1624 FAIL Fail: free set: no closure (z / repairs / swap)
+19497 leN2 p=139 0.4955 R1 L=1624 off=1535 h=0 c=1624 ok 
+19501 leN2 p=139 0.4954 R1 L=1626 off=1534 h=1 c=1624 ok 
+19505 leN2 p=139 0.4953 R1 L=1626 off=1533 h=0 c=1626 ok 
+19509 leN2 p=139 0.4952 R1 L=1628 off=1532 h=1 c=1626 FAIL Fail: free set: no closure (z / repairs / swap)
+19513 leN2 p=139 0.4951 R1 L=1626 off=1529 h=0 c=1626 ok 
+19517 leN2 p=139 0.4950 R1 L=1628 off=1528 h=1 c=1626 ok 
+19521 leN2 p=139 0.4949 R1 L=1628 off=1527 h=0 c=1628 ok 
+19525 leN2 p=139 0.4948 R1 L=1630 off=1526 h=1 c=1628 FAIL Fail: free set: no closure (z / repairs / swap)
+19529 leN2 p=139 0.4947 R1 L=1628 off=1523 h=0 c=1628 ok 
+19533 leN2 p=139 0.4946 R1 L=1630 off=1522 h=1 c=1628 ok 
+19537 leN2 p=139 0.4945 R1 L=1630 off=1521 h=0 c=1630 ok 
+19541 leN2 p=139 0.4944 R1 L=1632 off=1520 h=1 c=1630 FAIL Fail: free set: no closure (z / repairs / swap)
+19545 leN2 p=139 0.4943 R1 L=1630 off=1517 h=0 c=1630 ok 
+19549 leN2 p=139 0.4942 R1 L=1632 off=1516 h=1 c=1630 ok 
+19553 leN2 p=139 0.4941 R1 L=1630 off=1513 h=0 c=1630 ok 
+19557 leN2 p=139 0.4940 R1 L=1632 off=1512 h=1 c=1630 FAIL Fail: free set: no closure (z / repairs / swap)
+19561 leN2 p=139 0.4939 R1 L=1630 off=1509 h=0 c=1630 ok 
+19565 leN2 p=139 0.4938 R1 L=1632 off=1508 h=1 c=1630 ok 
+19569 leN2 p=139 0.4937 R1 L=1632 off=1507 h=0 c=1632 ok 
+19573 leN2 p=139 0.4936 R1 L=1634 off=1506 h=1 c=1632 FAIL Fail: free set: no closure (z / repairs / swap)
+19577 leN2 p=139 0.4935 R1 L=1632 off=1503 h=0 c=1632 ok 
+19581 leN2 p=139 0.4934 R1 L=1634 off=1502 h=1 c=1632 ok 
+19585 leN2 p=139 0.4933 R1 L=1632 off=1499 h=0 c=1632 ok 
+19589 leN2 p=139 0.4932 R1 L=1634 off=1498 h=1 c=1632 FAIL Fail: free set: no closure (z / repairs / swap)
+19593 leN2 p=139 0.4931 R1 L=1632 off=1495 h=0 c=1632 ok 
+19597 leN2 p=139 0.4930 R1 L=1634 off=1494 h=1 c=1632 ok 
+19601 leN2 p=139 0.4929 R1 L=1634 off=1493 h=0 c=1634 ok 
+19605 leN2 p=139 0.4928 R1 L=1636 off=1492 h=1 c=1634 FAIL Fail: free set: no closure (z / repairs / swap)
+19609 leN2 p=139 0.4927 R1 L=1634 off=1489 h=0 c=1634 ok 
+19613 leN2 p=139 0.4926 R1 L=1636 off=1488 h=1 c=1634 ok 
+19617 leN2 p=139 0.4925 R1 L=1634 off=1485 h=0 c=1634 ok 
+19621 leN2 p=139 0.4924 R1 L=1636 off=1484 h=1 c=1634 FAIL Fail: free set: no closure (z / repairs / swap)
+19625 leN2 p=139 0.4923 R1 L=1634 off=1481 h=0 c=1634 ok 
+19629 leN2 p=139 0.4922 R1 L=1636 off=1480 h=1 c=1634 ok 
+19633 leN2 p=139 0.4921 R1 L=1636 off=1479 h=0 c=1636 ok 
+19637 leN2 p=139 0.4920 R1 L=1638 off=1478 h=1 c=1636 FAIL Fail: free set: no closure (z / repairs / swap)
+19641 leN2 p=139 0.4919 R1 L=1636 off=1475 h=0 c=1636 ok 
+19645 leN2 p=139 0.4918 R1 L=1638 off=1474 h=1 c=1636 ok 
+19649 leN2 p=139 0.4917 R1 L=1638 off=1473 h=0 c=1638 ok 
+19653 leN2 p=139 0.4916 R1 L=1640 off=1472 h=1 c=1638 FAIL Fail: free set: no closure (z / repairs / swap)
+19657 leN2 p=139 0.4915 R1 L=1638 off=1469 h=0 c=1638 ok 
+19661 leN2 p=139 0.4914 R1 L=1640 off=1468 h=1 c=1638 ok 
+19665 leN2 p=139 0.4913 R1 L=1640 off=1467 h=0 c=1640 ok 
+19669 leN2 p=139 0.4912 R1 L=1642 off=1466 h=1 c=1640 FAIL Fail: free set: no closure (z / repairs / swap)
+19673 leN2 p=139 0.4911 R1 L=1640 off=1463 h=0 c=1640 ok 
+19677 leN2 p=139 0.4910 R1 L=1642 off=1462 h=1 c=1640 ok 
+19681 leN2 p=139 0.4909 R1 L=1640 off=1459 h=0 c=1640 ok 
+19685 leN2 p=139 0.4908 R1 L=1642 off=1458 h=1 c=1640 FAIL Fail: free set: no closure (z / repairs / swap)
+19689 leN2 p=139 0.4907 R1 L=1640 off=1455 h=0 c=1640 ok 
+19693 leN2 p=139 0.4906 R1 L=1642 off=1454 h=1 c=1640 ok 
+19697 leN2 p=139 0.4905 R1 L=1642 off=1453 h=0 c=1642 ok 
+19701 leN2 p=139 0.4904 R1 L=1644 off=1452 h=1 c=1642 FAIL Fail: free set: no closure (z / repairs / swap)
+19705 leN2 p=139 0.4903 R1 L=1642 off=1449 h=0 c=1642 ok 
+19709 leN2 p=139 0.4902 R1 L=1644 off=1448 h=1 c=1642 ok 
+19713 leN2 p=139 0.4901 R1 L=1644 off=1447 h=0 c=1644 ok 
+19717 leN2 p=139 0.4900 R1 L=1646 off=1446 h=1 c=1644 FAIL Fail: free set: no closure (z / repairs / swap)
+19721 leN2 p=139 0.4899 R1 L=1644 off=1443 h=0 c=1644 ok 
+19725 leN2 p=139 0.4898 R1 L=1646 off=1442 h=1 c=1644 ok 
+19729 leN2 p=139 0.4897 R1 L=1646 off=1441 h=0 c=1646 ok 
+19733 leN2 p=139 0.4896 R1 L=1648 off=1440 h=1 c=1646 FAIL Fail: free set: no closure (z / repairs / swap)
+19737 leN2 p=139 0.4895 R1 L=1646 off=1437 h=0 c=1646 ok 
+19741 leN2 p=139 0.4894 R1 L=1648 off=1436 h=1 c=1646 ok 
+19745 leN2 p=139 0.4893 R1 L=1646 off=1433 h=0 c=1646 ok 
+19749 leN2 p=139 0.4892 R1 L=1648 off=1432 h=1 c=1646 FAIL Fail: free set: no closure (z / repairs / swap)
+19753 leN2 p=139 0.4891 R1 L=1646 off=1429 h=0 c=1646 ok 
+19757 leN2 p=139 0.4890 R1 L=1648 off=1428 h=1 c=1646 ok 
+19761 leN2 p=139 0.4889 R1 L=1648 off=1427 h=0 c=1648 ok 
+19765 leN2 p=139 0.4888 R1 L=1650 off=1426 h=1 c=1648 FAIL Fail: free set: no closure (z / repairs / swap)
+19769 leN2 p=139 0.4887 R1 L=1648 off=1423 h=0 c=1648 ok 
+19773 leN2 p=139 0.4886 R1 L=1650 off=1422 h=1 c=1648 ok 
+19777 leN2 p=139 0.4885 R1 L=1650 off=1421 h=0 c=1650 ok 
+19781 leN2 p=139 0.4884 R1 L=1652 off=1420 h=1 c=1650 FAIL Fail: free set: no closure (z / repairs / swap)
+19785 leN2 p=139 0.4883 R1 L=1650 off=1417 h=0 c=1650 ok 
+19789 leN2 p=139 0.4882 R1 L=1652 off=1416 h=1 c=1650 ok 
+19793 leN2 p=139 0.4881 R1 L=1652 off=1415 h=0 c=1652 ok 
+19797 leN2 p=139 0.4880 R1 L=1654 off=1414 h=1 c=1652 FAIL Fail: free set: no closure (z / repairs / swap)
+19801 leN2 p=139 0.4879 R1 L=1652 off=1411 h=0 c=1652 ok 
+19805 leN2 p=139 0.4878 R1 L=1654 off=1410 h=1 c=1652 ok 
+19809 leN2 p=139 0.4877 R1 L=1652 off=1407 h=0 c=1652 ok 
+19813 leN2 p=139 0.4876 R1 L=1654 off=1406 h=1 c=1652 FAIL Fail: free set: no closure (z / repairs / swap)
+19817 leN2 p=139 0.4875 R1 L=1652 off=1403 h=0 c=1652 ok 
+19821 leN2 p=139 0.4874 R1 L=1654 off=1402 h=1 c=1652 ok 
+19825 leN2 p=139 0.4873 R1 L=1654 off=1401 h=0 c=1654 ok 
+19829 leN2 p=139 0.4872 R1 L=1656 off=1400 h=1 c=1654 FAIL Fail: free set: no closure (z / repairs / swap)
+19833 leN2 p=139 0.4871 R1 L=1654 off=1397 h=0 c=1654 ok 
+19837 leN2 p=139 0.4870 R1 L=1656 off=1396 h=1 c=1654 ok 
+19841 leN2 p=139 0.4869 R1 L=1654 off=1393 h=0 c=1654 ok 
+19845 leN2 p=139 0.4868 R1 L=1656 off=1392 h=1 c=1654 FAIL Fail: free set: no closure (z / repairs / swap)
+19849 leN2 p=139 0.4867 R1 L=1654 off=1389 h=0 c=1654 ok 
+19853 leN2 p=139 0.4866 R1 L=1656 off=1388 h=1 c=1654 ok 
+19857 leN2 p=139 0.4865 R1 L=1656 off=1387 h=0 c=1656 ok 
+19861 leN2 p=139 0.4864 R1 L=1658 off=1386 h=1 c=1656 FAIL Fail: free set: no closure (z / repairs / swap)
+19865 leN2 p=139 0.4863 R1 L=1656 off=1383 h=0 c=1656 ok 
+19869 leN2 p=139 0.4862 R1 L=1658 off=1382 h=1 c=1656 ok 
+19873 leN2 p=139 0.4861 R1 L=1656 off=1379 h=0 c=1656 ok 
+19877 leN2 p=139 0.4860 R1 L=1658 off=1378 h=1 c=1656 FAIL Fail: free set: no closure (z / repairs / swap)
+19881 leN2 p=141 0.5000 R1 L=1656 off=1655 h=0 c=1656 ok 
+19885 leN2 p=141 0.4999 R1 L=1658 off=1654 h=1 c=1656 ok 
+19889 leN2 p=141 0.4998 R1 L=1658 off=1653 h=0 c=1658 ok 
+19893 leN2 p=141 0.4997 R1 L=1660 off=1652 h=1 c=1658 FAIL Fail: free set: no closure (z / repairs / swap)
+19897 leN2 p=141 0.4996 R1 L=1658 off=1649 h=0 c=1658 ok 
+19901 leN2 p=141 0.4995 R1 L=1660 off=1648 h=1 c=1658 ok 
+19905 leN2 p=141 0.4994 R1 L=1660 off=1647 h=0 c=1660 ok 
+19909 leN2 p=141 0.4993 R1 L=1662 off=1646 h=1 c=1660 FAIL Fail: free set: no closure (z / repairs / swap)
+19913 leN2 p=141 0.4992 R1 L=1660 off=1643 h=0 c=1660 ok 
+19917 leN2 p=141 0.4991 R1 L=1662 off=1642 h=1 c=1660 ok 
+19921 leN2 p=141 0.4990 R1 L=1662 off=1641 h=0 c=1662 ok 
+19925 leN2 p=141 0.4989 R1 L=1664 off=1640 h=1 c=1662 FAIL Fail: free set: no closure (z / repairs / swap)
+19929 leN2 p=141 0.4988 R1 L=1662 off=1637 h=0 c=1662 ok 
+19933 leN2 p=141 0.4987 R1 L=1664 off=1636 h=1 c=1662 ok 
+19937 leN2 p=141 0.4986 R1 L=1662 off=1633 h=0 c=1662 ok 
+19941 leN2 p=141 0.4985 R1 L=1664 off=1632 h=1 c=1662 FAIL Fail: free set: no closure (z / repairs / swap)
+19945 leN2 p=141 0.4984 R1 L=1662 off=1629 h=0 c=1662 ok 
+19949 leN2 p=141 0.4983 R1 L=1664 off=1628 h=1 c=1662 ok 
+19953 leN2 p=141 0.4982 R1 L=1664 off=1627 h=0 c=1664 ok 
+19957 leN2 p=141 0.4981 R1 L=1666 off=1626 h=1 c=1664 FAIL Fail: free set: no closure (z / repairs / swap)
+19961 leN2 p=141 0.4980 R1 L=1664 off=1623 h=0 c=1664 ok 
+19965 leN2 p=141 0.4979 R1 L=1666 off=1622 h=1 c=1664 ok 
+19969 leN2 p=141 0.4978 R1 L=1664 off=1619 h=0 c=1664 ok 
+19973 leN2 p=141 0.4977 R1 L=1666 off=1618 h=1 c=1664 FAIL Fail: free set: no closure (z / repairs / swap)
+19977 leN2 p=141 0.4976 R1 L=1664 off=1615 h=0 c=1664 ok 
+19981 leN2 p=141 0.4975 R1 L=1666 off=1614 h=1 c=1664 ok 
+19985 leN2 p=141 0.4974 R1 L=1666 off=1613 h=0 c=1666 ok 
+19989 leN2 p=141 0.4973 R1 L=1668 off=1612 h=1 c=1666 FAIL Fail: free set: no closure (z / repairs / swap)
+19993 leN2 p=141 0.4972 R1 L=1666 off=1609 h=0 c=1666 ok 
+19997 leN2 p=141 0.4971 R1 L=1668 off=1608 h=1 c=1666 ok 
+# leN2 [265,20000] step 4: 4934 built, 1239 failures

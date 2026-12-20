@@ -1,0 +1,4 @@
+n = 1 mod 4 in [5,200000]: 49999 values
+  G rule (largest odd square <= 3N/4) outside Q1: 63; last [481, 485, 557, 637, 725]
+  min (top(Q1) - p_G^2)/N where inside: 0.00240  (1/60 = 0.01667)
+  no odd square in Q1 at all: 47; last [337, 405, 409, 413, 477]

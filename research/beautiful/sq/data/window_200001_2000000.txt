@@ -1,0 +1,4 @@
+n = 1 mod 4 in [200001,2000000]: 450000 values
+  G rule (largest odd square <= 3N/4) outside Q1: 0; last []
+  min (top(Q1) - p_G^2)/N where inside: 0.01663  (1/60 = 0.01667)
+  no odd square in Q1 at all: 0; last []
