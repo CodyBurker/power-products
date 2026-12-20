@@ -25,3 +25,8 @@
   (layers T/C on canonical blocks, balance on chosen versions in any order; distinctness of the
   blocks is derived from the exponent permutation), `solution_of_columns_balanced` (balance layer
   discharged by `balance_blocks`: fixed tiles F in greedy order, K ≥ 2 AP quads, Σ D(F) even).
+- Round 2 (coordinator task: `solution_of_inventory`). `Inventory.lean` (LEAN): `headOf`, `assign`
+  (heads by `use k mod 4`, then quads), `assign_spec` (every column filled exactly; the assigned
+  blocks are a permutation of the inventory), `sum_use`, `card_frameBases`, and
+  `solution_of_inventory`. The quad count is derived from `hcount` (a board count independent of
+  the tiles) + the length of `hnum`. `Example64Inventory.lean` (LEAN): n = 32 from the inventory.
