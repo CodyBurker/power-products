@@ -114,22 +114,22 @@ namespace PowerProducts.C6
 open PowerProducts PowerProducts.TileFrame
 
 /-- A leftover exponent `e` alone on the cell `2^j` of column 1 (no zero sum needed there). -/
-def pursePiece (j e : ℕ) : Piece := ⟨[(2 ^ j, e)], [], 0, j * e⟩
+def crumbPiece (j e : ℕ) : Piece := ⟨[(2 ^ j, e)], [], 0, j * e⟩
 
-theorem pursePiece_valid (j e : ℕ) : (pursePiece j e).Valid := by
-  simp [pursePiece, Piece.Valid, ← pow_mul]
+theorem crumbPiece_valid (j e : ℕ) : (crumbPiece j e).Valid := by
+  simp [crumbPiece, Piece.Valid, ← pow_mul]
 
-@[simp] theorem pursePiece_excess (j e : ℕ) : (pursePiece j e).excess = (j : ℤ) * e := by
-  simp [pursePiece, Piece.excess]
+@[simp] theorem crumbPiece_excess (j e : ℕ) : (crumbPiece j e).excess = (j : ℤ) * e := by
+  simp [crumbPiece, Piece.excess]
 
 /-- the same piece on the other side of the equation -/
-def pursePiece' (j e : ℕ) : Piece := ⟨[], [(2 ^ j, e)], j * e, 0⟩
+def crumbPiece' (j e : ℕ) : Piece := ⟨[], [(2 ^ j, e)], j * e, 0⟩
 
-theorem pursePiece'_valid (j e : ℕ) : (pursePiece' j e).Valid := by
-  simp [pursePiece', Piece.Valid, ← pow_mul]
+theorem crumbPiece'_valid (j e : ℕ) : (crumbPiece' j e).Valid := by
+  simp [crumbPiece', Piece.Valid, ← pow_mul]
 
-@[simp] theorem pursePiece'_excess (j e : ℕ) : (pursePiece' j e).excess = -((j : ℤ) * e) := by
-  simp [pursePiece', Piece.excess]
+@[simp] theorem crumbPiece'_excess (j e : ℕ) : (crumbPiece' j e).excess = -((j : ℤ) * e) := by
+  simp [crumbPiece', Piece.excess]
 
 /-- the coin square on the other side of the equation -/
 def coinSquare' (p e : ℕ) : Piece := ⟨[(p, e - 2), (2 * p, e + 2)], [(p ^ 2, e)], 0, e + 2⟩
@@ -144,5 +144,5 @@ theorem coinSquare'_valid (p e : ℕ) (he : 2 ≤ e) : (coinSquare' p e).Valid :
 
 end PowerProducts.C6
 
-#print axioms PowerProducts.C6.pursePiece_valid
+#print axioms PowerProducts.C6.crumbPiece_valid
 #print axioms PowerProducts.C6.coinSquare'_valid

@@ -46,3 +46,17 @@ First thoughts (paper, before any computation):
   d = +1: 2^t is a leftover; d = −1: coin square, always upward (p², p²+2, p²+4, p²+6), p² ≤ 3n/2.
   TESTED to 1500: classes n ≢ 1 (mod 4) work for every n ≥ 107; class n ≡ 1 (mod 4) for n ≥ 250
   (pick 3n/2) or ≥ 446 (pick n − 8). Long sweeps to 8000 running.
+
+## 05:10–05:25 UTC — FREE COLUMN candidate complete (TESTED), docs
+
+* Renamed the candidate PURSE → FREE COLUMN (N's "purse" is the bank of coins); script
+  `scripts/build_fc.py`; Lean `crumbPiece`.
+* `lean/C6Balance.lean` [LEAN]: `balance_blocks_offset` — the frame's balance layer started from a
+  fixed offset E (crumbs + square not turned over).
+* Sweeps (no search, exact check), files in `data/`:
+  - `build_fc.py 3 8000`: 7929 ok, 69 failures, last failure 245; above 106 only n ≡ 1 (mod 4).
+  - `--S` (square in the top third of S, p² ≤ n − 8): 84 failures, last 445.
+  - `--offset` (fixed offset instead of turning crumbs): 121 failures, last 490.
+* Slack of the greedy hypothesis for crumbs: ≥ 4.9 (sample 246..1200, every 37th to 8000).
+* `CANDIDATE_FREE_COLUMN.md`, `CANDIDATE_UNIFORM_GADGETS.md` written; INITIAL.md addendum.
+* Exhaustive: n = 10 has 1 246 054 solutions, 2192 column-balanced (`data/exhaust_10.txt`).

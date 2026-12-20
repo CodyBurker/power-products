@@ -4,6 +4,13 @@ Branch `exp/adj6-c-uniform`, directory `research/beautiful/c6/`. Written 2026-12
 of the other adjustment-6 agents. Status words: **LEAN** (kernel-checked, axioms ⊆ {propext,
 Classical.choice, Quot.sound}), **CAND** (paper argument), **TESTED** (computation, evidence in §6).
 
+**Addendum (05:20 UTC, same day).** A stronger candidate grew out of §3: **FREE COLUMN** —
+column 1 needs no zero sums, so it takes whatever is left over ("pair up; the odd one out goes to
+column 1"). It removes, besides the items of §1, the bit h, the window quad and all parity lemmas;
+no n mod 8 remains. TESTED end to end: every n ≥ 246 (baseline 438), 0 failures to 8000. See
+`CANDIDATE_FREE_COLUMN.md`; the design of §3 is kept as `CANDIDATE_UNIFORM_GADGETS.md`. Lemma R of
+§2 is now **LEAN** in full (`lean/C6Rigid.lean`).
+
 N = 2n. Frame = the verified frame (bases = cells of columns of height ≥ 3). d := #frame cells − n.
 
 ## 1. Result in five lines

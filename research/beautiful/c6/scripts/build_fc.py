@@ -1,4 +1,5 @@
-"""C6 candidate PURSE: column 1 needs no zero sums, so it takes whatever is left over.
+"""C6 candidate FREE COLUMN: column 1 needs no zero sums, so it takes whatever is left over.
+(Leftovers = "crumbs"; N's word "purse" means the bank of coins, so it is not used here.)
 
 Free Sixes (N's build.py) with these changes -- no n mod 8 anywhere, no bit h, no window quad, no
 loose-exponent rule, no 1-triple, no 1^(2^t), no hole pair:
@@ -10,14 +11,14 @@ loose-exponent rule, no 1-triple, no 1^(2^t), no hole pair:
   * d = +1: the top cell 2^t of column 1 is itself a leftover;  d = -1: the coin square.
 It never searches; a violated obligation raises Fail.  Exact check as in build.py.
 
-Usage: build_purse.py N [--full] | build_purse.py LO HI [-q]
+Usage: build_fc.py N [--full] | build_fc.py LO HI [-q]
 """
 import sys
 from math import isqrt
 from build_c import Fail, oddpart, runs_of, torque, tq, verify
 
 
-def build(n, pick=(3, 4), order="desc"):
+def build(n, pick=(3, 4), order="desc", offset=False):
     N = 2 * n
     t = N.bit_length() - 1
     cols = {}
@@ -187,21 +188,28 @@ def build(n, pick=(3, 4), order="desc"):
     r = len(left)
     info['left'] = sorted(left, reverse=True)
     if r > len(cols[1]):
-        raise Fail(f"purse: {r} leftovers for {len(cols[1])} cells")
+        raise Fail(f"column 1: {r} leftovers for {len(cols[1])} cells")
     lo_ = sorted(left, reverse=(order == "desc"))
     for j, e in enumerate(lo_):
-        items.append(dict(kind='purse', cells=[cols[1][j]], levels=[j], tile=[(e, +1)]))
+        items.append(dict(kind='crumb', cells=[cols[1][j]], levels=[j], tile=[(e, +1)]))
     put_quads(1, r, len(cols[1]))
     if qi != len(quads):
         raise Fail("packing: quads left over")
     if sqitem is not None:
         items.append(sqitem)
     # ---------------- balance: parity switch, greedy, bank (as in build.py)
-    others = [it for it in items if it['kind'] != 'coin']
+    # offset=True: the crumbs and the square are NOT turned over; their total excess E is a fixed
+    # offset from which the scale starts (Lean: balance_blocks_offset).
+    fixed_items = [it for it in items if it['kind'] in ('crumb', 'square')] if offset else []
+    for it in fixed_items:
+        it['side'] = +1
+    E = sum(tq(it) for it in fixed_items)
+    info['E'] = E
+    others = [it for it in items if it['kind'] != 'coin' and not (offset and it['kind'] in ('crumb', 'square'))]
     if len(bank) < 2:
         raise Fail("bank: fewer than 2 coins")
     info['switched'] = False
-    if sum(tq(it) for it in others) % 2:
+    if (sum(tq(it) for it in others) + E) % 2:
         for it in others:
             g = it['tile']
             if it['kind'] == 'triple' and (g[2][0] - g[0][0]) % 2:
@@ -219,7 +227,9 @@ def build(n, pick=(3, 4), order="desc"):
         if dd > cap + tail:
             raise Fail(f"greedy hypothesis: {dd} > {cap} + {tail}")
         tail += dd
-    rr = 0
+    if abs(E) > cap + tail:
+        raise Fail(f"offset hypothesis: |E| = {abs(E)} > {cap} + {tail}")
+    rr = E
     for it in order_:
         dd = tq(it)
         it['side'] = -1 if (rr > 0) == (dd > 0) and dd != 0 else +1
@@ -266,10 +276,11 @@ def build(n, pick=(3, 4), order="desc"):
 if __name__ == "__main__":
     args = [int(x) for x in sys.argv[1:] if not x.startswith('-')]
     flags = [x for x in sys.argv[1:] if x.startswith('-')]
+    OFFSET = '--offset' in flags
     PICK = "S" if '--S' in flags else (3, 4)       # default: largest odd p with p^2 <= 3N/4 = 3n/2
     if len(args) == 1:
         n = args[0]
-        lhs, rhs, info = build(n, pick=PICK)
+        lhs, rhs, info = build(n, pick=PICK, offset=OFFSET)
         ok = verify(n, lhs, rhs, big=n <= 600)
         for key in ('n', 'd', 'sigma', 'tau', 'S', 'm', 'F', 'H', 'a', 'c', 'p', 'free_O', 'free_V', 'left',
                     'recut', 'quads', 'bank', 'switched', 'residual'):
@@ -286,7 +297,7 @@ if __name__ == "__main__":
         hist = {}
         for n in range(lo, hi + 1):
             try:
-                lhs, rhs, info = build(n, pick=PICK)
+                lhs, rhs, info = build(n, pick=PICK, offset=OFFSET)
                 if not verify(n, lhs, rhs):
                     raise Fail("CHECK FAILED")
                 hist[len(info['left'])] = hist.get(len(info['left']), 0) + 1
