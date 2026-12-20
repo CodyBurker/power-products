@@ -1,0 +1,95 @@
+3 3 FAIL: frame: n too small
+4 4 FAIL: frame: n too small
+5 5 FAIL: frame: n too small
+6 6 FAIL: frame: n too small
+7 7 FAIL: frame: n too small
+8 8 FAIL: frame: n too small
+9 9 FAIL: frame: n too small
+10 10 FAIL: frame: n too small
+11 11 FAIL: frame: n too small
+12 12 FAIL: B-columns: the three does not close
+13 13 FAIL: tray: 1 crumbs for 5 cells (j = 0 and 2)
+14 14 FAIL: frame: tray too tall
+15 15 FAIL: frame: tray too tall
+16 16 FAIL: B-columns: 2 columns without a group
+17 17 FAIL: B-columns: 2 columns without a group
+18 18 FAIL: B-columns: 2 columns without a group
+19 19 FAIL: frame: tray too tall
+20 20 FAIL: B-columns: 2 columns without a group
+21 21 FAIL: B-columns: 2 columns without a group
+22 22 FAIL: B-columns: 2 columns without a group
+23 23 FAIL: frame: tray too tall
+24 24 FAIL: frame: n too small
+25 25 FAIL: B-columns: the three does not close
+26 26 FAIL: B-columns: the three does not close
+27 27 FAIL: frame: tray too tall
+28 28 FAIL: B-columns: the three does not close
+29 29 FAIL: B-columns: the three does not close
+30 30 FAIL: frame: n too small
+31 31 FAIL: frame: tray too tall
+32 0 FAIL: frame: n too small
+33 1 FAIL: B-columns: 4 columns without a group
+34 2 FAIL: B-columns: 4 columns without a group
+35 3 FAIL: B-columns: 4 columns without a group
+36 4 FAIL: B-columns: 4 columns without a group
+37 5 FAIL: B-columns: 6 columns without a group
+38 6 FAIL: B-columns: 4 columns without a group
+39 7 FAIL: B-columns: 4 columns without a group
+40 8 FAIL: B-columns: the three does not close
+41 9 FAIL: B-columns: the three does not close
+42 10 FAIL: frame: n too small
+43 11 FAIL: frame: n too small
+44 12 FAIL: B-columns: the three does not close
+45 13 FAIL: B-columns: the three does not close
+46 14 FAIL: B-columns: the three does not close
+47 15 FAIL: B-columns: the three does not close
+48 16 FAIL: B-columns: 6 columns without a group
+49 17 FAIL: B-columns: 6 columns without a group
+50 18 FAIL: B-columns: 6 columns without a group
+51 19 FAIL: B-columns: 6 columns without a group
+52 20 FAIL: B-columns: 6 columns without a group
+53 21 FAIL: B-columns: 6 columns without a group
+54 22 FAIL: B-columns: 6 columns without a group
+55 23 FAIL: B-columns: 6 columns without a group
+56 24 FAIL: B-columns: the three does not close
+57 25 FAIL: B-columns: the three does not close
+58 26 FAIL: B-columns: the three does not close
+59 27 FAIL: B-columns: the three does not close
+60 28 FAIL: B-columns: the three does not close
+61 29 FAIL: B-columns: the three does not close
+62 30 FAIL: B-columns: the three does not close
+63 31 FAIL: B-columns: the three does not close
+64 0 FAIL: B-columns: 10 columns without a group
+66 2 FAIL: balance: remainder 36 out of the coins' reach
+67 3 FAIL: balance: remainder 30 out of the coins' reach
+69 5 FAIL: B-columns: 10 columns without a group
+72 8 FAIL: B-columns: the three does not close
+73 9 FAIL: B-columns: the three does not close
+74 10 FAIL: B-columns: the three does not close
+75 11 FAIL: B-columns: the three does not close
+76 12 FAIL: B-columns: 6 columns without a group
+77 13 FAIL: B-columns: the three does not close
+78 14 FAIL: B-columns: 6 columns without a group
+79 15 FAIL: B-columns: 6 columns without a group
+80 16 FAIL: B-columns: 10 columns without a group
+81 17 FAIL: B-columns: 10 columns without a group
+82 18 FAIL: B-columns: 10 columns without a group
+83 19 FAIL: B-columns: 10 columns without a group
+84 20 FAIL: B-columns: 10 columns without a group
+85 21 FAIL: B-columns: 10 columns without a group
+86 22 FAIL: B-columns: 10 columns without a group
+87 23 FAIL: B-columns: 10 columns without a group
+88 24 FAIL: B-columns: the three does not close
+89 25 FAIL: B-columns: 4 columns without a group
+90 26 FAIL: B-columns: 4 columns without a group
+92 28 FAIL: B-columns: the three does not close
+94 30 FAIL: B-columns: the three does not close
+96 0 FAIL: B-columns: 4 columns without a group
+106 10 FAIL: B-columns: the three does not close
+107 11 FAIL: B-columns: the three does not close
+108 12 FAIL: B-columns: 10 columns without a group
+109 13 FAIL: B-columns: the three does not close
+110 14 FAIL: B-columns: 10 columns without a group
+111 15 FAIL: B-columns: 10 columns without a group
+120 24 FAIL: B-columns: the three does not close
+range 3..12000 step 1: 11904 ok, 94 failures; last failure 120; COMPLETED
