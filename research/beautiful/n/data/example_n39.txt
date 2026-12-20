@@ -1,0 +1,31 @@
+n = 39 (n mod 8 = 7), N = 2n = 78
+sigma = 21, tau = 39, |S| = 10; odd heights m = 6, heights = 1 mod 4: F = 1, = 2 mod 4: H = 1
+fold a = 2 (of which 1 become fives), slide c = 4; slides: h = 0, six block starts at x0 - 1, z = 77, p = None
+free O-runs (lo, hi, length): [(33, 39, 4), (57, 63, 4), (67, 69, 2), (73, 75, 2)]
+free V-runs (lo, hi, length): [(58, 62, 2)]
+hole pair: []; window quad: None; re-cuts for the fives: 0
+tiles: {'triples': 5, 'fives': 1, 'sixes': 1, 'quads': 3, 'fold': 1, 'slide': 4}; coins in the bank: 2 (reach 20); parity switch: False; residual after the greedy: -2
+
+track O (odd numbers from 21 to 77 ):
+  5TTTTTccccTTTT6666ccccTqq5qqz
+track V (numbers = 2 mod 4 from 42 to 78 ):
+  T56655TTTT
+  legend: T triple, 5 five, 6 six, q quad, c coin (AP quad of the bank), z loose exponent, S square gadget, B a base (the square p^2)
+
+columns (cell^exponent; sign + = left side, - = right side; D = torque of the tile as placed)
+  column   1 (height 6): [six -2^51 +4^49 +8^53 -16^55 -32^50 +64^54 | D=+60]
+  column   3 (height 5): [five +3^62 -6^58 +12^21 -24^71 +48^46 | D=-45]
+  column   5 (height 4): [coin +5^33 -10^37 -20^35 +40^39 | D=+10]
+  column   7 (height 4): [coin -7^57 +14^59 +28^61 -56^63 | D=-8]
+  column   9 (height 4): [quad +9^69 -18^67 -36^75 +72^73 | D=+2]
+  column  11 (height 3): [triple +11^31 -22^78 +44^47 | D=+16]
+  column  13 (height 3): [triple -13^29 +26^74 -52^45 | D=-16]
+  column  15 (height 3): [triple +15^27 -30^70 +60^43 | D=+16]
+  column  17 (height 3): [triple -17^25 +34^66 -68^41 | D=-16]
+  column  19 (height 3): [triple -19^23 +38^65 -76^42 | D=-19]
+  outside the tiles: +1^77
+  total torque: 0
+
+LHS: 1^77 * 3^62 * 4^49 * 5^33 * 8^53 * 9^69 * 11^31 * 12^21 * 14^59 * 15^27 * 26^74 * 28^61 * 34^66 * 38^65 * 40^39 * 44^47 * 48^46 * 60^43 * 64^54 * 72^73
+RHS: 2^51 * 6^58 * 7^57 * 10^37 * 13^29 * 16^55 * 17^25 * 18^67 * 19^23 * 20^35 * 22^78 * 24^71 * 30^70 * 32^50 * 36^75 * 52^45 * 56^63 * 68^41 * 76^42
+exact check (1..78 each once; equal products as big integers): OK; each side has 1274 decimal digits

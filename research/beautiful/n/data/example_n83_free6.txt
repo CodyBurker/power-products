@@ -1,0 +1,42 @@
+n = 83 (n mod 8 = 3), N = 2n = 166
+sigma = 43, tau = 83, |S| = 21; odd heights m = 14, heights = 1 mod 4: F = 2, = 2 mod 4: H = 2
+fold a = 8 (of which 2 become fives), slide c = 6; slides: h = 1, six block starts at x0 - 3, z = 142, p = None
+free O-runs (lo, hi, length): [(71, 85, 8), (99, 141, 22), (155, 157, 2), (163, 165, 2)]
+free V-runs (lo, hi, length): [(118, 138, 6)]
+hole pair: []; window quad: ((118, 119), (121, 122)); re-cuts for the fives: 1
+tiles: {'triples': 12, 'fives': 2, 'sixes': 2, 'quads': 6, 'fold': 6, 'slide': 6}; coins in the bank: 3 (reach 30); parity switch: True; residual after the greedy: 4
+
+track O (odd numbers from 43 to 165 ):
+  55TTTTTTTTTTTTccccccccTTTTTTccccqq5555qqqq66666666TTTTTTqq55qq
+track V (numbers = 2 mod 4 from 86 to 166 ):
+  TTTTTT55qq6666zTTTTTT
+  legend: T triple, 5 five, 6 six, q quad, c coin (AP quad of the bank), z loose exponent, S square gadget, B a base (the square p^2)
+
+columns (cell^exponent; sign + = left side, - = right side; D = torque of the tile as placed)
+  column   1 (height 7): [triple +2^69 -4^166 +8^97 | D=+28] [coin +16^71 -32^75 -64^73 +128^77 | D=+10]
+  column   3 (height 6): [six +3^127 -6^129 +12^138 -24^134 -48^133 +96^131 | D=-132]
+  column   5 (height 6): [six +5^135 -10^137 +20^130 -40^126 -80^141 +160^139 | D=-124]
+  column   7 (height 5): [five -7^117 +14^113 -28^45 +56^159 -112^110 | D=+60]
+  column   9 (height 5): [five -9^115 +18^111 -36^43 +72^161 -144^114 | D=+52]
+  column  11 (height 4): [coin -11^79 +22^81 +44^83 -88^85 | D=-8]
+  column  13 (height 4): [coin +13^103 -26^99 -52^105 +104^101 | D=-6]
+  column  15 (height 4): [quad +15^109 -30^107 -60^125 +120^123 | D=+12]
+  column  17 (height 4): [quad -17^157 +34^155 +68^165 -136^163 | D=-4]
+  column  19 (height 4): [quad -19^119 +38^118 +76^122 -152^121 | D=-1]
+  column  21 (height 3): [triple -21^67 +42^162 -84^95 | D=-28]
+  column  23 (height 3): [triple +23^65 -46^158 +92^93 | D=+28]
+  column  25 (height 3): [triple -25^63 +50^154 -100^91 | D=-28]
+  column  27 (height 3): [triple +27^61 -54^150 +108^89 | D=+28]
+  column  29 (height 3): [triple -29^59 +58^146 -116^87 | D=-28]
+  column  31 (height 3): [triple -31^143 +62^86 +124^57 | D=+200]
+  column  33 (height 3): [triple +33^55 -66^145 +132^90 | D=+35]
+  column  35 (height 3): [triple -35^53 +70^147 -140^94 | D=-41]
+  column  37 (height 3): [triple -37^51 +74^149 -148^98 | D=-47]
+  column  39 (height 3): [triple +39^49 -78^151 +156^102 | D=+53]
+  column  41 (height 3): [triple -41^47 +82^153 -164^106 | D=-59]
+  outside the tiles: +1^142
+  total torque: 0
+
+LHS: 1^142 * 2^69 * 3^127 * 5^135 * 8^97 * 12^138 * 13^103 * 14^113 * 15^109 * 16^71 * 18^111 * 20^130 * 22^81 * 23^65 * 27^61 * 33^55 * 34^155 * 38^118 * 39^49 * 42^162 * 44^83 * 50^154 * 56^159 * 58^146 * 62^86 * 68^165 * 70^147 * 72^161 * 74^149 * 76^122 * 82^153 * 92^93 * 96^131 * 104^101 * 108^89 * 120^123 * 124^57 * 128^77 * 132^90 * 156^102 * 160^139
+RHS: 4^166 * 6^129 * 7^117 * 9^115 * 10^137 * 11^79 * 17^157 * 19^119 * 21^67 * 24^134 * 25^63 * 26^99 * 28^45 * 29^59 * 30^107 * 31^143 * 32^75 * 35^53 * 36^43 * 37^51 * 40^126 * 41^47 * 46^158 * 48^133 * 52^105 * 54^150 * 60^125 * 64^73 * 66^145 * 78^151 * 80^141 * 84^95 * 88^85 * 100^91 * 112^110 * 116^87 * 136^163 * 140^94 * 144^114 * 148^98 * 152^121 * 164^106
+exact check (1..166 each once; equal products as big integers): OK; each side has 7158 decimal digits
