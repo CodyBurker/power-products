@@ -92,3 +92,12 @@ First thoughts (paper, before any computation):
   16: never).
 * Docs updated: CANDIDATE_FREE_COLUMN.md (square, thresholds, tally 42 → about 34), INITIAL.md
   (addendum, table rows now LEAN, three new rows).
+
+## 05:35–05:42 UTC — room of the square, tested alone
+
+* `scripts/square_room.py`: for n ≡ 1 (mod 4), p = largest odd with p² ≤ 3n/2:
+  n + 2c < p² < 3σ + 2a − 8H − 8 holds for all 246 ≤ n ≤ 2 000 000; from 4096 on with room
+  ≥ 0.259 n below and ≥ 0.027 n above (`data/square_room.txt`). Parameters cross-checked against
+  the builder (0 mismatches, 150..3000).
+* Correction in CANDIDATE_FREE_COLUMN.md §2 rule 3: for d = −1, τ = n stays, the v′ are 4 lower,
+  c + 1 members of S are free.

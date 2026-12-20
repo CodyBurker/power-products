@@ -52,11 +52,12 @@ N = 2n; σ, τ = least, greatest odd number in (N/4, N/2]; S = {σ, …, τ}; tr
 1. **Board.** Columns m ≥ 3 with m ≤ N/4, used in full. d = −1: p = the largest odd number with
    p² ≤ 3n/2; column p starts at 2p (the cell p belongs to the square). d = +1: column 1 is 1, 2, …, 2^(t−1), and 2^t is a crumb.
 2. **Demand.** m, F, H = numbers of columns m ≥ 3 with usable height odd, ≡ 1, ≡ 2 (mod 4).
-3. **Triples** (no h, no ε, no ι): c = |S| − m (d = −1: c = |S| − m − 2, and τ below is n − 2:
-   the square has taken n and 2n), a = m − c.
+3. **Triples** (no h, no ε, no ι): c = |S| − m, a = m − c.
    Fold (i < a): s_i = σ + 2i, v_i = 2σ + 4(a−1−i), b_i = s_i + v_i (+4 for the first F: fives).
    Slide (j < c): b′_j = τ + 2 + 2j, v′_j = 2τ − 4(c−1−j), s′_j = v′_j − b′_j.
    S is used exactly: fold s (a), slide s′ (c), and the top c numbers, free, whose doubles are the v′.
+   (d = −1: the square has taken τ = n and 2n, so c = |S| − m − 2 and every v′ is 4 lower; c + 1
+   members of S are free.)
 4. **Square** (d = −1): remove p² from track O, n from S, 2n from V; pairs (p², n), (p, 2n).
 5. **Closure.** Free runs of O and of V; pair up (level 1); sixes = V-dominoes from the bottom of W
    with coins from the top of the run under the fold's b; fives = pairs of difference 4
@@ -209,6 +210,12 @@ Histogram of the number of crumbs: 0..9.
 With `--coin --S`: 84 failures, last 445. **E6.** With `--coin --offset` (crumbs and square as
 one fixed offset): 121 failures, last 490 (the offset inequality); with the plain square and
 `--offset`, range 3..2000: 111 failures, last 490 (`data/sweep_fc_offset_3_2000.txt`).
+**E7.** `scripts/square_room.py` (parameters m, F, H, c, a from closed counts, cross-checked
+against `build_fc.build` for n ≡ 1 (mod 4) in [150, 3000]: 0 mismatches): the inequality
+n + 2c < p² < 3σ + 2a − 8H − 8 for n ≡ 1 (mod 4): in [150, 2 000 000] it fails exactly for 153,
+157, 193, 197, 241, 245 (where the rules still work: p² sits among the coins without hitting
+one); in [4096, 2 000 000]: 0 failures, least room 0.259 n below (n = 4373), 0.027 n above
+(n = 4377) (`data/square_room.txt`).
 A finite sweep is not a proof: the general statement is the blocking statement of §9.
 
 ## 9. What a Lean proof would take
@@ -220,8 +227,12 @@ with start r). The frame (`LN/`) is reused through `solution_of_inventory_offset
 Blocking statement, smallest precise form:
 
 > For n ≥ 4096 the crumbs number r ≤ 9 < t and |column 1| − r ≡ 0 (mod 4); for n ≡ 1 (mod 4)
-> the largest odd p² ≤ 3n/2 lies strictly between τ + 2c and 3σ + 2a − 2 − 8H (so it is a free
-> exponent below the coins of the sixes); and |E| ≤ 10K + Σ|D| for E = Σ_j j·e_j.
+> the largest odd p² ≤ 3n/2 satisfies n + 2c < p² < 3σ + 2a − 8H − 8 (so it is a free exponent
+> above the slide's b′ and below the coins of the sixes); and |E| ≤ 10K + Σ|D| for E = Σ_j j·e_j.
+
+The middle clause is TESTED on its own (E7): it holds for every n ≡ 1 (mod 4) with
+246 ≤ n ≤ 2 000 000, and from n = 4096 on with room ≥ 0.259 n below and ≥ 0.027 n above
+(heuristically n/3 and n/24: c ≈ a ≈ n/12, 8H ≈ n/8).
 
 ## 10. Combine with
 

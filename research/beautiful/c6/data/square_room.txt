@@ -1,0 +1,6 @@
+n = 1 (mod 4) in [53, 2000000]: room fails for 18 values, last 245: [53, 73, 77, 81, 85, 89, 105, 109, 113, 117, 145, 149, 153, 157, 193, 197, 241, 245]
+least room below / n: (0.019801980198019802, 101); least room above / n: (0.017084890549919914, 1873)
+n = 1 (mod 4) in [150, 2000000]: room fails for 6 values, last 245: [153, 157, 193, 197, 241, 245]
+least room below / n: (0.021164021164021163, 189); least room above / n: (0.017084890549919914, 1873)
+n = 1 (mod 4) in [4096, 2000000]: room fails for 0 values, last None: []
+least room below / n: (0.25931854562085527, 4373); least room above / n: (0.027416038382453736, 4377)
