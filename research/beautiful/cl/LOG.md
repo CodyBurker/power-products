@@ -46,3 +46,14 @@
   lines, **0 failures**. `data/closure_prule_g.txt`: variant "square in R2", every n in
   [262, 3000]: 18 failures, all "square not free", last n = 629.
 * CLOSURE.md §6 has no placeholder left; `data/README.md` has the computation record of each file.
+
+## RV's review answered (coordinator's item 1)
+
+* E1 accepted: old Theorem 3(b) is REFUTED (RV's X = {13..23 odd} ∪ {18, 22}, f = 2). Corrected
+  statement and proof in CLOSURE.md §3.2: blocks are counted outside the window and
+  (f − v + 1 − |P|)/2 of them are needed when o is odd. PARITY.md §5 C had the same off-by-one.
+* G1–G6 answered in RESPONSE_RV.md; CLOSURE.md §2.3 (finite Theorem 2 is TESTED only), §4.2 step 7
+  (|X| ≡ 2F mod 4, two proofs), §4.4 (complete obligations; balance must be re-derived, RV's κ = 4(c+h+ι)).
+* Lean: `cl/lean/Slide/Parity.lean` written against LA's Layout/Spec before the coordinator moved
+  Slide/Parity.lean to LN; first compile produced no message (8 min; being re-run with axioms).
+  The harness refuses writes and git in the shared worktree slide-lean, so the file lives here.

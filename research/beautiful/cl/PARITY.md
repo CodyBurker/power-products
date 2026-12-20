@@ -240,8 +240,11 @@ with y even ("V-dominoes") and p pairs {x, x + 4} with x odd ("hole pairs"). Let
 |X| ≡ 2f (mod 4), and suppose
  (W) if o is odd, there is a V-domino {w, w + 4} in the list such that {w + 1, w + 3} is an
      O-domino of the list, or {w − 1, w + 1} and {w + 3, w + 5} both are;
- (R) apart from the dominoes used in (W), the list contains at least (f − v − p)/2 disjoint
-     pairs of O-dominoes of the form {x, x + 2}, {x + 4, x + 6}.
+ (R) apart from the O-dominoes named in (W), the list contains at least
+     max(0, (f − v − p + [o odd])/2) disjoint pairs of O-dominoes of the form {x, x + 2},
+     {x + 4, x + 6}. *(Corrected after RV's E1: the window quad consumes one V-domino, so one
+     more pair of difference 4 may have to come from a re-cut; the earlier text had
+     (f − v − p)/2.)*
 Then X is the disjoint union of f pairs of difference 4 and of quads {a, b ‖ c, d},
 a + b = c + d. Moreover a quad of type o + o′ = v + v′ is unavoidable when o is odd.
 

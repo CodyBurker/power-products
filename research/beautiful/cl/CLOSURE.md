@@ -19,7 +19,7 @@ split into quads after F pairs of difference 4 have been given to the fives.
 | T1 | A quad is a centrally symmetric 4-set; X is a union of quads iff X has a perfect matching in which every *difference* (equivalently: every *sum*) occurs an even number of times. | PAPER §1 |
 | T2 | **Tiling group.** Z^U/⟨quads⟩ ≅ Z/4 ⊕ Z/2 for U = O ∪ V, by X ↦ (\|X\| mod 4, \|X ∩ O\| mod 2); for one chain alone it is Z/4 ⊕ Z/2 by (\|X\| mod 4, #{x ≡ 1 mod 4} mod 2). There are no other additive invariants. | PAPER §2; TESTED `tilegroup.py` |
 | T2′ | **Type law.** In every quad tiling of X ⊂ O ∪ V the number of quads of type o + o′ = v + v′ is ≡ #{x ∈ X ∩ O : x ≡ 1 mod 4} (mod 2). So when X ∩ O is a union of even runs with ≡ 2 (mod 4) elements, a quad mixing the chains "by sum" is *forced*. | PAPER §2 |
-| T3 | **Closure of even unions.** If every run of X is even (up to "hole pairs"), X closes by dominoes and at most one window quad {4k−2, 4k+2 ‖ 4k∓1, 4k±1 or 4k∓3, 4k±3}. | PAPER §3 |
+| T3 | **Closure of even unions.** If every run of X is even (up to "hole pairs"), X closes by dominoes and at most one window quad {4k−2, 4k+2 ‖ 4k∓1, 4k±1 or 4k∓3, 4k±3}, provided there are enough re-cut blocks *outside the window* (statement corrected after RV's counterexample E1). | PAPER §3; part (a) LEAN (LN `closure_runs`) |
 | T4 | **The design rule.** In Tiling v3.0's layout the parity of every free run is a function of n mod 8, and three one-step slides — (h) trade one C-triple for an A-triple, (t) the other form of the window identity I3, (top) the top exponent N − 1 is the loose one — make **every free run even for every n**; the square is a hole in R1 whose neighbours are a difference-4 pair. No repair quad, no search, no table of cases beyond the three slides. | PAPER §4 (parities: complete; positions: Lemma C3 margins, N ≥ 2000) ; TESTED §6 |
 | T5 | **Intervals of Z∖4Z.** The non-multiples of 4 in an interval [u, u′] are a disjoint union of quads iff their number is divisible by 4 and an even number of them are odd. | PAPER §3.4; TESTED brute force |
 | N1 | No congruence criterion can characterise quad-tileable unions of runs in general (hosts must be within reach): explicit examples. | PAPER §2.4 |
@@ -111,9 +111,14 @@ which *kind* of quad any tiling must contain. Consequences:
 
 ### 2.3 Finite universes (TESTED)
 
-For the actual exponent set E(N) the proof of Theorem 2 goes through as soon as (N/2, N]
-contains the small quads used (all inside a window of length 14). `tilegroup.py` computes the
-group exactly (integer row reduction of all quad relations): see §6.
+Theorem 2 is PAPER for the infinite universe U only. For the actual exponent set E(N) the
+statement "the group is Z/4 ⊕ Z/2, there is no further additive invariant" is **TESTED, not
+PAPER**: `tilegroup.py` computes the group exactly (integer row reduction of all quad
+relations) and finds order 8 for every even N ∈ [22, 120] (§6; RV's independent Smith normal
+form agrees on its range). The proof for U uses only quads inside a window of length 14 and
+their translates by multiples of 4, so it should transfer for N ≥ 32, but that transfer is
+not written out (RV's G6). Nothing in the existence proof uses it: §3–§4 only use that the
+listed quads *are* quads; the group explains why no further obstruction can appear.
 
 ### 2.4 No congruence criterion in general (N1; PAPER)
 
@@ -152,29 +157,52 @@ one currency, pairs of difference 4, and the fives consume exactly that currency
 
 ### 3.2 Theorem 3 (closure of even unions)
 
-**Theorem 3.** Let X ⊂ O ∪ V be finite, P a set of disjoint hole pairs {u − 2, u + 2} ⊂ X, and
-suppose every run of X′ = X ∖ ⋃P is even. Let o, v be the numbers of O- and V-dominoes of X′
-and f ≥ 0 an integer with |X| ≡ 2f (mod 4). Assume there are at least (f − v − |P|)/2 disjoint
-blocks of four consecutive elements in the O-runs (true with a large margin in §4). Then
+**Theorem 3** (corrected 2026-12-20 after RV's review, E1; the first version counted the re-cut
+blocks before the window quad and was false). Let X ⊂ O ∪ V be finite, P a set of disjoint hole
+pairs {u − 2, u + 2} ⊂ X, and suppose every run of X′ = X ∖ ⋃P is even. Cut every run of X′
+into dominoes from its bottom; let o, v be the numbers of O- and V-dominoes. A *block* is a pair
+of consecutive O-dominoes {x, x + 2}, {x + 4, x + 6} of this cut. Let f ≥ 0 be an integer with
+|X| ≡ 2f (mod 4), i.e. o + v + |P| ≡ f (mod 2).
 
-* (a) if o is even, X is the disjoint union of f pairs of difference 4 and of quads;
-* (b) if o is odd and some V-domino {w, w + 4} of X′ has w − 1, w + 1, w + 3, w + 5 in one run
-  of X′, the same holds, using one window quad;
-* (c) if o is odd, every such decomposition contains a sum-type mixed quad (so (b) cannot be
+* (a) If o is even and there are at least k := max(0, (f − v − |P|)/2) disjoint blocks, then X
+  is the disjoint union of f pairs of difference 4 and of quads.
+* (b) If o is odd, some V-domino {w, w + 4} of the cut has w − 1, w + 1, w + 3, w + 5 in one
+  run of X′, and there are at least k′ := max(0, (f − v + 1 − |P|)/2) disjoint blocks **none of
+  which contains an O-domino meeting {w − 1, …, w + 5}**, then the same holds, using one window
+  quad.
+* (c) If o is odd, every such decomposition contains a sum-type mixed quad (so (b) cannot be
   improved to "no mixed quad").
 
+(k and k′ are integers by the congruence. RV's counterexample to the uncorrected (b):
+X = {13, 15, …, 23} ∪ {18, 22}, P = ∅, f = 2: o = 3, v = 1, k′ = 1, and the only block
+{13, 15}, {17, 19} contains the domino {17, 19} that meets the window {17, …, 23}; indeed this X
+is not two pairs of difference 4 and a quad.)
+
 *Proof.* The dominoes and hole pairs are a perfect matching of X with o pairs of difference 2
-and v + |P| of difference 4, and o + v + |P| ≡ f (mod 2). (a) o even: if v + |P| ≥ f, give f of
-them to the fives; an even number remains, pair them; pair the O-dominoes. Otherwise
-f − v − |P| = 2k > 0 is even; re-cut k blocks of two consecutive O-dominoes into 2k pairs of
-difference 4; o − 2k is even. Lemma 1 concludes. (b) In the run containing w − 1, …, w + 5 one
-of w + 1, w − 1 is at an even offset. If w + 1 is: {w + 1, w + 3} is a domino of the cut and
-{w, w + 4 ‖ w + 1, w + 3} is a quad. If w − 1 is: {w − 1, w + 1}, {w + 3, w + 5} are dominoes;
-replace them by the quad {w, w + 4 ‖ w − 1, w + 5} and the domino {w + 1, w + 3}. Either way
-one V-domino is used and the number of O-dominoes drops by one: apply (a) to the rest.
+and v + |P| of difference 4. (a) o even: if v + |P| ≥ f, give f of them to the fives; the
+number that remains is v + |P| − f ≡ o ≡ 0 (mod 2): pair them; pair the O-dominoes. Otherwise
+f − v − |P| = 2k > 0; re-cut k disjoint blocks into 2k pairs of difference 4; all v + |P| + 2k
+= f pairs of difference 4 go to the fives and o − 2k O-dominoes remain, an even number. Lemma 1
+concludes. (b) In the run containing w − 1, …, w + 5 exactly one of w + 1, w − 1 is at an even
+offset. If w + 1 is: {w + 1, w + 3} is a domino of the cut; remove it and {w, w + 4}: they form
+the quad {w, w + 4 ‖ w + 1, w + 3}. If w − 1 is: {w − 1, w + 1}, {w + 3, w + 5} are dominoes;
+replace them and {w, w + 4} by the quad {w, w + 4 ‖ w − 1, w + 5} and the domino
+{w + 1, w + 3}. In both cases X″ = X′ ∖ (window quad) has even runs, and its bottom-up domino
+cut consists of the dominoes of X′ that do not meet {w − 1, …, w + 5}, plus possibly
+{w + 1, w + 3} (the parts of the run below and above the removed elements start at even offsets
+of the old run). So o″ = o − 1 is even, v″ = v − 1, |X″| ≡ 2f (mod 4), and the k′ blocks of the
+hypothesis are blocks of X″: (a) applies to X″ with k = max(0, (f − v″ − |P|)/2) = k′.
 (c) is the type law: every O-domino has exactly one element ≡ 1 (mod 4) and a hole pair has
-0 or 2, so o₁(X) ≡ o (mod 2); the f pairs of difference 4 are V-pairs or same-class O-pairs
-and do not change the parity of o₁ of what is left for the quads. ∎
+0 or 2, so the number of elements ≡ 1 (mod 4) of X ∩ O is ≡ o (mod 2); the f pairs of
+difference 4 are V-pairs or same-class O-pairs and do not change the parity of what is left
+for the quads. ∎
+
+*In the construction (§4)* the window is at the bottom of W, its O-elements are the four lowest
+elements of R3, and the re-cut blocks are taken from the top of the O chain downwards (R4,
+then lower runs); the number needed is k′ = (F − v′ − |P|)/2 with v′ = v − [o odd], about
+N/480, against ≈ N/23 blocks outside R3 (RV: margin ≥ 444 for N ≥ 10796). In Lean this is
+`Position.pairs` (LA's `Slide/Spec.lean`: F ≤ #pairs4 + 2·#AP blocks, both counted after the
+window quad has been cut out), and part (a) is LN's `closure_runs` (LEAN).
 
 ### 3.3 The discrete intermediate-value principle (repairs; not needed in §4)
 
@@ -296,7 +324,19 @@ taken at the bottom of W: {W₀, W₀ + 4 ‖ W₀ + 1, W₀ + 3} if t = 1 and
    |W| is odd exactly for r ∈ {0, 3, 5}: the classes in which z is taken from the top of W.
 6. Hole: R1 is odd, so the two sides of p² have equal parity; if odd, p² − 2 and p² + 2 are the
    top and bottom elements of the two sides (even offsets counted from the hole), and removing
-   them leaves even runs. If p² is an end of R1 there is one side, of even length. ∎
+   them leaves even runs. If p² is an end of R1 there is one side, of even length.
+7. *The count for Theorem 3* (added after RV's G2). Let X be the free set (after z). Then
+   **|X| ≡ 2F (mod 4)**, which is Theorem 3's hypothesis with f = F, and consequently
+   o + v + |P| ≡ F (mod 2) and the deficit F − v′ − |P| (v′ = v − [o odd]) is even.
+   Proof: the tiles carry Σ_k L_k exponents (one per tiled cell; L_k = usable height), and by
+   the definition of the classes Σ_k L_k ≡ F + 2H + 3T (mod 4), T = m − F the number of
+   triples. The families use 3T (triples), 3F (the fives' s, v, b + 4) and 6H (sixes) of them,
+   so |X| = Σ_k L_k − 3T − 3F − 6H ≡ −2F − 4H ≡ 2F (mod 4). (That the exponents outside the
+   pieces are exactly Σ_k L_k in number is the board count, G §1; in Lean `BoardSpec`.)
+   *Second proof, from the run lengths:* with the table of 4.1, |X| = S − 3m′ − 3ε − ι − 6H −
+   zv + 1 + σ + (N − 3σ − 1)/2 − θ, and the cell count mod 4 reads 3m + 2F + 2H + 1 + 2ε ≡
+   n + ι (mod 4); the eight classes of n give |X| ≡ 2F each time. (This is the form checked in
+   Lean: `free_mod_four` in `cl/lean/Slide/Parity.lean`, see SUMMARY for its status.) ∎
 
 *Why z may be put where the rule says.* The loose exponent exists iff n mod 8 ∉ {2, 6} (cells
 vs exponents, G §1). By 1.–5., before z is removed the only odd run is R4 (the O chain) in the
@@ -328,8 +368,16 @@ R2, R3 (classes 0, 3, 6) were left odd and then repaired. The 21 failures of com
 
 ### 4.4 Positions (PAPER via G's Lemma C3; TESTED exactly)
 
-The obligations are: c ≥ 1; 2 ≤ F ≤ a; |R2|, |R4| ≥ 0; |R3| ≥ 4; |W| − [z ∈ V] ≥ 2; and for
-ε = 1 the square lies in R1: τ − 2c − 2h + 2 ≤ p² ≤ τ. With λ = ½log₂N + 3 (Lemma C3:
+The obligations of *this section* (layout and closure) are: c ≥ 1; **F + 1 ≤ a** (an A-triple
+besides the fives is needed for the parity switch; the earlier text said "2 ≤ F ≤ a", which
+allowed a = F and asked for F ≥ 2 without need — RV's G1); |R2|, |R4| ≥ 0; |R3| ≥ 4;
+|W| − [z ∈ V] ≥ 2; for ε = 1 the square lies in R1: τ − 2c − 2h + 2 ≤ p² ≤ τ; and **(re-cut)**
+k′ = max(0, (F − v′ − |P|)/2) ≤ the number of disjoint blocks of two consecutive O-dominoes
+outside the window (Theorem 3 as corrected; k′ ≈ N/480 against ≈ N/23). Outside this section,
+and needed for the whole proof (RV's G1, G3): **(packing)** every usable height is ≥ 3, in
+particular column p (p ≤ N/16); **(balance)** K ≥ 2 and the greedy hypothesis for *this*
+layout — see the last paragraph. The authoritative complete list is now LA's `Position` and
+`PackSpec`/`BalanceSpec` in `Slide/Spec.lean` (exp/slide-lean). With λ = ½log₂N + 3 (Lemma C3:
 |m − N/12|, |F − N/60|, |H − N/120| ≤ λ) and |S| ≥ N/8 − ½:
 
     c ≥ N/24 − λ − 4,   c ≤ N/24 + λ + 2,   a ≥ N/24 − 2λ − 3,   a ≤ N/24 + 2λ + 4,
@@ -343,9 +391,19 @@ All hold for N ≥ 2000 (the square is the binding one; the others hold from N �
 now R1, of width ≈ N/12 against a gap 2.83√N between odd squares; G's former binding inequality
 (O1p), which gave the paper threshold N ≥ 6352, disappears.
 
-The balance layer is untouched: every closing quad is two dominoes of one chain (paired in
-increasing order, so consecutive O-dominoes still form the bank's AP quads), or contains the
-hole pair, or is the window quad; there is no long-range repair quad.
+The balance layer needs no new idea but **must be re-derived for this layout** (RV's G3; the
+earlier sentence "the balance layer is untouched" was not a proof). Every closing quad is two
+dominoes of one chain, or contains the hole pair, or is the window quad; consecutive
+O-dominoes of one run still form the bank's AP quads. Not every quad is short: pairing the
+left-over O-dominoes (one per run with an odd number of dominoes) joins dominoes of different
+runs, |D| ≤ N (so "no long-range quad" was inaccurate; there is no long-range *repair* quad).
+The numbers of this layout, by RV (PAPER/TESTED, `rv/REVIEW.md` §D): the C-triples in the order
+(s′, v′, b′) all have D = κ = b′ − s′ = 4(c + h + ι) ≈ N/6 (not G v3.1's ≈ N/3); the bank has
+K ≥ Σ_runs ⌊(d_r − 1)/2⌋ − 2 − k′ ≈ N/24 coins; max |D| ≤ 4σ + 4a − 4 < 5N/4 (the switched
+A-triple); κ ≤ 10K and c·κ ≥ max |D| hold for N ≥ 2584 by RV's bounds. Tile orders: fixed in
+LA's `Slide/Layout.lean` (A-triple (s, b, v), switched (b, v, s), C-triple (s′, v′, b′)) —
+RV's G4; the frame lemma with the fixed pieces (z on the cell 1, (p²)^e = p^(2e)) is LN's
+`Piece`/`Tiling` (LEAN) — RV's G5.
 
 ### 4.5 The construction as an algorithm (for re-implementation; nothing new)
 
