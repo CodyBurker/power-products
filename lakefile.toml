@@ -62,3 +62,10 @@ globs = ["FC.+"]
 [[lean_lib]]
 name = "Coins"
 globs = ["Coins.+"]
+
+# Final statement of the Coins development: `PowerProductsCoins.lean` (certificates for
+# 3 <= n <= 4095, `Coins.coins_solutions` above). Build with `lake build PowerProductsCoins`;
+# check with `scripts/check_coins.sh --full --closed`.
+[[lean_lib]]
+name = "PowerProductsCoins"
+roots = ["PowerProductsCoins"]
