@@ -47,8 +47,19 @@ same alignments (PAPER per case).
 The other alignments use the same three ingredients: e ∈ {p² − 3, p² + 1, p² + 5} and a chord
 (e ∓ 1, e ± 1 in O, or e ∓ 4, e ± 4 in C) as special piece (`terminal_out.txt`).
 
-Coverage so far: see the LOG entry and `terminal_out.txt` (the search was stopped by its time limit;
-cases not listed are UNTESTED, not failed, unless marked NONE).
+**Coverage: complete.** All 2 × 2 × 16 = 64 cases (last transition 0 → 1 or 2 → 1, both end-residue
+rows, all 16 alignments (aO, aC)) have a tiling (`terminal_out.txt`, 0 NONE; the first, slower run
+is `terminal_out_run1.txt`). End lengths g = (r_Olo, r_Ohi, r_Clo + 4, r_Chi), blocks of 4 (+4 in
+a few O cases) elements. Special piece sizes: 2 cells in 39 cases, 3 in 22, 4 in 3 (the search did
+not minimize it). Gadget counts (n3, n5): (0,1) or (0,0) in 59 cases, (1,0) in 3, (0,1) with an
+extra quad elsewhere — at most one odd tile beyond the quads in every case. In some cases the
+exponent e sits at the low end (e = N/4 + 1, 2e = N/2 + 2 = the value of Clo_0: the "ghost Clo"
+— p² carries the exponent whose double is the first element of C) and the special piece is a
+C-chord around that value.
+Each case is an identity in (N, p²) (three non-collinear test points; all values affine in (N, p²)
+within N ≡ 2 mod 8, p² ≡ 1 mod 8): **the terminal lemma is PAPER per case, for every N ≡ 2 (mod 8)
+and every odd p with N/2 + O(1) < p² < N − O(1)** (such p exist for N ≥ 64), given the runway
+reserves of §4.
 
 ## 4. How it fits the recursion (PAPER sketch)
 
@@ -72,7 +83,8 @@ cases not listed are UNTESTED, not failed, unless marked NONE).
 
 ## 5. Status
 
-TESTED (cases in `terminal_out.txt`), PAPER per found case (affine in (N, p²)). OPEN: the
-remaining alignment cases (if any fail, enlarge the blocks to 8 + 8); a uniform hand statement
-("chord around e, one domino quad, one defect five") covering all 16 alignments; the base
-requirement (quads at α_p in the base tiling).
+Terminal lemma: PAPER (64 explicit cases, each a few linear identities in (N, p²)), conditional on
+the runway reserves around p² and p² + 1 (Q(n) item, RULES_T §7). OPEN: a single uniform hand
+statement covering the 16 alignments (the pattern "chord around e + one domino quad + one defect
+five" is visible in most cases but the search did not enforce it); the base requirement (quads at
+α_p in the base tiling); smallest N (the test points are ≥ 2^16).
