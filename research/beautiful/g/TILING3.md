@@ -238,6 +238,37 @@ has y + 11 ≤ 0.733N + 11 < 3N/4 (margin ≈ N/60). But a closing quad of §5
 whose two pairs are far apart may not; so here the own bank + greedy (LEAN) is the simpler black
 box. Column 1 no longer carries anything loose, which was C's obstruction in round 2.
 
+**7.1 Agent R's points C1–C3 (r/C_BALANCE.md), answered for this design.**
+
+* *Column heights each class presents to the packing rule* (L_k = ⌊log₂(N/k)⌋ + 1):
+
+  | n mod 8 | column 1 | column p (ε) | other columns |
+  |---|---|---|---|
+  | 0, 3, 4, 7 | t (levels 1..t; cell 1 holds z) | — | L_k |
+  | 1, 5 | t (cell 1 holds z) | L_p − 1 (levels 1..L_p − 1; cell p holds 2e) | L_k |
+  | 2 | t (cells 2..2^t; 1 is an exponent) | — | L_k |
+  | 6 | t − 1 (levels 1..t−1; 2^t is the exponent of the cell 1) | — | L_k |
+
+  All are ≥ 3 for N ≥ 16 (L_p − 1 ≥ 3 since p ≤ √N ≤ N/16). m, F, H count exactly these heights.
+* *C1 (tiles outside E, fixed pieces).* Every exponent outside the tiles sits at **weight 0**:
+  z, 2^t and e on the cells 1 and p² (odd, level 0), 2e on the cell p (level 0). So the fixed
+  pieces contribute exactly 0 to Σ D; there is nothing to mirror and nothing to bound. (The
+  square here is the two-cell gadget (p²)^e = p^(2e), both cells odd; the 3–5-cell square pieces
+  of D2 do not occur.) The only tile containing the number 1 is {1, v ‖ v+1} (n ≡ 2 mod 8), with
+  |D| ≤ v ≤ N; my greedy hypothesis allows items up to 3N, so it needs no change.
+* *C2 (ladder size).* Not used: the balance layer is the step-2 bank (`bank`, LEAN: K ≥ 2
+  coins reach every even |t| ≤ 10K) after the greedy (`greedy`, LEAN), and the parity switch is
+  done **before** the greedy (a reorder of one A-triple, size ≤ N), so the switched triple is an
+  ordinary greedy item and the residual is ≤ 10K. No higher rungs, no 3N/2 requirement.
+* *C3 (who supplies the rungs).* The coins are not reserved: in every even O-run the dominoes are
+  consecutive, and two consecutive O-dominoes {x, x+2}, {x+4, x+6} *are* the AP quad
+  {x, x+6 ‖ x+2, x+4}. The free-set closure (§5) pairs pairs of equal difference in increasing
+  order, so inside each O-run consecutive dominoes are paired; the coins are these quads.
+  K ≥ Σ_runs ⌊#dominoes/2⌋ − (re-cuts for the fives) − O(1) ≈ (free O)/4 − N/240 ≈ N/25, and
+  the rest of the picture is untouched (the coins are part of the closure, not taken from it).
+  Requirements (§7): K ≥ 2, 4c ≤ 10K (density 1/6 ≤ 0.4), 4c² ≥ 3N. `tiling3.py` checks the
+  greedy hypothesis and the bank reach for every n it builds (it raises otherwise).
+
 ## 8. Removed relative to TILING.md (round 2)
 
 | removed | why it is gone |

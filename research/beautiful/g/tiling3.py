@@ -124,7 +124,7 @@ def build1(n, opts=None):
         if 1 in fixed:
             raise Fail("z but cell 1 taken")
         zpar = (sum(1 for x in free if x % 2) - 0) % 2   # odd free count must become even
-    info = dict(N=N, t=t, m=m, F=F, H=H, a=a, c=c, p=p, zpar=zpar)
+    info = dict(N=N, t=t, m=m, F=F, H=H, a=a, c=c, h=h, p=p, zpar=zpar, sigma=sigma, tau=tau, x0=x0)
     # ---------- the free set: pairs and quads ----------
     pairs, z = tile_free(free, F, zpar, info, opts)
     if zpar is not None:
