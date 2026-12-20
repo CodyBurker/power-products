@@ -20,3 +20,4 @@
   checked at 15 sizes 2^12..2^40 of the misaligned subclass.
 - D, terminal first case checked by hand. Runway/base dependence on the target: GAP D5.
 - Wrote B_EXACT.md, C_BALANCE.md, D_RECURSION.md.
+- Terminal 64 cases re-checked exactly at random (N, p²) (`checks/terminal_check.py`): 0 failures. SUMMARY written.

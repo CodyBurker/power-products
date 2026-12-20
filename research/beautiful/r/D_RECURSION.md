@@ -17,7 +17,7 @@ Scripts: `r/checks/closure.py`, `r/checks/rows_check.py`, `r/checks/frontier_che
 | Q(n) as stated in §7 (site reserves only for n ≡ 1) | **ERROR D3** — not closed; §1's version ("always") is |
 | ladder handled inside Q(n) (§7.3) | **GAP D4** (no accounting; C's invariant insufficient, see C_BALANCE C2) |
 | Terminal lemma, first case (TERMINAL §3) | **CONFIRMED by hand** (all identities, chain memberships, counts) |
-| Terminal lemma, 64 cases | **NOT RE-CHECKED** beyond the first case (time) |
+| Terminal lemma, 64 cases (as tilings) | **CONFIRMED** (own exact check, `terminal_check.py`: every case at up to 12 random (N, p²), N ≡ 2 mod 8 up to 2^27, p² ∈ (N/2+200, N−200): zero sums, piece = 2e, membership, exact cover of ends + O-block + C-block; 0 failures; piece sizes 2/3/4 in 39/22/3 cases) |
 | Terminal ⇄ recursion (runway at α_p) | **GAP D5** (substantial: the base must depend on the target) |
 | "Q(n) ⇒ Q(2n) ∧ Q(2n+1)" overall | **conditional on D1–D5 repairs and on a base window that does not exist yet** |
 
@@ -127,5 +127,5 @@ applies to the 64 terminal cases (alignment classes are part of their data, so t
    ≈ 24ℓ + 80, i.e. N₀ ≈ 2^20 using B's TESTED size σ± ≈ N/1100), and for n ≡ 1 targets the runway
    (D5). None exists; G's design would need the reserves imposed and is then a proof on its own.
 2. D1 (shifted site rows: supplied here, TESTED/affine), D2 (R = 2), D3 (wording), D4 (ladder).
-3. The terminal lemma's 63 other cases (not re-checked by me) and D5.
+3. D5 (the 64 terminal cases themselves are fine as tilings).
 4. Interfaces to B (G2: n ≡ 6 board; G3: |P| ∈ {2..5}) and to C (C1: tiles with 1, fixed items).
