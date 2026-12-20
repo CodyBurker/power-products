@@ -6,7 +6,7 @@ after round 1). Synthesis: `SYNTHESIS_1.md` (read this first after the mission).
 `ELEGANCE_SCORECARD.md`, `BEST_PROOF.md`, `STORYBOARD.md`, `DEPENDENCIES.md`. Resuming after a
 reset: `HANDOFF.md`. Rules for agents: `RULES.md`.
 
-Last update: 2026-12-20 ~00:00 UTC.
+Last update: 2026-12-20 ~00:45 UTC.
 
 ## Phase
 Round 1 (exploration) done for B, F, H; A, C, D, E, G have pushed substantial results.
@@ -25,8 +25,8 @@ Round 2 starting with the owner's adjusted allocation.
 ## Round 2 roster (owner's allocation: 35 recursion / 35 L-lite / 15 alternatives / 10 review / 5 synthesis)
 | Agent | Task (SYNTHESIS_1 §6) | Branch |
 |---|---|---|
-| G | O1 explicit tiling: L-lite in the frame, fewer pieces, one counting argument | exp/beauty-g |
-| F | O1 forcedness (why each piece is unavoidable) + adversarial attack on the frame | exp/beauty-f |
+| G | O1: Theorem G (2n ≥ 6352, PAPER outline + TESTED; g/TILING.md). Round 3: Tiling v3 in pure frame form (column 1 ordinary, C's balance as black box, self-contained) → g/TILING3.md | exp/beauty-g |
+| F | done: frame attacked (class rules corrected), forcedness chain C1–C11 (f/ROUND2.md, 50d8dc0); idle | exp/beauty-f |
 | D → D2 | O2: transition table complete in tests (d/RULES_T.md); D2 (new) compresses it into an End Lemma with a hand proof, terminal lemma for n ≡ 1, precise Q(n) | exp/beauty-d |
 | X (new) | O4 end-to-end hybrid engine, exact checks, long random chains | exp/beauty-x |
 | C | O3 balance layer: DONE on paper (c/BALANCE.md, 8835d80); idle | exp/beauty-c |

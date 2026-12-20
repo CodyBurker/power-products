@@ -173,3 +173,16 @@ All PAPER (proofs in that file) and TESTED (ranges there); independent scripts.
   themselves under both transitions; in tests with D's worst case K = 12 the base must be at
   N₀ ≈ 2^14. Class n ≡ 1 inside the recursion: one virtual cell on top of column 1; terminal
   gadget: column p shortened by 3.
+- G-explicit (Agent G, rounds 1–2; `exp/beauty-g`, g/TILING.md, cce2930). Theorem G: an explicit
+  tiling for every n with 2n ≥ 6352 — PAPER outline (identities, chain layout, packing "one odd
+  tile per column by height mod 4, then quads", balance; threshold by a counting lemma
+  |m − N/12|, |F − N/60|, |H − N/120| ≤ ½log₂N + 2 plus a corner check for N ≤ 2·10⁵; cites the
+  binary reduction and Design L's cell count), TESTED every n in [2598, 16000] and samples to
+  n = 524290 (independent exact check; F re-checked 34 random n). True threshold of the design
+  n₀ = 2598. Three identities: AP + AP = AP (both triple runs), domino − domino = 0 (quads, fives,
+  coins), the 8-window (six). Against Design L v4: 9 → 4 tile types, ≈ 17 → ≈ 9 inequalities; the
+  coin block, the levels, the ξ-run, the third chain and the free parameter c are gone. LEAN
+  (`Bank.lean`, standard axioms): block-quad sizes 0, 6, 8, 10; K ≥ 2 quads reach every even
+  |t| ≤ 10K; greedy mirroring lemma. Still special: the hole, the square, the exponent 1, one
+  parity triple, loose junk in column 1 (so C's balance lemma is not yet a black box there).
+  G's own verdict: clean bookkeeping, no new idea (Tier C+); H: ≈ 61, Tier B.
