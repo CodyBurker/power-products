@@ -21,3 +21,26 @@ Working hypotheses to test (each: theorem with proof, or exact reason of failure
 4. *Locality.* Can the tiling be a translation-covariant pattern on the ruler? Suspected
    obstruction: local odd tiles cost two elements of S each.
 5. *Generality.* Moment view predicts which dilates d·{1..2n} are solvable; test by CP-SAT.
+
+## 2026-12-20, entry 2 — results
+
+* Hypothesis 1 holds: parallelogram lemma, D = aq + bp (polar form). `verify_u.py` §1–3; LEAN
+  `Parallelogram.lean` (seven `ring` identities, axioms: propext). The six is
+  −x^y(1−x)(1−x²)(1−x³), i.e. dominoes 4 − 2 − 2; triple = ghost corner.
+* Hypothesis 2 holds: top coordinates; c_h = ⌊N/2^(h+1)⌋ + b_(h−1); |E| = n + d₀ − d₁;
+  hexadecimal digit; counts with error ≤ ¼log₂N + 2 (TESTED 0.241·log₂N worst).
+* Hypothesis 3 holds and more: gap-free runs are folds or slides (Proposition R); G's A-run is
+  a self-folded interval (v_i = 2 s_(a−1−i)), the C-run a slide with centres R1; thirds forced
+  by "S without gaps" + 2/3; one-parameter family; single slide at the end point (critical).
+* Hypothesis 4: obstruction proved (Lemma N, Theorem N): ≥ N/48 long odd tiles.
+* Hypothesis 5: `variants.py` (general model) n = 3..16; `predict.py` on G's builder: balanced
+  exactly for n ≡ 2 (mod 8), 122/122, others 0/859; `frame_bal.py`: balanced column designs for
+  n = 8, 14, 16, 18, 19, 22; n = 10, 11 infeasible; larger n time out (bare model too slow).
+* Dead ends / not pursued: (a) a global involution — none (reflections are per family);
+  (b) the general CP-SAT model for balanced solutions beyond n = 10 (45 s limit: unknown);
+  (c) "fives as bridges" for closure — the freed slot changes run parities in a way that is
+  not automatic; left as an untested remark for G/CL; (d) the single-slide design as a
+  replacement of G's two runs — zero slack in S (3m − 2|S| ∈ [−14, 13] for N < 20000), so it
+  needs a correcting fold of O(log N) triples in about half the cases; analysed on paper only.
+* Written: UNIFY.md (statements, failures, proof in best coordinates, verdict 65/100 Tier B),
+  SUMMARY.md.

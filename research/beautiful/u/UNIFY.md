@@ -32,7 +32,7 @@ four forced exceptions — Tier B, not yet Tier A.
 
 ## 1. Unifying statements that are proved
 
-### 1.1 The parallelogram lemma (PAPER; TESTED `verify_u.py` §1–2)
+### 1.1 The parallelogram lemma (LEAN `Parallelogram.lean`; PAPER; TESTED `verify_u.py` §1–2)
 
 Work in one column: cells g·2^ℓ (g odd, ℓ the level). A cell at level ℓ carrying the exponent e
 with sign ε contributes the factor (g·2^ℓ)^(εe); call (e, ℓ) a *corner* with sign ε.
@@ -48,6 +48,10 @@ w = (b, q), with signs + − − + (z and z+u+w against z+u and z+w), contribute
 *Proof.* The exponent of g is c + (c+a+b) − (c+a) − (c+b) = 0. The exponent of r is
 Q(z) + Q(z+u+w) − Q(z+u) − Q(z+w) for the quadratic form Q(e, ℓ) = e·ℓ, and the second
 difference of a quadratic form is its polar form: Q(u+w) − Q(u) − Q(w) = aq + bp. ∎
+
+LEAN: `parallelogram_defect` (pattern + − − +), `parallelogram_defect'` (pattern − + + −),
+and the special cases `triple_defect_svb`, `triple_defect_sbv`, `ap_quad_four`, `ap_quad_zero`,
+`slide_defect`; each is one `ring`, `#print axioms`: propext only.
 
 Two conventions make it universal. A corner with exponent 0 contributes 1 wherever it is, so it
 needs no cell (a **ghost corner**). Two coincident corners with opposite signs cancel.
@@ -209,7 +213,7 @@ disappears and δ = 1/12 is forced: the **single slide**
 gives all N/12 triples by one formula (left ends (N/4, 5N/12], right ends (5N/12, 7N/12]) and
 uses S exactly — zero slack: with m centres it needs an even radius δ with m ≤ δ ≤ 2(|S| − m),
 so it exists only when 3m ≤ 2|S|, and 3m − 2|S| fluctuates with the binary digits of N (it
-takes both signs, range [−14, 14] for N < 20000; `verify_u.py` §9b).
+takes both signs, range [−14, 13] for N < 20000; `verify_u.py` §9b).
 G's point η = 1/12 is the relaxed member (slack N/40 in V) where S is tiled without gaps. So
 the *shape* is forced (Proposition R + the count 2/3); the *position in the family* is a
 choice, made to gain slack. (One orientation alone holds ≤ N/16 < N/12 triples with y ∈ B —
@@ -223,12 +227,16 @@ E, F, G; the single slide escapes this bound only by putting right ends inside S
   common source of the three fours of the proof: the quad is the smallest coin, heights are
   measured mod 4, and the board is self-similar in base 16 = 2⁴. In particular a six is never
   a coin (its D always moves with its position on the number line; G's |D| = y + 11).
+  B's clock is the same count: a tower filled by parallelograms has
+  height = 4·(parallelograms) − (ghost corners) − 2·(cancelled pairs of corners), so a triple
+  has charge −1, a five +1, a six ±2, and **every tower of odd height contains a ghost corner**.
 * Let h_r(z) = ∏_(i<r) (1 − z^(2^i)) (Thue–Morse signs). A block of 2^r consecutive cells
   carrying an arithmetic progression in increasing order with these signs is
   x^c y^j h_r(x^d y), a tile for r ≥ 2, with D = d·h_r''(1): 4d for r = 2 (the AP quad) and
   **0 for r ≥ 3** (an AP octet in Thue–Morse order cancels itself).
-* The same one level up: if a run of tiles has D affine in the index (every run of §1.5; fives
-  and sixes of G's design), four consecutive tiles oriented + − − + cancel exactly; degree-r
+* The same one level up: if a run of tiles has D affine in the index (every run of §1.5; G's
+  sixes; fives whose pairs are taken along a run), four consecutive tiles oriented + − − +
+  cancel exactly; degree-r
   dependence is cancelled by Thue–Morse blocks of 2^(r+1) tiles.
 
 So the bulk of the design is balanced *by symmetry*: runs cancel in pairs (constant D, §1.5)
@@ -409,7 +417,7 @@ Independent ideas, counted without hiding complexity behind names:
 | # | idea | status | forced or chosen |
 |---|---|---|---|
 | 1 | towers; bases = height ≥ 3 | PAPER | forced under the column rule (F: T1); the column rule itself is a choice (it is the truncation c = 0 of E's quotient tower) |
-| 2 | parallelogram lemma (tiles, D, mirror, coins) | PAPER (cases LEAN) | forced: the smallest coin is a quad, pattern + − − + (F: B2; §1.6) |
+| 2 | parallelogram lemma (tiles, D, mirror, coins) | LEAN | forced: the smallest coin is a quad, pattern + − − + (F: B2; §1.6) |
 | 3 | head tile by height mod 4; counts by hexadecimal digit | PAPER | sizes 3, 5 forced (F5); six vs 3 + 3 is a choice; mod 4 forced by "quads are the free tile" |
 | 4 | triples by fold and slide, S in thirds | PAPER | two orientations forced (F §11); gap-free shapes forced (Prop. R); position in the family chosen; non-locality forced (Thm N) |
 | 5 | the rest = pairs of equal difference | PAPER | natural; it is idea 2 on the exponent axis |
@@ -446,11 +454,11 @@ an exponent; never for n ≡ 4, 7 (mod 8) or n ≡ 1 (mod 4) without a non-colum
 Prediction: they exist in the admissible classes for all large n (the frame's proof applies
 verbatim, with one loose piece fewer). TESTED (`frame_bal.py`, exact CP-SAT on the bare frame
 model, each solution re-checked as integers for d = 1, 2, 3, 5, 7; `data/frame_bal.txt`):
-designs found for n = 8, 16, 19 (standard board), n = 18 (1 as an exponent), n = 14 (2^t as an
-exponent); n = 10 infeasible (solver) and n = 11 infeasible (by hand: the only disjoint pairs of
-triples leave five numbers that do not split 3 ‖ 2) — small-n effects; n ≥ 22: no answer within
-100 s (the bare model is too slow; not evidence either way). So P2 is confirmed only for
-n ≤ 19; for large n the evidence is P1.
+designs found for n = 8, 16, 19 (standard board), n = 18 (1 as an exponent), n = 14, 22 (2^t as
+an exponent); n = 10 infeasible (solver) and n = 11 infeasible (by hand: the only disjoint pairs
+of triples leave five numbers that do not split 3 ‖ 2) — small-n effects; n = 24, 26, 27, 30,
+32, 35: no answer within 100 s (the bare model is too slow; not evidence either way). So P2 is
+confirmed only for n ≤ 22; for large n the evidence is P1.
 
 **P3 (even numbers; PAPER sketch conditional on G's Theorem G3 + TESTED small n).** For d = 2^j the loose pieces
 are harmless: the 2-adic equation becomes Σ D + j·(signed loose exponents) = 0, one more fixed
@@ -504,15 +512,16 @@ closure, scale. Without it the candidate is Tier B.
 | **total** | 100 | **65** | Tier B (≈ 72–75, Tier A−, if closure becomes a short theorem) |
 
 Elegance, confidence and formalization are separate: confidence in the unifying statements is
-high (short proofs, all re-checked by `verify_u.py`); none of this file is formalized, but
-Lemma P is a one-line `ring` identity and its isotropic cases are already LEAN.
+high (short proofs, all re-checked by `verify_u.py`); Lemma P and its special cases are LEAN
+(`Parallelogram.lean`); the rest of this file is PAPER/TESTED as labelled.
 
 ## 7. Remarks for the other agents (ideas, not results)
 
 * (G, CL) *Fives as bridges.* The five {s, v, u | b + g, w} absorbs two free singles u, w at
   **any** distance g = u − w, provided the shifted slot b + g is free (G uses only g = 4, with
-  u, w adjacent). With ≈ N/60 fives available this is a parity-changing device for runs that
-  does not need a host run as long as the gap. Untested.
+  u, w adjacent). With ≈ N/60 fives available this might serve as a closure device that needs
+  no host run as long as the gap; the parity bookkeeping (which slot is freed, which run it
+  joins) is not done, and a first look shows it is not automatic. Untested.
 * (G) The six is "one V-domino against two O-dominoes"; it need not be a window. Any free
   V-domino and any two free O-dominoes form a six, which decouples the sixes from the position
   2N/3. Likewise a five with shift 2 uses one O-domino.
