@@ -1,0 +1,46 @@
+== (a) spec checksum, untouched existing proof, untouched slide design
+PowerProducts.lean: OK
+   ok: existing proof identical to origin/master (310eb16); LN/, Slide/ identical to origin/exp/slide-lean (1d9d65b)
+== (b) build
+   ok: 9 modules of Free6/
+   ok: PowerProductsFree6
+== (c) placeholder scan
+   ok: 10 files clean
+== (d) axiom audit
+'PowerProducts.TileFrame.solution_of_inventory_unsorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Free6.solution_of_free6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Free6.solution_of_specs6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Free6.free6_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Free6.free6_of_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.count_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.pack_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.board_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Free6.position_obl6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Free6.parity_obl6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Free6.cover_obl6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Free6.bank_obl6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Free6.free6_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.power_products_of_free6_specs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.power_products_free6' depends on axioms: [propext, Classical.choice, Quot.sound]
+   ok: 103 theorems, axioms within {propext, Classical.choice, Quot.sound}
+== (e) obligations
+   proved: Slide.count_obl
+   proved: Slide.pack_obl
+   proved: Slide.board_obl
+   proved: Free6.position_obl6
+   proved: Free6.parity_obl6
+   proved: Free6.cover_obl6
+   proved: Free6.bank_obl6
+   free6_solutions : ∀ n, 4096 ≤ n → Nonempty (Solution n) is PROVED
+   power_products_free6 : PowerProductConjecture is PROVED (unconditional)
+== (f) dependencies on the slide design
+   ok: free6_solutions uses 188 constants of PowerProducts.Slide, none of them forbidden
+   constants about the six block that still occur (in statements of reused lemma bundles and in Params.z):
+      PowerProducts.Slide.Params.r2Start
+      PowerProducts.Slide.Params.r3Start
+      PowerProducts.Slide.Params.t6
+      PowerProducts.Slide.Params.wLen
+      PowerProducts.Slide.Params.wStart
+      PowerProducts.Slide.Params.y0
+ALL FREE6 CHECKS PASSED (--full)
+EXIT 0

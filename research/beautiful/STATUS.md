@@ -6,7 +6,7 @@ verbatim; supplemented by Lean-first adjustment 4 and [current priorities](MISSI
 `ELEGANCE_SCORECARD.md`, `BEST_PROOF.md`, `STORYBOARD.md`, `DEPENDENCIES.md`. Resuming after a
 reset: `HANDOFF.md`. Rules for agents: `RULES.md`.
 
-Last update: 2026-12-20 ~03:25 UTC.
+Last update: 2026-12-20 ~04:10 UTC.
 
 ## Lean-first (owner, MISSION_ADJUSTMENT_4, 2026-12-20 ~02:10 UTC)
 Nothing below is *established* unless LEAN_MAP.md says LEAN. Milestone order is now
@@ -17,24 +17,23 @@ worktree; agents LA (architect, Fable: layout, specs, glue, coverage), LC (Opus:
 with threshold n₀ = 4096; RV reviews; N continues only as a discovery aid. U finished (8547b38:
 UNIFY.md, Parallelogram.lean LEAN; verdict Tier B, 65/100, ≈ 72–75 once closure is a short theorem).
 
-## Lean progress board (03:25 UTC) — details and exact statements in LEAN_MAP.md §4
-* **Audit of record (orchestrator, exp/slide-lean 7b3fb22): `scripts/check_slide.sh` passes with no
-  file skipped: 385 theorems, standard axioms; six of seven obligations proved (count, pack, board,
-  position, parity, bank). OPEN: `cover_obl` only** (LA, `Slide/Cover.lean`; LN helps with
-  `Slide/CoverCells.lean`, `Slide/CoverV.lean`). Then `power_products_slide` is one line and
-  `scripts/check_slide.sh --full` is the acceptance test of M6.
-* LN's chain equalities for Cover are in (184b85b: `uncovered_perm`, `cover_of_exps`,
-  `vchain_params`, `ochain_params`; audit passes, 420 theorems); LA assembles `cover_obl`.
-* **Free sixes in Lean started (03:35 UTC)**: agent LF (Fable, own worktree, branch
-  `exp/free6-lean` based on exp/slide-lean, library `Free6/` reusing `Slide.Params` and every
-  definition/lemma that does not involve the sixes). Target `power_products_free6`. Replaces
-  nothing until its own audit passes.
-* Machine: 15 GB RAM shared; a Lean process near 11 GB is killed. Agents told: light proofs,
-  case-split before omega, one build at a time.
-* Paper side finished: G blueprint (`g/PROOF.md` §0–§9), CL final (corrected Theorem 3, F₂/graph
-  verdict, `FREE6.md`), RV final review (construction not broken; gaps G1–G6 listed), N narrative.
-* Compression candidate no. 1: free sixes (N, CL). Replaces nothing until kernel-checked; to be
-  formalized after the current design is complete.
+## Where we are (04:10 UTC) — under strategic adjustment 5
+* **M6 done.** Three-slide baseline: `power_products_slide : PowerProductConjecture`, exp/slide-lean
+  1d9d65b, full audit passed twice (shared build; from-scratch rebuild by the orchestrator).
+* **Free Sixes verified.** `power_products_free6 : PowerProductConjecture`, exp/free6-lean 2307610,
+  `scripts/check_free6.sh --full` passed in the orchestrator's fresh checkout. Records with commit,
+  command, result, axioms: LEAN_MAP.md §0. Caveat: Free6 still imports the reusable half of Slide.
+* **Now: M4 elegance review** (three-slide vs free sixes, same worked example; cold reviewer;
+  hidden-work count; decision in ELEGANCE_SCORECARD.md) — in parallel:
+  - EX (Opus, exp/example-lean): M4a, smallest faithful Lean-verified worked example (n = 39 first,
+    then smaller n / variants), animator's trace;
+  - DS (Fable, exp/beauty-ds): is a deeper, simpler construction realistically discoverable?
+    (free fives, one triple family, uniform count exceptions, window quad, balance, threshold);
+  - discovery paths of both verified versions derived from the Lean definitions (N resumed),
+    then fresh cold reviewers.
+* Then M5 (manuscript, storyboard) and M5a (`EXPLAINER_SCRIPT.md`, `MANIM_PLAN.md`) from the chosen
+  verified version. Counting distinct solutions: deferred by the owner.
+* Machine: 15 GB RAM shared; a Lean process near 11 GB is killed; light proofs, one build at a time.
 
 ## Phase
 Round 5, under the owner's **strategic adjustment 3** (convergence, unification, compression).
