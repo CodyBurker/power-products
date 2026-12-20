@@ -74,26 +74,26 @@ CARDS = {int(c["n"]): c for c in DATA["cards"]}
 
 # ---- geometry (n = 11 board) -------------------------------------------------
 TILE = 0.60
-BADGE_S = 0.40
-BADGE_DX, BADGE_DY = 0.29, 0.21
+BADGE_S = 0.30
+BADGE_DX, BADGE_DY = 0.23, 0.17
 COL_KEYS = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21]
-PITCH = 0.72
-X0 = -6.40
+PITCH = 0.78
+X0 = -6.42
 COL_X = {k: X0 + i * PITCH for i, k in enumerate(COL_KEYS)}
 Y0 = -1.78
 DY = 0.69
 LEVEL_Y = [Y0 + j * DY for j in range(5)]
 LABEL_Y = -2.28
 
-POOL_BOX_C = np.array([4.00, 0.25, 0.0])
-POOL_W, POOL_H = 4.90, 3.50
+POOL_BOX_C = np.array([4.20, 0.25, 0.0])
+POOL_W, POOL_H = 4.50, 3.50
 POOL_TITLE_Y = 1.66
 POOL_ROWS_Y = [0.86, -0.04, -0.94]
-POOL_COL_X = [2.50, 3.50, 4.50, 5.50]
+POOL_COL_X = [2.85, 3.75, 4.65, 5.55]
 POOL_SLOTS = {
     7: (0, 0), 9: (0, 1), 11: (0, 2), 13: (0, 3),
     14: (1, 0), 15: (1, 1), 17: (1, 2), 18: (1, 3),
-    19: (2, 0), 21: (2, 1), 22: (2, 2),
+    19: (2, 1), 21: (2, 2), 22: (2, 3),
 }
 POOL_SIZE = 0.58
 BADGE_ASSIGN = {3: (7, "L"), 6: (18, "R"), 12: (11, "L"),
@@ -111,7 +111,7 @@ def lad_o_y(m: int) -> float:
 
 
 SW_TILE = 0.48
-SW_PITCH = 0.56
+SW_PITCH = 0.58
 SW_X0 = -6.45
 SW_Y0 = -1.72
 SW_DY = 0.62
@@ -502,7 +502,7 @@ class S05Preview(Scene):
                                    stroke_color=GOLD, stroke_width=2.6,
                                    dash_length=0.12).set_stroke(opacity=0.9)
         self.thr_txt = MathTex(r"\frac{22}{4}=5.5", font_size=34, color=GOLD)
-        self.thr_txt.move_to([x_line, 1.64, 0])
+        self.thr_txt.move_to([x_line, 1.62, 0])
         self._reg(self.thr_line, "backdrop")
         self._reg(self.thr_txt)
         t2c = SEG["S05_L2c"]["start"]
@@ -510,8 +510,8 @@ class S05Preview(Scene):
                       FadeOut(self.cap_short),
                       Create(self.thr_line), FadeIn(self.thr_txt, shift=UP * 0.04),
                       run_time=0.50)
-        self.leg_l = caption("long columns → bases", size=25, color=BLUE).move_to([-5.65, 1.80, 0])
-        self.leg_r = caption("short columns → exponents", size=25, color=GOLD).move_to([-1.95, 1.80, 0])
+        self.leg_l = caption("long columns → bases", size=24, color=BLUE).move_to([-5.30, 2.04, 0])
+        self.leg_r = caption("short columns → exponents", size=24, color=GOLD).move_to([-1.90, 2.04, 0])
         for o in (self.leg_l, self.leg_r):
             self._reg(o)
         self._play_at(max(self._now() + 0.02, t2c + 0.55),
@@ -538,8 +538,8 @@ class S05Preview(Scene):
         for tt, m in ((t14, 14), (t18, 18), (t22, 22)):
             self._play_at(max(self._now() + 0.02, tt - 0.06),
                           self._bump(self.tokens[m], 1.16), run_time=0.34)
-        self.cap_x2 = caption("twice an odd number, if it still fits ≤ 22", size=25,
-                              color=GOLD).move_to([-0.35, 2.14, 0])
+        self.cap_x2 = caption("twice an odd number, if it still fits ≤ 22", size=24,
+                              color=GOLD).move_to([-0.35, 2.50, 0])
         self._reg(self.cap_x2)
         self._play_at(max(self._now() + 0.02, t18 + 0.10),
                       FadeIn(self.cap_x2, shift=UP * 0.04), run_time=0.35)
@@ -555,7 +555,10 @@ class S05Preview(Scene):
         """
         t3a = SEG["S05_L3a"]["start"]
         dim_m = [m for m in N11["bases"] + N11["exponents"] if m not in (5, 10, 20, 7, 14)]
-        self._play_at(max(self._now() + 0.02, t3a + 0.05),
+        self._play_at(max(self._now() + 0.02, t3a + 0.02),
+                      FadeOut(self.leg_l), FadeOut(self.leg_r), FadeOut(self.cap_x2),
+                      run_time=0.28)
+        self._play_at(max(self._now() + 0.02, t3a + 0.10),
                       self._bump(self.thr_txt, 1.10),
                       *[self.tokens[m].animate.set_opacity(0.42) for m in dim_m],
                       run_time=0.45)
@@ -567,18 +570,17 @@ class S05Preview(Scene):
             gf = RoundedRectangle(width=TILE * 0.94, height=TILE * 0.94,
                                   corner_radius=0.17 * TILE, stroke_color=MUTED,
                                   stroke_width=1.8, fill_opacity=0.0).move_to(col_pos(k, j))
-            gf.set_stroke(opacity=0.45)
+            gf.set_stroke(opacity=0.0)
             self._reg(gf, "backdrop")
             self.quarter_ghosts[m] = gf
         self.add(*self.quarter_ghosts.values())
-        for g in self.quarter_ghosts.values():
-            g.set_opacity(0.0)
         self._play_at(max(self._now() + 0.02, SEG["S05_L3b"]["start"] - 0.08),
-                      *[g.animate.set_opacity(1.0) for g in self.quarter_ghosts.values()],
+                      FadeOut(self.thr_txt),
+                      *[g.animate.set_stroke(opacity=0.45) for g in self.quarter_ghosts.values()],
                       run_time=0.25)
 
         # enlarged call-out column 5: k, 2k, 4k  (x = -3.90)
-        mini_x5, mini_x7 = -3.90, -1.35
+        mini_x5, mini_x7 = -3.65, -1.25
         ys = {0: 1.62, 1: 2.20, 2: 2.78}
         self.call5 = {}
         for m, lvl in ((5, 0), (10, 1), (20, 2)):
@@ -604,13 +606,13 @@ class S05Preview(Scene):
                       self.call5[20].animate.set_opacity(1.0),
                       self._bump(self.tokens[20], 1.14), run_time=0.30)
 
-        self.ok5 = caption("3 cells ✓", size=27, color=GREEN).move_to([mini_x5, 1.20, 0])
+        self.ok5 = caption("3 cells ✓", size=27, color=GREEN).move_to([mini_x5 + 0.25, 1.18, 0])
         self._reg(self.ok5)
         self._play_at(max(self._now() + 0.02, self._cue("S05_L3c", ["third"], 0.12) - 0.06),
                       FadeIn(self.ok5, scale=0.8), run_time=0.32)
         self.formula = MathTex(r"3\ \mathrm{cells}\iff 4k\le 22\iff k\le 5.5",
-                               font_size=38, color=INK)
-        self.formula.move_to([3.55, 2.55, 0])
+                               font_size=36, color=INK)
+        self.formula.move_to([4.05, 2.55, 0])
         self._reg(self.formula)
         t4k22 = self._cue("S05_L3c", ["22"], 0.40)
         t_k55 = self._cue("S05_L3c", ["half"], 0.95)
@@ -636,7 +638,7 @@ class S05Preview(Scene):
                                    fill_opacity=0.0).move_to([mini_x7, ys[2], 0])
         ghost28d = DashedVMobject(ghost28, num_dashes=9, dashed_ratio=0.55)
         g28_txt = MathTex("28", font_size=28, color=RIGHT_C).move_to([mini_x7, ys[2], 0])
-        g28_lab = MathTex("4k = 28 > 22", font_size=27, color=RIGHT_C).move_to([mini_x7 + 1.02, ys[2], 0])
+        g28_lab = MathTex("4k = 28 > 22", font_size=26, color=RIGHT_C).move_to([mini_x7 + 1.30, ys[2], 0])
         for o in (ghost28d, g28_txt, g28_lab):
             o.set_opacity(0.0)
             self._reg(o)
@@ -669,12 +671,12 @@ class S05Preview(Scene):
     # --------------------------------------------------------- 4. the odd ladder
     def _s_odd_ladder(self):
         # put the five example tokens back into their columns, drop the call-outs
-        cleanup = [self.cap_x2, self.leg_l, self.leg_r, self.ok5, self.two_cells,
-                   self.formula, self.xmark,
+        cleanup = [self.ok5, self.two_cells, self.formula, self.xmark,
                    self.call5[5], self.call5[10], self.call5[20],
                    self.call7[7], self.call7[14],
                    self.call7["ghost28"], self.call7["g28_txt"], self.call7["g28_lab"],
                    *self.quarter_ghosts.values()]
+        cleanup = [o for o in cleanup if any(o is x for x in self.mobjects)]
         dim_restore = [self.tokens[m] for m in N11["bases"] + N11["exponents"]
                        if m not in (5, 10, 20, 7, 14)]
         back = []
@@ -717,12 +719,12 @@ class S05Preview(Scene):
 
         # L4c: each rung is +2
         t4c = SEG["S05_L4c"]["start"]
-        self.arrow2_l4 = Arrow([LAD_O_X - 0.53, lad_o_y(7), 0],
-                               [LAD_O_X - 0.53, lad_o_y(9), 0],
+        self.arrow2_l4 = Arrow([LAD_O_X + 0.53, lad_o_y(7), 0],
+                               [LAD_O_X + 0.53, lad_o_y(9), 0],
                                buff=0.05, stroke_color=INK, stroke_width=3.0,
                                tip_length=0.14, max_tip_length_to_length_ratio=0.3)
         self.lab2_l4 = MathTex("+2", font_size=30, color=INK).move_to(
-            [LAD_O_X - 0.80, (lad_o_y(7) + lad_o_y(9)) / 2, 0])
+            [LAD_O_X + 0.80, (lad_o_y(7) + lad_o_y(9)) / 2, 0])
         self.cap_rung = caption("each rung: +2", size=27, color=INK).move_to([-1.6, 2.58, 0])
         for o in (self.arrow2_l4, self.lab2_l4, self.cap_rung):
             self._reg(o)
@@ -739,6 +741,7 @@ class S05Preview(Scene):
     def _s_even_ladder(self):
         t5a = SEG["S05_L5a"]["start"]
         self._play_at(max(self._now() + 0.02, t5a + 0.05),
+                      FadeOut(self.arrow2_l4), FadeOut(self.lab2_l4),
                       *[self._bump(self.tokens[m], 1.10) for m in (7, 9, 11, 14, 18, 22)],
                       run_time=0.50)
 
@@ -773,16 +776,17 @@ class S05Preview(Scene):
         self.title_v.move_to([LAD_V_X, 3.02, 0])
         self._reg(self.rail_v, "backdrop")
         self._reg(self.title_v)
-        self.arrow4_l5 = Arrow([LAD_V_X - 0.47, lad_o_y(7), 0],
-                               [LAD_V_X - 0.47, lad_o_y(9), 0],
+        self.arrow4_l5 = Arrow([LAD_V_X + 0.47, lad_o_y(7), 0],
+                               [LAD_V_X + 0.47, lad_o_y(9), 0],
                                buff=0.05, stroke_color=TWOS, stroke_width=3.0,
                                tip_length=0.14, max_tip_length_to_length_ratio=0.3)
         self.lab4_l5 = MathTex("+4", font_size=30, color=TWOS).move_to(
-            [LAD_V_X - 0.78, (lad_o_y(7) + lad_o_y(9)) / 2, 0])
+            [LAD_V_X + 0.80, (lad_o_y(7) + lad_o_y(9)) / 2, 0])
         self.cap_second = caption("second ladder: +4", size=27, color=TWOS).move_to([-1.5, 2.58, 0])
         for o in (self.arrow4_l5, self.lab4_l5, self.cap_second):
             self._reg(o)
         self._play_at(max(self._now() + 0.02, t5c - 0.05),
+                      FadeOut(self.cap_rung),
                       Create(self.rail_v), FadeIn(self.title_v, shift=UP * 0.04),
                       Create(self.arrow4_l5), FadeIn(self.lab4_l5),
                       FadeIn(self.cap_second, shift=UP * 0.04), run_time=0.48)
@@ -798,7 +802,7 @@ class S05Preview(Scene):
                                    stroke_width=2.0, fill_opacity=0.0).move_to([LAD_V_X, y26, 0])
         self.ghost26 = DashedVMobject(ghost26, num_dashes=8, dashed_ratio=0.55)
         self.g26_txt = MathTex("26", font_size=28, color=RIGHT_C).move_to([LAD_V_X, y26, 0])
-        self.g26_lab = caption("26 > 22", size=25, color=RIGHT_C).move_to([LAD_V_X + 0.80, y26, 0])
+        self.g26_lab = caption("26 > 22", size=25, color=RIGHT_C).move_to([LAD_V_X + 1.18, y26, 0])
         for o in (self.ghost26, self.g26_txt, self.g26_lab):
             self._reg(o)
         self._play_at(max(self._now() + 0.02, t26 - 0.08),
@@ -807,12 +811,11 @@ class S05Preview(Scene):
                       run_time=0.40)
         # cleanup board ghosts, cutoff line, old captions/arrows
         self._play_at(max(self._now() + 0.02, SEG["S05_L5d"]["end"] - 0.15),
-                      FadeOut(self.thr_line), FadeOut(self.thr_txt),
+                      FadeOut(self.thr_line),
                       *[FadeOut(g) for g in self.ghost_by_m.values()
                         if any(g is x for x in self.mobjects)],
                       *[FadeOut(lab) for lab in self.short_col_labels
                         if any(lab is x for x in self.mobjects)],
-                      FadeOut(self.arrow2_l4), FadeOut(self.lab2_l4), FadeOut(self.cap_rung),
                       FadeOut(self.arrow4_l5), FadeOut(self.lab4_l5), FadeOut(self.cap_second),
                       *[FadeOut(o) for o in self.x2_connectors],
                       run_time=0.45)
@@ -933,6 +936,8 @@ class S05Preview(Scene):
         # clear count panel, decorations; move tokens into two counting rows
         self._play_at(SEG["S05_L8a"]["start"] - 0.12,
                       *[FadeOut(o) for o in self.count_objs],
+                      *[FadeOut(o) for o in self.axis_labels],
+                      *[FadeOut(o) for o in self.base_labels],
                       FadeOut(self.rail_o), FadeOut(self.rail_v),
                       FadeOut(self.title_o), FadeOut(self.title_v),
                       FadeOut(self.arrow_o), FadeOut(self.lab_o),
@@ -967,12 +972,12 @@ class S05Preview(Scene):
         self.pair_lines = []
         for i in range(11):
             ln = Line([pair_x(i), -1.30, 0], [pair_x(i), -0.84, 0],
-                      stroke_color=GOLD, stroke_width=2.0, stroke_opacity=0.0)
+                      stroke_color=GOLD, stroke_width=2.4, stroke_opacity=0.0)
             self._reg(ln, "backdrop")
             self.pair_lines.append(ln)
         t_one = self._cue("S05_L8a", ["one"], 0.40)
         self._play_at(max(self._now() + 0.02, t_one),
-                      *[ln.animate.set_stroke(opacity=0.78) for ln in self.pair_lines],
+                      *[ln.animate.set_stroke(opacity=0.9) for ln in self.pair_lines],
                       run_time=1.15)
         self.pair_chip = caption("11 pairs ✓", size=31, color=GREEN, weight="BOLD")
         self.pair_chip.move_to([-3.1, 0.30, 0])
@@ -1006,6 +1011,21 @@ class S05Preview(Scene):
     def _sw_cols(self, n):
         b = SWEEP[n]
         return b
+
+    def _sw_status_objs(self, n):
+        b = SWEEP[n]
+        d = b["d"]
+        dstr = "0" if d == 0 else ("+1" if d > 0 else "-1")
+        dcol = GREEN if d == 0 else RIGHT_C
+        if d == 0:
+            label = "exact"
+        elif d == 1:
+            label = "one extra"
+        else:
+            label = "one short"
+        dval = MathTex(dstr, font_size=46, color=dcol).move_to([5.12, -0.05, 0])
+        status = caption(label, size=32, color=dcol, weight="BOLD").move_to([4.10, -0.78, 0])
+        return dval, status
 
     def _sw_build_panel(self, n):
         b = SWEEP[n]
@@ -1050,11 +1070,9 @@ class S05Preview(Scene):
         self._reg(self.sw_num_e)
 
         self.sw_d_lab = caption("bases − n", size=27, color=MUTED).move_to([3.45, -0.05, 0])
-        self.sw_d_val = MathTex("0", font_size=46, color=GREEN).move_to([5.12, -0.05, 0])
         self._reg(self.sw_d_lab)
+        self.sw_d_val, self.sw_status = self._sw_status_objs(n)
         self._reg(self.sw_d_val)
-        self.sw_status = caption("exact", size=32, color=GREEN, weight="BOLD").move_to(
-            [4.10, -0.78, 0])
         self._reg(self.sw_status)
         self.sw_cut = caption("cutoff: odd part k ≤ n/2", size=23, color=MUTED).move_to(
             [4.10, -1.62, 0])
@@ -1087,12 +1105,10 @@ class S05Preview(Scene):
             self.role[m] = role
             self.sw_tokens[m] = t
             self.tokens[m] = t
-            t.set_opacity(0.0)
             self.add(t)
         self.sw_col_labels = {}
         for k in range(1, 2 * n + 1, 2):
             lab = MathTex(str(k), font_size=22, color=INK).move_to([sw_x(k), -2.12, 0])
-            lab.set_opacity(0.0)
             self.sw_col_labels[k] = lab
             self._reg(lab)
             self.add(lab)
@@ -1102,12 +1118,10 @@ class S05Preview(Scene):
         self.sw_thr = DashedLine([xl, -1.96, 0], [xl, 1.10, 0],
                                  stroke_color=GOLD, stroke_width=2.4,
                                  dash_length=0.10).set_stroke(opacity=0.9)
-        self.sw_thr.set_opacity(0.0)
         self._reg(self.sw_thr, "backdrop")
         self.add(self.sw_thr)
         self.sw_thr_txt = self._sw_label_text(n)
         self.sw_thr_txt.move_to([xl, 1.30, 0])
-        self.sw_thr_txt.set_opacity(0.0)
         self._reg(self.sw_thr_txt)
         self.add(self.sw_thr_txt)
 
@@ -1139,10 +1153,8 @@ class S05Preview(Scene):
             self.role[m] = role
             self.sw_tokens[m] = t
             self.tokens[m] = t
-            self.add(t)
-            t.set_opacity(0.0)
             anims.append(FadeIn(t, scale=0.8, shift=UP * 0.12))
-        # role flips: exponent -> base
+        # role flips: exponent -> base (the column crossed the cutoff)
         for m in sorted(bases - old_bases):
             if m in self.sw_tokens:
                 k, j = odd_level(m)
@@ -1157,8 +1169,6 @@ class S05Preview(Scene):
             lab = MathTex(str(k), font_size=22, color=INK).move_to([sw_x(k), -2.12, 0])
             self.sw_col_labels[k] = lab
             self._reg(lab)
-            lab.set_opacity(0.0)
-            self.add(lab)
             anims.append(FadeIn(lab))
         # threshold and label move
         xl = self._sw_line_x(n)
@@ -1175,6 +1185,12 @@ class S05Preview(Scene):
         new_n[2].set_color(GOLD)
         new_n.move_to([3.95, 2.62, 0])
         anims.append(Transform(self.sw_n_label, new_n))
+        # live counters + d readout update with the board
+        anims.append(self.sw_tb.animate.set_value(b["count_bases"]))
+        anims.append(self.sw_te.animate.set_value(b["count_exps"]))
+        new_d, new_st = self._sw_status_objs(n)
+        anims.append(Transform(self.sw_d_val, new_d))
+        anims.append(Transform(self.sw_status, new_st))
         self._play(*anims, run_time=run_time)
         # progress dot
         self.sw_dots[prev - 9].set_fill(GREEN, opacity=0.9)
@@ -1184,31 +1200,21 @@ class S05Preview(Scene):
         self._audit_roles(f"sweep n={n}", b["bases"], b["exponents"])
 
     def _sw_set_counts(self, n, when_b, when_e, when_d, run_time=0.45):
-        b = SWEEP[n]
+        """Pulse the live counters / d readout as their spoken numbers land."""
         self._play_at(max(self._now() + 0.02, when_b - 0.06),
-                      self.sw_tb.animate.set_value(b["count_bases"]),
                       self._bump(self.sw_cards[0], 1.05),
                       self._bump(self.sw_cards[1], 1.05),
-                      run_time=run_time, rate_func=linear)
+                      self._bump(self.sw_num_b, 1.08),
+                      run_time=0.32)
         self._play_at(max(self._now() + 0.02, when_e - 0.06),
-                      self.sw_te.animate.set_value(b["count_exps"]),
                       self._bump(self.sw_cards[2], 1.05),
                       self._bump(self.sw_cards[3], 1.05),
-                      run_time=run_time, rate_func=linear)
-        d = b["d"]
-        dstr = "0" if d == 0 else ("+1" if d > 0 else "-1")
-        dcol = GREEN if d == 0 else RIGHT_C
-        if d == 0:
-            label = "exact"
-        elif d == 1:
-            label = "one extra"
-        else:
-            label = "one short"
-        new_d = MathTex(dstr, font_size=46, color=dcol).move_to([5.12, -0.05, 0])
-        new_st = caption(label, size=32, color=dcol, weight="BOLD").move_to([4.10, -0.78, 0])
+                      self._bump(self.sw_num_e, 1.08),
+                      run_time=0.32)
         self._play_at(max(self._now() + 0.02, when_d - 0.08),
-                      Transform(self.sw_d_val, new_d), Transform(self.sw_status, new_st),
-                      run_time=0.35)
+                      self._bump(self.sw_d_val, 1.10),
+                      self._bump(self.sw_status, 1.06),
+                      run_time=0.32)
 
     def _s_sweep(self):
         n0 = 9
@@ -1338,11 +1344,11 @@ class S05Preview(Scene):
                           run_time=0.30)
         # "repeats every four" arrow
         t_rep = self._cue("S05_L11b", ["repeats"], 0.22)
-        arr = CurvedArrow([4.75, 1.72, 0], [-4.75, 1.72, 0], angle=-0.42,
+        arr = CurvedArrow([4.75, 1.80, 0], [-4.75, 1.80, 0], angle=0.30,
                           stroke_color=GOLD, stroke_width=2.8,
                           tip_length=0.20)
         rep = MathTex("\\text{repeats every }4", font_size=34, color=GOLD)
-        rep.move_to([0.0, 2.62, 0])
+        rep.move_to([0.0, 2.66, 0])
         self._reg(arr)
         self._reg(rep)
         self.repeat_arrow = arr
@@ -1456,55 +1462,49 @@ class S05Preview(Scene):
         # L13b: compress table to the left, bring the two ladders back on the right
         self.table_core = VGroup(*[o for o in self.table_elems if o is not self.table_title])
         t_b = SEG["S05_L13b"]["start"]
-        self._play_at(max(self._now() + 0.02, t_b - 0.05),
+        self._play_at(max(self._now() + 0.02, t_b - 0.30),
                       FadeOut(self.table_title), FadeOut(self.off_cap),
                       self.table_core.animate.scale(0.56).move_to([-3.35, 1.25, 0]),
-                      run_time=0.55)
+                      run_time=0.45)
 
         # rebuild base row (left, under table) and ladders (right) as the end tableau
         self.layer = {}
         self.role = {}
         self.tokens = {}
         end_bases = sorted(N11["bases"])
-        end_exps = sorted(N11["exponents"])
-        bx0 = -6.15
+        bx0 = -6.10
         base_tokens = []
         for i, m in enumerate(end_bases):
-            t = self._tile(m, "base", 0.44, [bx0 + i * 0.55, -1.62, 0], "base")
+            t = self._tile(m, "base", 0.46, [bx0 + i * 0.55, -1.62, 0], "base")
             self.role[m] = "base"
             self.tokens[m] = t
-            t.set_opacity(0.0)
-            self.add(t)
             base_tokens.append(t)
         lad_objects = []
-        # ladder rails & titles
         o_x, v_x = 2.85, 5.00
-        y0, step, rr = -1.85, 0.52, 0.44
+        y0, step, rr = -1.85, 0.54, 0.44
+
         def ey(o_m):
             return y0 + ((o_m - 7) // 2) * step
+
         rail_o = Line([o_x, -2.12, 0], [o_x, ey(21) + 0.25, 0],
                       stroke_color=INK, stroke_width=2.2, stroke_opacity=0.42)
         rail_v = Line([v_x, -2.12, 0], [v_x, ey(13) + 0.05, 0],
                       stroke_color=TWOS, stroke_width=2.2, stroke_opacity=0.55)
-        t_o = caption("odd ladder", size=27, color=INK, weight="BOLD").move_to([o_x, 2.32, 0])
-        t_v = caption("even ladder", size=27, color=TWOS, weight="BOLD").move_to([v_x, 2.32, 0])
+        t_o = caption("odd ladder", size=27, color=INK, weight="BOLD").move_to([o_x, 2.35, 0])
+        t_v = caption("even ladder", size=27, color=TWOS, weight="BOLD").move_to([v_x, 2.35, 0])
         for o in (rail_o, rail_v, t_o, t_v):
             self._reg(o)
-            o.set_opacity(0.0)
-            self.add(o)
         lad_objects += [rail_o, rail_v, t_o, t_v]
         exp_tokens = []
         for m in N11["ladder_O"]:
             t = self._tile(m, "exponent", rr, [o_x, ey(m), 0], "exp")
             self.role[m] = "exp"
             self.tokens[m] = t
-            self.add(t)
             exp_tokens.append(t)
         for m in N11["ladder_V"]:
             t = self._tile(m, "exponent", rr, [v_x, ey(m // 2), 0], "exp")
             self.role[m] = "exp"
             self.tokens[m] = t
-            self.add(t)
             exp_tokens.append(t)
         # ghost 26
         g26 = DashedVMobject(RoundedRectangle(width=rr * 0.88, height=rr * 0.88,
@@ -1514,8 +1514,6 @@ class S05Preview(Scene):
         g26t = MathTex("26", font_size=24, color=RIGHT_C).move_to([v_x, ey(13), 0])
         for o in (g26, g26t):
             self._reg(o)
-            o.set_opacity(0.0)
-            self.add(o)
         # arrows +2 / +4 and labels
         a2 = Arrow([o_x + 0.50, ey(7), 0], [o_x + 0.50, ey(21), 0], buff=0.05,
                    stroke_color=INK, stroke_width=2.6, tip_length=0.15,
@@ -1527,32 +1525,26 @@ class S05Preview(Scene):
         l4 = MathTex("+4", font_size=28, color=TWOS).move_to([v_x + 0.78, (ey(7) + ey(9)) / 2, 0])
         for o in (a2, l2, a4, l4):
             self._reg(o)
-            o.set_opacity(0.0)
-            self.add(o)
         lad_objects += [a2, l2, a4, l4, g26, g26t]
 
-        lat_b = caption("bases 11", size=27, color=BLUE, weight="BOLD").move_to([-3.35, -2.30, 0])
-        lat_e = caption("exponents 11", size=27, color=GOLD, weight="BOLD").move_to([3.95, -2.42, 0])
+        lat_b = caption("bases 11", size=27, color=BLUE, weight="BOLD").move_to([-3.30, -2.30, 0])
+        lat_e = caption("exponents 11", size=27, color=GOLD, weight="BOLD").move_to([3.95, -2.44, 0])
         for o in (lat_b, lat_e):
             self._reg(o)
-            o.set_opacity(0.0)
-            self.add(o)
-        self.end_cap = caption("always within one base of the perfect count", size=29,
-                               color=GOLD, weight="BOLD").move_to([-3.35, -0.38, 0])
-        self.end_cap.set_opacity(0.0)
+        self.end_cap = caption("always within one base of the perfect count", size=25,
+                               color=GOLD, weight="BOLD").move_to([-3.25, -0.42, 0])
         self._reg(self.end_cap)
-        self.add(self.end_cap)
 
-        self._play_at(max(self._now() + 0.02, t_b + 0.45),
+        self._play_at(max(self._now() + 0.02, t_b + 0.10),
                       *[FadeIn(t, scale=0.85) for t in base_tokens],
                       *[FadeIn(t, scale=0.85) for t in exp_tokens],
-                      *[o.animate.set_opacity(1.0) for o in lad_objects],
-                      lat_b.animate.set_opacity(1.0), lat_e.animate.set_opacity(1.0),
-                      run_time=0.65)
+                      *[FadeIn(o) for o in lad_objects],
+                      FadeIn(lat_b), FadeIn(lat_e),
+                      run_time=0.52)
         self._audit("final tableau", range(1, 23))
         self._audit_roles("final tableau", N11["bases"], N11["exponents"])
-        self._play_at(max(self._now() + 0.02, self._cue("S05_L13b", ["within"], 0.30) - 0.08),
-                      self.end_cap.animate.set_opacity(1.0),
+        self._play_at(max(self._now() + 0.02, self._cue("S05_L13b", ["within"], 0.30) - 0.05),
+                      FadeIn(self.end_cap, shift=UP * 0.04),
                       self._bump(self.table_core, 1.03),
                       *[self._bump(t, 1.06) for t in base_tokens],
                       *[self._bump(t, 1.06) for t in exp_tokens],
