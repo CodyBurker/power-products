@@ -50,3 +50,9 @@ globs = ["Free6.+"]
 [[lean_lib]]
 name = "PowerProductsFree6"
 roots = ["PowerProductsFree6"]
+
+# The free-column candidate (Agent C, adjustment 6; Lean: agent LF): `FC/`.
+# Build with `lake build FC`.
+[[lean_lib]]
+name = "FC"
+globs = ["FC.+"]
