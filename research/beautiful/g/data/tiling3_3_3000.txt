@@ -1,0 +1,149 @@
+3 3 FAIL Fail: column of height < 3
+4 4 FAIL Fail: element 9 not free
+5 5 FAIL Fail: no p
+6 6 FAIL Fail: column of height < 3
+7 7 FAIL Fail: element 19 not free
+8 0 FAIL Fail: free set: no closure (z / repairs / swap)
+9 1 FAIL Fail: no p
+10 2 FAIL Fail: free set: no closure (z / repairs / swap)
+11 3 FAIL Fail: free set: no closure (z / repairs / swap)
+12 4 FAIL Fail: a < F
+13 5 FAIL Fail: no p
+14 6 FAIL Fail: element 35 not free
+15 7 FAIL Fail: free set: no closure (z / repairs / swap)
+16 0 FAIL Fail: element 35 not free
+17 1 FAIL Fail: no p
+18 2 FAIL Fail: element 41 not free
+19 3 FAIL Fail: element 45 not free
+20 4 FAIL Fail: bank too small
+21 5 FAIL Fail: no p
+22 6 FAIL Fail: bank too small
+23 7 FAIL Fail: element 47 not free
+24 0 FAIL Fail: element 55 not free
+25 1 FAIL Fail: no p
+26 2 FAIL Fail: element 61 not free
+27 3 FAIL Fail: element 65 not free
+28 4 FAIL Fail: element 57 not free
+29 5 FAIL Fail: no p
+30 6 FAIL Fail: element 63 not free
+31 7 FAIL Fail: element 67 not free
+32 0 FAIL Fail: free set: no closure (z / repairs / swap)
+33 1 FAIL Fail: no p
+34 2 FAIL Fail: free set: no closure (z / repairs / swap)
+35 3 FAIL Fail: free set: no closure (z / repairs / swap)
+36 4 FAIL Fail: element 41 not free
+37 5 FAIL Fail: no p
+38 6 FAIL Fail: element 83 not free
+40 0 FAIL Fail: free set: no closure (z / repairs / swap)
+41 1 FAIL Fail: no p
+42 2 FAIL Fail: element 85 not free
+43 3 FAIL Fail: element 89 not free
+44 4 FAIL Fail: bank too small
+45 5 FAIL Fail: no p
+46 6 FAIL Fail: element 103 not free
+47 7 FAIL Fail: bank too small
+48 0 FAIL Fail: element 57 not free
+49 1 FAIL Fail: no p
+50 2 FAIL Fail: free set: no closure (z / repairs / swap)
+51 3 FAIL Fail: free set: no closure (z / repairs / swap)
+52 4 FAIL Fail: element 57 not free
+53 5 FAIL Fail: no p
+54 6 FAIL Fail: free set: no closure (z / repairs / swap)
+55 7 FAIL Fail: element 65 not free
+56 0 FAIL Fail: free set: no closure (z / repairs / swap)
+57 1 FAIL Fail: no p
+58 2 FAIL Fail: free set: no closure (z / repairs / swap)
+59 3 FAIL Fail: free set: no closure (z / repairs / swap)
+60 4 FAIL Fail: bank too small
+61 5 FAIL Fail: no p
+62 6 FAIL Fail: element 127 not free
+63 7 FAIL Fail: bank too small
+64 0 FAIL Fail: free set: no closure (z / repairs / swap)
+65 1 FAIL Fail: no p
+66 2 FAIL Fail: free set: no closure (z / repairs / swap)
+67 3 FAIL Fail: free set: no closure (z / repairs / swap)
+69 5 FAIL Fail: no p
+70 6 FAIL Fail: free set: no closure (z / repairs / swap)
+72 0 FAIL Fail: free set: no closure (z / repairs / swap)
+73 1 FAIL Fail: no p
+74 2 FAIL Fail: element 149 not free
+75 3 FAIL Fail: element 153 not free
+77 5 FAIL Fail: no p
+78 6 FAIL Fail: free set: no closure (z / repairs / swap)
+80 0 FAIL Fail: free set: no closure (z / repairs / swap)
+82 2 FAIL Fail: free set: no closure (z / repairs / swap)
+83 3 FAIL Fail: free set: no closure (z / repairs / swap)
+85 5 FAIL Fail: no p
+86 6 FAIL Fail: free set: no closure (z / repairs / swap)
+88 0 FAIL Fail: free set: no closure (z / repairs / swap)
+90 2 FAIL Fail: free set: no closure (z / repairs / swap)
+91 3 FAIL Fail: free set: no closure (z / repairs / swap)
+94 6 FAIL Fail: free set: no closure (z / repairs / swap)
+96 0 FAIL Fail: free set: no closure (z / repairs / swap)
+98 2 FAIL Fail: free set: no closure (z / repairs / swap)
+99 3 FAIL Fail: free set: no closure (z / repairs / swap)
+101 5 FAIL Fail: no p
+102 6 FAIL Fail: free set: no closure (z / repairs / swap)
+104 0 FAIL Fail: free set: no closure (z / repairs / swap)
+105 1 FAIL Fail: no p
+106 2 FAIL Fail: element 213 not free
+107 3 FAIL Fail: element 217 not free
+109 5 FAIL Fail: no p
+110 6 FAIL Fail: free set: no closure (z / repairs / swap)
+112 0 FAIL Fail: free set: no closure (z / repairs / swap)
+113 1 FAIL Fail: no p
+114 2 FAIL Fail: free set: no closure (z / repairs / swap)
+115 3 FAIL Fail: free set: no closure (z / repairs / swap)
+117 5 FAIL Fail: no p
+118 6 FAIL Fail: free set: no closure (z / repairs / swap)
+120 0 FAIL Fail: free set: no closure (z / repairs / swap)
+122 2 FAIL Fail: free set: no closure (z / repairs / swap)
+123 3 FAIL Fail: free set: no closure (z / repairs / swap)
+126 6 FAIL Fail: free set: no closure (z / repairs / swap)
+128 0 FAIL Fail: free set: no closure (z / repairs / swap)
+131 3 FAIL Fail: free set: no closure (z / repairs / swap)
+136 0 FAIL Fail: free set: no closure (z / repairs / swap)
+138 2 FAIL Fail: free set: no closure (z / repairs / swap)
+139 3 FAIL Fail: free set: no closure (z / repairs / swap)
+144 0 FAIL Fail: free set: no closure (z / repairs / swap)
+147 3 FAIL Fail: free set: no closure (z / repairs / swap)
+150 6 FAIL Fail: free set: no closure (z / repairs / swap)
+152 0 FAIL Fail: free set: no closure (z / repairs / swap)
+153 1 FAIL Fail: no p
+154 2 FAIL Fail: free set: no closure (z / repairs / swap)
+155 3 FAIL Fail: free set: no closure (z / repairs / swap)
+157 5 FAIL Fail: no p
+158 6 FAIL Fail: free set: no closure (z / repairs / swap)
+161 1 FAIL Fail: no p
+165 5 FAIL Fail: no p
+170 2 FAIL Fail: free set: no closure (z / repairs / swap)
+176 0 FAIL Fail: free set: no closure (z / repairs / swap)
+179 3 FAIL Fail: free set: no closure (z / repairs / swap)
+184 0 FAIL Fail: free set: no closure (z / repairs / swap)
+186 2 FAIL Fail: free set: no closure (z / repairs / swap)
+187 3 FAIL Fail: free set: no closure (z / repairs / swap)
+208 0 FAIL Fail: free set: no closure (z / repairs / swap)
+209 1 FAIL Fail: no p
+211 3 FAIL Fail: free set: no closure (z / repairs / swap)
+213 5 FAIL Fail: no p
+216 0 FAIL Fail: free set: no closure (z / repairs / swap)
+217 1 FAIL Fail: no p
+219 3 FAIL Fail: free set: no closure (z / repairs / swap)
+221 5 FAIL Fail: no p
+265 1 FAIL Fail: no p
+266 2 FAIL Fail: free set: no closure (z / repairs / swap)
+269 5 FAIL Fail: no p
+272 0 FAIL Fail: free set: no closure (z / repairs / swap)
+273 1 FAIL Fail: no p
+275 3 FAIL Fail: free set: no closure (z / repairs / swap)
+277 5 FAIL Fail: no p
+280 0 FAIL Fail: free set: no closure (z / repairs / swap)
+281 1 FAIL Fail: no p
+282 2 FAIL Fail: free set: no closure (z / repairs / swap)
+283 3 FAIL Fail: free set: no closure (z / repairs / swap)
+285 5 FAIL Fail: no p
+314 2 FAIL Fail: free set: no closure (z / repairs / swap)
+345 1 FAIL Fail: no p
+349 5 FAIL Fail: no p
+410 2 FAIL Fail: free set: no closure (z / repairs / swap)
+range 3..3000 step 1: failures 148 (last 410) by n mod 8 {3: 26, 4: 8, 5: 22, 6: 18, 7: 7, 0: 25, 1: 19, 2: 23}

@@ -49,6 +49,8 @@ def build1(n, opts=None):
         if p % 2 == 0:
             p -= 1
         p -= 2 * opts.get('pdown', 0)
+        if not (p >= 3 and 4 * p <= N and 4 * p * p > N):
+            raise Fail("no p")
         cells[p] = cells[p][1:]
     Ls = {k: len(c) for k, c in cells.items()}
     if min(Ls.values()) < 3:
@@ -200,8 +202,8 @@ def build(n, opts=None):
             f, info = build1(n, o)
             info['variant'] = var
             return f, info
-        except Fail as ex:
-            last = ex
+        except (Fail, ValueError, IndexError, KeyError) as ex:
+            last = Fail(f"{type(ex).__name__}: {ex}")
     raise last
 
 
@@ -484,6 +486,8 @@ if __name__ == "__main__":
             res = check(n, f, big)
             if res != "ok":
                 raise Fail("CHECK " + res)
+            if n % 1000 == 0:
+                print(n, "progress ok so far; failures", nfail, flush=True)
             if '-v' in flags:
                 print(n, n % 8, "ok", {k: info[k] for k in ('variant', 'repairs', 'swap', 'z', 'runsO', 'runsV')}, flush=True)
         except Fail as ex:

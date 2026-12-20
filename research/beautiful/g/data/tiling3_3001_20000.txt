@@ -1,0 +1,27 @@
+4000 progress ok so far; failures 0
+5000 progress ok so far; failures 0
+6000 progress ok so far; failures 0
+7000 progress ok so far; failures 0
+7541 5 FAIL Fail: element 7569 not free
+8000 progress ok so far; failures 1
+8197 5 FAIL Fail: element 8281 not free
+8213 5 FAIL Fail: element 8281 not free
+8245 5 FAIL Fail: element 8281 not free
+8261 5 FAIL Fail: element 8281 not free
+8277 5 FAIL Fail: element 8281 not free
+8501 5 FAIL Fail: element 8649 not free
+8509 5 FAIL Fail: element 8649 not free
+8517 5 FAIL Fail: element 8649 not free
+8533 5 FAIL Fail: element 8649 not free
+8549 5 FAIL Fail: element 8649 not free
+8565 5 FAIL Fail: element 8649 not free
+8581 5 FAIL Fail: element 8649 not free
+8597 5 FAIL Fail: element 8649 not free
+8629 5 FAIL Fail: element 8649 not free
+8645 5 FAIL Fail: element 8649 not free
+8821 5 FAIL Fail: element 9025 not free
+8917 5 FAIL Fail: element 9025 not free
+8965 5 FAIL Fail: element 9025 not free
+8981 5 FAIL Fail: element 9025 not free
+9000 progress ok so far; failures 20
+9013 5 FAIL Fail: element 9025 not free
