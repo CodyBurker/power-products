@@ -173,7 +173,8 @@ G's two runs are exactly these (formulas of TILING3 §4, v3.0, checked in `verif
 the A-run is the fold with c = (s_i + b_i)/2 constant and v_i = 2·s_(a−1−i) — *each s is
 paired with its mirror image inside the same interval*; the C-run is the slide with radius
 2·#(C-triples) + 2h whose centres are the free run R1 (for h = 1: its S-part). In v3.1 the
-same two shapes occur with other parameters (table below). Moreover **the invariant of a run is its 2-adic weight**: with the
+same two shapes occur with other parameters (table below). Moreover **the invariant of a run
+is its 2-adic weight**: with the
 V-element on the middle cell a slide triple has D = ±2δ; in the order (s, v, b) a fold triple
 has D = ±2c. Both are constant along the run, so two triples of one run cancel exactly when one
 is mirrored (in v3.0 the slide's small weight 2δ = N/6 is what G's balance uses as N/24 equal
@@ -404,7 +405,7 @@ the exponent of 1 (n ≡ 6 mod 8). Small n: certified (LEAN, master).
 3. The exact counts: that after the families the number of free elements is divisible by 4
    with the right parities per chain (cell count = exponent count, per class).
 4. Which exponent is z, and that the square p² can be chosen in its free run (SQ's subject).
-5. n < 262 by computer (already LEAN).
+5. Small n by computer (already LEAN): n < 262 for v3.0, n < 726 for v3.1 as G states them.
 Not on faith (each is a two-line computation a viewer can do): Lemma P and all D values; the
 board and its counts; fold and slide; the greedy scale; the coin values.
 
@@ -523,7 +524,7 @@ closure, scale. Without it the candidate is Tier B.
 | uniformity | 15 | 10 | one rule for all towers; four classes; closure variants |
 | visual interpretability | 15 | 12 | four diagrams carry it (§3.4) |
 | exceptional cases | 10 | 5 | four classes, closure cases, threshold |
-| independence from computation | 10 | 5 | closure TESTED; n < 262 by certificates |
+| independence from computation | 10 | 5 | closure TESTED (v3.1: rule-based, PAPER with gaps); small n by certificates |
 | generality | 5 | 3 | dilates (P1–P3); ratio 2 only |
 | **total** | 100 | **65** | Tier B (≈ 72–75, Tier A−, if closure becomes a short theorem) |
 
