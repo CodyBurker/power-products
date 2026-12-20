@@ -50,3 +50,8 @@ globs = ["Free6.+"]
 [[lean_lib]]
 name = "PowerProductsFree6"
 roots = ["PowerProductsFree6"]
+
+# Worked examples (agent EX, M4a): the displayed small solutions, verified link to the layouts.
+[[lean_lib]]
+name = "Example"
+globs = ["Example.+"]
