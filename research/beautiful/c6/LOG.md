@@ -19,3 +19,16 @@ First thoughts (paper, before any computation):
 3. Idea "the square eats a coin": (p²)^e · 2^(e+2) = p^(e−2) · (2p)^(e+2); the three exponents are
    consecutive odd numbers next to p², so p² and they are two whole dominoes of the run: no hole,
    no hole pair, no element of V, no separate choice of e, no ε-shifts in the layout. To test.
+
+## 04:45–05:00 UTC — three changes, all TESTED end to end; identities LEAN
+
+* `scripts/build_c.py` = N's builder + switches `--coin` (coin square), `--two` (2-triple),
+  `--shed` (shed law), `--top`/pick (which square). Sweeps: 438..8000 with all three: 0 failures
+  (`data/sweep_new_438_8000.txt`); 3..437: 337 ok (baseline 329). [TESTED]
+* `lean/C6Gadgets.lean`: coinSquare_valid, twoTriple_ssum, parity principle,
+  exists_base_off_frame (n ≡ 1 mod 4: every solution has a base outside the frame). [LEAN]
+* `scripts/exhaust.py`: all solutions for n ≤ 9 classified (data/exhaust_*.txt). [TESTED]
+* Picks of the square in other runs (R23 via p² ≤ 3N/4, …): work, but collide with the window quad
+  at isolated n (last 549 for 3/4); R1 pick fails exactly when R1 has no odd square (last 437).
+  Not better yet; recorded as open.
+* INITIAL.md written.

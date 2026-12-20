@@ -1,0 +1,32 @@
+n = 3: frame has 3 cells (d = 0); 2 solutions (up to exchanging sides)
+         2  column-balanced=True  bases off frame=()  frame cells as exponents=()  unbalanced columns=()
+  column-balanced solutions: 2  of  2
+COMPLETED 3
+n = 4: frame has 4 cells (d = 0); 4 solutions (up to exchanging sides)
+         4  column-balanced=True  bases off frame=()  frame cells as exponents=()  unbalanced columns=()
+  column-balanced solutions: 4  of  4
+COMPLETED 4
+n = 5: frame has 4 cells (d = -1); 2 solutions (up to exchanging sides)
+         1  column-balanced=False  bases off frame=(6, 9)  frame cells as exponents=(1,)  unbalanced columns=(3, 9)
+         1  column-balanced=False  bases off frame=(3, 6, 9)  frame cells as exponents=(1, 2)  unbalanced columns=(3, 9)
+  column-balanced solutions: 0  of  2
+COMPLETED 5
+n = 6: frame has 7 cells (d = 1); 118 solutions (up to exchanging sides)
+        16  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(3, 4)  unbalanced columns=(3, 9)
+        12  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(3, 6)  unbalanced columns=(3, 9)
+        12  column-balanced=True  bases off frame=()  frame cells as exponents=(2,)  unbalanced columns=()
+        10  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(1, 12)  unbalanced columns=(3, 9)
+         9  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(1, 3)  unbalanced columns=(3, 9)
+         8  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(6, 12)  unbalanced columns=(3, 9)
+         8  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(2, 8)  unbalanced columns=(3, 9)
+         7  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(1, 8)  unbalanced columns=(3, 9)
+         6  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(6, 8)  unbalanced columns=(3, 9)
+         6  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(2, 4)  unbalanced columns=(3, 9)
+         6  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(2, 3)  unbalanced columns=(3, 9)
+         6  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(1, 6)  unbalanced columns=(3, 9)
+         4  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(3, 8)  unbalanced columns=(3, 9)
+         4  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(1, 2)  unbalanced columns=(3, 9)
+         2  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(4, 12)  unbalanced columns=(3, 9)
+         2  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(2, 6)  unbalanced columns=(3, 9)
+  column-balanced solutions: 12  of  118
+COMPLETED 6

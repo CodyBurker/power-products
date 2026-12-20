@@ -1,0 +1,10 @@
+n = 7: frame has 7 cells (d = 0); 375 solutions (up to exchanging sides)
+        92  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(4,)  unbalanced columns=(3, 9)
+        78  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(8,)  unbalanced columns=(3, 9)
+        56  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(12,)  unbalanced columns=(3, 9)
+        53  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(1,)  unbalanced columns=(3, 9)
+        48  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(2,)  unbalanced columns=(3, 9)
+        28  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(6,)  unbalanced columns=(3, 9)
+        20  column-balanced=False  bases off frame=(9,)  frame cells as exponents=(3,)  unbalanced columns=(3, 9)
+  column-balanced solutions: 0  of  375
+COMPLETED 7
