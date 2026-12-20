@@ -322,8 +322,264 @@ theorem balance_blocks_residual (bs : List (List (ℕ × Bool))) (c E : ℤ)
   obtain ⟨bs', hf, hsum⟩ := orient bs s (by simpa [l] using hs1) hs2
   exact ⟨bs', hf, by simpa [hsum, l] using hs3⟩
 
+
+/-! ## 3. The board: the fine weight on 1, 2, 4, 8, the crumbs from the cell 16; column 1 may be
+full. (FC's `Room`, `pack`, `uncovered_perm`, `board_count`, `hnum_of_exps`, `use_one_quads`, with
+the `+ 3` of `Room.col1` removed.) -/
+
+/-- room for `r` cells of column 1 (fine weight and crumbs) and the square at `p`; no cell of
+column 1 has to be left for quads -/
+structure RoomF (n r p : ℕ) : Prop where
+  col1 : r + up n ≤ height (2 * n) 1
+  podd : dn n = 1 → p % 2 = 1
+  p3 : dn n = 1 → 3 ≤ p
+  p8 : dn n = 1 → 8 * p ≤ 2 * n
+
+theorem packF {n r p : ℕ} (h : RoomF n r p) :
+    ∀ k ∈ oddCols (2 * n), start n r p k + use n r p k ≤ height (2 * n) k ∧
+      (k ≠ 1 → 3 ≤ use n r p k) := by
+  intro k hk
+  have hk' := mem_oddCols.1 hk
+  have h3 := height_ge_three_of_mem hk
+  by_cases h1 : k = 1
+  · subst h1
+    have := h.col1
+    rw [start_one, use_one]
+    exact ⟨by omega, fun h => absurd rfl h⟩
+  · by_cases hp : dn n = 1 ∧ k = p
+    · obtain ⟨hd, rfl⟩ := hp
+      have h4 : 3 < height (2 * n) k :=
+        (lt_height (N := 2 * n) (k := k) (by omega) (by omega)).2 (by have := h.p8 hd; norm_num; omega)
+      simp only [use, start, h1, hd, and_self, if_true, if_false]
+      omega
+    · simp only [use, start, h1, hp, if_false]
+      omega
+
+theorem uncovered_permF {n r p : ℕ} (hn : 2 ≤ n) (h : RoomF n r p) :
+    (uncoveredU (2 * n) (start n r p) (use n r p)).Perm
+      (((List.range r).map fun i => 2 ^ i) ++
+        (if up n = 1 then [2 ^ Nat.log 2 (2 * n)] else []) ++ (if dn n = 1 then [p] else [])) := by
+  have hh : height (2 * n) 1 = Nat.log 2 (2 * n) + 1 := height_one _
+  have hc := h.col1
+  have h1mem : (1 : ℕ) ∈ oddCols (2 * n) := mem_oddCols.2 ⟨rfl, by omega⟩
+  have key : ∀ k ∈ oddCols (2 * n), uncoveredCol (2 * n) k (start n r p k) (use n r p k) =
+      (if k = 1 then ((List.range r).map fun i => 2 ^ i) ++
+        (if up n = 1 then [2 ^ Nat.log 2 (2 * n)] else []) else []) ++
+      (if k = p then (if dn n = 1 then [p] else []) else []) := by
+    intro k hk
+    have hk3 := height_ge_three_of_mem hk
+    by_cases h1 : k = 1
+    · subst h1
+      have hp1 : (if 1 = p then (if dn n = 1 then [p] else []) else []) = [] := by
+        by_cases hd : dn n = 1
+        · have := h.p3 hd
+          rw [if_neg (by omega)]
+        · simp [hd]
+      rw [hp1, List.append_nil, if_pos rfl, uncoveredCol, start_one, use_one]
+      congr 1
+      · exact List.map_congr_left fun i _ => by rw [Nat.one_mul]
+      · rcases up_cases n with hu | hu
+        · rw [hu, show height (2 * n) 1 - r - (height (2 * n) 1 - r - 0) = 0 by omega]
+          simp
+        · rw [hu] at hc
+          rw [hu, show height (2 * n) 1 - r - (height (2 * n) 1 - r - 1) = 1 by omega,
+            show r + (height (2 * n) 1 - r - 1) = Nat.log 2 (2 * n) by omega]
+          simp
+    · rw [if_neg h1, List.nil_append]
+      by_cases hp : dn n = 1 ∧ k = p
+      · obtain ⟨hd, rfl⟩ := hp
+        have e1 : start n r k k = 1 := by simp [start, h1, hd]
+        have e2 : use n r k k = height (2 * n) k - 1 := by simp [use, e1, h1]
+        rw [uncoveredCol, e1, e2, if_pos rfl, if_pos hd,
+          show height (2 * n) k - 1 - (height (2 * n) k - 1) = 0 by omega]
+        simp
+      · have e1 : start n r p k = 0 := by simp [start, h1, hp]
+        have e2 : use n r p k = height (2 * n) k := by simp [use, e1, h1]
+        rw [uncoveredCol, e1, e2, show height (2 * n) k - 0 - height (2 * n) k = 0 by omega]
+        by_cases hkp : k = p
+        · have hd : dn n ≠ 1 := fun hd => hp ⟨hd, hkp⟩
+          simp [hkp, hd]
+        · simp [hkp]
+  unfold uncoveredU
+  rw [List.flatMap_congr key]
+  refine (flatMap_append_perm _ _ _).symm.trans ?_
+  rw [flatMap_ite_mem (nodup_oddCols _) h1mem]
+  refine List.Perm.append_left _ ?_
+  by_cases hd : dn n = 1
+  · have hpmem : p ∈ oddCols (2 * n) := mem_oddCols.2 ⟨h.podd hd, by have := h.p8 hd; omega⟩
+    rw [flatMap_ite_mem (nodup_oddCols _) hpmem]
+  · simp [hd]
+
+theorem length_uncoveredF {n r p : ℕ} (hn : 2 ≤ n) (h : RoomF n r p) :
+    (uncoveredU (2 * n) (start n r p) (use n r p)).length = r + up n + dn n := by
+  rw [(uncovered_permF hn h).length_eq]
+  rcases up_cases n with hu | hu <;> rcases dn_cases n with hd | hd <;> simp [hu, hd]
+
+/-- `hcount` for any pieces on the cells `1, …, 2^(r−1)` (and the square) -/
+theorem board_countF {n r p : ℕ} (hn : 2 ≤ n) (h : RoomF n r p) (P : List Piece) (X : List ℕ)
+    (hX : X.length = r)
+    (hc : P.flatMap Piece.cells =
+      ((List.range r).map fun i => 2 ^ i) ++ (if dn n = 1 then [p ^ 2, p] else []))
+    (he : P.flatMap Piece.exps = X ++ (if dn n = 1 then [n, 2 * n] else [])) :
+    (frameBases (2 * n)).length + (P.flatMap Piece.cells).length + (P.flatMap Piece.exps).length =
+      2 * (uncoveredU (2 * n) (start n r p) (use n r p)).length + (frameExps (2 * n)).length := by
+  rw [hc, he, length_uncoveredF hn h]
+  obtain ⟨hB, hE⟩ := card_frame n
+  rcases dn_cases n with hd | hd <;> simp [hd, hX] <;> omega
+
+/-- `hnum` from a statement about exponents only -/
+theorem hnum_of_expsF {n r p : ℕ} (hn : 2 ≤ n) (h : RoomF n r p) (P : List Piece) (X : List ℕ)
+    (hc : P.flatMap Piece.cells =
+      ((List.range r).map fun i => 2 ^ i) ++ (if dn n = 1 then [p ^ 2, p] else []))
+    (he : P.flatMap Piece.exps = X ++ (if dn n = 1 then [n, 2 * n] else [])) (E : List ℕ)
+    (hE : (E ++ X ++ (if dn n = 1 then [p ^ 2, n, 2 * n] else [])).Perm
+      ((if up n = 1 then [2 ^ Nat.log 2 (2 * n)] else []) ++ frameExps (2 * n))) :
+    (P.flatMap Piece.cells ++ E ++ P.flatMap Piece.exps).Perm
+      (uncoveredU (2 * n) (start n r p) (use n r p) ++ frameExps (2 * n)) := by
+  have hu := uncovered_permF hn h
+  rw [hc, he]
+  rw [List.perm_iff_count] at hE hu ⊢
+  intro x
+  have h1 := hE x; have h2 := hu x
+  rcases dn_cases n with hd | hd <;>
+    simp only [hd, List.count_append, if_true, if_false, zero_ne_one, List.count_cons,
+      List.count_nil] at h1 h2 ⊢ <;> omega
+
+/-- `use_one_quads` with column 1 allowed to be full: `use 1 ≡ 0 (mod 4)` by the count alone -/
+theorem use_one_mod4F (n : ℕ) (hn : 2 ≤ n) (start use : ℕ → ℕ) (T3 T5 T6 Q : List Block)
+    (pieces : List Piece)
+    (hfit : ∀ k ∈ oddCols (2 * n), start k + use k ≤ height (2 * n) k)
+    (h3 : ∀ k ∈ cols3 (2 * n), 3 ≤ use k)
+    (l3 : ∀ b ∈ T3, b.length = 3) (l5 : ∀ b ∈ T5, b.length = 5) (l6 : ∀ b ∈ T6, b.length = 6)
+    (l4 : ∀ b ∈ Q, b.length = 4)
+    (c3 : T3.length = classCount use (cols3 (2 * n)) 3)
+    (c5 : T5.length = classCount use (cols3 (2 * n)) 1)
+    (c6 : T6.length = classCount use (cols3 (2 * n)) 2)
+    (hcount : (frameBases (2 * n)).length + (pieces.flatMap Piece.cells).length +
+        (pieces.flatMap Piece.exps).length =
+        2 * (uncoveredU (2 * n) start use).length + (frameExps (2 * n)).length)
+    (hnum : (pieces.flatMap Piece.cells ++ (T3 ++ T5 ++ T6 ++ Q).flatMap (List.map Prod.fst) ++
+        pieces.flatMap Piece.exps).Perm (uncoveredU (2 * n) start use ++ frameExps (2 * n))) :
+    use 1 % 4 = 0 := by
+  have hsumU : (((oddCols (2 * n)).map fun k =>
+      (uncoveredCol (2 * n) k (start k) (use k)).length).sum) +
+      ((oddCols (2 * n)).map use).sum = ((oddCols (2 * n)).map (height (2 * n))).sum := by
+    rw [← List.sum_map_add]
+    congr 1
+    apply List.map_congr_left
+    intro k hk
+    rw [length_uncoveredCol]
+    have := hfit k hk
+    omega
+  have hlenU : (uncoveredU (2 * n) start use).length =
+      ((oddCols (2 * n)).map fun k => (uncoveredCol (2 * n) k (start k) (use k)).length).sum := by
+    simp [uncoveredU, List.length_flatMap]
+  have hB := card_frameBases (2 * n)
+  have hS := sum_use use (cols3 (2 * n)) h3
+  have hsp : ((oddCols (2 * n)).map use).sum = use 1 + ((cols3 (2 * n)).map use).sum := by
+    rw [oddCols_eq _ (by omega), List.map_cons, List.sum_cons]
+  have hI := blocksLen_inventory T3 T5 T6 Q l3 l5 l6 l4
+  have hl := hnum.length_eq
+  simp only [List.length_append, length_flatMap_fst] at hl
+  omega
+
+theorem rel_of_flips {F bs' : List Block} (hF : ∀ b ∈ F, ssum b = 0)
+    (hf : List.Forall₂ FlipOf F bs') : List.Forall₂ Rel F bs' := by
+  induction hf with
+  | nil => exact List.Forall₂.nil
+  | cons h _ ih =>
+      exact List.Forall₂.cons (rel_of_flipOf (hF _ List.mem_cons_self) h)
+        (ih (fun b hb => hF b (List.mem_cons_of_mem _ hb)))
+
+/-! ## 4. The frame theorem of coins, crumbs, change with the fine weight -/
+
+/-- **Frame theorem with the fine weight.** Column 1 holds the fine weight (the numbers
+`v − 3, v − 1, v, v + 1` on the cells 1, 2, 4, 8), the crumbs `cr` on the cells `16, 32, …`
+(one side; offset `torqueFrom 4 cr`), and quads if there is room (`RoomF`: none needed).
+The blocks `F` — **all** blocks, coins included, each in one fixed order — are turned by the
+scale down to a residual `|R| ≤ 11`, which the fine weight pays. No parity hypothesis, no bank. -/
+theorem solution_of_crumbs_fine (n : ℕ) (hn : 2 ≤ n) (p v : ℕ) (hv : 3 ≤ v) (cr : List ℕ)
+    (hroom : RoomF n (4 + cr.length) p) (T3 T5 T6 Q : List Block)
+    (l3 : ∀ b ∈ T3, b.length = 3) (l5 : ∀ b ∈ T5, b.length = 5) (l6 : ∀ b ∈ T6, b.length = 6)
+    (l4 : ∀ b ∈ Q, b.length = 4)
+    (c3 : T3.length = classCount (use3 n p) (cols3 (2 * n)) 3)
+    (c5 : T5.length = classCount (use3 n p) (cols3 (2 * n)) 1)
+    (c6 : T6.length = classCount (use3 n p) (cols3 (2 * n)) 2)
+    (hexps : ((T3 ++ T5 ++ T6 ++ Q).flatMap (List.map Prod.fst) ++ [v - 3, v - 1, v, v + 1] ++
+        cr ++ (if dn n = 1 then [p ^ 2, n, 2 * n] else [])).Perm
+      ((if up n = 1 then [2 ^ Nat.log 2 (2 * n)] else []) ++ frameExps (2 * n)))
+    (F : List Block) (hsplit : F.Perm (T3 ++ T5 ++ T6 ++ Q)) (hF : ∀ b ∈ F, ssum b = 0)
+    (hg : ∀ i (h : i < F.length), |wsum 0 F[i]| ≤
+      11 + ((F.drop (i + 1)).map fun b => |wsum 0 b|).sum)
+    (hE : (torqueFrom 4 cr : ℤ) ≤ 11 + (F.map fun b => |wsum 0 b|).sum) :
+    Nonempty (Solution n) := by
+  obtain ⟨bs', hf, hR⟩ := balance_blocks_residual F 11 (torqueFrom 4 cr) hg
+    (by rw [abs_of_nonneg (by positivity)]; exact hE)
+  obtain ⟨fw, x, hx, hfc, hfe, hfv, hfx⟩ := fine_pays v hv _ hR
+  set r := 4 + cr.length with hr
+  set P := fw ++ crumbsFrom 4 cr ++ squarePieces n p with hP
+  have hsqc : (squarePieces n p).flatMap Piece.cells = if dn n = 1 then [p ^ 2, p] else [] := by
+    unfold squarePieces; split_ifs <;> rfl
+  have hsqe : (squarePieces n p).flatMap Piece.exps = if dn n = 1 then [n, 2 * n] else [] := by
+    unfold squarePieces; split_ifs <;> rfl
+  have hsqx : ((squarePieces n p).map Piece.excess).sum = 0 := by
+    unfold squarePieces; split_ifs <;> simp
+  have hcells : P.flatMap Piece.cells =
+      ((List.range r).map fun i => 2 ^ i) ++ (if dn n = 1 then [p ^ 2, p] else []) := by
+    rw [hP, List.flatMap_append, List.flatMap_append, hfc, crumbsFrom_cells, hsqc, hr,
+      List.range_add, List.map_append, List.map_map]
+    rfl
+  have hX : (x ++ cr).length = r := by
+    rw [List.length_append, hx.length_eq, hr]; simp
+  have hexpsP : P.flatMap Piece.exps = (x ++ cr) ++ (if dn n = 1 then [n, 2 * n] else []) := by
+    rw [hP, List.flatMap_append, List.flatMap_append, hfe, crumbsFrom_exps, hsqe]
+  have hvalid : ∀ q ∈ P, q.Valid := by
+    intro q hq
+    rw [hP] at hq
+    rcases List.mem_append.1 hq with hq | hq
+    · rcases List.mem_append.1 hq with hq | hq
+      · exact hfv q hq
+      · exact crumbsFrom_valid 4 cr q hq
+    · unfold squarePieces at hq
+      split_ifs at hq
+      · rw [List.mem_singleton.1 hq]; exact Piece.square_valid p n
+      · simp at hq
+  have hcount := board_countF hn hroom P (x ++ cr) hX hcells hexpsP
+  have hnum := hnum_of_expsF hn hroom P (x ++ cr) hcells hexpsP
+    ((T3 ++ T5 ++ T6 ++ Q).flatMap (List.map Prod.fst)) (by
+    refine List.Perm.trans ?_ hexps
+    rw [List.perm_iff_count]
+    intro y
+    have := hx.count_eq y
+    simp only [List.count_append] at this ⊢
+    omega)
+  have hpk := packF hroom
+  have h3 : ∀ k ∈ cols3 (2 * n), 3 ≤ use n r p k := by
+    intro k hk
+    have hk' := mem_cols3.1 hk
+    exact (hpk k (mem_oddCols.2 ⟨hk'.1, hk'.2.2⟩)).2 (by omega)
+  have h1 := use_one_mod4F n hn (start n r p) (use n r p) T3 T5 T6 Q P (fun k hk => (hpk k hk).1)
+    h3 l3 l5 l6 l4 (by rw [classCount_use]; exact c3) (by rw [classCount_use]; exact c5)
+    (by rw [classCount_use]; exact c6) hcount hnum
+  have hN : 4 ≤ 2 * n := by omega
+  have hrel : List.Forall₂ Rel F bs' := rel_of_flips hF hf
+  refine solution_of_inventory_free n (start n r p) (use n r p) T3 T5 T6 Q P ?_ l3 l5 l6 l4
+    (by rw [classCount_oddCols hN _ h1 (by norm_num), classCount_use]; exact c3)
+    (by rw [classCount_oddCols hN _ h1 (by norm_num), classCount_use]; exact c5)
+    (by rw [classCount_oddCols hN _ h1 (by norm_num), classCount_use]; exact c6)
+    hcount hnum hvalid F hsplit bs' hrel ?_
+  · intro k hk
+    refine ⟨?_, (hpk k hk).1⟩
+    by_cases hk1 : k = 1
+    · subst hk1; omega
+    · exact Or.inr ((hpk k hk).2 hk1)
+  · rw [hP, List.map_append, List.map_append, List.sum_append, List.sum_append, hfx,
+      crumbsFrom_excess, hsqx]
+    ring
+
 end PowerProducts.C6FF
 
 #print axioms PowerProducts.C6FF.solution_of_inventory_free
 #print axioms PowerProducts.C6FF.fine_pays
 #print axioms PowerProducts.C6FF.balance_blocks_residual
+#print axioms PowerProducts.C6FF.solution_of_crumbs_fine

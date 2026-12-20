@@ -1,0 +1,4 @@
+'PowerProducts.C6FF.solution_of_inventory_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.C6FF.fine_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.C6FF.balance_blocks_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.C6FF.solution_of_crumbs_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
