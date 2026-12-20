@@ -41,3 +41,12 @@
   `quad_odd_even`.
 - `orun_window(')` (window run surgery), `DEPENDENCY_MAP.md`, `Greedy.lean` (LEAN:
   `greedy_of_sorted`, `solution_of_inventory_unsorted`). Not done: CL Theorem 5, Lemma C3.
+
+## 2026-12-20 — round 4 (Lean-first)
+- Worktree isolation prevented using the shared worktree `.claude/worktrees/slide-lean`; worked in my own
+  worktree on a local branch tracking `origin/exp/slide-lean`, copied the shared `.lake/build` oleans,
+  committed only new `LN/*.lean` files and pushed to `exp/slide-lean` (rebasing on LA/LC commits).
+- LN/Chains.lean (frameExps_perm_chains), LN/Families.lean (families as runs), LN/Board.lean (heights,
+  uncovered cells, hcount per class), LN/DBounds.lean (parity switch, |D| ≤ 3N), LN/LayoutBlocks.lean
+  (bridges to LA's block orders). All LEAN; `lake build LN` passes; axioms standard.
+- Found: V-chain empty at N = 4 (vChain_top needs N ≥ 6); round-3 windowQuad has |D| ≈ 4N.
