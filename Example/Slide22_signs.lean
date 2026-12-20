@@ -60,6 +60,11 @@ def colsD : List (ℕ × ℕ × ℕ) := [(1, (1, 4)), (3, (0, 4)), (5, (0, 4)), 
 theorem columns_eq : (oddCols (2 * 22)).map (fun k => (k, start 22 k, use 22 k)) = colsD := by
   rw [start_eq, use_eq]; decide
 
+/-- the exponents: odd numbers in `(N/4, N]` and numbers `≡ 2 (mod 4)` in `(N/2, N]` -/
+def expsD : List ℕ := [13, 15, 17, 19, 21, 23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39, 41, 42, 43]
+
+theorem exps_eq : frameExps (2 * 22) = expsD := by decide
+
 /-! ## The parameters and the layout -/
 
 def PN : Params := ⟨22, 13, 21, 3, 0, 0, 3, 5⟩

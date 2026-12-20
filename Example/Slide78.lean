@@ -54,6 +54,11 @@ def colsD : List (ℕ × ℕ × ℕ) := [(1, (1, 6)), (3, (0, 6)), (5, (0, 5)), 
 theorem columns_eq : (oddCols (2 * 78)).map (fun k => (k, start 78 k, use 78 k)) = colsD := by
   rw [start_eq, use_eq]; decide
 
+/-- the exponents: odd numbers in `(N/4, N]` and numbers `≡ 2 (mod 4)` in `(N/2, N]` -/
+def expsD : List ℕ := [41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 82, 83, 85, 86, 87, 89, 90, 91, 93, 94, 95, 97, 98, 99, 101, 102, 103, 105, 106, 107, 109, 110, 111, 113, 114, 115, 117, 118, 119, 121, 122, 123, 125, 126, 127, 129, 130, 131, 133, 134, 135, 137, 138, 139, 141, 142, 143, 145, 146, 147, 149, 150, 151, 153, 154, 155]
+
+theorem exps_eq : frameExps (2 * 78) = expsD := by decide
+
 /-! ## The parameters and the layout -/
 
 def PN : Params := ⟨78, 41, 77, 13, 3, 2, 7, 7⟩

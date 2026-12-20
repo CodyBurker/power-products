@@ -194,6 +194,9 @@ def gen (ver : String) (n : ℕ) (signVariant : Bool := false) : String := Id.ru
   s := s ++ s!"/-- the columns `(k, start level, usable height)` -/\ndef colsD : List (ℕ × ℕ × ℕ) := {colsD}\n\n" ++
     s!"theorem columns_eq : (oddCols (2 * {n})).map (fun k => (k, start {n} k, use {n} k)) = colsD := by\n" ++
     "  rw [start_eq, use_eq]; decide\n\n"
+  s := s ++ s!"/-- the exponents: odd numbers in `(N/4, N]` and numbers `≡ 2 (mod 4)` in `(N/2, N]` -/\n" ++
+    s!"def expsD : List ℕ := {frameExps N2}\n\n" ++
+    s!"theorem exps_eq : frameExps (2 * {n}) = expsD := by decide\n\n"
   -- params
   s := s ++ "/-! ## The parameters and the layout -/\n\n"
   s := s ++ s!"def PN : Params := ⟨{P.n}, {P.σ}, {P.τ}, {P.m}, {P.F}, {P.H}, {P.p}, {P.tl}⟩\n\n" ++
