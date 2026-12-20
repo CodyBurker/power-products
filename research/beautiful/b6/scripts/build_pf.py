@@ -1,0 +1,353 @@
+"""B6: the Free Sixes construction with PAIRED FIVES (research/beautiful/PAIRED_FIVES.md) and,
+optionally, PAIRED SIXES -- global accounting with exact verification.  Board, fold, slide,
+gadgets, hole pair, window quad, packing, greedy and bank are those of build.py (Agent N); the
+changes are in how the fives and sixes are made.  No search anywhere; a violated obligation
+raises Fail.
+
+modes
+  fs       reference: free sixes as in build.py (old fives: b + 4 and a pair of difference 4;
+           sixes: V-domino + block), with the blocks cut per run from the bottom as in Lean
+  overlay  paired fives for 2*floor(F/2) fold triples (indices F%2 ..): neighbours (i, i+1)
+           exchange their sums, one block x, x+2, x+4, x+6 repairs; if F is odd the fold triple 0
+           is an old five.  Sixes as in fs.
+  pairs    overlay + paired sixes: floor(H/2) pairs, each from 12 consecutive odd numbers
+           (three consecutive blocks of one run); if H is odd one old six.
+
+The paired tiles are balanced identically (A on one side, B turned over) and do not enter the
+greedy.
+"""
+import sys
+from math import isqrt
+from build import Fail, oddpart, runs_of, torque, verify
+
+
+def build(n, mode='overlay', info_only=False):
+    N = 2 * n
+    r8 = n % 8
+    eps = 1 if n % 4 == 1 else 0
+    iota = 1 if r8 == 2 else 0
+    cols = {}
+    for k in range(1, N // 4 + 1, 2):
+        col, x = [], k
+        while x <= N:
+            col.append(x)
+            x *= 2
+        cols[k] = col
+    exps = set(x for x in range(1, N + 1) if 4 * oddpart(x) > N)
+    fixed = []
+    cols[1] = cols[1][1:]
+    if r8 == 6:
+        top = cols[1].pop()
+        fixed.append((1, top, +1))
+    sigma = N // 4 + 1 + (N // 4) % 2
+    tau = n - 1 + n % 2
+    S = (tau - sigma) // 2 + 1
+    p = None
+    if eps:
+        p = isqrt(N // 2)
+        if p % 2 == 0:
+            p -= 1
+        if 4 * p * p <= N:
+            raise Fail("square: p^2 <= N/4")
+        cols[p] = cols[p][1:]
+    L = {k: len(c) for k, c in cols.items()}
+    if min(L.values()) < 3:
+        raise Fail("a column has fewer than 3 usable cells")
+    m = sum(1 for k in L if L[k] % 2 == 1)
+    F = sum(1 for k in L if L[k] % 4 == 1)
+    H = sum(1 for k in L if L[k] % 4 == 2)
+    mm = m - iota
+    h = (S - mm - eps - eps) % 2
+    c = S - mm - eps - h - 2 * iota
+    a = mm - c
+    if c < 1 or a < F or F < 0:
+        raise Fail(f"counts: a={a} c={c} F={F}")
+    Fold = F if mode == 'fs' else F % 2            # old fives (b + 4, pair of difference 4)
+    Fpair = (F - Fold) // 2                        # pairs of fives
+    Hpair = H // 2 if mode == 'pairs' else 0       # pairs of sixes
+    Hold = H - 2 * Hpair                           # old sixes (V-domino + block)
+    free = set(exps)
+
+    def take(xs, what):
+        for x in xs:
+            if x not in free:
+                raise Fail(f"{what}: {x} is not available")
+            free.discard(x)
+
+    triples, fives_stub, pf_stub, sixes = [], [], [], []
+    for i in range(a):
+        s, v = sigma + 2 * i, 2 * sigma + 4 * (a - 1 - i)
+        if i < Fold:
+            take([s, v, s + v + 4], "five")
+            fives_stub.append((s, v, s + v + 4))
+        elif i < F:
+            take([s, v, s + v], "paired five")
+            pf_stub.append((s, v))
+        else:
+            take([s, v, s + v], "fold")
+            triples.append(('fold', [(s, +1), (s + v, -1), (v, +1)]))
+    vtop = 2 * tau - 4 * iota
+    for j in range(c):
+        b, v = tau + 2 + 2 * h + 2 * j, vtop - 4 * (c - 1 - j)
+        take([v - b, b, v], "slide")
+        triples.append(('slide', [(v - b, +1), (v, -1), (b, +1)]))
+    if eps:
+        e = sigma + 2 * a
+        take([e, 2 * e, p * p], "square")
+        fixed.append((p * p, e, +1))
+        fixed.append((p, 2 * e, -1))
+    if iota:
+        take([N - 2, N - 1], "1-triple")
+        triples.append(('one', [(1, +1), (N - 1, -1), (N - 2, +1)]))
+    z = None
+    if r8 in (1, 4, 7):
+        z = N - 1
+    elif r8 in (0, 3, 5):
+        z = max(x for x in free if x % 2 == 0)
+    if z is not None:
+        take([z], "z")
+        fixed.append((1, z, +1))
+    info = dict(n=n, N=N, r8=r8, m=m, F=F, H=H, a=a, c=c, h=h, Fold=Fold, Fpair=Fpair, Hpair=Hpair, Hold=Hold)
+    # ---------------- closure: hole pair, dominoes, window quad (as build.py)
+    pairs4_special = []
+    if eps:
+        q = p * p
+        if q - 2 in free and q + 2 in free:
+            left = [r for r in runs_of([x for x in free if x % 2], 2) if r[1] == q - 2][0]
+            if ((left[1] - left[0]) // 2 + 1) % 2 == 1:
+                take([q - 2, q + 2], "hole pair")
+                pairs4_special.append((q - 2, q + 2))
+    RO = runs_of([x for x in free if x % 2], 2)
+    RV = runs_of([x for x in free if x % 2 == 0], 4)
+    info['free_O'] = [(lo, hi, (hi - lo) // 2 + 1) for lo, hi in RO]
+    info['free_V'] = [(lo, hi, (hi - lo) // 4 + 1) for lo, hi in RV]
+    dom2, dom4 = [], []
+    for step, R, out in ((2, RO, dom2), (4, RV, dom4)):
+        for lo, hi in R:
+            length = (hi - lo) // step + 1
+            if length % 2:
+                raise Fail(f"free run [{lo}..{hi}] (step {step}) has odd length {length}")
+            for i in range(0, length, 2):
+                out.append((lo + step * i, lo + step * (i + 1)))
+    mixed = []
+    if len(dom2) % 2 == 1:
+        if not dom4:
+            raise Fail("window quad: no V-domino")
+        w = dom4[0][0]
+        if (w + 1, w + 3) in dom2:
+            dom2.remove((w + 1, w + 3))
+            mixed = [(w, w + 1), (w + 3, w + 4)]
+        elif (w - 1, w + 1) in dom2 and (w + 3, w + 5) in dom2:
+            dom2.remove((w - 1, w + 1))
+            dom2.remove((w + 3, w + 5))
+            dom2.append((w + 1, w + 3))
+            mixed = [(w - 1, w), (w + 4, w + 5)]
+        else:
+            raise Fail("window quad: the O-pair around the bottom V-domino is not free")
+        dom4 = dom4[1:]
+    info['window'] = bool(mixed)
+    dom2.sort()
+    # ---------------- blocks: per chain of consecutive dominoes, from the bottom; left-over dominoes
+    chains = []
+    for d in dom2:
+        if chains and d[0] == chains[-1][-1][0] + 4:
+            chains[-1].append(d)
+        else:
+            chains.append([d])
+    chain_blocks = [[ch[i][0] for i in range(0, len(ch) - 1, 2)] for ch in chains]   # block starts
+    left2 = [ch[-1] for ch in chains if len(ch) % 2]
+    info['blocks'] = sum(len(b) for b in chain_blocks)
+    # ---------------- paired sixes: three consecutive blocks of one chain = 12 consecutive odd numbers
+    used = set()
+    six_pairs = []
+    for bl in chain_blocks:
+        i = 0
+        while len(six_pairs) < Hpair and i + 2 < len(bl):
+            six_pairs.append(bl[i])
+            used.update(bl[i:i + 3])
+            i += 3
+    if len(six_pairs) < Hpair:
+        raise Fail("paired sixes: not enough triples of consecutive blocks")
+    rest_blocks = [x for bl in chain_blocks for x in bl if x not in used]
+    # ---------------- old sixes: V-domino + block ; paired fives: one block per pair
+    if len(dom4) < Hold:
+        raise Fail("sixes: not enough V-dominoes")
+    need_blocks = Hold + Fpair
+    if len(rest_blocks) < need_blocks:
+        raise Fail(f"blocks: {len(rest_blocks)} < {need_blocks}")
+    six_blocks, five_blocks, coin_blocks = rest_blocks[:Hold], rest_blocks[Hold:need_blocks], rest_blocks[need_blocks:]
+    paired = []      # (tileA, tileB, kind): A on the left, B turned over
+    for k in range(Hold):
+        w, x = dom4[k][0], six_blocks[k]
+        sixes.append([(x, +1), (x + 2, -1), (w + 4, +1), (w, -1), (x + 6, -1), (x + 4, +1)])
+    dom4 = dom4[Hold:]
+    for x in six_pairs:
+        A = [(x, +1), (x + 2, -1), (x + 4, +1), (x + 6, -1), (x + 8, -1), (x + 12, +1)]
+        Bt = [(x + 10, +1), (x + 16, -1), (x + 20, -1), (x + 18, +1), (x + 22, +1), (x + 14, -1)]
+        assert sum(s * e for e, s in A) == 0 and sum(s * e for e, s in Bt) == 0 and torque(A) == torque(Bt)
+        paired.append((A, Bt, 'six'))
+    for j in range(Fpair):
+        (s, v), (s2, v2) = pf_stub[2 * j], pf_stub[2 * j + 1]
+        assert s2 == s + 2 and v2 == v - 4
+        x = five_blocks[j]
+        b = s + v
+        A = [(s, +1), (b - 2, -1), (v, +1), (x, +1), (x + 2, -1)]
+        Bt = [(s + 2, +1), (b, -1), (v - 4, +1), (x + 6, +1), (x + 4, -1)]
+        assert sum(s_ * e for e, s_ in A) == 0 and sum(s_ * e for e, s_ in Bt) == 0 and torque(A) == torque(Bt)
+        paired.append((A, Bt, 'five'))
+    # ---------------- old fives: pairs of difference 4 (ready-made first, then re-cut blocks from the top)
+    d4 = pairs4_special + dom4
+    recut = 0
+    while len(d4) < Fold:
+        if not coin_blocks:
+            raise Fail("fives: not enough pairs of difference 4")
+        x = coin_blocks.pop()
+        d4 += [(x, x + 4), (x + 2, x + 6)]
+        recut += 1
+    info['recut'] = recut
+    fives = []
+    for (s, v, b4), (x, x4) in zip(fives_stub, d4):
+        fives.append([(x4, +1), (x, -1), (s, +1), (b4, -1), (v, +1)])
+    d4 = d4[Fold:]
+    quads = [((x, x + 2), (x + 4, x + 6)) for x in coin_blocks]
+    for lst in (left2, d4, mixed):
+        if len(lst) % 2:
+            raise Fail("an odd number of pairs of one difference")
+        for i in range(0, len(lst), 2):
+            quads.append((lst[i], lst[i + 1]))
+    info['left2'] = len(left2)
+    info['v_quads'] = len(d4) // 2
+    # ---------------- packing: head tile by height mod 4, then quads
+    pfives = [(t, +1) for A, Bt, kd in paired if kd == 'five' for t in (A,)] + []
+    heads = {3: [(tile, None) for _, tile in triples],
+             1: [(t, None) for t in fives] + [x for A, Bt, kd in paired if kd == 'five' for x in ((A, +1), (Bt, -1))],
+             2: [(t, None) for t in sixes] + [x for A, Bt, kd in paired if kd == 'six' for x in ((A, +1), (Bt, -1))]}
+    counts = {r: len(heads[r]) for r in (3, 1, 2)}
+    need = {r: sum(1 for k in L if L[k] % 4 == r) for r in (1, 2, 3)}
+    if counts != need:
+        raise Fail(f"inventory {counts} != demand {need}")
+    items, bank, qi = [], [], 0
+    for k in sorted(L, key=lambda k: (-L[k], k)):
+        pos = 0
+        if L[k] % 4:
+            tile, side = heads[L[k] % 4].pop()
+            it = dict(col=k, pos=0, tile=tile, kind={3: 'triple', 1: 'five', 2: 'six'}[L[k] % 4])
+            if side is not None:
+                it['side'] = side
+                it['paired'] = True
+            items.append(it)
+            pos = len(tile)
+        while pos < L[k]:
+            if qi >= len(quads):
+                raise Fail("packing: quads exhausted")
+            (A, A2), (B, B2) = quads[qi]
+            qi += 1
+            it = dict(col=k, pos=pos, tile=[(A2, -1), (A, +1), (B2, +1), (B, -1)], kind='quad')
+            if A2 - A == 2 and B == A + 4:
+                it['kind'] = 'coin'
+                it['x'] = A
+                bank.append(it)
+            items.append(it)
+            pos += 4
+    if qi != len(quads):
+        raise Fail("packing: quads left over")
+    info['bank'] = len(bank)
+    info['counts'] = dict(triples=counts[3], fives=counts[1], sixes=counts[2], quads=len(quads))
+    if info_only:
+        return None, None, info
+    # ---------------- balance: paired tiles are fixed; parity switch, greedy, bank on the others
+    others = [it for it in items if it['kind'] != 'coin' and not it.get('paired')]
+    info['greedy_tiles'] = len(others)
+    if len(bank) < 2:
+        raise Fail("bank: fewer than 2 coins")
+    info['switched'] = False
+    if sum(torque(it['tile']) for it in others) % 2:
+        for it in others:
+            g = it['tile']
+            if it['kind'] == 'triple' and g[0][0] != 1 and (g[2][0] - g[0][0]) % 2:
+                (s, _), (b, _), (v, _) = g
+                it['tile'] = [(b, -1), (v, +1), (s, +1)]
+                info['switched'] = True
+                break
+        else:
+            raise Fail("parity switch: no triple")
+    order = sorted(others, key=lambda it: -abs(torque(it['tile'])))
+    cap = 10 * len(bank)
+    tail = 0
+    for it in reversed(order):
+        d = abs(torque(it['tile']))
+        if d > cap + tail:
+            raise Fail(f"greedy hypothesis: {d} > {cap} + {tail}")
+        tail += d
+    r = 0
+    for it in order:
+        d = torque(it['tile'])
+        it['side'] = -1 if (r > 0) == (d > 0) and d != 0 else +1
+        r += it['side'] * d
+    info['residual'] = r
+    if abs(r) > cap or r % 2:
+        raise Fail(f"residual {r} out of the bank's reach {cap}")
+    rem = -r
+
+    def reach(v, k):
+        return v % 2 == 0 and abs(v) <= 10 * k and not (k == 1 and abs(v) in (2, 4)) and not (k == 0 and v)
+    for idx, it in enumerate(bank):
+        left = len(bank) - idx - 1
+        for cand in (0, 10, -10, 8, -8, 6, -6):
+            if reach(rem - cand, left):
+                break
+        else:
+            raise Fail("bank: unreachable")
+        x = it['x']
+        orders = {0: [(x + 2, -1), (x, +1), (x + 6, +1), (x + 4, -1)],
+                  8: [(x, +1), (x + 2, -1), (x + 4, -1), (x + 6, +1)],
+                  10: [(x, +1), (x + 4, -1), (x + 2, -1), (x + 6, +1)],
+                  6: [(x + 4, -1), (x, +1), (x + 6, +1), (x + 2, -1)]}
+        it['tile'] = orders[abs(cand)]
+        it['side'] = 1 if torque(it['tile']) == cand else -1
+        rem -= cand
+    if rem:
+        raise Fail("bank: remainder")
+    if sum(it['side'] * torque(it['tile']) for it in items) != 0:
+        raise Fail("total torque")
+    lhs, rhs = [], []
+    for base, e, side in fixed:
+        (lhs if side > 0 else rhs).append((base, e))
+    for it in items:
+        col = cols[it['col']]
+        for j, (e, s) in enumerate(it['tile']):
+            (lhs if s * it['side'] > 0 else rhs).append((col[it['pos'] + j], e))
+    info['items'] = items
+    return lhs, rhs, info
+
+
+if __name__ == "__main__":
+    args = [int(x) for x in sys.argv[1:] if x.isdigit()]
+    mode = [x for x in sys.argv[1:] if x in ('fs', 'overlay', 'pairs')][0]
+    quiet = '-q' in sys.argv
+    if len(args) == 1:
+        n = args[0]
+        lhs, rhs, info = build(n, mode)
+        ok = verify(n, lhs, rhs, big=True)
+        for k in ('n', 'N', 'r8', 'm', 'F', 'H', 'a', 'c', 'h', 'Fold', 'Fpair', 'Hpair', 'Hold', 'free_O', 'free_V',
+                  'window', 'blocks', 'recut', 'left2', 'v_quads', 'bank', 'counts', 'greedy_tiles', 'switched', 'residual'):
+            print(f"  {k} = {info[k]}")
+        for it in info['items']:
+            if it.get('paired'):
+                print("  paired", it['kind'], "col", it['col'], "side", it['side'], it['tile'], "D =", torque(it['tile']))
+        print("exact check (permutation of 1..2n, big-integer products):", "OK" if ok else "FAILED")
+    else:
+        lo, hi = args
+        fails, recuts, stats = [], 0, []
+        for n in range(lo, hi + 1):
+            try:
+                lhs, rhs, info = build(n, mode)
+                if not verify(n, lhs, rhs):
+                    raise Fail("CHECK FAILED")
+                recuts += info['recut'] > 0
+            except Fail as ex:
+                fails.append(n)
+                if not quiet:
+                    print(n, n % 8, "FAIL", ex, flush=True)
+        print(f"mode {mode}, range {lo}..{hi}: {hi - lo + 1 - len(fails)} ok, {len(fails)} failures, last failure "
+              f"{fails[-1] if fails else None}; n with re-cuts: {recuts}")
