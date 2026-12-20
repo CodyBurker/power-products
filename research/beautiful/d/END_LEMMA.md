@@ -170,5 +170,9 @@ two consecutive residues of n mod 4, i.e. by the binary digits of n.
 
 ## 6. Range
 
-`rows.py` checks each row's rank tiling at 33 values of N' from 2^10 to 2^40 in its class. Small N'
-(window overlaps, ≥ 344 for D's original sizes): see LOG for the direct check of these rows.
+`rows.py` checks each row's rank tiling at 33 values of N' from 2^10 to 2^40 in its class.
+`rows_small.py` (`rows_small_out.txt`) checks every N' of each row's class in [40, 8192] exactly,
+including room for one reserve run quad per end and two per side of each site: **every row is valid
+for every N' > 148** (the last failures are window overlaps at N' ≤ 148). With the affine lemma the
+16 rows are therefore valid for all N' > 148 (TESTED up to 8192 directly, PAPER beyond by
+affinity, since 8192 > 2·(largest offset)). D's earlier bound 344 came from larger gadget sizes.

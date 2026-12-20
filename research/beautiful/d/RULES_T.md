@@ -185,8 +185,8 @@ needs only the ladder and is memoryless. For n_target ≡ 1 the last step uses t
 
 **What the base window [n₀, 2n₀ + 1] must contain.** For every n in it, a state Q(n) as above.
 Lower bounds on n₀ (honest):
-- gadget room: the rows' windows plus reserves are disjoint for N' ≥ 344 (D's `small.py` for D's
-  sizes; my rows: see LOG); so n₀ ≥ 172;
+- gadget room: the rows of `rows_out.txt` with their reserves are valid for every N' > 148
+  (`rows_small.py`); so the tiling layer needs only n₀ ≥ 37 (D's sizes needed n₀ ≥ 172);
 - packing: B's Theorem R threshold with K_p = 2, K_q = 4 (B: K = 12 gave N₀ ≈ 2^14; to be redone by
   B with the γ table);
 - small-N facts: at N = 64, 128 the inventory is forced and a ladder cannot exist (X), so n₀ is

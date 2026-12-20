@@ -51,8 +51,8 @@ The other alignments use the same three ingredients: e ∈ {p² − 3, p² + 1, 
 rows, all 16 alignments (aO, aC)) have a tiling (`terminal_out.txt`, 0 NONE; the first, slower run
 is `terminal_out_run1.txt`). End lengths g = (r_Olo, r_Ohi, r_Clo + 4, r_Chi), blocks of 4 (+4 in
 a few O cases) elements. Special piece sizes: 2 cells in 39 cases, 3 in 22, 4 in 3 (the search did
-not minimize it). Gadget counts (n3, n5): (0,1) or (0,0) in 59 cases, (1,0) in 3, (0,1) with an
-extra quad elsewhere — at most one odd tile beyond the quads in every case. In some cases the
+not minimize it). Gadget counts (n3, n5): (0, 1) in 39 cases, (0, 0) in 22, (1, 0) in 3 — at most one odd
+tile in every case. In some cases the
 exponent e sits at the low end (e = N/4 + 1, 2e = N/2 + 2 = the value of Clo_0: the "ghost Clo"
 — p² carries the exponent whose double is the first element of C) and the special piece is a
 C-chord around that value.
