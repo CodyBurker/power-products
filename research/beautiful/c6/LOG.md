@@ -20,7 +20,7 @@ First thoughts (paper, before any computation):
    consecutive odd numbers next to p², so p² and they are two whole dominoes of the run: no hole,
    no hole pair, no element of V, no separate choice of e, no ε-shifts in the layout. To test.
 
-## 04:45–05:00 UTC — three changes, all TESTED end to end; identities LEAN
+## 04:44–04:57 UTC — three changes, all TESTED end to end; identities LEAN
 
 * `scripts/build_c.py` = N's builder + switches `--coin` (coin square), `--two` (2-triple),
   `--shed` (shed law), `--top`/pick (which square). Sweeps: 438..8000 with all three: 0 failures
@@ -33,7 +33,7 @@ First thoughts (paper, before any computation):
   Not better yet; recorded as open.
 * INITIAL.md written.
 
-## 05:00–05:10 UTC — Lemma R in Lean; the PURSE candidate
+## 04:57–05:06 UTC — Lemma R in Lean; the PURSE candidate
 
 * `lean/C6Rigid.lean` [LEAN]: `bases_in_frame_of_columnBalanced` (column-balanced ⇒ every base is a
   frame base), `not_columnBalanced_of_mod4_eq_one` (n ≡ 1 mod 4: no column-balanced solution),
@@ -47,7 +47,7 @@ First thoughts (paper, before any computation):
   TESTED to 1500: classes n ≢ 1 (mod 4) work for every n ≥ 107; class n ≡ 1 (mod 4) for n ≥ 250
   (pick 3n/2) or ≥ 446 (pick n − 8). Long sweeps to 8000 running.
 
-## 05:10–05:25 UTC — FREE COLUMN candidate complete (TESTED), docs
+## 05:06–05:15 UTC — FREE COLUMN candidate complete (TESTED), docs
 
 * Renamed the candidate PURSE → FREE COLUMN (N's "purse" is the bank of coins); script
   `scripts/build_fc.py`; Lean `crumbPiece`.

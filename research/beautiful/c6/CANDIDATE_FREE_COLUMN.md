@@ -62,7 +62,7 @@ N = 2n; σ, τ = least, greatest odd number in (N/4, N/2]; S = {σ, …, τ}; tr
    as before; the crumbs and the square are on the scale too (or: they are a fixed offset E from
    which the scale starts, `balance_blocks_offset`, LEAN).
 
-`scripts/build_fc.py` is exactly this (the words `n % 8` and `h` do not occur in it).
+`scripts/build_fc.py` is exactly this (its `build` function uses neither n mod 8 nor a bit h).
 
 ## 3. Smallest faithful worked example: n = 39 (the baseline's own example)
 
