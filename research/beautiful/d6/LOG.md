@@ -38,3 +38,18 @@ Branch `exp/adj6-d-bounds`, directory `research/beautiful/d6/`. Status words: LE
 - An earlier attempt (nlinarith for sq, omega over the whole context) timed out at 15 min;
   fixed by `linarith only` and cleared omega contexts.
 - Python `scripts/build_mod.py` (N's builder + rule modification `sq23`) started; see below.
+
+## ~06:30 UTC — rule modifications (TESTED, exact sweeps, no search)
+- `scripts/gen.py`: the closure of Free Sixes computed generically from the free set (maximal
+  runs). `gen.py check 3 4095`: identical lists (apA, left2, pairs4, window) and identical
+  `works` to the Lean port at all 3993 n with Position6 — 0 mismatches. TESTED.
+- Modifications (each a rule, deterministic; evaluated by the frame hypotheses incl. hg):
+  * `sq23`: when p² < r1Start (n ≡ 1 mod 4), flip slide (h) — then R23, not R1, is the odd run
+    (c + h, κ, W unchanged) — and put the square at the largest odd square inside R23 (outside
+    the window cells x0−1..x0+5; `sqwin` drops that exclusion).
+  * `hk`: generalised slide (h): h := h − 2k (k least with |R4| ≥ 0), or h + 2k when R23 starts
+    above x0. Moves 2k triples between the fold and slide runs; c + h, κ = 4(c+h+ι), all parities
+    unchanged.
+- Results n = 3..4095 (`data/rules_*.txt`): Lean rules 104 failures (last 437); hk 88 (last 437);
+  sq23 76 (last 265); sq23+hk 55 (last 265); sq23+hk+sqwin **54 failures: every n ≤ 63 except
+  36, 39, 52, 54, 55, 58, 59, 61, 62, and n = 73, 265**.

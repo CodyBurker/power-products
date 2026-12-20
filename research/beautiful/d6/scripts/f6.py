@@ -105,13 +105,13 @@ class P:
     pass
 
 
-def params(n, mods=frozenset()):
+def params(n, mods=frozenset(), p_over=None):
     N = 2 * n
     p = P()
     p.n, p.N = n, N
     p.sigma = 2 * ((N // 4 + 1) // 2) + 1
     p.tau = sub(2 * ((N // 2 + 1) // 2), 1)
-    p.p = sqp(n)
+    p.p = sqp(n) if p_over is None else p_over
     p.tl = log2(N)
     p.cols = [k for k in range(1, N // 4 + 1) if k % 2 == 1]
 
@@ -129,7 +129,7 @@ def params(n, mods=frozenset()):
     return p
 
 
-def layout(p, mods=frozenset()):
+def layout(p, mods=frozenset(), h_flip=False, h_delta=0):
     n, N, sg, tau = p.n, p.N, p.sigma, p.tau
     m, F, H = p.m, p.F, p.H
     p.S = sub(tau, sg) // 2 + 1
@@ -139,6 +139,9 @@ def layout(p, mods=frozenset()):
     p.zv = 1 if n % 8 in (0, 3, 5) else 0
     eps, iota, theta, zv = p.eps, p.iota, p.theta, p.zv
     p.h = (p.S + m + iota) % 2
+    if h_flip:
+        p.h = 1 - p.h
+    p.h += h_delta          # generalised slide (h): may be negative (D6 modification 'hk')
     h = p.h
     p.c = sub(p.S, m + eps + h + iota)
     c = p.c

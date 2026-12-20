@@ -1,0 +1,77 @@
+3 3 std a fixed exponent is not an exponent
+4 4 std a fixed exponent is not an exponent
+5 5 sq23 no odd square in R23
+6 6 std a fixed exponent is not an exponent
+7 7 std a fixed exponent is not an exponent
+8 0 std ['hK', 'hsmall', 'hg']
+9 1 std odd free run (11, 1)
+10 2 std a fixed exponent is not an exponent
+11 3 std a fixed exponent is not an exponent
+12 4 std odd free run (11, 1)
+13 5 sq23 no odd square in R23
+14 6 std a fixed exponent is not an exponent
+15 7 std odd free run (21, 3)
+16 0 std a fixed exponent is not an exponent
+17 1 sq23 no odd square in R23
+18 2 std a fixed exponent is not an exponent
+19 3 std a fixed exponent is not an exponent
+20 4 std odd free run (25, 5)
+21 5 sq23 p=5 a fixed exponent is not an exponent
+22 6 std ['hK', 'hsmall', 'hg']
+23 7 std a fixed exponent is not an exponent
+24 0 std a fixed exponent is not an exponent
+25 1 sq23 no odd square in R23
+26 2 std a fixed exponent is not an exponent
+27 3 std a fixed exponent is not an exponent
+28 4 std a fixed exponent is not an exponent
+29 5 sq23 p=7 a fixed exponent is not an exponent
+30 6 std a fixed exponent is not an exponent
+31 7 std a fixed exponent is not an exponent
+32 0 std ['hK', 'hsmall', 'hg']
+33 1 sq23 p=7 a fixed exponent is not an exponent
+34 2 std a fixed exponent is not an exponent
+35 3 std a fixed exponent is not an exponent
+36 4 std odd free run (45, 7)
+37 5 sq23 p=7 ['hK', 'hsmall', 'hg']
+38 6 std a fixed exponent is not an exponent
+40 0 std a fixed exponent is not an exponent
+41 1 sq23 p=7 a fixed exponent is not an exponent
+42 2 std a fixed exponent is not an exponent
+43 3 std a fixed exponent is not an exponent
+44 4 std ['hK', 'hsmall', 'hg']
+45 5 sq23 no odd square in R23
+46 6 std a fixed exponent is not an exponent
+47 7 std ['hK', 'hsmall']
+48 0 std ['hK', 'hsmall', 'hg']
+49 1 std ['hK', 'hsmall', 'hg']
+50 2 std a fixed exponent is not an exponent
+51 3 std ['hK', 'hsmall', 'hg']
+52 4 std odd free run (65, 9)
+53 5 std ['c6', 'hnum', 'hK', 'hsmall', 'hg']
+56 0 std ['hK', 'hsmall', 'hg']
+57 1 std ['hK', 'hsmall', 'hg']
+58 2 std a fixed exponent is not an exponent
+60 4 std ['hK', 'hsmall', 'hg']
+61 5 std odd free run (77, 9)
+62 6 std a fixed exponent is not an exponent
+63 7 std ['hK', 'hsmall', 'hg']
+65 1 sq23 p=9 a fixed exponent is not an exponent
+66 2 std a fixed exponent is not an exponent
+67 3 std a fixed exponent is not an exponent
+72 0 std a fixed exponent is not an exponent
+73 1 sq23 no odd square in R23
+74 2 std a fixed exponent is not an exponent
+75 3 std a fixed exponent is not an exponent
+77 5 sq23 no odd square in R23
+82 2 std a fixed exponent is not an exponent
+85 5 std window: x0 - 1 not free
+90 2 std a fixed exponent is not an exponent
+98 2 std a fixed exponent is not an exponent
+99 3 std a fixed exponent is not an exponent
+104 0 std a fixed exponent is not an exponent
+106 2 std a fixed exponent is not an exponent
+107 3 std a fixed exponent is not an exponent
+114 2 std a fixed exponent is not an exponent
+122 2 std a fixed exponent is not an exponent
+265 1 sq23 no odd square in R23
+rules ('sq23',): n = 3..4095: 4017 work, 76 fail; last 265

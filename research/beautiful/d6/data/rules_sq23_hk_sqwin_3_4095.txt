@@ -1,0 +1,55 @@
+3 3 std hk h-2 a fixed exponent is not an exponent
+4 4 std hk h-2 a fixed exponent is not an exponent
+5 5 sq23 no odd square in R23
+6 6 std hk h-2 a fixed exponent is not an exponent
+7 7 std hk h-4 a fixed exponent is not an exponent
+8 0 std hk h-2 odd free run (14, 1)
+9 1 std hk h+2 odd free run (13, 1)
+10 2 std hk h-2 a fixed exponent is not an exponent
+11 3 std hk h-2 odd free run (15, 3)
+12 4 std hk h+2 window: partner not free
+13 5 sq23 no odd square in R23
+14 6 std hk h-4 odd free run (17, 5)
+15 7 std hk h+2 a fixed exponent is not an exponent
+16 0 std hk h-2 odd free run (19, 5)
+17 1 sq23 no odd square in R23
+18 2 std hk h-4 a fixed exponent is not an exponent
+19 3 std hk h-4 window: W does not start at x0
+20 4 std odd free run (25, 5)
+21 5 sq23 p=5 hk h-2 window: W does not start at x0
+22 6 std ['hK', 'hsmall', 'hg']
+23 7 std hk h-2 odd free run (30, 1)
+24 0 std hk h-4 ['c3', 'hnum', 'hK', 'hsmall', 'hg']
+25 1 sq23 no odd square in R23
+26 2 std hk h-4 a fixed exponent is not an exponent
+27 3 std hk h-4 odd free run (31, 9)
+28 4 std hk h-2 odd free run (38, 1)
+29 5 sq23 p=7 hk h-4 window: W does not start at x0
+30 6 std hk h-2 odd free run (35, 9)
+31 7 std hk h-2 odd free run (37, 9)
+32 0 std ['hK', 'hsmall', 'hg']
+33 1 sq23 p=7 hk h-2 ['hK', 'hsmall', 'hg']
+34 2 std hk h-4 odd free run (37, 11)
+35 3 std hk h-2 ['c6', 'hnum', 'hK', 'hsmall', 'hg']
+37 5 sq23 p=7 ['hK', 'hsmall', 'hg']
+38 6 std hk h-2 ['hK', 'hsmall']
+40 0 std hk h-2 ['hK', 'hsmall', 'hg']
+41 1 sq23 p=7 hk h-2 ['c6', 'hnum', 'hK', 'hsmall', 'hg']
+42 2 std hk h-4 ['hK', 'hsmall']
+43 3 std hk h-2 ['hK', 'hsmall', 'hg']
+44 4 std ['hK', 'hsmall', 'hg']
+45 5 sq23 no odd square in R23
+46 6 std hk h-4 odd free run (51, 15)
+47 7 std ['hK', 'hsmall']
+48 0 std ['hK', 'hsmall', 'hg']
+49 1 std ['hK', 'hsmall', 'hg']
+50 2 std hk h-2 ['hK', 'hsmall', 'hg']
+51 3 std ['hK', 'hsmall', 'hg']
+53 5 std ['c6', 'hnum', 'hK', 'hsmall', 'hg']
+56 0 std ['hK', 'hsmall', 'hg']
+57 1 std ['hK', 'hsmall', 'hg']
+60 4 std ['hK', 'hsmall', 'hg']
+63 7 std ['hK', 'hsmall', 'hg']
+73 1 sq23 p=11 hk h-2 ['hK', 'hsmall', 'hg']
+265 1 sq23 p=19 window: partner not free
+rules ('sq23', 'hk', 'sqwin'): n = 3..4095: 4039 work, 54 fail; last 265

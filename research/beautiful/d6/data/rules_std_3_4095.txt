@@ -1,0 +1,105 @@
+3 3 std a fixed exponent is not an exponent
+4 4 std a fixed exponent is not an exponent
+5 5 std a fixed exponent is not an exponent
+6 6 std a fixed exponent is not an exponent
+7 7 std a fixed exponent is not an exponent
+8 0 std ['hK', 'hsmall', 'hg']
+9 1 std odd free run (11, 1)
+10 2 std a fixed exponent is not an exponent
+11 3 std a fixed exponent is not an exponent
+12 4 std odd free run (11, 1)
+13 5 std odd free run (13, 1)
+14 6 std a fixed exponent is not an exponent
+15 7 std odd free run (21, 3)
+16 0 std a fixed exponent is not an exponent
+17 1 std a fixed exponent is not an exponent
+18 2 std a fixed exponent is not an exponent
+19 3 std a fixed exponent is not an exponent
+20 4 std odd free run (25, 5)
+21 5 std a fixed exponent is not an exponent
+22 6 std ['hK', 'hsmall', 'hg']
+23 7 std a fixed exponent is not an exponent
+24 0 std a fixed exponent is not an exponent
+25 1 std a fixed exponent is not an exponent
+26 2 std a fixed exponent is not an exponent
+27 3 std a fixed exponent is not an exponent
+28 4 std a fixed exponent is not an exponent
+29 5 std a fixed exponent is not an exponent
+30 6 std a fixed exponent is not an exponent
+31 7 std a fixed exponent is not an exponent
+32 0 std ['hK', 'hsmall', 'hg']
+33 1 std a fixed exponent is not an exponent
+34 2 std a fixed exponent is not an exponent
+35 3 std a fixed exponent is not an exponent
+36 4 std odd free run (45, 7)
+37 5 std odd free run (33, 3)
+38 6 std a fixed exponent is not an exponent
+40 0 std a fixed exponent is not an exponent
+41 1 std odd free run (35, 5)
+42 2 std a fixed exponent is not an exponent
+43 3 std a fixed exponent is not an exponent
+44 4 std ['hK', 'hsmall', 'hg']
+45 5 std odd free run (37, 5)
+46 6 std a fixed exponent is not an exponent
+47 7 std ['hK', 'hsmall']
+48 0 std ['hK', 'hsmall', 'hg']
+49 1 std ['hK', 'hsmall', 'hg']
+50 2 std a fixed exponent is not an exponent
+51 3 std ['hK', 'hsmall', 'hg']
+52 4 std odd free run (65, 9)
+53 5 std ['c6', 'hnum', 'hK', 'hsmall', 'hg']
+56 0 std ['hK', 'hsmall', 'hg']
+57 1 std ['hK', 'hsmall', 'hg']
+58 2 std a fixed exponent is not an exponent
+60 4 std ['hK', 'hsmall', 'hg']
+61 5 std odd free run (77, 9)
+62 6 std a fixed exponent is not an exponent
+63 7 std ['hK', 'hsmall', 'hg']
+65 1 std odd free run (55, 7)
+66 2 std a fixed exponent is not an exponent
+67 3 std a fixed exponent is not an exponent
+69 5 std odd free run (57, 7)
+72 0 std a fixed exponent is not an exponent
+73 1 std odd free run (63, 7)
+74 2 std a fixed exponent is not an exponent
+75 3 std a fixed exponent is not an exponent
+77 5 std odd free run (65, 7)
+82 2 std a fixed exponent is not an exponent
+85 5 std window: x0 - 1 not free
+90 2 std a fixed exponent is not an exponent
+97 1 std odd free run (83, 9)
+98 2 std a fixed exponent is not an exponent
+99 3 std a fixed exponent is not an exponent
+101 5 std odd free run (85, 9)
+104 0 std a fixed exponent is not an exponent
+105 1 std odd free run (91, 9)
+106 2 std a fixed exponent is not an exponent
+107 3 std a fixed exponent is not an exponent
+109 5 std odd free run (93, 9)
+113 1 std odd free run (95, 11)
+114 2 std a fixed exponent is not an exponent
+117 5 std odd free run (97, 11)
+122 2 std a fixed exponent is not an exponent
+153 1 std odd free run (127, 15)
+157 5 std odd free run (129, 15)
+161 1 std odd free run (135, 15)
+165 5 std odd free run (137, 15)
+209 1 std odd free run (175, 19)
+213 5 std odd free run (177, 19)
+217 1 std odd free run (183, 19)
+221 5 std odd free run (185, 19)
+265 1 std odd free run (227, 21)
+269 5 std odd free run (229, 21)
+273 1 std odd free run (231, 23)
+277 5 std odd free run (233, 23)
+281 1 std odd free run (239, 23)
+285 5 std odd free run (241, 23)
+345 1 std odd free run (291, 29)
+349 5 std odd free run (293, 29)
+353 1 std odd free run (299, 29)
+357 5 std odd free run (301, 29)
+425 1 std odd free run (363, 33)
+429 5 std odd free run (365, 33)
+433 1 std odd free run (367, 35)
+437 5 std odd free run (369, 35)
+rules (): n = 3..4095: 3989 work, 104 fail; last 437
