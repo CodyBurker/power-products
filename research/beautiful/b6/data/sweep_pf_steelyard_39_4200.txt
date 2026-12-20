@@ -1,0 +1,3 @@
+mode pairs, balance steelyard, range 39..4200: 3849 ok, 313 failures, last failure 874; n with re-cuts: 0
+mode overlay, balance steelyard, range 39..4200: 3844 ok, 318 failures, last failure 858; n with re-cuts: 0
+Sun Dec 20 05:26:52 UTC 2026
