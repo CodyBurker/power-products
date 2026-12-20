@@ -22,7 +22,21 @@ were never read: no disagreement arose that needed diagnosis).
 
 ## 0. Verdict (short)
 
-SWEEP_VERDICT_PLACEHOLDER
+* **TESTED:** RV's independent implementation (from the text only) builds and exactly verifies a
+  solution for **every n in [438, 20000]** and for 366 further n up to 998003 (318 adversarial,
+  48 random, all eight classes): 0 failures. Below 438 only 14 n ≡ 1 (mod 4) fail (square), as
+  CL predicts. No search, no fallback anywhere.
+* **PAPER:** Theorems 2 (infinite universe), type law, 3(a), 3(c), 4 (all eight classes), 5,
+  Lemma C3 and the packing count re-derived and correct. **Theorem 3(b) is false as stated
+  (E1, counterexample)** — harmless for the construction, but the general theorem must be fixed.
+* Every inequality the construction needs (including five that CL does not list) holds with
+  margin ≥ 266 for all even N in [10796, 2·10⁶] (exact), and RV's explicit Lemma C3 bounds prove
+  each for all N ≥ 2584.
+* **Verdict:** the slide design is a correct construction and is *one page away* from a complete
+  PAPER proof for n ≥ 5398; it is not complete as written. Missing: corrected Theorem 3(b); the
+  balance inequalities re-derived for the v3.0 layout (κ = 4(c+h+ι), coin bound, stated tile
+  orders); three unlisted obligations; two bookkeeping lines (|X| ≡ 2F mod 4; frame lemma with
+  fixed pieces). Details §6.
 
 ## 1. Findings, ranked
 
@@ -149,7 +163,44 @@ correct (RV re-derived every relation; see §B).
 
 ## 2. Task A — the independent implementation and the sweeps
 
-SWEEP_RECORD_PLACEHOLDER
+**What was implemented (from the text alone).** `rv_construct.py`, commit **a054825** (unchanged
+since). Frame and heights (G §1, §2, §7.1: column 1 levels 1..t, levels 1..t−1 for n ≡ 6;
+column p levels 1..L_p − 1); m, F, H; σ, τ, |S|, ε, ι, m′; slide (h), c, a; x₀, b_low, slide (t),
+y₀; θ and z (N − 1 for n ≡ 1, 4, 7; the 1-triple {1, N−2 ‖ N−1} for n ≡ 2; top of W for
+n ≡ 0, 3, 5; 1^(2^t) for n ≡ 6); A-triples i ∈ [F, a), fives i < F with b_i + 4, C-triples
+j < c, sixes (both forms of I3, G §3), the square (p², e = σ + 2a, 2e on the cell p); hole pair;
+cut into dominoes; window quad at the bottom of W when o is odd; F difference-4 pairs (A1),
+re-cuts (A2); pairing of equal-difference pairs in increasing order; fixed orders (G4), parity
+switch, greedy, bank (A5); packing by height mod 4. Every obligation is *checked*, never repaired;
+there is no search and no fallback. `rv_sweep.py` additionally asserts, at every n, that the free
+set equals CL's §4.1 table exactly (every run's ends and length formula).
+
+**Verification (own code).** Each of 1..N occurs exactly once (as a base or as an exponent),
+exactly n pairs, every base has one exponent and one side; then for every prime q,
+Σ_bases side·e·v_q(base) = 0 with v_q from RV's own smallest-prime-factor sieve; for n ≤ 330
+also the two full big-integer products are compared. Additionally Σ D = 0 is asserted.
+
+**Sweep record (owner's §6 format).**
+
+| run | implementation | range / classes | fallback | verification | result |
+|---|---|---|---|---|---|
+| full | rv_construct.py a054825, driver rv_sweep.py (ad7e19f; first version for this run) | **every n in [262, 20000]**, all classes | none (no search exists) | exact prime accounting + table assertion; big-int for n ≤ 330 | **19725 OK, 14 FAIL**; file `data/rv_sweep_262_20000.txt` (19739 lines, complete), summary `.summary.txt` |
+| adversarial | same | 318 n in [5624, 998003] (`rv_adv.py`: 2^k ± 3, 3·2^(k−1) ± 3, binary 1-runs/alternations, n = p² − 1 … p² + 2 for odd p, the per-class extremes of m − N/12, F − N/60, H − N/120 up to 10⁶), all classes | none | exact prime accounting + table | **318 OK, 0 FAIL** (`data/rv_adv.txt`) |
+| random | same | 48 random n in [5398, 10⁶] (seed 20261220, 6 per class; drawn range [21693, 978966]) | none | same | **48 OK, 0 FAIL** (`data/rv_random.txt`) |
+
+**The 14 failures** are all n ≡ 1 (mod 4) in [265, 437]: 265, 269, 273, 277, 281, 285, 345, 349,
+353, 357, 425, 429, 433, 437, all with the cause "square p² not a free exponent" (p² falls into
+a used block, the s′ block of the C-run, because R1 ≈ N/12 is narrower than the gap between
+consecutive odd squares there). Above 437: none. This matches CL's §8 ("for every n ≥ 441") and
+§9 (n = 265). All are far inside the Lean-certified range.
+
+Per class over the whole sweep (TESTED, matches RV's PAPER derivation): h = 1 for n mod 8 ∈
+{0,1,2,3}, 0 otherwise; t = 1 for {0,1,3,6}, 0 otherwise; hole pair exactly for n ≡ 1 (mod 8);
+the window quad and the parity switch occur in every class (both values), as CL says. For
+n ≥ 5398: min K = 445 coins, min greedy margin 4444 (`10K + suffix − d`), residual always
+within 10K.
+
+**Completion line.** `[262, 20000]: complete, 19739/19739 n processed, 0 failures for n ≥ 438.`
 
 ## 3. Task B — proof audit (what RV re-derived)
 
@@ -214,7 +265,15 @@ packer asserts slot counts = tile counts for every size at every n (never failed
 
 * Theorem 2 / 5: no counterexample (above).
 * Theorem 3: (a) 3315 random instances, all closed; (b) counterexamples E1.
-* Construction, adversarial n: ADV_PLACEHOLDER
+* Construction, adversarial n: 318 n up to 998003 (powers of two ± 3, long binary runs,
+  n = p² − 1 … p² + 2, the extreme count deviations per class: m − N/12 from −7.5 to +6.3,
+  F − N/60 from −3.6 to +4.4, H − N/120 from −3.7 to +3.9): **no failure** (§2). Exact closed-form
+  margins over all even N ≤ 2·10⁶ (§5) leave no room for a failure of a listed obligation in
+  that range either; the remaining risk is only an obligation nobody listed — RV's implementation
+  checks every step it performs, and none failed.
+* A hunt for a structural break (the case "p² an end of R1", the 1-triple, the hole pair
+  overlapping the window, R3 too short for the t = 0 window form, z being W₀ + 4): all are
+  either excluded by the inequalities with margin ≥ 266 or vacuous (C6).
 
 ## 5. Task D — thresholds
 
@@ -254,4 +313,25 @@ recomputed), consistent with CL's "N ≥ 2000"; the unlisted κ ≤ 10K is the b
 
 ## 6. What is still missing for a complete PAPER proof (n ≥ 5398)
 
-MISSING_PLACEHOLDER
+The construction is **correct** (no counterexample; every congruence and every inequality
+re-derived, all inequalities with explicit PAPER bounds valid from N ≥ 2584). As *written*, the
+slide design is **not yet a complete PAPER proof**; what is missing is small and precise:
+
+1. **A corrected Theorem 3(b)** (E1). Smallest sufficient statement for the construction:
+   *Let X′ be a union of even runs, o odd, {w, w+4} the bottom V-domino of W with w − 1 − 2t
+   the bottom of an O-run R of length ≥ 4 (t ∈ {0,1}), and suppose the O-runs other than R
+   contain k := (f − v + 1 − |P|)/2 disjoint pairs of consecutive dominoes. Then X is f pairs
+   of difference 4 plus quads.* (In the construction R = R3, the blocks come from R4, and
+   ⌊|R4|/4⌋ − k ≥ N/96 − N/480 − O(log N) > 0; exact margin ≥ 444.)
+2. **The balance inequalities for the v3.0 layout** (G3, G4): fixed orders stated; κ = 4(c+h+ι);
+   K ≥ Σ_runs ⌊(d_r − 1)/2⌋ − 2 − k; then K ≥ 2, κ ≤ 10K and max|D| ≤ 4σ + 4a − 4 ≤ cκ with
+   the explicit bounds of §5 (all from N ≥ 2584).
+3. **The obligations missing from §4.4** (G1): re-cut supply, a − F ≥ 1, column p height ≥ 3.
+4. **Two one-line bookkeeping steps** (G2, G5): |X| ≡ 2F (mod 4) and the even deficit from the
+   cell count; the frame lemma with weight-0 fixed pieces (cell 1; p² and p).
+5. **Pin down the free choices** (A1, A2, A4, A5) so that the construction is a function of n,
+   and use one square convention (A6).
+
+No step needs new mathematics; with 1–4 written out (≈ 1 page), RV would accept the slide
+design as a complete PAPER proof for n ≥ 5398 (indeed for N ≥ 2584 apart from the square,
+whose exact threshold is n ≥ 438 and whose RV paper threshold is N ≥ 1590).

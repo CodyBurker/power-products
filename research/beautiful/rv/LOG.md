@@ -15,3 +15,9 @@
   on 416 intervals; **Theorem 3(b) is false as stated**: X = {13..23 odd} ∪ {18,22}, f = 2
   (the block hypothesis is counted before the window quad destroys the block).
 - REVIEW.md drafted (findings E1, G1–G6, A1–A7, C1–C6).
+- Sweep [262, 20000] complete: 19725 OK, 14 FAIL (all n ≤ 437, n ≡ 1 mod 4, square not free).
+- Adversarial list (318 n to 998003): 0 failures (one restart after the process was killed by
+  memory pressure from other agents' jobs; resumable driver, no n lost or duplicated).
+- Random 48 n in [5398, 1e6] (seed 20261220): 0 failures.
+- REVIEW.md completed; verdict: correct construction, not yet a complete PAPER proof as written
+  (E1 + gaps G1–G5), all closable in about a page.
