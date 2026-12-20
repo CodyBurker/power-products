@@ -108,6 +108,11 @@ def main (args : List String) : IO Unit := do
       let lo := (r.getD 0 "4096").toNat!
       let cnt := (r.getD 1 "8").toNat!
       let step := (r.getD 2 "1").toNat!
-      let bad := PowerProducts.Slide.sweep lo cnt step
-      IO.println s!"check: n = {lo} + {step}·i, i < {cnt}: {bad.length} failures {bad}"
+      let mut bad := 0
+      for i in List.range cnt do
+        let c := PowerProducts.Slide.check (lo + step * i)
+        if !c.isEmpty then
+          bad := bad + 1
+          IO.println s!"FAIL n = {lo + step * i}: {c}"
+      IO.println s!"check: n = {lo} + {step}·i, i < {cnt}: {bad} failures"
   | _ => IO.println "usage: (check | cross) lo cnt [step]"

@@ -10,7 +10,7 @@ import Slide.Count
 * `slide_theorem`: the same for all `n ≥ n₀`.
 * `slide_of_obligations`: from the obligations of `Slide/Spec.lean` (each spec proved from the
   specs before it).
-* `count_spec : CountObl` (LEAN): `CountSpec n` for every `n`, from LC's `count_adjusted`.
+* `count_obl : CountObl` (LEAN): `CountSpec n` for every `n`, from LC's `count_adjusted`.
 
 Everything in this file is LEAN (no `sorry`); the theorems are *conditional* on the specs.
 -/
@@ -148,7 +148,7 @@ theorem countP_use_ne (n : ℕ) :
   omega
 
 /-- **`CountSpec` for every `n`** (LC's Lemma C3, transferred to the usable heights). -/
-theorem count_spec : CountObl := by
+theorem count_obl : CountObl := by
   intro n
   obtain ⟨⟨a1, a2⟩, ⟨b1, b2⟩, ⟨c1, c2⟩, -⟩ := count_adjusted (2 * n) 2 (use n) (countP_use_ne n)
   have hm : (params n).m = classCount (use n) (oddCols (2 * n)) 1 +
