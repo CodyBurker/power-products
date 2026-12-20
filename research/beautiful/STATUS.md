@@ -38,6 +38,11 @@ Baseline to beat: Free Sixes, discovery-path tally 23 moves / 16 choices / 5 con
 | K | orchestrator's lead `orch/COIN_GRID.md` (tiles in fours from whole coins; + − − + balance) | Fable | exp/adj6-k-coins, `k6/` | lead, kept from A–D and DS until synthesis |
 | N | discovery path; the same tally for every candidate | Fable | exp/beauty-n | parallel |
 
+**05:45 UTC — first results.** C: FREE COLUMN candidate (column 1 needs no zero sums; leftovers go
+there; only d ∈ {−1, 0, +1} remains; rules work for every n ≥ 150 tested; Lean single files
+checked by the orchestrator) — see `ELEGANCE_SCORECARD.md`. N: tally method and ranking by
+mechanism (exp/beauty-n 4625d8e). Lean fork `exp/fc-lean` started with the generic parts (LF).
+
 Common brief: `ADJ6_BRIEF.md`. Independence until the **first synthesis checkpoint (S1): when the
 first reports are in, target 09:00 UTC**; then cross-sharing and the combinations of adjustment 6 §2.
 At each checkpoint: is further research likely to remove a concept, an exception or a substantial

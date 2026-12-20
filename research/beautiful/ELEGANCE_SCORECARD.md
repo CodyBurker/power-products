@@ -46,5 +46,19 @@ complexity moved; tally (moves / choices / constants / exceptions / hidden).
 | Single-slide (SS) | DS | TESTED (every n ∈ [2001, 12000], samples to 300000; fails below 870) | — | active candidate |
 | Paired fives | owner | local identity: paper check only | — | B evaluates after its independent pass |
 | Coin grid (tiles in fours, + − − +) | orchestrator | CAND, identities TESTED | — | K investigates |
+| **Free column** ("pair up; the odd one out goes to column 1") | C (exp/adj6-c-uniform 80935a4, `c6/CANDIDATE_FREE_COLUMN.md`) | construction CAND + TESTED (C: every n ∈ [150, 8000], 280 samples to 65540, no search; orchestrator's re-run [150, 1200]: 0 failures); frame theorem with offset, crumb piece, three examples (n = 38, 39, 53) and the necessity theorems LEAN as single files (orchestrator's check 05:45 UTC: no errors, standard axioms) | 21 / 15 / 3 / 5 / 11.5 (C's count by N's rules; N to recount) | strongest simplification so far: removes every n mod 8 case, bit h, window quad, hole pair, 1-triple, 1^(2^t), loose-exponent table, parity lemmas; complexity moved into the scale (crumbs' torque) and one offset frame theorem. Lean fork of Free6 needed before adoption. |
 
 Checkpoints: S1 ≈ 09:00 UTC, S2 ≈ 15:00 UTC (reasons to continue or stop are recorded here).
+
+### Tally by mechanism (N, `n/TALLY_METHOD.md` §6–8, exp/beauty-n 4625d8e) — where the baseline's 42 items sit
+count gadgets + loose z 12.5 (5 of 9 exceptions; square alone 5.25) · rigid tiles 8.17 (all choices) ·
+balance 6.5 · leftover management 6.33 · room + small n 5 (all hidden) · frame 3.5. The nine
+exceptions equal the nine global conditionals of the Lean layout. N's M4 recommendation between
+the two verified versions: Free Sixes by a modest margin (it drops the window of eight, its second
+form and the rule for bit t; hidden work and small n unchanged). No cold review was run yet.
+
+### Necessity results (C, LEAN single files `c6/lean/C6Rigid.lean`, `C6Gadgets.lean`)
+`bases_in_frame_of_columnBalanced`: if every odd column cancels on its own, every base is a frame
+base (column boundaries cannot be adjusted). `not_columnBalanced_of_mod4_eq_one`,
+`exists_base_off_frame`: for n ≡ 1 (mod 4) every solution has a base outside the frame, so an
+identity across columns (such as the square) is unavoidable in that class.
