@@ -24,7 +24,7 @@ the same pattern.
 | sixes | three coins = twelve consecutive odd numbers: [x, −(x+2), x+4, −(x+6), −(x+8), x+12] and its mirror image [x+10, −(x+16), −(x+20), x+18, x+22, −(x+14)] | 16 − x | `sixA_D`, `sixB_D`, `six_balance_at`, `six_exps` |
 | slider: two fold triples t apart in the order (s, −b, v), one turned over | | 6t | `fold_slider` |
 | trio: three fold triples in the three rotations | | 6t (t = distance of first and third) | `fold_trio`, `rot_sum` |
-| one ruler: least fold torque − slide torque | | 2σ − τ + 2ε − 2h ∈ {1, 3, 5} | `ruler_gap` (arithmetic of the budget \|S\| = a + ε + 2c + h + 2ι) |
+| one ruler: least fold torque − slide torque | | 2σ − τ + 2ε − 2h (values 1, 3, 5: TESTED, E16) | `ruler_gap` (the arithmetic identity, from the budget \|S\| = a + ε + 2c + h + 2ι; not yet tied to `Slide/Layout.lean`) |
 | steelyard: f torques A − g·i, p of them plus, index sum T of the plus set anywhere in [p(p−1)/2, p(p−1)/2 + p(f−p)] | | (2p − f)·A − g·(2T − f(f−1)/2) | `exists_plus_set`, `steelyard` |
 
 "Balance" always means: one tile on each side, wherever the two tiles sit in their columns.
@@ -163,7 +163,7 @@ re-run N's protocol; the deltas below are my own count, item by item.
   image in a strip of twelve (sixes); the slide and fold lines are flat rows of equal torques.
   The viewer sees balance happen tile by tile; the "why does the greedy end near zero" question
   disappears for the fives, sixes and slide triples.
-* **Lean status:** all local identities LEAN (three files, 43 theorems, standard axioms; the steelyard lemma included). Layout,
+* **Lean status:** all local identities LEAN (three files, 42 theorems, standard axioms; the steelyard lemma included). Layout,
   cover, counts with cuts, lone-set bound, steelyard lemma: not started. Frame, closure, greedy,
   bank: reusable as they are.
 * **Where complexity moved:** from "the supply of pairs of difference 4" (W, re-cut) to "the

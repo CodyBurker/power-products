@@ -123,5 +123,5 @@ So the parity switch can be "one fold triple faces one slide triple". Balance "r
 n ≡ 2 (mod 8) (the 1-triple). E10 (inline): `build(n, 'cut', bal=…)` for n = 20..299, list of
 successes. Commit 5b9138d.
 
-**05:55 UTC** documents revised (`CANDIDATE_PAIRS.md` §2 (b), §4, §9; `PAIRED_FIVES_EVAL.md` §5, §7, §8;
+**05:52 UTC** documents revised (`CANDIDATE_PAIRS.md` §2 (b), §4, §9; `PAIRED_FIVES_EVAL.md` §5, §7, §8;
 `CANDIDATE_STEELYARD.md` pointer).
