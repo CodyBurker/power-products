@@ -575,3 +575,21 @@
 1409 1 FAIL trim: cell 49 is not the bottom of column 49
 1425 1 FAIL trim: cell 49 is not the bottom of column 49
 1441 1 FAIL trim: cell 49 is not the bottom of column 49
+range 3..9000
+  class  0: ok   543; last failure 528; triple: 1 (max 16); trades: 16 (max 528); five: 2 (max 192)
+  class  1: ok   516; last failure 1441; trim: 17 (max 1441); a column has fewer than 3 usable cells: 6 (max 193); trades: 14 (max 657); five: 9 (max 833)
+  class  2: ok   518; last failure 1058; a column has fewer than 3 usable cells: 2 (max 34); trades: 18 (max 434); triple: 1 (max 66); five: 23 (max 1058)
+  class  3: ok   520; last failure 803; trim: 3 (max 35); a column has fewer than 3 usable cells: 4 (max 99); trades: 18 (max 531); triple: 1 (max 131); five: 17 (max 803)
+  class  4: ok   521; last failure 884; trim: 6 (max 84); a column has fewer than 3 usable cells: 6 (max 180); trades: 16 (max 772); five: 14 (max 884)
+  class  5: ok   519; last failure 869; trim: 7 (max 389); a column has fewer than 3 usable cells: 2 (max 85); trades: 17 (max 629); triple: 1 (max 133); five: 17 (max 869)
+  class  6: ok   541; last failure 534; a column has fewer than 3 usable cells: 1 (max 6); triple: 1 (max 22); trades: 14 (max 438); five: 6 (max 534)
+  class  7: ok   539; last failure 663; trim: 1 (max 7); a column has fewer than 3 usable cells: 1 (max 23); triple: 1 (max 39); trades: 16 (max 663); five: 5 (max 423)
+  class  8: ok   533; last failure 760; trim: 3 (max 40); a column has fewer than 3 usable cells: 3 (max 88); five: 8 (max 760); trades: 16 (max 632)
+  class  9: ok   526; last failure 921; trim: 2 (max 57); a column has fewer than 3 usable cells: 1 (max 25); trades: 18 (max 921); five: 14 (max 841); O: 1 (max 345)
+  class 10: ok   508; last failure 1066; trim: 6 (max 90); a column has fewer than 3 usable cells: 6 (max 186); five: 28 (max 1066); triple: 1 (max 218); trades: 13 (max 538)
+  class 11: ok   525; last failure 747; ladders: 1 (max 11); trades: 15 (max 475); triple: 2 (max 123); five: 19 (max 747)
+  class 12: ok   528; last failure 956; trim: 1 (max 12); a column has fewer than 3 usable cells: 1 (max 28); trades: 16 (max 956); triple: 2 (max 108); five: 14 (max 860)
+  class 13: ok   527; last failure 701; bottom six: 1 (max 13); trades: 18 (max 701); five: 15 (max 637); O: 1 (max 157)
+  class 14: ok   529; last failure 766; trim: 3 (max 46); a column has fewer than 3 usable cells: 3 (max 94); trades: 19 (max 510); five: 8 (max 766)
+  class 15: ok   528; last failure 703; trim: 6 (max 95); a column has fewer than 3 usable cells: 6 (max 191); five: 7 (max 703); trades: 15 (max 671)
+completed
