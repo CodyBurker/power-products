@@ -15,6 +15,8 @@ Quot.sound only); **TESTED** = computation with an evidence record below; anythi
 |---|---|---|
 | `Coins/Layout.lean` | the layout as executable definitions (`Params`, `params n`, `T3`, `T5`, `T6`, `Q`, `bank`, `cr`, `Fl`, `switch`) | builds; definitions only |
 | `Coins/TestLayout.lean` | harness: `check` (every hypothesis of the frame theorem as a `Bool`), `dump` (inventory for `scripts/fc_verify.py`), `info` | discovery tool, not a proof |
+| `Coins/Spec.lean` | the obligations as named Props | builds; definitions only |
+| `Coins/Main.lean` | `solution_of_specs`, `coins_of_obligations` (conditional on the five obligations) | LEAN (conditional) |
 
 Change in `FC/` made for this library: the square's exponent is now a parameter `e` of
 `FC.squarePieces`, `FC.pieces`, `FC.solution_of_crumbs`, `FC.solution_of_crumbs_unsorted`
@@ -84,8 +86,31 @@ Sample statistics (404 values n ≥ 4096): crumbs 1..9; max torque(cr)/N = 25.0;
 least I1 slack 0.032 N; the parity switch is used in 190 of 404.
 Control: changing one exponent of the dump makes the exact check fail.
 
-## Plan (steps 2, 3)
+## Obligations (step 2: `Coins/Spec.lean`, `Coins/Main.lean`)
 
-`Coins/Spec.lean`, `Coins/Main.lean`: the obligations as named Props and the conditional theorem;
-`Coins/Room.lean` (Agent D's `KRoom.lean`), `Coins/Count.lean` (LC's Lemma C3, copied from
-`Slide/Count.lean`), `Coins/Cover.lean`, `scripts/check_coins.sh`.
+`solution_of_specs` and `coins_of_obligations` (**LEAN**, conditional): for `n ≥ n₀ = 4096`,
+`Position`, `Capacity`, `CoverSpec`, `BalanceSpec` of `P = params n` give `Nonempty (Solution n)`
+by `FC.solution_of_crumbs_unsorted`. Proved in `Main` from the definitions: shapes, demand
+(`T, F, H` are the class counts by definition), `hsplit`, `hQ`, `hK`, `#cr ≤ 10`, `FC.Room`.
+
+| obligation | statement | status |
+|---|---|---|
+| `CountObl` | `∀ n, CountSpec n` (Lemma C3, shape of `count_adjusted`, j = 2) | open (copy of `Slide/Count.lean` planned) |
+| `PositionObl` | `n ≥ n₀ → CountSpec n → Position P`: I1 `om + 4F ≤ 2τ + 4`, I2 `de + 2F ≤ top`, I3 `8H ≤ Δ`, `1 ≤ T`, square window | open (Agent D's `KRoom.lean`: `k_room`, `k_room_sq`) |
+| `CapacityObl` | `… → Capacity P`: `Δ + 20 ≤ 10·#bank`, `45N ≤ T·Δ` | open (D's `B.change`, `Q.change`, `B.offset`; needs `#bank ≥` coins of the top O-run) |
+| `CoverObl` | `n ≥ n₀ → Position P → CoverSpec P` (`hexps`) | open (step 3, LF) |
+| `BalanceObl` | `… → BalanceSpec P`: `hF`, `hM` (M = 6N), `hsmall`, `hE`, `hpar` | open |
+
+Hints for the provers. `Position` is stated with `P.om = 2a₀ + Δ + 4T`, `P.de + 2F = a₀ + 2Δ + 2T
++ 8F`, `P.Δ = 4·((T+1)/2)` (= D's `2T + 2(T mod 2)`), `P.top = p²` or `N + 1` (D's I2 for d = −1
+gives `≤ p² + 1`; both sides are odd). `BalanceSpec`: `hM` from cover (every exponent is `≤ N`:
+the pattern `le_of_hexps` of `FC/Balance.lean`) and the explicit torques; `hsmall`, `hE` from
+`Capacity` and the `T − 1` plain triples of torque `Δ` (pattern: `cRun_abs`, `hsmall`, `hE` of
+`FC/Balance.lean`, and `FC.torque_le_of_le_ten`); `hpar` from `switch` and `T ≥ 1`
+(`tripleBlock'_D`: the last triple's torque changes by `2x + y`, odd).
+
+## Plan (step 3)
+
+`Coins/Count.lean` (LC's Lemma C3, copied from `Slide/Count.lean`), `Coins/Room.lean` (Agent D's
+`KRoom.lean`), `Coins/Cover.lean`, `Coins/Balance.lean`, the root file with the certificates below
+`n₀`, `scripts/check_coins.sh`.
