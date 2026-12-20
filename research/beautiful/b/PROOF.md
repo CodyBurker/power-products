@@ -1,5 +1,10 @@
 # Agent B — the packing layer: charges mod 4, five inequalities, a self-sustaining reserve
 
+> **Round 2 (2026-12-20): see EXACT.md.** The frame cannot discard odd tiles (Agent H, gap 1.3):
+> §5 items 2–3 below ("dissolve", "4-tiles are free") are SUPERSEDED. EXACT.md gives the exact,
+> self-contained Theorem E (clock settings z_i; surplus odd tiles go in as 3+5 pairs, never
+> dissolved), an explicit window, and the exact reserve Theorem R for the recursion.
+
 Status labels per statement. Scripts in this directory; ranges in LOG.md.
 
 Setting. Columns are given by their heights L ≥ 3 (a multiset M). Tiles have sizes 3, 4, 5.

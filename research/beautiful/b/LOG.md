@@ -42,3 +42,23 @@ Labels: LEAN / PAPER / TESTED (range, script) / CONJ / NEG. Dated entries, newes
   degenerate cases. So within the split framework odd tiles are conserved (doubled), not created:
   the reserve must come from the base design.
 * sweep extended: also N = 8002 + 98k ≤ 20000 (123 values): no failure (frontier and polygon).
+
+## 2026-12-20 — round 2 (orchestrator: close H's discard gap; exact layer (C))
+
+* Read SYNTHESIS_1 §1, §8, h/REVIEW_ROUND2.md §1, d/RULES_T.md.
+* **Theorem E (PAPER, `exact.py` TESTED 300 random multisets + frame heights, 0 differences):**
+  exact packing ⇔ clock settings zᵢ ≡ Lᵢ (4), −L/3 ≤ z ≤ L/5, Σz = q − p, Σ|z| ≤ p + q,
+  #{L ≢ 5z mod 8} ≤ r. Proof: per column w ∈ [|z|, w_max] in steps of 2 (neutral pairs 3+5).
+  No cited theorem; the 2-D problem becomes 1-D. {3333},{5555} are clock switches, not surplus.
+* Corollary W (explicit window; `window_check.py` TESTED N = 2048..12000, 0 outside the exact
+  set); flex ≈ N/207, switch pools ≈ N/1100 (`window.py`, N = 2^10..2^20).
+* `corrections.py`: per digit correction with copied settings z, z → z−1, z+1 (clock identity);
+  drift ±4 only at heights 5, 6, 9, 10 and settings ±3; cost ≤ 2.
+* Frame height changes per generation: |Δ| ≤ 3·popcount + 4 entries, total height change ≤ 2
+  (every even N ≤ 20000, both transitions).
+* **Theorem R (PAPER, crude constants a = 24, b = 4K + 40).** `sim_exact.py` (charge copy +
+  greedy switches + Theorem E check), K = 12: random δ, 100 chains × 10 generations: failures
+  62/4/0/0 at N₀ = 2^11..2^14 (balanced base); constant extreme δ (`adversarial.py`): N₀ = 2^13
+  fails for δp = δq = ±12, N₀ = 2^14, 2^15 never fail. Threshold ≈ 2^14 under worst-case K.
+* Class n ≡ 1: intermediate generations carried with one virtual cell on column 1 (tiled = cells
+  + 1); terminal: column p shortened by 3, gadget tile removed (O(1), Theorem E directly).

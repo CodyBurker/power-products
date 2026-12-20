@@ -1,4 +1,22 @@
-# Agent B — SUMMARY (global tile inventory). Round 1, 2026-12-19/20.
+# Agent B — SUMMARY (global tile inventory). Rounds 1–2, 2026-12-19/20.
+
+## Round 2 headline (EXACT.md) — closes H's discard gap
+* **Theorem E (PAPER; TESTED vs DP, 0 differences).** Exact packing (nothing discarded) ⇔ clock
+  settings zᵢ ≡ Lᵢ (mod 4), −Lᵢ/3 ≤ zᵢ ≤ Lᵢ/5, with Σz = q − p, Σ|z| ≤ p + q and
+  #{i : Lᵢ ≢ 5zᵢ (mod 8)} ≤ r (#fours). Spare odd tiles go in as 3+5 pairs replacing 4+4. Self-
+  contained five-line proof; the cited lattice-polygon theorem is no longer needed.
+* **Corollary W (explicit window, TESTED).** Around the canonical packing: |Δ(q−p)| ≤ 4u,
+  A* + 4u ≤ p + q ≤ A* + flex − 2u (u ≤ switch pool); flex ≈ N/207, pools ≈ N/1100.
+* **Theorem R (PAPER, crude constants; TESTED).** Charge copy (children inherit the clock
+  setting; a digit split z, z → z−1, z+1) + ≤ 3ℓ + 4 + K/2 switches per generation; the four
+  margins (spare pairs, spare fours, ±switch pools) obey x' ≥ 2x − O(ℓ + K): a margin of order
+  log N is self-renewing, exact packings at every generation, both transitions, all classes.
+  With D's K = 12 the tested threshold is N₀ ≈ 2^14 (worst-case constant δ).
+* Interface for class n ≡ 1: virtual cell on column 1 inside the recursion; at the terminal
+  n ≡ 1, column p shortened by 3 (gadget tile) — O(1), Theorem E applies directly.
+* PROOF.md §5 items 2–3 (dissolution, free 4-tiles) are superseded.
+
+## Round 1 (below; Theorem 2 = the "with discard" staircase, still correct, now a corollary)
 
 Full statements and proofs: `PROOF.md`. Log: `LOG.md`. Scripts: `columns.py`, `polygons.py`,
 `region.py`, `frontier.py`, `sweep_frontier.py`, `margin.py`, `reserve.py`, `chains.py`, `dynamics.py`.
