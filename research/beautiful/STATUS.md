@@ -43,6 +43,15 @@ there; only d ∈ {−1, 0, +1} remains; rules work for every n ≥ 150 tested; 
 checked by the orchestrator) — see `ELEGANCE_SCORECARD.md`. N: tally method and ranking by
 mechanism (exp/beauty-n 4625d8e). Lean fork `exp/fc-lean` started with the generic parts (LF).
 
+**05:55 UTC.** D (exp/adj6-d-bounds 52ce0ad, `d6/`): all Free Sixes specs hold from n = 438
+(TESTED to 20000; the 4096 comes from the proofs, not the construction); the 104 failures
+classified (33 square below R1 — every failure in [123, 437]; 26 fold run too long; rest tiny
+boards); `LowPosition.lean` (D's single file; not re-checked by the orchestrator yet): position +
+bank specs for n ≥ 2048. D now redoes this for the free column. LF: FC stage 1 on exp/fc-lean
+46e5683 — `FC/Frame.lean`, `FC/Crumbs.lean`, `FC/Shed.lean`; orchestrator's fresh `lake build FC`
+passed, `FC.solution_of_crumbs : … → Nonempty (Solution n)` on the standard axioms (generic
+part LEAN; layout, cover, position, balance of the candidate are stage 2, started).
+
 Common brief: `ADJ6_BRIEF.md`. Independence until the **first synthesis checkpoint (S1): when the
 first reports are in, target 09:00 UTC**; then cross-sharing and the combinations of adjustment 6 §2.
 At each checkpoint: is further research likely to remove a concept, an exception or a substantial
