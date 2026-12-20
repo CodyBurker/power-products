@@ -14,3 +14,9 @@
   Chi on 3→3 (g=(4,3,4,0)) → 3→2); R = 2 is. Rows re-checked exactly for every N' of their class
   in [40, 40000) with R = 2 reserves (`checks/rows_check.py`): only window overlaps, last at 212.
   End table re-checked N < 6000 (`checks/frontier_check.py`).
+- D, site alignment (`checks/site_align.py`): children of an odd interval start at 2a−1 ≡ 1 mod 4,
+  so the 4-block must start ≡ 1 mod 4; D2's site rows start ≡ 3 mod 4 for half of each class
+  (depends on N' mod 32). Shifted-block tilings found for all four site rows (same γ), each
+  checked at 15 sizes 2^12..2^40 of the misaligned subclass.
+- D, terminal first case checked by hand. Runway/base dependence on the target: GAP D5.
+- Wrote B_EXACT.md, C_BALANCE.md, D_RECURSION.md.
