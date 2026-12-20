@@ -1,6 +1,6 @@
 # HANDOFF — how to resume the beautiful-proof program after a context reset or a new session
 
-1. Read `MISSION.md`, `MISSION_ADJUSTMENT_1.md`, `MISSION_ADJUSTMENT_2.md` and `MISSION_ADJUSTMENT_3.md` (verbatim owner texts; the latest is the current strategy), then `SYNTHESIS_1.md`,
+1. Read `MISSION.md`, `MISSION_ADJUSTMENT_1.md` … `MISSION_ADJUSTMENT_4.md` (verbatim owner texts; 3 and 4 are the current strategy: convergence, and **Lean-first**), `COMPARISON.md`, `LEAN_MAP.md`, then `SYNTHESIS_1.md`,
    `STATUS.md`, `RESEARCH_PLAN.md`, then
    `DISCOVERIES.md`, `CONJECTURES.md`, `OBSTRUCTIONS.md`, `ELEGANCE_SCORECARD.md`, `BEST_PROOF.md`.
 2. `git fetch --all --prune`; the agents' work is on `origin/exp/beauty-a` … `exp/beauty-h`, each
@@ -19,3 +19,9 @@
 6. Owner constraints: usage limits (the owner states a deadline per session; stop before it),
    push after every commit, no pull requests unless asked, full Lean certification before any
    claim of "proved", hands-on work on sub-agents with the main session orchestrating.
+7. Lean-first (MISSION_ADJUSTMENT_4): the Lean development of the new proof lives on `exp/slide-lean`
+   in the shared worktree `.claude/worktrees/slide-lean` (libraries `LN/` = frame and generic
+   lemmas, `Slide/` = the slide design; `Slide/README.md` is its handoff; lock for commits:
+   `flock /home/user/power-products/.git/slide.lock`). A fresh machine needs `.lake/packages` linked
+   and the PowerProducts + Certs ≤ 4099 oleans (see RULES.md "Machine"). Every claim's Lean status
+   is in `LEAN_MAP.md`; nothing is called proved before its row says LEAN.

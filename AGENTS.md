@@ -12,7 +12,10 @@ for a 3Blue1Brown-style explainer, with a portfolio of research agents A–H. Re
 `research/beautiful/MISSION_ADJUSTMENT_1.md`, `MISSION_ADJUSTMENT_2.md` and `MISSION_ADJUSTMENT_3.md` (owner's strategic adjustments,
 verbatim; the second makes Tiling v3 the primary target and sets milestones M1–M6; the third asks for
 convergence: compare G's and CL's constructions, a general parity/graph closure theorem, closing all
-obligations, the Lean inventory theorem as integration target, compression, and the decision report A–D),
+obligations, the Lean inventory theorem as integration target, compression, and the decision report A–D)
+and `MISSION_ADJUSTMENT_4.md` (**Lean-first**: nothing is established until kernel-checked; paper proofs are
+candidate arguments; M6 Lean verification comes before M5 manuscript; claim ↔ theorem map in
+`research/beautiful/LEAN_MAP.md`; the Lean development of the new proof is on `exp/slide-lean`),
 `SYNTHESIS_1.md` (the three-layer frame: tiles / clock / ladder), `HANDOFF.md` and `STATUS.md` (the orchestrator's running state; the central
 directory also holds RESEARCH_PLAN, DISCOVERIES, CONJECTURES, OBSTRUCTIONS, ELEGANCE_SCORECARD,
 DEPENDENCIES, BEST_PROOF, STORYBOARD), and keep them current. Never modify or compromise the certified proofs.

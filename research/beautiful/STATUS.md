@@ -8,6 +8,15 @@ reset: `HANDOFF.md`. Rules for agents: `RULES.md`.
 
 Last update: 2026-12-20 ~02:00 UTC.
 
+## Lean-first (owner, MISSION_ADJUSTMENT_4, 2026-12-20 ~02:10 UTC)
+Nothing below is *established* unless LEAN_MAP.md says LEAN. Milestone order is now
+M1 ✓ → M2 (generic closure LEAN; parity statement candidate) → M3 blueprint → **M6 Lean end-to-end**
+→ M4 compression (re-verified) → M5 manuscript. Lean development: branch `exp/slide-lean`, shared
+worktree; agents LA (architect, Fable: layout, specs, glue, coverage), LC (Opus: Lemma C3), LN
+(Opus: generic lemmas), CL (Fable: parity theorem in Lean after its sweep); G writes the blueprint
+with threshold n₀ = 4096; RV reviews; N continues only as a discovery aid. U finished (8547b38:
+UNIFY.md, Parallelogram.lean LEAN; verdict Tier B, 65/100, ≈ 72–75 once closure is a short theorem).
+
 ## Phase
 Round 5, under the owner's **strategic adjustment 3** (convergence, unification, compression).
 Milestones (adjustment 2): **M1 done** (the v3 failures are explained: run parities are a

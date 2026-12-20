@@ -88,3 +88,26 @@ it fits — slides (h) and (t) are edges R1–R3 and R2–R3, the component {R1,
 conserved defect ε (the square), R4 and W are joined to a sink by the loose exponent; but the
 second-level invariant (number of O-dominoes mod 2, group Z/4 ⊕ Z/2) is not F₂-linear in the
 run parities and needs the window quad.
+
+
+## Lean-first re-plan (2026-12-20; owner's MISSION_ADJUSTMENT_4.md)
+Methodology: paper proofs = candidate arguments; computations = discovery tools; acceptance =
+Lean kernel. Claim ↔ theorem map: LEAN_MAP.md. Milestones, re-ordered:
+* M1 explain the v3 failures — done (candidate explanations; the invariants `typeLaw`,
+  `quad_odd_even` are LEAN).
+* M2 closure lemma — generic part LEAN (`closure_runs`); the parity statement (CL Theorem 4)
+  is a CANDIDATE until `Slide/Parity.lean` is kernel-checked.
+* M3 complete candidate proof = the Lean blueprint (`g/PROOF.md`, integer-form statements with
+  proposed Lean names), reviewed adversarially (RV).
+* **M6 end-to-end Lean verification of the slide design against the original specification
+  (`power_products_slide : PowerProductConjecture`) — now BEFORE M5.**
+* M4 compression — each simplification must be re-verified in Lean before it replaces anything.
+* M5 manuscript, explainer and storyboard — derived from the verified Lean proof, after M6.
+  (Preliminary narrative/storyboard work continues only as a discovery aid: agent N.)
+Allocation from now (replaces the percentages of round 5): about 60% Lean (LA architect: layout,
+specs, glue, coverage; LC counting; LN generic lemmas; CL parity in Lean; further Lean agents for
+positions, packing counts and balance as soon as LA's specs exist), 15% blueprint (G), 15%
+adversarial review (RV — errors found before formalization are cheap), 10% narrative as a
+discovery aid (N). Recursion and broad exploration: stopped.
+Threshold for the Lean theorem: n₀ = 4096 (compiled certificates reach 4099), unless a position
+inequality needs more.

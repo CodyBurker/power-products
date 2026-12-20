@@ -18,6 +18,17 @@ Read `research/beautiful/MISSION.md` (your section and §1–§5) and `research/
 - Use computation as a discovery instrument: every search must end in a human-readable statement
   (a pattern, a conjecture with its tested range, or the exact reason of failure).
 
+## Lean-first (owner, 2026-12-20, MISSION_ADJUSTMENT_4.md)
+- A result is *established* only when the Lean kernel has checked it. PAPER means "candidate
+  argument awaiting formal verification"; TESTED means "discovery tool". Say so in every summary.
+- Formalize foundational results early, especially those other agents depend on. Every claim you
+  make gets a row in `research/beautiful/LEAN_MAP.md` (through your SUMMARY): Lean name or
+  "CANDIDATE". A simplification replaces an established result only after it is itself LEAN.
+- Lean work for the new proof happens in the shared worktree
+  `/home/user/power-products/.claude/worktrees/slide-lean` (branch `exp/slide-lean`): own only the
+  files assigned to you; commit only those, under
+  `flock /home/user/power-products/.git/slide.lock`; read `Slide/README.md` first.
+
 ## Branch, files, cadence (sessions can die without warning)
 - You work in your own git worktree on your own branch `exp/beauty-<x>` (create it from the
   current HEAD: `git checkout -b exp/beauty-<x>`), and push with
