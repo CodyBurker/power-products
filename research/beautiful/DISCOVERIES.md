@@ -327,3 +327,27 @@ obligations; agent's report). LN round 5 (agent's report, to be re-built): `Slid
 all balance hypotheses of `solution_of_inventory_unsorted` for LA's inventory for any `Params`
 (`balance_slide`, `solution_of_slide`, `kappa_eq`, `bank_of_numeric`), `LN/ClosureExplicit.lean`
 (`closure_explicit`), `closure_slide`, `T5_exps`.
+
+**Agent CL final (exp/beauty-cl cbf5176), 02:50 UTC — all PAPER/TESTED.**
+* Sweep record closed (COMPARISON.md §4): [262, 20000] 1 failure (n = 265, no admissible odd
+  square); 131 samples to n = 10^6, 0 failures; parities to 10^7, 0 violations.
+* Theorem 3(b) corrected after RV's E1 (blocks counted outside the window, one more block);
+  RV's G1–G6 answered (`cl/RESPONSE_RV.md`). New explicit step (RV's G2): **|X| ≡ 2F (mod 4)**,
+  i.e. the board congruence 3m + 2F + 2H + 1 + 2ε ≡ n + ι (mod 4) — now LEAN in LN's
+  `Slide/Parity.lean` (`parity_obl`, agent's report).
+* **Verdict on the owner's F₂ / graph hypothesis (adjustment 3 §2–3, `cl/PARITY.md` §7):** for the
+  proof of the fixed design it adds complexity (the Lean parity proof is 148 lines of linear
+  arithmetic; the graph cannot produce the second-level bit — the count mod 4 and the forced window
+  quad live in Z/4 ⊕ Z/2); for designing and explaining it helps (three conservation laws replace
+  two eight-row tables; it predicted free sixes = "contract edge (t)"; it explains why two binary
+  choices suffice). The general closure theorem A/B/C is packaging: only C (= Theorem 3) has
+  content, matching LA's ParitySpec / PositionSpec / closure lemma. Recommendation: one picture and
+  three laws in the manuscript; plain arithmetic in Lean.
+* **Free sixes (`cl/FREE6.md`, `free6.py`)**: same numbers, two blocks and slide (t) removed;
+  R23 = [τ+2c+2h+2, b_low−2]; |X| ≡ 2(F+H) (mod 4); pairs ≡ F + H; needs H + k′ blocks outside
+  the window; identity (w+4) + x + y = w + (x+2) + (y+2) for ANY two O-dominoes, so fives and
+  sixes both cost one pair of difference 4; no margin shrinks (TESTED n in [4096, 10^6], 995905
+  values, 0 violations of parities, count and positions; cross-checked with N's build on
+  [438, 1500]). Costs: sixes become outputs of the closure; window quad in the middle of R23;
+  balance for the variant has no proof yet. Orchestrator's end-to-end sweep of N's `--free6`
+  build: [8001, 14000] 0 failures; samples to 262155 0 failures (rest running).
