@@ -5,7 +5,8 @@ import sys, json, gzip, random, time
 from engine import *
 
 base, seed, NMAX = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-pattern = sys.argv[4] if len(sys.argv) > 4 else None
+pattern = sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] != '-' else None
+ESC = tuple(int(x) for x in sys.argv[5].split(',')) if len(sys.argv) > 5 else ()
 rng = random.Random(seed)
 st = from_json(json.load(gzip.open(base, 'rt')))
 st.frame_check()
@@ -19,7 +20,7 @@ while True:
         break
     t0 = time.time()
     try:
-        new, log = transition(st, odd, rng=rng)
+        new, log = transition(st, odd, rng=rng, escalate=ESC)
     except Exception as e:
         new, log = None, dict(N=st.N, odd=odd, fail='exception %r' % (e,))
     log['base'] = base; log['seed'] = seed; log['step'] = step

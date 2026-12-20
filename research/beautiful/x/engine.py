@@ -822,9 +822,122 @@ def base_state(N, time_limit=120.0, top_frac=None, seed=0, mode='C', max5=4000):
         return st, lg
     return None, "no tiling"
 
+# ----------------------------------------------------------------------------- inventory steering
+
+def near_feasible(H, p, q, radius=12):
+    S = sum(L * c for L, c in H.items())
+    out = []
+    for dp in range(-radius, radius + 1):
+        for dq in range(-radius, radius + 1):
+            pp, qq = p + dp, q + dq
+            if pp < 0 or qq < 0:
+                continue
+            r4 = S - 3 * pp - 5 * qq
+            if r4 < 0 or r4 % 4:
+                continue
+            if theorem_E(H, pp, r4 // 4, qq, time_limit=5):
+                out.append((abs(dp) + abs(dq), dp, dq))
+    out.sort()
+    return out
+
+def exact_covers(U, limit=200):
+    """all partitions of the small set U into zero-sum tiles of sizes 3..5 (up to `limit`)."""
+    tiles = enum_tiles(U, max5=10 ** 6)
+    by = defaultdict(list)
+    for t in tiles:
+        for v, s in t:
+            by[v].append(t)
+    out = []
+    def rec(rem, acc):
+        if len(out) >= limit:
+            return
+        if not rem:
+            out.append(list(acc)); return
+        v = min(rem, key=lambda v: len(by[v]))
+        for t in by[v]:
+            el = {w for w, s in t}
+            if el <= rem:
+                acc.append(t); rec(rem - el, acc); acc.pop()
+    rec(set(U), [])
+    return out
+
+def steer(st, H, protect, rng, log, radius=12, groups=3000, max_moves=12):
+    """Change the inventory of st by disjoint local re-tilings of 2-3 neighbouring tiles
+    ("moves") until it admits an exact packing of H. Returns True on success."""
+    p, m, q = st.inventory()
+    targets = near_feasible(H, p, q, radius)
+    log['steer_need'] = targets[0][1:] if targets else None
+    if not targets:
+        return False
+    if targets[0][0] == 0:
+        return True
+    where = {}
+    for i, t in st.tiles.items():
+        for v, s in t:
+            where[v] = i
+    ids = [i for i in st.tiles if i not in protect]
+    moves = {}
+    small = [v for v in where if v % 2 and 4 * v > st.N and 2 * v <= st.N and where[v] not in protect]
+    evens = [v for v in where if v % 2 == 0 and where[v] not in protect]
+    for it in range(groups):
+        if it % 2 and small and evens:
+            # triple-completing group: tiles of s, v and s + v
+            s_ = rng.choice(small); v_ = rng.choice(evens)
+            j = where.get(s_ + v_)
+            if j is None or j in protect:
+                continue
+            grp = {where[s_], where[v_], j}
+        else:
+            i0 = rng.choice(ids)
+            grp = {i0}
+            k = rng.choice((1, 2))
+            vals = [v for v, s in st.tiles[i0]]
+            rng.shuffle(vals)
+            for v in vals:
+                for off in (2, -2, 4, -4, 1, -1, 6, -6, 8, -8):
+                    j = where.get(v + off)
+                    if j is not None and j not in grp and j not in protect:
+                        grp.add(j); break
+                if len(grp) > k:
+                    break
+        U = {v for i in grp for v, s in st.tiles[i]}
+        old = Counter(len(st.tiles[i]) for i in grp)
+        for cov in exact_covers(U, limit=60):
+            new = Counter(len(t) for t in cov)
+            d = (new[3] - old[3], new[5] - old[5])
+            if d != (0, 0):
+                moves.setdefault(d, []).append((frozenset(grp), cov))
+    log['steer_moves'] = {str(k): len(v) for k, v in moves.items()}
+    # search: combine <= max_moves disjoint moves to reach a target delta
+    mv = [(d, g, c) for d, lst in moves.items() for g, c in lst[:6]]
+    tset = {(dp, dq) for _, dp, dq in targets}
+    best = {(0, 0): (frozenset(), [])}
+    for it in range(max_moves):
+        nb = dict(best)
+        for delta, (used, chosen) in best.items():
+            for d, g, c in mv:
+                if g & used:
+                    continue
+                nd = (delta[0] + d[0], delta[1] + d[1])
+                if nd not in nb and abs(nd[0]) <= radius and abs(nd[1]) <= radius:
+                    nb[nd] = (used | g, chosen + [(g, c)])
+        best = nb
+        hit = [d for d in best if d in tset]
+        if hit:
+            d = min(hit, key=lambda d: abs(d[0]) + abs(d[1]))
+            used, chosen = best[d]
+            for g, c in chosen:
+                for i in g:
+                    del st.tiles[i]
+                for t in c:
+                    st.add(list(t))
+            log['steer_done'] = (d, len(chosen), sum(len(g) for g, c in chosen))
+            return True
+    return False
+
 # ----------------------------------------------------------------------------- transitions
 
-def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C'):
+def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C', escalate=(), steer_moves=True):
     """n -> 2n (odd=False) or 2n+1 (odd=True). Returns (new_state, log) or (None, log)."""
     N = st.N; N2 = 2 * N + (2 if odd else 0)
     c0 = st.cls(); c1 = cls_of(N2)
@@ -941,6 +1054,27 @@ def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C')
         if res is not None:
             log['strategy'] = strategy
             break
+    steered = False
+    if res is None and steer_moves:
+        res, extra, F, r = attempt('ends', None)
+        if res is not None:
+            log['strategy'] = 'local without packing, then steering'
+            steered = True
+    if res is None and escalate:
+        pool = [i for i in cand if any(v % 2 == 0 for v, s in new.tiles[i])
+                and any(v < N2 // 2 for v, s in new.tiles[i])]
+        rr = rng or random.Random(0)
+        for W in escalate:
+            extra = list(dict.fromkeys(near[:8] + rr.sample(pool, min(W, len(pool)))))
+            F = set(F0)
+            for i in extra:
+                F |= {v for v, s in new.tiles[i]}
+            inv = Counter(len(t) for i, t in new.tiles.items() if i not in extra)
+            res = solve_tiling(F, N2, (inv[3], inv[4], inv[5]), H, c1 in (0, 1, 3), c1 == 1,
+                               time_limit=90, prefer_z=zc, max5=20000, rng=rr)
+            if res is not None:
+                r = len(extra); log['strategy'] = 'escalate W=%d' % W
+                break
     if res is None:
         # diagnosis: is it the packing or the arithmetic?
         res2 = attempt('ends+eighths', None)[0]
@@ -956,6 +1090,11 @@ def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C')
     new.z = res.get('z')
     if c1 == 1:
         new.gadget = dict(p=gp, e=res['e'], esign=res['esign'], S=res['S'])
+    if steered:
+        protect = set(fresh) | {i for ids in newlad.values() for i in ids}
+        if not steer(new, H, protect, rng or random.Random(0), log):
+            log['fail'] = 'steering: no combination of local moves reaches an exact packing (need %r)' % (log.get('steer_need'),)
+            return None, log
     # re-cut the ladder: step 2 from the children of one old step-2 quad; keep 2 per scale
     new.ladder = {}
     released = []

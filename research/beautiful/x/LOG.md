@@ -20,3 +20,26 @@
   greedy mirroring, one triple s+v=b switched to its even order and placed last, ladder of two
   AP quads per step 2..2^J with 2^J ≥ 3N/40 + 1). Every stated bound is asserted; violations are
   logged under `C_violation`.
+
+## 2026-12-20 — base states, first chains
+- Exact cover over enumerated tiles + two-phase CP-SAT (feasibility, then maximise B's min
+  margin from the hint). Base states found and REALIZED (original statement checked exactly):
+  N = 256 (class 0, 41 s), 260 (class 2), 262 (class 3); inventory (21–22, 11, 4), reserve 0
+  (the feasible exact set at 256 has 2 points: (21,4), (22,5); at 514: 4 points; at 1028: 10).
+  Ladder: 2 rungs of step 2, 1 rung each of steps 4..32 (2^J = 32 ≥ 3N/40 + 1); after one
+  doubling this becomes two rungs per scale automatically (children of a rung are two rungs of
+  double step; the bottom rung is re-cut from one step-2 rung's 8 consecutive odd children).
+- Boundary case of C's lemma (not a counterexample to its statement, which assumes entries in
+  E(N)): in class 2 the tile {1, 205 | 206} at N = 260 has min-|D| order 204 > 3N/4 = 195
+  (C's triple order gives b − a = 204). The honorary exponent 1 is outside C's hypothesis;
+  harmless in practice (greedy bound still met), but the lemma should state the class-2 tile.
+- B's Theorem E implemented as an independent decision procedure and asserted equal to my exact
+  composition CP-SAT on every realize() call (0 disagreements so far).
+- Chain from base 256 (seed 1): 256 → 514 (class 0 → 1) WORKS: r = 5 re-tiled tiles, the
+  square gadget built locally (p = 13, e = 513, S = 310 + 350 + 366 = 2·513), exact check ok.
+  514 → 1028 (1 → 2) FAILS: the zero-sum re-tiling exists (without packing) but no re-tiling of
+  ≤ 8 nearby tiles / eighth-site tiles / up to 20 "steering" tiles reaches an EXACTLY packable
+  inventory. Diagnosis: the children carry p = 79 triples (+ q = 18 fives) while every exact
+  packing at 1028 needs p ≥ 85. A triple s + v = b needs a small element s < N/2 and an even
+  v: re-tiling near the high chain ends (Ohi, Chi) can never make triples; the deficit (+6
+  triples) is a global drift of the band, i.e. B's zero-reserve obstruction, met for real.
