@@ -3,7 +3,7 @@
 Earlier versions of this file (the orchestrator's sketch after round 1) are in git history.
 Derived from the verified proof `power_products_coins_notes` (exp/fc-lean @ 87324ff, LEAN_MAP
 §0d) and the verified example and close-ups (exp/example-coins @ a12a6ee, §4b). Narration:
-`EXPLAINER_SCRIPT.md` (22 scenes, 26:37 at 150 wpm with pauses); animation: `MANIM_PLAN.md`.
+`EXPLAINER_SCRIPT.md` (22 scenes, 27:44 at 150 wpm with pauses); animation: `MANIM_PLAN.md`.
 
 | ID | picture | point |
 |---|---|---|
@@ -21,10 +21,10 @@ Derived from the verified proof `power_products_coins_notes` (exp/fc-lean @ 8732
 | S12 | 49 + 51 + 53 = 67 + 86; 54 − 50 = (65 − 63) + (61 − 59) | fives and sixes by the same slide (shapes chosen) |
 | S13 | free runs chopped into coins; crumbs into the tray | coins of four, dominoes, ≤ 10 crumbs |
 | S14 | whole n = 48 board coloured by role | everything exactly once |
-| S15 | V-ladder bar at n = 4096: 69 of 1024 rungs spare | room needs n large; proved for n ≥ 4096 |
+| S15 | V-ladder bar at n = 4096: 69 of 1024 rungs spare | the tightest large-n margin; proved for n ≥ 4096 |
 | S16 | meters A, A−2, A−4, A−6 with + − − + | families cancel by fixed sign patterns; leftover R₀ = 145 |
-| S17 | 145 odd; triple re-ordered to 82, 35, 47 | the parity switch: 145 → 28 |
-| S18 | one banknote flips; coins −10 and +6 | notes and change: 28 → 4 → 0; notes ~ n² beat leftover ~ n |
+| S17 | n = 22: two banknotes flip; coins −8 and +6 | notes and change on an even leftover: 34 → 2 → 0 |
+| S18 | 145 odd; triple re-ordered to 82 L, 35 R, 47 R; one note; coins −10, +6 | the parity switch, then pay: 145 → 28 → 4 → 0; notes ~ n² beat leftover ~ n |
 | S19 | fast replay; the 48-power equation | the whole machine, no search |
 | S20 | number line: certificates [3, 4095] + construction [4096, ∞) | every n ≥ 3 |
 | S21 | the Lean statement and its axioms | what "verified" means |
@@ -41,11 +41,17 @@ comes from two ladders; the leftover is paid in notes and change.*
 **UNSUPPORTED (spoken, no Lean declaration behind it)**
 1. S04 — "a column needs at least three cells to balance itself" (elementary; PATH Move 3 MISSING).
 2. S04 — "this is a choice, not a necessity; sevens could cancel in other ways" (remark only).
-3. S09 — "other choices [of square and exponent] would also work" (CHOICE tag; no theorem).
-4. S20 — "works at every n from 181 up, as far as anyone has tested" and "fails for 49 values":
-   TESTED (agent's run, not re-run by the orchestrator); wording keeps "tested".
-5. S21 — "every claim in this video is matched to a named step of the Lean proof": true only
-   together with this list; soften or keep after review.
+3. S09 — "other choices [of square and exponent] are possible" (CHOICE tag; no theorem; softened
+   after review from "would also work").
+4. S20 — "by computer test, works for every n from 181 to 1200 and on samples far beyond; fails for
+   some smaller ones": TESTED (agent's run, not re-run by the orchestrator); reworded after review
+   (was "every n from 181 up").
+5. S21 — reworded after review: "the proof's statements … are each matched …; a few motivating
+   remarks … are just remarks" — consistent with this list.
+   Removed by rewording after review: S15 "the one place where n must be large" (now "the tightest
+   of the places"; small-n failures are of other kinds, `rule_min`); S13 "never more than ten
+   crumbs" (now "for large n", as `length_cr_le` needs `Position`); S21 "word for word" (now
+   "stated precisely").
 
 **Weakly supported or weakly motivated (check the wording)**
 6. S10 — the geometric-series derivation of 1/15, 1/60, 1/120: narrative; Lean has the two-sided
@@ -53,9 +59,9 @@ comes from two ladders; the leftover is paid in notes and change.*
 7. S12 — shapes and places of fives and sixes: told, not found (cold reviewer's least motivated).
 8. S15 — "fits, but not by much" and the 69-of-1024 picture: ILLUSTRATION from the builder at
    n = 4096 (TESTED); the slack ≈ N/127 is a measurement (PATH Move 17 MISSING).
-9. S17 — the parity switch: motivated by "even moves only" (LEAN), but why crumbs make R₀ odd and
+9. S18 — the parity switch: motivated by "even moves only" (LEAN), but why crumbs make R₀ odd and
    that the switch cannot be avoided are not shown (the latter is tested only; not claimed).
-10. S18 — the change table (a constant); "notes ~ n², leftover ~ n" is a reading of `Capacity` and
+10. S17/S18 — the change table (a constant); "notes ~ n², leftover ~ n" is a reading of `Capacity` and
     the remainder bound in `fits`, not a separate lemma.
 11. S09 — the square pair is presented as a trick; its window conditions (`Position.sq`) are not
     spoken.
@@ -65,7 +71,7 @@ comes from two ladders; the leftover is paid in notes and change.*
 13. S02–S19 — the displayed tiles equal the rule's by `LR_eq`/`final_eq`; the cell map inside
     `solution_of_columns_choice` and the example's `lookupB` agree by construction, not by a lemma
     (LEAN_MAP §4b).
-14. S09, S18 — each close-up is the smallest n with its feature: TESTED; the narration does not
+14. S09, S17 — each close-up is the smallest n with its feature: TESTED; the narration does not
     claim it.
 15. S01 — "Erich Friedman, December 2000": from the spec docstring.
 16. S14 — "one of the longest parts of the check": line counts from PATH Move 16, not re-counted.

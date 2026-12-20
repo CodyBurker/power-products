@@ -113,7 +113,7 @@ Column 1 cells are levels 0, 1, 2, … for cells 1, 2, 4, …; a column k's cell
 ### S08 — The tray
 * **Data:** `data_n11.json` `crumbs` = [{14, cell 1, level 0, L}], `columns["1"]`.
 * **Start:** three columns. **End:** `Tray` with crumb 14 on cell 1 and the tile 17, 15, 21, 19 on cells 2–16.
-* **Transformations.** @L1: dim columns 3, 5; column 1 base label "1 — nothing to cancel". @L2: column 1 morphs into `Tray` (shelf style). @L3: `Crumb(14)` drops onto cell 1, label "1¹⁴"; at "the same trick" a thumbnail of "1⁵" from S01 flashes. The four upper chips form a SILVER `Tile`. @L4: badge `ILLUSTRATION`; four generic crumbs (no numbers, sizes decreasing) stack on cells 1–8 with sides L, R, L, R.
+* **Transformations.** @L1: dim columns 3, 5; column 1 base label "1 — nothing to cancel". @L2: column 1 morphs into `Tray` (shelf style). @L3: `Crumb(14)` drops onto cell 1, label "1¹⁴"; at "the same trick" a thumbnail of "1⁵" from S01 flashes. The four upper chips form a SILVER `Tile`. @L4: badge `ILLUSTRATION`; four generic crumbs (no numbers, sizes decreasing) stack on cells 1–8 with sides L, R, L, R; at "costs no torque" the cell-1 crumb's arm reads 0; at "partly cancel" small torque arrows alternate up/down.
 * **Camera:** zoom 1.3× on the tray.
 
 ### S09 — Give or take one
@@ -131,20 +131,20 @@ Column 1 cells are levels 0, 1, 2, … for cells 1, 2, 4, …; a column k's cell
 ### S11 — One slide makes all the triples
 * **Data:** `data_n48.json` blocks 0–5 (triples); unswitched forms: (x, y, w) = (25, 37, 62), (27, 39, 66), (29, 41, 70), (31, 43, 74), (33, 45, 78), (35, 47, 82); Δ = `layout.Delta` = 12; target columns 13, 15, 17, 19, 21, 23 (from `columns`).
 * **Start:** n = 48 board with ladders. **End:** six GREEN triple tiles on columns 13–23, each in order x (L), w (R), y (L) with meter 12; six Banknotes "12".
-* **Transformations.** @L1: triple slots blink; 4 s pause. @L2: three `Strip`s of length 1 at O:25, O:37, V:62; arrows +2, +2, +4. @L3: strips slide 5 steps (0.8 s per step); each step stamps a triple "x + y = w" which flies to its column (column 13 for the first, then 15, …). @L4: a brace between the x-strip region (25–35) and y-strip start (37): "Δ = 12 ≥ 2 × 6, multiple of 4". @L5: zoom on one triple tile on its column: chips x L lvl 0, w R lvl 1, y L lvl 2; meter derivation "−w + 2y = y − x = Δ"; all six meters set to 12. @L6: six banknotes stack.
+* **Transformations.** @L1: triple slots blink; 4 s pause. @L2: three `Strip`s of length 1 at O:25, O:37, V:62; arrows +2, +2, +4. @L3: the strips stamp at their start position, then slide five times (0.8 s per slide), stamping at each new position — six triples in all; each stamp is a triple "x + y = w" which flies to its column (column 13 for the first, then 15, …). @L4: a brace between the x-strip region (25–35) and y-strip start (37): "Δ = 12 ≥ 2 × 6, multiple of 4". @L5: zoom on one triple tile on its column: chips x L lvl 0, w R lvl 1, y L lvl 2; meter derivation "−w + 2y = y − x = Δ"; all six meters set to 12. @L6: six banknotes stack.
 * **Note for the animator:** in this scene show all triples in the order x, w, y with meter **+12** (the state before signs are chosen). Their final sides and the switched sixth triple come in S16–S18; do not show `blocks_with_final_sides` sides yet.
 * **Camera:** ladders centre during L2–L4; then pan to the columns.
 
 ### S12 — Fives and sixes
 * **Data:** `data_n48.json` block 6 (five: 49 L, 67 R, 51 L, 86 R, 53 L; torque −11), block 7 (six: 50 R, 54 L, 65 R, 63 L, 61 R, 59 L; torque 164).
 * **Start:** board after S11. **End:** five on column 5, six on column 3.
-* **Transformations.** @L1: generic five strips on the ladders (a, b, c, d on O; w on V) with "+2 +2 +2 = +2 +4". @L2: "49 + 51 + 53 = 67 + 86" (153 = 153); PURPLE tile flies to column 5 in the listed order. @L3: V-domino {50, 54}, O-dominoes {63, 65}, {59, 61}; "54 − 50 = (65 − 63) + (61 − 59)"; GOLD tile flies to column 3 in the listed order. @L4: badge `ILLUSTRATION`; a row of five-meters "A, A − 2, A − 4, A − 6" and a row of six-meters all equal. @L5: corner badge "chosen, not forced".
+* **Transformations.** @L1: five empty strip slots (three left, two right) and step cards "+2", "+4"; 5 s pause. @L2: generic five strips on the ladders (a, b, c, d on O; w on V) with "+2 +2 +2 = +2 +4". @L3: "49 + 51 + 53 = 67 + 86" (153 = 153); PURPLE tile flies to column 5 in the listed order. @L3: V-domino {50, 54}, O-dominoes {63, 65}, {59, 61}; "54 − 50 = (65 − 63) + (61 − 59)"; GOLD tile flies to column 3 in the listed order. @L5: badge `ILLUSTRATION`; a row of five-meters "A, A − 2, A − 4, A − 6" and a row of six-meters all equal. @L6: corner badge "chosen, not forced".
 * **Camera:** ladders centre, then columns.
 
 ### S13 — Coins and crumbs
-* **Data:** `data_n48.json`: free runs O 55–57, 69–95; V 58, 90–94 (equal to the rungs not used by blocks 0–7 nor by the switched form; compute as `ladder minus members of triples, five, six`); coins = blocks 9, 10, 11 (69–75, 77–83, 85–91); domino quad = block 8 (57 R, 55 L, 95 L, 93 R); `crumbs` 94 (cell 1, L), 90 (cell 2, R), 58 (cell 4, L). n = 11 coin from `data_n11.json` block 2 (17 R, 15 L, 21 L, 19 R). Coin orders for the generic O-coin (levels of x, x+2, x+4, x+6, signs + − − +): torque 0: (1, 0, 3, 2); 6: (1, 3, 0, 2); 8: (0, 1, 2, 3); 10: (0, 2, 1, 3); −6: (2, 0, 3, 1); −8: (3, 2, 1, 0); −10: (3, 1, 2, 0).
+* **Data:** `data_n48.json`: free runs O 55–57, 69–95; V 58, 90–94 (equal to the rungs not used by blocks 0–7 nor by the switched form; compute as `ladder minus members of triples, five, six`); coins = blocks 9, 10, 11 (69–75, 77–83, 85–91); domino quad = block 8 (57 R, 55 L, 95 L, 93 R); `crumbs` 94 (cell 1, L), 90 (cell 2, R), 58 (cell 4, L). n = 11 coin from `data_n11.json` block 2 (17 R, 15 L, 21 L, 19 R). Coin orders for the generic O-coin (levels of x, x+2, x+4, x+6; sides L, R, R, L): torque 0: (1, 0, 3, 2); 6: (1, 3, 0, 2); 8: (0, 1, 2, 3); 10: (0, 2, 1, 3). The orders of torque −6, −8, −10 are the same levels with every side swapped (R, L, L, R), as Lean's coins do (e.g. block 9 at n = 48, (69 R, 73 L, 71 L, 75 R) = order 10 mirrored = −10). Checked for all x by `make_data.py` (`COIN_ORDERS`).
 * **Start:** ladders with used rungs dimmed. **End:** tray with three crumbs and the domino quad on cells 8–64; three coins in the Bank.
-* **Transformations.** @L1: free runs brighten; 3 s pause. @L2: run 69–95 chopped into 4-blocks from the bottom; each becomes a SILVER `Coin`. @L3: inset n = 11 coin on cells 2–16 in its order (meter 0); then a generic coin cycles orders (meters 6, 8, 10, −6, −8, −10; 0.6 s each); coins `pocket()` into a Bank icon (top-right, stays until S18). @L4: dominoes {55, 57} and {93, 95} join into a SLATE tile; V: 58 → `Crumb`; {90, 94} → domino that cracks into two crumbs. @L5: crumbs drop into the tray (cells 1, 2, 4; L, R, L); the SLATE tile lands on cells 8, 16, 32, 64 (57 R, 55 L, 95 L, 93 R); caption "crumbs ≤ 10".
+* **Transformations.** @L1: free runs brighten; 3 s pause. @L2: run 69–95 chopped into 4-blocks from the bottom; each becomes a SILVER `Coin`. @L3: inset n = 11 coin on cells 2–16 in its order (meter 0); then a generic coin cycles orders (meters 6, 8, 10, −6, −8, −10; 0.6 s each); coins `pocket()` into a Bank icon (top-right, stays until S18). @L4: dominoes {55, 57} and {93, 95} join into a SLATE tile; V: 58 → `Crumb`; {90, 94} → domino that cracks into two crumbs. @L5: crumbs drop into the tray (cells 1, 2, 4; L, R, L); the SLATE tile lands on cells 8, 16, 32, 64 (57 R, 55 L, 95 L, 93 R); caption "for large n: crumbs ≤ 10".
 * **Camera:** ladders, then tray (zoom 1.2×).
 
 ### S14 — Everything exactly once
@@ -156,7 +156,7 @@ Column 1 cells are levels 0, 1, 2, … for cells 1, 2, 4, …; a column k's cell
 ### S15 — Is there room?
 * **Data:** `data_room_n4096.json` (ILLUSTRATION): V has 1024 rungs: six V-dominoes 4098–4638 (136 rungs), free 4642–5186 (137), triples' w 5190–7370 (546), fives' w 7374–7914 (136), free 7918–8190 (69).
 * **Start:** blank. **End:** the bar with the 69-rung end zoomed; number line with "n ≥ 4096 ✓".
-* **Transformations.** Badge `ILLUSTRATION — n = 4096, computed`. @L1: ladder V as a horizontal bar of 1024 thin rungs. @L2: segments fill left to right in GOLD, (empty), GREEN, PURPLE, (white) at "sixes", "a gap", "triples' sums", "fives", "sixty-nine"; zoom onto the last 69 rungs. @L3: `NumberLine` of n (log) with marker 4096; left part faded. @L4: check mark next to "n ≥ 4096"; 2 s pause.
+* **Transformations.** Badge `ILLUSTRATION — n = 4096, computed`. @L1: ladder V as a horizontal bar of 1024 thin rungs. @L2: segments fill left to right in GOLD, (empty), GREEN, PURPLE, (white) at "sixes", "a gap", "triples' sums", "fives", "sixty-nine"; zoom onto the last 69 rungs. @L3: caption "tightest place"; small icons for the other large-n margins (notes, coins, crumbs in the tray); `NumberLine` of n (log) with marker 4096; left part faded. @L4: check mark next to "n ≥ 4096"; 2 s pause.
 * **Camera:** horizontal bar spans x ∈ [−6.5, 6.5]; zoom 4× on the right end at L2's end.
 
 ### S16 — Fixed sides: plus, minus, minus, plus
@@ -165,17 +165,17 @@ Column 1 cells are levels 0, 1, 2, … for cells 1, 2, 4, …; a column k's cell
 * **Transformations.** @L1: BALANCE box enlarges. @L2: six triple meters with signs + − + − + −, running sum 12, 0, 12, 0, 12, 0. @L3: badge `ILLUSTRATION`; four meters "A", "A − 2", "A − 4", "A − 6" with empty sign slots; 6 s pause. @L4: signs fill + − − +; algebra "A − (A − 2) − (A − 4) + (A − 6)": A's strike out, "+2 + 4 − 6 = 0"; caption "+ − − + kills any arithmetic progression". @L5: generic family meters grey out except leftovers. @L6: n = 48: four lit meters −11 (five), +164 (six), −34 (domino quad), +26 (crumbs); sum "R₀ = 145". @L7: caption "|leftover| ≤ constant × n".
 * **Camera:** static.
 
-### S17 — An odd remainder
-* **Data:** `data_n48.json` block 5 final form (82 R, 35 L, 47 L), torque −129; `rule.R1` = 28.
-* **Start:** "R₀ = 145". **End:** "R₁ = 28".
-* **Transformations.** @L1: "145" large; list "±24, ±6, ±8, ±10 — all even"; red "odd ≠ even"; 3 s pause. @L2: column 23's tile reorders from (35 L, 82 R, 47 L) to (82, 35, 47) (chips swap positions with arcs); meter "0·82 + 1·35 + 2·47 = 129". @L3: "old contribution −12"; tile flips to the minus side: −129; "145 + 12 − 129 = 28"; "R₁ = 28".
-* **Camera:** zoom on column 23, then back.
-
-### S18 — Notes and change
-* **Data:** `data_n48.json` `rule` (notes 1, change_after_notes 4, coins_paying 2); triple 0 final (25 R, 62 L, 37 R, torque −12); coin block 9 final (69 R, 73 L, 71 L, 75 R; −10); coin block 10 final (81 R, 77 L, 83 L, 79 R; +6). `data_n22.json` `rule` (R0 = 34, notes 2, change 2), `layout.Delta` = 8, blocks 3, 4 (coins −8, +6).
-* **Start:** "R₁ = 28", banknotes, Bank icon. **End:** global TorqueMeter 0; n = 22 inset; curves n vs n².
-* **Transformations.** @L1: banknotes for the plus-side triples (originally indices 0, 2, 4); the first flips (+12 → −12): "28 − 24 = 4". @L2: Bank opens; coin 69–75 → order with meter −10, coin 77–83 → +6; "4 − 10 + 6 = 0"; global TorqueMeter → 0; 3 s pause. @L3: `ChangeTable`, row "4 = 10 − 6" highlighted. @L4: badge `n = 22 (verified close-up)`; "34 − 2 × 16 = 2"; coins at −8 and +6; row "2 = 8 − 6" highlighted. @L5: axes n (x) vs torque (y): line "leftover ~ n" and parabola "notes ~ n²" (shapes only, no data; badge `ILLUSTRATION`).
+### S17 — Notes and change
+* **Data:** `data_n22.json`: `layout.Delta` = 8, `rule` (R0 = R1 = 34, notes 2, change_after_notes 2, coins_paying 2), `layout.crumb_torque` = 26; triples before notes: (13 L, 34 R, 21 L), (15 R, 38 L, 23 R), (17 L, 42 R, 25 L) = +8, −8, +8 (rule pattern + − +); after notes all three at −8 (Lean final sides); coins blocks 3, 4 final: (27 R, 29 L, 31 L, 33 R) −8, (39 R, 35 L, 41 L, 37 R) +6.
+* **Start:** "R₀ = 145" (n = 48) moved to a corner, greyed ("later"). **End:** n = 22 global meter 0; `ChangeTable` with row "2 = 8 − 6" highlighted.
+* **Transformations.** Badge `n = 22 (verified close-up)`. @L1: meters +8, −8, +8 and crumbs +26 → "R₀ = 34". @L2: banknotes "8"; the two plus-side notes flip (+8 → −8): "34 − 2 × 16 = 2". @L3: Bank opens; coin 27–33 re-orders to its −8 order, coin 35–41 to its +6 order (chips swap cells along arcs, 1 s each); "2 − 8 + 6 = 0"; global meter → 0; 3 s pause. @L4: `ChangeTable`, row 2 highlighted.
 * **Camera:** static.
+
+### S18 — An odd remainder
+* **Data:** `data_n48.json`: `rule` (R0 145, switch, R1 28, notes 1, change 4, coins 2); sixth triple before the switch (35 R, 82 L, 47 R), torque −12; after: block 5 (82 L, 35 R, 47 R), torque −129; first triple after its note: block 0 (25 R, 62 L, 37 R), −12; coins blocks 9 (69 R, 73 L, 71 L, 75 R) −10 and 10 (81 R, 77 L, 83 L, 79 R) +6.
+* **Start:** "R₀ = 145" returns to centre. **End:** n = 48 global meter 0; curves n vs n².
+* **Transformations.** @L1: "145" large; "even moves only: ±24, ±6, ±8, ±10" → red "odd ≠ even"; 3 s pause. @L2: zoom on column 23: tile (35 R, 82 L, 47 R), meter −12; chips re-order to 82, 35, 47 (82 moves to level 0); a side readout shows the left-facing value "0·82 + 1·35 + 2·47 = 129". @L3: tile set to (82 L, 35 R, 47 R): meter −129; "145 + 12 − 129 = 28"; "R₁ = 28". @L4: first plus-side banknote (triple 0) flips: "28 − 24 = 4"; coins 69–75 → −10, 77–83 → +6; "4 − 10 + 6 = 0"; global meter → 0; 3 s pause. @L5: axes n vs torque: line "leftover ~ n", parabola "notes ~ n²" (shapes only, badge `ILLUSTRATION`).
+* **Camera:** zoom on column 23 during L2–L3, then wide.
 
 ### S19 — The whole machine
 * **Data:** `data_n48.json` (everything); `checks.product_digits` = 2023.
@@ -184,14 +184,14 @@ Column 1 cells are levels 0, 1, 2, … for cells 1, 2, 4, …; a column k's cell
 * **Camera:** wide; equation in 3 rows at the end.
 
 ### S20 — Every n
-* **Data:** constants from the proof: 4096, 4095, 3; example dots 11, 14, 22, 37, 48; tested band from 181; "49 failures ≤ 180" (TESTED; LEAN_MAP §0d).
+* **Data:** constants from the proof: 4096, 4095, 3; example dots 11, 14, 22, 37, 48; tested band 181–1200 plus samples ≥ 4096; "49 failures ≤ 180" (TESTED; LEAN_MAP §0d).
 * **Start:** blank. **End:** number line fully covered, dots and band.
-* **Transformations.** @L1: `NumberLine` 3 … (log scale to ~10⁵, arrow at the end). @L2: [4096, ∞) GREEN with label "construction — proved for all n ≥ 4096". @L3: [3, 4095] BLUE "4093 checked certificates (earlier method)"; join, "every n ≥ 3 ✓"; 2 s pause. @L4: GOLD dots 11, 14, 22, 37, 48 "checked examples"; hatched band from 181 "tested: always works" (badge `TESTED`); small red ticks below 181 "fails for 49 values".
+* **Transformations.** @L1: `NumberLine` 3 … (log scale to ~10⁵, arrow at the end). @L2: [4096, ∞) GREEN with label "construction — proved for all n ≥ 4096". @L3: [3, 4095] BLUE "4093 checked certificates (earlier method)"; join, "every n ≥ 3 ✓"; 2 s pause. @L4: GOLD dots 11, 14, 22, 37, 48 "checked examples"; at "almost none of the machinery" the 11 dot shows a crossed list "fives, sixes, switch, notes, change"; hatched band 181–1200 "tested: works for every n" and sparse sample dots beyond (badge `TESTED`); small red ticks below 181 "fails for some"; at "proved" the GREEN segment from 4096 pulses.
 * **Camera:** static.
 
 ### S21 — What "checked by a computer" means
 * **Data:** Lean text (verbatim from `PowerProducts.lean` and `PowerProductsCoinsNotes.lean`): `def PowerProductConjecture : Prop := ∀ n : Nat, n ≥ 3 → Nonempty (Solution n)`; `theorem power_products_coins_notes : PowerProductConjecture`; axioms `propext, Classical.choice, Quot.sound`.
-* **Transformations.** @L1: code block types on (monospace); at "kernel" a small box "kernel ✓"; at "word for word" the code's `n ≥ 3` and `Solution n` highlight next to the S01 puzzle text. @L2: caption "script ↔ Lean map: LEAN_MAP.md".
+* **Transformations.** @L1: code block types on (monospace); at "kernel" a small box "kernel ✓"; at "stated precisely" the code's `n ≥ 3` and `Solution n` highlight next to the S01 puzzle text. @L2: caption "proof statements ↔ Lean map: LEAN_MAP.md; remarks marked".
 * **Camera:** static.
 
 ### S22 — What feels inevitable, and what is still a list

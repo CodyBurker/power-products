@@ -236,6 +236,41 @@ def room_illustration(n=4096):
     return out
 
 
+# Every tile whose sides are quoted in EXPLAINER_SCRIPT.md / MANIM_PLAN.md, bottom to top, with
+# the torque quoted there. final=True: must equal a Lean block of LRD (final sides) exactly.
+QUOTED = [
+    (11, "7L 18R 11L", 4, True), (11, "9R 22L 13R", -4, True), (11, "17R 15L 21L 19R", 0, True),
+    (22, "13L 34R 21L", 8, False), (22, "27R 29L 31L 33R", -8, True), (22, "39R 35L 41L 37R", 6, True),
+    (37, "21R 54L 33R", -12, True),
+    (48, "25L 62R 37L", 12, False), (48, "35R 82L 47R", -12, False), (48, "82L 35R 47R", -129, True),
+    (48, "25R 62L 37R", -12, True), (48, "49L 67R 51L 86R 53L", -11, True),
+    (48, "50R 54L 65R 63L 61R 59L", 164, True), (48, "57R 55L 95L 93R", -34, True),
+    (48, "69R 73L 71L 75R", -10, True), (48, "81R 77L 83L 79R", 6, True),
+]
+# generic O-coin orders of MANIM_PLAN S13 (levels of x, x+2, x+4, x+6; positive orders with signs
+# + - - +, negative orders = the same levels with all sides swapped, as in Lean's coinB)
+COIN_ORDERS = {0: (1, 0, 3, 2), 6: (1, 3, 0, 2), 8: (0, 1, 2, 3), 10: (0, 2, 1, 3)}
+
+
+def check_quoted(datas):
+    for n, txt, tq, final in QUOTED:
+        mem = [(int(t[:-1]), t[-1] == "L") for t in txt.split()]
+        assert block_torque(mem) == tq, (n, txt, block_torque(mem), tq)
+        assert sum(e if s_ else -e for e, s_ in mem) == 0, (n, txt)
+        if final:
+            blocks = [[(m["exp"], m["side"] == "L") for m in b["members_bottom_to_top"]]
+                      for b in datas[n]["blocks_with_final_sides"]]
+            assert mem in blocks, (n, txt, "not a Lean block with these sides")
+    for x in range(3, 200, 2):
+        for t, lv in COIN_ORDERS.items():
+            for sgn in (1, -1):
+                mem = [None] * 4
+                for k in range(4):
+                    mem[lv[k]] = (x + 2 * k, ((1, -1, -1, 1)[k] * sgn) > 0)
+                assert block_torque(mem) == sgn * t, (x, t, sgn)
+    print("quoted tiles and coin orders: OK", len(QUOTED))
+
+
 def main():
     os.chdir(subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True,
                             text=True, check=True).stdout.strip())
@@ -243,6 +278,7 @@ def main():
     outs = {"data_n3.json": n3()}
     for n in (11, 14, 22, 37, 48):
         outs[f"data_n{n}.json"] = build_verified(src, n)
+    check_quoted({n: outs[f"data_n{n}.json"] for n in (11, 14, 22, 37, 48)})
     outs["data_room_n4096.json"] = room_illustration()
     for name, obj in outs.items():
         with open(os.path.join(HERE, name), "w") as f:

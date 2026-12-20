@@ -61,7 +61,7 @@ the **Scene notes**.
 **Scene notes.**
 * n = 11 equation: **LEAN**, [X] `N11.lhsD`, `N11.rhsD`, `N11.solution : Solution 11`, `N11.example_main`. The order of factors on screen is sorted by base; the Lean lists are in tile order (same multiset).
 * "66 digits": computed by `make_data.py` (exact product, `checks.product_digits` in [D] `data_n11.json`); TESTED (exact arithmetic), consistent with the LEAN equality.
-* This is the verified example of the chosen proof (LEAN_MAP §4b), shown in full. It demonstrates the rule at its smallest order; it does not demonstrate fives, sixes, switch, notes, change or the square (stated in S20).
+* This is the verified example of the chosen proof (LEAN_MAP §4b), shown in full. It demonstrates the rule at its smallest order; it does not demonstrate fives, sixes, switch, notes, change or the square (said in S20 L4).
 
 ---
 
@@ -155,20 +155,20 @@ the **Scene notes**.
 **Scene notes.**
 * Torque independent of position: **LEAN** `wsum_shift` ([P] `LN/TileFrame.lean`); flip negates: **LEAN** `wsum_turn` ([P] `CoinsN/Change.lean`); zero-sum tiles: `Tile`, `Tile.D`.
 * Three jobs (cut / stack / balance): structure of `solution_of_tiling` ([P] `LN/TileFrame.lean`) and `solution_of_inventory` ([P] `LN/Inventory.lean`). **LEAN**.
-* "Re-ordering changes the torque": **LEAN** coin orders `q0`, `q6`, `q8`, `q10`, `coinB_D` ([P] `CoinsN/Change.lean`); shown in S13/S18.
+* "Re-ordering changes the torque": **LEAN** coin orders `q0`, `q6`, `q8`, `q10`, `coinB_D` ([P] `CoinsN/Change.lean`); shown in S13, S17, S18.
 * The slide on a taller ghost column is an ILLUSTRATION (column 3 at n = 11 has only three cells); label "illustration" on screen.
 
 ---
 
 ### S08 — The tray
-**Time:** 8:53–9:45 · **Guiding question:** Column 1 contains no odd prime. Does it need to balance at all?
+**Time:** 8:53–9:53 · **Guiding question:** Column 1 contains no odd prime. Does it need to balance at all?
 
 | SPOKEN | ON SCREEN |
 |---|---|
 | Now look again at column one, the powers of two. It contains no odd prime at all. So its exponents never have to cancel each other. They only contribute torque. | Column 1 highlighted, the others dimmed. The "odd part" label at its base reads "1 — nothing to cancel". |
 | That makes column one a tray. Anything that doesn't fit into a tile can be set down here, one exponent per cell. We'll call those leftovers crumbs. | Column 1 morphs into a Tray (a shelf of cells 1, 2, 4, 8, 16). |
 | In our example there is exactly one crumb: fourteen, on the cell one, at the pivot. That's one to the fourteenth, the same trick as one to the fifth at the start. The other four cells of the tray take a tile of four. | Crumb "14" drops onto cell 1; label "1¹⁴". The tile 17, 15, 21, 19 lies on cells 2–16. |
-| When there are several crumbs, we put the largest on the bottom cell, the next one up, and so on, alternating left, right, left. | ILLUSTRATION label. Four generic crumb discs stack upward, alternating blue/red. |
+| When there are several crumbs, we put the largest on the bottom cell, where it costs no torque at all, the next one up, and so on, alternating left, right, left, so that their pushes partly cancel and the crumbs' total torque stays small. | ILLUSTRATION label. Four generic crumb discs stack upward, alternating blue/red. |
 
 **Scene notes.**
 * Free column, crumbs one per cell, largest on cell 1, sides alternate with the level (even levels left): **LEAN** `scrumbPiece`, `scrumbs`, `storque`, `Tray`, `spieces` ([P] `CoinsN/Frame.lean`), `solution_of_free_column`, `solution_of_crumbs` ([P] `FC/Crumbs.lean`).
@@ -178,7 +178,7 @@ the **Scene notes**.
 ---
 
 ### S09 — Give or take one
-**Time:** 9:45–11:15 · **Guiding question:** When the count is off by one, what changes role?
+**Time:** 9:53–11:22 · **Guiding question:** When the count is off by one, what changes role?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -186,20 +186,20 @@ the **Scene notes**.
 | Take n equals fourteen, numbers up to twenty-eight. There is one base too many. So the top cell of the tray, sixteen, stops being a base and becomes an exponent: a crumb. The tray now holds four crumbs: twenty-seven, twenty-five, eighteen and sixteen, on the cells one, two, four, eight, alternating sides. | Label "n = 14 (verified close-up)". Tray 1–16; the 16 cell pops out of the tray and becomes a crumb disc "16". Crumbs 27 L, 25 R, 18 L, 16 R settle on cells 1, 2, 4, 8. Power labels: 1²⁷, 2²⁵, 4¹⁸, 8¹⁶. |
 | The other case, one base too few, needs a little more. Take n equals thirty-seven, numbers up to seventy-four. We need one more base. Here's a trick. Forty-nine is odd and bigger than a quarter of seventy-four, so it would be an exponent. Promote it to a base, with exponent nineteen. On the other side, put seven to the thirty-eighth. | Label "n = 37 (verified close-up)". Ladder O: tile 49 lifts out and becomes a base; 19 (bottom of O) and 38 (bottom of V) fly over as exponents: "49¹⁹ = 7³⁸". |
 | Forty-nine is seven squared, so forty-nine to the nineteenth is exactly seven to the thirty-eighth. The pair balances on its own, and it has no twos, so no torque. Seven leaves its column, which now starts at fourteen, and still has three cells. One more base, one fewer exponent: the count is exact. | "(7²)¹⁹ = 7³⁸" with a check. Column 7 drops its bottom cell 7: cells 14, 28, 56 remain. Counters: "bases 37, exponents 37". PAUSE 3 s. |
-| Why forty-nine, and why nineteen? Honestly, it's a convenient choice: the largest odd square below seventy-four, and the bottom of the odd ladder. Other choices would also work. | Small corner note "a choice". |
+| Why forty-nine, and why nineteen? Honestly, it's a convenient choice: the largest odd square below seventy-four, and the bottom of the odd ladder. Other choices are possible. | Small corner note "a choice". |
 
 **Scene notes.**
 * d = +1: 2^t is a crumb; d = −1: square pair (p²)^σ = p^(2σ), p² the largest odd square below N, σ the bottom of O, ladders start one step higher: **LEAN** `FC.up`, `FC.dn`, `FC.start`, `FC.use`, `FC.squarePieces`, `Piece.square_valid` ([P] `FC/Crumbs.lean`, `LN/TileFrame.lean`), `Coins.root`, `Params.a0` ([P] `Coins/Layout.lean`), `CoinsN.crRaw`, `cut` ([P] `CoinsN/Layout.lean`); room for the square window `Position.sq` ([P] `Coins/Spec.lean`).
 * n = 14: d = +1, crumbs `[27, 25, 18, 16]`: **LEAN** [X] `N14.lay_eq`, `N14.cr_eq`, `N14.lhsD/rhsD` (`(1, 27)`, `(4, 18)` left; `(2, 25)`, `(8, 16)` right). [D] `data_n14.json`.
 * n = 37: d = −1, p = 7, σ = 19, `(49, 19)` left, `(7, 38)` right, column 7 = 14, 28, 56 holding the triple 21 + 33 = 54: **LEAN** [X] `N37.lay_eq` (`[-1, 19, 7, …]`), `N37.lhsD/rhsD`, `N37.LR_eq`. [D] `data_n37.json`.
-* "Other choices would also work": tagged CHOICE in PATH Move 7; **UNSUPPORTED** as a Lean statement (no theorem quantifies over other squares/exponents). Keep the wording as an opinion ("would also work" → reviewer may soften to "other choices are possible").
+* "Other choices are possible": tagged CHOICE in PATH Move 7; **UNSUPPORTED** as a Lean statement (no theorem quantifies over other squares/exponents); worded as a remark (softened after review).
 * Not said, deliberately: that an exception at n ≡ 1 (mod 4) is unavoidable (SYNTHESIS_3 §2 records it as LEAN "as single files", but LEAN_MAP §0d names no declaration). If the reviewer wants the line, it needs a Lean reference first.
 * Each close-up is the smallest n with its feature: TESTED only (`coins_gen.py` scan); the narration does not claim minimality.
 
 ---
 
 ### S10 — Which tiles do the columns need?
-**Time:** 11:15–12:56 · **Guiding question:** How big are the tiles, and how many of each kind do we need?
+**Time:** 11:22–13:03 · **Guiding question:** How big are the tiles, and how many of each kind do we need?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -212,36 +212,37 @@ the **Scene notes**.
 * Head tile by usable height mod 4 (nothing / five / six / triple), T, F, H: **LEAN** `FC.use3`, `FC.cols3`, `classCount` ([P] `FC/Crumbs.lean`), `Params.T`, `Params.F`, `Params.H` ([P] `Coins/Layout.lean`).
 * n = 48: T = 6, F = 1, H = 1; triples on columns 13–23, five on 5, six on 3, quads on 7, 9, 11 and column 1 (cells 8–64): **LEAN** [X] `N48.lay_eq` (`[0, 25, 9, 6, 1, 1, 12, 3, 26]`), `N48.lhsD/rhsD`; column grouping [D] `data_n48.json` `columns`.
 * T ≈ N/15, F ≈ N/60, H ≈ N/120: **LEAN** as two-sided bounds with O(log N) error, `Coins.CountSpec` ([P] `Coins/Spec.lean`), proved by `count_obl` ([P] `Coins/Count.lean`). The geometric-series *explanation* (bands (N/2^(4i+3), N/2^(4i+2)]) is narrative, consistent with the statement but not itself a Lean lemma — reviewer check (listed in STORYBOARD as "weakly supported").
-* "Four evenly spaced numbers always balance": a + (a + 3d) = (a + d) + (a + 2d), elementary; used in Lean as `apBlock` ([P] `LN/`), coin `coinB` ([P] `CoinsN/Change.lean`).
+* "Four evenly spaced numbers always balance": a + (a + 3d) = (a + d) + (a + 2d), elementary; used in Lean as `apBlock` ([P] `LN/Closure.lean`), coin `coinB` ([P] `CoinsN/Change.lean`).
 * Column of height 7 is an ILLUSTRATION.
 
 ---
 
 ### S11 — One slide makes all the triples
-**Time:** 12:56–14:33 · **Guiding question:** Can one motion produce every triple a + b = c at once?
+**Time:** 13:03–14:41 · **Guiding question:** Can one motion produce every triple a + b = c at once?
 
 | SPOKEN | ON SCREEN |
 |---|---|
 | We need six triples at n equals forty-eight, and about a fifteenth of two n in general. Can we make them all with one idea? | The six green triple-slots on columns 13–23 blink. PAUSE 4 s. |
 | Here's the idea: two steps of two make a step of four. Take x on the odd ladder, and y, also on the odd ladder, a fixed distance above it. Their sum, w, is even. Now move x up by two and y up by two. Their sum moves up by four. That's exactly one step on the even ladder. | Ladders O and V side by side. A Strip (translucent bracket) marks x = 25 on O, another y = 37 on O, a third w = 62 on V. Arrows: x +2, y +2, w +4. |
-| So three strips slide up the two ladders together: twenty-five plus thirty-seven is sixty-two; twenty-seven plus thirty-nine is sixty-six; and so on, up to thirty-five plus forty-seven is eighty-two. Every step produces a new triple. | The three strips slide up in six steps; each step stamps a triple: 25 + 37 = 62, 27 + 39 = 66, 29 + 41 = 70, 31 + 43 = 74, 33 + 45 = 78, 35 + 47 = 82. Each stamped triple flies to one triple column (13, 15, 17, 19, 21, 23). |
+| So three strips slide up the two ladders together: twenty-five plus thirty-seven is sixty-two; twenty-seven plus thirty-nine is sixty-six; and so on, up to thirty-five plus forty-seven is eighty-two. Every step produces a new triple. | The three strips stamp a triple, then slide up five times, stamping one triple at each position (six in all): 25 + 37 = 62, 27 + 39 = 66, 29 + 41 = 70, 31 + 43 = 74, 33 + 45 = 78, 35 + 47 = 82. Each stamped triple flies to one triple column (13, 15, 17, 19, 21, 23). |
 | The gap between x and y is twelve here: just enough that the y strip starts above the x strip, and a multiple of four, so that w lands on the even ladder. | Brace between strips: "Δ = 12 ≥ 2 × 6, multiple of 4". |
 | Now the torque. Write each triple with x at the bottom on the left, w in the middle on the right, y on top on the left. The torque is minus w plus two y, and since w is x plus y, that's y minus x. The gap. Twelve, for every single triple. | One triple on its column: levels 0, 1, 2 = x (L), w (R), y (L). Meter: −w + 2y = −(x + y) + 2y = y − x = Δ. All six meters read 12. |
 | Six tiles, all with exactly the same torque. That is going to be very useful: they're like banknotes of the same value. | Six identical "12" banknote icons stack up. |
 
 **Scene notes.**
 * Triples x_i = a₀ + 2i, y_i = x_i + Δ, w_i = b₀ + Δ + 4i, Δ the least multiple of 4 ≥ 2T; written x, w, y with signs + − +, torque Δ: **LEAN** `Params.Δ`, `Params.x`, `Params.y`, `Params.tri` ([P] `Coins/Layout.lean`), `tripleBlock` ([P] `LN/Families.lean`), `rel_triples`, `T_eq` ([P] `CoinsN/Main.lean`).
-* n = 48 triples 25 + 37 = 62 … 35 + 47 = 82, Δ = 12: **LEAN** [X] `N48.LR_eq` (blocks 0–5; note block 5 is displayed by Lean in its *switched* order 82, 35, 47 — see S17), `N48.lay_eq`. Column assignment 13–23 [D] `data_n48.json`.
+* n = 48 triples 25 + 37 = 62 … 35 + 47 = 82, Δ = 12: **LEAN** [X] `N48.LR_eq` (blocks 0–5; note block 5 is displayed by Lean in its *switched* order 82 L, 35 R, 47 R — see S18), `N48.lay_eq`. Column assignment 13–23 [D] `data_n48.json`.
 * Torques "12 for every triple" hold before the switch and the notes; the final Lean sides are `[-12, -12, 12, -12, 12, -129]` ([X] `N48.torques_eq`) — S16–S18 show how they get there.
 
 ---
 
 ### S12 — Fives and sixes
-**Time:** 14:33–15:45 · **Guiding question:** Can the same sliding trick make the tiles of five and six?
+**Time:** 14:41–16:06 · **Guiding question:** Can the same sliding trick make the tiles of five and six?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| The same trick builds the other shapes. For a five, three numbers on one side and two on the other: three steps of two on the left, against a step of two and a step of four on the right. Six equals six, so if it balances once, it balances all the way up. | Five strips: a, b, c on O; d on O; w on V. Arrows "+2 +2 +2 = +2 +4". |
+| Can the same trick build a five, three numbers on one side and two on the other? As everything slides, each odd number moves up by two and each even one by four. How can three moves equal two? | Five empty strip slots: three on the left, two on the right; step sizes "+2" and "+4" as cards. PAUSE 5 s. |
+| Three steps of two on the left, against a step of two and a step of four on the right. Six equals six, so if it balances once, it balances all the way up. | Five strips: a, b, c on O; d on O; w on V. Arrows "+2 +2 +2 = +2 +4". |
 | At n equals forty-eight there is just one five: forty-nine plus fifty-one plus fifty-three equals sixty-seven plus eighty-six. | "49 + 51 + 53 = 67 + 86" (153 = 153). Tile flies to column 5 in the order 49, 67, 51, 86, 53 (L, R, L, R, L). |
 | And a six: a step of four against two steps of two. Fifty-four minus fifty equals sixty-five minus sixty-three, plus sixty-one minus fifty-nine. | V-domino 50, 54 and two O-dominoes {63, 65}, {59, 61}: "54 − 50 = (65 − 63) + (61 − 59)". Tile flies to column 3 in the order 50, 54, 65, 63, 61, 59. |
 | Like the triples, the fives and sixes come in families that slide, so their torques change in a perfectly regular way: all sixes have the same torque, and the fives' torques go down by two at each step. | Generic families (ILLUSTRATION): a row of five-meters reading A, A − 2, A − 4, …; a row of six-meters all equal. |
@@ -257,7 +258,7 @@ the **Scene notes**.
 ---
 
 ### S13 — Coins and crumbs
-**Time:** 15:45–17:08 · **Guiding question:** After the triples, fives and sixes, what is left on the ladders, and how is it tiled?
+**Time:** 16:06–17:29 · **Guiding question:** After the triples, fives and sixes, what is left on the ladders, and how is it tiled?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -265,19 +266,19 @@ the **Scene notes**.
 | We cut every free stretch, from the bottom, into groups of four neighbours. Four evenly spaced numbers, so they always balance. We'll call them coins. | O run 69–95 is chopped: coins 69–75, 77–83, 85–91; 93, 95 left. Each coin turns into a round Coin icon. |
 | A coin can sit in a column in an order whose torque is zero. That's what we did with fifteen, seventeen, nineteen, twenty-one at n equals eleven. But a coin on the odd ladder has other orders too, with torque six, eight or ten, or minus those. Put that in your pocket; we'll spend it at the end. | Coin 15–21 on cells 2–16 (n = 11) in order 17, 15, 21, 19 (R, L, L, R), meter 0. Then a generic O-coin cycles through orders with meters 6, 8, 10, −6, −8, −10. Coin pocketed into a "bank" icon. |
 | What's left of a stretch after cutting coins is at most three numbers. Two neighbours make a domino; a third one is a crumb. Dominoes pair up into tiles of four. And if one domino has no partner, it breaks into two crumbs. | 55, 57 (domino) and 93, 95 (domino) join into one tile of four. V: 58 alone → crumb; 90, 94 → a lone domino, cracks into two crumbs. |
-| So at n equals forty-eight there are three crumbs: ninety-four, ninety and fifty-eight. They go into the tray, bottom up, alternating sides, and the four cells above them take the tile of four. In general there are never more than ten crumbs, while the tray grows with n. | Tray (cells 1–64): 94 L on 1, 90 R on 2, 58 L on 4; the tile 57, 55, 95, 93 on cells 8, 16, 32, 64. Caption "crumbs ≤ 10". |
+| So at n equals forty-eight there are three crumbs: ninety-four, ninety and fifty-eight. They go into the tray, bottom up, alternating sides, and the four cells above them take the tile of four. For large n there are never more than ten crumbs, while the tray grows with n. | Tray (cells 1–64): 94 L on 1, 90 R on 2, 58 L on 4; the tile 57, 55, 95, 93 on cells 8, 16, 32, 64. Caption "crumbs ≤ 10". |
 
 **Scene notes.**
 * Free runs, coins cut from the bottom, left-over domino and crumb, domino quads, lone domino → two crumbs, ≤ 10 crumbs: **LEAN** `pairs`, `oddOut`, `run_shed`, `orun_shed` ([P] `FC/Shed.lean`), `vstarts`, `bank`, `oleft`, `vleft`, `crRaw`, `cr`, `dqB` ([P] `CoinsN/Layout.lean`), `length_cr_le` ([P] `CoinsN/Cover.lean`).
 * Coin orders of torque 0, ±6, ±8, ±10 (O-coins): **LEAN** `q0`, `q6`, `q8`, `q10`, `coinB`, `coinB_D` ([P] `CoinsN/Change.lean`).
 * n = 48: crumbs `[94, 90, 58]`, domino quad `(57 R, 55 L, 95 L, 93 R)`, coins (69…75), (77…83), (85…91): **LEAN** [X] `N48.cr_eq`, `N48.LR_eq`, `N48.lhsD/rhsD`. Free runs O 55–57, 69–95; V 58, 90–94: from the [B] builder log for n = 48 (TESTED), consistent with the LEAN blocks [D].
 * n = 11 coin order 17 R, 15 L, 21 L, 19 R, torque 0: **LEAN** [X] `N11.LRD`, `N11.torques_eq`. (This repairs the cold reviewer's defect "Move 9 torque written with sides swapped".)
-* "The tray grows with n" while crumbs ≤ 10, and the tray's leftover cells are a multiple of 4: **LEAN** `use_one_quads`, `use_one_mod4`, `board_count` ([P] `FC/Crumbs.lean`), `Tray` ([P] `CoinsN/Frame.lean`).
+* "For large n … never more than ten crumbs" (`length_cr_le` uses `Position`, i.e. n ≥ 4096) and "the tray grows with n", and the tray's leftover cells are a multiple of 4: **LEAN** `use_one_quads`, `use_one_mod4`, `board_count` ([P] `FC/Crumbs.lean`), `Tray` ([P] `CoinsN/Frame.lean`).
 
 ---
 
 ### S14 — Everything exactly once
-**Time:** 17:08–17:48 · **Guiding question:** Is every number used, and none twice?
+**Time:** 17:29–18:09 · **Guiding question:** Is every number used, and none twice?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -293,13 +294,13 @@ the **Scene notes**.
 ---
 
 ### S15 — Is there room?
-**Time:** 17:48–18:50 · **Guiding question:** Do the sliding strips fit on the ladders without colliding?
+**Time:** 18:09–19:19 · **Guiding question:** Do the sliding strips fit on the ladders without colliding?
 
 | SPOKEN | ON SCREEN |
 |---|---|
 | There's one thing we haven't checked. Do the strips actually fit on the ladders? The triples, fives and sixes all eat rungs, and the even ladder is short: it has only about one eighth of two n rungs. | ILLUSTRATION label "n = 4096 (computed, not the verified example)". Ladder V drawn as a horizontal bar of 1024 rungs. |
 | Here it is for n equals four thousand ninety-six. At the bottom, the sixes. Then a gap. Then the triples' sums, five hundred forty-six of them. Then the fives. And at the top, sixty-nine rungs to spare, out of over a thousand. | Bar fills left to right: sixes' V-dominoes 136 rungs (gold), free 137, triples' w 546 (green), fives' w 136 (purple), free 69 (white). Zoom on the last 69. |
-| So it fits, but not by much. This is the one place where the general argument really needs n to be large. The estimates for the number of triples, fives and sixes are only accurate up to small errors, and for small n the errors win. | Number line of n with a marker at 4096; left of it, faded. |
+| So it fits, but not by much. This is the tightest of the places where the general argument needs n to be large; the supply of notes and coins, and room in the tray for the crumbs, need it too. The counts of triples, fives and sixes are only estimates, and the proof waits until n is large enough for all of these margins to be safe. | Number line of n with a marker at 4096; left of it, faded. |
 | The computer-checked proof shows that every one of these fits holds for every n from four thousand ninety-six on. | Check mark next to "n ≥ 4096". PAUSE 2 s. |
 
 **Scene notes.**
@@ -307,12 +308,12 @@ the **Scene notes**.
 * The n = 4096 picture (136 / 137 / 546 / 136 / 69 rungs out of 1024): ILLUSTRATION, TESTED — [D] `data_room_n4096.json`, from the Coins/Layout formulas, cross-checked against the [B] builder log (free V runs 4642–5186 and 7918–8190). Not a Lean literal.
 * "Only about one eighth of two n rungs": |V| = N/8 exactly when 8 | N (1024 at N = 8192, [D]).
 * "Not by much": the paper slack ≈ N/127 is a measurement (PATH Move 17: MISSING). The spoken line says only "not by much" and shows the computed 69 of 1024 — reviewer check.
-* "For small n the errors win": a paraphrase of why the threshold exists; the precise statement is the threshold n₀ = 4096 in `Coins.n₀` ([P] `Coins/Spec.lean`). The rule itself fails at 49 values of n ≤ 180 (TESTED, LEAN_MAP §0d) — said in S20.
+* "The tightest place … the proof waits until n is large enough" (reworded after review; the small-n failures below 11 are of other kinds: `rule_min` — tray, notes, switch); the precise statement is the threshold n₀ = 4096 in `Coins.n₀` ([P] `Coins/Spec.lean`). The rule itself fails at 49 values of n ≤ 180 (TESTED, LEAN_MAP §0d) — said in S20.
 
 ---
 
 ### S16 — Fixed sides: plus, minus, minus, plus
-**Time:** 18:50–20:21 · **Guiding question:** How do we choose which way each tile faces, without searching?
+**Time:** 19:19–20:50 · **Guiding question:** How do we choose which way each tile faces, without searching?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -332,45 +333,44 @@ the **Scene notes**.
 
 ---
 
-### S17 — An odd remainder
-**Time:** 20:21–21:16 · **Guiding question:** Can an odd leftover ever be paid?
+### S17 — Notes and change
+**Time:** 20:50–21:54 · **Guiding question:** How do we pay an even leftover exactly, with no search?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| One hundred forty-five. Here's a problem. The tools we have left are flipping triples, which moves the total by twice twelve, and re-ordering coins, which moves it by six, eight or ten. All even. And one hundred forty-five is odd. An odd number can never be paid with even coins. | "145" in large type; "even moves only: ±24, ±6, ±8, ±10" → red "odd ≠ even". PAUSE 3 s. |
-| So we need just one tile with an odd torque. Take the last triple, thirty-five plus forty-seven equals eighty-two, and write it in a different order: eighty-two at the bottom, then thirty-five, then forty-seven. Its torque is now thirty-five plus twice forty-seven: one hundred twenty-nine. Odd. | The triple on column 23 re-orders: (35 L, 82 R, 47 L) → (82, 35, 47). Meter: 0·82 + 1·35 + 2·47 = 129. |
-| Its old contribution was minus twelve. Now we put it on the side that helps: minus one hundred twenty-nine. The total goes from one hundred forty-five to twenty-eight. Even. | 145 + 12 − 129 = 28. Tile flips to the minus side; "R₁ = 28". |
+| Before we deal with one hundred forty-five, let's see how paying works in a simpler case, n equals twenty-two. There, the families leave a leftover of thirty-four. | Label "n = 22 (verified close-up)". Three triple meters +8, −8, +8 and crumbs +26: "R₀ = 34". |
+| Remember the banknotes. At n equals twenty-two, every triple has torque eight. Flipping one from plus to minus moves the total by sixteen. So flip as many as gets us closest to zero. Thirty-four: two notes. Thirty-four minus thirty-two leaves two. | Banknotes "8"; the two plus-side notes flip (+8 → −8): "34 − 2 × 16 = 2". |
+| What's left after the notes is never more than the torque of one triple, and it's even. Now we pay the rest in change: the coins from our pocket, re-ordered. Two is eight minus six. One coin in its torque-minus-eight order, one in its torque-six order. Two minus eight plus six. Zero. | Bank opens: coin 27–33 re-orders to (27 R, 29 L, 31 L, 33 R), meter −8; coin 35–41 to (39 R, 35 L, 41 L, 37 R), meter +6. "2 − 8 + 6 = 0". TorqueMeter swings to 0. PAUSE 3 s. |
+| The change follows a tiny table. Tens as needed, and then two is eight minus six, four is ten minus six, six is six, eight is eight. | ChangeTable: 2 = 8 − 6, 4 = 10 − 6, 6 = 6, 8 = 8, plus "10s". |
 
 **Scene notes.**
-* Parity switch (last triple written w, x, y, torque x + 2y, odd; side lowering |R₀|): **LEAN** `sw`, `swSide`, `R1` ([P] `CoinsN/Layout.lean`), `triOdd_odd`, `R1_even`, `rel_triOdd` ([P] `CoinsN/Main.lean`); hypothesis "switch ⇒ T ≥ 1" in `solution_of_rule`.
-* "Even moves only": notes move by 2Δ (`notes_sum`), coin orders 6, 8, 10 (`coinB_D`) ([P] `CoinsN/Change.lean`); **LEAN**.
-* n = 48: switch on, R₁ = 28; the switched triple `(82 R, 35 L, 47 L)` torque −129: **LEAN** [X] `N48.rule_eq` (`[145, 1, 28, …]`), `N48.LR_eq` block 5, `N48.torques_eq`.
-* Weakly motivated (cold reviewer): *why* the crumbs can be odd and why the switch can't be avoided by arranging the tray — "the switch cannot be avoided by arranging column 1" is tested, not Lean (PATH Move 20 MISSING); the script does not claim it.
+* Notes: ⌊(|R₁| + Δ)/2Δ⌋ triples of the heavier side change side; leftover ≤ Δ, even; change by the table 10s, then (8, −6), (10, −6), (6), (8), signs opposite to r: **LEAN** `noteSign`, `notesK`, `afterNotes`, `afterNotes_le`, `afterNotes_even`, `change`, `pay`, `pay_sum`, `change_small`, `notes_and_change` ([P] `CoinsN/Change.lean`). Negative coin orders are the positive ones with sides swapped (`coinB`, `q6`, `q8`, `q10`).
+* n = 22: Δ = 8 (`N22.lay_eq`), R₀ = R₁ = 34 = 8 − 8 + 8 + 26 (triples + − +, crumb torque 26), 2 notes, change 2 by coins −8 and +6: **LEAN** [X] `N22.rule_eq` (`[34, 0, 34, 2, 2, 2]`), `N22.LR_eq` (blocks 3, 4: `(27 R, 29 L, 31 L, 33 R)`, `(39 R, 35 L, 41 L, 37 R)`), `N22.torques_eq` (`[-8, -8, -8, -8, 6]`). The pre-note signs + − + are the rule's pattern (`triplesR`); the final Lean sides (all three −8) are after the two notes. Sides re-checked by `make_data.py` (QUOTED table).
 
 ---
 
-### S18 — Notes and change
-**Time:** 21:16–22:39 · **Guiding question:** How do we pay an even leftover exactly, with no search?
+### S18 — An odd remainder
+**Time:** 21:54–23:26 · **Guiding question:** Can an odd leftover ever be paid, and are there always enough notes?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Now we pay. Remember the banknotes: every triple has torque twelve. Flipping one from plus to minus moves the total by twenty-four. So flip as many as gets us closest to zero. Twenty-eight: one note. Twenty-eight minus twenty-four leaves four. | Banknotes "12" in a row; the first plus-side note flips (+12 → −12): "28 − 24 = 4". |
-| What's left after the notes is never more than the torque of one triple, twelve here, and it's even. Now we pay the rest in change: the coins from our pocket, re-ordered. Four is ten minus six. One coin in its torque-minus-ten order, one in its torque-six order. Four minus ten plus six. Zero. | Bank opens: coin 69–75 re-orders to (69 R, 73 L, 71 L, 75 R), meter −10; coin 77–83 to (81 R, 77 L, 83 L, 79 R), meter +6. "4 − 10 + 6 = 0". TorqueMeter for the whole board swings to 0. PAUSE 3 s. |
-| The change follows a tiny table. Tens as needed, and then two is eight minus six, four is ten minus six, six is six, eight is eight. | ChangeTable: 2 = 8 − 6, 4 = 10 − 6, 6 = 6, 8 = 8, plus "10s". |
-| Here's another verified case, n equals twenty-two: the leftover is thirty-four, two notes of sixteen bring it to two, and two is eight minus six. | Label "n = 22 (verified close-up)": "34 − 2 × 16 = 2"; coins 27–33 at torque −8, 35–41 at torque +6. |
-| And why are there always enough notes? The leftover grows like n. But the notes: about n over seven and a half triples, and each flip is worth a little more than half of n. Together that grows like n squared. For large n, the notes always win. | Two curves: "leftover ~ n" (straight line) and "total value of notes ~ n²" (parabola), crossing far left; the parabola dominates. |
+| Now back to n equals forty-eight, and its leftover, one hundred forty-five. Our tools: flipping a triple moves the total by twice twelve, and re-ordering a coin moves it by six, eight or ten. All even. And one hundred forty-five is odd. An odd number can never be paid with even coins. | "145" in large type; "even moves only: ±24, ±6, ±8, ±10" → red "odd ≠ even". PAUSE 3 s. |
+| So we need just one tile with an odd torque. Take the last triple, thirty-five plus forty-seven equals eighty-two, and write it in a different order: eighty-two at the bottom, then thirty-five, then forty-seven. Its torque becomes thirty-five plus twice forty-seven, one hundred twenty-nine, or minus that, depending on which way it faces. Odd. | The triple on column 23, shown at (35 R, 82 L, 47 R), meter −12, re-orders to (82, 35, 47): meter for the left-facing version 0·82 + 1·35 + 2·47 = 129. |
+| Its old contribution was minus twelve. We face it the way that helps: minus one hundred twenty-nine. The total goes from one hundred forty-five to twenty-eight. Even. | Final sides (82 L, 35 R, 47 R): meter −129. "145 + 12 − 129 = 28"; "R₁ = 28". |
+| Now we pay as before. One note: twenty-eight minus twenty-four leaves four. And four is ten minus six: one coin at minus ten, one at plus six. Zero. | First plus-side banknote flips: "28 − 24 = 4". Coin 69–75 → (69 R, 73 L, 71 L, 75 R), meter −10; coin 77–83 → (81 R, 77 L, 83 L, 79 R), meter +6. Global TorqueMeter → 0. PAUSE 3 s. |
+| And why are there always enough notes? The leftover grows like n. But the notes: about n over seven and a half triples, and each flip is worth a little more than half of n. Together that grows like n squared. For large n, the notes always win. | Two curves: "leftover ~ n" (straight line) and "total value of notes ~ n²" (parabola); the parabola dominates. |
 
 **Scene notes.**
-* Notes: ⌊(|R₁| + Δ)/2Δ⌋ triples of the heavier side change side; leftover ≤ Δ, even; change by the table 10s, then (8, −6), (10, −6), (6), (8), signs opposite to r: **LEAN** `noteSign`, `notesK`, `afterNotes`, `afterNotes_le`, `afterNotes_even`, `change`, `pay`, `pay_sum`, `change_small`, `notes_and_change` ([P] `CoinsN/Change.lean`).
-* Enough notes and enough coins (|R₁| < (T − 1)Δ via T·Δ ≥ 45N; Δ + 20 ≤ 10·#coins): **LEAN** `Capacity` ([P] `Coins/Spec.lean`), `fits` ([P] `CoinsN/Balance.lean`), `notesFit_of_lt` ([P] `CoinsN/Signs.lean`), `bank_ge` ([P] `CoinsN/Cover.lean`).
-* n = 48: 1 note, change 4 paid by coins of torque −10 and +6: **LEAN** [X] `N48.rule_eq` (`[145, 1, 28, 1, 4, 2]`), `N48.LR_eq` (blocks 9, 10: `(69 R, 73 L, 71 L, 75 R)`, `(81 R, 77 L, 83 L, 79 R)`), `N48.torques_eq` (`-10, 6`).
-* n = 22: R₀ = R₁ = 34, 2 notes, change 2 by coins −8 and +6: **LEAN** [X] `N22.rule_eq` (`[34, 0, 34, 2, 2, 2]`), `N22.torques_eq` (`[-8, -8, -8, -8, 6]`). Δ = 8 at n = 22 (`N22.lay_eq`), so a note is worth 16.
-* "about n/7.5 triples, each flip worth a little more than n/2": T ≈ N/15 = 2n/15 and a flip moves 2Δ with Δ ≈ 2T ≈ 4n/15, so 2Δ ≈ 8n/15 > n/2. The growth comparison (linear vs quadratic) is the narrative reading of `Capacity.offset : 45N ≤ T·Δ` and the remainder bound; **LEAN** for n ≥ 4096 via `fits`. The phrase "notes always win" is exactly `NotesFit` under these hypotheses — fine.
+* Parity switch (last triple written w, x, y, torque ±(x + 2y), odd; side lowering |R₀|): **LEAN** `sw`, `swSide`, `R1` ([P] `CoinsN/Layout.lean`), `triOdd_odd`, `R1_even`, `rel_triOdd` ([P] `CoinsN/Main.lean`); hypothesis "switch ⇒ T ≥ 1" in `solution_of_rule`.
+* "Even moves only": notes move by 2Δ (`notes_sum`), coin orders 6, 8, 10 (`coinB_D`) ([P] `CoinsN/Change.lean`); **LEAN**.
+* n = 48: switch on, R₁ = 28; before the switch the sixth triple faces minus, `(35 R, 82 L, 47 R)`, torque −12 (rule pattern + − + − + −); after: `(82 L, 35 R, 47 R)` torque −129 = `N48.LRD` block 5 `[(82, true), (35, false), (47, false)]`: **LEAN** [X] `N48.rule_eq` (`[145, 1, 28, 1, 4, 2]`), `N48.LR_eq`, `N48.torques_eq`. 1 note, change 4 by blocks 9, 10 `(69 R, 73 L, 71 L, 75 R)` −10, `(81 R, 77 L, 83 L, 79 R)` +6. All sides re-checked by `make_data.py` (QUOTED table).
+* Enough notes and coins (|R₁| < (T − 1)Δ via T·Δ ≥ 45N; Δ + 20 ≤ 10·#coins): **LEAN** `Capacity` ([P] `Coins/Spec.lean`), `fits` ([P] `CoinsN/Balance.lean`), `notesFit_of_lt` ([P] `CoinsN/Signs.lean`), `bank_ge` ([P] `CoinsN/Cover.lean`). "About n/7.5 triples, each flip a little more than n/2": T ≈ 2n/15, 2Δ ≈ 8n/15; the linear-vs-quadratic comparison is the narrative reading of `Capacity.offset` and the remainder bound in `fits` (weakly supported, see STORYBOARD).
+* Weakly motivated (cold reviewer): why the crumbs make R₀ odd, and whether the switch could be avoided by arranging the tray ("cannot be avoided" is tested, not Lean; PATH Move 20 MISSING) — not claimed.
 
 ---
 
 ### S19 — The whole machine
-**Time:** 22:39–23:27 · **Guiding question:** What does the finished solution for n = 48 look like?
+**Time:** 23:26–24:14 · **Guiding question:** What does the finished solution for n = 48 look like?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -386,43 +386,43 @@ the **Scene notes**.
 ---
 
 ### S20 — Every n
-**Time:** 23:27–24:27 · **Guiding question:** Does this really cover every n from 3 on?
+**Time:** 24:14–25:29 · **Guiding question:** Does this really cover every n from 3 on?
 
 | SPOKEN | ON SCREEN |
 |---|---|
 | So does this work for every n? Here's exactly what has been proved. | Number line n = 3 … ∞. |
 | For every n from four thousand ninety-six on, the construction you just saw works, and the computer has checked the general argument, inequalities and all. | Segment [4096, ∞) fills green: "the construction, proved for all n ≥ 4096". |
 | For the smaller cases, three up to four thousand ninety-five, the proof uses a list of explicit solutions, one for each n, each checked by the same computer. Those were produced earlier by a different method, not by this construction. Together, the two pieces cover every n from three on. | Segment [3, 4095] fills blue: "4093 checked certificates (earlier method)". The two segments join: "every n ≥ 3 ✓". PAUSE 2 s. |
-| The construction itself starts working much earlier. Eleven is the smallest n where its conditions hold; that's our first example. It works at every n from one hundred eighty-one up, as far as anyone has tested, but it fails for some smaller ones. So at small n we lean on the list. | Dots on the line: 11, 14, 22, 37, 48 (checked examples, gold); a shaded band from 181 labelled "tested: always works"; small red ticks below 181 "fails for 49 values". |
+| The construction itself starts working much earlier. Eleven is the smallest n where its conditions hold; that's our first example, though it shows almost none of the machinery: no fives, no sixes, no switch, no notes, no change. That's why we needed the bigger examples. By computer test, the construction works for every n from one hundred eighty-one to twelve hundred, and on samples far beyond, but it fails for some smaller ones. Proved, it is from four thousand ninety-six on. So at small n we lean on the list. | Dots on the line: 11, 14, 22, 37, 48 (checked examples, gold); a shaded band 181–1200 labelled "tested: works for every n", sparse sample dots beyond it (badge `TESTED`); small red ticks below 181 "fails for 49 values". |
 
 **Scene notes.**
 * Composition: **LEAN** `power_products_of_large_notes` (certificates for n ≤ 4095 via `CoinsNCerts.solution_of_le_4099`, construction for n ≥ 4096) and `power_products_coins_notes` ([P] `PowerProductsCoinsNotes.lean`); `CoinsN.rule_solutions : ∀ n, 4096 ≤ n → Nonempty (Solution n)` ([P] `CoinsN/Final.lean`).
 * Certificates "produced earlier by a different method": PATH Move 21 / SYNTHESIS_3 §3 ("not produced by this construction"; from master). **LEAN** as certificates; the provenance is a record, not a theorem. "4093" = 4095 − 3 + 1 values.
 * n = 11 is the least n ≥ 3 at which the rule's hypotheses hold: **LEAN** [X] `Small.rule_min`, `N11.hyps` — minimality *for this rule only*. Instances 11, 14, 22, 37, 48: [X] `N<n>.rule_instance`; also `rule_11`, `rule_14`, `rule_37`, `rule_39`, `rule_181` ([P] `CoinsN/Small.lean`).
-* "Every n from 181 up, as far as anyone has tested" and "fails for 49 values" ([3, 180]): **TESTED** only (LEAN_MAP §0d: [181, 1200] 1020/1020 and 476 samples ≥ 4096; agent's run, not re-run by the orchestrator; the cold builder reproduced the same success set to 1200). The spoken wording "as far as anyone has tested" must stay; it is **UNSUPPORTED** as a Lean claim and is not presented as proved.
+* "Every n from 181 to 1200, and on samples beyond" and "fails for some smaller ones" (49 values in [3, 180]): **TESTED** only (LEAN_MAP §0d: [181, 1200] 1020/1020 and 476 samples ≥ 4096; agent's run, not re-run by the orchestrator; the cold builder reproduced the same success set to 1200). The spoken wording "as far as anyone has tested" must stay; it is **UNSUPPORTED** as a Lean claim and is not presented as proved.
 
 ---
 
 ### S21 — What "checked by a computer" means
-**Time:** 24:27–25:19 · **Guiding question:** What exactly did the computer check?
+**Time:** 25:29–26:26 · **Guiding question:** What exactly did the computer check?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| A word on what "checked by a computer" means here. The proof is written in Lean, a language in which every step of a proof is a line of code, and a small trusted core called the kernel checks that each step follows from the previous ones, down to the basic axioms of mathematics. The statement it checked is the puzzle itself, word for word: for every n of at least three, the numbers one to two n can be written as n powers, each number used once, with equal products. | Lean snippet: `def PowerProductConjecture : Prop := ∀ n : Nat, n ≥ 3 → Nonempty (Solution n)` and `theorem power_products_coins_notes : PowerProductConjecture`. Below: "axioms: propext, Classical.choice, Quot.sound". |
-| What the computer does not check is whether this video describes that proof faithfully. That's on me, and every claim in this video is matched to a named step of the Lean proof. | Caption "script ↔ Lean map: LEAN_MAP.md". |
+| A word on what "checked by a computer" means here. The proof is written in Lean, a language in which every step of a proof is a line of code, and a small trusted core called the kernel checks that each step follows from the previous ones, down to the basic axioms of mathematics. The statement it checked is the puzzle itself, stated precisely: for every n of at least three, the numbers one to two n can be written as n powers, each number used once, with equal products. | Lean snippet: `def PowerProductConjecture : Prop := ∀ n : Nat, n ≥ 3 → Nonempty (Solution n)` and `theorem power_products_coins_notes : PowerProductConjecture`. Below: "axioms: propext, Classical.choice, Quot.sound". |
+| What the computer does not check is whether this video describes that proof faithfully. That's on me. The proof's statements in this video are each matched to a named step of the Lean proof; a few motivating remarks, like why a column needs three cells, are just remarks. | Caption "script ↔ Lean map: LEAN_MAP.md". |
 
 **Scene notes.**
 * **LEAN**: `PowerProductConjecture`, `Solution` ([M] `PowerProducts.lean`, immutable, checksum in `SHA256SUMS`); `power_products_coins_notes` ([P]); axiom audit "115 theorems on {propext, Classical.choice, Quot.sound}", `#print axioms` (LEAN_MAP §0d, log `data/audit_coinsn_87324ff.log`).
-* "Every claim … matched": true of this script modulo the UNSUPPORTED flags listed in STORYBOARD.md; reviewer to confirm before recording, or soften to "the claims in this video are matched…".
+* "The proof's statements … matched; a few motivating remarks are not": reworded after review to agree with the UNSUPPORTED list in STORYBOARD.md.
 
 ---
 
 ### S22 — What feels inevitable, and what is still a list
-**Time:** 25:19–26:37 · **Guiding question:** Is this the proof, or just a proof?
+**Time:** 26:26–27:44 · **Guiding question:** Is this the proof, or just a proof?
 
 | SPOKEN | ON SCREEN |
 |---|---|
-| Let's be honest about what we've seen. Some of it feels inevitable. Comparing one prime at a time. Gathering numbers into columns by their odd part, which is where seven went. The twos as torque on a lever. Tiles that keep their torque as they slide and negate it as they flip. Two steps of two making a step of four. Plus, minus, minus, plus. Paying with notes. | Left panel "feels inevitable": icons of S03, S04, S06, S07, S11, S16, S18 light up one by one. |
+| Let's be honest about what we've seen. Some of it feels inevitable. Comparing one prime at a time. Gathering numbers into columns by their odd part, which is where seven went. The twos as torque on a lever. Tiles that keep their torque as they slide and negate it as they flip. Two steps of two making a step of four. Plus, minus, minus, plus. Paying with notes. | Left panel "feels inevitable": icons of S03, S04, S06, S07, S11, S16, S17 light up one by one. |
 | And some of it is still a list. The square pair, and why that square. The shapes of the fives and sixes, and where they sit. The odd-triple switch. The little change table. The inequalities that need n to be large, and the four thousand certificates below them. | Right panel "still a list": square pair, five/six shapes, switch, change table, n ≥ 4096 + certificates. |
 | A perfect proof would make the right-hand list disappear. If you see a reason for any of these, a reason why they have to be the way they are, then you've found a better proof than this one. | The right panel dims to a question mark. PAUSE 3 s. |
 | Every n from three on. Twenty-two numbers, seven became an exponent, and the twos balanced like a lever. | Final frame: the n = 11 equation and its three levers in balance. PAUSE 4 s. Fade. |
@@ -432,6 +432,25 @@ the **Scene notes**.
 * "Four thousand certificates": 4093 ([P] `PowerProductsCoinsNotes.lean`).
 
 ---
+
+## Review record
+
+* **2026-12-20, independent reviewer** (commissioned by the orchestrator; same verified versions:
+  exp/fc-lean @ 87324ff, exp/example-coins @ a12a6ee). Checked: narration, visuals and Lean
+  references against LEAN_MAP §0d/§4b; every spoken number (none wrong); all ≈ 240 cited Lean names
+  exist. Verdict: *ready after fixes*.
+* **Fixed (agent E, same day):** (1) side labels of the switched n = 48 triple in S18 (was S17) and
+  MANIM — now (35 R, 82 L, 47 R) at −12 → (82 L, 35 R, 47 R) at −129, matching `N48.LRD`; every
+  quoted tile side in script and plan is now re-derived by `make_data.py` (`QUOTED`, assertion on
+  torque, zero sum and equality with the Lean block); (2) S15 "the one place" → "the tightest of the
+  places"; (3) S20 tested range stated as 181–1200 plus samples, proved from 4096; (4) S13 "for large
+  n" ten crumbs; (5) S21 claim-matching softened; (6) "word for word" → "stated precisely"; (7) MANIM
+  S13 negative coin orders mirrored as in Lean (checked for all x); (8) S11 "six stamps, five
+  slides" in script and plan; (9) `apBlock` file `LN/Closure.lean`; (10) S20 now says what n = 11
+  does not show. UNSUPPORTED list updated in STORYBOARD.md. Pedagogy: (a) S08 reason for the crumb
+  order; (b) notes and change shown first on the even case n = 22 (new S17), then 145 meets the
+  parity wall (new S18); (c) S12 opens with a pause question on the five's shape.
+* Still to do before recording: a timed human read-through (M5a).
 
 ## Timing record
 
@@ -449,22 +468,22 @@ transition per scene). The time ranges in the scene headers above are written by
 | S05 | Two ladders, and a count | 143 | 0 | 0:59 | 5:12–6:12 |
 | S06 | The prime 2 is a torque | 217 | 3 | 1:32 | 6:12–7:43 |
 | S07 | Tiles can slide and flip | 161 | 3 | 1:09 | 7:43–8:53 |
-| S08 | The tray | 125 | 0 | 0:52 | 8:53–9:45 |
-| S09 | Give or take one | 212 | 3 | 1:30 | 9:45–11:15 |
-| S10 | Which tiles do the columns need? | 248 | 0 | 1:41 | 11:15–12:56 |
-| S11 | One slide makes all the triples | 228 | 4 | 1:37 | 12:56–14:33 |
-| S12 | Fives and sixes | 176 | 0 | 1:12 | 14:33–15:45 |
-| S13 | Coins and crumbs | 194 | 3 | 1:23 | 15:45–17:08 |
-| S14 | Everything exactly once | 95 | 0 | 0:40 | 17:08–17:48 |
-| S15 | Is there room? | 145 | 2 | 1:02 | 17:48–18:50 |
-| S16 | Fixed sides: plus, minus, minus, plus | 208 | 6 | 1:31 | 18:50–20:21 |
-| S17 | An odd remainder | 125 | 3 | 0:55 | 20:21–21:16 |
-| S18 | Notes and change | 194 | 3 | 1:23 | 21:16–22:39 |
-| S19 | The whole machine | 106 | 4 | 0:48 | 22:39–23:27 |
-| S20 | Every n | 140 | 2 | 1:00 | 23:27–24:27 |
-| S21 | What "checked by a computer" means | 124 | 0 | 0:52 | 24:27–25:19 |
-| S22 | What feels inevitable, and what is still a list | 172 | 7 | 1:18 | 25:19–26:37 |
-| **total** | 22 scenes | **3729** | **61** | **26:37** | |
+| S08 | The tray | 145 | 0 | 1:00 | 8:53–9:53 |
+| S09 | Give or take one | 211 | 3 | 1:29 | 9:53–11:22 |
+| S10 | Which tiles do the columns need? | 248 | 0 | 1:41 | 11:22–13:03 |
+| S11 | One slide makes all the triples | 228 | 4 | 1:37 | 13:03–14:41 |
+| S12 | Fives and sixes | 195 | 5 | 1:25 | 14:41–16:06 |
+| S13 | Coins and crumbs | 195 | 3 | 1:23 | 16:06–17:29 |
+| S14 | Everything exactly once | 95 | 0 | 0:40 | 17:29–18:09 |
+| S15 | Is there room? | 166 | 2 | 1:10 | 18:09–19:19 |
+| S16 | Fixed sides: plus, minus, minus, plus | 208 | 6 | 1:31 | 19:19–20:50 |
+| S17 | Notes and change | 147 | 3 | 1:04 | 20:50–21:54 |
+| S18 | An odd remainder | 209 | 6 | 1:32 | 21:54–23:26 |
+| S19 | The whole machine | 106 | 4 | 0:48 | 23:26–24:14 |
+| S20 | Every n | 178 | 2 | 1:15 | 24:14–25:29 |
+| S21 | What "checked by a computer" means | 138 | 0 | 0:57 | 25:29–26:26 |
+| S22 | What feels inevitable, and what is still a list | 172 | 7 | 1:18 | 26:26–27:44 |
+| **total** | 22 scenes | **3878** | **69** | **27:44** | |
 
-Speech 24:52 at 150 wpm + pauses 1:01 + transitions 0:44 = **26:37** (26.6 min; target 20–30 min: OK).
+Speech 25:51 at 150 wpm + pauses 1:09 + transitions 0:44 = **27:44** (27.7 min; target 20–30 min: OK).
 <!-- TIMING:END -->
