@@ -21,8 +21,8 @@ N/30, N/60, N/120 and the map Φ are one picture, the **ruler board** (§1.4): t
 are the interval (N/2, N] with a tower of height v₂(x) + 1 under each x; the height class of a
 tower is the lowest non-zero hexadecimal digit of x. The interval fractions of Tiling v3 are
 explained by two facts (§1.5): 2/3 of the base towers have odd height, and a run of triples
-without gaps is either a **fold** {c − r, c + r | 2r} or a **slide** {r − δ, r + δ | 2r}; S cut
-into thirds is the only gap-free way to place one of each. What does **not** reduce to a
+without gaps is either a **fold** {c − r, c + r | 2r} or a **slide** {r − δ, r + δ | 2r}; one
+of each is needed, and placing them without gaps cuts S into thirds. What does **not** reduce to a
 principle is the existence of the tiling itself: a tiling cannot be local (§1.7: at least
 N/48 − O(log N) odd tiles must join exponents more than N/12 apart, so some macroscopic interval
 structure is forced), there is no global involution, and the polynomial formulation restates
@@ -154,7 +154,7 @@ v₂(x) + 1 hanging from x: the heights are the ruler sequence 1 2 1 3 1 2 1 4 �
   same height, and the image of (N/2, N] is (N, 2N] up to O(log N) tops at the two ends
   (TESTED N < 3000). The boards for N and 2N are two windows of one infinite ruler.
 
-### 1.5 Where the interval fractions come from: fold and slide (PAPER; TESTED `verify_u.py` §5, §6, §9)
+### 1.5 Where the interval fractions come from: fold and slide (PAPER; TESTED `verify_u.py` §5, §6, §9, §11)
 
 A triple contains exactly one element of V, say 2r with r ∈ S, and two odd numbers x < y; then
 x + y = 2r or y − x = 2r. (For odd x < y exactly one of (x+y)/2, (y−x)/2 is odd.) So:
@@ -169,45 +169,55 @@ a **fold** {c − r, c + r | 2r} (radius type; y and r move against x; constant 
 *Proof.* The three slopes are ±2. x + y = 2r forces slope(x) = slope(y) = slope(r);
 y − x = 2r forces slope(y) = slope(r) = −slope(x). ∎
 
-G's two runs are exactly these: the A-run is the fold with c = (s_i + b_i)/2 constant and
-v_i = 2·s_(a−1−i) — *each s is paired with its mirror image inside the same interval*; the
-C-run is the slide with radius 2·#(C-triples) + 2h whose centres are the free run R1 (checked
-from G's formulas, `verify_u.py` §6; for h = 1 the centres are the S-part of R1). Moreover **the invariant of a run is its 2-adic weight**: with the
+G's two runs are exactly these (formulas of TILING3 §4, v3.0, checked in `verify_u.py` §6):
+the A-run is the fold with c = (s_i + b_i)/2 constant and v_i = 2·s_(a−1−i) — *each s is
+paired with its mirror image inside the same interval*; the C-run is the slide with radius
+2·#(C-triples) + 2h whose centres are the free run R1 (for h = 1: its S-part). In v3.1 the
+same two shapes occur with other parameters (table below). Moreover **the invariant of a run is its 2-adic weight**: with the
 V-element on the middle cell a slide triple has D = ±2δ; in the order (s, v, b) a fold triple
 has D = ±2c. Both are constant along the run, so two triples of one run cancel exactly when one
-is mirrored (the slide's small weight 2δ = N/6 is what G's balance uses as N/24 equal weights).
+is mirrored (in v3.0 the slide's small weight 2δ = N/6 is what G's balance uses as N/24 equal
+weights; in v3.1 it is 2δ = N/3).
 
-**Why thirds.** By §1.4, 2/3 of the base towers have odd height (heights 3, 5, …: N/16, N/64, …,
-together N/12; heights 4, 6, …: N/32, N/128, …, together N/24), so the demand is
-m = (2/3)|S| triples (N/12; up to O(log N)). A fold
-uses an interval of S twice (as x and as r) if it is folded onto itself; a slide uses two
-intervals (its x and its centres). Tiling S without gaps by one self-folded interval S₁, the
-slide's left ends S₂ and the slide's centres S₃ needs a + 2c = |S| and a + c = m, hence
-a = c = |S|/3: **S is cut into thirds**. Then everything is determined:
+**Why thirds.** S supplies two resources, |S| of each: its *elements* x and its *labels* r
+(the V-element 2r). By §1.4, 2/3 of the base towers have odd height (heights 3, 5, …: N/16,
+N/64, …, together N/12; heights 4, 6, …: N/32, N/128, …, together N/24), so the demand is
+m = (2/3)|S| triples (up to O(log N)); a chord with its upper end in B uses one element and
+one label. A fold's labels lie in the lower half of S (y = x + 2r ≤ N and x > N/4 force
+r < 3N/8), a slide's centres in the upper half (y = 2r − x > N/2 and x > N/4 force r > 3N/8);
+each half holds only |S|/2 = N/16 < m labels (this is the bound "one orientation holds ≤ N/16"
+of E, F, G), so both shapes are needed, a + c = m with a, c ≤ |S|/2. Asking for a layout without
+gaps in S then gives **a ≈ c ≈ |S|/3: S is cut into thirds S₁ < S₂ < S₃**, the fold's labels
+being S₁ and the slide's centres S₃, in both versions of G's design (v3.0: `verify_u.py` §6;
+v3.1: §11, the formulas of TILING3 §4 rebuilt independently, every n in [726, 6000], positions
+within 1.75·log₂N of the stated fractions; a and c agree with G's builder on 325 sampled n):
 
-| object | interval (fraction of N) | reason |
+| | Tiling v3.0 (6fa3dcc; the fractions of the task) | Tiling v3.1 (64b3bf3) |
 |---|---|---|
-| S₁ (fold: s and r) | [1/4, 1/3] | first third of S |
-| fold centre | c = 7/12 | S₁ folded onto itself: c − S₁ = S₁ |
-| fold's b = c + S₁ | [5/6, 11/12] | |
-| fold's v = 2S₁ | [1/2, 2/3] | |
-| S₂ (slide: left ends) | [1/3, 5/12] | second third |
-| S₃ (slide: centres; free as elements) | [5/12, 1/2] | third third |
-| slide radius | δ = 1/12 | S₂ = S₃ − δ adjacent to S₃ |
-| slide's right ends S₃ + δ | [1/2, 7/12] | |
-| slide's v = 2S₃ | [5/6, 1] | |
-| free V = 2S₂ | [2/3, 5/6] | holds the sixes [2/3, 11/15] (8 numbers × N/120) |
-| fives | [53/60, 11/12] | the top N/60 slots of the fold's b, shifted by 4 |
+| fold: labels r | S₁ = [1/4, 1/3] | S₁ |
+| fold: left ends x | S₁ (folded onto itself: c − S₁ = S₁, centre c = 7/12) | S₂ = [1/3, 5/12] (centre c = 2/3) |
+| fold: right ends c + S₁ | [5/6, 11/12] | [11/12, 1] (flush with N − 1) |
+| slide: centres r | S₃ = [5/12, 1/2] | S₃ |
+| slide: left ends x | S₂ (radius δ = 1/12) | S₁ (radius δ = 1/6) |
+| slide: right ends S₃ + δ | [1/2, 7/12] | [7/12, 2/3] |
+| exact condition fixing a, c | free S = the slide's centres: c = \|S\| − m, a = 2m − \|S\| | the fold's b ends at N − 1 |
+| V used by triples | 2S₁ = [1/2, 2/3], 2S₃ = [5/6, 1] | the same |
+| free V = 2S₂ = [2/3, 5/6] | sixes at its bottom [2/3, 11/15] | sixes at its top [23/30, 5/6] |
+| fives (N/60 fold triples, b shifted by 4) | [53/60, 11/12] | at the bottom of the fold's b |
+| free elements of S | S₃ (= R1) | S₃ (merged with [1/2, 7/12] into the run P) |
 
-All ten fractions of TILING3 §4 (1/4, 1/3, 5/12, 1/2, 7/12, 2/3, 11/15, 5/6, 53/60, 11/12) are
-thereby accounted for by: 2/3 (odd towers), the fold and the slide, and the hexadecimal counts
-N/60, N/120. Nothing is tuned.
+(Fractions of N; 8 numbers × N/120 windows = N/15 for the sixes, 2 × N/60 = N/30 for the
+fives.) All ten fractions of v3.0 (1/4, 1/3, 5/12, 1/2, 7/12, 2/3, 11/15, 5/6, 53/60, 11/12) and
+the eight of v3.1 are thereby accounted for by: 2/3 (odd towers), one fold and one slide, and
+the hexadecimal counts N/60, N/120. The two versions differ only in which third the left ends
+use and in the choice of c and δ inside their allowed ranges; nothing is tuned.
 
-**The family behind it (PAPER).** The design is one point of a one-parameter family
-(fractions of N): a fold on the interval [1/4, 1/4 + η] of S (ηN/2 triples) plus a slide with
-centres (1/3 + η, 1/2] and radius δ ∈ [1/12 − η/2, 1/12] (the left and right ends must not
-overlap: δ ≥ (1/6 − η)/2; the left ends must stay above the fold: δ ≤ 1/12). At η = 0 the fold
-disappears and δ = 1/12 is forced: the **single slide**
+**The family behind it (PAPER).** These designs are points of a family (fractions of N): a
+fold with labels [1/4, 1/4 + η] and centre c ∈ [1/2 + η, 3/4 − η] (v3.0 takes the least c, v3.1
+the largest), plus a slide with centres (1/3 + η, 1/2] and a radius δ that keeps the four
+intervals of ends apart. If the right ends may lie in S the fold can shrink: with the fold
+folded onto itself, δ ∈ [1/12 − η/2, 1/12], and at η = 0 the fold disappears and δ = 1/12 is
+forced: the **single slide**
 
     (r − N/12) + (r + N/12) = 2r,   r ∈ S, r > N/3
 
@@ -215,10 +225,10 @@ gives all N/12 triples by one formula (left ends (N/4, 5N/12], right ends (5N/12
 uses S exactly — zero slack: with m centres it needs an even radius δ with m ≤ δ ≤ 2(|S| − m),
 so it exists only when 3m ≤ 2|S|, and 3m − 2|S| fluctuates with the binary digits of N (it
 takes both signs, range [−14, 13] for N < 20000; `verify_u.py` §9b).
-G's point η = 1/12 is the relaxed member (slack N/40 in V) where S is tiled without gaps. So
-the *shape* is forced (Proposition R + the count 2/3); the *position in the family* is a
-choice, made to gain slack. (One orientation alone holds ≤ N/16 < N/12 triples with y ∈ B —
-E, F, G; the single slide escapes this bound only by putting right ends inside S.)
+G's points η = 1/12 are the relaxed members (slack N/40 in V; all right ends in B) where S is
+tiled without gaps. So the *shapes* are forced (Proposition R + the count 2/3); the *position
+in the family* is a choice, made to gain slack. (The single slide escapes the bound N/16 only
+by putting right ends inside S, i.e. by spending two elements of S on some triples.)
 
 ### 1.6 Equality from symmetry: the Thue–Morse principle (PAPER; TESTED `verify_u.py` §6, §10)
 
@@ -333,9 +343,9 @@ only r = 2 works, with zero slack — which is the source of the four residue cl
    corner with exponent 0 costs nothing, which gives triples s + v = b.
 3. So it suffices to cut the exponents into such tiles and stack them on the towers: one triple
    on a tower of height ≡ 3 (mod 4), a five or a six for heights ≡ 1, 2, quads elsewhere.
-4. The triples come from two motions of the small odd numbers S, cut into thirds: fold the
-   first third onto itself (s + 2s̄ = b), slide the third third over the second
-   ((r − δ) + (r + δ) = 2r); everything else is consecutive pairs, and two pairs with the same
+4. The triples come from two motions of the small odd numbers S, cut into thirds: a fold
+   (c − r) + 2r = c + r for r in the first third, and a slide (r − δ) + (r + δ) = 2r for r in
+   the last third; everything else is consecutive pairs, and two pairs with the same
    difference are a quad.
 5. Each tile now leaves a power of two, 2^(±D), whose sign is reversed by turning the tile
    upside down: put the tiles on a scale one by one, always on the lighter side, and finish
@@ -360,12 +370,13 @@ h ≡ 0, 1, 2, 3 (mod 4) and quads above it. By the lowest hexadecimal digit of 
 N/15 + N/60 = N/12 towers of odd height, N/60 of height ≡ 1, N/120 of height ≡ 2, each up to
 ¼log₂N + 2 (exact formula c_h = ⌊N/2^(h+1)⌋ + b_(h−1)).
 
-*Step 4 (supply).* Cut S into thirds S₁ < S₂ < S₃ (lengths a, c, c with a + c = m, the number
-of odd towers). Fold: for s ∈ S₁ with mirror image s̄ in S₁, the triple s + 2s̄ = b. Slide: for
-r ∈ S₃ the triple (r − δ) + (r + δ) = 2r, δ = the length of S₃. Fives: N/60 fold triples with b
+*Step 4 (supply).* Cut S into thirds S₁ < S₂ < S₃ (a + c = m, the number of odd towers).
+Fold: for r ∈ S₁ the triple (c₀ − r) + 2r = c₀ + r (v3.0: c₀ = 7N/12, so the left ends are S₁
+itself, s + 2s̄ = b; v3.1: c₀ = 2N/3). Slide: for r ∈ S₃ the triple (r − δ) + (r + δ) = 2r
+(v3.0: δ = N/12; v3.1: δ = N/6). Fives: N/60 fold triples with b
 replaced by b + 4 and a pair (X, X+4) added. Sixes: N/120 windows of eight consecutive numbers
-in (2N/3, 11N/15] (a V-domino against two O-dominoes: 4 = 2 + 2). The rest of E is a union of
-at most seven runs; cut them into consecutive pairs; two pairs with equal difference are a
+inside (2N/3, 5N/6] (a V-domino against two O-dominoes: 4 = 2 + 2). The rest of E is a union of
+five to seven runs; cut them into consecutive pairs; two pairs with equal difference are a
 quad. The inequalities that keep the pieces apart hold with margins ≥ N/40 (G §4).
 
 *Step 5 (closure).* Runs of odd length leave single elements; pairs of singles are absorbed by
@@ -385,8 +396,9 @@ the exponent of 1 (n ≡ 6 mod 8). Small n: certified (LEAN, master).
 
 ### 3.3 What a viewer has to accept on faith
 
-1. The closure lemma (Step 5) — currently TESTED (G: every n in [262, 20000] with a menu of
-   variants), not PAPER. This is the only mathematical gap.
+1. The closure lemma (Step 5) — in v3.0 TESTED with a menu of variants; in v3.1 (G) a residue
+   table mod 8, PAPER modulo G's listed gaps, TESTED n in [726, 20000] without search; CL has a
+   draft (cl/CLOSURE.md) making every free run even. Not yet reviewed: the one mathematical gap.
 2. That the ≈ 10 interval boundaries come in the right order (five linear inequalities with
    margins ≥ N/40 against count errors O(log N)); threshold N ≥ 6352 on paper.
 3. The exact counts: that after the families the number of free elements is divisible by 4
@@ -401,10 +413,11 @@ board and its counts; fold and slide; the greedy scale; the coin values.
 * *Definitions a viewer would invent:* the tower under a top (keep halving); the parallelogram
   (try to cancel four terms); the mirror; the scale. With some help: "centre or radius in S".
 * *Steps that still feel arbitrary:* fives made by shifting b by 4; the position of the six
-  windows; every closure repair; the h-shift that makes R1 even; the choice of p².
+  windows; the closure rules (v3.0: repairs and the h-shift; v3.1: an 8-row residue table; CL:
+  three one-step slides); the choice of p².
 * *Constants with structural explanations:* 1/4, 1/2 (towers of height 1, 2); 1/2 = base
-  density (Σ h/2^(h+1)); 2/3 (odd towers) ⇒ thirds ⇒ 1/3, 5/12, 7/12, 5/6, 11/12; 1/15, 1/30,
-  1/60, 1/120 (hexadecimal digit) ⇒ 11/15, 53/60; coin values 3, 4, 5 = 2b−a, 2a+b… at
+  density (Σ h/2^(h+1)); 2/3 (odd towers) ⇒ thirds ⇒ 1/3, 5/12, 7/12, 2/3, 5/6, 11/12; 1/15,
+  1/30, 1/60, 1/120 (hexadecimal digit) ⇒ 11/15, 53/60 (v3.0), 23/30 (v3.1); coin values 3, 4, 5 = 2b−a, 2a+b… at
   (a, b) = (1, 2); the four classes = two binary digits of n; N/6 = 2δ the slide's weight.
 * *Reconstructible from a few diagrams:* four — the ruler board; a parallelogram in the
   (exponent, level) plane with its weight aq + bp; S cut in thirds with the fold and the slide;

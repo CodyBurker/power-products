@@ -1,7 +1,7 @@
 # Agent U ("unifying structure") — SUMMARY (kept current)
 
 Branch `exp/beauty-u`, directory `research/beautiful/u/`. Main file: **`UNIFY.md`**. Scripts:
-`verify_u.py` (all checks, ~20 s, ALL PASS), `predict.py`, `frame_bal.py`, `variants.py`;
+`verify_u.py` (sections 1–11, ~10 s, ALL PASS), `predict.py`, `frame_bal.py`, `variants.py`;
 Lean: `Parallelogram.lean`. Labels as in RULES.md.
 
 ## Question
@@ -36,10 +36,12 @@ and self-similarity devices). The tiling itself (layer T) is irreducibly non-loc
    ≤ ¼log₂N + 2 (G's Lemma C3 with half the error); Φ is x ↦ 2x ± 2^(v₂(x)).
 5. **Fold and slide; the constants (PAPER §1.5).** A triple is a chord of the odd chain whose
    centre or radius r lies in S, plus 2r. Proposition R: a gap-free run of triples is a slide
-   {r−δ, r+δ | 2r} or a fold {c−r, c+r | 2r}. G's A-run is the fold (v_i = 2·s_(a−1−i),
-   c = 7N/12), the C-run the slide (δ = N/12). Their invariants are their weights: D = ±2δ,
-   ±2c. 2/3 of the base towers are odd ⇒ S is cut into thirds ⇒ all ten interval fractions of
-   Tiling v3. One-parameter family behind it; its end point is the single slide
+   {r−δ, r+δ | 2r} or a fold {c−r, c+r | 2r}. G's A-run is the fold, the C-run the slide, in
+   both versions: v3.0 fold centre 7N/12 (S₁ folded onto itself), slide radius N/12; v3.1 fold
+   centre 2N/3 (left ends S₂), slide radius N/6 (left ends S₁); labels always S₁ (fold) and S₃
+   (slide) (TESTED `verify_u.py` §6, §11). Their invariants are their weights: D = ±2δ, ±2c.
+   2/3 of the base towers are odd ⇒ S is cut into thirds ⇒ all interval fractions of Tiling
+   v3.0 and v3.1. A family of designs behind it; one end point is the single slide
    (r − N/12) + (r + N/12) = 2r, r ∈ S, r > N/3 (all N/12 triples, zero slack: needs 3m ≤ 2|S|).
 6. **Thue–Morse principle (PAPER §1.6).** Doubly balanced sign patterns exist iff 4 | size (the
    source of "4": quad, heights mod 4, base 16); AP octet in Thue–Morse order has D = 0; runs

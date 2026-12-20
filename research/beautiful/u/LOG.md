@@ -44,3 +44,20 @@ Working hypotheses to test (each: theorem with proof, or exact reason of failure
   needs a correcting fold of O(log N) triples in about half the cases; analysed on paper only.
 * Written: UNIFY.md (statements, failures, proof in best coordinates, verdict 65/100 Tier B),
   SUMMARY.md.
+
+## 2026-12-20, entry 3 — reconciliation with G's v3.1 and CL
+
+* G replaced the layout (v3.1, 64b3bf3: A-run flush at N − 1, residue table mod 8 instead of a
+  search). My §1.5 table had been written for v3.0. Checked that the statements survive: the
+  A-run is still a fold and the C-run a slide (Proposition R), labels S₁ and S₃; only the
+  left ends and the parameters change (fold centre 7N/12 → 2N/3, slide radius N/12 → N/6).
+  UNIFY §1.5 now has both columns; new check `verify_u.py` §11 (formulas rebuilt from TILING3
+  §4, n in [726, 6000]; a, c compared with G's v3.1 builder on 325 values of n: equal).
+  Mistake caught on the way: the first comparison imported the old v3.0 builder (path order)
+  and showed 296 mismatches; with the v3.1 file: 0.
+* CL (cl/CLOSURE.md): tiling group ℤ/4 ⊕ ℤ/2, fold/translate lemmas, a design rule making every
+  free run even. Not verified by me. It is the natural complement of Lemma P / Proposition R
+  (same objects: one-step slides), and it is the item that decides the score (closure as a
+  theorem ⇒ ≈ 72–75).
+* Nothing else changed: verdict 65/100, Tier B; the three layers are natural; the missing
+  idea for Tier A is a closure *theorem*, not a new identity.

@@ -378,8 +378,66 @@ def sec10():
            vals == [(0, 4), (0, 0), (0, 0), (0, 0)], str(vals))
 
 
+# ---------------------------------------------------------------- 11
+def sec11():
+    """Tiling v3.1 (Agent G, 64b3bf3): the two triple runs, rebuilt here from the formulas of
+    TILING3 4 (no code of G is imported), are a fold and a slide in the sense of Proposition R,
+    with labels in the first and the last third of S."""
+    from math import isqrt, log2
+    ok = True
+    worst = 0.0
+    cnt = 0
+    for n in range(726, 6001):
+        N = 2 * n
+        t = N.bit_length() - 1
+        r8 = n % 8
+        Ls = {}
+        for k in range(1, N // 4 + 1, 2):
+            Ls[k] = (N // k).bit_length() - 1 + (1 if k > 1 else 0)   # cells of column k
+        Ls[1] = t - (1 if r8 == 6 else 0)
+        sigma = N // 4 + 1 + (N // 4) % 2
+        tau = n - 1 + n % 2
+        eps = 1 if n % 4 == 1 else 0
+        if eps:
+            pp = isqrt(3 * N // 4)
+            pp -= (pp % 2 == 0)
+            Ls[pp] -= 1
+        m = sum(L % 2 for L in Ls.values()) - (1 if r8 == 2 else 0)
+        s0, w0 = sigma + 2 * eps, 2 * sigma + 4 * eps
+        c2 = 4 * m + s0 + w0 - N - 3
+        if c2 % 2 or c2 < 0:
+            ok = False
+            break
+        c = c2 // 2
+        a = m - c
+        S = lambda x: x % 2 == 1 and N < 4 * x <= 2 * N
+        B = lambda x: x % 2 == 1 and N < 2 * x and x <= N
+        # slide: (s', b' | v') = (r - d, r + d | 2r)
+        sl = [(s0 + 2 * j, 2 * tau - 4 * (c - 1 - j)) for j in range(c)]
+        d = {v // 2 - s for s, v in sl}
+        ok &= len(d) == 1 and all(S(s) and S(v // 2) and B(v - s) for s, v in sl)
+        # fold: (s, b | v) = (c0 - r, c0 + r | 2r)
+        fo = [(s0 + 2 * c + 2 * i, w0 + 4 * (a - 1 - i)) for i in range(a)]
+        c0 = {2 * s + v for s, v in fo}          # = s + b = 2 c0
+        ok &= len(c0) == 1 and all(S(s) and S(v // 2) and B(s + v) for s, v in fo)
+        ok &= fo[0][0] + fo[0][1] == N - 1       # flush with N - 1
+        # positions in fractions of N (deviation in units of log2 N)
+        dev = max(abs(sl[0][0] - N / 4), abs(sl[-1][0] - N / 3), abs(sl[0][1] / 2 - 5 * N / 12),
+                  abs(sl[-1][1] / 2 - N / 2), abs(d.pop() - N / 6),
+                  abs(fo[0][0] - N / 3), abs(fo[-1][0] - 5 * N / 12),
+                  abs(fo[-1][1] / 2 - N / 4), abs(fo[0][1] / 2 - N / 3),
+                  abs(c0.pop() / 2 - 2 * N / 3))
+        worst = max(worst, dev / log2(N))
+        cnt += 1
+        if not ok:
+            break
+    report("11 v3.1 runs: slide (labels S3, left ends S1, radius N/6) and fold (labels S1, left ends S2,"
+           " centre 2N/3, flush at N-1), n in [726, 6000]", ok and worst < 2,
+           "%d values, worst deviation from the fractions %.2f log2 N" % (cnt, worst))
+
+
 if __name__ == "__main__":
-    for f in (sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10):
+    for f in (sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11):
         f()
     print("ALL PASS" if ok_all else "SOME FAILED")
     sys.exit(0 if ok_all else 1)
