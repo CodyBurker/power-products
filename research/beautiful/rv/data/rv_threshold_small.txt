@@ -1,0 +1,12 @@
+F>=2             last exact failure N=170   last RV-paper-bound failure N=574
+K>=2             last exact failure N=190   last RV-paper-bound failure N=1436
+R2>=0            last exact failure N=170   last RV-paper-bound failure N=1058
+R3>=4            last exact failure N=None   last RV-paper-bound failure N=1150
+R4>=0            last exact failure N=244   last RV-paper-bound failure N=992
+W-z>=2           last exact failure N=None   last RV-paper-bound failure N=1150
+a-F>=1           last exact failure N=None   last RV-paper-bound failure N=1018
+c*kappa>=2N      last exact failure N=372   last RV-paper-bound failure N=690
+c>=1             last exact failure N=None   last RV-paper-bound failure N=250
+kappa<=10K       last exact failure N=250   last RV-paper-bound failure N=2582
+recut blocks     last exact failure N=None   last RV-paper-bound failure N=1308
+sq: p2>=R1lo     last exact failure N=874   last RV-paper-bound failure N=1588

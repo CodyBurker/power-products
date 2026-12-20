@@ -218,7 +218,39 @@ packer asserts slot counts = tile counts for every size at every n (never failed
 
 ## 5. Task D — thresholds
 
-THRESH_PLACEHOLDER
+Every inequality the construction needs, as an exact margin (≥ 0 = satisfied) computed from
+closed formulas (`rv_threshold.py`; the formulas were cross-checked against the full
+construction at every n of the [262, 20000] sweep: counts, h, t, window, hole and re-cut
+numbers agree exactly, and the coin lower bound never exceeds the actual K).
+Over **every even N in [10796, 2·10⁶]** (`data/rv_threshold_10796_2e6.txt`):
+
+| inequality | exact min margin (N ≥ 10796) | at n | last exact failure (any N) | RV paper bound proves it for N ≥ |
+|---|---|---|---|---|
+| c ≥ 1 | 447 | 5402 | N = 84 | 252 |
+| a − F ≥ 1 | 266 | 5398 | N = 122 | 1020 |
+| (F ≥ 2, listed by CL, unused) | 176 | 5398 | N = 170 | 576 |
+| \|R2\| ≥ 0 | 438 | 5398 | N = 170 | 1060 |
+| \|R3\| ≥ 4 | 530 | 5401 | N = 118 | 1152 |
+| \|R4\| ≥ 0 | 440 | 5418 | N = 244 | 994 |
+| \|W\| − [z ∈ V] ≥ 2 | 266 | 5400 | N = 118 | 1152 |
+| square p² ≥ bottom of R1 (steps) | 322 | 5621 | N = 874 (n = 437) | 1590 |
+| square p² ≤ top of R1 | 1 | 5625 (= 75², p² = τ, h = 1) | — | automatic |
+| column p usable height ≥ 3 | 4 | 5401 | — | N ≥ 128 (p ≤ √(N/2)) |
+| re-cut supply (blocks − k) | 444 | 5401 | N = 106 | 1310 |
+| K ≥ 2 (RV's lower bound for K) | 439 | 5401 | N = 190 | 1438 |
+| κ ≤ 10K | 2610 | 5401 | N = 250 | 2584 |
+| cκ ≥ 2N (≥ max\|D\| ≤ 1.25N) | 784728 | 5418 | N = 372 | 692 |
+
+RV's paper bounds (all from Lemma C3, stated in §3 "§4.4 positions" and in
+`rv_threshold.paper_bounds`; coin bound K ≥ (ΣR − 1)/4 − 8 − k with
+ΣR = |R1| + |R2| + |R3| + |R4| ≥ 0.175N − 16λ − 21 and k ≤ (N/240 + 2.5λ + 2.25)/2;
+κ ≤ N/6 + 4λ + 10) are of the form αN − βlog₂N − γ√N − δ with α > 0, increasing for
+N ≥ 300, so holding at the listed N they hold for all larger N; none ever exceeded the exact
+value in [150, 40000] (sanity check in the script). **Conclusion (PAPER + TESTED): every
+inequality holds for all N ≥ 2584, far below 10796; the margin at N = 10796 is ≥ 266 elements
+for every count.** CL's own bounds (§4.4) prove their listed inequalities from N > 1816 (RV
+recomputed), consistent with CL's "N ≥ 2000"; the unlisted κ ≤ 10K is the binding one
+(2584).
 
 ## 6. What is still missing for a complete PAPER proof (n ≥ 5398)
 

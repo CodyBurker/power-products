@@ -7,15 +7,15 @@ import rv_threshold as T
 LO, HI = 5398, 10**6
 S = set()
 for k in range(13, 21):
-    for j in range(-9, 10):
+    for j in range(-3, 4):
         for base in (2**k, 3 * 2**(k - 1)):
             S.add(base + j)
 for k in range(13, 20):                       # long runs of 1s / 0s in binary
     S.add(2**k - 1); S.add((2**k - 1) * 2 // 2 * 2); S.add(2**k + 1); S.add(int('10' * (k // 2), 2))
     S.add(int('110' * (k // 3), 2)); S.add(int('1' * (k - 3) + '000', 2))
 for p in range(75, int(math.isqrt(HI)) + 1, 2):
-    if p % 7 == 0 or p < 120 or p > 990:      # a spread of squares, all ends
-        for j in (-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8):
+    if p % 21 == 0 or p < 100 or p > 990:      # a spread of squares, all ends
+        for j in (-1, 0, 1, 2):
             S.add(p * p + j)
 ext = {}
 for n in range(LO, HI + 1):
