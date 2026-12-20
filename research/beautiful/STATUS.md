@@ -27,7 +27,7 @@ Round 2 starting with the owner's adjusted allocation.
 |---|---|---|
 | G | O1: Theorem G (2n ≥ 6352, PAPER outline + TESTED; g/TILING.md). Round 3: Tiling v3 in pure frame form (column 1 ordinary, C's balance as black box, self-contained) → g/TILING3.md | exp/beauty-g |
 | F | done: frame attacked (class rules corrected), forcedness chain C1–C11 (f/ROUND2.md, 50d8dc0); idle | exp/beauty-f |
-| D → D2 | O2: transition table complete in tests (d/RULES_T.md); D2 (new) compresses it into an End Lemma with a hand proof, terminal lemma for n ≡ 1, precise Q(n) | exp/beauty-d |
+| D, D2 | O2 done as far as Tier B: Run Lemma, 16 rows PAPER (N' mod 8/16, N' > 148), counts γ (K_p = 2, K_q = 4), terminal lemma for n ≡ 1 (64 cases), End Lemma partly (d/END_LEMMA.md, d/TERMINAL.md, 57eb450); idle | exp/beauty-d |
 | X (new) | O4 end-to-end hybrid engine, exact checks, long random chains | exp/beauty-x |
 | C | O3 balance layer: DONE on paper (c/BALANCE.md, 8835d80); idle | exp/beauty-c |
 | E | O6: round 2 reported (V is the currency; no better representation found); idle | exp/beauty-e |

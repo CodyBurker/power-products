@@ -186,3 +186,25 @@ All PAPER (proofs in that file) and TESTED (ranges there); independent scripts.
   |t| ≤ 10K; greedy mirroring lemma. Still special: the hole, the square, the exponent 1, one
   parity triple, loose junk in column 1 (so C's balance lemma is not yet a black box there).
   G's own verdict: clean bookkeeping, no new idea (Tier C+); H: ≈ 61, Tier B.
+- D2-recursion (Agent D2; `exp/beauty-d`, d/END_LEMMA.md, d/TERMINAL.md, d/RULES_T.md §6–7, 57eb450).
+  Run Lemma (PAPER; 1200 random runs): Φ maps a run of m tiles with a linear identity onto a run
+  of 2m tiles with the same identity — "the identity holds for every i" is exactly Σσδ = 0, the
+  condition that the children form a run. Interval designs are carried with exact interior
+  boundaries; only the four chain ends move. Caveat (TESTED): run LENGTHS do not commute with
+  doubling (m(2N) − 2m(N) grows like log N), so G's design and the recursion have the same shape
+  but not the same parameters; the inventory drift is what B's Theorems E and R absorb.
+  The 16 recursion rows are now PAPER: they depend only on N' mod 8 (mod 16 with an eighth site;
+  the mod-256 dependence was a search artifact), checked on whole classes at 33 sizes up to 2^40
+  and exactly for every N' ≤ 8192; valid for every N' > 148. Every row tile is a domino quad, a
+  chord s_{c−i} + s_{c+i} = v_c, or a relation among the sites N/4, N/2, 5N/8, N (and 1) whose
+  small defect is paid by a domino. End Lemma: two parity conditions (tiled Olo elements even;
+  tiled odd elements even) are necessary (PAPER) and, in classes 0, 1, 3, sufficient (TESTED; a
+  finite list of identities per class; 26 vectors open in class 2, unused); the parity lemma is
+  D's eighth-site obstruction. Counts: the bulk inventory doubles exactly and the gadget
+  contributes γ = (n3, n5) ∈ {(1,0), (0,0), (0,2), (0,2), (1,0), (1,1), (0,1), (0,2)} for the
+  transitions 0→0, 0→1, 1→2, 1→3, 2→0, 2→1, 3→2, 3→3: K_p = 2, K_q = 4 (not 12).
+  Terminal lemma for n ≡ 1 solved in all 64 cases (PAPER per case): the exponent e near p² (or
+  N/4 + 1) sits on the square and column p carries a chord (e − d) + (e + d) = 2e, a piece of
+  2–4 cells; needs run-quad runways around p², maintained as ancestor windows of p².
+  D2's verdict: Tier B as a proof; the best explanation of why scale-invariant designs exist; not
+  shorter than G's explicit design as an existence proof.
