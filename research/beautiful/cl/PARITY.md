@@ -191,9 +191,10 @@ Limits (what the model forbids — REFUTED variants):
    is a union of dominoes. Whether the dominoes pair up is decided by o = number of O-dominoes
    mod 2 (equivalently |X ∩ O| mod 4, equivalently o₁(X) mod 2 in the type law, CLOSURE §2.2).
    No slide changes it: the slides conserve |X ∩ O|, and the sink removes a fixed number of
-   elements. It is not a function of n mod 8 (it depends on m mod 4 and on n mod 16), and it is
-   an invariant with values in Z/4, not in F₂: the class of X in the tiling group
-   Z/4 ⊕ Z/2. The repair is not a slide but a tile: the window quad, forced by the type law.
+   elements. It is not a function of n mod 8 but of n mod 16 (|X ∩ O| = |O| − 2m′ − 4H − 2ε − θ,
+   and |O| mod 4 needs n mod 16; TESTED: the window quad is used iff
+   n mod 16 ∈ {0, 2, 3, 5, 6, 9, 12, 15}, n ∈ [440, 2200)), and it is an invariant with values
+   in Z/4, not in F₂: the class of X in the tiling group Z/4 ⊕ Z/2. The repair is not a slide but a tile: the window quad, forced by the type law.
    **So the complete state is (r ∈ F₂⁵, o mod 2): five parities killed by four slides thanks
    to three laws, plus one bit answered by one window quad.**
 2. **A slide that changes the number of runs.** None of (h), (t), (θ), (ζ) does (they move

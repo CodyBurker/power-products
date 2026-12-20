@@ -347,6 +347,39 @@ The balance layer is untouched: every closing quad is two dominoes of one chain 
 increasing order, so consecutive O-dominoes still form the bank's AP quads), or contains the
 hole pair, or is the window quad; there is no long-range repair quad.
 
+### 4.5 The construction as an algorithm (for re-implementation; nothing new)
+
+Input n ≥ 262, N = 2n, r = n mod 8.
+
+1. *Columns.* The bases are the x ≤ N with odd part k ≤ N/4; column k = {k·2^i ≤ N}, of
+   L_k = ⌊log₂(N/k)⌋ + 1 cells. Heights to tile: column 1 has height t = ⌊log₂N⌋ (its cell 1
+   is not tiled), t − 1 if r = 6 (the cell 2^t is not tiled either: 1 gets the exponent 2^t);
+   if ε = 1, column p has height L_p − 1 (its cell p is not tiled); every other column k has
+   height L_k. m, F, H = the number of these heights that are odd, ≡ 1, ≡ 2 (mod 4).
+2. *Parameters.* σ, τ, |S|, ε, ι, m′ = m − ι; p (ε = 1); h, c, a by (h); x₀, b_low, y₀ by (t).
+3. *Families* as in 4.1: a − F A-triples (i ≥ F), F fives on the A-triples i < F, c C-triples,
+   H sixes, for ε = 1 the gadget (base p² ↦ exponent e = σ + 2a; base p ↦ exponent 2e, other
+   side), for r = 2 the triple {1, N − 2 ‖ N − 1}.
+4. *Free set* = exponents not used in 3; its runs are those of the table in 4.1.
+5. *Loose exponent*: z = N − 1 if r ∈ {1, 4, 7}; z = top of W if r ∈ {0, 3, 5}; goes to the
+   cell 1.
+6. *Hole pair* (ε = 1): if p² − 2 and p² + 2 are free and the part of R1 below p² has odd
+   length, take the pair {p² − 2, p² + 2}.
+7. *Dominoes*: cut every remaining run from its bottom into pairs {x, x + 2} (O), {y, y + 4} (V).
+8. *Window quad*: if the number of O-dominoes is odd, with w = the bottom of W: if
+   {w + 1, w + 3} is a domino, form the quad {w, w + 4 ‖ w + 1, w + 3}; otherwise form
+   {w, w + 4 ‖ w − 1, w + 5} and make {w + 1, w + 3} a domino.
+9. *Fives*: five i = {s_i, v_i, x + 4 ‖ b_i + 4, x} for F pairs (x, x + 4): the hole pair, the
+   V-dominoes, then pairs of consecutive O-dominoes {x, x+2}, {x+4, x+6} of one run re-cut as
+   {x, x+4}, {x+2, x+6} (`closure.py` takes them from the top of the O chain).
+10. *Quads*: the remaining pairs of each difference (2, 4, and 1 for the window quad written as
+    two pairs {w, w+1}, {w+3, w+4} resp. {w−1, w}, {w+4, w+5}) are even in number; sort them
+    and join consecutive ones.
+11. Packing and balance: G's TILING3 §6–§7 (unchanged, not this document's subject).
+
+In structural terms (PARITY.md): steps 2 and 5 are "clear the leaves of the path R1 — R3 — R2
+and give the odd tops to the cell 1"; θ = 1 iff the O chain has odd length.
+
 ## 5. The design decisions, questioned (N2)
 
 * **Why are there odd runs at all?** Because the three block boundaries (b′ block, six block,
@@ -378,7 +411,32 @@ hole pair, or is the window quad; there is no long-range repair quad.
 All checks are exact (`lite.check`: 1..2n used once as base or exponent, every prime exponent
 balanced). The closure never searches and has no fallback.
 
-RESULTS_PLACEHOLDER
+| what | implementation | parameters / variants | range | fallback search? | verification | result | data file |
+|---|---|---|---|---|---|---|---|
+| **full construction, every n** | `closure.py` at commit e153b4d (builder = G's v3.0 families + §4.1 slides + §4.2 closure; packing and balance = G's code unchanged) | square rule `auto`: largest odd square ≤ N/2; if it is not in a free run, the next larger odd squares in turn (square only; the closure has no variant) | every n ∈ [262, 20000], all classes mod 8 (19739 values) | **none** in the closure; the square rule went beyond the first candidate for 13 values n ≤ 437 | `lite.check`: 1..2n each used exactly once as base or exponent; the exponent of every prime balanced (exact integers) | **1 failure: n = 265**; 19738 ok | `data/closure_262_20000.txt` (ends with the line `range 262..20000 step 1: failures 1 (last 265)` and the table of cases) |
+| same, pure rule p² ≤ N/2 | `closure.py --prule=half` (first run, LOG) | no fallback of any kind | every n ∈ [262, 3000] | none | same | 14 failures, all n ≡ 1 (mod 4), n ≤ 437 (list below); 0 for n ≥ 441 | LOG (run of commit eb741d5) |
+| same, large samples | `closure.py --big` at commit SAMPLES_COMMIT (balance = G's with a linear-time list filter) | `auto` (never beyond the first candidate) | SAMPLES_RANGES | none | `lite.check` + both products compared modulo five large primes | SAMPLES_RESULT | `data/closure_samples.txt` (a `COMPLETED` line per range) |
+| square in R2 instead of R1 | `closure.py --prule=g` (G's rule: odd square nearest 5N/8; rules (h): c even, (t) as §4.3) | no fallback | PRULEG_RANGE | none | `lite.check` | PRULEG_RESULT | `data/closure_prule_g.txt` |
+| parities and positions (Theorem 4, §4.4), no building | `parity.py` at commit SAMPLES_COMMIT: closed formulas of §4.1 | square = largest odd square ≤ N/2 | every n ∈ [262, 10⁷] | — | each obligation of §4.2/§4.4 evaluated exactly; cross-checked against `closure.build` (m, F, H, h, c, a, x₀, six start) for the 2225 buildable n ∈ [262, 2500] | parities: **0 violations**; positions: only "square in R1", 14 times, last n = 437 | `data/parity_262_10000000.txt` |
+| tiling group (Theorem 2) | `tilegroup.py 120` (exact integer row reduction of all quad relations) | — | every even N ∈ [16, 120] | — | order of Z^E/⟨quads⟩ | order 8 for E(N) and for its odd part for every even N ∈ [22, 120] (N = 16, 20: too few quads, group infinite) | `data/tilegroup_120.txt` |
+| Theorem 5 | `tilegroup.py` brute force | — | all 725 intervals inside [1, 40] with ≤ 20 elements | — | exhaustive search for a quad partition | criterion exact | same file |
+
+**The small n (complete list).** For n ≡ 1 (mod 4) the pure rule "largest odd square ≤ N/2"
+fails exactly for n ∈ {265, 269, 273, 277, 281, 285, 345, 349, 353, 357, 425, 429, 433, 437}:
+the square (225, 289, 361 respectively) lies in the C-run's s′ block, below R1 (§4.4: R1 has
+width ≈ N/12, the gap between odd squares is 2.83√N). With the next larger squares (hole in R2
+or R3, rules of §4.3) 13 of the 14 are built; **n = 265 remains**: its odd squares are 225
+(s′ block), 289 (b′ block), 361 and 441 (in the six block, resp. the A-run's b block, of the
+layouts adapted to them) and 529 = N − 1, which rule (top) gives to z. No other n in
+[262, 20000] fails for any reason. All of these lie in the Lean-certified range n ≤ 5397.
+
+**What the closure used** (from the case table of the sweep): h and the six start are
+functions of n mod 8 (PARITY §3); the hole pair is used for every n ≡ 1 (mod 8) and never for
+n ≡ 5; the window quad is used for half of the n in every class — it is a function of n mod 16
+(used iff n mod 16 ∈ {0, 2, 3, 5, 6, 9, 12, 15}; TESTED n ∈ [440, 2200)).
+
+TESTED is not PAPER: Theorem 4's parities are proved for all n; the positions (§4.4) are proved
+for N ≥ 2000 *assuming G's Lemma C3*, and checked exactly for n ≤ 10⁷.
 
 ## 7. The picture, the five sentences, a worked example
 
@@ -409,7 +467,28 @@ even-on-both-sides position or its two neighbours, 4 apart, are a ready-made pai
 (5) Because the two chains interleave symmetrically around every multiple of 4, one "window"
 quad mixing them repairs the count mod 4 whenever the invariant Z/4 ⊕ Z/2 demands it.
 
-**Worked example.** EXAMPLE_PLACEHOLDER
+**Worked example.** **n = 262** (N = 524, n ≡ 6 mod 8: no loose exponent, no square;
+`python closure.py --show 262`). σ = 133, τ = 261, |S| = 65; m = 43, F = 8, H = 4.
+
+* Slides: c₀ = 65 − 43 = 22 is even, so h = 0, c = 22, a = 21. x₀ = 2·133 + 84 = 350,
+  b_low = 3·133 + 42 − 2 = 439 ≡ 3 (mod 4), so y₀ = x₀ − 3 = 347 (t = 1). |O| = 196 is even:
+  N − 1 stays.
+* O chain: A-run s 133…173 | C-run s′ 175…217 | **R1 = 219…261 (22)** | C-run b′ 263…305 |
+  **R2 = 307…345 (20)** | sixes 347…377 | **R3 = 379…437 (30)** | A-run b 439…463 |
+  **domino 465, 467** | fives 469…483 | **R4 = 485…523 (20)**.
+  V chain: A-run v 266…346 | sixes 350…378 | **W = 382…434 (14)** | C-run v′ 438…522.
+* Every free run is even: 46 + 1 = 47 O-dominoes and 7 V-dominoes. 47 is odd, so the window
+  quad at the bottom of W is used: {382, 386 ‖ 383, 385} (t = 1; 382 + 386 = 383 + 385).
+  Left: 46 O-dominoes, 6 V-dominoes.
+* The 8 fives take the 6 V-dominoes and one re-cut block of R4 ({517, 521}, {519, 523});
+  the remaining 44 O-dominoes pair into 22 quads. Total: 23 quads + 8 pairs = 108 exponents =
+  22 + 20 + 30 + 2 + 20 + 14. Exact check: ok.
+
+**n = 441** (N = 882, n ≡ 1 mod 8: square and loose exponent; `--show 441`). p = 21, p² = 441 =
+τ. c₀ = 34 must become odd (the square is in R1): h = 1, c = 33, a = 43; t = 1; |O| is odd:
+z = N − 1 = 881. R1 = 375…443 has 35 elements and the hole 441 cuts it into 375…439 (33) and
+{443} (1): both odd, so the hole pair {439, 443} is used (it goes to a five). R2 (52), R3 (42),
+domino, R4 = 837…879 (22), W (22) are even; the window quad is used. Exact check: ok.
 
 ## 8. Every exceptional rule that remains (honest list)
 

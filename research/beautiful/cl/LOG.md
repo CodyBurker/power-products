@@ -16,3 +16,26 @@
   First run: every n in [262, 3000] passes the exact check except 14 values n ≤ 437, n ≡ 1 mod 4,
   where the square rule 'half' (largest odd p with p² ≤ N/2) puts p² into the C-run's s′ block
   (a square-rule matter, not a closure matter).
+
+## 2026-12-20 (later) — sweep complete, theory written, adjustments 3 and 4
+
+* Sweep `closure.py 262 20000` (commit e153b4d): 19739 values, 1 failure (n = 265; no odd square
+  in a free run; 529 = N − 1 is z). 13 further n ≤ 437 need the second or third candidate square.
+* `--prule=g` (hole in R2) and `sqscan.py`: the same closure works with the hole in R1, R2 or R3;
+  never in R4 (explained by the conservation law of the path, PARITY §3).
+* G pushed v3.1 in parallel (flush layout, residue table, P-host quads; TESTED from n = 726).
+  Compared in CLOSURE §5: the flush layout loses slide (h).
+* Dead end / correction of the orchestrator's (d): a layout with the A-run flush at N − 1 has no
+  slack at the top unless c is *defined* by flushness (G did that); mirror symmetry of the free
+  set is impossible.
+* Correction of the orchestrator's (a): the class-1 count is not an obstruction for two chains
+  (tiling group Z/4 ⊕ Z/2 only); it is a law about the *type* of quads (forces the window quad).
+* `parity.py`: closed formulas; parities hold for every n ≤ 10⁷, positions fail only for the
+  14 small square cases. Paper threshold N ≥ 2000 from Lemma C3.
+* `tilegroup.py`: group order 8 for every even N in [22, 120]; Theorem 5 brute force.
+* Window quad use is a function of n mod 16 ({0, 2, 3, 5, 6, 9, 12, 15}).
+* Adjustment 3: PARITY.md (F₂ system with constant effect vectors; graph = path + sink;
+  laws L1–L3 with one-line proofs; general theorem A/B/C; negative findings).
+* Adjustment 4 (Lean-first): next, `Slide/Parity.lean` in the shared worktree.
+* Note: `closure.py` now carries a copy of G's `balance` with a linear-time list filter (the
+  original `it not in bank` is quadratic; same result), needed for n ≈ 10⁶.
