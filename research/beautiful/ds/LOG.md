@@ -27,3 +27,31 @@ Type constraints found on paper before coding: x + x' ≡ 2 (mod 4) forces δ ev
 runs need T_s even ((h'): 8 = 3 + 5 instead of 4 + 4 on one column when the count is odd); the
 bottom V-gap has δ/2 elements, so δ ≡ 0 (mod 4) ((d): δ ∈ {T_s, T_s + 2}).
 First run: n = 4096..4103 all pass the exact check (first attempt, no tuning).
+
+## 4. Test record (exact check = build.verify: permutation of 1..2n and prime-by-prime equality; no search, no fallback)
+
+| what | implementation | range | failures | completion line / file |
+|---|---|---|---|---|
+| SS (odd fives, parity switch) | `ss.py` | every n ∈ [30, 2000] | 198, last at n = 869 (reasons below) | `data/ss_sweep_30_2000.txt` |
+| SS | `ss.py` | every n ∈ [2001, 12000] | 0 | `data/ss_sweep_2001_12000.txt` (`COMPLETED`) |
+| SS | `ss.py --step 37` | n = 12001, 12038, … ≤ 40000 (757 values, all residues mod 16) | 0 | `data/ss_sample_12001_40000_step37.txt` |
+| SS | `ss.py --step 4001` | n = 40001, …, ≤ 300000 (65 values) | 0 | `data/ss_sample_40001_300000_step4001.txt` |
+| B1 on free sixes (even orders, no parity switch) | `b1.py --free6` | every n ∈ [438, 8000] | 0 | `data/b1_free6_438_8000.txt` |
+| counts behind the L1 kills | `counts.py` | every n ∈ [438, 6000] | — | `data/counts_438_6000.txt` |
+
+SS failures below 870 by reason (n ∈ [30, 869]): square p² ≤ 7N/8 lands on the y-run (62; the
+last ones), no column for the trade (h') (52, small n), no V-domino in the top run for the
+window quad (39), odd run (29), window O-pair (13), slide (2), greedy (1). The square rule
+(largest odd p with p² ≤ 7N/8) is untuned; it is what sets 870.
+
+## 5. Free sixes below 438 (N's `build.py --free6`, n ∈ [3, 437]; scratch run, 106 failures)
+* n ≢ 1 (mod 4): last failure n = 122.
+* n ≡ 1 (mod 4): last failure that is not the square: n = 85; the 30 failures in [209, 437] are
+  all "p² (largest odd square ≤ n) is not in R1".
+So the threshold 438 of the rules is the square rule alone; everything else works from 123.
+
+## 6. B1: every tile can be stacked with even torque (PAPER + TESTED)
+D(tile) = Σ position · sign · exponent ≡ Σ of the positions of the odd exponents (mod 2).
+Triple: even exponent in the middle. Five: s, v, b+4 on positions 4, 0, 2. Free six: already
+even. Quads within one chain: always even. A quad with two odd exponents (window quad, hole pair
+against a V-domino): the odd exponents two cells apart. Then Σ D is even with no parity switch.

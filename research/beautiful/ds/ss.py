@@ -18,14 +18,15 @@ SS layout (no fold):
 Every choice is a rule; a violated obligation raises Fail; the result is checked against the
 ORIGINAL statement by build.verify (permutation of 1..2n, prime-by-prime equality).
 
-Usage:  ss.py N [--full]      |      ss.py LO HI [-q] [--step K]
+Usage:  ss.py N [--full] [--even]      |      ss.py LO HI [-q] [--step K] [--even]
+--even: proposal B1 (every tile stacked with even torque; no parity switch).
 """
 import sys
 from math import isqrt
 from build import Fail, oddpart, runs_of, torque, verify
 
 
-def build_ss(n, sq_num=7, sq_den=8):
+def build_ss(n, sq_num=7, sq_den=8, even=False):
     N = 2 * n
     r8 = n % 8
     eps = 1 if n % 4 == 1 else 0
@@ -98,10 +99,13 @@ def build_ss(n, sq_num=7, sq_den=8):
         a, b, c = xX + 2 * k, xX + 2 * F + 2 * k, xX + 4 * F + 2 * k
         y, v = y0 + 2 * k, v0 + 4 * k
         take([a, b, c, y, v], "five")
-        fives.append([(c, +1), (v, -1), (b, +1), (y, -1), (a, +1)])       # torque v - y - 8F
+        if even:
+            fives.append([(y, -1), (a, +1), (b, +1), (c, +1), (v, -1)])   # torque 4F - 2(v - y), even
+        else:
+            fives.append([(c, +1), (v, -1), (b, +1), (y, -1), (a, +1)])   # torque v - y - 8F, odd
     if iota:
         take([N - 2, N - 1], "1-triple")
-        triples.append(('one', [(1, +1), (N - 1, -1), (N - 2, +1)]))
+        triples.append(('one', [(1, +1), (N - 2, +1), (N - 1, -1)] if even else [(1, +1), (N - 1, -1), (N - 2, +1)]))
     z = None
     if r8 in (1, 4, 7):
         z = N - 1
@@ -202,6 +206,10 @@ def build_ss(n, sq_num=7, sq_den=8):
             (A, A2), (B, B2) = quads[qi]
             qi += 1
             it = dict(col=k, pos=pos, tile=[(A2, -1), (A, +1), (B2, +1), (B, -1)], kind='quad')
+            if even and A2 - A == 1:              # window quad: the two odd exponents two cells apart
+                it['tile'] = [(A2, -1), (A, +1), (B, -1), (B2, +1)]
+            elif even and (A - B) % 2:            # an O-pair against a V-pair: likewise
+                it['tile'] = [(A2, -1), (B2, +1), (A, +1), (B, -1)]
             if A2 - A == 2 and B == A + 4:
                 it['kind'] = 'coin'
                 it['x'] = A
@@ -215,7 +223,11 @@ def build_ss(n, sq_num=7, sq_den=8):
     if len(bank) < 2:
         raise Fail("bank: fewer than 2 coins")
     info['switched'] = False
-    if sum(torque(it['tile']) for it in others) % 2:
+    if even:
+        for it in items:
+            if torque(it['tile']) % 2:
+                raise Fail(f"odd torque: {it['kind']}")
+    elif sum(torque(it['tile']) for it in others) % 2:
         for it in others:
             g = it['tile']
             if it['kind'] == 'triple' and g[0][0] != 1:
@@ -297,7 +309,7 @@ if __name__ == "__main__":
         args = args[:2]
     if len(args) == 1:
         n = args[0]
-        lhs, rhs, info = build_ss(n)
+        lhs, rhs, info = build_ss(n, even='--even' in flags)
         ok = verify(n, lhs, rhs, big=n <= 3000)
         print(summary(info))
         print("exact check against the original statement:", "OK" if ok else "FAILED")
@@ -311,7 +323,7 @@ if __name__ == "__main__":
         for n in range(lo, hi + 1, step):
             cnt += 1
             try:
-                lhs, rhs, info = build_ss(n)
+                lhs, rhs, info = build_ss(n, even='--even' in flags)
                 if not verify(n, lhs, rhs):
                     raise Fail("CHECK FAILED")
             except Fail as ex:

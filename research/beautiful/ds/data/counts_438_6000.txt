@@ -1,0 +1,6 @@
+c3_minus_Vlow   min     -1 (n = 445)   max      1 (n = 438)   positive for 2086 of 5563 n
+T_minus_Vlow    min      2 (n = 453)   max     51 (n = 5922)   positive for 5563 of 5563 n
+T_minus_Vhigh   min      2 (n = 449)   max     51 (n = 5922)   positive for 5563 of 5563 n
+slide_m         min    -14 (n = 5461)   max     13 (n = 2730)   positive for 2290 of 5563 n
+ss_room         min     10 (n = 442)   max    209 (n = 5973)   positive for 5563 of 5563 n
+range 438..6000; COMPLETED
