@@ -178,3 +178,29 @@ Not done in round 3: CL's Theorem 5 (intervals of Z∖4Z) and Lemma C3. The C3 p
 - Linear base predicate (no odd-part function): `decide`-friendly and directly the chains O, V.
 - Signs are `Bool` sides; mirroring = `flipB` (exchange sides), which negates D.
 - Tiles are lists; D uses offsets, so it is placement-independent (`wsum_shift`).
+
+## Round 4 (2026-12-20): chains, families, board, D bounds — all LEAN
+
+All files are in the top-level Lake library `LN/` (branch `exp/slide-lean`); `lake build LN` passes;
+`research/beautiful/ln/build.sh` prints axioms (only propext, Classical.choice, Quot.sound) and
+greps for forbidden words.
+
+| claim | Lean name | file | status |
+|---|---|---|---|
+| exponents = O-chain ⊔ V-chain, closed forms σ, nO, v₀, nV, τ | `frameExps_perm_chains`, `sigma_spec`, `vzero_spec`, `tau_spec`, `oChain_top`, `vChain_top` (needs `6 ≤ N`; at N = 4 the V-chain is empty) | `LN/Chains.lean` | LEAN |
+| run membership in omega form | `mem_run2`, `mem_run4`, `mem_run8`, `nodup_run`, `run_succ_left/right`, `run_mul`, `run_congr_start` | `LN/Chains.lean`, `LN/Families.lean` | LEAN |
+| I1/I2/I3 blocks zero-sum, lengths, exact D | `tripleBlock(_')_ssum/_D`, `fiveBlock_ssum/_D`, `six1/six3_ssum/_D`, `sixBlock_ssum` | `LN/Families.lean` | LEAN |
+| A-run of triples = 3 runs | `aTriples_exps`: `~ run s0 2 k ++ run vb 4 k ++ run (s0+vb+2(k−1)) 2 k` | `LN/Families.lean` | LEAN |
+| A-run of fives = 3 runs + the d-4 pairs | `aFives_exps` (b shifted by 4) | `LN/Families.lean` | LEAN |
+| C-run = 3 runs | `cTriples_exps`: `~ run s0 2 k ++ run b0 2 k ++ run (s0+b0) 4 k` | `LN/Families.lean` | LEAN |
+| H sixes on windows `[y+8j, y+8j+7]` | `sixes1_exps` (`~ run y 2 (4H) ++ run (y+1) 4 (2H)`), `sixes3_exps` (`run (y+3) 4 (2H)`) | `LN/Families.lean` | LEAN |
+| heights | `height_ge_three`, `height_ge_three_of_mem`, `height_one` | `LN/Board.lean` | LEAN |
+| uncovered cells | `length_uncoveredU`, `length_uncoveredU_of`, `length_uncoveredU_single` | `LN/Board.lean` | LEAN |
+| board count per class | `hcount_iff` (`#bases + P = u + n`), `hcount_of_class`, `hcount_loose03` (P=u=1), `hcount_square1` (P=3,u=2), `hcount_nil2` (P=0,u=1), `hcount_loose2` (P=1,u=2) | `LN/Board.lean` | LEAN |
+| parity switch | `triple_parity_switch` (D' − D = 3s; opposite parity for odd s), `tripleBlock_perm` | `LN/DBounds.lean` | LEAN |
+| \|D\| ≤ 3N per tile type | `tripleBlock_absD`, `tripleBlock'_absD`, `fiveBlock_absD`, `six1/six3_absD`, `pairBlock_absD` (pair + hole-pair quads), `apBlock_absD`, `windowQuadA/B_absD`, `oneTriple_absD`/`oneTriple_D` (D = N − 3) | `LN/DBounds.lean` | LEAN |
+| LA's block orders (Slide/Layout.lean) | `fiveLA` (D = v−s−x−12), `six1LA` (D = −y−11), `six3LA` (D = 2−y), `winLA0` (D = −7), `winLA1` (D = 5): ssum, D, \|D\| ≤ 3N, perms to the Families blocks; `sixes1LA_exps`, `sixes3LA_exps`, `bexps_map_perm`, `bexps_zipWith_perm`, `aPairs_eq_map`, `oneTriple_eq` | `LN/LayoutBlocks.lean` | LEAN |
+
+Notes. LA's `aTriple i` and `cTriple j` are `tripleBlock` by `rfl` (`bA = sA + vA`). The round-3
+`windowQuad` order has D = −4w − 7 (≈ 4N): do not use it in F; LA's `windowBlock` orders (D = −7, 5)
+or `windowQuadA/B` (D = 5, 3) are fine. Not done: CL Theorem 5 (task 5, optional).

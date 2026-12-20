@@ -110,18 +110,20 @@ theorem solution_of_inventory_unsorted … (F unordered)
 ```
 (TILING3 §7: M = 3N, and the small items include the c C-triples, Σ = 4c² ≥ 3N.)
 
-## Summary of new reusable lemmas (proposed statements)
+## Summary of new reusable lemmas (round 4 status: Lean names)
 
-| lemma | statement (sketch) | effort |
+| lemma | statement (sketch) | status / Lean name (file) |
 |---|---|---|
-| `height_ge_three` | `1 ≤ k → 4*k ≤ N → 3 ≤ height N k` | S |
-| `length_uncoveredU` | `(uncoveredU N start use).length = ((oddCols N).map fun k => start k + (height N k - start k - use k)).sum` | S |
-| `frameExps_perm_chains` | `(frameExps N).Perm (run σ 2 nO ++ run v₀ 4 nV)` with explicit σ, v₀, nO, nV | S–M |
-| `aRun_exps`, `cRun_exps`, `sixes_exps` | the exponents of a family are 2–3 runs (perm) | S each |
-| `tripleBlock_ssum`, `fiveBlock_ssum`, `sixBlock_ssum` | the identities I1, I2, I3 as `ssum = 0` | S |
-| `triple_parity_switch` | two orders of an A-triple have D of opposite parity | S |
-| `greedy_of_sorted` + unsorted wrapper | above | S–M |
-| Lemma C3 | `\|classCount − N/12\| ≤ ½log₂N + 3` etc., in integer form `12·m ≤ N + 6·(log₂N + 6)` and conversely | M |
+| `height_ge_three` | `1 ≤ k → 4*k ≤ N → 3 ≤ height N k` | **LEAN** `height_ge_three`, `height_ge_three_of_mem`, `height_one` (`LN/Board.lean`) |
+| `length_uncoveredU` | `(uncoveredU N start use).length = Σ_k (start k + (height − start − use))` | **LEAN** `length_uncoveredU`, `length_uncoveredU_of`, `length_uncoveredU_single` (`LN/Board.lean`) |
+| `hcount` per class | `#bases + P = u + n`; n%4 ∈ {0,3}: P = u; n%4 = 1: P = u + 1; n%4 = 2: P + 1 = u | **LEAN** `hcount_iff`, `hcount_of_class`, `hcount_loose03`, `hcount_square1`, `hcount_nil2`, `hcount_loose2` (`LN/Board.lean`) |
+| `frameExps_perm_chains` | `(frameExps N).Perm (run (sigma N) 2 (nO N) ++ run (vzero N) 4 (nV N))`, closed forms `sigma = 2((N/4+1)/2)+1`, `nO = (N+1)/2 − (N/4+1)/2`, `vzero = 4((N/2+2)/4)+2`, `nV = (N+2)/4 − (N/2+2)/4`, `tau = 2((N/2+1)/2) − 1` | **LEAN** `frameExps_perm_chains`, `sigma_spec`, `vzero_spec`, `tau_spec`, `oChain_top`, `vChain_top`, `mem_run2/4/8`, `nodup_run`, `run_succ_left/right` (`LN/Chains.lean`) |
+| `aRun_exps`, `cRun_exps`, `sixes_exps` | the exponents of a family are 2–3 runs (perm) | **LEAN** `aTriples_exps`, `aFives_exps`, `cTriples_exps`, `sixes1_exps`, `sixes3_exps` (`LN/Families.lean`); LA's orders: `sixes1LA_exps`, `sixes3LA_exps`, `fiveLA_perm`, `aPairs_eq_map` (`LN/LayoutBlocks.lean`) |
+| `tripleBlock_ssum`, `fiveBlock_ssum`, `sixBlock_ssum` | the identities I1, I2, I3 as `ssum = 0` | **LEAN** (`LN/Families.lean`); LA's orders `fiveLA_ssum`, `six1LA_ssum`, `six3LA_ssum`, `winLA0/1_ssum` (`LN/LayoutBlocks.lean`) |
+| `triple_parity_switch` | the two orders of a triple: `D` differ by `3s`, opposite parity for odd `s` | **LEAN** `triple_parity_switch`, `tripleBlock_perm` (`LN/DBounds.lean`) |
+| `\|D\| ≤ 3N` per tile | triples, fives, sixes, pair / hole-pair quads, AP quads, window quads, 1-triple | **LEAN** `*_D` (exact) and `*_absD` (`LN/DBounds.lean`, `LN/LayoutBlocks.lean`) |
+| `greedy_of_sorted` + unsorted wrapper | above | **LEAN** (`LN/Greedy.lean`, round 3) |
+| Lemma C3 | `\|classCount − N/12\| ≤ ½log₂N + 3` etc. | agent LC: `Slide/Count.lean` (LEAN per LC's commit b216ca4) |
 | CL Theorem 4 (parity table) | for each n mod 8: the run lengths' parities | M (finite case analysis + definitions) |
 
 Already LEAN for this map: `closure_pairs`, `closure_runs`, `pairUp_spec`, `orun_perm`,
