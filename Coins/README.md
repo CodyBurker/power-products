@@ -7,7 +7,15 @@ files of `FC/` (`FC/Frame`, `FC/Crumbs`, `FC/Shed`, `FC/Greedy`) only: no import
 
 Status words: **LEAN** = built after the last edit, axioms printed (propext, Classical.choice,
 Quot.sound only); **TESTED** = computation with an evidence record below; anything else is a plan.
-**Nothing in `Coins/` is a proof of the conjecture yet.**
+**State (2026-12-20):** all five obligations are closed. `Coins.coins_solutions : ∀ n, 4096 ≤ n →
+Nonempty (Solution n)` is **LEAN** (`scripts/check_coins.sh --closed` passes: 10 modules, 15 files
+clean, 182 theorems on the three standard axioms, five obligations proved). The statement for
+every `n ≥ 3`, `PowerProducts.power_products_coins : PowerProductConjecture`
+(`PowerProductsCoins.lean`, certificates for `3 ≤ n ≤ 4095`), has been checked **only with direct
+`lean`** against the certificate oleans of another worktree (0 errors, standard axioms); it has
+**not** been built with `lake build PowerProductsCoins` in this worktree (no certificate build
+here). Until `scripts/check_coins.sh --full --closed` has been run, call it "checked directly",
+not LEAN.
 
 ## Files
 
@@ -19,7 +27,12 @@ Quot.sound only); **TESTED** = computation with an evidence record below; anythi
 | `Coins/Main.lean` | `solution_of_specs`, `coins_of_obligations` (conditional on the five obligations) | LEAN (conditional) |
 | `Coins/Count.lean` | LC's Lemma C3 (copy), `count_obl` | LEAN |
 | `Coins/Cover.lean` | `cover_obl`: ladders as segments (`oChain`, `vChain`), families as runs (`T3_exps`, `T5_exps`, `T6_exps`), free runs (`closure0`) | LEAN |
-| `scripts/check_coins.sh` | audit: untouched spec/proof/LN, build, placeholder scan, imports (no Slide/Free6), axioms of every theorem, proved/open obligations (`--closed` fails if one is open) | passes, 3 obligations open |
+| `Coins/Balance.lean` | `balance_obl`: torques of the blocks, `hF`, `hM` (M = 6N), `hsmall`/`hE` from the `T − 1` plain triples of torque `Δ`, `hpar` from `switch` | LEAN |
+| `Coins/Room.lean` | **Agent D's** room arithmetic: copy of `research/beautiful/d6/lean/KRoom.lean` (`exp/adj6-d-bounds`, 702afd7), namespace `Coins.KRoom`, import reduced to `LN.TileFrame`: `k_room`, `k_room_sq`, `B.change`, `Q.change`, `B.offset` | LEAN |
+| `Coins/Position.lean` | `position_obl`, `capacity_obl`: `kbase`, `ksq` (the layout's numbers satisfy D's hypotheses), `root_spec`, `length_bank_ge` | LEAN |
+| `Coins/Final.lean` | `coins_solutions : ∀ n, n₀ ≤ n → Nonempty (Solution n)` | LEAN |
+| `PowerProductsCoins.lean` (library `PowerProductsCoins`) | `power_products_coins : PowerProductConjecture`; certificate chain copied from `PowerProductsSlide.lean` (namespace `CoinsCerts`) | checked with direct `lean` only (see above) |
+| `scripts/check_coins.sh` | audit: untouched spec/proof/LN, build, placeholder scan, imports (no Slide/Free6), axioms of every theorem, proved/open obligations (`--closed` fails if one is open; `--full` also builds `PowerProductsCoins`) | `--closed` passes; `--full` not run here |
 
 Change in `FC/` made for this library: the square's exponent is now a parameter `e` of
 `FC.squarePieces`, `FC.pieces`, `FC.solution_of_crumbs`, `FC.solution_of_crumbs_unsorted`
@@ -99,21 +112,41 @@ by `FC.solution_of_crumbs_unsorted`. Proved in `Main` from the definitions: shap
 | obligation | statement | status |
 |---|---|---|
 | `CountObl` | `∀ n, CountSpec n` (Lemma C3, shape of `count_adjusted`, j = 2) | **LEAN**: `count_obl` (`Coins/Count.lean`; LC's lemma copied from `Slide/Count.lean`) |
-| `PositionObl` | `n ≥ n₀ → CountSpec n → Position P`: I1 `om + 4F ≤ 2τ + 4`, I2 `de + 2F ≤ top`, I3 `8H ≤ Δ`, `1 ≤ T`, square window | open (Agent D's `KRoom.lean`: `k_room`, `k_room_sq`) |
-| `CapacityObl` | `… → Capacity P`: `Δ + 20 ≤ 10·#bank`, `45N ≤ T·Δ` | open (D's `B.change`, `Q.change`, `B.offset`; needs `#bank ≥` coins of the top O-run) |
+| `PositionObl` | `n ≥ n₀ → CountSpec n → Position P`: I1 `om + 4F ≤ 2τ + 4`, I2 `de + 2F ≤ top`, I3 `8H ≤ Δ`, `1 ≤ T`, square window | **LEAN**: `position_obl` (`Coins/Position.lean`, by Agent D's `k_room`, `k_room_sq`) |
+| `CapacityObl` | `… → Capacity P`: `Δ + 20 ≤ 10·#bank`, `45N ≤ T·Δ` | **LEAN**: `capacity_obl` (`Coins/Position.lean`, by D's `B.change`, `Q.change`, `B.offset` and `length_bank_ge`) |
 | `CoverObl` | `n ≥ n₀ → Position P → CoverSpec P` (`hexps`) | **LEAN**: `cover_obl` (`Coins/Cover.lean`) |
-| `BalanceObl` | `… → BalanceSpec P`: `hF`, `hM` (M = 6N), `hsmall`, `hE`, `hpar` | open |
+| `BalanceObl` | `… → BalanceSpec P`: `hF`, `hM` (M = 6N), `hsmall`, `hE`, `hpar` | **LEAN**: `balance_obl` (`Coins/Balance.lean`) |
 
-Hints for the provers. `Position` is stated with `P.om = 2a₀ + Δ + 4T`, `P.de + 2F = a₀ + 2Δ + 2T
+Notes on the proofs. `Position` is stated with `P.om = 2a₀ + Δ + 4T`, `P.de + 2F = a₀ + 2Δ + 2T
 + 8F`, `P.Δ = 4·((T+1)/2)` (= D's `2T + 2(T mod 2)`), `P.top = p²` or `N + 1` (D's I2 for d = −1
-gives `≤ p² + 1`; both sides are odd). `BalanceSpec`: `hM` from cover (every exponent is `≤ N`:
-the pattern `le_of_hexps` of `FC/Balance.lean`) and the explicit torques; `hsmall`, `hE` from
-`Capacity` and the `T − 1` plain triples of torque `Δ` (pattern: `cRun_abs`, `hsmall`, `hE` of
-`FC/Balance.lean`, and `FC.torque_le_of_le_ten`); `hpar` from `switch` and `T ≥ 1`
-(`tripleBlock'_D`: the last triple's torque changes by `2x + y`, odd).
+gives `≤ p² + 1`; both sides are odd). `hsmall` and `hE` use only `Capacity.offset`
+(`45N ≤ T·Δ`: ten crumbs on levels `≤ 9`) and the `T − 1` plain triples; `Capacity.change` feeds
+the bank bound `hK`-side inequality of the frame. `hpar`: the last triple in the order `w, x, y`
+changes the torque by an odd number.
 
-## Plan (step 3)
+Threshold. `n₀ = 4096` is kept (the certificates reach 4099, so nothing is gained by lowering).
+Where it is used: `ksq` (the square window `32p ≤ n`), D's `k_room`/`B.offset` (D states them
+from 1024 / 3072), and the crude bound `M = 6N` in `hsmall`. D's estimate is that the room
+arithmetic alone would allow `n₀ = 3072`; the tests above say the layout itself passes every
+check from 463. Not attempted.
 
-`Coins/Count.lean` (LC's Lemma C3, copied from `Slide/Count.lean`), `Coins/Room.lean` (Agent D's
-`KRoom.lean`), `Coins/Cover.lean`, `Coins/Balance.lean`, the root file with the certificates below
-`n₀`, `scripts/check_coins.sh`.
+## Audit (2026-12-20, head `f580a6b` + this README)
+
+`scripts/check_coins.sh --closed`:
+```
+== (a) ok: existing proof identical to origin/master (930b00c); LN/ identical to origin/exp/slide-lean (1d9d65b)
+== (b) ok: 10 modules of Coins/
+== (c) ok: 15 files clean
+== (d) ok: imports stay inside Coins/, FC/{Frame,Crumbs,Shed,Greedy}, LN/ (no Slide/, no Free6/)
+       ok: 182 theorems, axioms within {propext, Classical.choice, Quot.sound}
+== (e) proved: CountObl, PositionObl, CapacityObl, CoverObl, BalanceObl
+       Coins.coins_solutions : ∀ n, 4096 ≤ n → Nonempty (Solution n) is PROVED
+ALL COINS CHECKS PASSED (Coins only; run with --full for PowerProductsCoins)
+```
+Root file: `LEAN_PATH="$(lake env printenv LEAN_PATH):<slide-lean worktree>/.lake/build/lib/lean"
+lean PowerProductsCoins.lean` — no error; `power_products_of_large`, `power_products_coins`:
+propext, Classical.choice, Quot.sound. **To do by whoever has a certificate build:**
+`scripts/check_coins.sh --full --closed`.
+
+Sizes: `Coins/` 1924 lines (of which `Count` 369 is LC's lemma, `Room` 167 is D's, `TestLayout`
+124 is the harness); generic `FC/` files used: Frame, Crumbs, Shed, Greedy.
