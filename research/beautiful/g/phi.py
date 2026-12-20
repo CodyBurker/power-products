@@ -2,7 +2,7 @@
 with those at 2N.  Phi doubles a run: [a, b] -> [2a - d, 2b + d]; at density level the picture
 is invariant; this prints the exact discrepancies  boundary(2N) - 2*boundary(N)."""
 import sys
-import tiling3
+import tiling3_search as tiling3
 
 NAMES = ['A s top', 'C s\' bottom', 'R1 bottom', 'C b\' bottom', 'R2 bottom', 'six bottom',
          'R3 bottom', 'A b bottom', 'R4 bottom', 'W bottom', 'W top']

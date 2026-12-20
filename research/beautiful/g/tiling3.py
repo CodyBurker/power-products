@@ -1,31 +1,68 @@
-"""Tiling v3 (Agent G, round 3): column 1 is an ordinary column; no junk.
+"""Tiling v3.1 (Agent G, round 3): column 1 is an ordinary column; no junk; NO search.
 
-Untrusted discovery aid + exact checker.  The construction is stated in TILING3.md.
+Untrusted discovery aid + exact checker for the construction of TILING3.md.  Every choice below is
+a rule; every 'need(...)' is a proof obligation of TILING3.md checked at this n (a violation is
+reported as a failure, never repaired by trying alternatives).
 
-Every column (column 1 included: levels 1..t) is a stack of zero-sum tiles: one head tile chosen
-by the height mod 4 (five / six / triple), then quads.  Cell 1 (level 0) carries z, or 2^t
-(n = 6 mod 8); for n = 2 mod 8 the number 1 is an exponent inside the triple {1, v | v+1}.
-The free set is cut into pairs; quads are two pairs with the same difference.
-
+Layout (fractions of N; S = odd (N/4, N/2], B = odd (N/2, N], V = 2S):
+  S: [C s'][A s][free P ...      B: ... P][C b'][Q1][sixes][Q2][A b + fives (hole) up to N-1]
+  V: [A v][W][six V's][C v']
 Usage: python3 tiling3.py LO HI [STEP] [--big] [-q] [-v]
 """
 import sys
 from math import isqrt
 from lite import odd, v2, check, Fail, reachable
 
-
-def runs(xs, d):
-    out = []
-    for x in sorted(xs):
-        if out and x == out[-1][1] + d:
-            out[-1][1] = x
-        else:
-            out.append([x, x])
-    return out
+SIX_TYPE = {0: 3, 1: 1, 2: 1, 3: 3, 4: 1, 5: 1, 6: 3, 7: 1}
 
 
-def build1(n, opts=None):
-    opts = opts or {}
+def need(cond, msg):
+    if not cond:
+        raise Fail("obligation: " + msg)
+
+
+class Runs:
+    """The free set as runs of the two chains (step 2 in O, step 4 in V)."""
+
+    def __init__(self, free):
+        self.R = []
+        for d, xs in ((2, sorted(x for x in free if x % 2)), (4, sorted(x for x in free if x % 2 == 0))):
+            for x in xs:
+                if self.R and self.R[-1][0] == d and x == self.R[-1][1] + d * self.R[-1][2]:
+                    self.R[-1][2] += 1
+                else:
+                    self.R.append([d, x, 1])
+
+    def find(self, x):
+        for r in self.R:
+            d, a, L = r
+            if (x - a) % d == 0 and a <= x <= a + d * (L - 1):
+                return r
+        raise Fail(f"obligation: {x} is free")
+
+    def off(self, x):
+        d, a, L = self.find(x)
+        return (x - a) // d
+
+    def top(self, r):
+        return r[1] + r[0] * (r[2] - 1)
+
+    def remove(self, xs):
+        for x in xs:
+            r = self.find(x)
+            d, a, L = r
+            k = (x - a) // d
+            self.R.remove(r)
+            if k > 0:
+                self.R.append([d, a, k])
+            if L - 1 - k > 0:
+                self.R.append([d, x + d, L - 1 - k])
+
+    def odd_runs(self):
+        return [r for r in self.R if r[2] % 2]
+
+
+def build(n, opts=None):
     N = 2 * n
     t = N.bit_length() - 1
     r8 = n % 8
@@ -35,124 +72,187 @@ def build1(n, opts=None):
         if 4 * k <= N:
             cols.setdefault(k, []).append(x)
     E = set(x for x in range(1, N + 1) if 4 * odd(x) > N)
-    fixed = {}                     # base -> signed exponent (outside the tiles)
+    fixed = {}
     cells = {k: list(c) for k, c in cols.items()}
-    cells[1] = [1 << i for i in range(1, t + 1)]          # levels 1..t
-    if r8 == 6:                    # (1, 2^t): the top of column 1 becomes the exponent of 1
+    cells[1] = [1 << i for i in range(1, t + 1)]          # column 1: levels 1..t
+    if r8 == 6:                                           # 1^(2^t)
         cells[1].pop()
         fixed[1] = 1 << t
     sigma = N // 4 + 1 + (N // 4) % 2
     tau = n - 1 + n % 2
+    eps = 1 if n % 4 == 1 else 0
+    iota = 1 if r8 == 2 else 0
     p = None
-    if n % 4 == 1:
-        # p^2: the odd squares in (N/4, N], nearest to 5N/8 first; variant k takes the k-th
-        ps = [q for q in range(3, isqrt(N) + 1, 2) if 4 * q * q > N]
-        ps.sort(key=lambda q: (abs(8 * q * q - 5 * N), q))
-        k = opts.get('pk', 0)
-        if k >= len(ps):
-            raise Fail("no p")
-        p = ps[k]
+    if eps:                                               # p^2 = largest odd square <= 3N/4
+        p = isqrt(3 * N // 4)
+        p -= (p % 2 == 0)
+        need(p >= 3 and 4 * p * p > N, "a square exists")
         cells[p] = cells[p][1:]
     Ls = {k: len(c) for k, c in cells.items()}
-    if min(Ls.values()) < 3:
-        raise Fail("column of height < 3")
+    need(min(Ls.values()) >= 3, "heights >= 3")
     m = sum(L % 2 for L in Ls.values())
     F = sum(L % 4 == 1 for L in Ls.values())
     H = sum(L % 4 == 2 for L in Ls.values())
-    eps = 1 if p else 0
-    one = 1 if r8 == 2 else 0       # the triple {1, v | v+1}
-    mm = m - one                    # odd tiles from the two runs
-    S = (tau - sigma) // 2 + 1
-    h = opts.get('h')
-    if h is None:                   # shift of the C-run's b' so that c is even
-        h = (S - mm - eps) % 2
-    c = S - mm - eps - h
+    mm = m - iota
+    s0, w0 = sigma + 2 * eps, 2 * sigma + 4 * eps
+    c2 = 4 * mm + s0 + w0 - N - 3                        # A-run flush with N - 1
+    need(c2 % 2 == 0 and c2 >= 0, "c integral")
+    c = c2 // 2
     a = mm - c
-    if a < F or c < 0:
-        raise Fail("a < F")
-    free = set(E)
-
-    def take(xs):
-        for x in xs:
-            if x not in free:
-                raise Fail(f"element {x} not free")
-            free.discard(x)
-    tiles = []                      # (kind, list of (value, sign)) ; sign pattern = one order
+    need(a > F, "a > F")
+    used = []
+    tiles = []
+    for j in range(c):                                    # C-run s' + b' = v'
+        s, v = s0 + 2 * j, 2 * tau - 4 * (c - 1 - j)
+        used += [s, v, v - s]
+        tiles.append(('tri', [(s, 1), (v, -1), (v - s, 1)]))
     fives = []
-    for i in range(a):              # A-run  s + v = b
-        s, v = sigma + 2 * i, 2 * sigma + 4 * (a - 1 - i)
-        if i < F:                   # five  s + v + (x+4) = (b+4) + x, pair (x, x+4) later
-            take([s, v, s + v + 4])
-            fives.append([s, v, s + v + 4])
+    for i in range(a):                                    # A-run s + v = b
+        s, v = s0 + 2 * c + 2 * i, w0 + 4 * (a - 1 - i)
+        if i >= a - F:                                    # five s + v + x = (b - 4) + (x + 4)
+            used += [s, v, s + v - 4]
+            fives.append((s, v, s + v - 4))
         else:
-            take([s, v, s + v])
+            used += [s, v, s + v]
             tiles.append(('tri', [(s, 1), (s + v, -1), (v, 1)]))
-    for j in range(c):              # C-run  s' + b' = v'
-        b, v = tau + 2 + 2 * h + 2 * j, 2 * tau - 4 * (c - 1 - j)
-        if one and j == c - 1:
-            pass
-        take([v - b, b, v])
-        tiles.append(('tri', [(v - b, 1), (v, -1), (b, 1)]))
-    x0 = 2 * sigma + 4 * a + 4 * eps
-    y0 = x0 - 1 + opts.get('sixshift', 0)
-    for j in range(H):              # sixes: the six exponents of an 8-window [y, y+7], y odd
+    T = SIX_TYPE[r8]
+    vtop6 = 2 * tau - 4 * c                               # six V block just below C v'
+    y0 = vtop6 - 8 * H + (3 if T == 1 else 1)
+    for j in range(H):
         y = y0 + 8 * j
-        if y % 4 == 1:
-            take([y, y + 1, y + 2, y + 4, y + 5, y + 6])
+        if T == 1:
+            used += [y, y + 1, y + 2, y + 4, y + 5, y + 6]
             tiles.append(('six', [(y + 2, 1), (y, -1), (y + 4, -1), (y + 6, 1), (y + 1, 1), (y + 5, -1)]))
         else:
-            take([y, y + 2, y + 3, y + 4, y + 6, y + 7])
+            used += [y, y + 2, y + 3, y + 4, y + 6, y + 7]
             tiles.append(('six', [(y, 1), (y + 2, -1), (y + 3, -1), (y + 4, 1), (y + 7, 1), (y + 6, -1)]))
-    if p:
-        e = sigma + 2 * a
-        take([e, 2 * e, p * p])
-        free.discard(p * p)
-        fixed[p * p] = e
-        fixed[p] = -2 * e
-    if one:                         # {1, v | v+1}: the number 1 is an exponent
-        vs = sorted((x for x in free if x % 4 == 2 and x + 1 in free), reverse=True)
-        v = vs[min(opts.get('onev', 0), len(vs) - 1)]
-        take([v, v + 1])
-        tiles.append(('tri', [(1, 1), (v + 1, -1), (v, 1)]))
-    ncells = sum(Ls.values())
-    need = ncells - sum(len(g) for _, g in tiles) - 3 * F
-    extra = len(free) - need
-    if extra not in (0, 1):
-        raise Fail(f"count mismatch {extra}")
-    zpar = None
-    if extra == 1:
-        if 1 in fixed:
-            raise Fail("z but cell 1 taken")
-        zpar = (sum(1 for x in free if x % 2) - 0) % 2   # odd free count must become even
-    info = dict(N=N, t=t, m=m, F=F, H=H, a=a, c=c, h=h, p=p, zpar=zpar, sigma=sigma, tau=tau, x0=x0)
-    # ---------- the free set: pairs and quads ----------
-    pairs, z = tile_free(free, F, zpar, info, opts)
-    if zpar is not None:
+    if eps:                                               # (p^2)^sigma = p^(2 sigma)
+        used += [sigma, 2 * sigma]           # p^2 leaves the free set below (TILING3 5)
+        fixed[p * p] = sigma
+        fixed[p] = -2 * sigma
+    us = set(used)
+    need(len(us) == len(used) and us <= E, "families disjoint inside E")
+    free = E - us
+    X = Runs(free)
+    beta = 2 * tau - 4 * c + 4 - s0                       # C b' bottom
+    P = X.find(beta - 2)
+    Q1 = X.find(beta + 2 * c)
+    Q2 = X.find(y0 + 8 * H)
+    W = [r for r in X.R if r[0] == 4]
+    need(len(W) == 1 and len(X.R) == 5, "free set = P, Q1, Q2, hole, W")
+    W = W[0]
+    need(X.top(Q1) == y0 - 2 and Q1[1] == beta + 2 * c, "Q1 = (C b', sixes)")
+    par = (P[2] % 2, Q1[2] % 2, Q2[2] % 2, W[2] % 2, P[1] % 4, Q1[1] % 4, Q2[1] % 4, W[1] % 8)
+    info = dict(N=N, m=m, F=F, H=H, a=a, c=c, p=p, T=T, par=par)
+    special = []                                          # closing tiles of size 3/4 (I1, I2)
+    # ---- the residue table (TILING3.md 5): z, square, 1, P-host quad ----
+    z = None
+    zrule = {0: 'W', 3: 'W', 5: 'W', 4: 'P', 7: 'Q1', 1: 'Q2'}.get(r8)
+    if eps:                                               # neighbour quad of the square
+        q = p * p
+        need(Q1[1] < q < X.top(Q1) and (q - Q1[1]) % 4 == 2, "p^2 at an odd offset inside Q1")
+        need(Q1[2] % 2 == 1, "Q1 odd (eps)")
+    if zrule:
+        r = {'W': W, 'P': P, 'Q1': Q1, 'Q2': Q2}[zrule]
+        need(r[2] % 2 == 1, f"z-run {zrule} odd")
+        z = X.top(r)
+        X.remove([z])
         fixed[1] = z
-    # fives take pairs of difference 4
-    d4 = [pq for pq in pairs if pq[1] - pq[0] == 4]
-    if len(d4) < F:
-        raise Fail("not enough difference-4 pairs for the fives")
-    used = set()
-    for fv, pq in zip(fives, d4):
-        s, v, b4 = fv
-        x = pq[0]
-        tiles.append(('five', [(x + 4, 1), (x, -1), (s, 1), (b4, -1), (v, 1)]))
-        used.add(pq)
-    rest = [pq for pq in pairs if pq not in used]
-    byd = {}
-    for pq in rest:
-        byd.setdefault(pq[1] - pq[0], []).append(pq)
+    if eps:
+        q = p * p
+        X.remove([q])                                     # p^2 is a base now
+        need(q - 2 in free and q + 2 in free, "neighbours of p^2 free")
+        W = [r for r in X.R if r[0] == 4][0]
+        yb = W[1]
+        need(W[2] % 2 == 0 and W[2] >= 2, "W even")
+        X.remove([q - 2, q + 2, yb, yb + 4])
+        special.append(('quad', [(q + 2, -1), (q - 2, 1), (yb + 4, 1), (yb, -1)]))   # (q-2)+(y+4) = (q+2)+y
+    target = None
+    if iota:                                              # {1, b | b+1}: b in Q1, b+1 in W
+        Wb = W[1]
+        bb = next(x for x in range(Q1[1], X.top(Q1) + 1, 4) if (x + 1) % 8 == 6 and x + 1 >= Wb)
+        need(bb + 1 <= X.top(W) and (bb + 1 - Wb) % 8 == 0, "1-triple: b + 1 at an even offset of W")
+        X.remove([bb, bb + 1])
+        special.append(('tri', [(1, 1), (bb + 1, -1), (bb, 1)]))
+        target = X.find(bb + 2)
+    if r8 in (0, 6):
+        target = X.find(beta + 2 * c)
+    if target is not None:                                # P-host quad u + w = y + y'
+        P = X.find(beta - 2)
+        need(P[2] % 2 == 1 and target[2] % 2 == 1, "P and target odd")
+        u, y2 = P[1], X.top(P)
+        Tt = X.top(target)
+        d = 1
+        while 2 * y2 - 2 * d - u > Tt:
+            d += 2
+        w = 2 * y2 - 2 * d - u
+        y1 = y2 - 2 * d
+        need(w >= target[1] and (w - target[1]) % 4 == 0 and y1 > u, "P-host quad lands in target")
+        X.remove([u, w, y1, y2])
+        special.append(('quad', [(y2, -1), (u, 1), (w, 1), (y1, -1)]))       # u + w = y1 + y2
+    need(not X.odd_runs(), "all runs even")
+    # ---- the domino parity: window quad {x, x+2 | x-1, x+3} or {x, x+6 | x+1, x+5} ----
+    nO = sum(L for d, a_, L in X.R if d == 2)
+    info['swap'] = 0
+    if nO % 4 == 2:
+        W = [r for r in X.R if r[0] == 4]
+        done = False
+        for r in sorted([r for r in X.R if r[0] == 2], key=lambda r: r[1]):
+            for k in range(0, r[2] - 1, 2):
+                x = r[1] + 2 * k
+                for (o2, v1, v2_) in (((x + 2), x - 1, x + 3), ((x + 6), x + 1, x + 5)):
+                    if o2 > X.top(r) or (o2 - x) % 4 == 0:
+                        continue
+                    ok = False
+                    for wr in W:
+                        if wr[1] <= v1 and v2_ <= X.top(wr) and (v1 - wr[1]) % 8 == 0:
+                            ok = True
+                    if ok:
+                        X.remove([x, o2, v1, v2_])
+                        special.append(('quad', [(x, 1), (v1, -1), (v2_, -1), (o2, 1)]))   # x + o2 = v1 + v2
+                        done = True
+                        break
+                if done:
+                    break
+            if done:
+                break
+        need(done, "window quad for the domino parity")
+        info['swap'] = 1
+    need(not X.odd_runs(), "runs even after the window quad")
+    # ---- dominoes; fives take difference-4 pairs (V first, then re-cut O 4-blocks from the top) ----
+    d2, d4 = [], []
+    for d, a_, L in X.R:
+        for k in range(0, L, 2):
+            x = a_ + d * k
+            (d2 if d == 2 else d4).append((x, x + d))
+    d4.sort()
+    d2.sort(reverse=True)
+    need_f = F - len(d4)
+    keep = []
+    while need_f > 0 and len(d2) >= 2:
+        hi_, lo_ = d2[0], d2[1]
+        if hi_[0] == lo_[0] + 4:
+            d2 = d2[2:]
+            d4 += [(lo_[0], lo_[0] + 4), (lo_[1], lo_[1] + 4)]
+            need_f -= 2
+        else:
+            keep.append(d2.pop(0))
+    d2 = sorted(d2 + keep)
+    need(len(d4) >= F, "difference-4 pairs for the fives")
+    d4.sort()
+    for (s, v, b4), (x, x4) in zip(fives, d4[:F]):
+        tiles.append(('five', [(x, 1), (x4, -1), (s, 1), (b4, -1), (v, 1)]))   # x + s + v = (b-4) + (x+4)
+    d4 = d4[F:]
+    need(len(d2) % 2 == 0 and len(d4) % 2 == 0, "pairs of each difference even")
     quads = []
-    for d, lst in byd.items():
-        if len(lst) % 2:
-            raise Fail(f"odd number of pairs of difference {d}")
-        lst.sort()
+    for lst in (d2, d4):
         for i in range(0, len(lst), 2):
             quads.append((lst[i], lst[i + 1]))
-    # ---------- pack the columns ----------
+    tiles += special
+    # ---- packing ----
     heads = {1: [g for k, g in tiles if k == 'five'], 2: [g for k, g in tiles if k == 'six'],
              3: [g for k, g in tiles if k == 'tri']}
+    extra_quads = [g for k, g in tiles if k == 'quad']
     qi = 0
     items = []
     for k in sorted(Ls, key=lambda k: (-Ls[k], k)):
@@ -160,259 +260,31 @@ def build1(n, opts=None):
         cl = cells[k]
         pos = 0
         if L % 4:
-            if not heads[L % 4]:
-                raise Fail(f"no head tile of size {L % 4}")
+            need(bool(heads[L % 4]), f"head tile of size {L % 4}")
             g = heads[L % 4].pop()
             items.append(dict(cells=cl[:len(g)], vals=g, quad=None))
             pos = len(g)
         while pos < L:
-            if qi >= len(quads):
-                raise Fail("quads exhausted")
-            (A, A2), (B, B2) = quads[qi]
-            qi += 1
-            items.append(dict(cells=cl[pos:pos + 4], vals=[(A2, -1), (A, 1), (B2, 1), (B, -1)],
-                              quad=(A, B, A2 - A)))
+            if extra_quads:
+                g = extra_quads.pop()
+                items.append(dict(cells=cl[pos:pos + 4], vals=g, quad=None))
+            else:
+                need(qi < len(quads), "enough quads")
+                (A, A2), (B, B2) = quads[qi]
+                qi += 1
+                items.append(dict(cells=cl[pos:pos + 4], vals=[(A2, -1), (A, 1), (B2, 1), (B, -1)],
+                                  quad=(A, B, A2 - A)))
             pos += 4
-        if pos != L:
-            raise Fail("overfull column")
-    if any(heads.values()) or qi != len(quads):
-        raise Fail("tiles left over")
+        need(pos == L, "column filled exactly")
+    need(not any(heads.values()) and qi == len(quads) and not extra_quads, "every tile placed")
     balance(items, info)
     f = dict(fixed)
     for it in items:
         for cc, (x, sg) in zip(it['cells'], it['vals']):
-            if cc in f:
-                raise Fail("base used twice")
+            need(cc not in f, "base used once")
             f[cc] = it['sign'] * sg * x
-    info['items'] = len(items)
-    return f, info
-
-
-VARIANTS = [{}, {'h': 0}, {'h': 1}] + [{'onev': k} for k in range(1, 12)] + [{'pk': k} for k in range(1, 10)]
-
-
-def build(n, opts=None):
-    """The construction; the variants only move the element v of {1, v | v+1} (n = 2 mod 8)
-    or the square p^2 (n = 1 mod 4) down by a few steps."""
-    last = None
-    for var in VARIANTS:
-        if var and 'onev' in var and n % 8 != 2:
-            continue
-        if var and 'pk' in var and n % 4 != 1:
-            continue
-        o = dict(opts or {})
-        o.update(var)
-        try:
-            f, info = build1(n, o)
-            info['variant'] = var
-            return f, info
-        except (Fail, ValueError, IndexError, KeyError) as ex:
-            last = Fail(f"{type(ex).__name__}: {ex}")
-    raise last
-
-
-def tile_free(free, F, zpar, info, opts):
-    """Layer T for the free set.  The free set of each chain is a union of runs.
-    * z (if any) is the top of an odd run of the right chain;
-    * every other odd run gives up one element at an even offset (a 'single'); two singles u, w
-      of one chain are removed together with a pair y < y' of one even run C, taken at offsets
-      (even, odd) so that C stays a union of even runs, and with
-          y + y' = u + w   (quad {u, w | y, y'})   or   y' - y = |w - u|   (two equal pairs);
-    * every run is now even: cut into dominoes (difference 2 in O, 4 in V); two consecutive
-      O dominoes {x,x+2},{x+4,x+6} may be re-cut as the difference-4 pairs {x,x+4},{x+2,x+6};
-    * fives take difference-4 pairs; the remaining pairs are matched by difference into quads."""
-    R = []                                  # runs: [d, r0, L]
-    for d, xs in ((2, [x for x in free if x % 2]), (4, [x for x in free if x % 2 == 0])):
-        for a, b in runs(xs, d):
-            R.append((d, a, (b - a) // d + 1))
-    info['runsO'] = [L for d, a, L in R if d == 2]
-    info['runsV'] = [L for d, a, L in R if d == 4]
-    best = None
-    for z, R1, pairs, notes in closures(R, zpar):
-        best = (z, R1, pairs, notes)
-        break
-    if best is None:
-        raise Fail("free set: no closure (z / repairs / swap)")
-    z, R, pairs, notes = best
     info['z'] = z
-    info.update(notes)
-    d2, d4 = [], []
-    for d, a, L in R:
-        if L % 2:
-            raise Fail("odd run left")
-        for k in range(0, L, 2):
-            x = a + d * k
-            (d2 if d == 2 else d4).append((x, x + d))
-    d2.sort(reverse=True)
-    need = F - len(d4) - sum(1 for pq in pairs if pq[1] - pq[0] == 4)
-    keep = []
-    while need > 0 and len(d2) >= 2:
-        p2, p1 = d2[0], d2[1]
-        if p2[0] == p1[0] + 4:
-            d2 = d2[2:]
-            d4 += [(p1[0], p1[0] + 4), (p1[1], p1[1] + 4)]
-            need -= 2
-        else:
-            keep.append(d2.pop(0))
-    d2 += keep
-    return pairs + d2 + d4, z
-
-
-def matchings(xs):
-    if not xs:
-        yield []
-        return
-    a = xs[0]
-    for i in range(1, len(xs)):
-        if xs[i][0] != a[0]:
-            continue
-        for rest in matchings(xs[1:i] + xs[i + 1:]):
-            yield [(a, xs[i])] + rest
-
-
-def closures(R0, zpar):
-    """All ways (lazily) to close the free runs: z, repairs of paired odd runs, one swap."""
-    odd0 = [r for r in R0 if r[2] % 2]
-    if zpar is None:
-        zopts = [None]
-    else:
-        dz = 2 if zpar == 1 else 4
-        zopts = [r for r in odd0 if r[0] == dz]
-    for zr in zopts:
-        R = list(R0)
-        z = None
-        if zr is not None:
-            z = zr[1] + zr[0] * (zr[2] - 1)
-            R.remove(zr)
-            if zr[2] > 1:
-                R.append((zr[0], zr[1], zr[2] - 1))
-        odd = [r for r in R if r[2] % 2]
-        for M in matchings(odd):
-            for R2, pairs in do_repairs(R, M, []):
-                notes = dict(repairs=len(M), swap=0)
-                if sum(L for d, a, L in R2 if d == 2) % 4 == 2:
-                    got = domino_swap(R2)
-                    if not got:
-                        continue
-                    X, (x, x2), C, (y, y2) = got
-                    R2 = list(R2)
-                    R2.remove(X)
-                    R2.extend(split(X, [x, x2]))
-                    R2.remove(C)
-                    R2.extend(split(C, [y, y2]))
-                    pairs = pairs + [tuple(sorted((x, y))), tuple(sorted((x2, y2)))]
-                    notes['swap'] = 1
-                yield z, R2, pairs, notes
-
-
-def do_repairs(R, M, pairs):
-    if not M:
-        if not any(r[2] % 2 for r in R):
-            yield R, pairs
-        return
-    (A, B), rest = M[0], M[1:]
-    for u, w, C, y, y2, kind in repair(A, B, [r for r in R if r[2] % 2 == 0 and r[2] >= 2]):
-        R2 = list(R)
-        for X, el in ((A, u), (B, w)):
-            R2.remove(X)
-            R2.extend(split(X, [el]))
-        R2.remove(C)
-        R2.extend(split(C, [y, y2]))
-        if kind == 'sum':          # u + w = y + y2: |u - y| = |y2 - w|
-            new = [tuple(sorted((u, y))), tuple(sorted((w, y2)))]
-        else:                      # y2 - y = |w - u|
-            new = [tuple(sorted((u, w))), (y, y2)]
-        yield from do_repairs(R2, rest, pairs + new)
-
-
-def pq_for_sum(run, T):
-    """offsets p even < q odd in run with element sum T, or None."""
-    d, r0, L = run
-    s2 = T - 2 * r0
-    if s2 % d:
-        return None
-    s = s2 // d
-    if s % 2 == 0 or not (1 <= s <= 2 * L - 3):
-        return None
-    p = max(0, s - (L - 1))
-    p += p % 2
-    q = s - p
-    if p < q <= L - 1:
-        return r0 + d * p, r0 + d * q
-    return None
-
-
-def domino_swap(R):
-    """An O pair and a V pair, each at offsets (even, odd) of one even run, with equal sums."""
-    for X in R:
-        if X[0] != 2 or X[2] < 2:
-            continue
-        for C in R:
-            if C[0] != 4 or C[2] < 2:
-                continue
-            lo = max(X[1], C[1])
-            hi = min(X[1] + 2 * (X[2] - 1), C[1] + 4 * (C[2] - 1))
-            for T in range(2 * lo, 2 * hi + 1, 4):
-                a = pq_for_sum(X, T)
-                b = pq_for_sum(C, T)
-                if a and b:
-                    return X, a, C, b
-    return None
-
-
-def split(run, els):
-    d, a, L = run
-    ks = sorted((x - a) // d for x in els)
-    out, prev = [], 0
-    for k in ks:
-        if k > prev:
-            out.append((d, a + d * prev, k - prev))
-        prev = k + 1
-    if L > prev:
-        out.append((d, a + d * prev, L - prev))
-    return out
-
-
-def repair(A, B, evens):
-    """Yield (one per run C and kind) u in A, w in B (even offsets) and y < y2 in an even run C
-    at offsets (even, odd) with u + w = y + y2 (quad {u, w | y, y2}) or y2 - y = |w - u|."""
-    dA, a0, LA = A
-    dB, b0, LB = B
-    us = [a0 + dA * k for k in range(0, LA, 2)]
-    ws = [b0 + dB * k for k in range(0, LB, 2)]
-    for C in evens:
-        d, r0, L = C
-        tmin, tmax = 2 * r0 + d, 2 * r0 + d * (2 * L - 3)
-        found = None
-        for u in us:
-            lo = max(b0, tmin - u)
-            hi = min(ws[-1], tmax - u)
-            if lo > hi:
-                continue
-            k0 = (lo - b0 + 2 * dB - 1) // (2 * dB)
-            for k in range(k0, k0 + 4):
-                w = b0 + 2 * dB * k
-                if w > hi:
-                    break
-                got = pq_for_sum(C, u + w)
-                if got:
-                    found = (u, w, C, got[0], got[1], 'sum')
-                    break
-            if found:
-                break
-        if found:
-            yield found
-        found = None
-        for u in us[:6] + us[-6:]:
-            for w in ws[:6] + ws[-6:]:
-                e2 = abs(w - u)
-                if e2 % d == 0 and (e2 // d) % 2 == 1 and e2 // d <= L - 1:
-                    found = (u, w, C, r0, r0 + e2, 'diff')
-                    break
-            if found:
-                break
-        if found:
-            yield found
+    return f, info
 
 
 def dsum(it):
@@ -420,11 +292,11 @@ def dsum(it):
 
 
 def balance(items, info):
-    """Layer L: greedy mirror (largest first), one parity switch, bank of odd AP quads."""
+    """Layer L: parity switch, greedy mirror (largest first), bank of step-2 AP quads."""
     bank = [it for it in items if it['quad'] and it['quad'][2] == 2 and it['quad'][1] == it['quad'][0] + 4]
     nonbank = [it for it in items if it not in bank]
-    if len(bank) < 2:
-        raise Fail("bank too small")
+    need(len(bank) >= 2, "K >= 2")
+    info['switched'] = False
     if sum(dsum(it) for it in nonbank) % 2:
         for it in nonbank:
             g = it['vals']
@@ -432,17 +304,13 @@ def balance(items, info):
                 (s, _), (b, _), (v, _) = g
                 it['vals'] = [(b, -1), (v, 1), (s, 1)]
                 break
-        else:
-            raise Fail("no parity switch")
+        need(sum(dsum(it) for it in nonbank) % 2 == 0, "parity switch")
         info['switched'] = True
-        if sum(dsum(it) for it in nonbank) % 2:
-            raise Fail("parity switch failed")
     Bcap = 10 * len(bank)
     sz = sorted((abs(dsum(it)), i) for i, it in enumerate(nonbank))
     run = 0
     for s, _ in sz:
-        if s > Bcap + run:
-            raise Fail(f"greedy incomplete {s} > {Bcap}+{run}")
+        need(s <= Bcap + run, "greedy hypothesis")
         run += s
     r = 0
     for s, i in reversed(sz):
@@ -453,16 +321,13 @@ def balance(items, info):
             sg = 1
         r += sg * dd
         it['sign'] = sg
-    if abs(r) > Bcap or r % 2:
-        raise Fail(f"residual {r}")
+    need(abs(r) <= Bcap and r % 2 == 0, "residual within the bank")
     rem = -r
     for t, it in enumerate(bank):
         left = len(bank) - t - 1
         for cand in (10, -10, 8, -8, 6, -6, 0):
             if reachable(rem - cand, left):
                 break
-        else:
-            raise Fail("bank")
         x = it['quad'][0]
         orders = {0: [(x + 2, -1), (x, 1), (x + 6, 1), (x + 4, -1)],
                   8: [(x, 1), (x + 2, -1), (x + 4, -1), (x + 6, 1)],
@@ -491,13 +356,13 @@ if __name__ == "__main__":
             if res != "ok":
                 raise Fail("CHECK " + res)
             if n % 1000 == 0:
-                print(n, "progress ok so far; failures", nfail, flush=True)
+                print(n, "progress; failures so far", nfail, flush=True)
             if '-v' in flags:
-                print(n, n % 8, "ok", {k: info[k] for k in ('variant', 'repairs', 'swap', 'z')}, flush=True)
-        except Fail as ex:
+                print(n, n % 8, "ok", {k: info[k] for k in ('T', 'swap', 'switched', 'z')}, flush=True)
+        except (Fail, StopIteration, ValueError, IndexError) as ex:
             nfail += 1
             last = n
             byres[n % 8] = byres.get(n % 8, 0) + 1
             if '-q' not in flags:
-                print(n, n % 8, "FAIL", ex, flush=True)
+                print(n, n % 8, "FAIL", type(ex).__name__, ex, flush=True)
     print(f"range {lo}..{hi} step {step}: failures {nfail} (last {last}) by n mod 8 {byres}")
