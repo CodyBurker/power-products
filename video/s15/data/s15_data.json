@@ -1,0 +1,82 @@
+{
+  "source": "research/beautiful/explainer/data_room_n4096.json (ILLUSTRATION / TESTED, Coins/Layout formulas + builder log); re-checked exactly by video/s15/make_data.py",
+  "status": "ILLUSTRATION / TESTED (builder of review/cold_coins_rule, Coins/Layout formulas)",
+  "illustration": true,
+  "n": 4096,
+  "N": 8192,
+  "T": 546,
+  "F": 136,
+  "H": 68,
+  "Delta": 1092,
+  "ladder_V": {
+    "bottom": 4098,
+    "top": 8190,
+    "step": 4,
+    "members": 1024,
+    "member_range": [
+      4098,
+      8190
+    ]
+  },
+  "segments": [
+    {
+      "name": "sixes_v_dominoes",
+      "label": "sixes' V-dominoes",
+      "short": "sixes",
+      "color": "gold",
+      "start_rung": 0,
+      "count": 136,
+      "lo": 4098,
+      "hi": 4638,
+      "kind": "filled"
+    },
+    {
+      "name": "free_after_sixes",
+      "label": "free",
+      "short": "free",
+      "color": "white",
+      "start_rung": 136,
+      "count": 137,
+      "lo": 4642,
+      "hi": 5186,
+      "kind": "free"
+    },
+    {
+      "name": "triples_w",
+      "label": "triples' w",
+      "short": "triples",
+      "color": "green",
+      "start_rung": 273,
+      "count": 546,
+      "lo": 5190,
+      "hi": 7370,
+      "kind": "filled"
+    },
+    {
+      "name": "fives_w",
+      "label": "fives' w",
+      "short": "fives",
+      "color": "purple",
+      "start_rung": 819,
+      "count": 136,
+      "lo": 7374,
+      "hi": 7914,
+      "kind": "filled"
+    },
+    {
+      "name": "free_top",
+      "label": "free",
+      "short": "free",
+      "color": "white",
+      "start_rung": 955,
+      "count": 69,
+      "lo": 7918,
+      "hi": 8190,
+      "kind": "free"
+    }
+  ],
+  "spare_rungs": 69,
+  "total_rungs": 1024,
+  "crowded_rungs": 955,
+  "spare_percent": 6.74
+}
