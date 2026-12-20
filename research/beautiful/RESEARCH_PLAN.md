@@ -1,5 +1,14 @@
 # RESEARCH PLAN (orchestrator; MISSION §4, §14)
 
+## Current priorities
+
+Follow [strategic adjustment 5](MISSION_ADJUSTMENT_5.md) before earlier schedules.
+Finish Free Sixes in Lean, then run the M4 elegance review against three-slide.
+Continue until further changes yield diminishing returns for a viewer learning
+the proof. Record the decision before M4a (verified example), M5 (narrative
+and storyboard) and M5a (recording script and animation plan). Defer counting
+distinct solutions until the owner reopens that question.
+
 ## Phases
 1. Exploration (started 2026-12-19 ~22:55 UTC): eight independent agents, first round, no
    cross-talk except Agent F's FOUNDATIONS.md (verified statements of the doubling facts).
