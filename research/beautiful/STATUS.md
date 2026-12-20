@@ -1,62 +1,63 @@
 # STATUS — where the beautiful-proof program stands (orchestrator, kept current)
 
-Mission: `MISSION.md` (owner's text, verbatim) + `MISSION_ADJUSTMENT_1.md` and `MISSION_ADJUSTMENT_2.md` (owner,
-verbatim; the second is the current strategy). Synthesis: `SYNTHESIS_1.md` (read this first after the mission). Plan:
+Mission: `MISSION.md` (owner's text, verbatim) + `MISSION_ADJUSTMENT_1.md`, `_2.md`, `_3.md` (owner,
+verbatim; the third is the current strategy). Candidate selection: `COMPARISON.md`. Synthesis: `SYNTHESIS_1.md` (read this first after the mission). Plan:
 `RESEARCH_PLAN.md`. Results: `DISCOVERIES.md`, `CONJECTURES.md`, `OBSTRUCTIONS.md`. Evaluation:
 `ELEGANCE_SCORECARD.md`, `BEST_PROOF.md`, `STORYBOARD.md`, `DEPENDENCIES.md`. Resuming after a
 reset: `HANDOFF.md`. Rules for agents: `RULES.md`.
 
-Last update: 2026-12-20 ~01:40 UTC.
+Last update: 2026-12-20 ~02:00 UTC.
 
 ## Phase
-Round 4, under the owner's **strategic adjustment 2** (2026-12-20): Tiling v3 (Agent G's explicit
-tiling in the frame) is the primary target; milestones in order
-**M1** resolve and explain the observed v3 failures → **M2** rigorous universal closure lemma →
-**M3** complete, independently reviewed explicit proof → **M4** compress to the smallest natural
-collection of ideas → **M5** self-contained manuscript and storyboard → **M6** end-to-end Lean
-formalization against the original specification. Then continue towards Tier A/S.
-Current milestone: **M1/M2 in progress** (nothing in M1–M6 is reached yet).
+Round 5, under the owner's **strategic adjustment 3** (convergence, unification, compression).
+Milestones (adjustment 2): **M1 done** (the v3 failures are explained: run parities are a
+function of n mod 8/16 and were uncontrolled; class invariant; two independent search-free
+constructions exist), **M2 in review** (CL's closure Theorems 3–4, PAPER; adversarial review RV
+running), **M3 in progress** (complete proof `g/PROOF.md` for n ≥ 5398), M4–M6 not reached.
+Decision report A–D of adjustment 3 §11 is due at the end of this round; at present:
+A (complete improved proof) no — obligations P1–P6 of COMPARISON.md §3 open;
+B (understandable without extensive casework) not yet judged — agent N;
+C (suitable for animation) not yet judged — agent N;
+D (formalizable in the existing Lean framework) — interface LEAN (`solution_of_inventory`),
+construction-specific part not started.
 
-## The picture in five lines (unchanged; SYNTHESIS_1.md)
-1. A solution = (T) a tiling of the exponent set by zero-sum tiles of sizes 3, 4, 5, 6, + (C) the
-   tiles stack exactly on the column heights, + (L) Σ D(T) = 0.
-2. The three layers are independent (tiles keep their balance wherever they sit).
-3. (L): greedy mirroring + a ladder/bank of AP quads (PAPER: c/BALANCE.md; LEAN core: g/Bank.lean).
-4. (C): exact packing Theorem E (PAPER, b/EXACT.md); the explicit design needs only "one head tile
-   by L mod 4, then quads".
-5. (T): explicit = Tiling v3 (g/TILING3.md: families PAPER for N ≥ 6352, closure of the free set
-   TESTED + sketch = **the open obligation**); recursive = explanation, Tier B, not closed.
+## Selection (COMPARISON.md)
+**Primary: CL's slide design** — v3.0 interval layout; every free run made even by three
+one-step slides (h: one triple changes family; t: the other form of the window identity;
+top: the top exponent N − 1 is the loose one); square = largest odd p² ≤ n, a hole in the odd
+run R1; all closing quads local. **Fallback: G's v3.1** (flush layout, 8-row residue table,
+long-range P-host quad), preserved, not developed.
 
-## What the orchestrator found about the closure (2026-12-20, PAPER, short)
-* **Class invariant.** A quad of four odd numbers with a + b = c + d has an even number of
-  elements ≡ 1 (mod 4); a mixed quad a + b = y + y′ (y, y′ ∈ V) has exactly one; a + y = b + y′
-  has 0 or 2. So in any quad tiling of the free set, #{free odd x ≡ 1 mod 4} ≡ number of sum-type
-  mixed quads (mod 2). G's "remaining gap" (two odd runs of the same class far apart) is this
-  invariant: no larger repair menu or search radius can remove it.
-* **Even runs close in three lines**: dominoes; two dominoes of one chain are a quad; one left
-  over in each chain = a V-domino {w, w+4} around the O-domino {w+1, w+3}.
-* Hence the closure problem is exactly a **parity design problem**: choose the block boundaries
-  (one-step shifts like G's h) so that every free run is even; the square, the 1-triple and z are
-  the only perturbations left. Status: analysis PAPER; the parity rule itself OPEN (G, CL).
+## The picture in six lines
+1. A solution = (T) a tiling of the exponent set (two chains: O odd, V ≡ 2 mod 4) by zero-sum
+   tiles of sizes 3, 4, 5, 6, + (C) tiles stacked exactly on the columns, + (L) Σ D = 0.
+2. Layers C and L and the frame are LEAN (exp/beauty-ln): `solution_of_inventory` takes the
+   tiles as one inventory, assigns head tiles by height mod 4, derives the quad count and Σ D = 0.
+3. Tiles are parallelograms in the (exponent, level) plane; odd primes see the projection
+   (zero sum), the prime 2 sees the polar form aq + bp (Agent U's Lemma P, PAPER).
+4. Families are runs (AP + AP = AP): A-triples s + v = b (a fold: s_i + b_i constant),
+   C-triples s′ + b′ = v′ (a slide), fives, sixes; they occupy intervals of the two chains.
+5. Closure: a quad is a centrally symmetric 4-set, so an even run closes by dominoes; the tiling
+   group is Z/4 ⊕ Z/2 (CL Theorem 2); run parities depend only on n mod 8 and three slides make
+   them all even (CL Theorem 4); one window quad is forced when the type law demands it.
+6. The recursion (doubling map Φ) is an explanation with conservation laws, not a proof
+   (Agent X's final report: closes along some chains only with a two-sided reserve).
 
-## Round 4 roster (owner's suggested allocation: 35 v3 closure + square / 25 geometric
-## explanation + structure / 20 recursive invariants / 10 adversarial review / 10 Lean)
+## Round 5 roster (owner's suggested allocation 25 / 20 / 15 / 15 / 15 / 10)
 | Agent | Model | Task | Branch | State |
 |---|---|---|---|---|
-| G | Opus | complete explicit v3 proof with a rigorous closure RULE (no fallback search); M1–M3 | exp/beauty-g | running |
-| SQ (new) | Opus | square selection (adjustment 2 §2, all seven items): reproduce the 21 failures at bb02613, sweep canonical rules without fallback, why an admissible square exists | exp/beauty-sq | running |
-| CL (new) | Fable | geometric closure programme (§3): general closure theorem + invariants; prevent odd runs by construction; layouts with fewer free runs | exp/beauty-cl | running |
-| U (new) | Fable | unifying structure (§5): common cancellation theorem, coordinates, symmetry, minimal conceptual core, generality test | exp/beauty-u | running |
-| LN (new) | Opus | Lean frame: DONE and re-checked (b18ade1): `solution_of_tiling`, `solution_of_columns`, `balance_blocks`, `packing`, `solution_of_columns_balanced` (ΣD = 0 derived), instances n = 16, 32 — all LEAN. Next (after M2): the v3 layout and `hnum` | exp/beauty-ln | idle |
-| X | Opus | recursion at reduced priority: the six resource questions of §4, conservation laws, final report | exp/beauty-x | running, wrapping up |
-| R, F | Opus | adversarial review of the complete v3 proof — to be resumed when G's closure rule is written | exp/beauty-r, -f | idle |
-| H | Opus | explanatory acceptance test of §7 (five sentences, one page, worked example, exceptional rules, "what would a viewer invent") on the v3 candidate — to be resumed after M2 | exp/beauty-h | idle |
-| A, B, C, D, D2, E | Opus | results recorded (DISCOVERIES.md, SYNTHESIS_1 §8–9); not resumed (owner's suggested re-assignments replaced by fresh agents with focused briefs: cheaper than reloading large old contexts) | exp/beauty-a…e | idle |
+| G | Opus | 25%: complete proof of the PRIMARY for n ≥ 5398 (`g/PROOF.md` + `proof_check.py`); reconcile the v3.1 sweep record | exp/beauty-g | running |
+| CL | Fable | 20%: F₂ / slide-graph formulation of the parity mechanism; general closure theorem with parity / geometric / arithmetic feasibility separated; finish sweeps | exp/beauty-cl | running |
+| RV (new) | Opus | 15%: adversarial review of the slide design: re-implementation from the text alone, proof audit, counterexample search, thresholds at N ≥ 10796 | exp/beauty-rv | running |
+| LN | Opus | 15%: dependency map construction → `solution_of_inventory`; Lean closure theorem (even runs → quads), Theorem 5, Lemma C3 | exp/beauty-ln | running |
+| N (new) | Fable | 15%: discovery narrative from first principles (cold start, then the construction): five sentences, one page, narrative with arbitrary-step list, worked example, storyboard, concept inventory; verdict on B and C | exp/beauty-n | running |
+| U | Fable | unifying structure (parallelogram lemma, ruler board, fold/slide; UNIFY.md pushed; finishing) | exp/beauty-u | running |
+| SQ | Opus | DONE (84823af): square rule = largest odd p² ≤ n with R1 odd; Lemma SQ (PAPER, N₀ = 1540); hole pair iff n ≡ 1 (mod 8) | exp/beauty-sq | finished |
+| X | Opus | DONE (422aaef), the 10% recursive share: engine, chains to N = 526296, obstructions X1–X5, conservation laws C1–C5; recursion kept as explanation | exp/beauty-x | finished |
+| A–F, D2, H, R | Opus | earlier rounds; idle (H's storyboard and R's review roles are taken over by N and RV with fresh eyes) | | idle |
 
-Decisions that differ from the owner's suggested assignments (owner invited this): fresh agents
-SQ/CL/U instead of reusing A/B/E/C (their contexts are long and about other layers; their results
-are distilled in the briefs); the two conceptual agents run on Fable (owner, 2026-12-20: "switch
-sub agents to fable where it will benefit"); H's storyboard work waits for a stable candidate.
+After G's PROOF.md: compression round (adjustment 3 §8, minimalists) on the complete proof,
+using U's and N's findings; then the A–D decision report.
 
 ## Certified proofs (not part of the research; never modified)
 * Master: W1, `power_products_proven` (LEAN, all n ≥ 3).

@@ -70,3 +70,21 @@ one-page sketch, small worked example, complete proof or explicit gap list, stor
 accounting of every exceptional rule; plus: which definitions a viewer would invent, which steps
 feel arbitrary, which constants have structural explanations, reconstructible from few diagrams,
 what is remembered a month later. No score may hide complexity behind named lemmas.
+
+
+## Round 5 (2026-12-20; owner's MISSION_ADJUSTMENT_3.md: convergence, unification, compression)
+No new broad exploration. Selection made on evidence (COMPARISON.md): primary = CL's slide
+design, fallback = G's v3.1. Allocation: 25% complete proof of the primary at the conservative
+threshold n ≥ 5398 (G); 20% parity as linear algebra over F₂ / slide graph / general closure
+theorem with the three questions separated (CL); 15% independent review and counterexample
+search, including a re-implementation from the text alone (RV); 15% Lean: dependency map to
+`solution_of_inventory`, generic closure theorem, Lemma C3 (LN); 15% discovery narrative and
+minimalist interrogation (N; U's unification feeds it); 10% recursion — delivered by X's final
+report, no further work. Computational claims are recorded in the form of adjustment 3 §6
+(COMPARISON.md §4). End of round: the decision report A–D, each answered separately, and for
+every "no" the smallest precise statement that blocks it.
+Orchestrator's position on the owner's F₂/graph hypothesis (to be confirmed or refuted by CL):
+it fits — slides (h) and (t) are edges R1–R3 and R2–R3, the component {R1, R2, R3} has the
+conserved defect ε (the square), R4 and W are joined to a sink by the loose exponent; but the
+second-level invariant (number of O-dominoes mod 2, group Z/4 ⊕ Z/2) is not F₂-linear in the
+run parities and needs the window quad.

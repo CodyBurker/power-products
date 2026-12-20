@@ -1,0 +1,97 @@
+# COMPARISON — the two search-free constructions (orchestrator, 2026-12-20)
+
+Owner's strategic adjustment 3, §1. Sources read in full: Agent G's `g/TILING3.md` (v3.1,
+exp/beauty-g c6ad912) and Agent CL's `cl/CLOSURE.md` (exp/beauty-cl e153b4d). Labels as in
+RULES.md. Items marked *pending* depend on computations still running when this was written;
+the evidence table at the end is updated when they finish.
+
+## 0. Decision
+
+**Primary: CL's slide design** (the v3.0 interval layout + three one-step slides).
+**Fallback, preserved and not developed further: G's v3.1** (the flush layout + residue table).
+Reason in one sentence: in CL's design the closure needs only the *parities* of the free runs,
+which are proved symbolically, and every closing tile is local; in v3.1 one run has a parity no
+slide can change, which forces a long-range repair quad and a table of residues of run bottoms.
+
+Both share everything outside the closure: frame, counting lemma, the three tile identities,
+packing by height mod 4, balance by greedy + bank. So the choice concerns one layer (T) only.
+
+## 1. The exact mathematical differences
+
+| | G v3.1 ("flush") | CL ("slides") |
+|---|---|---|
+| order of the S-blocks | C-run s′ at the bottom of S, A-run s above it | A-run s at the bottom, C-run s′ above it |
+| what defines c | "the A-run's b ends exactly at N − 1": c = (4m′ + s₀ + w₀ − N − 3)/2 | "S is used exactly": c = \|S\| − m′ − ε − h − 2ι, h ∈ {0, 1} chosen so that c ≡ ε (mod 2) |
+| free O-runs | P (crossing N/2), Q1, Q2, the fives' domino | R1 (top of S, between the two O-blocks of the C-run), R2, R3, R4, the fives' domino |
+| free V-run | W, over the same interval as Q1 | W, over the same interval as R3 |
+| parity control | six type T by table; z in one of four runs by table; P-host quad in classes 0, 2, 6; neighbour quad for the square; 1-triple at the least b ≡ 5 (mod 8) of Q1 with b + 1 ∈ W | slides (h) one triple changes family, (t) the other form of the window identity, (top) the top exponent N − 1 is loose; z = N − 1 or the top of W |
+| information the proof needs | parity AND bottom residue (mod 4, mod 8) of four runs, in 8 classes, for 2 six types | five parities, each a congruence proved in a few lines |
+| long-range tiles | P-host quad u + w = y + y′ whose pairs are ≈ N/4 apart | none: every closing quad is two dominoes of one chain, or contains the hole pair, or is the window quad |
+| square (n ≡ 1 mod 4) | largest odd p² ≤ 3N/4, in Q1; e = σ, 2e = 2σ (chain bottoms) | largest odd p² ≤ N/2 = n, in R1; e = σ + 2a; hole pair {p² − 2, p² + 2} when both sides are odd |
+| exponent 1 (n ≡ 2 mod 8) | {1, b ‖ b + 1}, b found by a residue rule in Q1 | {1, N − 2 ‖ N − 1}: the two top exponents |
+| window quad | 5-window or 7-window form, at the least admissible x of a run meeting W | at the bottom of W, form decided by t |
+
+## 2. The owner's six questions
+
+1. **Fewer genuinely independent ideas.** CL: (i) a quad is a centrally symmetric 4-set, so an
+   even run closes by dominoes; (ii) three blocks can slide by one step; (iii) a hole's
+   neighbours are a difference-4 pair; (iv) one window quad when the count mod 4 demands it
+   (forced: type law). G v3.1: (i) dominoes; (ii) the residue table; (iii) z placed by table;
+   (iv) P-host quad; (v) neighbour quad; (vi) the 1-triple's residue rule; (vii) window quad in
+   two forms. **CL.**
+2. **Fewer exceptional arithmetic conditions.** CL lists eight rules, of which four are forced
+   by counting (z's chain, the 1-triple, the window quad, the square's existence). G v3.1 has the
+   8-row table with a different combination of gadgets per row. **CL.**
+3. **Easier to prove uniformly for arbitrary n.** CL's Theorem 4 derives all parities from the
+   definitions (steps 1–6) and the positions from Lemma C3; G's gaps G1 (the table is not derived
+   symbol by symbol) and G2 (no explicit N₀ for the geometric obligations, including "the P-host
+   quad lands in its target at an even offset") are open. **CL**, subject to the review now
+   running (agent RV).
+4. **Maps most naturally into `solution_of_inventory`.** The inventory theorem takes lists of
+   3-, 5-, 6- and 4-blocks plus pieces, a greedy-ordered list F and K ≥ 2 AP quads. In CL's
+   design the quads are produced by one generic statement ("even runs → dominoes → quads",
+   Theorem 3), which is being formalized as a reusable lemma; consecutive O-dominoes are the
+   bank's AP quads, so the bank is untouched. In v3.1 the P-host quad is a class-specific block
+   with a large |D| that the greedy bound must absorb. **CL.**
+5. **Clearest geometric explanation.** CL: two tracks with coloured blocks, three sliders, every
+   white gap of even length, a missing tooth, one window. G v3.1 has two attractive features —
+   the A-run ends exactly at the last odd number, and the free run P crosses N/2 so there are
+   three free O-runs instead of four — but pays for them with the table. **CL**, with G's two
+   features noted for question 6.
+6. **A third, simpler construction?** OPEN, with a precise obstruction (CL's N2): if the A-run is
+   flush at N − 1, the parity of P is fixed by n mod 8 and no slide changes it (m′ mod 2 is
+   forced, and the b′ block moves only by two places). Keeping the free S-run *between* the two
+   O-blocks of the C-run is what makes slide (h) available. A hybrid would need a layout with
+   fewer free runs in which every run still lies on an edge of the slide graph; whether one
+   exists is part of CL's current task (the F₂/graph formulation tells exactly what a layout
+   must provide: every connected component of the slide graph must have even defect).
+
+## 3. Remaining obligations
+
+**Primary (CL's slide design)** — to be closed in `g/PROOF.md` for n ≥ 5398:
+* P1 Lemma C3 with explicit constants, including column 1 and column p (shared with v3.1).
+* P2 every positional inequality of CLOSURE.md §4.4 as an explicit inequality in N (claimed
+  N ≥ 2000; to be re-derived and audited at N ≥ 10796).
+* P3 disjointness and exhaustive coverage written as formulas (the layout table §4.1).
+* P4 balance capacity on this layout, including the tile containing the exponent 1
+  ({1, N − 2 ‖ N − 1}; Agent X found such a tile outside C's bound at N = 260) and the hole pair.
+* P5 independent review and re-implementation from the text (agent RV).
+* P6 completed sweep with a completion record (*pending*: committed evidence so far is
+  n ∈ [262, 3000] with 14 failures, all n ≤ 437, all "square below R1").
+
+**Fallback (G v3.1)** — would remain if it were revived: G1 (derive the 8-row table), G2
+(explicit N₀), the |D| bound of the P-host quad in the greedy, G3/G4 as for the primary.
+G3 (frame lemma) is no longer a citation: it is LEAN (`solution_of_tiling`, exp/beauty-ln).
+
+## 4. Evidence (computational claims, in the form required by adjustment 3 §6)
+
+| claim | implementation @ commit | variants / fallback | range, classes | verification | failures | complete? |
+|---|---|---|---|---|---|---|
+| CL slide design closes | `cl/closure.py` @ eb741d5 | none; no fallback | every n in [262, 3000] | `lite.check` (permutation + prime balance) | 14, all n ≤ 437, n ≡ 1 (mod 4), square below R1 | yes (commit message); full sweep to 20000 *pending* |
+| square rule p² ≤ n in R1 | `sq/tiling3_sq.py` @ 2450b69 (`leN2 --r1odd`) | none; no fallback | every n ≡ 1 (mod 4) in [265, 20000] (4934 values) | G's exact check | 14, all n ≤ 437 | yes (`sq/data/sweep_leN2_r1odd.txt`) |
+| G v3.1 closes | `g/tiling3.py` @ c6ad912 | none exist in v3.1 | G's SUMMARY claims [726, 20000]; **the committed file ends at "8000 progress"** | `lite.check` | 0 through 8000 | **no** — discrepancy noted by the owner; G asked to push or correct |
+| G v3.1 closes (orchestrator's re-run) | `g/tiling3.py` @ c6ad912, driver and verifier by the orchestrator | none | every n in [726, 20000] | own verifier: permutation of 1..2n + balance of every prime (own sieve) | see `data/orch_v31_*.txt` | *pending* |
+| v3.0 with search | `g/tiling3_search.py` | search menu + variants | [262, 20000] | `lite.check` | 0 (G's claim) | historical; superseded |
+
+A finite sweep is evidence for the absence of implementation errors and for small-n thresholds;
+it is never used in place of the general argument.

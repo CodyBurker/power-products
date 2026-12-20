@@ -244,3 +244,49 @@ propext, Classical.choice, Quot.sound; no sorry). All LEAN:
 Remaining for M6 (LN's list): define the v3 layout as functions of n (blocked on the closure
 rule, M2); `hnum` (exact cover by ≈ 12 runs; the bulk; `BinaryDesign/Cover.lean` reusable);
 blocks → columns with the counting lemma; ordering and parity of F; glue to certificates.
+
+## Round 4 results (recorded 2026-12-20 ~02:00 UTC)
+* **Two search-free constructions** of the tiling (COMPARISON.md): G's v3.1 (TESTED claim
+  [726, 20000], committed evidence to 8000, orchestrator's re-run in progress; table not derived)
+  and CL's slide design (Theorem 4 PAPER: all parities by congruences; TESTED [262, 3000] with
+  14 small square failures; full sweep in progress).
+* **CL (exp/beauty-cl, CLOSURE.md).** T1 a quad is a centrally symmetric 4-set; X is a union of
+  quads iff it has a perfect matching in which every difference occurs evenly often. T2 the
+  tiling group of O ∪ V modulo quads is Z/4 ⊕ Z/2 via (|X| mod 4, |X ∩ O| mod 2): the only
+  additive obstructions are "4 | |X|" and "evenly many odd elements"; everything else is reach.
+  T2′ type law (the orchestrator's invariant, made precise): #sum-type mixed quads ≡
+  #{x ∈ X ∩ O, x ≡ 1 mod 4}; so the window quad is forced when the O-domino count is odd.
+  T3 closure of even unions (dominoes, re-cut, hole pair, one window quad). T4 the run parities
+  depend only on n mod 8 and three slides make all free runs even; the square is a hole in R1.
+  T5 the non-multiples of 4 in an interval are a union of quads iff their number is ≡ 0 (mod 4)
+  and evenly many are odd — independent of Power Products. N1 no congruence criterion for
+  far-apart odd runs (reach). N2 exact mirror symmetry of the free set is impossible; in the
+  flush layout the parity of P cannot be slid. All PAPER (CL's proofs; review RV running).
+* **SQ (exp/beauty-sq 84823af).** The 21 historical failures reproduced; all n ≡ 5 (mod 16); cause:
+  R1 odd and unrepairable, cured by the h-shift, not by the square search. The reviewer's rule
+  p² ≤ n is NOT a cure on top of v3.0's h (1239 failures in [265, 20000]); with h chosen so that
+  R1 is odd it has 14 failures, all n ≤ 437. Lemma SQ (PAPER): the largest odd square ≤ n lies in
+  R1 for n ≥ 770; it sits at an odd offset (hole pair needed) iff n ≡ 1 (mod 8), because every
+  odd square is ≡ 1 (mod 8). Why a square is admissible: the design controls the parity of
+  exactly one run next to n, that run is ≈ N/12 long, odd squares near n are ≈ 2.8√N apart.
+* **LN round 2 (exp/beauty-ln 48e5cc3, LEAN).** `solution_of_inventory`: tiles as one inventory
+  (T3, T5, T6, Q, pieces), head tiles assigned by usable height mod 4, the number of quads
+  derived from a board count; instance n = 32. Counting: `card_frameExps`, `card_bases_mod4`
+  (#bases(2n) = n, n − 1, n + 1, n for n ≡ 0, 1, 2, 3 mod 4), `card_height`, `card_height_approx`.
+  Correction to TILING3 §1: #bases − #exponents = 0, −2, +2, 0 (not 0, −1, +1, 0).
+* **X final (exp/beauty-x 422aaef).** Engine with exact checks; base N = 512 with reserve; one
+  chain 512 → 526296 (10 generations, all classes) realized exactly; three other runs died
+  (two-sided packing region, search repairs losing triples, generic square position).
+  Obstructions: X1 no local move creates a triple (every triple has exactly one even element and
+  a small odd; PAPER); X5 the reserve must be two-sided. Conservation laws: C1 Φ preserves each
+  tile's profile, so profile counts double exactly; C2 small-odd budget p ≤ |S| − (waste),
+  p + q ≤ N/8. Verdict: the recursion needs more machinery than the explicit construction; kept
+  as explanation.
+* **U interim (exp/beauty-u, UNIFY.md).** Lemma P (PAPER): four (exponent, level) corners of a
+  parallelogram with signs + − − + contribute exactly 2^(aq + bp), the polar form of
+  Q(e, ℓ) = eℓ; zero-sum tiles, the adjustable quad {0, ±3d, ±4d, ±5d}, the three orders of a
+  triple (a parallelogram with a ghost corner at exponent 0), mirroring and "triples are never
+  balanced" are corollaries. Every tile is a set of dominoes with signed differences summing to
+  0 (six: 4 − 2 − 2). Ruler board: 1..N as the interval (N/2, N] with towers; height class =
+  lowest non-zero hex digit. Non-locality: ≥ N/48 − O(log N) odd tiles must join exponents more
+  than N/12 apart, so a macroscopic interval structure is forced. U's verdict so far: Tier B.
