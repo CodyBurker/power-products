@@ -201,3 +201,8 @@ greedy constant in the dependencies of `CoinsN.rule_solutions`; log
 balance verified; n = 11, 14, 37, 39, 181 are kernel-checked instances (`CoinsN/Small.lean`).
 Next: EX — the displayed example tied to these definitions and the smallest instance (M4a);
 then S2 and the M4 decision.
+
+**08:10 UTC — recount of the rule-balanced version: 38** (22/19/3/5/11; N2, exp/beauty-n 592be75,
+`PATH_COINS_RULE.md`); flat against the greedy version, 4 below Free Sixes. Running: EX (verified
+example on `CoinsN/`, exp/example-coins), cold reviewer (reads only `PATH_COINS_RULE.md`; notes in
+the session scratchpad, to be copied to `research/beautiful/review/`). Idle: LF, Q, N2, D.

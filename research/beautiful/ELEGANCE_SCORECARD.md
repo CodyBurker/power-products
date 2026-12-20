@@ -202,3 +202,18 @@ neutral in count, but every sentence of the explainer's balance becomes a theore
 independent recount of this version has not been made (the designer's ≈ 28 was for this
 balance; the reviewer's 36 for the greedy one — the truth for this version lies between).
 **Provisional choice updated: coins, crumbs, change balanced by rule (§0d).**
+
+### Independent recount of the rule-balanced version (N2, exp/beauty-n 592be75; ≈ 08:07 UTC)
+`n/PATH_COINS_RULE.md` (path following `CoinsN/` exactly) and `n/ADJ6_TALLY.md` §2.4.
+**22 moves / 19 choices / 3 constants / 5 exceptions / 11 hidden = 38** — the count does not
+drop: 36 → 38 (or 38 → 38 if the greedy's untagged tie-breaks are charged). New choices: the
+sign patterns, which notes change side; the alternating crumb sides replace the one-sided
+offset; the change table replaces the coin values. Gained, outside the count: story and proof
+are one argument; the sorted greedy and five tile bounds are gone; two missing links closed
+(notes and change; the small examples are instances). **So against Free Sixes (42) the honest
+gain of the chosen version is 4–6 items, concentrated in exceptions (9 → 5) and constants
+(5 → 3); the designer's 28 is not supported.** Still grade F for a viewer: the square pair
+and its window; the shapes and places of fives and sixes; why the remainder is small enough
+for the notes (Δ + 39N + 14 against T·Δ ≥ 45N) and the crumb conventions.
+A cold review of `PATH_COINS_RULE.md` (a fresh reader, with an implementation test from the
+text alone) is running.
