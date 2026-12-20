@@ -1,0 +1,209 @@
+{
+  "source": "exact arithmetic (video/s06/make_data.py) from the verified n = 11 literal research/beautiful/explainer/data_n11.json",
+  "n": 11,
+  "N": 22,
+  "convention": "torque(level j, exponent e, side) = +j*e if L (blue, down), -j*e if R (red, up)",
+  "columns": {
+    "1": {
+      "cells": [
+        {
+          "cell": 1,
+          "level": 0,
+          "exp": 14,
+          "side": "L",
+          "term": 0
+        },
+        {
+          "cell": 2,
+          "level": 1,
+          "exp": 17,
+          "side": "R",
+          "term": -17
+        },
+        {
+          "cell": 4,
+          "level": 2,
+          "exp": 15,
+          "side": "L",
+          "term": 30
+        },
+        {
+          "cell": 8,
+          "level": 3,
+          "exp": 21,
+          "side": "L",
+          "term": 63
+        },
+        {
+          "cell": 16,
+          "level": 4,
+          "exp": 19,
+          "side": "R",
+          "term": -76
+        }
+      ],
+      "torque": 0
+    },
+    "3": {
+      "cells": [
+        {
+          "cell": 3,
+          "level": 0,
+          "exp": 7,
+          "side": "L",
+          "term": 0
+        },
+        {
+          "cell": 6,
+          "level": 1,
+          "exp": 18,
+          "side": "R",
+          "term": -18
+        },
+        {
+          "cell": 12,
+          "level": 2,
+          "exp": 11,
+          "side": "L",
+          "term": 22
+        }
+      ],
+      "torque": 4
+    },
+    "5": {
+      "cells": [
+        {
+          "cell": 5,
+          "level": 0,
+          "exp": 9,
+          "side": "R",
+          "term": 0
+        },
+        {
+          "cell": 10,
+          "level": 1,
+          "exp": 22,
+          "side": "L",
+          "term": 22
+        },
+        {
+          "cell": 20,
+          "level": 2,
+          "exp": 13,
+          "side": "R",
+          "term": -26
+        }
+      ],
+      "torque": -4
+    }
+  },
+  "counters": {
+    "3": {
+      "cumulative": [
+        0,
+        -18,
+        4
+      ],
+      "torque": 4
+    },
+    "5": {
+      "cumulative": [
+        0,
+        22,
+        -4
+      ],
+      "torque": -4
+    },
+    "1": {
+      "upper_cumulative": [
+        -17,
+        13,
+        76,
+        0
+      ],
+      "pivot_exp": 14,
+      "torque": 0
+    }
+  },
+  "steps_3_6_12": {
+    "cells": [
+      3,
+      6,
+      12
+    ],
+    "doublings": [
+      0,
+      1,
+      2
+    ],
+    "cell12": {
+      "level": 2,
+      "exp": 11,
+      "side": "L",
+      "val2": 2,
+      "twos": 22
+    }
+  },
+  "twos": {
+    "left": 137,
+    "right": 137
+  },
+  "grand": {
+    "terms": [
+      4,
+      -4,
+      0
+    ],
+    "sum": 0
+  },
+  "bases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    12,
+    16,
+    20
+  ],
+  "exponents": [
+    7,
+    9,
+    11,
+    13,
+    14,
+    15,
+    17,
+    18,
+    19,
+    21,
+    22
+  ],
+  "tokens": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ]
+}
