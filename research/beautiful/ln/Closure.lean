@@ -318,4 +318,24 @@ theorem quad_odd_even (a b c d : ℕ) (h : a + b = c + d) :
   rw [Nat.even_iff]
   split_ifs <;> omega
 
+/-- Window, first form: the O-domino `{w+1, w+3}` at domino index `i` of an O-run is cut out
+(it joins the V-domino `{w, w+4}` in `windowQuad w`); the rest is two O-runs. -/
+theorem orun_window (a k i w : ℕ) (hi : i < k) (hw : w + 1 = a + 4 * i) :
+    orun a k = orun a i ++ [w + 1, w + 3] ++ orun (w + 5) (k - i - 1) := by
+  unfold orun
+  rw [show 2 * k = 2 * i + (2 + 2 * (k - i - 1)) by omega, run_split, run_split, run_two,
+    show a + 2 * (2 * i) = w + 1 by omega, show w + 1 + 2 * 2 = w + 5 by omega,
+    show w + 1 + 2 = w + 3 by omega, List.append_assoc]
+
+/-- Window, second form: the O-elements `w−1`, `w+5` (dominoes `i`, `i+1` of an O-run start at
+`w−1`, `w+3`) join `{w, w+4}` in `windowQuad' w`; `{w+1, w+3}` becomes a left-over domino. -/
+theorem orun_window' (a k i w : ℕ) (hi : i + 1 < k) (hw : w = a + 4 * i + 1) :
+    orun a k = orun a i ++ [w - 1, w + 1] ++ [w + 3, w + 5] ++ orun (w + 7) (k - i - 2) := by
+  unfold orun
+  rw [show 2 * k = 2 * i + (2 + (2 + 2 * (k - i - 2))) by omega, run_split, run_split,
+    run_split, run_two, run_two, show a + 2 * (2 * i) = w - 1 by omega,
+    show w - 1 + 2 * 2 = w + 3 by omega, show w + 3 + 2 * 2 = w + 7 by omega,
+    show w - 1 + 2 = w + 1 by omega, show w + 3 + 2 = w + 5 by omega]
+  simp only [List.append_assoc]
+
 end PowerProducts.TileFrame
