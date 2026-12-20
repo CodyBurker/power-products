@@ -14,6 +14,9 @@ It is NOT a proof of the conjecture: it fixes the local facts on which the candi
                          signed sum `x + x̄`.
 * `flip_double`       : in any tile, `(+y) → (−y, +2y)` conserves the signed sum.
 * tile forms with their torques: `diag_*`, `quad_*`, `five_*`, `six_*`, `minimal_*`, `echo_*`.
+* `flip_pay`, `pay_double`, `pay_neighbours`, `fat_piece`, `seven_ssum` : the general flip
+                         (an entry changes sides if something worth twice it takes its old side) and
+                         the seven of the variant ANTIPODE-7.
 -/
 
 namespace PowerProducts.A6
@@ -121,6 +124,37 @@ theorem echo_ssum (B w : ℕ) :
 theorem widows_apart (xl xr A B : ℕ) (h : xl + A = xr + B) (h4 : xr = xl + 4) : A = B + 4 := by
   omega
 
+/-! ## The general flip, and sevens (variant ANTIPODE-7, `scripts/antipode7.py`) -/
+
+/-- **Flip.** An entry `(y, s)` may change sides if a list `p` worth `2y` takes its old side. -/
+theorem flip_pay (y : ℕ) (s : Bool) (p es : List (ℕ × Bool)) (hp : ssum p = 2 * sgn s y) :
+    ssum ((y, !s) :: (p ++ es)) = ssum ((y, s) :: es) := by
+  rw [ssum, ssum, ssum_append, hp]
+  cases s <;> simp [sgn] <;> ring
+
+/-- a small exponent is paid by its double ... -/
+theorem pay_double (y : ℕ) (s : Bool) : ssum [(2 * y, s)] = 2 * sgn s y := by
+  cases s <;> simp [ssum, sgn]
+
+/-- ... and a double by its two neighbours (`v = w + 4` between `w` and `w + 8`). -/
+theorem pay_neighbours (w : ℕ) (s : Bool) :
+    ssum [(w, s), (w + 8, s)] = 2 * sgn s (w + 4) := by
+  cases s <;> simp [ssum, sgn] <;> ring
+
+/-- the fat loaded pair `{2(x-2), 2(x+2), x̄ ‖ 2x, x}` (written from `t = x - 2`) is again a piece
+of sum `x + x̄` -/
+theorem fat_piece (t xb : ℕ) :
+    ssum [(2 * t, true), (2 * (t + 4), true), (xb, true), (2 * (t + 2), false), (t + 2, false)]
+      = ((t + 2 : ℕ) : ℤ) + xb := by
+  simp [ssum, sgn]; ring
+
+/-- seven = fat loaded pair of `x = t + 2` against the pair of `y = t + 4`, in the order used by
+the builder -/
+theorem seven_ssum (t xb yb : ℕ) (h : (t + 2) + xb = (t + 4) + yb) :
+    ssum [(2 * t, true), (t + 2, false), (2 * (t + 2), false), (xb, true), (yb, false),
+          (t + 4, false), (2 * (t + 4), true)] = 0 := by
+  simp [ssum, sgn]; omega
+
 end PowerProducts.A6
 
 #print axioms PowerProducts.A6.antipode_diff
@@ -130,3 +164,5 @@ end PowerProducts.A6
 #print axioms PowerProducts.A6.six_ssum
 #print axioms PowerProducts.A6.echo_ssum
 
+#print axioms PowerProducts.A6.flip_pay
+#print axioms PowerProducts.A6.seven_ssum
