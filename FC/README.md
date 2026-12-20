@@ -223,4 +223,6 @@ solution built from the Lean layout is exactly right; in [150, 1200] the layout 
 fails — the failures are the offset hypothesis `hE` for 19 values `n ≤ 426`, and `room` (the
 frame needs `3 ≤ use 1`; for `n ≡ 6, 10 (mod 16)`, `n < 512`, column 1 is all crumbs, `use 1 = 0`,
 which the Python packing accepts but `solution_of_inventory_offset` does not). Control: changing
-one exponent of the dump, or swapping two crumbs of different size, makes `fc_verify.py` fail.
+one exponent of the dump makes `fc_verify.py` fail ("EXACT CHECK FAILED"). (Reordering the crumbs
+does not: the verifier recomputes the torque and rebalances, and any order of the crumbs is a
+solution as long as the scale can absorb the torque.)
