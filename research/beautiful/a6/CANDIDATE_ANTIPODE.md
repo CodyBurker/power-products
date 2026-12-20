@@ -1,7 +1,8 @@
 # CANDIDATE_ANTIPODE — antipodes and doubles (Agent A, adjustment 6)
 
 Status: **CAND** (paper rules) + **TESTED** (exact sweep, no search; §7) + **LEAN** for the local
-identities only (`lean/Antipode.lean`; §8). Not a proof of the conjecture.
+identities only (`lean/Antipode.lean`; §8). Not a proof of the conjecture. A variant with sevens as
+single tiles (one move, "flip and pay twice") is §10; obligations with status: `PROOF_SKETCH.md`.
 It *reuses* the verified frame (columns, tiles, torque, stack, greedy + bank; `LN/`), and
 *replaces* the whole middle of Free Sixes: the two triple families, the interval layout, the gap
 parities, the five-pairs, the re-cut, the window quad, the hole pair.
@@ -203,10 +204,13 @@ The numbers are a draft by the author of the candidate, not a cold review.
   R4 of `PROOF_SKETCH.md` §5 (linear counts with O(log N) errors, of the same kind as the
   baseline's `count_obl`). The class table itself (a, c3, the parity law, the number of minimal
   triples) is now PAPER: `PROOF_SKETCH.md` §2, closed forms TESTED for 16 ≤ n ≤ 2·10⁶.
-* O2: a "seven" from pieces. Pieces of sum C have sizes 2 and 3, and three pieces never cancel,
-  so sizes 4, 5, 6 are all one gets (PROVED on paper, elementary). A height-7 column therefore
-  needs a true triple, and the fold capacity N/16 is exhausted by the diagonal: some sum-type
-  triple (two small odd numbers and their sum) is unavoidable under the 3 + 4 packing.
+* O2 (settled, see §10): with pieces of sizes 2 and 3 only, sizes 4, 5, 6 are all one gets (three
+  pieces never cancel). But the double of a loaded pair can itself be flipped (paid by its two
+  neighbours), which gives a piece of size 5 and a **seven as a single tile**. A column of height
+  7 then needs no triple. What cannot be avoided: the diagonal holds at most a triples and the
+  columns of height exactly 3 are c3 = a + (0, 0, 1, 1, 0, −1, 1, 1) (after the 1-triple), so in
+  the classes 2, 3, 6, 7 mod 8 at least one sum-type triple is forced (PAPER: the largest
+  difference of two odd exponents is D0).
 * O3 (settled, PAPER): the release bit is the parity law of §1.D.
 
 ## 7. Evidence record
@@ -220,10 +224,21 @@ Single big-integer checks (products compared as Python integers): n = 128, 191, 
 ## 8. Lean
 
 `lean/Antipode.lean`, checked with
-`cd …/worktrees/audit-slide && lake env lean …/a6/lean/Antipode.lean`: no error, no sorry.
-`antipode_diff`, `antipode_sum`, `ssum_append`, `ssum_neg`, `tile_of_pieces`, `pair_piece`,
-`loaded_piece`, `flip_double`, `diag_ssum`, `diag_D`, `diag_D'`, `quad_ssum`, `quad_D`,
-`five_ssum`, `six_ssum`, `minimal_ssum`, `minimal_D`, `echo_ssum`, `widows_apart`.
+`cd …/worktrees/audit-slide && lake env lean …/a6/lean/Antipode.lean`: no error, no sorry, axioms
+⊆ {propext, Quot.sound}.
+
+* The pairing of a whole run (global statements): `antipodePairs_perm` (every element of the run
+  exactly once), `antipodePairs_sum` (all sums equal), `antipodePairs_diff` (the differences are
+  4P−2, …, 6, 2, each once), `diagonal_tile` (every pair with its difference is a zero-sum
+  triple), `tiles_of_two_pairs` (any two pairs give a quad, a five and a six).
+* Pieces and flips: `tile_of_pieces`, `pair_piece`, `loaded_piece`, `fat_piece`, `flip_double`,
+  `flip_pay`, `pay_double`, `pay_neighbours`.
+* Tile forms and torques: `diag_ssum`, `diag_D`, `diag_D'`, `quad_ssum`, `quad_D`, `five_ssum`,
+  `six_ssum`, `seven_ssum`, `minimal_ssum`, `minimal_D`, `echo_ssum`, `widows_apart`;
+  `antipode_diff`, `antipode_sum`, `ssum_append`, `ssum_neg`.
+
+Not in Lean: the inventory as a whole (which pairs and doubles go where), the counts, room and
+balance (`PROOF_SKETCH.md`).
 
 ## 9. What it could be combined with
 
@@ -241,3 +256,56 @@ Single big-integer checks (products compared as Python integers): n = 128, 191, 
   replace DS's fold if it has one.
 * **Structural bounds (Agent D).** Four inequalities with margins ≈ N/60; the threshold is set
   by the competition for the upper half of S.
+
+## 10. Variant ANTIPODE-7: one move, "flip and pay twice" (TESTED; local identities LEAN)
+
+**The move.** In a tile, an element y may change sides if something worth 2y takes its old side
+[LEAN `flip_pay`]. Two ways to pay:
+
+* a small odd exponent y is paid by its double 2y [LEAN `pay_double`];
+* a double v is paid by its two neighbours (v − 4) + (v + 4) [LEAN `pay_neighbours`].
+
+Start from a quad of two pairs {x, x̄ ‖ y, ȳ} (size 4):
+
+    flip x                      → five    {2x, x̄ ‖ x, y, ȳ}
+    flip x and y                → six     {2x, x̄, y ‖ x, ȳ, 2y}
+    flip x, then its double 2x  → seven   {2x−4, 2x+4, x̄ ‖ 2x, x, y, ȳ}     [LEAN `seven_ssum`]
+
+So the head of a column of height ≡ 1, 2, 3 (mod 4), height ≥ 5, is a quad flipped once or twice;
+only the columns of height exactly 3 need triples, and they get the diagonal. In the builder
+`scripts/antipode7.py` the seven of x uses the neighbour pair y = x + 2 and the three consecutive
+doubles 2(x − 2), 2x, 2(x + 2): no broken pair, no widow.
+
+**What remains of the minimal triples.** Their number is now T − a₁ with T = c3 − [1-triple]:
+0, 0, 2, 2, 1, 0, 1, 1 for n ≡ 0, …, 7 (mod 8) (PAPER, `PROOF_SKETCH.md` §2). For n ≡ 0, 1, 5
+(mod 8) the construction is: antipodes, diagonal, flips, leftover quads — nothing else.
+In the other classes one or two minimal triples with their echo quads repair the class count;
+at least one sum-type triple is forced in the classes 2, 3, 6, 7 (O2).
+
+**Evidence.** `antipode7.py`, exact, no search: see `data/EVIDENCE.md` (same thresholds as the
+main candidate: every n ≥ 622 passes; the room inequality is the same, 3 doubles per seven).
+
+**Comparison with the main candidate (minimal-triple chain).**
+
+| | ANTIPODE (chain of minimal triples) | ANTIPODE-7 (sevens) |
+|---|---|---|
+| tile sizes | 3, 4, 5, 6 (as in the verified frame) | 3, 4, 5, 6, 7 |
+| missing triples | k ≈ N/240 + (0..2), chain with period 3, 2k broken pairs, k echo quads | 0, 1 or 2 by n mod 8 |
+| one rule for all classes | yes ("columns need T, diagonal gives a₁, the rest are minimal triples") | sevens for heights 7, 11, …; minimal triples only as class repair |
+| Lean frame | plugs into `solution_of_inventory` unchanged | needs the inventory theorem with a list of sevens (head rule 3 / 5 / 6 / 7); `ssum`, `wsum` and the greedy are size-agnostic |
+| story | "a double can also be split into the neighbours of its half" | "a quad flipped once or twice" |
+| tally (draft) | 20 moves, 5 exceptions | 20 moves (sevens replace the chain), 6 exceptions (class repair by minimal triples) |
+
+Recommendation of the author: ANTIPODE-7 for the explainer (the main flow has one move and no
+broken pairs; three of eight classes need nothing else), ANTIPODE for the shortest route to a
+Lean check (unchanged frame). They share everything except who serves the columns of height
+7, 11, ….
+
+## 11. A lead outside the candidate: column 1 carries no odd prime
+
+The cells of column 1 are powers of 2. The only condition on the exponents placed there is the
+total 2-adic balance, not zero-sum. The frame uses this for the cell 1 only (loose exponent).
+In principle column 1 could hold O(log N) arbitrary leftovers (e.g. the widows of the one or two
+forced minimal triples, or one whole pair to fix the pair parity) at the price of a torque that
+depends on the position and a special case in the frame theorem. Not pursued (it moves the
+exception into the frame); recorded for the synthesis with Agent C.

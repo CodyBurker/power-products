@@ -87,3 +87,25 @@ with exact verification.
   `range 3..20000: 19811 ok, 187 failures; last failure 621` (`data/sweep_3_20000_run1.txt`).
 * `PROOF_SKETCH.md` written: every obligation with status LEAN / PAPER / TESTED / OPEN. The only
   OPEN ones are the room inequalities R1, R3, R4.
+
+## 05:36–05:58 UTC — sevens (variant ANTIPODE-7), general flip, more Lean
+
+* Correction of an earlier claim ("pieces give only sizes 4, 5, 6"): the double of a loaded pair
+  can itself be flipped, paid by its two neighbours 2x − 4, 2x + 4. This gives a piece of size 5
+  and a seven as a single tile: {2x−4, 2x+4, x̄ ‖ 2x, x, y, ȳ}. General move: an element changes
+  sides if something worth twice it takes its old side (LEAN `flip_pay`). Five, six, seven = a
+  quad of two pairs flipped once or twice.
+* `scripts/antipode7.py`: heads 3 (diagonal) / 5 / 6 / 7 (flipped quads); minimal triples only
+  for the class deficit T − a₁ = (0,0,2,2,1,0,1,1)[n mod 8]. Exact sweep 3..4000:
+  `range 3..4000: 3821 ok, 177 failures; last failure 621` (`data/sweep7_3_4000.txt`).
+  Sweep to 20000 running.
+* Forced: in the classes 2, 3, 6, 7 mod 8 at least one sum-type triple is needed (difference-type
+  triples ≤ a < number of 3-columns). So the minimal triple cannot disappear completely inside
+  the frame.
+* Lean: `antipodePairs_perm`, `antipodePairs_sum`, `antipodePairs_diff`, `diagonal_tile`,
+  `tiles_of_two_pairs`, `flip_pay`, `pay_double`, `pay_neighbours`, `fat_piece`, `seven_ssum`
+  added to `lean/Antipode.lean`; file checks, no sorry, axioms ⊆ {propext, Quot.sound}.
+* Large sample (`scripts/sample_large.py`, main builder): 328 values of n up to 1000007
+  (16 at 1e5, 8 at 1e6, 304 pseudo-random in (20000, 400000)): 328 ok, 0 failures.
+* Lead, not pursued: column 1 carries no odd prime, so it could hold O(log N) non-zero-sum
+  leftovers (frame change; for the synthesis with Agent C).

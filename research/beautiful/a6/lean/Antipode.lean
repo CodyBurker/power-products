@@ -14,6 +14,10 @@ It is NOT a proof of the conjecture: it fixes the local facts on which the candi
                          signed sum `x + x̄`.
 * `flip_double`       : in any tile, `(+y) → (−y, +2y)` conserves the signed sum.
 * tile forms with their torques: `diag_*`, `quad_*`, `five_*`, `six_*`, `minimal_*`, `echo_*`.
+* `antipodePairs_perm`, `antipodePairs_sum`, `antipodePairs_diff`, `diagonal_tile`,
+  `tiles_of_two_pairs` : the pairing of a whole run: every element exactly once, all sums equal,
+                         differences `4P-2, …, 6, 2` each once; every pair with its difference is a
+                         triple; any two pairs give a quad, a five and a six.
 * `flip_pay`, `pay_double`, `pay_neighbours`, `fat_piece`, `seven_ssum` : the general flip
                          (an entry changes sides if something worth twice it takes its old side) and
                          the seven of the variant ANTIPODE-7.
@@ -124,6 +128,98 @@ theorem echo_ssum (B w : ℕ) :
 theorem widows_apart (xl xr A B : ℕ) (h : xl + A = xr + B) (h4 : xr = xl + 4) : A = B + 4 := by
   omega
 
+/-! ## The antipodal pairing as a whole: exactly once, equal sums, the differences -/
+
+/-- the antipodal pairs of the run `o, o+2, …, o+2(2P-1)`, from the outside in -/
+def antipodePairs : ℕ → ℕ → List (ℕ × ℕ)
+  | _, 0 => []
+  | o, P + 1 => (o, o + 2 * (2 * P + 1)) :: antipodePairs (o + 2) P
+
+/-- the run of `len` consecutive odd (or even) numbers from `o` in steps of 2 -/
+def run2 (o len : ℕ) : List ℕ := (List.range len).map fun j => o + 2 * j
+
+theorem run2_succ_succ (o len : ℕ) :
+    run2 o (len + 2) = o :: (run2 (o + 2) len ++ [o + 2 * (len + 1)]) := by
+  unfold run2
+  rw [List.range_succ, List.map_append, List.range_succ_eq_map]
+  simp only [List.map_cons, List.map_map, List.map_nil, List.cons_append, Nat.mul_zero, Nat.add_zero]
+  congr 2
+  apply List.map_congr_left
+  intro j _
+  simp only [Function.comp]
+  omega
+
+/-- **Exactly once.** The antipodal pairs use every element of the run exactly once. -/
+theorem antipodePairs_perm (o P : ℕ) :
+    ((antipodePairs o P).flatMap fun p => [p.1, p.2]).Perm (run2 o (2 * P)) := by
+  induction P generalizing o with
+  | zero => simp [antipodePairs, run2]
+  | succ P ih =>
+      have h2 : 2 * (P + 1) = 2 * P + 2 := by ring
+      rw [h2, run2_succ_succ]
+      simp only [antipodePairs, List.flatMap_cons, List.cons_append, List.nil_append]
+      refine List.Perm.cons _ ?_
+      have h := (List.perm_append_singleton (o + 2 * (2 * P + 1)) (run2 (o + 2) (2 * P))).symm
+      exact (List.Perm.cons _ (ih (o + 2))).trans h
+
+/-- **Equal sums.** Every antipodal pair has the sum `2o + 2(2P-1)` (written without
+subtraction). -/
+theorem antipodePairs_sum (o P : ℕ) :
+    ∀ p ∈ antipodePairs o P, p.1 + p.2 + 2 = 2 * o + 4 * P := by
+  induction P generalizing o with
+  | zero => simp [antipodePairs]
+  | succ P ih =>
+      intro p hp
+      simp only [antipodePairs, List.mem_cons] at hp
+      rcases hp with rfl | hp
+      · simp only; omega
+      · have := ih (o + 2) p hp; omega
+
+/-- **The diagonal.** The differences of the antipodal pairs are `4P-2, 4P-6, …, 6, 2`:
+every number `≡ 2 (mod 4)` below `4P`, each exactly once. -/
+theorem antipodePairs_diff (o P : ℕ) :
+    (antipodePairs o P).map (fun p => p.2 - p.1) = (List.range P).reverse.map fun i => 4 * i + 2 := by
+  induction P generalizing o with
+  | zero => simp [antipodePairs]
+  | succ P ih =>
+      rw [List.range_succ, List.reverse_append]
+      simp only [antipodePairs, List.map_cons, List.reverse_cons, List.reverse_nil, List.nil_append,
+        List.cons_append]
+      rw [ih (o + 2)]
+      congr 1
+      omega
+
+/-- lower element first -/
+theorem antipodePairs_le (o P : ℕ) : ∀ p ∈ antipodePairs o P, p.1 ≤ p.2 := by
+  induction P generalizing o with
+  | zero => simp [antipodePairs]
+  | succ P ih =>
+      intro p hp
+      simp only [antipodePairs, List.mem_cons] at hp
+      rcases hp with rfl | hp
+      · simp only; omega
+      · exact ih (o + 2) p hp
+
+/-- every pair with its own difference is a zero-sum triple (the diagonal triples, when the
+difference is an even exponent) -/
+theorem diagonal_tile (o P : ℕ) :
+    ∀ p ∈ antipodePairs o P, ssum [(p.1, true), (p.2, false), (p.2 - p.1, true)] = 0 := by
+  intro p hp
+  exact diag_ssum p.1 p.2 (p.2 - p.1) (by have := antipodePairs_le o P p hp; omega)
+
+/-- any two antipodal pairs form a quad, a five (first pair loaded) and a six (both loaded) -/
+theorem tiles_of_two_pairs (o P : ℕ) (p q : ℕ × ℕ) (hp : p ∈ antipodePairs o P)
+    (hq : q ∈ antipodePairs o P) :
+    ssum [(p.1, true), (q.1, false), (q.2, false), (p.2, true)] = 0 ∧
+    ssum [(p.2, true), (q.2, false), (q.1, false), (2 * p.1, true), (p.1, false)] = 0 ∧
+    ssum [(p.1, false), (2 * p.1, true), (q.2, false), (p.2, true), (2 * q.1, false), (q.1, true)]
+      = 0 := by
+  have h : p.1 + p.2 = q.1 + q.2 := by
+    have := antipodePairs_sum o P p hp
+    have := antipodePairs_sum o P q hq
+    omega
+  exact ⟨quad_ssum _ _ _ _ h, five_ssum _ _ _ _ h, six_ssum _ _ _ _ h⟩
+
 /-! ## The general flip, and sevens (variant ANTIPODE-7, `scripts/antipode7.py`) -/
 
 /-- **Flip.** An entry `(y, s)` may change sides if a list `p` worth `2y` takes its old side. -/
@@ -166,3 +262,7 @@ end PowerProducts.A6
 
 #print axioms PowerProducts.A6.flip_pay
 #print axioms PowerProducts.A6.seven_ssum
+#print axioms PowerProducts.A6.antipodePairs_perm
+#print axioms PowerProducts.A6.antipodePairs_diff
+#print axioms PowerProducts.A6.tiles_of_two_pairs
+#print axioms PowerProducts.A6.diagonal_tile
