@@ -188,4 +188,16 @@ theorem sortByD_eq_of_zipIdx (l : List Block) (Z : List (Block × ℕ))
   · exact List.pairwise_mergeSort (List.zipIdxLE_trans leD_trans) (List.zipIdxLE_total leD_total) _
   · exact (List.mergeSort_perm _ _).trans hp.symm
 
+/-- **A descending sort from a certificate** (for the crumbs `Coins.Params.cr`): if `L` is a
+permutation of `l` and is non-increasing, then the merge sort of `l` by `≥` is `L`. -/
+theorem sortDesc_eq (l L : List ℕ) (hp : L.Perm l) (hs : L.Pairwise fun a b => b ≤ a) :
+    l.mergeSort (fun a b => decide (b ≤ a)) = L := by
+  refine List.Perm.eq_of_pairwise (le := fun a b => b ≤ a) ?_ ?_ hs ?_
+  · intro a b _ _ h1 h2; omega
+  · have := List.pairwise_mergeSort (le := fun a b : ℕ => decide (b ≤ a))
+      (fun a b c h1 h2 => by simp only [decide_eq_true_eq] at *; omega)
+      (fun a b => by simp only [Bool.or_eq_true, decide_eq_true_eq]; omega) l
+    simpa using this
+  · exact (List.mergeSort_perm _ _).trans hp.symm
+
 end PowerProducts.ExampleCoins
