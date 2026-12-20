@@ -94,16 +94,31 @@ f = 0 for n ≡ 2, where the number 1 may be added to G or left as a loose expon
 g ≤ r + (4,4,4,4) has G(g) minus f elements tileable by zero-sum tiles of sizes 3, 4, 5 **iff**
 - j ∈ {0, 3} (f = 1): r_Olo and r_Ohi are not both odd;
 - j = 1 (f = 2): always;
-- j = 2 (f = 0, 1 optional): r_Olo is even.
+- j = 2 (f = 0, 1 optional): r_Olo is even — **necessary, and sufficient except for 26 vectors**
+  (all with r_Chi odd and r_Ohi even, or r_Ohi odd and r_Chi ≡ 0), which have no tiling with lifts
+  ≤ r + 4 (see below).
 In every tileable case the free elements sit where the parity lemma puts them: at Olo iff g_Olo
 is odd, an odd free element iff g_Olo + g_Ohi (+1 if the number 1 is tiled) is odd, else at a C end.
 
 *Necessity* (PAPER): parity lemma (i), (ii) count the tiled odd elements and the tiled Olo elements.
 *Sufficiency*: TESTED exhaustively, `endmap.py` (CP-SAT, every tiling verified exactly): class 0:
 192/256 residue vectors tileable, the 64 others are exactly the (odd, odd) ones (`endmap_j0.txt`);
-classes 1, 2, 3: `endmap_j1.txt`, `endmap_j2.txt`, `endmap_j3.txt` (see LOG for the counts).
+class 1: 256/256 (`endmap_j1.txt`); class 3: 192/256, the complement is exactly (odd, odd)
+(`endmap_j3.txt`); class 2: 102 tileable, 128 excluded by parity, **26 more without a tiling at
+lifts ≤ r + 4** (`endmap_j2.txt`). Reason (PAPER): in class 2 a tiled 1 needs an odd number of
+Chi elements in its tile (its tile has an odd number of Ohi elements and an even number of high
+elements), and every five with an odd number of Chi elements has a long span here because the
+low ends start late (A = N/4 + 2): v_a + v_b + w_k = h_i + h_l forces k ≥ a + b + 3, and
+s_a + v_b + v_c = s_{a'} + w_k forces a' ≥ a + 7. Whether larger lifts close the 26 cases is OPEN
+(not needed: the recursion's end-only class-2 rows (0,2,0,3), (2,2,2,3) are tileable).
+
+**The parity lemma is D's NEG obstruction.** The rows out of n ≡ 1 have residues (1,2,1,1),
+(3,2,3,1) (class 2: r_Olo odd) and (1,3,1,2), (3,3,3,2) (class 3: r_Olo, r_Ohi odd): exactly the
+vectors the end-only parity lemma excludes. An eighth site changes condition (ii) to
+#Olo + #(5/8-site)/2 even, and twins supply the site elements in pairs — that is why those four rows
+carry a 4-block at 5N/8 or 7N/8 (and only they do).
 Each found tiling is checked at two values of u, hence (affine lemma) is an identity on the whole
-class: **PAPER per class, as a finite list of linear identities** — 704 explicit cases, each
+class: **PAPER per class, as a finite list of linear identities** — 742 explicit cases, each
 checkable by hand in a line; not yet a one-page proof (see §4 for what makes it short).
 
 Meaning: the recursion's gadget is never stuck. Every residue vector the end table can produce is

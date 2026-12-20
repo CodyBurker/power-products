@@ -1,0 +1,256 @@
+j=2 r=(0, 0, 0, 0) OK g=(0, 0, 0, 0) ntiles=0 sizes=[] free_off=[1]
+j=2 r=(0, 0, 0, 1) OK g=(0, 4, 4, 5) ntiles=3 sizes=[4, 4, 5] free_off=[1]
+j=2 r=(0, 0, 0, 2) OK g=(4, 0, 4, 2) ntiles=2 sizes=[5, 5] free_off=[1]
+j=2 r=(0, 0, 0, 3) OK g=(4, 4, 4, 7) ntiles=4 sizes=[4, 5, 5, 5] free_off=[1]
+j=2 r=(0, 0, 1, 0) OK g=(4, 0, 1, 0) ntiles=1 sizes=[5] free_off=[1]
+j=2 r=(0, 0, 1, 1) OK g=(4, 4, 5, 5) ntiles=4 sizes=[4, 4, 5, 5] free_off=[1]
+j=2 r=(0, 0, 1, 2) OK g=(4, 0, 5, 2) ntiles=3 sizes=[3, 4, 4] free_off=[1]
+j=2 r=(0, 0, 1, 3) OK g=(4, 4, 5, 7) ntiles=5 sizes=[3, 4, 4, 4, 5] free_off=[1]
+j=2 r=(0, 0, 2, 0) OK g=(4, 0, 2, 4) ntiles=2 sizes=[5, 5] free_off=[1]
+j=2 r=(0, 0, 2, 1) OK g=(4, 4, 6, 5) ntiles=4 sizes=[4, 5, 5, 5] free_off=[1]
+j=2 r=(0, 0, 2, 2) OK g=(0, 0, 2, 2) ntiles=1 sizes=[4] free_off=[1]
+j=2 r=(0, 0, 2, 3) OK g=(0, 4, 2, 7) ntiles=3 sizes=[4, 4, 5] free_off=[1]
+j=2 r=(0, 0, 3, 0) OK g=(4, 0, 3, 0) ntiles=2 sizes=[3, 4] free_off=[1]
+j=2 r=(0, 0, 3, 1) OK g=(4, 4, 3, 5) ntiles=4 sizes=[3, 4, 4, 5] free_off=[1]
+j=2 r=(0, 0, 3, 2) OK g=(4, 0, 3, 2) ntiles=2 sizes=[4, 5] free_off=[1]
+j=2 r=(0, 0, 3, 3) OK g=(4, 4, 3, 7) ntiles=4 sizes=[4, 4, 5, 5] free_off=[1]
+j=2 r=(0, 1, 0, 0) NONE
+j=2 r=(0, 1, 0, 1) OK g=(0, 1, 0, 5) ntiles=2 sizes=[3, 4] free_off=[]
+j=2 r=(0, 1, 0, 2) OK g=(0, 5, 4, 6) ntiles=4 sizes=[3, 4, 4, 5] free_off=[]
+j=2 r=(0, 1, 0, 3) OK g=(0, 5, 0, 3) ntiles=2 sizes=[4, 5] free_off=[]
+j=2 r=(0, 1, 1, 0) NONE
+j=2 r=(0, 1, 1, 1) OK g=(4, 1, 1, 1) ntiles=2 sizes=[3, 5] free_off=[]
+j=2 r=(0, 1, 1, 2) OK g=(4, 5, 5, 6) ntiles=5 sizes=[3, 4, 4, 5, 5] free_off=[]
+j=2 r=(0, 1, 1, 3) OK g=(4, 1, 1, 3) ntiles=2 sizes=[5, 5] free_off=[]
+j=2 r=(0, 1, 2, 0) NONE
+j=2 r=(0, 1, 2, 1) OK g=(0, 5, 2, 1) ntiles=2 sizes=[4, 5] free_off=[]
+j=2 r=(0, 1, 2, 2) OK g=(0, 5, 2, 6) ntiles=3 sizes=[4, 5, 5] free_off=[]
+j=2 r=(0, 1, 2, 3) OK g=(0, 1, 2, 3) ntiles=2 sizes=[3, 4] free_off=[]
+j=2 r=(0, 1, 3, 0) NONE
+j=2 r=(0, 1, 3, 1) OK g=(4, 1, 3, 1) ntiles=3 sizes=[3, 3, 4] free_off=[]
+j=2 r=(0, 1, 3, 2) OK g=(4, 5, 3, 6) ntiles=4 sizes=[4, 5, 5, 5] free_off=[]
+j=2 r=(0, 1, 3, 3) OK g=(4, 1, 3, 3) ntiles=3 sizes=[3, 4, 5] free_off=[]
+j=2 r=(0, 2, 0, 0) OK g=(4, 6, 4, 4) ntiles=4 sizes=[4, 4, 5, 5] free_off=[1]
+j=2 r=(0, 2, 0, 1) NONE
+j=2 r=(0, 2, 0, 2) OK g=(0, 6, 0, 2) ntiles=2 sizes=[4, 4] free_off=[1]
+j=2 r=(0, 2, 0, 3) OK g=(0, 6, 4, 7) ntiles=4 sizes=[4, 4, 4, 5] free_off=[1]
+j=2 r=(0, 2, 1, 0) OK g=(4, 6, 5, 4) ntiles=5 sizes=[3, 4, 4, 4, 4] free_off=[1]
+j=2 r=(0, 2, 1, 1) NONE
+j=2 r=(0, 2, 1, 2) OK g=(4, 6, 1, 2) ntiles=3 sizes=[4, 4, 5] free_off=[1]
+j=2 r=(0, 2, 1, 3) OK g=(4, 6, 5, 7) ntiles=5 sizes=[4, 4, 4, 5, 5] free_off=[1]
+j=2 r=(0, 2, 2, 0) OK g=(0, 6, 2, 4) ntiles=3 sizes=[4, 4, 4] free_off=[1]
+j=2 r=(0, 2, 2, 1) OK g=(4, 6, 6, 5) ntiles=5 sizes=[3, 4, 4, 5, 5] free_off=[1]
+j=2 r=(0, 2, 2, 2) OK g=(4, 6, 2, 2) ntiles=3 sizes=[4, 5, 5] free_off=[1]
+j=2 r=(0, 2, 2, 3) OK g=(4, 6, 6, 7) ntiles=5 sizes=[4, 4, 5, 5, 5] free_off=[1]
+j=2 r=(0, 2, 3, 0) OK g=(4, 6, 3, 4) ntiles=4 sizes=[4, 4, 4, 5] free_off=[1]
+j=2 r=(0, 2, 3, 1) OK g=(4, 6, 7, 5) ntiles=5 sizes=[4, 4, 4, 5, 5] free_off=[1]
+j=2 r=(0, 2, 3, 2) OK g=(4, 6, 3, 2) ntiles=4 sizes=[3, 4, 4, 4] free_off=[1]
+j=2 r=(0, 2, 3, 3) OK g=(4, 6, 3, 7) ntiles=5 sizes=[3, 4, 4, 4, 5] free_off=[1]
+j=2 r=(0, 3, 0, 0) NONE
+j=2 r=(0, 3, 0, 1) OK g=(0, 3, 0, 1) ntiles=1 sizes=[5] free_off=[]
+j=2 r=(0, 3, 0, 2) OK g=(0, 3, 4, 6) ntiles=3 sizes=[4, 5, 5] free_off=[]
+j=2 r=(0, 3, 0, 3) OK g=(0, 3, 0, 3) ntiles=2 sizes=[3, 4] free_off=[]
+j=2 r=(0, 3, 1, 0) NONE
+j=2 r=(0, 3, 1, 1) OK g=(4, 3, 1, 1) ntiles=2 sizes=[5, 5] free_off=[]
+j=2 r=(0, 3, 1, 2) OK g=(4, 3, 5, 6) ntiles=5 sizes=[3, 3, 4, 4, 5] free_off=[]
+j=2 r=(0, 3, 1, 3) OK g=(4, 3, 1, 3) ntiles=3 sizes=[3, 4, 5] free_off=[]
+j=2 r=(0, 3, 2, 0) NONE
+j=2 r=(0, 3, 2, 1) OK g=(0, 3, 2, 1) ntiles=2 sizes=[3, 4] free_off=[]
+j=2 r=(0, 3, 2, 2) OK g=(0, 7, 2, 6) ntiles=4 sizes=[3, 4, 4, 5] free_off=[]
+j=2 r=(0, 3, 2, 3) OK g=(0, 3, 2, 3) ntiles=2 sizes=[4, 5] free_off=[]
+j=2 r=(0, 3, 3, 0) NONE
+j=2 r=(0, 3, 3, 1) OK g=(4, 3, 3, 1) ntiles=3 sizes=[3, 4, 5] free_off=[]
+j=2 r=(0, 3, 3, 2) OK g=(4, 3, 3, 6) ntiles=4 sizes=[3, 4, 5, 5] free_off=[]
+j=2 r=(0, 3, 3, 3) OK g=(4, 3, 3, 3) ntiles=3 sizes=[4, 5, 5] free_off=[]
+j=2 r=(1, 0, 0, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 0, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 0, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 0, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 1, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 1, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 1, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 1, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 2, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 2, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 2, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 2, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 3, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 3, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 3, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 0, 3, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 0, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 0, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 0, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 0, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 1, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 1, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 1, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 1, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 2, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 2, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 2, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 2, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 3, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 3, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 3, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 1, 3, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 0, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 0, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 0, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 0, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 1, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 1, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 1, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 1, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 2, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 2, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 2, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 2, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 3, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 3, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 3, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 2, 3, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 0, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 0, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 0, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 0, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 1, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 1, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 1, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 1, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 2, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 2, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 2, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 2, 3) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 3, 0) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 3, 1) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 3, 2) NONE (parity lemma, not solved)
+j=2 r=(1, 3, 3, 3) NONE (parity lemma, not solved)
+j=2 r=(2, 0, 0, 0) OK g=(6, 4, 4, 4) ntiles=4 sizes=[4, 4, 5, 5] free_off=[1]
+j=2 r=(2, 0, 0, 1) NONE
+j=2 r=(2, 0, 0, 2) OK g=(2, 4, 0, 2) ntiles=2 sizes=[4, 4] free_off=[1]
+j=2 r=(2, 0, 0, 3) NONE
+j=2 r=(2, 0, 1, 0) OK g=(6, 4, 5, 4) ntiles=5 sizes=[3, 4, 4, 4, 4] free_off=[1]
+j=2 r=(2, 0, 1, 1) NONE
+j=2 r=(2, 0, 1, 2) OK g=(2, 4, 1, 2) ntiles=2 sizes=[4, 5] free_off=[1]
+j=2 r=(2, 0, 1, 3) NONE
+j=2 r=(2, 0, 2, 0) OK g=(2, 4, 2, 4) ntiles=3 sizes=[4, 4, 4] free_off=[1]
+j=2 r=(2, 0, 2, 1) NONE
+j=2 r=(2, 0, 2, 2) OK g=(6, 4, 2, 2) ntiles=3 sizes=[4, 5, 5] free_off=[1]
+j=2 r=(2, 0, 2, 3) NONE
+j=2 r=(2, 0, 3, 0) OK g=(2, 4, 3, 4) ntiles=3 sizes=[4, 4, 5] free_off=[1]
+j=2 r=(2, 0, 3, 1) NONE
+j=2 r=(2, 0, 3, 2) OK g=(6, 4, 3, 2) ntiles=4 sizes=[3, 4, 4, 4] free_off=[1]
+j=2 r=(2, 0, 3, 3) NONE
+j=2 r=(2, 1, 0, 0) NONE
+j=2 r=(2, 1, 0, 1) OK g=(2, 1, 0, 1) ntiles=1 sizes=[5] free_off=[]
+j=2 r=(2, 1, 0, 2) OK g=(2, 5, 4, 6) ntiles=4 sizes=[4, 4, 5, 5] free_off=[]
+j=2 r=(2, 1, 0, 3) OK g=(2, 5, 0, 3) ntiles=3 sizes=[3, 4, 4] free_off=[]
+j=2 r=(2, 1, 1, 0) NONE
+j=2 r=(2, 1, 1, 1) OK g=(2, 5, 1, 1) ntiles=2 sizes=[5, 5] free_off=[]
+j=2 r=(2, 1, 1, 2) OK g=(6, 5, 5, 6) ntiles=5 sizes=[4, 4, 5, 5, 5] free_off=[]
+j=2 r=(2, 1, 1, 3) OK g=(2, 5, 1, 3) ntiles=3 sizes=[3, 4, 5] free_off=[]
+j=2 r=(2, 1, 2, 0) NONE
+j=2 r=(2, 1, 2, 1) OK g=(2, 5, 2, 1) ntiles=3 sizes=[3, 4, 4] free_off=[]
+j=2 r=(2, 1, 2, 2) OK g=(2, 5, 2, 6) ntiles=4 sizes=[3, 4, 4, 5] free_off=[]
+j=2 r=(2, 1, 2, 3) OK g=(2, 1, 2, 3) ntiles=2 sizes=[4, 5] free_off=[]
+j=2 r=(2, 1, 3, 0) NONE
+j=2 r=(2, 1, 3, 1) OK g=(2, 5, 3, 1) ntiles=3 sizes=[3, 4, 5] free_off=[]
+j=2 r=(2, 1, 3, 2) OK g=(2, 5, 3, 6) ntiles=4 sizes=[3, 4, 5, 5] free_off=[]
+j=2 r=(2, 1, 3, 3) OK g=(2, 5, 3, 3) ntiles=3 sizes=[4, 5, 5] free_off=[]
+j=2 r=(2, 2, 0, 0) OK g=(2, 2, 0, 0) ntiles=1 sizes=[4] free_off=[1]
+j=2 r=(2, 2, 0, 1) OK g=(2, 6, 4, 5) ntiles=4 sizes=[4, 4, 4, 5] free_off=[1]
+j=2 r=(2, 2, 0, 2) OK g=(6, 2, 4, 2) ntiles=3 sizes=[4, 5, 5] free_off=[1]
+j=2 r=(2, 2, 0, 3) OK g=(6, 6, 4, 7) ntiles=5 sizes=[4, 4, 5, 5, 5] free_off=[1]
+j=2 r=(2, 2, 1, 0) OK g=(2, 2, 1, 0) ntiles=1 sizes=[5] free_off=[1]
+j=2 r=(2, 2, 1, 1) OK g=(2, 6, 5, 5) ntiles=4 sizes=[4, 4, 5, 5] free_off=[1]
+j=2 r=(2, 2, 1, 2) OK g=(6, 2, 5, 2) ntiles=3 sizes=[5, 5, 5] free_off=[1]
+j=2 r=(2, 2, 1, 3) OK g=(6, 6, 5, 7) ntiles=6 sizes=[3, 4, 4, 4, 4, 5] free_off=[1]
+j=2 r=(2, 2, 2, 0) OK g=(6, 2, 2, 4) ntiles=3 sizes=[4, 5, 5] free_off=[1]
+j=2 r=(2, 2, 2, 1) OK g=(6, 6, 6, 5) ntiles=5 sizes=[4, 4, 5, 5, 5] free_off=[1]
+j=2 r=(2, 2, 2, 2) OK g=(2, 2, 2, 2) ntiles=2 sizes=[4, 4] free_off=[1]
+j=2 r=(2, 2, 2, 3) OK g=(2, 6, 2, 7) ntiles=4 sizes=[4, 4, 4, 5] free_off=[1]
+j=2 r=(2, 2, 3, 0) OK g=(6, 2, 3, 0) ntiles=3 sizes=[3, 4, 4] free_off=[1]
+j=2 r=(2, 2, 3, 1) OK g=(6, 6, 3, 5) ntiles=5 sizes=[3, 4, 4, 4, 5] free_off=[1]
+j=2 r=(2, 2, 3, 2) OK g=(2, 2, 3, 2) ntiles=2 sizes=[4, 5] free_off=[1]
+j=2 r=(2, 2, 3, 3) OK g=(2, 6, 3, 7) ntiles=4 sizes=[4, 4, 5, 5] free_off=[1]
+j=2 r=(2, 3, 0, 0) NONE
+j=2 r=(2, 3, 0, 1) OK g=(2, 3, 0, 1) ntiles=2 sizes=[3, 4] free_off=[]
+j=2 r=(2, 3, 0, 2) OK g=(2, 7, 4, 6) ntiles=5 sizes=[3, 4, 4, 4, 5] free_off=[]
+j=2 r=(2, 3, 0, 3) OK g=(2, 3, 0, 3) ntiles=2 sizes=[4, 5] free_off=[]
+j=2 r=(2, 3, 1, 0) NONE
+j=2 r=(2, 3, 1, 1) OK g=(2, 3, 1, 1) ntiles=2 sizes=[3, 5] free_off=[]
+j=2 r=(2, 3, 1, 2) OK g=(2, 7, 5, 6) ntiles=5 sizes=[3, 4, 4, 5, 5] free_off=[]
+j=2 r=(2, 3, 1, 3) OK g=(2, 3, 1, 3) ntiles=2 sizes=[5, 5] free_off=[]
+j=2 r=(2, 3, 2, 0) NONE
+j=2 r=(2, 3, 2, 1) OK g=(2, 3, 2, 1) ntiles=2 sizes=[4, 5] free_off=[]
+j=2 r=(2, 3, 2, 2) OK g=(2, 3, 2, 6) ntiles=3 sizes=[4, 5, 5] free_off=[]
+j=2 r=(2, 3, 2, 3) OK g=(2, 3, 2, 3) ntiles=3 sizes=[3, 4, 4] free_off=[]
+j=2 r=(2, 3, 3, 0) NONE
+j=2 r=(2, 3, 3, 1) OK g=(2, 3, 3, 1) ntiles=2 sizes=[5, 5] free_off=[]
+j=2 r=(2, 3, 3, 2) OK g=(2, 7, 3, 6) ntiles=4 sizes=[4, 5, 5, 5] free_off=[]
+j=2 r=(2, 3, 3, 3) OK g=(2, 3, 3, 3) ntiles=3 sizes=[3, 4, 5] free_off=[]
+j=2 r=(3, 0, 0, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 0, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 0, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 0, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 1, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 1, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 1, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 1, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 2, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 2, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 2, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 2, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 3, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 3, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 3, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 0, 3, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 0, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 0, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 0, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 0, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 1, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 1, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 1, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 1, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 2, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 2, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 2, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 2, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 3, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 3, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 3, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 1, 3, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 0, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 0, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 0, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 0, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 1, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 1, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 1, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 1, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 2, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 2, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 2, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 2, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 3, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 3, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 3, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 2, 3, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 0, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 0, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 0, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 0, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 1, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 1, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 1, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 1, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 2, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 2, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 2, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 2, 3) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 3, 0) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 3, 1) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 3, 2) NONE (parity lemma, not solved)
+j=2 r=(3, 3, 3, 3) NONE (parity lemma, not solved)
