@@ -180,7 +180,7 @@ echo "   CoinsN.rule_solutions : ∀ n, 4096 ≤ n → Nonempty (Solution n) is 
 if [ "$FULL" = 1 ]; then echo "   power_products_coins_notes : PowerProductConjecture is PROVED (unconditional)"; fi
 
 echo "== (f) by rule: no greedy scale among the dependencies of CoinsN.rule_solutions"
-USES="$(echo "$OUT" | tr '\n' ' ' | grep -oE 'USES-MODULES [A-Za-z0-9. ]*' | head -1 | sed 's/ *\(USES-GREEDY.*\)\?$//')"
+USES="$(echo "$OUT" | tr '\n' ' ' | grep -oE 'USES-MODULES [A-Za-z0-9. ]*' | head -1 | sed 's/ *USES$//')"
 [ -n "$USES" ] || fail "the dependency report is missing"
 echo "$OUT" | grep -q 'USES-GREEDY 0$' || { echo "$OUT" | grep 'USES-'; fail "rule_solutions depends on the greedy scale"; }
 case " $USES " in *Greedy*) echo "$USES"; fail "rule_solutions depends on a module *.Greedy";; esac

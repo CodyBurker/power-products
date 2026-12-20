@@ -100,7 +100,7 @@ def crRaw (P : Params) : List ℕ :=
     (if P.up = 1 then [2 ^ Nat.log 2 P.N] else [])
 
 /-- the crumbs in the order of their cells `1, 2, 4, …`: the largest first -/
-def cr (P : Params) : List ℕ := (crRaw P).mergeSort (fun a b => decide (b ≤ a))
+def cr (P : Params) : List ℕ := (crRaw P).insertionSort (fun a b => b ≤ a)
 
 /-! ## The canonical blocks (exponents) -/
 

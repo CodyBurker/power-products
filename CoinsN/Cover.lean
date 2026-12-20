@@ -266,7 +266,7 @@ theorem length_cr_le (L : P.Lin) (hpos : Position P) (hσ : P.σ % 2 = 1) : (cr 
   have h2 := length_flatMap_topOf_le 4 (Vs P)
   have h3 := length_oddOut (oleft P)
   have h4 := length_oddOut (vleft P)
-  have hlen : (cr P).length = (crRaw P).length := List.length_mergeSort _
+  have hlen : (cr P).length = (crRaw P).length := List.length_insertionSort _ _
   rw [hlen]
   simp only [crRaw, tops, List.length_append, length_pairsFlat, h3, h4]
   split_ifs <;> simp only [List.length_cons, List.length_nil] <;> omega
@@ -297,7 +297,7 @@ theorem cover_n (n : ℕ) (hn : n₀ ≤ n) (hpos : Position (params n)) : Cover
     split_ifs
     · exact (rel_triOdd (params n) i).2.1
     · exact List.Perm.refl _
-  have hcr : (cr (params n)).Perm (crRaw (params n)) := List.mergeSort_perm _ _
+  have hcr : (cr (params n)).Perm (crRaw (params n)) := List.perm_insertionSort _ _
   have hcr' : (params n).cr.Perm (params n).crRaw := List.mergeSort_perm _ _
   have eraw' : (params n).crRaw = crumbsOf (params n).Os (params n).Vs 0 ++
       (if (params n).up = 1 then [2 ^ Nat.log 2 (params n).N] else []) := rfl
