@@ -1,0 +1,15 @@
+265 leN2 p=15 0.4245 used L=0 off=-1 h=1 c=19 FAIL Fail: element 225 not free
+269 leN2 p=15 0.4182 used L=0 off=-1 h=0 c=21 FAIL Fail: element 225 not free
+273 leN2 p=15 0.4121 used L=0 off=-1 h=1 c=21 FAIL Fail: element 225 not free
+277 leN2 p=15 0.4061 used L=0 off=-1 h=0 c=23 FAIL Fail: element 225 not free
+281 leN2 p=15 0.4004 used L=0 off=-1 h=1 c=21 FAIL Fail: element 225 not free
+285 leN2 p=15 0.3947 used L=0 off=-1 h=0 c=23 FAIL Fail: element 225 not free
+345 leN2 p=17 0.4188 used L=0 off=-1 h=1 c=27 FAIL Fail: element 289 not free
+349 leN2 p=17 0.4140 used L=0 off=-1 h=0 c=29 FAIL Fail: element 289 not free
+353 leN2 p=17 0.4093 used L=0 off=-1 h=1 c=27 FAIL Fail: element 289 not free
+357 leN2 p=17 0.4048 used L=0 off=-1 h=0 c=29 FAIL Fail: element 289 not free
+425 leN2 p=19 0.4247 used L=0 off=-1 h=1 c=31 FAIL Fail: element 361 not free
+429 leN2 p=19 0.4207 used L=0 off=-1 h=0 c=33 FAIL Fail: element 361 not free
+433 leN2 p=19 0.4169 used L=0 off=-1 h=1 c=33 FAIL Fail: element 361 not free
+437 leN2 p=19 0.4130 used L=0 off=-1 h=0 c=35 FAIL Fail: element 361 not free
+# leN2 n=1 mod 4 in [265,20000] step 4: 4934 built, 14 failures, 399s
