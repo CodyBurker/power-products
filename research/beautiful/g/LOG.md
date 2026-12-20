@@ -84,3 +84,24 @@ was ~23:15–23:30 UTC)
   holds loose junk (sizes up to (L₁−1)N); the C-triple bridge plays the role of the upper rungs.
 * Full big-int product comparison is too slow for n in the thousands (pure Python); replaced by
   residues modulo five primes; the exact test remains the prime-exponent balance.
+
+## 2026-12-20 ~00:30–01:30 UTC — round 3 (Tiling v3: column 1 tiled, no junk)
+
+* Orchestrator's round-3 brief: make column 1 an ordinary column; TILING3.md self-contained;
+  tiling3.py; list of removals; the Φ question.
+* Classes (F's ROUND2 A2/A3/T5 used): cell 1 carries z (n ≢ 2 mod 4; parity forced), 1 is an
+  exponent in {1, v ‖ v+1} (n ≡ 2 mod 8), 1^(2^t) (n ≡ 6 mod 8, top of column 1 removed).
+* Fives shifted by 4 (b + 4 = b_{i−2}, pair of difference 4): the hole becomes a free domino.
+* New: closure of the free set by I2 only — z = top of an odd run; odd runs paired by a sum
+  repair {u, w ‖ y, y′} or a difference repair (two equal pairs) with y, y′ at offsets
+  (even, odd) of an even host run; the *domino swap* (O pair + V pair, equal sums; smallest case
+  the 5-window quad {w, w+4 ‖ w+1, w+3}) fixes |free O| mod 4 (the class invariant).
+* Observation (PAPER): above N/2, E = integers ≢ 0 mod 4; 8-windows are sixes, 5-windows
+  [w, w+4] (w ≡ 2 mod 4) are quads, 16-windows split into 3 quads.
+* First sweep: all closure failures above n = 629 had the S-top run R1 odd (R1 is alone in S: no
+  host). Fix: shift the C-run's b′ by h ∈ {0,1} so that c is even (then |R1| = c + 2h is even).
+  p² = odd square nearest to 5N/8 (fallback: next nearest; used only for n ≤ 629).
+* TESTED: every n in [262, 3000] (data/tiling3_3_3000.txt); sweep 3001..20000 running.
+* Φ: the interval picture is Φ-invariant at density level; the exact design is not (heights
+  shift by one under doubling, head tiles cycle quads → five → six → triple → quads; boundary
+  discrepancies O(log N)).

@@ -6,14 +6,14 @@ greedy lemmas, LEAN). It does not use Design L's Count; the counting lemma is §
 
 ## 0. Statement and shape
 
-**Theorem G3.** For every n ≥ 411, the numbers 1..2n are paired as in the conjecture by the
+**Theorem G3.** For every n ≥ 262, the numbers 1..2n are paired as in the conjecture by the
 construction below, in which *every* column, column 1 included, is a stack of zero-sum tiles.
 
 * PAPER: layers T (families, §3–4), C (packing, §6) and L (balance, §7) for N = 2n ≥ 6352.
 * TESTED: the whole construction, including the closure of the free set (§5), for every n in
-  [411, 20000] (§10). The closure lemma §5 is the one part whose proof is a sketch (§5.4); its
+  [262, 20000] (§10). The closure lemma §5 is the one part whose proof is a sketch (§5.4); its
   search is a small finite menu, but it is not yet a rule.
-* For n < 411 the theorem is already certified (master, `power_products_proven`).
+* For n < 262 the theorem is already certified (master, `power_products_proven`).
 
 The proof is four steps, one per layer:
 
@@ -90,19 +90,21 @@ window [w, w+4] with w ≡ 2 (mod 4) is the quad w + (w+4) = (w+1) + (w+3), and 
 ## 4. The families and the interval picture (PAPER)
 
 **Parameters** (no free choice): ε = [n ≡ 1 mod 4], ι = [n ≡ 2 mod 8], m′ = m − ι,
-**c = |S| − m′ − ε**, **a = m′ − c**, x₀ = 2σ + 4a + 4ε.
+h ∈ {0, 1} with h ≡ |S| − m′ − ε (mod 2), **c = |S| − m′ − ε − h** (so c is even),
+**a = m′ − c**, x₀ = 2σ + 4a + 4ε.
 
 | family | elements | how many |
 |---|---|---|
 | A-triples (I1) | s_i = σ + 2i, v_i = 2σ + 4(a−1−i), b_i = s_i + v_i | F ≤ i < a |
 | fives (I1 ⊕ I2) | {s_i, v_i, x+4 ‖ b_i + 4, x}, (x, x+4) a free difference-4 pair (§5) | i < F |
-| C-triples (I1) | b′_j = τ + 2 + 2j, v′_j = 2τ − 4(c−1−j), s′_j = v′_j − b′_j | j < c |
+| C-triples (I1) | b′_j = τ + 2 + 2h + 2j, v′_j = 2τ − 4(c−1−j), s′_j = v′_j − b′_j | j < c |
 | sixes (I3) | the window [y_j, y_j + 7], y_j = x₀ − 1 + 8j | j < H |
-| square (ε) | p² ‖ e = σ + 2a, 2e; p = the largest odd p with p² ≤ 5N/8 | 1 |
+| square (ε) | p² ‖ e = σ + 2a, 2e; p² = the odd square nearest to 5N/8 | 1 |
 | 1-triple (ι) | {1, v ‖ v+1}, v the largest free V element with v+1 free | 1 |
 
-The C-run is an AP of triples because s′_j = τ + 2 − 4c + 2j; that S is used exactly is the
-definition of c (a + ε + 2c = |S|). Each family is an interval of a chain; the fives' b_i + 4 =
+The C-run is an AP of triples because s′_j = τ + 2 − 4c − 2h + 2j; that S is used exactly is
+the definition of c (a + ε + 2c + h = |S|). The shift h only makes c even, so that the free
+run R1 = [τ − 2c − 2h + 2, τ + 2h] (it crosses N/2 when h = 1) has even length c + 2h. Each family is an interval of a chain; the fives' b_i + 4 =
 b_{i−2} shift the top F slots of the A-run up by two places, so the only gap they leave is the
 domino {b_{F−2}, b_{F−1}} (a free pair, not a defect).
 
@@ -114,10 +116,10 @@ hence c ≈ a ≈ N/24.
 |---|---|---|---|
 | S | [1/4, 1/3] | A-run s | σ … σ + 2a − 2 |
 | S | {1/3} | e (ε) | σ + 2a |
-| S | [1/3, 5/12] | C-run s′ | τ + 2 − 4c … τ − 2c |
-| S | [5/12, 1/2] | **free R1** | τ − 2c + 2 … τ |
-| B | [1/2, 7/12] | C-run b′ | τ + 2 … τ + 2c |
-| B | [7/12, 2/3] | **free R2** (holds p² when ε, at ≈ 5/8) | τ + 2c + 2 … x₀ − 3 |
+| S | [1/3, 5/12] | C-run s′ | τ + 2 − 4c − 2h … τ − 2c − 2h |
+| S | [5/12, 1/2] | **free R1** (even) | τ − 2c − 2h + 2 … τ + 2h |
+| B | [1/2, 7/12] | C-run b′ | τ + 2 + 2h … τ + 2c + 2h |
+| B | [7/12, 2/3] | **free R2** (holds p² when ε, at ≈ 5/8) | τ + 2c + 2h + 2 … x₀ − 3 |
 | B | [2/3, 11/15] | sixes (4 per window) | x₀ − 1 … x₀ + 8H − 3 |
 | B | [11/15, 5/6] | **free R3** | x₀ + 8H − 1 … b_{a−1} − 2 |
 | B | [5/6, 53/60] | A-run b (triples) | b_{a−1} … b_F |
@@ -180,21 +182,29 @@ even run, with equal sums: x + x′ = y + y′. Its smallest instance is the 5-w
   two singles of **opposite classes** close with an O-host (sum or difference) or a V-host (sum);
   two singles of the **same class** close only with a V-host (difference ≡ 4 mod 8), i.e. need
   |w − u| ≤ span(W) ≈ N/10 for some choice of u, w.
-* *Windows.* Sum windows (in units of N): R1+R2 [1, 7/6], R1+R3 [1.15, 4/3], R1+R4 [4/3, 3/2],
-  R2+R3 [1.32, 3/2], R2+R4 [3/2, 5/3], R3+R4 [1.65, 1.83]; hosts 2R1 [5/6, 1], 2R2 [7/6, 4/3],
-  2R3 = 2W [1.47, 5/3], 2R4 [11/6, 2]. Difference windows: neighbours (R1, R2), (R2, R3),
-  (R3, R4) reach down to N/12, and spans are R1, R2 ≈ N/12, R3, W ≈ N/10.
-  So every opposite-class pair has a host with margin ≥ N/60, and every same-class pair of
-  neighbouring runs has the V-host. The swap needs an O-run and the V-run with overlapping
-  ranges: R3 and W both span [11/15, 5/6].
-* *The gap.* A same-class pair of far runs (e.g. R1 with R4) has no host. Then one re-pairs
-  (with 4 odd runs there are 3 matchings), or moves z, or uses one of the two one-parameter
-  variants below. A rule that provably avoids the gap is the missing piece; the search shows it is
-  always avoidable for n ∈ [411, 20000].
+* *R1 never needs a partner*: c is even, so |R1| = c + 2h is even. (Before the shift h was
+  introduced, R1 — alone in S — was the source of every closure failure above n = 629: its sum
+  window with R2, [1, 7/6]·N, touches the host windows 2R1 = [5/6, 1] and 2R2 = [7/6, 4/3] only
+  at their ends, and its differences to the other runs exceed every span.)
+* *Windows for the remaining runs* (units of N). Sums: R2+R3 [1.32, 3/2], R2+R4 [3/2, 5/3],
+  R3+R4 [1.65, 1.83]; host windows 2R2 [7/6, 4/3], 2R3 = 2W [1.47, 5/3], 2R4 [11/6, 2].
+  Differences: (R2, R3) and (R3, R4) reach down to N/15 and N/12; spans R2 ≈ N/12,
+  R3 ≈ W ≈ N/10, R4 ≈ N/12. So: (R2, R3) closes in both class cases (V-host sum, resp. V-host
+  difference); (R3, R4) closes in both (O-host difference, resp. V-host difference);
+  (R2, R4) closes when the classes are opposite (V-host sum, window [3/2, 5/3]·N inside 2W up to
+  its end). The swap needs an O-run and W with overlapping ranges: R3 and W both span
+  [11/15, 5/6].
+* *The remaining gap*: R2 and R4 odd with the **same** class, R3 even. Then one re-pairs (with p²
+  splitting R2, or with the 1-triple, there can be 4 odd runs and 3 matchings) or uses the
+  variant below. A residue argument should settle it: the parities and classes of R2, R3, R4 are
+  functions of (σ mod 8, |S|, a, c, H, F, ε, ι, h mod 4), so the closure lemma reduces to a finite
+  table of residue vectors plus the window margins above. That table is the missing PAPER step;
+  the search shows the base design closes for every n ∈ [630, 20000] (§10).
 
-**Variants used by `tiling3.py`** (in this order, first success): the base design; for n ≡ 2
-(mod 8) the 1-triple's v is the k-th largest admissible element, k ≤ 12; for n ≡ 1 (mod 4) p is
-lowered by up to 5 odd steps (p² stays in R1 ∪ R2). Usage statistics: §10.
+**Variants used by `tiling3.py`** (in this order, first success): the base design; the other
+value of h; for n ≡ 2 (mod 8) the 1-triple's v is the k-th largest admissible element (k < 12);
+for n ≡ 1 (mod 4) p² is the k-th nearest odd square to 5N/8 (k < 10). In [3, 3000] only the last
+is ever used, 42 times, all at n ≤ 629 (§10).
 
 ## 6. Packing (layer C; PAPER)
 
