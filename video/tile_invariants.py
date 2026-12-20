@@ -7,6 +7,8 @@ exactly one place:
     "board"          still on the board / rack as an unassigned number
     "pool"           inside the exponent pool box
     "badge:<base>"   attached to <base> as its exponent badge
+    "ladder" / "ladder:<name>"
+                     parked on a ladder diagram (S05's odd / even ladders)
 
 A scene must NEVER FadeIn a fresh badge copy while the original token still
 exists.  An exponent assignment is a physical move of the SAME token (e.g. a
@@ -61,15 +63,19 @@ class TileConservationError(AssertionError):
 
 def validate_location(location: str) -> str:
     """Return the normalized location string or raise ValueError."""
-    if location in ("board", "pool"):
+    if location in ("board", "pool", "ladder"):
         return location
     if isinstance(location, str) and location.startswith("badge:"):
         base = location.split(":", 1)[1]
         if base.isdigit():
             return location
+    if isinstance(location, str) and location.startswith("ladder:"):
+        name = location.split(":", 1)[1]
+        if name and all(ch.isalnum() or ch in "_-" for ch in name):
+            return location
     raise ValueError(
-        f"invalid tile location {location!r}; expected 'board', 'pool' or "
-        "'badge:<positive base>'"
+        f"invalid tile location {location!r}; expected 'board', 'pool', "
+        "'ladder:[:name]' or 'badge:<positive base>'"
     )
 
 
@@ -82,7 +88,8 @@ def _normalize_registry(registry):
     if isinstance(registry, Mapping):
         keys = list(registry.keys())
         if keys and all(isinstance(k, str) for k in keys) and any(
-            k in ("board", "pool") or k.startswith("badge:") for k in keys
+            k in ("board", "pool", "ladder") or k.startswith("badge:")
+            or k.startswith("ladder:") for k in keys
         ):
             # {location: [numbers]}
             for loc, nums in registry.items():
