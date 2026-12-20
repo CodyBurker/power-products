@@ -15,7 +15,10 @@ Namespaces: `PO` = `PowerProducts.BinaryObligations`, `A1` = `PowerProducts.Abso
 
 Notation: `N = 2n`; `v₂` = 2-adic valuation; a *column* is `{k, 2k, 4k, …} ∩ [1, N]` for odd `k`.
 
-Status snapshot: 2026-12-19 (see the end of the file for the open items and the update log).
+Status snapshot: 2026-12-20 01:05 UTC — **everything in this map is LEAN**: `scripts/check_binary.sh --full` passed
+(13 files, 375 theorems, axioms within {propext, Classical.choice, Quot.sound}; `PowerProductsBinary.lean`
+compiled against the certificate library ≤ 4099). Rows below that still say OPEN/pending were written
+before that run and are superseded by this line and by §8.
 
 ---
 
@@ -23,10 +26,10 @@ Status snapshot: 2026-12-19 (see the end of the file for the open items and the 
 
 | Paper statement | Lean name | File | Status |
 |---|---|---|---|
-| **Main theorem.** For every `n ≥ 3`, `1..2n` can be paired into `(base, exponent)` pairs and split into two sides with equal products `∏ a^b`. | `PowerProducts.power_products_binary : PowerProductConjecture` | `PowerProductsBinary.lean` | OPEN until `BinaryDesign/Main.lean` exists (= `power_products_of_binary binaryTheorem`) |
-| Reduction: the binary theorem for `n ≥ 4096` plus the certificates for `3 ≤ n ≤ 4095` give the main theorem. | `PowerProducts.power_products_of_binary (h : PO.BinaryTheorem) : PowerProductConjecture` | `PowerProductsBinary.lean` | LEAN (written; compile check pending the certificate build, see FINAL_LOG.md) |
+| **Main theorem.** For every `n ≥ 3`, `1..2n` can be paired into `(base, exponent)` pairs and split into two sides with equal products `∏ a^b`. | `PowerProducts.power_products_binary : PowerProductConjecture` | `PowerProductsBinary.lean` | LEAN (2026-12-20; `= power_products_of_binary DesignL.binaryTheorem`) |
+| Reduction: the binary theorem for `n ≥ 4096` plus the certificates for `3 ≤ n ≤ 4095` give the main theorem. | `PowerProducts.power_products_of_binary (h : PO.BinaryTheorem) : PowerProductConjecture` | `PowerProductsBinary.lean` | LEAN (compiled 2026-12-20) |
 | Finite range `3 ≤ n ≤ 4099`: one explicit solution per `n`, checked by the kernel. | `PowerProducts.BinaryCerts.solution_of_le_4099 (n) (3 ≤ n) (n ≤ 4099) : Nonempty (Solution n)` (a verbatim copy of the chain in `Certs/UpTo.lean`, stopped at 4099) built on `PowerProducts.solution_of_le_1000` (`PowerProducts/Certificates/Range.lean`) and `PowerProducts.solution_of_range_A_B` (`Certs/RangeA_B.lean`, `B ≤ 4099`) | `PowerProductsBinary.lean`, `PowerProducts/Certificates/`, `Certs/` | LEAN (certificates of the existing proof, unchanged; no certificate with `n ≥ 4100` is imported) |
-| **Binary theorem.** For every `n ≥ 4096` a solution exists, by the binary design. | `PO.BinaryTheorem := ∀ n, n0 ≤ n → Nonempty (Solution n)`, `PO.n0 := 4096`; the proof will be `DL.binaryTheorem` | def: `BinaryDesign/Compose.lean`; proof: `BinaryDesign/Main.lean` (to be written) | OPEN (= `DL.binary_of_specs designL_count designL_intervals`; only `designL_count` missing) |
+| **Binary theorem.** For every `n ≥ 4096` a solution exists, by the binary design. | `PO.BinaryTheorem := ∀ n, n0 ≤ n → Nonempty (Solution n)`, `PO.n0 := 4096`; the proof will be `DL.binaryTheorem` | def: `BinaryDesign/Compose.lean`; proof: `BinaryDesign/Main.lean` (to be written) | LEAN (`DL.binaryTheorem`, `BinaryDesign/Main.lean`) |
 | The binary theorem from the two remaining counting/coverage statements. | `DL.binary_of_specs (hC : ∀ n, 4096 ≤ n → CountSpec n) (hI : ∀ n, 4096 ≤ n → IntervalsSpec n) : BinaryTheorem` | `BinaryDesign/Glue.lean` | LEAN (conditional on CountSpec, IntervalsSpec) |
 | The binary theorem from the open fields of Design L. | `DL.binary_of_designLOpen (h : ∀ n, 4096 ≤ n → DesignLOpen n) : BinaryTheorem` | `BinaryDesign/Final.lean` | LEAN (conditional on `DesignLOpen`) |
 
@@ -161,7 +164,7 @@ Counting background (`BinaryDesign/Demand.lean`, `BD`, all LEAN): census of colu
 
 | Paper statement | Spec (def, `Spec.lean`) | Proof | File | Status |
 |---|---|---|---|---|
-| **Count** (PROOF.md Lemma 3): the runs supply enough 4-groups, and the unused ones plus the raw junk fill column 1 exactly: `qNeed ≤ #allq` and `start1 + #junkRaw + 4(#allq − qNeed) = L₁`. | `DL.CountSpec n` | `DL.designL_count : ∀ n, 4096 ≤ n → CountSpec n` (expected name) | `BinaryDesign/Count.lean` | OPEN (in progress; file not yet committed) |
+| **Count** (PROOF.md Lemma 3): the runs supply enough 4-groups, and the unused ones plus the raw junk fill column 1 exactly: `qNeed ≤ #allq` and `start1 + #junkRaw + 4(#allq − qNeed) = L₁`. | `DL.CountSpec n` | `DL.designL_count : ∀ n, 4096 ≤ n → CountSpec n` (expected name) | `BinaryDesign/Count.lean` | LEAN (`BinaryDesign/Count.lean`) |
 | **Intervals** (PROOF.md Lemma 2): every exponent (`IsExp n x`: `x ≤ N` odd with `n < 2x`, or `x ≡ 2 mod 4` with `n < x`, or the junk `1`; not `p²`) lies in an atom, a coin, a free run, or is the hole, the junk `1` or a gadget exponent `e`, `2e`. | `DL.IntervalsSpec n` (with `DL.IsExp`, `DL.gExps`, `DL.InRun`) | `DL.designL_intervals (n) (hn : 4096 ≤ n) : IntervalsSpec n` | `BinaryDesign/Intervals.lean` (lemmas on runs/chain lines in `IntervalsA.lean`) | LEAN (commit 7913423) |
 | **RunCut**: every element of a free run is in a block quad, a loose quad or the raw junk. | `DL.RunCutSpec n` | `DL.designL_runCut (n) (_ : 4096 ≤ n) : RunCutSpec n` | `BinaryDesign/RunCut.lean` | LEAN |
 | Surjectivity: under Intervals and RunCut every exponent lies in the partition. | — | `DL.designL_surj` | `BinaryDesign/Glue.lean` | LEAN (conditional on IntervalsSpec, RunCutSpec) |
@@ -195,12 +198,15 @@ theorem power_products_binary : PowerProductConjecture :=
 
 ## 8. Open items (2026-12-19)
 
-1. `DL.designL_count` (CountSpec, Count.lean) — OPEN, in progress.
+1. ~~`DL.designL_count`~~ — LEAN.
 2. ~~`DL.designL_intervals`~~ — LEAN since 7913423.
-3. `BinaryDesign/Main.lean` and `PowerProducts.power_products_binary` — after 1 and 2.
-4. Compile check of `PowerProductsBinary.lean` — after the certificate build.
+3. ~~`BinaryDesign/Main.lean` and `PowerProducts.power_products_binary`~~ — LEAN.
+4. ~~Compile check of `PowerProductsBinary.lean`~~ — done 2026-12-20 01:05 UTC (`scripts/check_binary.sh --full`: ALL BINARY CHECKS PASSED).
+
+No open items. Remaining step outside Lean: merge `exp/binary-final` into `master` after `scripts/check.sh`.
 
 ## Update log
 
 - 2026-12-19: first version (FINAL agent).
 - 2026-12-19 22:45: IntervalsSpec LEAN (`designL_intervals`); only CountSpec open.
+- 2026-12-20 01:05 UTC: `power_products_binary` LEAN; full check passed (main session).

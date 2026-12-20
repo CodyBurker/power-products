@@ -67,3 +67,16 @@ Owner of: `PowerProductsBinary.lean`, `lakefile.toml` (library `PowerProductsBin
    Range files ≤ 4099) exist: in the worktree `cp -rn /home/user/power-products/.lake/build/. .lake/build/`,
    then `lake env lean PowerProductsBinary.lean` and `scripts/check_binary.sh --full`
    (the script already lists `binaryTheorem`, `power_products_of_binary`, `power_products_binary`).
+
+## 2026-12-20 01:05 UTC — final compile and full check (main session)
+
+After the certificate library reached `Certs/Range4075_4099.olean` in the main checkout:
+`cp -rn /home/user/power-products/.lake/build/. .lake/build/`, then
+`lake env lean PowerProductsBinary.lean` (exit 0;
+`'PowerProducts.power_products_binary' depends on axioms: [propext, Classical.choice, Quot.sound]`)
+and `scripts/check_binary.sh --full`: (a) `PowerProducts.lean` identical to origin/master, (b) all
+13 files build, (c) placeholder scan clean, (d) 375 theorems, axioms within
+{propext, Classical.choice, Quot.sound} — **ALL BINARY CHECKS PASSED (--full)**.
+So `PowerProducts.power_products_binary : PowerProductConjecture` (Design L for n ≥ 4096 +
+certificates for 3 ≤ n ≤ 4099) is LEAN on this branch.
+
