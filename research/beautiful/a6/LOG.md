@@ -122,3 +122,15 @@ with exact verification.
   failures. Paper bound: R1 for N ≥ 2400.
 * `data/EVIDENCE.md` holds the records E1–E10. `CANDIDATE_ANTIPODE.md` §0: answer to the owner's
   question property by property.
+
+## Agent A2 (2026-12-20): ANTIPODE + FREE COLUMN
+
+* `scripts/antipode_fc.py`: Antipode's pairing/diagonal/loaded pairs + C's crumbs + K's closure and
+  coin change. Deleted: §F, parity law, class table, echo quads, sevens, greedy, bank. TESTED every
+  n ∈ [109, 12000] (E11), smallest n = 21. Missing triples (k = T − a ≈ N/240): minimal-triple scan
+  (many V-runs) replaced by one small slide (V-runs ≤ 3).
+* Balance: notes 2C are coarse (only ±C is a constant torque of a diagonal triple: LEAN
+  `diag_orders`); a re-order stage (≤ 4 triples, C → 2C − 3x) is needed before the coins. Verdict
+  in `CANDIDATE_ANTIPODE_FC.md` §5: more residual devices than K (two triple families, two change
+  denominations, one more parity exception); better threshold (109 vs 181).
+* `lean/AntipodeFC.lean`: 6 identities, LEAN (axioms ⊆ {propext, Classical.choice, Quot.sound}).

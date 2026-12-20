@@ -90,3 +90,27 @@ all OK.
 Scratch variant (not in the repository) with every tile written as "piece block above piece
 block" (torques constant by tile type): the baseline greedy hypothesis fails for 808 of the n
 in 622..1499 (e.g. n = 700: 1748 > 380 + 1020). One-off, recorded in LOG 05:20–05:27.
+
+## E11. ANTIPODE + FREE COLUMN (Agent A2), every n in 3..12000
+
+* implementation: `scripts/antipode_fc.py` at commit 8c01d98 (default rules: C's square, slide
+  for the missing triples); no search, no fallback; `Fail` on any violated obligation
+* verification: `build_n.verify` (permutation of 1..2n, prime-by-prime equality), every n
+* output: `data/afc_sweep_3_12000.txt`
+* result: 11936 ok, 62 failures, all n ≤ 108 (by cause: board 2, square 5, slide room/overlap 12,
+  change: notes 14, change: re-orders 32). **Every n with 109 ≤ n ≤ 12000 passes.** Below 60 the
+  rule works for n = 21, 22, 30, 35, 42, 43, 46, 57; none ≤ 20.
+* completion line: `range 3..12000 step 1: 11936 ok, 62 failures; last failure 108`
+* earlier runs (superseded rules, same verifier): K's square + minimal-triple scan at 87ca340:
+  `data/afc_sweep_sigma_3_12000.txt` (11933 ok, last failure 108).
+
+## E12. ANTIPODE + FREE COLUMN around powers of two and sparse large n
+
+* same implementation and verification; `data/afc_pow2.txt`: n = 16376..16400 and 65528..65545,
+  43 ok, 0 failures; `data/afc_sparse.txt`: n = 12001 + 4999 i up to 10⁶ (see the file's
+  completion line).
+
+## E13. Crumb count (Room of `FC.solution_of_crumbs`)
+
+* `data/afc_crumbs_4096_12000.txt`: histogram of the number of crumbs for 4096 ≤ n ≤ 12000; n = 10417
+  has 11 crumbs, more than `FC.room_of_le` (r ≤ 10) allows (Room itself, r + 3 ≤ t + 1, still holds).

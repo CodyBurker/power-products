@@ -1,0 +1,6 @@
+range 16376..16400 step 1: 25 ok, 0 failures; last failure None
+  maxima: {'crumbs': 8, 'reorders': 3, 'coins_used': 959, 'minimal': 138}
+completed
+range 65528..65545 step 1: 18 ok, 0 failures; last failure None
+  maxima: {'crumbs': 10, 'reorders': 3, 'coins_used': 4046, 'minimal': 548}
+completed
