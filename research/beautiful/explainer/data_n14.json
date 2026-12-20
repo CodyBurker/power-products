@@ -1,0 +1,488 @@
+{
+ "n": 14,
+ "N": 28,
+ "source": {
+  "branch": "exp/example-coins",
+  "commit": "a12a6ee",
+  "file": "Example/CoinsRule.lean",
+  "namespace": "PowerProducts.Example.CoinsRule.N14",
+  "theorems": [
+   "example_main",
+   "lay_eq",
+   "rule_eq",
+   "cr_eq",
+   "LR_eq",
+   "torques_eq",
+   "lhs_eq",
+   "rhs_eq",
+   "solution"
+  ],
+  "status": "LEAN literals; re-checked exactly by make_data.py"
+ },
+ "layout": {
+  "d": 1,
+  "sigma": 9,
+  "p": 5,
+  "T": 2,
+  "F": 0,
+  "H": 0,
+  "Delta": 4,
+  "bank_coins": 1,
+  "crumb_torque": -37
+ },
+ "rule": {
+  "R0": -37,
+  "switch": true,
+  "R1": 8,
+  "notes": 1,
+  "change_after_notes": 0,
+  "coins_paying": 0
+ },
+ "ladder_O": [
+  9,
+  11,
+  13,
+  15,
+  17,
+  19,
+  21,
+  23,
+  25,
+  27
+ ],
+ "ladder_V": [
+  18,
+  22,
+  26
+ ],
+ "blocks_with_final_sides": [
+  {
+   "index": 0,
+   "kind": "triple",
+   "members_bottom_to_top": [
+    {
+     "exp": 9,
+     "side": "R"
+    },
+    {
+     "exp": 22,
+     "side": "L"
+    },
+    {
+     "exp": 13,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -4
+  },
+  {
+   "index": 1,
+   "kind": "triple",
+   "members_bottom_to_top": [
+    {
+     "exp": 26,
+     "side": "R"
+    },
+    {
+     "exp": 11,
+     "side": "L"
+    },
+    {
+     "exp": 15,
+     "side": "L"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 41
+  },
+  {
+   "index": 2,
+   "kind": "coin",
+   "members_bottom_to_top": [
+    {
+     "exp": 19,
+     "side": "R"
+    },
+    {
+     "exp": 17,
+     "side": "L"
+    },
+    {
+     "exp": 23,
+     "side": "L"
+    },
+    {
+     "exp": 21,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 0
+  }
+ ],
+ "crumbs": [
+  {
+   "exp": 27,
+   "cell": 1,
+   "level": 0,
+   "side": "L",
+   "torque": 0
+  },
+  {
+   "exp": 25,
+   "cell": 2,
+   "level": 1,
+   "side": "R",
+   "torque": -25
+  },
+  {
+   "exp": 18,
+   "cell": 4,
+   "level": 2,
+   "side": "L",
+   "torque": 36
+  },
+  {
+   "exp": 16,
+   "cell": 8,
+   "level": 3,
+   "side": "R",
+   "torque": -48
+  }
+ ],
+ "square_pair": null,
+ "lhs": [
+  [
+   6,
+   17
+  ],
+  [
+   12,
+   23
+  ],
+  [
+   10,
+   22
+  ],
+  [
+   14,
+   11
+  ],
+  [
+   28,
+   15
+  ],
+  [
+   1,
+   27
+  ],
+  [
+   4,
+   18
+  ]
+ ],
+ "rhs": [
+  [
+   3,
+   19
+  ],
+  [
+   24,
+   21
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   20,
+   13
+  ],
+  [
+   7,
+   26
+  ],
+  [
+   2,
+   25
+  ],
+  [
+   8,
+   16
+  ]
+ ],
+ "columns": {
+  "1": {
+   "cells": [
+    {
+     "cell": 1,
+     "level": 0,
+     "exp": 27,
+     "side": "L"
+    },
+    {
+     "cell": 2,
+     "level": 1,
+     "exp": 25,
+     "side": "R"
+    },
+    {
+     "cell": 4,
+     "level": 2,
+     "exp": 18,
+     "side": "L"
+    },
+    {
+     "cell": 8,
+     "level": 3,
+     "exp": 16,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 4,
+   "torque": -37
+  },
+  "3": {
+   "cells": [
+    {
+     "cell": 3,
+     "level": 0,
+     "exp": 19,
+     "side": "R"
+    },
+    {
+     "cell": 6,
+     "level": 1,
+     "exp": 17,
+     "side": "L"
+    },
+    {
+     "cell": 12,
+     "level": 2,
+     "exp": 23,
+     "side": "L"
+    },
+    {
+     "cell": 24,
+     "level": 3,
+     "exp": 21,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 0
+  },
+  "5": {
+   "cells": [
+    {
+     "cell": 5,
+     "level": 0,
+     "exp": 9,
+     "side": "R"
+    },
+    {
+     "cell": 10,
+     "level": 1,
+     "exp": 22,
+     "side": "L"
+    },
+    {
+     "cell": 20,
+     "level": 2,
+     "exp": 13,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -4
+  },
+  "7": {
+   "cells": [
+    {
+     "cell": 7,
+     "level": 0,
+     "exp": 26,
+     "side": "R"
+    },
+    {
+     "cell": 14,
+     "level": 1,
+     "exp": 11,
+     "side": "L"
+    },
+    {
+     "cell": 28,
+     "level": 2,
+     "exp": 15,
+     "side": "L"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 41
+  }
+ },
+ "board_roles": {
+  "1": {
+   "role": "base",
+   "column": 1,
+   "level": 0
+  },
+  "2": {
+   "role": "base",
+   "column": 1,
+   "level": 1
+  },
+  "3": {
+   "role": "base",
+   "column": 3,
+   "level": 0
+  },
+  "4": {
+   "role": "base",
+   "column": 1,
+   "level": 2
+  },
+  "5": {
+   "role": "base",
+   "column": 5,
+   "level": 0
+  },
+  "6": {
+   "role": "base",
+   "column": 3,
+   "level": 1
+  },
+  "7": {
+   "role": "base",
+   "column": 7,
+   "level": 0
+  },
+  "8": {
+   "role": "base",
+   "column": 1,
+   "level": 3
+  },
+  "9": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#0"
+  },
+  "10": {
+   "role": "base",
+   "column": 5,
+   "level": 1
+  },
+  "11": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#1"
+  },
+  "12": {
+   "role": "base",
+   "column": 3,
+   "level": 2
+  },
+  "13": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#0"
+  },
+  "14": {
+   "role": "base",
+   "column": 7,
+   "level": 1
+  },
+  "15": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#1"
+  },
+  "16": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "crumb"
+  },
+  "17": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#2"
+  },
+  "18": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "crumb"
+  },
+  "19": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#2"
+  },
+  "20": {
+   "role": "base",
+   "column": 5,
+   "level": 2
+  },
+  "21": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#2"
+  },
+  "22": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "triple#0"
+  },
+  "23": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#2"
+  },
+  "24": {
+   "role": "base",
+   "column": 3,
+   "level": 3
+  },
+  "25": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "crumb"
+  },
+  "26": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "triple#1"
+  },
+  "27": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "crumb"
+  },
+  "28": {
+   "role": "base",
+   "column": 7,
+   "level": 2
+  }
+ },
+ "checks": {
+  "product_digits": 106,
+  "prime_exponents": {
+   "2": {
+    "left": 162,
+    "right": 162
+   },
+   "3": {
+    "left": 40,
+    "right": 40
+   },
+   "5": {
+    "left": 22,
+    "right": 22
+   },
+   "7": {
+    "left": 26,
+    "right": 26
+   }
+  }
+ }
+}
