@@ -11,6 +11,7 @@ import LN.Inventory
 * `card_height`: for `L ≥ 2`, the number of columns of height `L + 1` is the number of odd
   integers in `(N/2^(L+1), N/2^L]`, i.e. `(N/2^L + 1)/2 − (N/2^(L+1) + 1)/2`.
 * `card_bases_mod4`: #bases(2n) = n, n − 1, n + 1, n for `n ≡ 0, 1, 2, 3 (mod 4)`.
+* `card_height_approx`: that number is `N/2^(L+2)` or `N/2^(L+2) + 1`.
 * `classCount_eq_sum`: a class count (`height ≡ r mod 4`) is the sum of these over the heights.
 -/
 
@@ -142,5 +143,18 @@ theorem card_bases_mod4 (n : ℕ) :
   have e4 : 2 * n / 2 = n := by omega
   rw [e1, e2, e3, e4] at h2
   refine ⟨?_, ?_, ?_⟩ <;> intro h <;> omega
+
+/-- **One height, up to 1.** The number of columns of height `L + 1` (`L ≥ 2`) is
+`N / 2^(L+2)` or `N / 2^(L+2) + 1`. -/
+theorem card_height_approx (N L : ℕ) (hL : 2 ≤ L) :
+    N / 2 ^ (L + 2) ≤ ((oddCols N).filter (fun k => height N k = L + 1)).length ∧
+    ((oddCols N).filter (fun k => height N k = L + 1)).length ≤ N / 2 ^ (L + 2) + 1 := by
+  rw [card_height N L hL]
+  have e1 : N / 2 ^ (L + 1) = N / 2 ^ L / 2 := by rw [pow_succ, Nat.div_div_eq_div_mul]
+  have e2 : N / 2 ^ (L + 2) = N / 2 ^ L / 2 / 2 := by
+    rw [show L + 2 = L + 1 + 1 by ring, pow_succ, ← Nat.div_div_eq_div_mul, e1]
+  rw [e1, e2]
+  generalize N / 2 ^ L = b
+  omega
 
 end PowerProducts.TileFrame

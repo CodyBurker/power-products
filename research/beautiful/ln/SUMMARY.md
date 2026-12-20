@@ -75,6 +75,51 @@ a quad, two triples, `1^18`), `Example32Columns.lean` (same via `solution_of_col
 `Example64Balanced.lean` (`solution_32` via `solution_of_columns_balanced`: a six, a five, two AP
 quads x = 49, 57, four triples, `1^34`; the signs/orders are found by the theorem, not given).
 
+## Round 2: inventory form and counting (LEAN)
+
+`Inventory.lean`:
+```lean
+theorem solution_of_inventory (n : ℕ) (start use : ℕ → ℕ) (T3 T5 T6 Q : List Block) (pieces : List Piece)
+  (huse : ∀ k ∈ oddCols (2*n), 3 ≤ use k ∧ start k + use k ≤ height (2*n) k)
+  (l3 : ∀ b ∈ T3, b.length = 3) (l5 : ∀ b ∈ T5, b.length = 5) (l6 : ∀ b ∈ T6, b.length = 6) (l4 : ∀ b ∈ Q, b.length = 4)
+  (c3 : T3.length = classCount use (oddCols (2*n)) 3) (c5 : T5.length = classCount use (oddCols (2*n)) 1)
+  (c6 : T6.length = classCount use (oddCols (2*n)) 2)
+  (hcount : (frameBases (2*n)).length + (pieces.flatMap Piece.cells).length + (pieces.flatMap Piece.exps).length
+            = 2 * (uncoveredU (2*n) start use).length + (frameExps (2*n)).length)
+  (hnum : (pieces.flatMap Piece.cells ++ (T3 ++ T5 ++ T6 ++ Q).flatMap (List.map Prod.fst) ++ pieces.flatMap Piece.exps).Perm
+          (uncoveredU (2*n) start use ++ frameExps (2*n)))
+  (hvalid : ∀ p ∈ pieces, p.Valid) (hexc : (pieces.map Piece.excess).sum = 0)
+  (F Qa : List Block) (xs : List ℕ) (hsplit : (F ++ Qa).Perm (T3 ++ T5 ++ T6 ++ Q))
+  (hF : ∀ b ∈ F, ssum b = 0) (hQ : List.Forall₂ IsAPQuad xs Qa) (hK : 2 ≤ xs.length)
+  (hg : <F in greedy order for the bound 10·xs.length>) (hpar : Even (F.map (wsum 0)).sum) :
+  Nonempty (Solution n)
+```
+- `use k` = usable height of column k (TILING3: `height` except column 1: `t` or `t − 1`, column p: `L_p − 1`),
+  `classCount use ks r` = number of columns with `use ≡ r (mod 4)`; `uncoveredU` = cells outside the used levels.
+- The assignment is internal (`assign`, `assign_spec`): head tile by `use k mod 4`, then quads.
+- **The number of quads is not assumed**: it follows from `hcount` (a board count, independent of the
+  tiles) and the length of `hnum`. `hcount` is arithmetic by `card_bases_mod4`: e.g. classes 0, 3 mod 4
+  with pieces `[loose z]` and `uncovered = [1]` read `n + 2 = 2 + n`.
+- Instance: `Example64Inventory.lean` (n = 32, everything by `decide`).
+
+`Counting.lean`:
+```lean
+theorem card_frameExps (N) : (frameExps N).length = ((N+1)/2 - (N/4+1)/2) + ((N+2)/4 - (N/2+2)/4)
+theorem card_bases_mod4 (n) : (n%4=0 ∨ n%4=3 → #bases(2n) = n) ∧ (n%4=1 → #bases(2n) + 1 = n) ∧ (n%4=2 → #bases(2n) = n + 1)
+theorem height_eq_iff (1 ≤ k) (k ≤ N) : height N k = L + 1 ↔ k * 2^L ≤ N ∧ N < k * 2^(L+1)
+theorem card_height (N L) (2 ≤ L) : #{k ∈ oddCols N | height N k = L+1} = (N/2^L + 1)/2 - (N/2^(L+1) + 1)/2
+theorem card_height_approx (N L) (2 ≤ L) : N/2^(L+2) ≤ #{…} ≤ N/2^(L+2) + 1
+theorem classCount_eq_sum (N r) : classCount (height N) (oddCols N) r = ∑ h ∈ range (N+2), if h%4 = r then #{height = h} else 0
+```
+Note: TILING3 §1 says "#bases − #exponents = 0, −1, +1, 0"; the correct reading (proved) is
+**#bases − n** = 0, −1, +1, 0 (so #bases − #exponents = 0, −2, +2, 0).
+
+**Not done: Lemma C3** (|m − N/12|, |F − N/60|, |H − N/120| ≤ ½log₂N + 3). Remaining step: sum
+`card_height_approx` over the heights of a class via `classCount_eq_sum`, and bound
+Σ_{L ≡ c} ⌊N/2^(L+2)⌋ against the geometric series (floor errors < 1 per term, ≤ ½log₂N + 1 terms;
+tail ≤ 1), plus the column-1/column-p adjustments (≤ 1 each). Estimated medium (rational
+arithmetic over a Finset sum; no new ideas).
+
 ## Remaining obligations for an end-to-end TILING v3 (estimates)
 
 1. **Define the layout as functions of n** (`start`, `blocks k`, `pieces`, `F`, `Q`, `xs`) from the
@@ -83,10 +128,9 @@ quads x = 49, 57, four triples, `1^34`; the signs/orders are found by the theore
 2. **`hnum`** (exponents exactly once): interval/chain bookkeeping for ~12 runs of O and V.
    High (the bulk). Reuse the exact-cover engine `BinaryDesign/Cover.lean` (exp/binary-final:
    pieces with predicates ⇒ Perm), or prove each family is a run and runs tile the chains.
-3. **Assignment of blocks to columns + `hfit`**: needs the counting lemma C3 (number of columns per
-   height class mod 4) as exact formulas or as an inventory lemma "a multiset of heads fitting the
-   height classes can be assigned". Medium–high (Nat.log sums). Suggestion: next LN step =
-   `solution_of_inventory` (blocks as one list; columns receive heads by height class + quads).
+3. **Assignment of blocks to columns + `hfit`**: DONE by `solution_of_inventory`. What remains is
+   the class counts in TILING3's parameters (exact: `card_height`, `classCount_eq_sum`; Lemma C3
+   bounds: not yet).
 4. **`hsplit`, `hQ`, `hg`, `hpar`**: sort F by |D| (`List.mergeSort` + perm), bounds
    |D| ≤ 3N, 4c ≤ 10K, 4c² ≥ 3N, parity switch by one A-triple order. Medium.
 5. `hne`, `hvalid`, `hexc`: trivial (lemmas present).

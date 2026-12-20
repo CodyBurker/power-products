@@ -30,3 +30,7 @@
   blocks are a permutation of the inventory), `sum_use`, `card_frameBases`, and
   `solution_of_inventory`. The quad count is derived from `hcount` (a board count independent of
   the tiles) + the length of `hnum`. `Example64Inventory.lean` (LEAN): n = 32 from the inventory.
+- `Counting.lean` (LEAN): `card_frameExps`, `card_bases_mod4` (#bases(2n) = n, n−1, n+1, n by n mod 4;
+  TILING3 §1's "#bases − #exponents" should read "#bases − n"), `height_eq_iff`, `card_height`
+  (columns of height L+1 = odd integers in (N/2^(L+1), N/2^L]), `card_height_approx` (= N/2^(L+2)
+  or +1), `classCount_eq_sum`. Lemma C3 itself not done (summation against the geometric series).
