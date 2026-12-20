@@ -178,6 +178,24 @@ theorem balance_fine (bs : List (List (ℕ × Bool))) (E : ℤ) (v : ℕ) (hv : 
     rw [fineWeight_excess, hA, hB, hC]
     linarith
 
+/-- **The hinge** (a device for `d = −1` without a square): the number `3r` belongs to the columns
+`r` and `3` at once; seven consecutive odd exponents `k, k+2, …, k+12` (`e = k + 6` on `3r`) on
+the cells `r, 2r, 3r, 4r, 3, 6, 12`. -/
+def hingePiece (r k : ℕ) : Piece :=
+  ⟨[(3 * r, k + 6), (2 * r, k), (12, k + 12)], [(r, k + 4), (4 * r, k + 2), (3, k + 10), (6, k + 8)], 0, 12⟩
+
+theorem hingePiece_valid (r k : ℕ) : (hingePiece r k).Valid := by
+  have e12 : ∀ m : ℕ, (12 : ℕ) ^ m = 2 ^ (2 * m) * 3 ^ m := fun m => by
+    rw [show (12 : ℕ) = 2 ^ 2 * 3 from by norm_num, mul_pow, ← pow_mul]
+  have e4 : ∀ m : ℕ, (4 * r) ^ m = 2 ^ (2 * m) * r ^ m := fun m => by
+    rw [show (4 : ℕ) = 2 ^ 2 from by norm_num, mul_pow, ← pow_mul]
+  have e6 : ∀ m : ℕ, (6 : ℕ) ^ m = 2 ^ m * 3 ^ m := fun m => by
+    rw [show (6 : ℕ) = 2 * 3 from by norm_num, mul_pow]
+  simp only [hingePiece, Piece.Valid, prodPow, List.foldl_cons, List.foldl_nil, one_mul, pow_zero,
+    mul_one]
+  rw [e12, e4, e6, mul_pow, mul_pow]
+  ring
+
 /-- **The count behind the crumbs.** Supply: the `n` exponents are used by `T` exponents of rigid
 tiles and gadgets, `4 Q` of quads and `r` leftovers. Demand: the `n` bases are `T` cells of rigid
 tiles and gadgets, `4 Q₃` cells for quads in the columns `m ≥ 3`, and the `u` cells of column 1.
@@ -193,3 +211,4 @@ end PowerProducts.C6F
 #print axioms PowerProducts.C6F.balance_blocks_residual
 #print axioms PowerProducts.C6F.balance_fine
 #print axioms PowerProducts.C6F.crumbs_count
+#print axioms PowerProducts.C6F.hingePiece_valid

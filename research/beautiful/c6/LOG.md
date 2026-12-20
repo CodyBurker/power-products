@@ -110,3 +110,24 @@ First thoughts (paper, before any computation):
   LEAN: gadget identities, frame theorem with offset, three examples, necessity theorems.
   Open: Lean layout / cover / room of the candidate (fork of Free6), blocking statement in
   CANDIDATE_FREE_COLUMN.md §9.
+
+## 05:50–07:20 UTC — second brief (orchestrator's items 1–5; synthesis round with B, D opened)
+
+* Item 1. **Fine weight**: a + 2b − 3c on the cells 2, 4 | 8 with v − 1, v, v + 1, v + 3
+  (v = bottom of W) gives every |R| ≤ 11 (pool search: best pools of four within ±9 of v are
+  {−1,0,1,3}, {−3,−1,0,1}, {−1,0,1,5}, {−5,−1,0,1}; three exponents never give an interval; four
+  consecutive odd numbers give only 0, ±2, ±6, ±8, ±10, ±14, ±16). `build_fc.py --fine`: no bank,
+  no parity switch; 3..8000: 7883 ok, last failure 909; sample 280/280; room to 2·10⁶.
+  `lean/C6Fine.lean` [LEAN]: `fine_weight`, `balance_blocks_residual`, `balance_fine`,
+  `crumbs_count`, `hingePiece_valid`. `--vtop`, `--vmid` are worse (v near the fold's sums / p²).
+  Pointers (`pointers=` option): the odd one out may be any member at an even place; invariance
+  test 229/232 (3 = parity switch).
+* Item 2. Sites in closed form (`scripts/sites.py`, 150..3000: 2851 agree, 0 not); r ≤ 9.
+* Item 3. **Hinge** (`--hinge`): (3r)^e (2r)^(e−6) 12^(e+6) = r^(e−2) (4r)^(e−4) 3^(e+4) 6^(e+2) 2^12;
+  with "3r and the next seven" last failure 757, with "the seven below" 605 (n ≡ 1 mod 4, to 3000).
+* Item 4. Small n: reasons below 150 tabulated; with the balance searched n = 8, 11, 14, 15, 16,
+  19, 21, … work; `lean/C6Small.lean` [LEAN]: `fcSmall8`, `fcSmall14`, `fcSmall21`.
+* Item 5. Recount by N's rules: 42 → 36 (35 with the fine weight); the earlier 34.5 withdrawn.
+* Read (synthesis round): B's CANDIDATE_PAIRS.md / CANDIDATE_STEELYARD.md (paired tiles, lone set
+  of order N), LF's FC/README.md (needs: `hpar`, `3 ≤ use 1`). Answers in SECOND_BRIEF.md §1, §2.
+* Dead ends: fine weight at the top or middle of W; the hinge is not simpler than the square.

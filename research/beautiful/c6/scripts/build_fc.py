@@ -20,7 +20,7 @@ from math import isqrt
 from build_c import Fail, oddpart, runs_of, torque, tq, verify
 
 
-def build(n, pick=(3, 4), order="desc", offset=False, sq="plain", fine=False, vpick="bottom", balance="rule"):
+def build(n, pick=(3, 4), order="desc", offset=False, sq="plain", fine=False, vpick="bottom", balance="rule", pointers=()):
     N = 2 * n
     t = N.bit_length() - 1
     cols = {}
@@ -136,6 +136,20 @@ def build(n, pick=(3, 4), order="desc", offset=False, sq="plain", fine=False, vp
         fw = [v - 1, v, v + 1, v + 3]
         take(fw, "fine weight")
         info['fine'] = fw
+    # ---------------- decreed pointers (option, for the steelyard on the free column): member number
+    # k (k even: an even number of members below it) of the j-th free run of track O is taken out
+    # before the closure and goes to column 1 like every leftover.
+    info['pointers'] = []
+    if pointers:
+        RO0 = runs_of([x for x in free if x % 2], 2)
+        for j_, k_ in pointers:
+            lo_r, hi_r = RO0[j_]
+            x = lo_r + 2 * k_
+            if k_ % 2 or x > hi_r:
+                raise Fail("pointer: bad index")
+            take([x], "pointer")
+            left.append(x)
+            info['pointers'].append(x)
     # ---------------- closure: odd runs shed their tops
     RO = runs_of([x for x in free if x % 2], 2)
     RV = runs_of([x for x in free if x % 2 == 0], 4)

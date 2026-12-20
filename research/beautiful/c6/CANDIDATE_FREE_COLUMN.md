@@ -146,7 +146,12 @@ the square itself is the verified `Piece.square_valid` of the frame;
 `even_odd_count_of_ssum_zero`; the necessity theorems of §7.
 Not in Lean: the layout, cover and room of the candidate.
 
-**Tally** (N's rules): moves 23 → 21 (Moves 14 and 15 disappear into 17); choices 16 → 15;
+**Tally — corrected (recount by N's written rules, `SECOND_BRIEF.md` §5):** moves 23 → 21;
+choices 16 → 16; constants 5 → 3; exceptions 9 → 6; hidden 12 → 11. **Total 42 → 36** (35 with
+the fine weight of `SECOND_BRIEF.md` §1; 39 if every run's parity is counted as an exception).
+The first estimate below counted the odd-one-out rule once at both levels and dropped the choice
+of e; N's rules 2 and 3 do not allow that.
+*First estimate (superseded):* moves 23 → 21 (Moves 14 and 15 disappear into 17); choices 16 → 15;
 constants 5 → 3; exceptions 9 → 5; hidden 12 → 11.5. Total 42 → 34.5. By group: "count gadgets
 and loose exponent" 12.5 → about 4.5 (square 2.75: identity, choice of p, one position
 inequality; 2^t 1.25; column-1 order 0.5);
@@ -228,7 +233,7 @@ inequality for the square, one new for the crumbs), Spec/Board (count for d = �
 with start r). The frame (`LN/`) is reused through `solution_of_inventory_offset` (LEAN).
 Blocking statement, smallest precise form:
 
-> For n ≥ 4096 the crumbs number r ≤ 10 < t and |column 1| − r ≡ 0 (mod 4); for n ≡ 1 (mod 4)
+> For n ≥ 4096 the crumbs number r ≤ 9 < t (sites: `SECOND_BRIEF.md` §2) and |column 1| − r ≡ 0 (mod 4); for n ≡ 1 (mod 4)
 > the largest odd p² ≤ 3n/2 satisfies n + 2c < p² < 3σ + 2a − 8H − 8 (so it is a free exponent
 > above the slide's b′ and below the coins of the sixes); and |E| ≤ 10K + Σ|D| for E = Σ_j j·e_j.
 
@@ -248,3 +253,13 @@ The middle clause is TESTED on its own (E7): it holds for every n ≡ 1 (mod 4) 
   exception or the bank itself.
 * **Structural bounds (D):** the rules now start at 150 (107 outside n ≡ 1 mod 4); the remaining
   small failures are "five: b + 4 not available" and the square.
+
+## 11. Second round (see `SECOND_BRIEF.md`)
+
+* **Fine weight** (LEAN lemmas + TESTED): v − 1, v, v + 1, v + 3 on the cells 1, 2, 4, 8 pay every
+  residual up to 11, odd or even — no bank, no change of order; `balance_fine`.
+* **The leftovers as a statement**: the count identity and the exact list of sites, r ≤ 9.
+* **The hinge**: a device for d = −1 without a square (3r in two columns; identity LEAN, TESTED).
+* **Small n**: n = 8, 14, 21 as faithful examples with the scale done by hand (LEAN examples).
+* **Steelyard on the free column** (CAND): the odd one out is a free pointer; column 1 alone pays
+  amounts of order N — the link to B's paired tiles.
