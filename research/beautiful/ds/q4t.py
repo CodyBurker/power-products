@@ -25,7 +25,7 @@ import sys
 from itertools import combinations, permutations, product
 from build import Fail, verify
 
-NCOINS = 8
+NCOINS = 2
 
 
 def shape(w):
