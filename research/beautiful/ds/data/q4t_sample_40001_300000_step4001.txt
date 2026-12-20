@@ -1,0 +1,2 @@
+range 40001..300000 step 4001: 65 ok, 0 failures, 0 skipped (class without table); last failure None; COMPLETED
+failing classes mod 32: []
