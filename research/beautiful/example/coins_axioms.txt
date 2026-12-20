@@ -1,0 +1,11 @@
+'PowerProducts.Example.CoinsRule.Small.rule_min' depends on axioms: [propext]
+'PowerProducts.Example.CoinsRule.N11.example_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Example.CoinsRule.N11.rule_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Example.CoinsRule.N11.solution' does not depend on any axioms
+'PowerProducts.Example.CoinsRule.N11.final_eq' depends on axioms: [propext]
+'PowerProducts.Example.CoinsRule.N11.LR_eq' depends on axioms: [propext]
+'PowerProducts.Example.CoinsRule.N14.example_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Example.CoinsRule.N22.example_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Example.CoinsRule.N37.example_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Example.CoinsRule.N48.example_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Example.CoinsRule.N48.rule_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
