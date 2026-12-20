@@ -1,0 +1,199 @@
+30 6 FAIL window quad: no V-domino in the top run
+31 7 FAIL window quad: no V-domino in the top run
+32 0 FAIL greedy hypothesis: 85 > 20 + 59
+33 1 FAIL (h'): no column of height 0 mod 4, >= 8
+35 3 FAIL (h'): no column of height 0 mod 4, >= 8
+37 5 FAIL (h'): no column of height 0 mod 4, >= 8
+38 6 FAIL (h'): no column of height 0 mod 4, >= 8
+39 7 FAIL (h'): no column of height 0 mod 4, >= 8
+40 0 FAIL (h'): no column of height 0 mod 4, >= 8
+41 1 FAIL slide: 49 is not available
+42 2 FAIL (h'): no column of height 0 mod 4, >= 8
+43 3 FAIL five: 90 is not available
+44 4 FAIL (h'): no column of height 0 mod 4, >= 8
+45 5 FAIL slide: 49 is not available
+46 6 FAIL five: 94 is not available
+47 7 FAIL window quad: no V-domino in the top run
+49 1 FAIL (h'): no column of height 0 mod 4, >= 8
+51 3 FAIL (h'): no column of height 0 mod 4, >= 8
+53 5 FAIL (h'): no column of height 0 mod 4, >= 8
+54 6 FAIL (h'): no column of height 0 mod 4, >= 8
+55 7 FAIL (h'): no column of height 0 mod 4, >= 8
+56 0 FAIL (h'): no column of height 0 mod 4, >= 8
+57 1 FAIL free run [85..89] (step 2) has odd length 3
+58 2 FAIL (h'): no column of height 0 mod 4, >= 8
+60 4 FAIL (h'): no column of height 0 mod 4, >= 8
+61 5 FAIL free run [83..91] (step 2) has odd length 5
+62 6 FAIL window quad: no V-domino in the top run
+63 7 FAIL window quad: the O-pair around the V-domino is not free
+64 0 FAIL (h'): no column of height 0 mod 4, >= 8
+65 1 FAIL five: 134 is not available
+66 2 FAIL (h'): no column of height 0 mod 4, >= 8
+67 3 FAIL five: 138 is not available
+68 4 FAIL (h'): no column of height 0 mod 4, >= 8
+69 5 FAIL five: 81 is not available
+70 6 FAIL (h'): no column of height 0 mod 4, >= 8
+72 0 FAIL five: 146 is not available
+73 1 FAIL (h'): no column of height 0 mod 4, >= 8
+74 2 FAIL five: 150 is not available
+75 3 FAIL (h'): no column of height 0 mod 4, >= 8
+77 5 FAIL (h'): no column of height 0 mod 4, >= 8
+78 6 FAIL window quad: no V-domino in the top run
+79 7 FAIL (h'): no column of height 0 mod 4, >= 8
+80 0 FAIL (h'): no column of height 0 mod 4, >= 8
+81 1 FAIL free run [125..125] (step 2) has odd length 1
+82 2 FAIL (h'): no column of height 0 mod 4, >= 8
+83 3 FAIL window quad: no V-domino in the top run
+84 4 FAIL (h'): no column of height 0 mod 4, >= 8
+85 5 FAIL free run [123..127] (step 2) has odd length 3
+86 6 FAIL (h'): no column of height 0 mod 4, >= 8
+88 0 FAIL window quad: no V-domino in the top run
+89 1 FAIL free run [125..129] (step 2) has odd length 3
+90 2 FAIL window quad: no V-domino in the top run
+91 3 FAIL (h'): no column of height 0 mod 4, >= 8
+93 5 FAIL free run [123..131] (step 2) has odd length 5
+95 7 FAIL (h'): no column of height 0 mod 4, >= 8
+96 0 FAIL five: 194 is not available
+97 1 FAIL (h'): no column of height 0 mod 4, >= 8
+98 2 FAIL five: 198 is not available
+99 3 FAIL (h'): no column of height 0 mod 4, >= 8
+100 4 FAIL window quad: no V-domino in the top run
+101 5 FAIL (h'): no column of height 0 mod 4, >= 8
+103 7 FAIL (h'): no column of height 0 mod 4, >= 8
+104 0 FAIL (h'): no column of height 0 mod 4, >= 8
+105 1 FAIL (h'): no column of height 0 mod 4, >= 8
+106 2 FAIL (h'): no column of height 0 mod 4, >= 8
+107 3 FAIL five: 218 is not available
+108 4 FAIL (h'): no column of height 0 mod 4, >= 8
+109 5 FAIL (h'): no column of height 0 mod 4, >= 8
+110 6 FAIL (h'): no column of height 0 mod 4, >= 8
+111 7 FAIL window quad: no V-domino in the top run
+113 1 FAIL five: 169 is not available
+115 3 FAIL (h'): no column of height 0 mod 4, >= 8
+117 5 FAIL five: 169 is not available
+119 7 FAIL (h'): no column of height 0 mod 4, >= 8
+120 0 FAIL (h'): no column of height 0 mod 4, >= 8
+121 1 FAIL (h'): no column of height 0 mod 4, >= 8
+122 2 FAIL (h'): no column of height 0 mod 4, >= 8
+123 3 FAIL five: 250 is not available
+124 4 FAIL (h'): no column of height 0 mod 4, >= 8
+125 5 FAIL (h'): no column of height 0 mod 4, >= 8
+126 6 FAIL (h'): no column of height 0 mod 4, >= 8
+127 7 FAIL window quad: no V-domino in the top run
+128 0 FAIL five: 258 is not available
+130 2 FAIL five: 262 is not available
+131 3 FAIL window quad: no V-domino in the top run
+132 4 FAIL window quad: no V-domino in the top run
+133 5 FAIL window quad: no V-domino in the top run
+134 6 FAIL (h'): no column of height 0 mod 4, >= 8
+136 0 FAIL window quad: no V-domino in the top run
+137 1 FAIL window quad: the O-pair around the V-domino is not free
+138 2 FAIL window quad: no V-domino in the top run
+139 3 FAIL five: 282 is not available
+142 6 FAIL window quad: no V-domino in the top run
+143 7 FAIL window quad: no V-domino in the top run
+145 1 FAIL five: 225 is not available
+149 5 FAIL five: 225 is not available
+150 6 FAIL (h'): no column of height 0 mod 4, >= 8
+153 1 FAIL five: 225 is not available
+155 3 FAIL five: 314 is not available
+157 5 FAIL five: 225 is not available
+158 6 FAIL window quad: no V-domino in the top run
+159 7 FAIL window quad: no V-domino in the top run
+161 1 FAIL free run [229..245] (step 2) has odd length 9
+163 3 FAIL five: 330 is not available
+165 5 FAIL free run [227..247] (step 2) has odd length 11
+168 0 FAIL five: 338 is not available
+169 1 FAIL window quad: no V-domino in the top run
+170 2 FAIL five: 342 is not available
+174 6 FAIL (h'): no column of height 0 mod 4, >= 8
+175 7 FAIL window quad: the O-pair around the V-domino is not free
+179 3 FAIL five: 362 is not available
+184 0 FAIL five: 370 is not available
+185 1 FAIL free run [293..293] (step 2) has odd length 1
+186 2 FAIL five: 374 is not available
+189 5 FAIL free run [291..295] (step 2) has odd length 3
+190 6 FAIL (h'): no column of height 0 mod 4, >= 8
+191 7 FAIL window quad: the O-pair around the V-domino is not free
+193 1 FAIL free run [293..297] (step 2) has odd length 3
+197 5 FAIL free run [291..299] (step 2) has odd length 5
+201 1 FAIL free run [293..301] (step 2) has odd length 5
+205 5 FAIL free run [291..303] (step 2) has odd length 7
+207 7 FAIL window quad: the O-pair around the V-domino is not free
+223 7 FAIL window quad: the O-pair around the V-domino is not free
+227 3 FAIL window quad: no V-domino in the top run
+232 0 FAIL window quad: no V-domino in the top run
+233 1 FAIL five: 361 is not available
+234 2 FAIL window quad: no V-domino in the top run
+237 5 FAIL five: 361 is not available
+238 6 FAIL five: 478 is not available
+241 1 FAIL five: 361 is not available
+243 3 FAIL window quad: no V-domino in the top run
+245 5 FAIL five: 361 is not available
+248 0 FAIL window quad: no V-domino in the top run
+249 1 FAIL free run [365..385] (step 2) has odd length 11
+250 2 FAIL window quad: no V-domino in the top run
+254 6 FAIL window quad: no V-domino in the top run
+259 3 FAIL window quad: no V-domino in the top run
+264 0 FAIL window quad: no V-domino in the top run
+265 1 FAIL window quad: the O-pair around the V-domino is not free
+266 2 FAIL window quad: no V-domino in the top run
+275 3 FAIL window quad: no V-domino in the top run
+280 0 FAIL window quad: no V-domino in the top run
+281 1 FAIL five: 441 is not available
+282 2 FAIL window quad: no V-domino in the top run
+285 5 FAIL five: 441 is not available
+289 1 FAIL free run [445..445] (step 2) has odd length 1
+293 5 FAIL free run [443..447] (step 2) has odd length 3
+297 1 FAIL free run [445..449] (step 2) has odd length 3
+299 3 FAIL five: 602 is not available
+301 5 FAIL free run [443..451] (step 2) has odd length 5
+302 6 FAIL window quad: no V-domino in the top run
+303 7 FAIL window quad: no V-domino in the top run
+319 7 FAIL window quad: the O-pair around the V-domino is not free
+345 1 FAIL free run [435..527] (step 2) has odd length 47
+349 5 FAIL free run [531..531] (step 2) has odd length 1
+353 1 FAIL free run [533..537] (step 2) has odd length 3
+357 5 FAIL free run [531..539] (step 2) has odd length 5
+367 7 FAIL window quad: the O-pair around the V-domino is not free
+399 7 FAIL window quad: the O-pair around the V-domino is not free
+401 1 FAIL free run [629..629] (step 2) has odd length 1
+405 5 FAIL free run [627..631] (step 2) has odd length 3
+409 1 FAIL free run [629..633] (step 2) has odd length 3
+413 5 FAIL free run [627..635] (step 2) has odd length 5
+419 3 FAIL window quad: no V-domino in the top run
+424 0 FAIL window quad: no V-domino in the top run
+425 1 FAIL window quad: the O-pair around the V-domino is not free
+426 2 FAIL window quad: no V-domino in the top run
+441 1 FAIL window quad: the O-pair around the V-domino is not free
+449 1 FAIL five: 729 is not available
+453 5 FAIL five: 729 is not available
+457 1 FAIL five: 729 is not available
+461 5 FAIL five: 729 is not available
+465 1 FAIL five: 729 is not available
+469 5 FAIL five: 729 is not available
+473 1 FAIL five: 729 is not available
+477 5 FAIL five: 729 is not available
+489 1 FAIL window quad: the O-pair around the V-domino is not free
+521 1 FAIL five: 841 is not available
+525 5 FAIL five: 841 is not available
+537 1 FAIL five: 841 is not available
+541 5 FAIL five: 841 is not available
+545 1 FAIL free run [845..845] (step 2) has odd length 1
+549 5 FAIL free run [843..847] (step 2) has odd length 3
+609 1 FAIL five: 961 is not available
+613 5 FAIL five: 961 is not available
+617 1 FAIL five: 961 is not available
+621 5 FAIL five: 961 is not available
+681 1 FAIL five: 1089 is not available
+685 5 FAIL five: 1089 is not available
+689 1 FAIL five: 1089 is not available
+693 5 FAIL five: 1089 is not available
+697 1 FAIL five: 1089 is not available
+761 1 FAIL five: 1225 is not available
+765 5 FAIL five: 1225 is not available
+777 1 FAIL five: 1225 is not available
+781 5 FAIL five: 1225 is not available
+865 1 FAIL five: 1369 is not available
+869 5 FAIL five: 1369 is not available
+range 30..2000 step 1: 1773 ok, 198 failures; last failure 869; COMPLETED
