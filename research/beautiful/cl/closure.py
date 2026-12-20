@@ -339,6 +339,23 @@ if __name__ == "__main__":
     last = None
     byres = {}
     stats = {}
+    import subprocess, os
+    try:
+        here = os.path.dirname(os.path.abspath(__file__))
+        rev = subprocess.run(['git', 'log', '-1', '--format=%h', '--', 'closure.py'], cwd=here,
+                             capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(['git', 'status', '--porcelain', '--', 'closure.py'], cwd=here,
+                               capture_output=True, text=True).stdout.strip()
+        rev += '+modified' if dirty else ''
+    except Exception:
+        rev = '?'
+    print(f"# closure.py (Agent CL), last commit of the file: {rev}; arguments: {' '.join(sys.argv[1:])}")
+    print(f"# range: every n in [{lo}, {hi}] step {step} (all residue classes met by the step)")
+    print(f"# square rule: {opts.get('prule', 'auto')} (auto = largest odd square <= N/2, else the next larger odd"
+          " squares in turn; the column 'square step' counts how far it went)")
+    print("# closure: rules (h), (t), (top), hole pair, window quad; NO search, NO fallback variant")
+    print("# verification of every n: lite.check = 1..2n each used exactly once as base or exponent, and the"
+          " exponent of every prime balanced (exact integers)" + ("; plus products modulo 5 large primes" if big else ""))
     for n in range(lo, hi + 1, step):
         try:
             f, info = build(n, opts)
@@ -358,6 +375,7 @@ if __name__ == "__main__":
             if '-q' not in flags:
                 print(n, n % 8, "FAIL", ex, flush=True)
     print(f"range {lo}..{hi} step {step}: failures {nfail} (last {last}) by n mod 8 {byres}")
+    print(f"COMPLETED: {len(range(lo, hi + 1, step))} values of n, {nfail} failures")
     print("cases (n mod 8, h, six start - x0, run of the hole, hole pair, swap, square step): count")
     for k in sorted(stats):
         print("  ", k, stats[k])
