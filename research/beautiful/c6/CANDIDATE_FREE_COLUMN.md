@@ -113,7 +113,9 @@ exponent. 5 → 3. (The bound |D| ≤ 3N becomes ≤ 8N for a crumb: same consta
 
 **Hidden bookkeeping.** Removed: the parity of W through the count of all cells (it becomes the
 statement that column 1 comes out, which is the same count used once, without classes); "dominoes
-even ⇒ pairs even". Added: at most 9 crumbs fit in column 1 (t + 1 ≥ 10, true for n ≥ 256), and
+even ⇒ pairs even". Added: the crumbs fit in column 1 (at most 10 by the number of pair-up sites — at most five
+runs of O, one of V, two domino lists that shed two each, 2^t; 9 is the largest number observed —
+and t + 1 ≥ 10 for n ≥ 256), and
 they come out ≡ |column 1| (mod 4) (arithmetic from the board count). The cover proof has no hole
 cases and no window forms; it gains the generic "run = dominoes + optional top". 12 → about 11.5.
 
@@ -226,7 +228,7 @@ inequality for the square, one new for the crumbs), Spec/Board (count for d = �
 with start r). The frame (`LN/`) is reused through `solution_of_inventory_offset` (LEAN).
 Blocking statement, smallest precise form:
 
-> For n ≥ 4096 the crumbs number r ≤ 9 < t and |column 1| − r ≡ 0 (mod 4); for n ≡ 1 (mod 4)
+> For n ≥ 4096 the crumbs number r ≤ 10 < t and |column 1| − r ≡ 0 (mod 4); for n ≡ 1 (mod 4)
 > the largest odd p² ≤ 3n/2 satisfies n + 2c < p² < 3σ + 2a − 8H − 8 (so it is a free exponent
 > above the slide's b′ and below the coins of the sixes); and |E| ≤ 10K + Σ|D| for E = Σ_j j·e_j.
 

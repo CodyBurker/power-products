@@ -101,3 +101,12 @@ First thoughts (paper, before any computation):
   the builder (0 mismatches, 150..3000).
 * Correction in CANDIDATE_FREE_COLUMN.md §2 rule 3: for d = −1, τ = n stays, the v′ are 4 lower,
   c + 1 members of S are free.
+
+## 05:42–05:46 UTC — close
+
+* `exhaust.py 11` and `exhaust_cb.py 14` did not finish and were stopped; no result recorded.
+* Bound on the crumbs stated by sites: r ≤ 10 (9 observed).
+* State at hand-back: FREE COLUMN TESTED end to end (every n ≥ 150 to 8000; 280/280 to 65540);
+  LEAN: gadget identities, frame theorem with offset, three examples, necessity theorems.
+  Open: Lean layout / cover / room of the candidate (fork of Free6), blocking statement in
+  CANDIDATE_FREE_COLUMN.md §9.
