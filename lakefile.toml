@@ -40,3 +40,9 @@ globs = ["Slide.+"]
 [[lean_lib]]
 name = "PowerProductsSlide"
 roots = ["PowerProductsSlide"]
+
+# The free-sixes variant of the slide design (agent LF): `Free6/`, final statement
+# `PowerProductsFree6.lean`. Build with `lake build Free6`; check with `scripts/check_free6.sh`.
+[[lean_lib]]
+name = "Free6"
+globs = ["Free6.+"]
