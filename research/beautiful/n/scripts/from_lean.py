@@ -15,6 +15,7 @@ It checks the greedy hypothesis `hg` of `solution_of_inventory` and the ORIGINAL
 usage: from_lean.py DUMPFILE {S|F} [--text]
 """
 import ast
+import math
 import sys
 
 
@@ -84,7 +85,7 @@ def complete(d, design):
     final = {}
     for b in order:
         dd = D(b)
-        turned = dd != 0 and (run > 0) == (dd > 0)
+        turned = run * dd > 0
         bb = flip(b) if turned else b
         run += D(bb)
         trace.append((b, dd, turned, run))
@@ -135,7 +136,7 @@ def complete(d, design):
         Qv *= a ** b
     return dict(n=n, placed=placed, trace=trace, coins=coins, lhs=lhs, rhs=rhs, K=K,
                 hg=hg, hsmall=hsmall, hpar=hpar, ok_perm=ok_perm, ok_prod=(P == Qv),
-                residual=run, digits=len(str(P)) if P.bit_length() < 14000 else None,
+                residual=run, digits=int(sum(b * math.log10(a) for a, b in lhs)) + 1,
                 fail=g('fail'))
 
 

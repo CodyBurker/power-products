@@ -85,6 +85,18 @@ def free6Checks (n : ℕ) : List (String × Bool) :=
 
 def failing (l : List (String × Bool)) : List String := (l.filter fun x => !x.2).map Prod.fst
 
+/-- the greedy hypothesis `hg` of `solution_of_inventory` for `Fl` sorted by decreasing `|D|` -/
+def hgOK (Fl : List Block) (K : ℕ) : Bool :=
+  let rec go : List ℤ → Bool
+    | [] => true
+    | d :: r => decide (d ≤ 10 * (K : ℤ) + r.sum) && go r
+  go ((sortByD Fl).map absD)
+
+/-- do the rules give a solution at `n` by `solution_of_inventory`? (its hypotheses, with `hg`
+tested directly instead of the sufficient condition `hsmall`; the specs are not required) -/
+def works (l : List (String × Bool)) (hg : Bool) : Bool :=
+  hg && (l.take 17).all fun x => x.2 || x.1 == "hsmall"
+
 def dump (n : ℕ) : IO Unit := do
   let P := params n
   let cols := oddCols (2 * n)
@@ -137,5 +149,11 @@ def main (args : List String) : IO Unit := do
   | "fail" :: lo :: hi :: _ =>
       for n in List.range' lo.toNat! (hi.toNat! + 1 - lo.toNat!) do
         IO.println s!"{n} slide={failing (slideChecks n)} free6={failing (free6Checks n)}"
+  | "work" :: lo :: hi :: _ =>
+      for n in List.range' lo.toNat! (hi.toNat! + 1 - lo.toNat!) do
+        let P := params n
+        let s := works (slideChecks n) (hgOK P.Fl P.bank.length)
+        let f := works (free6Checks n) (hgOK (Free6.Fl P) (Free6.bank P).length)
+        IO.println s!"{n} slide={s} free6={f} slideFail={failing (slideChecks n)} free6Fail={failing (free6Checks n)}"
   | a :: _ => dump a.toNat!
-  | _ => IO.println "usage: N | fail LO HI"
+  | _ => IO.println "usage: N | fail LO HI | work LO HI"
