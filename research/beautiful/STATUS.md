@@ -47,7 +47,7 @@ Current milestone: **M1/M2 in progress** (nothing in M1–M6 is reached yet).
 | SQ (new) | Opus | square selection (adjustment 2 §2, all seven items): reproduce the 21 failures at bb02613, sweep canonical rules without fallback, why an admissible square exists | exp/beauty-sq | running |
 | CL (new) | Fable | geometric closure programme (§3): general closure theorem + invariants; prevent odd runs by construction; layouts with fewer free runs | exp/beauty-cl | running |
 | U (new) | Fable | unifying structure (§5): common cancellation theorem, coordinates, symmetry, minimal conceptual core, generality test | exp/beauty-u | running |
-| LN (new) | Opus | Lean: reusable "tiling ⇒ solution" frame theorem against the spec (on top of BinaryDesign/Compose), small instance, packing lemma | exp/beauty-ln | running |
+| LN (new) | Opus | Lean frame: DONE and re-checked (b18ade1): `solution_of_tiling`, `solution_of_columns`, `balance_blocks`, `packing`, `solution_of_columns_balanced` (ΣD = 0 derived), instances n = 16, 32 — all LEAN. Next (after M2): the v3 layout and `hnum` | exp/beauty-ln | idle |
 | X | Opus | recursion at reduced priority: the six resource questions of §4, conservation laws, final report | exp/beauty-x | running, wrapping up |
 | R, F | Opus | adversarial review of the complete v3 proof — to be resumed when G's closure rule is written | exp/beauty-r, -f | idle |
 | H | Opus | explanatory acceptance test of §7 (five sentences, one page, worked example, exceptional rules, "what would a viewer invent") on the v3 candidate — to be resumed after M2 | exp/beauty-h | idle |

@@ -226,3 +226,21 @@ All PAPER (proofs in that file) and TESTED (ranges there); independent scripts.
 * X (interim): 256 → 514 composes end to end; 514 → 1028 fails by a triple deficit (79 available,
   ≥ 85 needed); no local move creates a triple (every triple needs a small odd and an even
   element): reserves must live inside the tiling.
+
+## Agent LN — the frame is LEAN (exp/beauty-ln b18ade1; re-checked by the orchestrator 2026-12-20)
+`research/beautiful/ln/` (TileFrame, Columns, Balance, Assemble + three instances; imports only
+`PowerProducts.Basic` and Mathlib; `bash research/beautiful/ln/build.sh` ≈ 45 s; axioms exactly
+propext, Classical.choice, Quot.sound; no sorry). All LEAN:
+* `solution_of_tiling (n) (T : Tiling n) : Nonempty (Solution n)` — a list of placed zero-sum tiles
+  + valid "pieces" (1^z, (p²)^e = p^(2e)) + one permutation of 1..2n + Σ D = 0 gives the spec's
+  solution. Special classes are data, not theorems.
+* `columns_perm`, `mem_frameExps` — bases are the disjoint union of the columns; exponents are the
+  two chains O and V. `solution_of_columns` — the column form (blocks stacked from `start k`).
+* `balance_blocks`, `packing` — layer L (greedy + bank of AP quads, signs/orders produced by the
+  theorem) and the head-tile packing 0, 5, 6, 3 by L mod 4.
+* `solution_of_columns_balanced` — the target shape for Tiling v3: hypotheses are fit, exact use of
+  numbers, a greedy-ordered list F of zero-sum blocks with even ΣD, and K ≥ 2 AP quads;
+  **Σ D = 0 is derived, not assumed**. Instances n = 16 and n = 32 by `decide`.
+Remaining for M6 (LN's list): define the v3 layout as functions of n (blocked on the closure
+rule, M2); `hnum` (exact cover by ≈ 12 runs; the bulk; `BinaryDesign/Cover.lean` reusable);
+blocks → columns with the counting lemma; ordering and parity of F; glue to certificates.
