@@ -43,3 +43,16 @@ Read MISSION_ADJUSTMENT_6, ADJ6_BRIEF, N's ONE_PAGE and PATH_FREE_SIXES, `Free6/
 Best perspective: even exponent in the middle, torque of a family = its invariant (fold: C).
 Verdict on STEELYARD: defer (relocates about as much as it removes). Leads: column 1 needs no
 zero-sum; homogeneous families; self-balanced fives.
+
+## 05:20 phase 2 — PAIRED_FIVES.md read; local identity LEAN
+`lean/PairedFives.lean` (imports `LN.Families`; checked with
+`cd …/audit-slide && lake env lean …/b6/lean/PairedFives.lean`, no errors, no sorry; 3.7 s):
+`pairA_ssum`, `pairB_ssum`, `pairA_D`, `pairB_D` (= v − s − x − 3d), `pairB_flip_D`,
+`pair_balance`, `pair_balance_at` (any starting levels), `pair_exps` (the ten exponents are a
+permutation of the two triples' exponents and `run x d 4`), `pair_nodup`, `fold_neighbours`
+(d = 2 for neighbours of `aPairs`), the example s = 45, v = 110, d = 2, x = 73 (D = −14).
+`#print axioms`: ⊆ {propext, Classical.choice, Quot.sound} for all nine. **LEAN.**
+Relation to phase 1: my search (`pairs_search.py`) had both fives stretched the same way
+(b + 2 twice: exact pairs exist but leave a hole in the b-block) or the baseline stretch 4 with
+a shared re-cut coin (no exact pair). The owner's exchange stretches the two fives in opposite
+directions (−d and +d) by swapping the sums: no hole, no shifted block.
