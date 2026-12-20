@@ -106,6 +106,9 @@ Lean kernel. Claim ↔ theorem map: LEAN_MAP.md. Milestones, re-ordered:
   verified construction selected for the explainer. See the acceptance criteria below.
 * M5 manuscript, explainer and storyboard — derived from the verified Lean proof, after M6.
   (Preliminary narrative/storyboard work continues only as a discovery aid: agent N.)
+* **M5a — Production-ready explainer script.** Assign to Agent N or the narrative lead
+  after M6 and M4a, using the final M5 storyboard. See the deliverables below.
+
 Allocation from now (replaces the percentages of round 5): about 60% Lean (LA architect: layout,
 specs, glue, coverage; LC counting; LN generic lemmas; CL parity in Lean; further Lean agents for
 positions, packing counts and balance as soon as LA's specs exist), 15% blueprint (G), 15%
@@ -132,3 +135,33 @@ for the stated rules. Keep the general theorem's threshold separate from this se
   shifts and final balance. Mark any steps that are inactive in this example. Use a
   separate verified close-up for an essential missing step if needed.
 - Recheck the example if M4 changes the construction. Use the verified trace for M5.
+
+### M5a — Production-ready explainer script
+
+Write a complete, word-for-word narration in `research/beautiful/EXPLAINER_SCRIPT.md`.
+Target 20–30 minutes, including pauses for the viewer to think. Use conversational English
+for a curious viewer who knows exponents and prime factorization. Introduce each idea
+through a question the viewer has a reason to ask.
+
+For example, show all the numbers from 1 to 24 before asking “Where did 7 go?” Compare
+7, 14 with 5, 10, 20. Let the viewer discover why cancelling the sevens within their
+own column would require repeating an exponent, while 9 + 14 = 23 cancels the fives.
+Show 7 moving to the exponent pool. Explain that this is a choice of construction.
+Use this as a model for the pacing throughout. Label introductory illustrations clearly
+and return to the Lean-verified M4a example for the full construction.
+
+- Give every scene an ID, time range and guiding question. Pair each spoken line with
+  its on-screen action, equation or deliberate pause. Keep stage directions and proof
+  references separate from the words to record.
+- Show what changes and what stays fixed as tiles move. Distinguish what the example
+  demonstrates from what the general proof guarantees. Explain how the finite cases
+  and general construction together cover every n ≥ 3.
+- Map each substantive mathematical claim to a Lean declaration, source path and
+  verified commit in scene notes keyed to `LEAN_MAP.md`. Flag any missing support
+  before approving the script. Check displayed numbers against the verified trace.
+- Write `research/beautiful/MANIM_PLAN.md` using the same scene IDs. Specify reusable
+  objects, input data, start and end states, transformations, camera framing and cue
+  timings so an animator can implement each scene.
+- Before sign-off, time a read-through with the planned pauses, record the runtime,
+  and have an independent reviewer check narration, visuals and Lean references
+  against the same verified version of the proof.
