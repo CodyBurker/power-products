@@ -303,7 +303,10 @@ into dominoes; **then** let each of the H sixes take one long domino and two con
 ones (and each five one long domino, as now).
 *Why it works.* The two gaps on either side of the six block have total length ≡ c + ε (mod 2)
 whatever the counts are (CL Theorem 4, step 3), so the merged gap is even as soon as (h) is set;
-slide (t) has nothing left to do. The sixes consume the same numbers of long and short dominoes
+slide (t) has nothing left to do. In CL's graph language (`cl/PARITY.md`): the path
+R1 —(h)— R3 —(t)— R2 is contracted to a single edge R1 —(h)— R23, and the conservation law (L1)
+reads |R1| + |R23| ≡ ε. (U §7 already remarked, untested, that "the six need not be a window";
+what is new here is that slide (t) then disappears, and the exact test.) The sixes consume the same numbers of long and short dominoes
 as before, so every later parity is unchanged.
 *Evidence.* TESTED: `build.py --free6` passes the exact check for **every n in [438, 8000]** (0
 failures; `data/sweep_free6_*.txt`), fails below 438 only where the selected design fails
@@ -321,7 +324,7 @@ elements, i.e. ≈ N/48 long dominoes; the sixes take H ≈ N/120 and leave ≈ 
 fives — exactly the budget of the selected design, where the six block removes its 2H elements
 of V before the closure; the merged gap of O holds ≈ N/16 short dominoes against 2H ≈ N/60.
 
-### A2 — The table "which exponent is loose, by n mod 8".  *Proposal P2: one principle.*
+### A2 — The table "which exponent is loose, by n mod 8".  *Proposal P2: one principle (= CL's PARITY.md laws L2, L3).*
 *What feels arbitrary.* θ = [n mod 8 ∈ {1, 2, 4, 7}], "z = top of W for 0, 3, 5", and two
 eight-row residue tables (CL Theorem 4, steps 4–5) to prove them.
 *Proposal (no change of the construction; a change of statement and proof).*
@@ -336,6 +339,10 @@ included) has (N − 1 − 3σ)/2 − 2a elements, and (N − 1 − 3σ)/2 = (N 
 leftover is removed, the number of odd gaps is 1 in the classes 0, 1, 3, 4, 5, 7, 0 in class 6
 and 2 in class 2 (the tops N − 1 and N − 2 of the two tracks, taken by 1 + (N−2) = (N−1)); the
 tops of the odd gaps are exactly the elements the mod-8 rule removes; 0 mismatches.
+*Credit.* After writing this I found the same statement in CL's newer `cl/PARITY.md` §2
+("(L2) |R4| ≡ |O|", "(L3)", "the sink takes exactly the odd tops"); CLOSURE.md §4.2 and §8 still
+carry the table by n mod 8. So P2 is not a new result: it is a recommendation to make L2/L3 *the*
+statement — in the exposition and in `ParitySpec` — and an independent test of it.
 *Formal saving.* Small (a residue table is cheap in Lean), but `ParitySpec` can be *stated*
 without n mod 8, and the storyboard loses its only table.
 
@@ -375,7 +382,7 @@ unavoidable), not a defect of this design.
 | rank | proposal | changes construction? | evidence | removes |
 |---|---|---|---|---|
 | 1 | **P1 free sixes** | yes | TESTED [438, 8000], exact | I3, six block, slide (t), one gap, one family |
-| 2 | **P2 leftover = top of the odd gap** | no (statement/proof) | TESTED [438, 2000] | two residue tables, the list θ |
+| 2 | **P2 leftover = top of the odd gap** (CL's L2/L3 as *the* statement) | no (statement/proof) | TESTED [438, 2000] | two residue tables, the list θ |
 | 3 | A6 fixed switch triple | trivially | — | a loop in the definition |
 | 4 | A3, A4, A7 wording | no | — | opaque formulas in the exposition only |
 
