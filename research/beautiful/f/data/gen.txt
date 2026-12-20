@@ -31,3 +31,61 @@ R <= 0 {'N': 40, 'M': 80, 'status': 'INFEASIBLE'}
 R <= 1 {'N': 40, 'M': 80, 'status': 'INFEASIBLE'}
 R <= 2 {'N': 40, 'M': 80, 'status': 'OPTIMAL', 'dissolved': 2, 'forced': 0, 'kids': 10, 'pq': (3, 2), 'packed': False, 'z': 25, 'zprime': 50, 'new': [[-23, -29, 42, -51, 61], [-37, 49, 65, -77]], 'balance': 'OPTIMAL'}
 == N=40 -> M=80 
+doubled inventory (p,q): (4, 2) z = 25
+R <= 0 {'N': 40, 'M': 80, 'status': 'INFEASIBLE'}
+R <= 1 {'N': 40, 'M': 80, 'status': 'INFEASIBLE'}
+R <= 2 {'N': 40, 'M': 80, 'status': 'INFEASIBLE'}
+R <= 3 {'N': 40, 'M': 80, 'status': 'INFEASIBLE'}
+R <= 4 {'N': 40, 'M': 80, 'status': 'INFEASIBLE'}
+R <= 5 {'N': 40, 'M': 80, 'status': 'UNKNOWN'}
+R <= 6 {'N': 40, 'M': 80, 'status': 'UNKNOWN'}
+R <= 7 {'N': 40, 'M': 80, 'status': 'UNKNOWN'}
+R <= 8 {'N': 40, 'M': 80, 'status': 'UNKNOWN'}
+== N=48 -> M=96 --nopack
+doubled inventory (p,q): (6, 4) z = 26
+R <= 0 {'N': 48, 'M': 96, 'status': 'INFEASIBLE'}
+R <= 1 {'N': 48, 'M': 96, 'status': 'INFEASIBLE'}
+R <= 2 {'N': 48, 'M': 96, 'status': 'OPTIMAL', 'dissolved': 2, 'forced': 0, 'kids': 12, 'pq': (5, 4), 'packed': False, 'z': 26, 'zprime': 50, 'new': [[-27, -33, 55, -70, 75], [41, -54, -74, 87]], 'balance': 'OPTIMAL'}
+== N=48 -> M=96 
+doubled inventory (p,q): (6, 4) z = 26
+R <= 0 {'N': 48, 'M': 96, 'status': 'INFEASIBLE'}
+R <= 1 {'N': 48, 'M': 96, 'status': 'INFEASIBLE'}
+R <= 2 {'N': 48, 'M': 96, 'status': 'INFEASIBLE'}
+R <= 3 {'N': 48, 'M': 96, 'status': 'INFEASIBLE'}
+R <= 4 {'N': 48, 'M': 96, 'status': 'UNKNOWN'}
+R <= 5 {'N': 48, 'M': 96, 'status': 'UNKNOWN'}
+== N=56 -> M=112 --nopack
+doubled inventory (p,q): (6, 4) z = 39
+R <= 0 {'N': 56, 'M': 112, 'status': 'INFEASIBLE'}
+R <= 1 {'N': 56, 'M': 112, 'status': 'INFEASIBLE'}
+R <= 2 {'N': 56, 'M': 112, 'status': 'OPTIMAL', 'dissolved': 2, 'forced': 0, 'kids': 14, 'pq': (5, 4), 'packed': False, 'z': 39, 'zprime': 102, 'new': [[-29, -33, 45, -57, 74], [-77, 79, 95, -97]], 'balance': 'OPTIMAL'}
+== N=64 -> M=128 --nopack
+doubled inventory (p,q): (12, 2) z = 50
+R <= 0 {'N': 64, 'M': 128, 'status': 'INFEASIBLE'}
+R <= 1 {'N': 64, 'M': 128, 'status': 'OPTIMAL', 'dissolved': 1, 'forced': 0, 'kids': 18, 'pq': (11, 2), 'packed': True, 'z': 50, 'zprime': 102, 'new': [[49, -78, -98, 127]], 'balance': 'OPTIMAL'}
+== N=22 -> M=46 --nopack
+doubled inventory (p,q): (4, 0) z = 14
+R <= 0 {'N': 22, 'M': 46, 'status': 'INFEASIBLE'}
+R <= 1 {'N': 22, 'M': 46, 'status': 'INFEASIBLE'}
+R <= 2 {'N': 22, 'M': 46, 'status': 'OPTIMAL', 'dissolved': 2, 'forced': 0, 'kids': 6, 'pq': (3, 1), 'packed': True, 'z': 14, 'zprime': 27, 'new': [[-15, -23, 30, -38, 46], [19, 26, -45]], 'balance': 'OPTIMAL'}
+== N=30 -> M=62 --nopack
+doubled inventory (p,q): (4, 0) z = 9
+R <= 0 {'N': 30, 'M': 62, 'status': 'INFEASIBLE'}
+R <= 1 {'N': 30, 'M': 62, 'status': 'OPTIMAL', 'dissolved': 1, 'forced': 0, 'kids': 8, 'pq': (3, 1), 'packed': False, 'z': 9, 'zprime': 21, 'new': [[17, 19, -38, -59, 61]], 'balance': 'OPTIMAL'}
+== N=38 -> M=78 --nopack
+doubled inventory (p,q): (6, 2) z = 26
+R <= 0 {'N': 38, 'M': 78, 'status': 'INFEASIBLE'}
+R <= 1 {'N': 38, 'M': 78, 'status': 'OPTIMAL', 'dissolved': 1, 'forced': 0, 'kids': 10, 'pq': (5, 3), 'packed': False, 'z': 26, 'zprime': 27, 'new': [[-50, -51, -54, 77, 78]], 'balance': 'OPTIMAL'}
+== N=46 -> M=94 --nopack
+doubled inventory (p,q): (6, 2) z = 23
+R <= 0 {'N': 46, 'M': 94, 'status': 'INFEASIBLE'}
+R <= 1 {'N': 46, 'M': 94, 'status': 'OPTIMAL', 'dissolved': 1, 'forced': 0, 'kids': 12, 'pq': (5, 3), 'packed': False, 'z': 23, 'zprime': 91, 'new': [[29, -45, 47, 62, -93]], 'balance': 'OPTIMAL'}
+== N=54 -> M=110 --nopack
+doubled inventory (p,q): (8, 4) z = 34
+R <= 0 {'N': 54, 'M': 110, 'status': 'INFEASIBLE'}
+R <= 1 {'N': 54, 'M': 110, 'status': 'INFEASIBLE'}
+R <= 2 {'N': 54, 'M': 110, 'status': 'OPTIMAL', 'dissolved': 2, 'forced': 0, 'kids': 14, 'pq': (7, 5), 'packed': False, 'z': 34, 'zprime': 87, 'new': [[-55, -58, -66, 70, 109], [-39, -45, 78, -91, 97]], 'balance': 'OPTIMAL'}
+== N=62 -> M=126 --nopack
+doubled inventory (p,q): (8, 4) z = 51
+R <= 0 {'N': 62, 'M': 126, 'status': 'INFEASIBLE'}
+R <= 1 {'N': 62, 'M': 126, 'status': 'OPTIMAL', 'dissolved': 1, 'forced': 0, 'kids': 16, 'pq': (7, 5), 'packed': False, 'z': 51, 'zprime': 103, 'new': [[-39, -74, 101, -113, 125]], 'balance': 'OPTIMAL'}

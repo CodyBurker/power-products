@@ -67,3 +67,25 @@ Open: universal self-balanced families for sizes 5, 6, 7 that tile the long colu
 - 6/7-groups are a price, not an accident (T9).
 
 Branch `exp/beauty-f`.
+
+## Round 2 (2026-12-20) — attack on the three-layer frame; forcedness. Details: ROUND2.md
+- **Frame lemma (SYNTHESIS_1 §1): correct** for n ≡ 0, 3 (PAPER); exact CP-SAT frame solutions
+  (`frame.py`, every solution re-checked by exact products) exist for every N in [18, 90] except
+  N = 20, 28 (n ≡ 2, small / parity), 44, 76 (n ≡ 6 mod 8, parity) — smallest N per class:
+  n≡0: 24, n≡1: 18, n≡2: 36, n≡3: 22.
+- **NEG A2 (PAPER):** §4's n ≡ 2 rule ("1 inside a tile, nothing left out") is impossible for
+  n ≡ 6 (mod 8) by parity; use another dropped cell (e.g. top of column 1). (G's design is not
+  affected: there 1 goes to the free column 1.)
+- **NEG A3:** §4's n ≡ 1 rule (3-cell piece in column p) fails for 34 values N ≤ 346 (column p of
+  every square has height 4 or 5); allowing a 3/4/5-cell piece fixes it. A4: that piece is not
+  zero-sum, so its D depends on its level (the one exception to placement independence).
+- **B1/B2:** AP-quad values {0, ±3d, ±4d, ±5d} confirmed; quads are the smallest translation-
+  invariant (coin) tiles — forced. Capacity of the ladder vs triples/fives: compatible (PAPER).
+- **Forcedness chain C1–C11** for the storyboard (each obstacle forces the next tool), incl. new
+  C11: triples need two orientations (each holds ≤ N/16, ≥ N/15 needed).
+- **Hybrid compatibility D1–D2:** every transition must re-tile ≥ 1 child tile (parity of z, new
+  elements); TESTED arithmetic repair radius 1–2 tiles; but at N ≤ 48 exact packing forces 4–5
+  re-tiled tiles of 6–12 (packable inventories are single points): the hybrid must start above
+  B's reserve threshold. Layer L never failed.
+- **D3:** G's `lite.build` independently re-checked (sympy, prime by prime) for 34 random n in
+  [3175, 20000]: 0 failures.

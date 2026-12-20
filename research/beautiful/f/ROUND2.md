@@ -119,7 +119,13 @@ tiles intact (layers T + C; layer L checked afterwards by CP-SAT with free mirro
 |---|---|---|---|
 | 24 → 48 | 15 (odd) | 2 | 4 (of 6) |
 | 32 → 64 | 22 (even) | 1 | ≥ 3 (R ≤ 2 infeasible) |
-| 40 → 80 | 25 (odd) | 2 | (see data/gen.txt) |
+| 40 → 80 | 25 (odd) | 2 | ≥ 5 of 10 (R ≤ 4 infeasible) |
+| 48 → 96 | 26 (even) | 2 | ≥ 4 of 12 (R ≤ 3 infeasible) |
+
+Why (exact DP, `gen.packset`): the exactly packable inventories (p, q) are single points here —
+N = 24, 32, 40, 48: (1,0), (2,1), (2,1), (3,2); at 2N: (3,2), (6,1), (7,2), (10,1); doubled: (2,0),
+(4,2), (4,2), (6,4). The doubled inventory misses the target by up to +4 threes / −3 fives (digit
+corrections at short heights), and every extra triple costs a re-tiling.
 
 Reading: the ARITHMETIC interface costs 1–2 tiles (z even / z odd, as D1 predicts); at small N the
 GEOMETRIC interface is the expensive one — the doubled inventory is not packable at M and most
