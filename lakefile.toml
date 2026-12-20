@@ -69,3 +69,9 @@ globs = ["Coins.+"]
 [[lean_lib]]
 name = "PowerProductsCoins"
 roots = ["PowerProductsCoins"]
+
+# Worked examples of the Coins construction (agent EX): `ExampleCoins/`.
+# Build with `lake build ExampleCoins`.
+[[lean_lib]]
+name = "ExampleCoins"
+globs = ["ExampleCoins.+"]
