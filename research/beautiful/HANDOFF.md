@@ -75,7 +75,15 @@ A2 a820c23d1f1a43f95, C2 a65eb387482e37a36. State of the review: `SYNTHESIS_2.md
   `review/cold_coins_rule/README.md` (defects of the text to repair), `SYNTHESIS_3.md`.
 * **Unverified candidate on record:** columns of four with a tray, exp/adj6-q4-rule e7808d6
   (`q4/RULE.md`, `q4/TRAY2.md`), on DS's exp/beauty-ds 984facb.
-* **Production** (in progress from 08:30 UTC): manuscript PDF, storyboard, EXPLAINER_SCRIPT.md,
-  MANIM_PLAN.md. See STATUS.md for which agent holds what.
+* **Production done and on master (≈ 08:52 UTC):** `paper/power_products.pdf` (22 pages, source,
+  `check_paper.py`; refereed, `review/referee_paper/`), `EXPLAINER_SCRIPT.md` (22 scenes, 27:44),
+  `MANIM_PLAN.md`, `STORYBOARD.md`, `explainer/` (checked, `review/explainer_check/`); LEAN_MAP §4c;
+  `BEST_PROOF.md` rewritten.
+* **Left for the owner / a next session:** (1) a timed human read-through of the script;
+  (2) the author name in `paper/power_products.tex` (`\paperauthor`); (3) whether to merge
+  `LN/`, `FC/`, `Coins/`, `CoinsN/` into master's verified library (not done: master's library
+  and `scripts/check.sh` were left exactly as they are); (4) whether to spend effort on a Lean
+  verification of "columns of four with a tray" (needs a new frame; `q4/RULE.md`, `q4/TRAY2.md`);
+  (5) counting distinct solutions stays deferred by the owner.
 * Audit tree `.claude/worktrees/audit-slide` is at exp/fc-lean 87324ff with everything built.
 * Sub-agents on Opus only (owner, budget); few at a time; the orchestrator re-runs every audit.
