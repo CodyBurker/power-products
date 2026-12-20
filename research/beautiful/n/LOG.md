@@ -83,3 +83,16 @@ S3 (constants in the balance estimate), S4 (5-tiles need small elements).
   with o ≡ 2 (mod 4) free odd exponents the cut needs an odd number of odd pairs of difference 4.
 * Not done: no cold review was run; the proposals of M4_COMPARISON §5 (parity principle for the
   loose exponent as a Lean statement; threshold 438) are not attempted.
+
+## 2026-12-20 — Agent N2 (continues N): coins path, adjustment-6 tally, M4 review
+
+* `PATH_COINS.md`: the discovery path of the verified coins proof (`exp/fc-lean` @ 9facc66), from
+  the Lean definitions: 21 moves, CHOICE 17, CONSTANT 3, EXCEPTION 5, HIDDEN 11 (total 36 against
+  42), 6 missing links; both audits. Flags: the Lean balance is the baseline's greedy with the crumbs
+  as a one-sided offset, not "notes and change"; n = 11 and n = 39 fail the frame's hypotheses for
+  the Lean layout (hand evaluation, not run); no kernel-checked example from `Coins.params` yet.
+* `ADJ6_TALLY.md`: coins 36 (K's own 28 — difference explained), C ≈ 38, A ≈ 40, C2 ≈ 35,
+  B ≈ 43/44, SS 40, B1 40, Q4 ≈ 23 + a 32-row table (strictly ≥ 54); DS's verdict in ten lines.
+* `M4_REVIEW_COINS.md`: adopt coins (conditions: `check_coins.sh --full`, an example from the Lean
+  definitions); stop broad exploration; the balance is the item to fix (verify notes and change, or
+  tell the greedy).
