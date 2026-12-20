@@ -34,7 +34,7 @@ while True:
             log['fail'] = 'realize: ' + msg
             new = None
     log['secs'] = round(time.time() - t0, 1)
-    short = {k: log.get(k) for k in ('N', 'N2', 'cls', 'r', 'dinv', 'reserve', 'torque_raw', 'S_before_ladder', 'C_violation', 'fail', 'secs', 'lost', 'broken_ladder', 'ladder_short', 'recut')}
+    short = {k: log.get(k) for k in ('N', 'N2', 'cls', 'r', 'dinv', 'reserve', 'torque_raw', 'S_before_ladder', 'C_violation', 'fail', 'secs', 'lost', 'broken_ladder', 'ladder_short', 'recut', 'z', 'strategy')}
     print(json.dumps(short), flush=True)
     for k in ('retiled', 'F0'):
         if k in log and len(log[k]) > 60:

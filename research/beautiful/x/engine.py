@@ -55,12 +55,17 @@ def col_height(k, N):
         h += 1
     return h
 
+def loose1(N):
+    """n = 6 (mod 8): #odd(E) forces the exponent 1 to be LOOSE, on the top cell of column 1
+    (Agent D2's convention; F's parity law T5)."""
+    return (N // 2) % 8 == 6
+
 def heights(N, gadget_p=None):
     """Multiset of column heights for layer (C): column 1 = levels 1..t, columns k>=3 full;
     in class 1 the gadget column p loses its three bottom levels."""
     H = Counter()
     t = col_height(1, N) - 1
-    H[t] += 1
+    H[t - (1 if loose1(N) else 0)] += 1
     for k in range(3, N // 4 + 1, 2):
         h = col_height(k, N)
         if k == gadget_p:
@@ -161,6 +166,8 @@ class State:
 
     def torque(self):
         s = sum(D(t) for t in self.tiles.values())
+        if loose1(self.N):
+            s += col_height(1, self.N) - 1
         if self.gadget:
             s += D(self.gadget['S'])
         return s
@@ -187,6 +194,8 @@ class State:
         c = self.cls()
         if c in (0, 1, 3):
             used[self.z] += 1
+        if loose1(N):
+            used[1] += 1
         if c == 1:
             g = self.gadget
             used[g['p'] ** 2] += 1; used[g['e']] += 1
@@ -302,7 +311,11 @@ def realize(st):
     # columns: (k, first level usable, height)
     cols = []
     t1 = col_height(1, N) - 1
-    cols.append((1, 1, t1))
+    if loose1(N):
+        cols.append((1, 1, t1 - 1))
+        pairs.append((1 << t1, 1, 1))
+    else:
+        cols.append((1, 1, t1))
     gp = st.gadget['p'] if st.gadget else None
     for k in range(3, N // 4 + 1, 2):
         h = col_height(k, N)
@@ -445,7 +458,7 @@ def enum_gadgets(F):
     return out
 
 def solve_tiling(F, N, base_inv, H, need_z, need_gadget, time_limit=20.0, maximize_reserve=True,
-                 prefer_z=None, max5=60000, rng=None, opt_time=10.0):
+                 prefer_z=None, max5=60000, rng=None, opt_time=10.0, fix_pq=None, z_allowed=None):
     """Exact cover of F by zero-sum tiles of sizes 3..5 (+ z, + gadget (e, S)), with the total
     inventory (base_inv + new) admitting an EXACT packing of the heights H.
     Returns dict(tiles, z, gadget) or None."""
@@ -462,6 +475,10 @@ def solve_tiling(F, N, base_inv, H, need_z, need_gadget, time_limit=20.0, maximi
             cover[e].append(v)
     if need_z:
         zr = {e: md.NewBoolVar("") for e in F}
+        if z_allowed is not None:
+            for e in F:
+                if e not in z_allowed:
+                    md.Add(zr[e] == 0)
         md.AddExactlyOne(list(zr.values()))
         for e in F:
             cover[e].append(zr[e])
@@ -493,6 +510,8 @@ def solve_tiling(F, N, base_inv, H, need_z, need_gadget, time_limit=20.0, maximi
             Pp.append(a * y); Mm.append(b * y); Qq.append(cc * y)
     if H is not None:
         md.Add(sum(Pp) == pt); md.Add(sum(Mm) == mt); md.Add(sum(Qq) == qt)
+    if fix_pq is not None:
+        md.Add(pt == fix_pq[0]); md.Add(qt == fix_pq[1])
     # phase 1: feasibility only
     sv = cp_model.CpSolver(); sv.parameters.max_time_in_seconds = time_limit
     sv.parameters.num_workers = 1
@@ -703,6 +722,8 @@ def balance_C(st, log):
             viol.append(('tile |D| >= 3N/4', o, D(o)))
         st.tiles[i] = o
     g0 = D(st.gadget['S']) if st.gadget else 0
+    if loose1(N):
+        g0 += col_height(1, N) - 1
     tot = g0 + sum(D(t) for i, t in st.tiles.items() if i not in lad)
     switched = None
     if tot % 2:
@@ -789,7 +810,7 @@ def choose_ladder(N, avoid, top_frac=None, per_scale=1):
 
 # ----------------------------------------------------------------------------- base states
 
-def base_state(N, time_limit=120.0, top_frac=None, seed=0, mode='C', max5=4000):
+def base_state(N, time_limit=120.0, top_frac=None, seed=0, mode='C', max5=4000, fix_pq=None):
     c = cls_of(N)
     st = State(N)
     E = exponents(N)
@@ -803,11 +824,11 @@ def base_state(N, time_limit=120.0, top_frac=None, seed=0, mode='C', max5=4000):
         for d, xs in lad.items():
             st.ladder[d] = [st.add(ap_quad(x, d)) for x in xs]
         used = {v for t in st.tiles.values() for v, s in t}
-        F = sorted(E - used - avoid)
+        F = sorted(E - used - avoid - ({1} if loose1(N) else set()))
         g = dict(p=gp) if gp else None
         H = heights(N, gp)
         res = solve_tiling(F, N, st.inventory(), H, c in (0, 1, 3), c == 1, time_limit=time_limit,
-                           max5=max5, rng=random.Random(seed))
+                           max5=max5, rng=random.Random(seed), fix_pq=fix_pq)
         if res is None:
             continue
         fresh = [st.add(t) for t in res['tiles']]
@@ -935,9 +956,16 @@ def steer(st, H, protect, rng, log, radius=12, groups=3000, max_moves=12):
             return True
     return False
 
+
+def end_window(N, W=6):
+    """the W extreme elements of each of the four chain ends Olo, Ohi, Clo, Chi of E(N)."""
+    O = [x for x in range(N // 4 + 1, N + 1) if x % 2]
+    C = [2 * k for k in range(N // 4 + 1, N // 2 + 1) if k % 2]
+    return set(O[:W]) | set(O[-W:]) | set(C[:W]) | set(C[-W:])
+
 # ----------------------------------------------------------------------------- transitions
 
-def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C', escalate=(), steer_moves=True):
+def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C', escalate=(), steer_moves=True, z_at_ends=True):
     """n -> 2n (odd=False) or 2n+1 (odd=True). Returns (new_state, log) or (None, log)."""
     N = st.N; N2 = 2 * N + (2 if odd else 0)
     c0 = st.cls(); c1 = cls_of(N2)
@@ -1003,8 +1031,11 @@ def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C',
     if gp:
         F0.discard(gp * gp)
     F0 = {v for v in F0 if v in E2}
+    if loose1(N2):
+        F0.discard(1)
     log['F0'] = sorted(F0)
     log['broken_ladder'] = len(broken_ladder)
+    zwin = end_window(N2) if z_at_ends else None
     zc = set()
     if st.z is not None:
         zc = {2 * st.z - dstep(st.z), 2 * st.z + dstep(st.z)} if st.z != 1 else set()
@@ -1022,6 +1053,13 @@ def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C',
                     best = min(best, abs(F0l[jj] - v))
         return best
     near = sorted(cand, key=dist)[:80]
+    if zwin is not None and c1 in (0, 1, 3) and not (F0 & zwin):
+        endt = []
+        for i in cand:
+            if any(v in zwin for v, s in new.tiles[i]):
+                endt.append(i)
+        endt.sort(key=lambda i: min(min(abs(v - w) for w in zwin) for v, s in new.tiles[i]))
+        near = list(dict.fromkeys(endt[:4] + near))
     def near_point(x0):
         return sorted(cand, key=lambda i: min(abs(v - x0) for v, s in new.tiles[i]))
     sites = []
@@ -1043,7 +1081,7 @@ def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C',
                 F |= {v for v, s in new.tiles[i]}
             inv = Counter(len(t) for i, t in new.tiles.items() if i not in extra)
             res = solve_tiling(F, N2, (inv[3], inv[4], inv[5]), Huse, c1 in (0, 1, 3), c1 == 1,
-                               time_limit=time_limit, prefer_z=zc)
+                               time_limit=time_limit, prefer_z=zc, z_allowed=zwin)
             if res is not None:
                 return res, extra, F, r
         return None, None, None, None
@@ -1071,7 +1109,7 @@ def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C',
                 F |= {v for v, s in new.tiles[i]}
             inv = Counter(len(t) for i, t in new.tiles.items() if i not in extra)
             res = solve_tiling(F, N2, (inv[3], inv[4], inv[5]), H, c1 in (0, 1, 3), c1 == 1,
-                               time_limit=90, prefer_z=zc, max5=20000, rng=rr)
+                               time_limit=90, prefer_z=zc, max5=20000, rng=rr, z_allowed=zwin)
             if res is not None:
                 r = len(extra); log['strategy'] = 'escalate W=%d' % W
                 break
@@ -1088,6 +1126,7 @@ def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C',
     log['fresh_sizes'] = sorted(len(t) for t in res['tiles'])
     log['extra_sizes'] = sorted(len(st_t) for st_t in [])
     new.z = res.get('z')
+    log['z'] = new.z
     if c1 == 1:
         new.gadget = dict(p=gp, e=res['e'], esign=res['esign'], S=res['S'])
     if steered:
