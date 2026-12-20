@@ -1,7 +1,7 @@
 # STATUS — where the beautiful-proof program stands (orchestrator, kept current)
 
 Mission: `MISSION.md` (owner's text, verbatim) + `MISSION_ADJUSTMENT_1.md`, `_2.md`, `_3.md` (owner,
-verbatim; the third is the current strategy). Candidate selection: `COMPARISON.md`. Synthesis: `SYNTHESIS_1.md` (read this first after the mission). Plan:
+verbatim; supplemented by Lean-first adjustment 4 and [current priorities](MISSION_ADJUSTMENT_5.md)). Candidate selection: `COMPARISON.md`. Synthesis: `SYNTHESIS_1.md` (read this first after the mission). Plan:
 `RESEARCH_PLAN.md`. Results: `DISCOVERIES.md`, `CONJECTURES.md`, `OBSTRUCTIONS.md`. Evaluation:
 `ELEGANCE_SCORECARD.md`, `BEST_PROOF.md`, `STORYBOARD.md`, `DEPENDENCIES.md`. Resuming after a
 reset: `HANDOFF.md`. Rules for agents: `RULES.md`.
