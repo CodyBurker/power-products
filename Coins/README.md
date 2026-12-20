@@ -119,10 +119,11 @@ by `FC.solution_of_crumbs_unsorted`. Proved in `Main` from the definitions: shap
 
 Notes on the proofs. `Position` is stated with `P.om = 2a₀ + Δ + 4T`, `P.de + 2F = a₀ + 2Δ + 2T
 + 8F`, `P.Δ = 4·((T+1)/2)` (= D's `2T + 2(T mod 2)`), `P.top = p²` or `N + 1` (D's I2 for d = −1
-gives `≤ p² + 1`; both sides are odd). `hsmall` and `hE` use only `Capacity.offset`
-(`45N ≤ T·Δ`: ten crumbs on levels `≤ 9`) and the `T − 1` plain triples; `Capacity.change` feeds
-the bank bound `hK`-side inequality of the frame. `hpar`: the last triple in the order `w, x, y`
-changes the torque by an odd number.
+gives `≤ p² + 1`; both sides are odd). `hsmall` and `hE`: the `T − 1` plain triples have torque `Δ ≤ 10K` (`K = #bank`,
+by `Capacity.change`), so the small weight plus the bank is `(T − 1)Δ + 10K ≥ TΔ ≥ 45N`
+(`Capacity.offset`), which is `≥ M = 6N` and `≥` the crumbs' torque (ten crumbs on levels `≤ 9`:
+`FC.torque_le_of_le_ten`). `Capacity.change` also gives `K ≥ 2` (`hK`). `hpar`: the last triple
+in the order `w, x, y` changes the torque by an odd number.
 
 Threshold. `n₀ = 4096` is kept (the certificates reach 4099, so nothing is gained by lowering).
 Where it is used: `ksq` (the square window `32p ≤ n`), D's `k_room`/`B.offset` (D states them
