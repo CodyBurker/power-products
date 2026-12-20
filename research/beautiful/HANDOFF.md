@@ -55,3 +55,7 @@ work on branches exp/adj6-{a-conserve,b-symmetry,c-uniform,d-bounds,k-coins} in
 A–D and DS before the synthesis round). Paired fives: B reads it after its own first report;
 nobody else before synthesis. Old agent worktrees (first portfolio, binary designs) were removed
 to free disk; all their branches are on the remote.
+Agent ids of this session (resumable with SendMessage while the session lives): A af2dfa9533d40bdbf,
+B a6db6eec9a978b799, C a4b6ddb4242f1f62a, D aaa318dfb6a8d87b7, K ac61a403eb4b8a764,
+DS a74bceaa0f19fe29d, N ab681f9ee7c1c968a; idle: LA ae52fd22b3a78c51f, LN a582764a83b795016,
+LC a0f4c18e96da059ed, LF a1580e2d48514a5b7, EX a0e013df757c195e4.
