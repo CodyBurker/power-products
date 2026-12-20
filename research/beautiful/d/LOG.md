@@ -89,3 +89,7 @@ free (B's polytope), so these scripts are superseded.
   First run (`terminal_out_run1.txt`): 6 of 16 alignments for 0→1 r=(0,1,0,1) found, 0 NONE, then
   stopped (too slow); rerun with a restricted search.
 - Q(n) and base window written in RULES_T §7. X: no counterexamples reported (f91f49b).
+- Terminal rerun (restricted search, 8 s per solve): 64/64 cases found (`terminal_out.txt`), PAPER per
+  case (affine in (N, p²), three non-collinear test points).
+- `rows_small.py`: all 16 rows valid for every N' > 148 (exact, with reserve room).
+- SUMMARY rewritten (D2).
