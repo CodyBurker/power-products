@@ -43,3 +43,28 @@
   packing at 1028 needs p ≥ 85. A triple s + v = b needs a small element s < N/2 and an even
   v: re-tiling near the high chain ends (Ohi, Chi) can never make triples; the deficit (+6
   triples) is a global drift of the band, i.e. B's zero-reserve obstruction, met for real.
+
+## 2026-12-20 — steering, the small-odd budget, inventory simulation of D2's recursion
+- Steering by local moves (`steer` in engine.py): random groups of 2–3 neighbouring tiles
+  (chain neighbours, twins, and "triple-completing" groups {tile(s), tile(v), tile(s+v)}),
+  all exact re-coverings of their union, recorded as inventory deltas (Δp, Δq). At the failing
+  step 514 → 1028 (need (Δp, Δq) = (+7, −1)): 3000 groups gave 2290 moves (−3, +1), 148 moves
+  (−1, −1), 103 moves (−2, +2) and **no move with Δp > 0** (TESTED, data/chains.jsonl).
+- Reason (TESTED on the base states, PAPER-easy): with S = odd ∩ (N/4, N/2] (|S| = N/8), every
+  zero-sum triple contains an element of S (G) and an even element (E). In the CP-SAT base
+  tilings at N = 256, 260 ALL 32 elements of S are already inside odd tiles (15 triples s+v=b,
+  6 triples s+s'=v using two, 4 fives, 1 quad). So no re-tiling of existing tiles can create
+  triples unless it also destroys one: the triple count is pinned by the small-odd budget, and a
+  deficit of triples forced by the packing (digit corrections, lost end children) cannot be
+  repaired locally. Converting an s+s'=v triple frees one s — the only "slack".
+- **Consequence:** the reserve has to be carried in the TILING (spare small odds in quads, or
+  equivalently packing margin), not created by repairs. This is B's reserve, now with a concrete
+  arithmetic reason why it cannot be manufactured on demand.
+- inv_sim.py: D2's recursion at inventory level, (p,q)(N') = 2[(p,q) − γ_old] + γ_new with
+  D2's γ table, EXACT feasibility by Theorem E (CP-SAT), heights in D's class conventions
+  (col 1: t, t−1 for n ≡ 6 mod 8, t+1 for n ≡ 1 mod 4; asserted equal to the element count).
+  A first scan with γ_old = 0 at the base killed every n ≡ 0, 4, 6 (mod 8) base at the first T0:
+  wrong mod 4 (the element count forces γ_old = γ of the transition INTO the base's class:
+  the base must itself look like the output of a transition). With γ_old = γ(parent class →
+  class): every even N₀ ∈ [1000, 1040] has an exactly packable (p, q) all of whose 64
+  depth-6 descendants pack exactly (TESTED).
