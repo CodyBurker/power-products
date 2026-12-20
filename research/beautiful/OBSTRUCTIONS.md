@@ -38,3 +38,9 @@ construction into the failure of an approach (MISSION §11).
   flexible columns).
 - E (E): reflection x ↦ N+1−x fixes no solution (n ≤ 8); quads alone cover at most 4/15 (one
   level) / 0.556 (two levels) of the demand.
+- Round 2 (2026-12-20): H — unused odd tiles cannot in general be re-cut into quads (no discard
+  in packing; closed by B's exact Theorem E). F-A2 — all of E ∪ {1} tiled is impossible for
+  n ≡ 6 (mod 8). F-A3 — a 3-cell square piece is impossible for 34 values N ≤ 346. F-D1 — no
+  transition is pure doubling. F-D2 — below B's reserve threshold the doubled inventory misses
+  the unique packable one. D — quarter-site repairs cannot perform 1 → 2, 1 → 3 (eighth sites
+  needed). G/E — one triple orientation holds ≤ N/16 triples.

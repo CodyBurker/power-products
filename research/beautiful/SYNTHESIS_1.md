@@ -170,3 +170,24 @@ here has a self-contained staircase proof, to be re-checked by H.
   tiling ≈ 66 as a target (Tier B, not a proof yet). For Tier A (≈ 75–80) H asks for: chain ends
   mended by one domino identity instead of a table; n ≡ 1 and n ≡ 2 each by one visibly forced
   move; clock + exact packing; a small base; the ladder presented as the quad identity itself.
+- §4 corrected by Agent F's attack (f/ROUND2.md, 50d8dc0; exact CP-SAT model of the frame,
+  every solution converted back to pairs and checked as integers; feasible for every even N in
+  [18, 160] except N = 20, the class n ≡ 6 (mod 8) under the old rule, and four timeouts):
+  (a) n ≡ 2: "1 inside a tile, nothing left out" is IMPOSSIBLE for n ≡ 6 (mod 8) (parity: all of
+  E ∪ {1} tiled needs an even number of odd elements). Fix: 1 is a loose exponent on a column-1
+  cell (as in G's design and D's "column-1 single"), or another base cell is dropped and the
+  pair 1^z kept with z even. (b) n ≡ 1: the special piece in column p must be allowed 3, 4 or 5
+  cells (for 34 values N ≤ 346 every usable square has a column of height 4 or 5), and its level
+  is part of the data (it is the one piece that is not placement independent). (c) The frame
+  lemma hides a parity constraint: z is odd exactly when n ≡ 4, 7 (mod 8). (d) Hybrid: no
+  transition is pure doubling (1–2 leftover elements always force a re-tiling); at small N
+  exactly one inventory packs and the doubled inventory misses it, so the recursion must start
+  above B's reserve threshold; the balance layer never failed. Smallest framed solutions:
+  N = 24, 18, 36, 22 for n ≡ 0, 1, 2, 3 (mod 4).
+- Forcedness chain (Agent F, PAPER, for the storyboard): odd parts cancel → zero-sum groups have
+  ≥ 3 members, so the base set is forced (density 1/2) → height-3 columns force a + b = c and a
+  second scale → height-5 columns force a five → a triple is never balanced, so steering across
+  tiles is forced → not every tile can cancel itself (T11) → the smallest placement-independent
+  coin is a quad with pattern + − − + → parity forces the free pair 1^z → n ≡ 1 forces the
+  square → n ≡ 2 uses the number 1 → both triple orientations are forced (each holds ≤ N/16,
+  ≈ N/15 are needed). Not forced: the ladder as such, the exact inventory, the triple families.
