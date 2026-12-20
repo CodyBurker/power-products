@@ -244,18 +244,24 @@ theorem members_eq (L : P.Lin) (hpos : Position P) (hσ : P.σ % 2 = 1) :
   unfold members
   exact congrArg₂ (fun a b => a ++ b) h1 h2
 
+/-- with room there are three free runs of `O`, four when the square cuts the top one -/
+theorem length_Os_le (L : P.Lin) (hpos : Position P) (hσ : P.σ % 2 = 1) :
+    (Os P).length ≤ 3 + P.dn := by
+  have h := length_merge_le 2 P.Os
+  rw [← Os_merge P L hpos hσ] at h
+  have hl : P.Os.length = 3 + (if P.dn = 1 then 1 else 0) := by
+    unfold Params.Os; split_ifs <;> rfl
+  split_ifs at hl <;> omega
+
+theorem length_Vs_le : (Vs P).length ≤ 2 := length_merge_le 4 P.Vs
+
 /-- with room there are at most ten crumbs -/
 theorem length_cr_le (L : P.Lin) (hpos : Position P) (hσ : P.σ % 2 = 1) : (cr P).length ≤ 10 := by
   have hud := FC.up_dn P.n
   have hu : P.up = FC.up P.n := rfl
   have hd : P.dn = FC.dn P.n := rfl
-  have hO : (Os P).length ≤ 3 + P.dn := by
-    have h := length_merge_le 2 P.Os
-    rw [← Os_merge P L hpos hσ] at h
-    have hl : P.Os.length = 3 + (if P.dn = 1 then 1 else 0) := by
-      unfold Params.Os; split_ifs <;> rfl
-    split_ifs at hl <;> omega
-  have hV : (Vs P).length ≤ 2 := length_merge_le 4 P.Vs
+  have hO := length_Os_le P L hpos hσ
+  have hV := length_Vs_le P
   have h1 := length_flatMap_topOf_le 2 (Os P)
   have h2 := length_flatMap_topOf_le 4 (Vs P)
   have h3 := length_oddOut (oleft P)
