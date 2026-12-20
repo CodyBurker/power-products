@@ -510,8 +510,8 @@ class S05Preview(Scene):
                       FadeOut(self.cap_short),
                       Create(self.thr_line), FadeIn(self.thr_txt, shift=UP * 0.04),
                       run_time=0.50)
-        self.leg_l = caption("long columns → bases", size=24, color=BLUE).move_to([-5.30, 2.04, 0])
-        self.leg_r = caption("short columns → exponents", size=24, color=GOLD).move_to([-1.90, 2.04, 0])
+        self.leg_l = caption("long columns: bases", size=21, color=BLUE).move_to([-5.15, 2.38, 0])
+        self.leg_r = caption("short columns: exponents", size=21, color=GOLD).move_to([-1.75, 2.38, 0])
         for o in (self.leg_l, self.leg_r):
             self._reg(o)
         self._play_at(max(self._now() + 0.02, t2c + 0.55),
@@ -532,6 +532,8 @@ class S05Preview(Scene):
 
         # L2d: doubles 14, 18, 22
         seg = "S05_L2d"
+        self._play_at(max(self._now() + 0.02, SEG[seg]["start"] + 0.02),
+                      FadeOut(self.leg_l), FadeOut(self.leg_r), run_time=0.30)
         t14 = self._cue(seg, ["14"], 0.63)
         t18 = self._cue(seg, ["18"], 0.86)
         t22 = max(self._cue(seg, ["22"], 0.88) + 0.34, t18 + 0.38)
@@ -539,7 +541,7 @@ class S05Preview(Scene):
             self._play_at(max(self._now() + 0.02, tt - 0.06),
                           self._bump(self.tokens[m], 1.16), run_time=0.34)
         self.cap_x2 = caption("twice an odd number, if it still fits ≤ 22", size=24,
-                              color=GOLD).move_to([-0.35, 2.50, 0])
+                              color=GOLD).move_to([-0.35, 2.40, 0])
         self._reg(self.cap_x2)
         self._play_at(max(self._now() + 0.02, t18 + 0.10),
                       FadeIn(self.cap_x2, shift=UP * 0.04), run_time=0.35)
@@ -556,8 +558,7 @@ class S05Preview(Scene):
         t3a = SEG["S05_L3a"]["start"]
         dim_m = [m for m in N11["bases"] + N11["exponents"] if m not in (5, 10, 20, 7, 14)]
         self._play_at(max(self._now() + 0.02, t3a + 0.02),
-                      FadeOut(self.leg_l), FadeOut(self.leg_r), FadeOut(self.cap_x2),
-                      run_time=0.28)
+                      FadeOut(self.cap_x2), run_time=0.28)
         self._play_at(max(self._now() + 0.02, t3a + 0.10),
                       self._bump(self.thr_txt, 1.10),
                       *[self.tokens[m].animate.set_opacity(0.42) for m in dim_m],

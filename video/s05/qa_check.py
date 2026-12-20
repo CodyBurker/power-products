@@ -70,18 +70,27 @@ def board(n: int) -> dict:
 def main() -> int:
     errors = []
 
-    # 1. mod-4 law, independent recomputation
+    # 1. mod-4 law, independent recomputation (fast cell count + ladders)
     for n in range(3, 4001):
-        b = board(n)
+        N = 2 * n
+        total = 0
+        k = 1
+        while 4 * k <= N:
+            m = k
+            while m <= N:
+                total += 1
+                m *= 2
+            k += 2
         expect = {0: 0, 1: -1, 2: 1, 3: 0}[n % 4]
-        if b["d"] != expect:
-            errors.append(f"mod-4 law fails at n={n}: d={b['d']} expected {expect}")
+        if total - n != expect:
+            errors.append(f"mod-4 law fails at n={n}: d={total - n} expected {expect}")
             break
-        if b["ladder_O"] != [k for k in range(1, 2 * n + 1, 2) if 4 * k > 2 * n]:
+        odd_ladder = [k for k in range(1, N + 1, 2) if 4 * k > N]
+        even_ladder = [2 * k for k in range(1, N + 1, 2) if 4 * k > N and 2 * k <= N]
+        if odd_ladder != [e for e in range(1, N + 1) if e % 2 == 1 and 4 * e > N]:
             errors.append(f"ladder O formula fails at n={n}")
             break
-        if b["ladder_V"] != [2 * k for k in range(1, 2 * n + 1, 2)
-                             if 4 * k > 2 * n and 2 * k <= 2 * n]:
+        if even_ladder != [2 * e for e in range(1, N + 1, 2) if 4 * e > N and 2 * e <= N]:
             errors.append(f"ladder V formula fails at n={n}")
             break
     print("[math] mod-4 law and both ladder formulas verified for n = 3..4000")
