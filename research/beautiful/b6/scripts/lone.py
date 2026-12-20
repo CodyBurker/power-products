@@ -11,10 +11,11 @@ from build import Fail, torque
 from build_pf import build
 
 lo, hi = int(sys.argv[1]), int(sys.argv[2])
+MODE = sys.argv[3] if len(sys.argv) > 3 else 'pairs'
 sizes, kinds, perfect, ratios, bankfail, sliderfail, worst = Counter(), Counter(), [], [], [], [], (0, None)
 for n in range(lo, hi + 1):
     try:
-        lhs, rhs, info = build(n, 'pairs')
+        lhs, rhs, info = build(n, MODE)
     except Fail:
         continue
     N = 2 * n

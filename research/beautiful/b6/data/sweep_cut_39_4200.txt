@@ -1,0 +1,10 @@
+mode cut, balance greedy, range 39..4200: 4034 ok, 128 failures, last failure 525; n with re-cuts: 0
+mode cut, balance steelyard, range 39..4200: 3892 ok, 270 failures, last failure 858; n with re-cuts: 0
+range 526..4200: 3675 n built
+size of the lone set U: [(0, 230), (1, 459), (2, 690), (3, 918), (4, 1149), (5, 229)]
+perfect n (U empty): 230 [535, 551, 567, 583, 599, 615, 631, 647, 663, 679, 695, 711, 727, 743, 759, 775, 791, 807, 823, 839, 855, 871, 887, 903, 919]
+most frequent compositions: [(('fold', 'quad', 'quad', 'slide'), 689), (('fold', 'quad'), 460), (('fold', 'quad', 'quad'), 459), (('fold',), 230), (('quad', 'quad', 'quad'), 230), (('fold', 'one', 'quad', 'quad'), 230), (('quad', 'quad'), 230), (('fold', 'quad', 'quad', 'quad'), 230)]
+least |signed sum over U| / N: median 0.763, 90% 1.009, max 1.207 at n = 542
+n where the least sum is odd or exceeds 10 x bank: 3215 last 4200
+n where the least sum exceeds one fold slider (6(k-1)+10): 3264 last 4200
+Sun Dec 20 05:30:58 UTC 2026

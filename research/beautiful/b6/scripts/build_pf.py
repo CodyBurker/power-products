@@ -12,6 +12,11 @@ modes
            is an old five.  Sixes as in fs.
   pairs    overlay + paired sixes: floor(H/2) pairs, each from 12 consecutive odd numbers
            (three consecutive blocks of one run); if H is odd one old six.
+  cut      no old five and no old six: if the number of sixes is odd, one column of height 6 takes
+           two triples; if the number of fives is odd, one column of height 8 takes a triple and a
+           five.  Then every five and every six is in a pair.
+
+balance (second option): 'greedy' (parity switch, sorted greedy, bank: as build.py) or 'steelyard'.
 
 The paired tiles are balanced identically (A on one side, B turned over) and do not enter the
 greedy.
@@ -139,6 +144,27 @@ def build(n, mode='overlay', info_only=False, bal='greedy'):
     m = sum(1 for k in L if L[k] % 2 == 1)
     F = sum(1 for k in L if L[k] % 4 == 1)
     H = sum(1 for k in L if L[k] % 4 == 2)
+    plan = {k: ([L[k] % 4] if L[k] % 4 else []) for k in L}
+    cuts = []
+    if mode == 'cut':
+        # parity of the sixes: one column of height 6 takes two triples
+        if H % 2:
+            k6 = [k for k in sorted(L) if L[k] == 6]
+            if not k6:
+                raise Fail("cut: no column of height 6")
+            plan[k6[0]] = [3, 3]
+            H -= 1
+            m += 2
+            cuts.append((k6[0], '3+3'))
+        # parity of the fives: one column of height 8 takes a triple and a five
+        if F % 2:
+            k8 = [k for k in sorted(L) if L[k] == 8]
+            if not k8:
+                raise Fail("cut: no column of height 8")
+            plan[k8[0]] = [3, 1]
+            F += 1
+            m += 2
+            cuts.append((k8[0], '3+5'))
     mm = m - iota
     h = (S - mm - eps - eps) % 2
     c = S - mm - eps - h - 2 * iota
@@ -147,7 +173,7 @@ def build(n, mode='overlay', info_only=False, bal='greedy'):
         raise Fail(f"counts: a={a} c={c} F={F}")
     Fold = F if mode == 'fs' else F % 2            # old fives (b + 4, pair of difference 4)
     Fpair = (F - Fold) // 2                        # pairs of fives
-    Hpair = H // 2 if mode == 'pairs' else 0       # pairs of sixes
+    Hpair = H // 2 if mode in ('pairs', 'cut') else 0       # pairs of sixes
     Hold = H - 2 * Hpair                           # old sixes (V-domino + block)
     free = set(exps)
 
@@ -190,7 +216,7 @@ def build(n, mode='overlay', info_only=False, bal='greedy'):
     if z is not None:
         take([z], "z")
         fixed.append((1, z, +1))
-    info = dict(n=n, N=N, r8=r8, m=m, F=F, H=H, a=a, c=c, h=h, Fold=Fold, Fpair=Fpair, Hpair=Hpair, Hold=Hold)
+    info = dict(n=n, N=N, r8=r8, m=m, F=F, H=H, cuts=cuts, a=a, c=c, h=h, Fold=Fold, Fpair=Fpair, Hpair=Hpair, Hold=Hold)
     # ---------------- closure: hole pair, dominoes, window quad (as build.py)
     pairs4_special = []
     if eps:
@@ -305,20 +331,20 @@ def build(n, mode='overlay', info_only=False, bal='greedy'):
              1: [(t, None, 'five') for t in fives] + [x for A, Bt, kd in paired if kd == 'five' for x in ((A, +1, 'five'), (Bt, -1, 'five'))],
              2: [(t, None, 'six') for t in sixes] + [x for A, Bt, kd in paired if kd == 'six' for x in ((A, +1, 'six'), (Bt, -1, 'six'))]}
     counts = {r: len(heads[r]) for r in (3, 1, 2)}
-    need = {r: sum(1 for k in L if L[k] % 4 == r) for r in (1, 2, 3)}
+    need = {r: sum(pl.count(r) for pl in plan.values()) for r in (1, 2, 3)}
     if counts != need:
         raise Fail(f"inventory {counts} != demand {need}")
     items, bank, qi = [], [], 0
     for k in sorted(L, key=lambda k: (-L[k], k)):
         pos = 0
-        if L[k] % 4:
-            tile, side, lab = heads[L[k] % 4].pop()
-            it = dict(col=k, pos=0, tile=tile, kind={3: 'triple', 1: 'five', 2: 'six'}[L[k] % 4], lab=lab)
+        for r in plan[k]:
+            tile, side, lab = heads[r].pop()
+            it = dict(col=k, pos=pos, tile=tile, kind={3: 'triple', 1: 'five', 2: 'six'}[r], lab=lab)
             if side is not None:
                 it['side'] = side
                 it['paired'] = True
             items.append(it)
-            pos = len(tile)
+            pos += len(tile)
         while pos < L[k]:
             if qi >= len(quads):
                 raise Fail("packing: quads exhausted")
@@ -398,14 +424,14 @@ def build(n, mode='overlay', info_only=False, bal='greedy'):
 
 if __name__ == "__main__":
     args = [int(x) for x in sys.argv[1:] if x.isdigit()]
-    mode = [x for x in sys.argv[1:] if x in ('fs', 'overlay', 'pairs')][0]
+    mode = [x for x in sys.argv[1:] if x in ('fs', 'overlay', 'pairs', 'cut')][0]
     quiet = '-q' in sys.argv
     bal = 'steelyard' if 'steelyard' in sys.argv else 'greedy'
     if len(args) == 1:
         n = args[0]
         lhs, rhs, info = build(n, mode, bal=bal)
         ok = verify(n, lhs, rhs, big=True)
-        for k in ('n', 'N', 'r8', 'm', 'F', 'H', 'a', 'c', 'h', 'Fold', 'Fpair', 'Hpair', 'Hold', 'free_O', 'free_V',
+        for k in ('n', 'N', 'r8', 'm', 'F', 'H', 'cuts', 'a', 'c', 'h', 'Fold', 'Fpair', 'Hpair', 'Hold', 'free_O', 'free_V',
                   'window', 'blocks', 'recut', 'left2', 'v_quads', 'bank', 'counts', 'greedy_tiles', 'switched', 'residual', 'lone', 'R0', 'R', 'f', 'need', 'room'):
             if k in info:
                 print(f"  {k} = {info[k]}")
