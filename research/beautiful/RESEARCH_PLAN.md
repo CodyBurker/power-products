@@ -102,6 +102,8 @@ Lean kernel. Claim ↔ theorem map: LEAN_MAP.md. Milestones, re-ordered:
 * **M6 end-to-end Lean verification of the slide design against the original specification
   (`power_products_slide : PowerProductConjecture`) — now BEFORE M5.**
 * M4 compression — each simplification must be re-verified in Lean before it replaces anything.
+* **M4a — Find the smallest faithful worked example for the video.** After M6, use the
+  verified construction selected for the explainer. See the acceptance criteria below.
 * M5 manuscript, explainer and storyboard — derived from the verified Lean proof, after M6.
   (Preliminary narrative/storyboard work continues only as a discovery aid: agent N.)
 Allocation from now (replaces the percentages of round 5): about 60% Lean (LA architect: layout,
@@ -111,3 +113,22 @@ adversarial review (RV — errors found before formalization are cheap), 10% nar
 discovery aid (N). Recursion and broad exploration: stopped.
 Threshold for the Lean theorem: n₀ = 4096 (compiled certificates reach 4099), unless a position
 inequality needs more.
+
+### M4a — A small example viewers can follow
+
+Start with the n = 39 candidate in Agent N's `n/EXAMPLE.md` on `exp/beauty-n`.
+Try smaller n down to 3, aiming for n ≤ 20 if feasible. Record the range, parameter
+choices and why smaller cases fail. Call it the smallest found unless minimality is proved
+for the stated rules. Keep the general theorem's threshold separate from this search.
+
+- Use the same Lean definitions for the layout, tile construction, placement and balancing
+  as the verified proof. If a parameter change helps, document it and verify that instance
+  in Lean. Label it as a variant. Keep hand-picked tiles for introductory illustrations.
+- Prove that the exact displayed pairs and sides arise from those rules, use every number
+  once and give equal products. A generic existence theorem or an unrelated small-case
+  certificate cannot establish that link. Record the theorem, commit, replay command and
+  axiom audit in `LEAN_MAP.md`.
+- Give the animator a step-by-step trace from columns through tile formation, boundary
+  shifts and final balance. Mark any steps that are inactive in this example. Use a
+  separate verified close-up for an essential missing step if needed.
+- Recheck the example if M4 changes the construction. Use the verified trace for M5.
