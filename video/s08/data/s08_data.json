@@ -1,0 +1,217 @@
+{
+  "source": "data_n11.json (exp/example-coins @ a12a6ee) + exact arithmetic; warmup from data_n3.json",
+  "n11": {
+    "n": 11,
+    "N": 22,
+    "columns": {
+      "1": {
+        "cells": [
+          {
+            "cell": 1,
+            "level": 0,
+            "exp": 14,
+            "side": "L"
+          },
+          {
+            "cell": 2,
+            "level": 1,
+            "exp": 17,
+            "side": "R"
+          },
+          {
+            "cell": 4,
+            "level": 2,
+            "exp": 15,
+            "side": "L"
+          },
+          {
+            "cell": 8,
+            "level": 3,
+            "exp": 21,
+            "side": "L"
+          },
+          {
+            "cell": 16,
+            "level": 4,
+            "exp": 19,
+            "side": "R"
+          }
+        ],
+        "signed_sum": 14,
+        "torque": 0
+      },
+      "3": {
+        "cells": [
+          {
+            "cell": 3,
+            "level": 0,
+            "exp": 7,
+            "side": "L"
+          },
+          {
+            "cell": 6,
+            "level": 1,
+            "exp": 18,
+            "side": "R"
+          },
+          {
+            "cell": 12,
+            "level": 2,
+            "exp": 11,
+            "side": "L"
+          }
+        ],
+        "signed_sum": 0,
+        "torque": 4
+      },
+      "5": {
+        "cells": [
+          {
+            "cell": 5,
+            "level": 0,
+            "exp": 9,
+            "side": "R"
+          },
+          {
+            "cell": 10,
+            "level": 1,
+            "exp": 22,
+            "side": "L"
+          },
+          {
+            "cell": 20,
+            "level": 2,
+            "exp": 13,
+            "side": "R"
+          }
+        ],
+        "signed_sum": 0,
+        "torque": -4
+      }
+    },
+    "bases": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20
+    ],
+    "exponents": [
+      7,
+      9,
+      11,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      21,
+      22
+    ],
+    "crumb": {
+      "base": 1,
+      "exp": 14,
+      "level": 0,
+      "side": "L"
+    },
+    "tile": {
+      "cells": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "levels": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "exps": [
+        17,
+        15,
+        21,
+        19
+      ],
+      "sides": [
+        "R",
+        "L",
+        "L",
+        "R"
+      ],
+      "size": 4,
+      "left_exps": [
+        15,
+        21
+      ],
+      "right_exps": [
+        17,
+        19
+      ],
+      "left_sum": 36,
+      "right_sum": 36,
+      "signed_sum": 0,
+      "torque": 0
+    },
+    "tray_cells": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "col1_odd_part": 1,
+    "col1_odd_primes": [],
+    "nothing_to_cancel": true,
+    "crumb_label": "1^14"
+  },
+  "warmup": {
+    "base": 1,
+    "exp": 5,
+    "source": "data_n3.json rhs (certified_n_3)"
+  },
+  "illustration": {
+    "crumb_count": 4,
+    "crumbs": [
+      {
+        "level": 0,
+        "cell": 1,
+        "side": "L",
+        "size": 0.8
+      },
+      {
+        "level": 1,
+        "cell": 2,
+        "side": "R",
+        "size": 0.69
+      },
+      {
+        "level": 2,
+        "cell": 4,
+        "side": "L",
+        "size": 0.58
+      },
+      {
+        "level": 3,
+        "cell": 8,
+        "side": "R",
+        "size": 0.47
+      }
+    ],
+    "heaviest_at": "pivot",
+    "alternates": true
+  },
+  "checks": {
+    "tile_left_sum": 36,
+    "tile_right_sum": 36,
+    "column1_signed_sum": 14,
+    "column1_torque": 0
+  }
+}
