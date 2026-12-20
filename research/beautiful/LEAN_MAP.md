@@ -10,7 +10,7 @@ Lean development of the new proof: branch `exp/slide-lean` (shared worktree), li
 (frame, generic lemmas) and `Slide` (the construction); detailed hypothesis map:
 `research/beautiful/ln/DEPENDENCY_MAP.md` on that branch.
 
-Last update: 2026-12-20 ~02:20 UTC.
+Last update: 2026-12-20 ~02:30 UTC.
 
 ## 0. The top
 
@@ -22,7 +22,7 @@ Last update: 2026-12-20 ~02:20 UTC.
 
 ## 1. The frame (layers C and L) — all LEAN
 
-Re-check: on exp/slide-lean, `bash research/beautiful/ln/build.sh` (until the Lake library `LN` lands).
+Re-check: on exp/slide-lean, `lake build LN` (the Lake library `LN` exists since 85d4bad).
 
 | Claim | Lean name | File | Status |
 |---|---|---|---|
@@ -40,6 +40,7 @@ Re-check: on exp/slide-lean, `bash research/beautiful/ln/build.sh` (until the La
 | Same with F in any order (sorted internally) under hM, hsmall | `solution_of_inventory_unsorted`, `greedy_of_sorted` | LN/Greedy | LEAN |
 | Instances n = 16, n = 32 | `solution_16`, `solution_32`, `solution_32_inventory` | LN/Example* | LEAN (`decide`) |
 | Counting on the board | `card_frameExps`, `card_bases_mod4`, `height_eq_iff`, `card_height`, `card_height_approx`, `classCount_eq_sum` | LN/Counting | LEAN |
+| The exponent list is a permutation of the two chains as runs: O = `run (sigma N) 2 (nO N)`, V = `run (vzero N) 4 (nV N)`; closed forms for σ, τ, v₀ and the tops | `frameExps_perm_chains`, `sigma_spec`, `vzero_spec`, `tau_spec`, `oChain_top`, `vChain_top`, `mem_run2/4/8`, `nodup_run` | LN/Chains | LEAN (orchestrator re-built 2026-12-20 02:10 UTC) |
 
 ## 2. Closure (layer T, generic part)
 
@@ -67,7 +68,7 @@ Re-check: on exp/slide-lean, `bash research/beautiful/ln/build.sh` (until the La
 | Claim (source) | Planned Lean obligation | Owner | Status |
 |---|---|---|---|
 | The construction itself as functions of n (CL §4.1) | `Slide/Layout.lean` (executable definitions; authoritative once written) | LA | in progress |
-| Lemma C3: class counts are N/12, N/60, N/120, N/15 up to O(log N) (G §2) | `Slide/Count.lean` | LC | CANDIDATE, in progress |
+| Lemma C3: class counts of column heights, with L = log₂N: \|60·cnt₁ − N\| ≤ 60⌊L/4⌋ + 63; \|120·cnt₂ − N\| ≤ 120⌊(L−1)/4⌋ + 127; \|15·cnt₃ − N\| ≤ 15⌊(L+2)/4⌋ + 15; class 0: 30, +31; odd heights: 12, +24; transfer to an adjusted `use`; 630·L ≤ N for N ≥ 8192 (G §2) | `Slide.count_class1`, `count_class2`, `count_class3`, `count_class0`, `count_odd`, `count_coarse`, `classCount_diff`, `count_adjusted`, `log_mul_le` | LC, `Slide/Count.lean` | **LEAN** (orchestrator re-built and checked axioms 2026-12-20 02:10 UTC). Caveat: at N = 8192 the constant terms are large (class 2: up to 487 against N/40 ≈ 205), so position margins at the threshold need the exact forms |
 | Positions: blocks in order, runs non-empty, F ≤ a, pairs for the fives, window available (CL §4.4) | `PositionSpec` | tbd | CANDIDATE (paper: N ≥ 2000; TESTED) |
 | Square: largest odd p² ≤ n lies in R1; hole pair iff n ≡ 1 (mod 8) (SQ Lemma SQ, CL Thm 4.6) | part of Position/ParitySpec | tbd | CANDIDATE (paper: n ≥ 770) |
 | Parity: every free run even after the three slides (CL Theorem 4) | `ParitySpec`, `Slide/Parity.lean` | CL | CANDIDATE |
