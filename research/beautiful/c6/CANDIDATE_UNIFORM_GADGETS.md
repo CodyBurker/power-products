@@ -42,7 +42,7 @@ a = m′ − c; v′ ends at 2τ; W starts at 2σ + 4a. The class enters only th
   r1Pieces, holePairs, θ, z, oneTriple), `Free6/Cover.lean` (R1), `Free6/Parity.lean` (class
   tables → shed law), position `sq`; the frame is untouched (the coin square is a `Piece`; the
   2-triple is a block of `T3`), except that the pieces' total excess is no longer 0
-  (`balance_blocks_offset`, LEAN).
+  (`solution_of_inventory_offset`, LEAN, `lean/C6Frame.lean`).
 
 ## Discovery story
 

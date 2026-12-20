@@ -1,7 +1,8 @@
 # CANDIDATE — FREE COLUMN ("pair up; the odd one out goes to column 1")
 
 Agent C, adjustment 6. Status: principle and rules **CAND**; foundational identities and the
-necessity theorems **LEAN** (`lean/C6Gadgets.lean`, `lean/C6Rigid.lean`, `lean/C6Balance.lean`);
+necessity theorems **LEAN** (`lean/C6Gadgets.lean`, `lean/C6Rigid.lean`), the frame theorem
+for it **LEAN** (`lean/C6Frame.lean`), three worked examples **LEAN** (`lean/C6Examples.lean`);
 end to end **TESTED** (no search, exact check; evidence E4 below). Not yet a Lean proof of the
 conjecture: the Lean development of Free Sixes would have to be forked (cost estimate in §9).
 
@@ -74,7 +75,7 @@ N = 2n; σ, τ = least, greatest odd number in (N/4, N/2]; S = {σ, …, τ}; tr
     LHS: 1^77 3^54 4^58 5^33 8^69 11^31 12^21 14^53 15^27 18^57 26^74 28^51 34^66 36^63 38^65 40^39 44^47 48^46 60^43 64^73
     RHS: 2^62 6^50 7^49 9^59 10^37 13^29 16^67 17^25 19^23 20^35 22^78 24^71 30^70 32^75 52^45 56^55 68^41 72^61 76^42
 
-(TESTED: exact, big integers.) Other classes: n = 38 (d = +1): column 1 is all crumbs,
+(LEAN: `fc39`; so are `fc38`, `fc93`.) Other classes: n = 38 (d = +1): column 1 is all crumbs,
 1^73 · 2^71 · 4^65 · 16^62 against 8^64 · 32^37 (64 = 2^t is an exponent). n = 93 (d = −1):
 121^125 against 11^123 · 22^127; crumbs 146, 145, 142, 119.
 
@@ -125,8 +126,12 @@ exceptional classes become two sentences about a count ("one cell too many: it b
 "one cell too few: a square steps in — and it must, here is why").
 
 **Lean status.** LEAN: `coinSquare_valid`, `coinSquare'_valid`, `crumbPiece_valid`,
-`crumbPiece'_valid` (pieces of the verified frame `Tiling`), `balance_blocks_offset` (the scale
-from a fixed offset), `even_odd_count_of_ssum_zero`, and the necessity theorems of §7.
+`crumbPiece'_valid` (pieces of the verified frame `Tiling`); `balance_blocks_offset`,
+`solution_of_columns_balanced_offset`, **`solution_of_inventory_offset`** (the frame theorem of
+Free Sixes with the pieces' total excess E as a fixed offset: |E| ≤ 10K + Σ|D|, Σ D + E even —
+so an inventory of the candidate gives a `Solution n` exactly as before); `fc39`, `fc38`, `fc93`
+(the three examples of §3 are `Solution n` of the specification, by `decide`);
+`even_odd_count_of_ssum_zero`; the necessity theorems of §7.
 Not in Lean: the layout, cover and room of the candidate.
 
 **Tally** (N's rules): moves 23 → 21 (Moves 14 and 15 disappear into 17); choices 16 → 15;
@@ -141,8 +146,7 @@ and loose exponent" 12.5 → about 5 (coin square 3.25, 2^t 1.25, column-1 choic
    large n, but with the fixed-offset form the rules only start at n = 491 (individually turned
    crumbs: 246).
 2. **Into the frame theorem.** `solution_of_inventory` asks that the pieces have total excess 0;
-   the candidate needs the variant with an offset (the balance lemma for it is LEAN; the frame
-   variant is a routine change, not done).
+   the candidate needs the variant with an offset: done, `solution_of_inventory_offset` (LEAN).
 3. **The number of crumbs is not a formula.** r ∈ {0, …, 9} depends on parities of run lengths;
    nothing needs its value, only r ≤ |column 1| and the count. In Lean every run gets an
    `Option` top: more uniform, not shorter per run.
@@ -164,6 +168,8 @@ neighbours of p².
 
 ## 7. What is necessary (LEAN / CAND)
 
+* The count: d = #{odd numbers ≤ n/2} − #{odd numbers in (n/2, n]} = b₁ − b₀. (The even numbers
+  are exactly half; the frame gives up the doubles of S and gains the odd numbers ≤ N/4.)
 * `bases_in_frame_of_columnBalanced` (LEAN): if every odd column cancels on its own, every base is
   a frame base. So column boundaries cannot be adjusted, and
 * `bases_eq_frame_of_columnBalanced` (LEAN): for n ≡ 0, 3 (mod 4) the bases are forced;
@@ -192,7 +198,7 @@ Failures above 106 are all n ≡ 1 (mod 4) (E4, E5) or the offset inequality (E6
 Fork `Free6/`: Layout (delete h, ε, ι, θ, z, window, hole; add `pairUp` with optional top and the
 crumbs), Cover (generic run lemma; no hole/window cases), delete Parity, Position (one changed
 inequality for the square, one new for the crumbs), Spec/Board (count for d = −1, 0, +1; column 1
-with start r), frame variant with offset. The frame (`LN/`) and the balance lemmas are reused.
+with start r). The frame (`LN/`) is reused through `solution_of_inventory_offset` (LEAN).
 Blocking statement, smallest precise form:
 
 > For n ≥ 4096 the crumbs number r ≤ 9 < t and |column 1| − r ≡ 0 (mod 4); the square's four
