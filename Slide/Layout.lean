@@ -1,4 +1,5 @@
-import LN.Chains
+import LN.Families
+import LN.Board
 import LN.Greedy
 
 /-!
@@ -17,6 +18,9 @@ Design:
   root `p` and `tl = ⌊log₂ 2n⌋`. Every block, run and tile is a function of a `Params` (namespace
   `Params`), so generic lemmas can be stated for arbitrary parameters.
 * `params n` instantiates them for the board `1..2n`.
+* The blocks and the families are Agent LN's (`LN/Families.lean`: `tripleBlock`, `aTriples`,
+  `aFives`, `cTriples`, `sixes1`, `sixes3`; `LN/Closure.lean`: `pairUp`, `apBlock`), so their
+  zero sums, `D` formulas and "exponents are runs" lemmas apply verbatim.
 * Usable heights: `start n k`, `use n k` (column 1 starts at level 1; column `p` too when
   `n ≡ 1 (mod 4)`; column 1 loses its top cell when `n ≡ 6 (mod 8)`).
 
@@ -139,60 +143,47 @@ def t6 : ℕ := if (2 * P.a + 1 + 3 * P.σ) % 4 = 0 then 0 else 1
 /-- bottom of the sixes' O-part -/
 def y0 : ℕ := P.x0 - 1 - 2 * P.t6
 
-/-! ### The families -/
+/-! ### The families (blocks and runs of blocks are LN's, `LN/Families.lean`) -/
 
-/-- A-run: `s_i = σ + 2i` -/
-def sA (i : ℕ) : ℕ := P.σ + 2 * i
+/-- bottom of the C-run's `s′` block: `s′_j = cS0 + 2j` -/
+def cS0 : ℕ := P.σ + 2 * P.a + 2 * P.ε
 
-/-- A-run: `v_i = 2σ + 4(a − 1 − i)` -/
-def vA (i : ℕ) : ℕ := 2 * P.σ + 4 * (P.a - 1 - i)
+/-- bottom of the C-run's `b′` block: `b′_j = cB0 + 2j` (slide (h)) -/
+def cB0 : ℕ := P.τ + 2 + 2 * P.h
 
-/-- A-run: `b_i = s_i + v_i` -/
-def bA (i : ℕ) : ℕ := P.sA i + P.vA i
+/-- the fives: the A-run pairs `i < F`, `(s_i, v_i) = (σ + 2i, 2σ + 4(a − 1 − i))`, as
+`{s_i, v_i, x + 4 ‖ s_i + v_i + 4, x}` with the `i`-th pair `(x, x + 4)` of `xs` -/
+def fives (xs : List ℕ) : List Block := aFives P.σ (2 * P.σ + 4 * (P.a - P.F)) xs
 
-/-- the A-triple `s_i + v_i = b_i`, order `(s, b, v)`: `D = v − s` (odd) -/
-def aTriple (i : ℕ) : Block := [(P.sA i, true), (P.bA i, false), (P.vA i, true)]
+/-- `s` of the A-triple `i = F` (the parity switch) -/
+def sF : ℕ := P.σ + 2 * P.F
 
-/-- the same triple in the order `(b, v, s)`: `D = v + 2s` (even); the parity switch -/
-def aTripleAlt (i : ℕ) : Block := [(P.bA i, false), (P.vA i, true), (P.sA i, true)]
+/-- `v` of the A-triple `i = F` -/
+def vF : ℕ := 2 * P.σ + 4 * (P.a - P.F - 1)
 
-/-- the five `{s_i, v_i, x + 4 ‖ b_i + 4, x}` for a pair `(x, x + 4)` -/
-def five (x i : ℕ) : Block :=
-  [(x + 4, true), (x, false), (P.sA i, true), (P.bA i + 4, false), (P.vA i, true)]
+/-- the A-triples `F < i < a`: `{s_i, v_i ‖ s_i + v_i}`, order `(s, b, v)`, `D = v − s` -/
+def aRest : List Block := aTriples (P.σ + 2 * P.F + 2) (2 * P.σ) (P.a - P.F - 1)
 
-/-- C-run: `s′_j = σ + 2a + 2ε + 2j` -/
-def sC (j : ℕ) : ℕ := P.σ + 2 * P.a + 2 * P.ε + 2 * j
+/-- the C-triples `{s′_j, b′_j ‖ s′_j + b′_j}`, `j < c`, order `(s′, v′, b′)`, `D = b′ − s′` -/
+def cRun : List Block := cTriples P.cS0 P.cB0 P.c
 
-/-- C-run: `b′_j = τ + 2 + 2h + 2j` -/
-def bC (j : ℕ) : ℕ := P.τ + 2 + 2 * P.h + 2 * j
-
-/-- the C-triple `s′_j + b′_j = v′_j`, order `(s′, v′, b′)`: `D = b′ − s′` -/
-def cTriple (j : ℕ) : Block := [(P.sC j, true), (P.sC j + P.bC j, false), (P.bC j, true)]
-
-/-- the six on the window `[y, y+7]`, `y = y0 + 8k`: for `t6 = 0` (`y ≡ 1 mod 4`)
-`(y+1) + (y+2) + (y+6) = y + (y+4) + (y+5)`, for `t6 = 1` (`y ≡ 3 mod 4`)
-`y + (y+4) + (y+7) = (y+2) + (y+3) + (y+6)` -/
-def six (k : ℕ) : Block :=
-  if P.t6 = 0 then
-    [(P.y0 + 8 * k + 2, true), (P.y0 + 8 * k, false), (P.y0 + 8 * k + 4, false),
-     (P.y0 + 8 * k + 6, true), (P.y0 + 8 * k + 1, true), (P.y0 + 8 * k + 5, false)]
-  else
-    [(P.y0 + 8 * k, true), (P.y0 + 8 * k + 2, false), (P.y0 + 8 * k + 3, false),
-     (P.y0 + 8 * k + 4, true), (P.y0 + 8 * k + 7, true), (P.y0 + 8 * k + 6, false)]
+/-- the sixes on the windows `[y0 + 8k, y0 + 8k + 7]`, `k < H`: form 1 for `t6 = 0`
+(`y0 ≡ 1 mod 4`), form 3 for `t6 = 1` (`y0 ≡ 3 mod 4`) -/
+def sixes : List Block := if P.t6 = 0 then sixes1 P.y0 P.H else sixes3 P.y0 P.H
 
 /-- the 1-triple `{1, N − 2 ‖ N − 1}` (`n ≡ 2 mod 8`) -/
-def oneTriple : Block := [(1, true), (2 * P.n - 1, false), (2 * P.n - 2, true)]
+def oneTriple : Block := tripleBlock 1 (2 * P.n - 2)
 
 /-! ### The free runs (CLOSURE.md §4.1 table), as (start, number of elements) -/
 
 /-- R1 starts right above the C-run's `s′` block -/
-def r1Start : ℕ := P.sC P.c
+def r1Start : ℕ := P.cS0 + 2 * P.c
 
 /-- `|R1| = c + 2h + 2ι` (the hole `p²` included when `ε = 1`) -/
 def r1Len : ℕ := P.c + 2 * P.h + 2 * P.ι
 
 /-- R2 starts right above the C-run's `b′` block -/
-def r2Start : ℕ := P.bC P.c
+def r2Start : ℕ := P.cB0 + 2 * P.c
 
 /-- R2 ends at `y0 − 2` -/
 def r2Len : ℕ := (P.y0 - P.r2Start) / 2
@@ -304,25 +295,25 @@ def Q : List Block := P.Qrest ++ P.Qa
 
 /-! ### The inventory -/
 
-/-- the fives: five `i` uses `s_i, v_i, b_i + 4` and the `i`-th pair -/
-def T5 : List Block := List.zipWith P.five P.fivePairs (List.range P.F)
+/-- the fives: five `i` uses `s_i, v_i, s_i + v_i + 4` and the `i`-th pair of `fivePairs` -/
+def T5 : List Block := P.fives P.fivePairs
 
 /-- the sixes -/
-def T6 : List Block := (List.range P.H).map P.six
+def T6 : List Block := P.sixes
 
 /-- all triples except the A-triple `i = F` (the parity switch): A-triples `F < i < a`, the
 C-triples, the 1-triple -/
-def T3rest : List Block :=
-  (List.range (P.a - P.F - 1)).map (fun i => P.aTriple (P.F + 1 + i)) ++
-    (List.range P.c).map P.cTriple ++ (if P.ι = 1 then [P.oneTriple] else [])
+def T3rest : List Block := P.aRest ++ P.cRun ++ (if P.ι = 1 then [P.oneTriple] else [])
 
 /-- everything that is balanced by mirroring, except the switch triple -/
 def core : List Block := P.T3rest ++ P.T5 ++ P.T6 ++ P.Qrest
 
-/-- the A-triple `i = F`, in the order that makes `Σ D` even -/
+/-- the A-triple `i = F`, in the order that makes `Σ D` even: `(s, b, v)` with `D = v − s` (odd)
+or `(b, v, s)` with `D = v + 2s` (even) -/
 def switch : Block :=
-  if ((P.core.map (wsum 0)).sum + wsum 0 (P.aTriple P.F)) % 2 = 0 then P.aTriple P.F
-  else P.aTripleAlt P.F
+  if ((P.core.map (wsum 0)).sum + wsum 0 (tripleBlock P.sF P.vF)) % 2 = 0 then
+    tripleBlock P.sF P.vF
+  else tripleBlock' P.sF P.vF
 
 /-- the triples -/
 def T3 : List Block := P.switch :: P.T3rest
@@ -341,9 +332,9 @@ def e : ℕ := P.σ + 2 * P.a
 /-- the pieces: the square `(p²)^e = p^(2e)` (`ε = 1`); `1^z`, or `1^(2^t)` for `n ≡ 6 (mod 8)`,
 or nothing for `n ≡ 2 (mod 8)` -/
 def pieces : List Piece :=
-  (if P.ε = 1 then [Piece.square P.p P.e] else []) ++
-    (if P.n % 8 = 6 then [Piece.loose (2 ^ P.tl)]
-     else if P.n % 8 = 2 then [] else [Piece.loose P.z])
+  (if P.n % 8 = 6 then [Piece.loose (2 ^ P.tl)]
+   else if P.n % 8 = 2 then [] else [Piece.loose P.z]) ++
+    (if P.ε = 1 then [Piece.square P.p P.e] else [])
 
 /-- bound for `|D|` of the mirrored blocks: `M = 3N` -/
 def M : ℤ := 6 * P.n

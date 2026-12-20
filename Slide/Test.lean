@@ -70,7 +70,37 @@ def info (n : ℕ) : String :=
   s!"D={P.domStart} R4={(P.r4Start, P.r4Len)} W={(P.wStart, P.wLen)} " ++
   s!"Os={P.Os} Vs={P.Vs} K={P.bank.length} recuts={P.recuts} |P4|={P.pairs4.length}"
 
+/-- one line per `n` in the format of `scripts/slide_crosscheck.py` (which prints the same line
+from CL's `closure.py`): parameters, slides, hole pair, window, `z`, and the free runs
+`(start, number of elements)` after removing `z` and the hole pair, before the window quad -/
+def crossLine (n : ℕ) : String :=
+  let P := params n
+  let ro : List (ℕ × ℕ) := ((P.r1Pieces.map fun (r : ℕ × ℕ) => (r.1, 2 * r.2)) ++
+    [(P.r2Start, P.r2Len), (P.r3Start, P.r3Len), (P.domStart, 2), (P.r4Start, P.r4Len)]).filter
+      fun (r : ℕ × ℕ) => r.2 != 0
+  let zs := if n % 8 = 2 ∨ n % 8 = 6 then "None" else toString P.z
+  s!"{n} m={P.m} F={P.F} H={P.H} h={P.h} c={P.c} a={P.a} x0={P.x0} six={(P.y0 : ℤ) - P.x0} " ++
+  s!"holepair={P.holePairs.length} swap={P.win} z={zs} runsO={ro} runsV={[(P.wStart, P.wLen)]}"
+
+/-- `crossLine` for the arguments given on the command line: `lake env lean --run Slide/Test.lean lo cnt [step]` -/
+def crossMain (args : List String) : IO Unit := do
+  let lo := (args.getD 0 "4096").toNat!
+  let cnt := (args.getD 1 "8").toNat!
+  let step := (args.getD 2 "1").toNat!
+  for i in List.range cnt do
+    IO.println (crossLine (lo + step * i))
+
 end PowerProducts.Slide
 
-open PowerProducts.Slide in
-#eval (List.range 8).map fun i => check (4096 + i)
+/-- command line: `lake env lean --run Slide/Test.lean check lo cnt [step]` prints the failing
+`(n, hypotheses)`; `… cross lo cnt [step]` prints the cross-check lines -/
+def main (args : List String) : IO Unit := do
+  match args with
+  | "cross" :: r => PowerProducts.Slide.crossMain r
+  | "check" :: r =>
+      let lo := (r.getD 0 "4096").toNat!
+      let cnt := (r.getD 1 "8").toNat!
+      let step := (r.getD 2 "1").toNat!
+      let bad := PowerProducts.Slide.sweep lo cnt step
+      IO.println s!"check: n = {lo} + {step}·i, i < {cnt}: {bad.length} failures {bad}"
+  | _ => IO.println "usage: (check | cross) lo cnt [step]"
