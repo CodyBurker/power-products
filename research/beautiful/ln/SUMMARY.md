@@ -248,3 +248,21 @@ The parity of m (needed by `w` and `r4`) is the same count mod 2.
 Resources: `lake build Slide.Parity` 51 s, 2.1 GB anonymous memory (5.3 GB RSS including mapped Mathlib oleans).
 Incident: 4a379d5 did not compile (hFm; a monolithic omega ran out of memory) — repaired in 2b500ba.
 For LC: BankSpec's facts with the current M = 6n: K ≥ 2, 4(c+h+ι) ≤ 10K, 6n ≤ 10K + 4c(c+h+ι) (`bank_of_numeric`, needs c ≥ 1, a ≥ 1).
+
+## Round 7 (2026-12-20): the cover's cell side and the two chains — LEAN (lake build + #print axioms standard)
+
+For LA's `cover_obl` (all three files are self-contained and reusable; none edits LA's or LC's files).
+
+| claim | Lean name | file |
+|---|---|---|
+| per column: col 1 leaves `1` (and `2^tl` if n≡6 mod 8), col `p` leaves `p` (n≡1 mod 4), others nothing | `uncoveredCol_slide` | `Slide/CoverCells.lean` |
+| `uncoveredU (2n) (start n) (use n) ~ [1] ++ [2^tl \| n≡6 (8)] ++ [p \| n≡1 (4)]` | `uncovered_perm` (generic: `flatMap_two_perm`) | `Slide/CoverCells.lean` |
+| pieces' cells = `[1 \| n≢2 (8)] ++ [p², p \| n≡1 (4)]`; exps = `[2^tl]` / `[]` / `[z]` (n≡6 / n≡2 / else) `++ [e, 2e \| n≡1 (4)]` | `pieces_cells`, `pieces_exps` | `Slide/CoverCells.lean` |
+| **CoverSpec reduces to exponents only**: `bexps(T3++T5++T6++Q) ++ zs n ++ sqs n ~ frameExps(2n) ++ ones n` → `CoverSpec n` (n ≥ n₀), with `zs = [z]` unless n≡2,6 (8); `sqs = [p², e, 2e]` if n≡1 (4); `ones = [1]` if n≡2 (8) | `cover_of_exps` (defs `zs`, `sqs`, `ones`) | `Slide/CoverCells.lean` |
+| V chain = (list equality) `run 2σ 4 (a−F−1) ++ [vF] ++ run (2σ+4(a−F)) 4 F ++ [2e \| ε] ++ run x0 4 (2H) ++ run wStart 4 wLen ++ [z \| zv] ++ run (cS0+cB0) 4 c ++ [2n−2 \| ι]` | `Params.vchain_eq (B : PosBase P)`, `vchain_params` | `Slide/CoverV.lean` |
+| helpers: `x0 = y0 + 1 + 2·t6` (so the sixes' V-part is `run (y0+1)` / `run (y0+3)`), `z = wStart + 4wLen` when zv=1, `2n−2 = 2τ` when ι=1, `cS0 + cB0 = wStart + 4(wLen+zv)`, `vzero(2n) = 2σ`, `4·nV + 2σ = 2τ + 4` | `x0_eq`, `z_of_zv`, `top_of_iota`, `cv_start`, `vchain_dims`; generic `ite_run`, `run_eq_of`, `singleton_run` | `Slide/CoverV.lean` |
+| O chain = (list equality) `run σ 2 F ++ [sF] ++ run (σ+2F+2) 2 (a−F−1) ++ [e \| ε] ++ C s′ ++ R1 ++ C b′ ++ R2 ++ run y0 2 (4H) ++ R3 ++ run bLow 2 (a−F) ++ run domStart 2 2 ++ run (domStart+4) 2 F ++ R4 ++ [2n−1 \| θ]` | `Params.ochain_eq`, `ochain_params`; helpers `ochain_dims`, `top_of_theta` | `Slide/CoverO.lean` |
+
+Hypotheses: only `n₀ ≤ n` (instantiated through LC's `base_params`); the chain lemmas use LC's `clean`,
+`honest_runs`, `order_O`/`order_V`, `pos_P2`, `lite`, `flags`. The R1 hole / R3–W window surgery was not
+done here: LA's `Slide/CoverRuns.lean` (`hole_even/odd`, `window0/1`) already covers it.

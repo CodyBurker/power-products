@@ -63,3 +63,9 @@
 - 4a379d5 broken (hFm; quads_par omega OOM, 11–13 GB); lesson: omega uses ALL hypotheses in context —
   keep big disjunctions out (separate lemmas with minimal hypotheses), case-split n mod 16 with norm_num first.
 - Repaired 2b500ba; scripts/check_slide.sh (SLIDE_SKIP=Slide/Position.lean) passed: count/pack/board/parity proved.
+
+## 2026-12-20 — round 7
+- Slide/CoverCells.lean: uncovered_perm, pieces_cells/exps, cover_of_exps (CoverSpec ⇐ exponent-only perm). LEAN.
+- Slide/CoverV.lean: vchain_eq / vchain_params (V chain as an ordered list of layout runs). LEAN.
+- Slide/CoverO.lean: ochain_eq / ochain_params (O chain, 15 runs in order). LEAN.
+- Stopped before the R1/R3/W surgery: LA's Slide/CoverRuns.lean (c15eaa6) has hole_even/odd, window0/1.
