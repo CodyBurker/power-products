@@ -1,5 +1,6 @@
 import Slide.Layout
 import LN.LayoutBlocks
+import LN.ClosureExplicit
 
 /-!
 # The balance hypotheses of `solution_of_inventory_unsorted` for LA's inventory (agent LN, round 5)
@@ -282,6 +283,34 @@ theorem hsmall_slide (hκ : |P.κ| ≤ 10 * (P.bank.length : ℤ))
       rw [P.cRun_D b hb]; simpa using hκ
   rw [heq, List.sum_replicate, nsmul_eq_mul] at hle
   linarith
+
+
+/-! ## The closure part of `hnum` (explicit `closure_runs` for LA's definitions) -/
+
+/-- **The closure of the free runs.** The `F` pairs given to the fives, the non-window closing
+quads and the bank's AP quads use exactly the free O-runs `Os`, the free V-runs `Vs` and the hole
+pair. Hypotheses: the number of O-dominoes is even (after the window), `|pairs4| + F` even. -/
+theorem closure_slide (hO : Even (P.Os.map Prod.snd).sum) (hpar : Even (P.pairs4.length + P.F)) :
+    (pairsFlat 4 P.fivePairs ++
+      (pairUp 4 (P.pairs4.drop P.F) ++ pairUp 2 P.left2).flatMap (List.map Prod.fst) ++
+      P.Qa.flatMap (List.map Prod.fst)).Perm
+    (P.Os.flatMap (fun r => orun r.1 r.2) ++ P.Vs.flatMap (fun r => vrun r.1 r.2) ++
+      pairsFlat 4 P.holePairs) := by
+  have hL2 : Even P.left2.length := by
+    rw [Nat.even_iff, left2, even_leftover]; exact Nat.even_iff.1 hO
+  have h := closure_explicit P.apA P.left2 P.pairs4 P.F hL2 hpar
+  have eQ : P.Qa.flatMap (List.map Prod.fst) = P.bank.flatMap ap4 := (apBlocks_spec P.bank).2.2
+  rw [eQ]
+  exact h.trans (closure_runs_rhs P.Os P.Vs P.holePairs)
+
+/-- the fives' exponents: the A-pairs part and the pairs `{x, x+4}` of `fivePairs` -/
+theorem T5_exps : (bexps P.T5).Perm
+    (run P.σ 2 P.fivePairs.length ++ run (2 * P.σ + 4 * (P.a - P.F)) 4 P.fivePairs.length ++
+      run (P.σ + (2 * P.σ + 4 * (P.a - P.F)) + 2 * (P.fivePairs.length - 1) + 4) 2
+        P.fivePairs.length ++ pairsFlat 4 P.fivePairs) := by
+  refine (aFives_exps _ _ _).trans (List.Perm.append_left _ ?_)
+  unfold pairsFlat
+  exact List.Perm.flatMap_left _ (fun x _ => List.Perm.swap _ _ [])
 
 /-! ## Everything together -/
 
