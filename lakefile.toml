@@ -25,3 +25,18 @@ globs = ["Certs.+"]
 [[lean_lib]]
 name = "PowerProductsFinal"
 roots = ["PowerProductsFinal"]
+
+# The slide design (Tiling v3 + CL's closure): Agent LN's frame (`LN/`), the layout, specs and
+# proofs (`Slide/`), and the final statement `PowerProductsSlide.lean`.
+# Build with `lake build LN Slide PowerProductsSlide`; check with `scripts/check_slide.sh`.
+[[lean_lib]]
+name = "LN"
+globs = ["LN.+"]
+
+[[lean_lib]]
+name = "Slide"
+globs = ["Slide.+"]
+
+[[lean_lib]]
+name = "PowerProductsSlide"
+roots = ["PowerProductsSlide"]
