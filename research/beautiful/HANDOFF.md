@@ -63,3 +63,19 @@ LC a0f4c18e96da059ed, LF a1580e2d48514a5b7, EX a0e013df757c195e4.
 Budget rule since 2026-12-20 ≈ 06:15 UTC (owner): sub-agents on Opus only, few at a time, narrow
 briefs. Opus agents of this phase: LF a1580e2d48514a5b7 (Coins Lean), D aaa318dfb6a8d87b7,
 A2 a820c23d1f1a43f95, C2 a65eb387482e37a36. State of the review: `SYNTHESIS_2.md`.
+
+## After checkpoint S2 (2026-12-20 ≈ 08:25 UTC) — state for the next session
+* **Decision** (`SYNTHESIS_3.md`, `ELEGANCE_SCORECARD.md` "M4 DECISION"): the chosen verified
+  proof is *coins, crumbs, change balanced by rule*: `power_products_coins_notes`,
+  exp/fc-lean @ 87324ff (audit `scripts/check_coinsn.sh --full`; LEAN_MAP §0d); worked example
+  exp/example-coins @ a12a6ee (`Example/CoinsRule.lean`; LEAN_MAP §4b; n = 11 smallest instance,
+  close-ups 14, 22, 37, 48). Exploration under adjustment 6 is closed.
+* **Texts to derive production from:** `n/PATH_COINS_RULE.md` (exp/beauty-n 592be75),
+  `CoinsN/README.md` (exp/fc-lean), `example/COINS_EXAMPLE.md` (exp/example-coins),
+  `review/cold_coins_rule/README.md` (defects of the text to repair), `SYNTHESIS_3.md`.
+* **Unverified candidate on record:** columns of four with a tray, exp/adj6-q4-rule e7808d6
+  (`q4/RULE.md`, `q4/TRAY2.md`), on DS's exp/beauty-ds 984facb.
+* **Production** (in progress from 08:30 UTC): manuscript PDF, storyboard, EXPLAINER_SCRIPT.md,
+  MANIM_PLAN.md. See STATUS.md for which agent holds what.
+* Audit tree `.claude/worktrees/audit-slide` is at exp/fc-lean 87324ff with everything built.
+* Sub-agents on Opus only (owner, budget); few at a time; the orchestrator re-runs every audit.

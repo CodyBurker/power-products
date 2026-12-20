@@ -217,3 +217,9 @@ n = 11 shows almost no mechanism; n = 48 is the first order showing all. Waiting
 N 0; builder from the text alone reproduces the Lean success set; list of text defects for the
 manuscript. Running: Q round 2 (remove the three and the six of Q4 with a roomier tray; ≤ 75
 min). Then S2 and the M4 decision.
+
+**08:25 UTC — checkpoint S2 held; M4 decision recorded** (`SYNTHESIS_3.md`, scorecard). Chosen:
+coins, crumbs, change balanced by rule (exp/fc-lean 87324ff, example exp/example-coins a12a6ee).
+Exploration under adjustment 6 closed; Q4 with a tray (exp/adj6-q4-rule e7808d6, TESTED from
+512) stays on record as the leading unverified candidate. **Now: production** — manuscript PDF,
+storyboard, EXPLAINER_SCRIPT.md, MANIM_PLAN.md, derived from the verified proof.

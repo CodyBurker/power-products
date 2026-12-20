@@ -226,3 +226,17 @@ orchestrator). Least motivated: the sixes, the fives' shape and place, the chang
 parity switch. "Moves 2–10 are one idea; it becomes a list at Moves 11–14 and at Move 20."
 Twelve defects of the text are listed for the manuscript (`review/cold_coins_rule/README.md`).
 Limits: one reviewer, an agent, not the staged four-hour protocol.
+
+### M4 DECISION (checkpoint S2, ≈ 08:25 UTC) — see `SYNTHESIS_3.md`
+* **Chosen verified version:** coins, crumbs, change balanced by rule —
+  `power_products_coins_notes`, exp/fc-lean 87324ff; example exp/example-coins a12a6ee.
+* **Alternatives kept verified:** master's proof, Design L, three-slide, Free Sixes, coins with
+  greedy balance. **Unverified alternative on record:** columns of four with a tray (Q round 2,
+  exp/adj6-q4-rule e7808d6: three and six removed at the price of a d-switch, holes, a one-skip
+  walk and a sign exception; works from 512, smallest example 59; orchestrator's re-run
+  [100, 3000]: last failure 511; author's count ≈ 27).
+* **Reviewer findings:** tally 38 against 42; cold review N 0, text sufficient to rebuild.
+* **Reason to stop exploring:** every line after the free column relocated complexity (A, B, SS,
+  fine weight, and Q4's end game three times). **Reason not to claim more:** fives, sixes, the
+  square and the change table are still a list; Tier-A "one principle" was not reached.
+* **Next:** production from the verified proof.
