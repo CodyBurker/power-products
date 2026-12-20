@@ -50,3 +50,10 @@
   uncovered cells, hcount per class), LN/DBounds.lean (parity switch, |D| ≤ 3N), LN/LayoutBlocks.lean
   (bridges to LA's block orders). All LEAN; `lake build LN` passes; axioms standard.
 - Found: V-chain empty at N = 4 (vChain_top needs N ≥ 6); round-3 windowQuad has |D| ≈ 4N.
+
+## 2026-12-20 — round 5
+- Slide/Balance.lean: the whole balance layer for LA's inventory (any Params), `solution_of_slide`.
+- LN/ClosureExplicit.lean + `closure_slide`: the closure part of hnum with LA's explicit witnesses.
+- Incident: commit 7a87430 imported Slide.Spec while LA's Spec had started importing Slide.Balance
+  (import cycle on the branch for a few minutes); fixed in 1a03284 (no Spec import; `bank_of_numeric`
+  states BankSpec's three facts directly).

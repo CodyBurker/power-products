@@ -204,3 +204,27 @@ greps for forbidden words.
 Notes. LA's `aTriple i` and `cTriple j` are `tripleBlock` by `rfl` (`bA = sA + vA`). The round-3
 `windowQuad` order has D = −4w − 7 (≈ 4N): do not use it in F; LA's `windowBlock` orders (D = −7, 5)
 or `windowQuadA/B` (D = 5, 3) are fine. Not done: CL Theorem 5 (task 5, optional).
+
+## Round 5 (2026-12-20): the balance layer for LA's inventory — LEAN (`Slide/Balance.lean`)
+
+For an arbitrary `P : Params` (LA's `Slide/Layout.lean`):
+
+| claim | Lean name | status |
+|---|---|---|
+| `l3 l5 l6 l4` + zero sums | `Params.T3_spec`, `T5_spec`, `T6_spec`, `Qrest_spec`, `Qa_spec`, `Q_spec`, `Fl_ssum`, `switch_spec`, `windowBlock_spec` | LEAN, unconditional |
+| `hsplit` | `Params.hsplit_slide` | LEAN |
+| `hQ` | `Params.hQ_slide` | LEAN |
+| `hpar` | `Params.hpar_slide` (needs σ odd: `params_sigma_odd`) | LEAN |
+| `hM` (|D| ≤ 3N for every mirrored block) | `Params.hM_slide`, via `Good`, `Fl_good`, `good_*` per tile | LEAN, given every element ≤ 2n |
+| every element ≤ 2n | `Params.hle_of_hnum` (from `hnum` + `start + use ≤ height`), `le_of_mem_uncoveredU`, `start_add_use_le` | LEAN |
+| `hsmall` | `Params.hsmall_slide` (from `|κ| ≤ 10K`, `M ≤ 10K + c·|κ|`; `κ = cB0 − cS0`, `cRun_D`) | LEAN, numeric hypotheses |
+| κ = 4(c + h + ι) | `Params.kappa_eq` (σ, τ odd, σ ≤ τ, c ≥ 1, a ≥ 1) | LEAN |
+| all together | `Params.balance_slide`, `Params.solution_of_slide` (used by LA's `Slide/Main.lean`) | LEAN |
+| BankSpec's facts from numbers in c, h, ι, K | `bank_of_numeric` (c ≥ 1, a ≥ 1, K ≥ 2, 4(c+h+ι) ≤ 10K, M ≤ 10K + 4c(c+h+ι)) | LEAN |
+| closure part of `hnum` | `Params.closure_slide`: `pairsFlat 4 fivePairs ++ bexps(pairUp 4 (pairs4.drop F) ++ pairUp 2 left2) ++ bexps Qa ~ Os O-runs ++ Vs V-runs ++ pairsFlat 4 holePairs`, given Σ O-dominoes even and `|pairs4| + F` even; generic `closure_explicit`, `closure_runs_rhs`, `even_leftover` (`LN/ClosureExplicit.lean`) | LEAN |
+| fives' exponents | `Params.T5_exps` (A-pairs part + `pairsFlat 4 fivePairs`) | LEAN |
+
+For LA (CoverSpec): `closure_slide` + `T5_exps` + `aTriples_exps`/`cTriples_exps`/`sixes1_exps`/`sixes3_exps`
++ `frameExps_perm_chains` + `orun_window(')` are the pieces of `hnum`. `|fivePairs| = F` (for `c5`)
+needs `recuts ≤ |apA|` (Position.pairs) and `|pairs4| + F` even.
+What remains hypothesis (BankSpec, for LC's positions): `K ≥ 2`, `4(c+h+ι) ≤ 10K`, `6n ≤ 10K + 4c(c+h+ι)`.
