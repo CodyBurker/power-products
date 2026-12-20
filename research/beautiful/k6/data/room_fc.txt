@@ -1,0 +1,6 @@
+range 3..100000
+  I1: last n with negative slack: 106; least slack / N for n >= 4096: 0.00785 (n = 4778)
+  I2: last n with negative slack: 81; least slack / N for n >= 4096: 0.08678 (n = 4137)
+  I3: last n with negative slack: 25; least slack / N for n >= 4096: 0.01609 (n = 4445)
+  I4: last n with negative slack: 25; least slack / N for n >= 4096: 0.03217 (n = 4445)
+completed

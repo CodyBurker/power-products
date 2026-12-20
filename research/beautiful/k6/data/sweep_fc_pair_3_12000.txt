@@ -47,3 +47,13 @@
 81 FAIL sixes: 121 is not available
 106 FAIL fives: 214 is not available
 180 FAIL change: 13 notes needed, 12 triples on that side
+range 3..12000 (pair): 11949 ok, 49 failures; last failure 180
+  board: 2 (max 4)
+  square: 5 (max 25)
+  triples: 4 (max 21)
+  change: 28 (max 180)
+  fives: 9 (max 106)
+  sixes: 1 (max 81)
+  crumbs histogram: {0: 49, 1: 477, 2: 1904, 3: 2575, 4: 1123, 5: 2176, 6: 2446, 7: 946, 8: 185, 9: 68}
+  max |R0|/N = 4.44; max notes = 17; max change coins = 319
+completed

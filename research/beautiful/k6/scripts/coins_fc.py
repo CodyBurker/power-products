@@ -206,7 +206,8 @@ def build(n, shed=False, oppose=False):
         R = total()
     if R:
         raise Fail(f"change: remainder {R}")
-    info.update(Delta=Delta, crumbs=len(crumbs), R0=R0, switched=switched, notes=k, change=used,
+    info.update(Delta=Delta, crumbs=len(crumbs), tray=[(c, e if s > 0 else -e) for c, e, s in zip(col1, crumbs, csign)],
+                R0=R0, switched=switched, notes=k, change=used,
                 coins=len(quads), dquads=len(dquads))
     # ---------------- packing: head by usable height mod 4, then quads; column 1: crumbs, quads
     pool = {3: list(zip(triples, sgn3)), 1: list(zip(fives, sgn5)), 2: list(zip(sixes, sgn6))}
