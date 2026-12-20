@@ -1,65 +1,107 @@
-# Agent X — SUMMARY (hybrid engine, open problem O4). Round 2, 2026-12-20 (interim)
+# Agent X — SUMMARY (hybrid engine, O4). Round 2, 2026-12-20
 
-Files: `engine.py` (framed state; exact packing; exact check of the ORIGINAL statement;
-transitions n → 2n, 2n+1 with bounded CP-SAT repair; ladder re-cut; Agent C's balance lemma
-exactly as stated; B's Theorem E; inventory steering), `run_base.py`, `run_chain.py`,
-`inv_sim.py` (D2's recursion at inventory level with exact packing), `feas.py`;
-data in `data/` (base states `base_N*.json.gz`, `chains.jsonl`, `inv_scan_*.txt`). Log: `LOG.md`.
-Everything here is TESTED at most (Python is a discovery aid).
+Files (all in `research/beautiful/x/`): `engine.py` (framed state; exact packing; exact check of
+the ORIGINAL statement; transitions n → 2n, 2n+1 with bounded CP-SAT repair; ladder re-cut;
+Agent C's balance lemma as stated; B's Theorem E; inventory steering), `run_base.py`,
+`run_base2.py` (base with prescribed (p, q)), `run_chain.py`, `inv_sim.py` (D2's recursion at
+inventory level, exact packing), `feas.py`; data in `data/` (`base_N*.json.gz`, `chains.jsonl`
+= one line per transition with all recorded quantities, `inv_scan_d8.txt`). Log: `LOG.md`.
+Python is a discovery aid: nothing here is more than TESTED unless marked PAPER.
 
-## 1. Results
+## 0. Verdict in four lines
+- The three layers DO compose over many generations once the base carries a reserve: from a
+  base at N = 512 (built with an inventory chosen by the inventory simulation) the engine ran
+  512 → 1026 → 2054 → 4110 → 8222 → 16446 (classes 0→1→3→3→3→3), every generation realised
+  and checked exactly against the original statement, bounded repairs (r ≤ 6 tiles), packing
+  reserve 2 → 6 → 10 → 17 → 33 (doubling). TESTED, one chain (status of longer chains: LOG).
+- They do NOT compose from small bases: every base I can build at N ≤ 262 has reserve 0 and dies
+  in ≤ 2 generations, and local repairs can never create the missing triples (§2 (1)-(2)).
+- Two further invariants were forced by failures, both already in D2's rules: the free z must
+  live at a chain end (a z at a generic position makes the next class-2 step impossible), and
+  for n ≡ 6 (mod 8) the exponent 1 must be loose on a column-1 cell (parity).
+- Recommendation: the recursion needs base + reserve + end discipline + class conventions —
+  more machinery than G's explicit construction. Keep it as an EXPLANATION (conservation laws
+  below), not as the existence proof.
 
-1. **Engine with an independent exact check (TESTED).** `realize()` places tiles by an exact
-   CP-SAT packing over compositions per height, builds the n pairs and checks 1..2n once and
-   prime-by-prime equality of the products. B's Theorem E is implemented separately and
-   asserted equal to the exact packing on every realised state (0 disagreements).
-2. **Base states** (CP-SAT exact cover over enumerated zero-sum tiles): N = 256 (n ≡ 0),
-   260 (n ≡ 2), 262 (n ≡ 3) realised and checked exactly; ladder = 2 rungs of step 2 and 1
-   rung of each step 4..32 (2^J ≥ 3N/40 + 1); reserve 0 (the exact feasible sets have 2 points).
-   N = 64, 128: inventory forced, no ladder possible; N = 1024: no tiling found in 400 s.
-3. **The three mechanisms do compose for one step, including the square** (TESTED, 256 → 514,
-   class 0 → 1): split, local re-tiling of 5 tiles (the new class-1 square gadget p = 13,
-   e = 513, S = 310 + 350 + 366 = 2·513 found by the same local search), ladder re-cut, C's
-   balance, exact packing, exact check of the original statement: ok.
-4. **Agent C's balance lemma: no counterexample** on any realised state (orders, |D| < 3N/4,
-   greedy ≤ 3N/4, parity switch by one s+v=b triple, ladder closes). Boundary case outside its
-   hypothesis: in class n ≡ 2 the tile containing the exponent 1 ({1, 205 | 206} at N = 260)
-   has min |D| = 204 > 3N/4; harmless here, but the lemma should state that tile.
-5. **The binding constraint is EXACT packing, and it cannot be repaired locally (TESTED +
-   PAPER-easy reason).** 514 → 1028 (1 → 2) fails: the children carry p = 79 triples, every
-   exact packing at 1028 needs p ≥ 85. 3000 random local groups (neighbours, twins,
-   triple-completing groups) give re-tilings with (Δp, Δq) ∈ {(−3,+1), (−1,−1), (−2,+2)} only:
-   **no local move increases the number of triples**. Reason: every zero-sum triple contains a
-   small odd s ∈ (N/4, N/2] (G) and an even element (E); |small odds| = N/8, and in the base
-   tilings ALL small odds already sit in odd tiles. So the triple count is pinned by the
-   small-odd budget; a triple deficit can only be avoided by carrying spare small odds (in
-   quads) — i.e. the reserve must be IN THE TILING; it cannot be manufactured by repairs.
-6. **Inventory-level simulation of D2's recursion with exact packing** (`inv_sim.py`; D2's γ
-   table, Theorem E, D's column-1 conventions; the base must carry γ_old = γ of a transition
-   into its class, otherwise the element count is wrong mod 4 and every n ≡ 0, 4, 6 (mod 8) base
-   dies at once — a trap for anyone simulating). Scan of even N₀ ∈ [150, 700], depth 8 (all 256
-   descendants): survivors are sporadic below ~550 (e.g. 176, 288, 296, 352, 354, 368, 404,
-   410–418, 424, 466, 468, 508, 512, 514, …); every N₀ ∈ [1000, 1040] has a point surviving
-   depth 6. The threshold scan continues (see LOG for the final numbers).
+## 1. Conservation laws (the explanatory results)
+Notation: S = odd ∩ (N/4, N/2] ("small odds"), L = odd ∩ (N/2, N], V = 2·odd ∩ (N/2, N]
+(evens); E = S ⊔ L ⊔ V; |S| = |V| = N/8 + O(1).
+- **C1 Profile conservation (PAPER).** Φ: x ↦ 2x ± d(x) preserves x/N up to O(1/N) and the
+  class odd/even, hence maps S → S, L → L, V → V of 2N (only the odd x = N/2 can cross into
+  L). So every child tile has the same profile (size, #S, #L, #V) as its parent, and the number
+  of tiles of each profile exactly doubles in the bulk. (Type conservation F4 is the coarse
+  version: profiles are finer.)
+- **C2 Small-odd budget (PAPER).** Every zero-sum triple in E(N) contains exactly one even
+  and at least one small odd. Proof: a + b = c with a ≤ b < c ≤ N gives a ≤ N/2, and E has no
+  even element ≤ N/2, so a ∈ S; a zero-sum tile has an even number of odd entries, and three
+  evens would give a + b > N ≥ c. Hence **p ≤ |S| − #(S in non-triples) − #(triples s + s′ = v)**,
+  and with E's lemma (every odd-size tile contains an even) p + q ≤ |V| = N/8.
+- **C3 Slack doubles (PAPER from C1).** The small-odd slack σ = #(S inside 4-tiles) and the
+  waste w = #(triples s+s′=v) are profile counts, so σ(2N) = 2σ(N) + O(1), w(2N) = 2w(N) +
+  O(1) (O(1) = end gadgets). With the packing reserve (B's μ' ≥ 2μ − e − K), these are the
+  quantities that double; everything else in the inventory is pinned.
+- **C4 Torque ×4 and inventory ×2** (F6, B): known; listed for completeness.
+- **C5 Site balance (D's NEG, confirmed by the engine).** Every zero-sum tile satisfies
+  Σ sign·(x/N) = O(1/N), so a lone element at a generic position α cannot be tiled with
+  neighbours at α only; the free exponent must sit at a rational site (end of a chain).
 
-## 2. Obstructions met (exact assumptions)
-- O-X1 (TESTED, N = 1028 from the 256 base): bounded local re-tiling cannot raise p; with the
-  small-odd budget used up, no re-tiling of any set of tiles raises p without lowering it
-  elsewhere. Assumption: tiles of sizes 3–5 inside E(N); "local" = ≤ 3 tiles per move.
-- O-X2: zero-reserve bases (all N ≤ 262 I can build) die within 2 generations.
+## 2. The six questions of MISSION_ADJUSTMENT_2 §4
+1. **Triple deficit 514 → 1028 (TESTED, exact accounting).** Supply: 2·41 = 82 child triples,
+   minus 3 children containing elements that leave E(1028) (the Olo/Clo ends: 257, 514, 1030) =
+   79. Demand: every exact packing at 1028 needs p ≥ 85 = f₃(1028) (65 columns of height 3,
+   4 of height 7, 8 of height 6). 85 − 2·42 = +1 is the frontier digit correction; 2·(42 − 41) =
+   +2 because at 514 the square gadget shortened column 13 from 6 to 3 (one triple fewer needed
+   there, two more needed after doubling); +3 lost end triples. Deficit 6, and C2 explains why
+   it cannot be paid: all 65 small odds at 514 were already in odd tiles (σ = 0). The steering
+   search found 2290 moves (−3, +1), 148 (−1, −1), 103 (−2, +2) and no move with Δp > 0.
+2. **Scarcity of small odds = C2 + C3 (PAPER).** Conservation under Φ is C1; under the end
+   gadgets it changes by O(1) per transition (D2's rows: n3 ≤ 1).
+3. **Arithmetic reserve indefinitely?** Inequality (PAPER from C1/C3 + B): if a generation
+   consumes at most K_S slack small odds (new triples) then σ' ≥ 2σ − K_S, so σ ≥ K_S is
+   self-renewing; likewise B's μ' ≥ 2μ − e − K. TESTED: reserve 2 → 6 → 10 → 17 → 33 on the
+   N = 512 chain. Obstruction at small N: max reserve ≈ N/260, consumption per generation up
+   to ~popcount + 3, so bases below N ≈ 500 are sporadic (inv_sim: even N₀ ∈ [150, 700], depth
+   8: 83 of 276 survive, last failure 678, no complete window [N₀, 2N₀+2] below 700).
+   OPEN: a complete window (needs the scan above 700; inv_sim says every N₀ ∈ [1000, 1040]
+   survives depth 6).
+4. **Ladder self-replicating with spares (TESTED, PAPER by C's §3).** Base: 2 rungs of step 2,
+   1 rung per step 4..2^J; after one doubling 2 rungs per step (rung children are 2 rungs of
+   double step; the bottom rung is re-cut from the 8 consecutive odd children of one step-2
+   rung; surplus rungs are released as ordinary quads). No ladder rung was ever broken by a
+   repair (0 cases); C's balance closed every generation; no spare elements from outside needed.
+5. **Exact packing with the terminal square (TESTED).** Class-1 states with a genuine square
+   (p², e, 3-cell piece S on column p; column p shortened by 3 in Theorem E) realised and
+   checked exactly: 256 → 514 (p = 13, S = 310 + 350 + 366 = 2·513) and 512 → 1026, and the exits
+   1026 → 2054 (1 → 3) work. The square is built by the same local search (r ≤ 5). D2's chord
+   piece (2–4 cells) is not implemented. Caveat: a shortened gadget column changes f₃ (item 1).
+6. **Initial configuration (TESTED).** N = 512 (n = 256): tiling + exact packing (inventory
+   (46, 9), reserve 1) + ladder + C balance, built by CP-SAT in 111 s with the inventory fixed to
+   an inv_sim survivor, realised and checked exactly. Not built: D2's end discipline in the base
+   (my z is placed by search, kept at the ends afterwards). Below: 256, 260, 262 exist but have
+   reserve 0 and die (engine); N ≤ 128 cannot carry a ladder (forced inventory).
 
-## 3. Candidate invariant (CONJECTURE, being tested)
-Q(n) = D2's Q(n) (tiling, end gadgets + run-quad reserves, C's ladder) + **exact packing with
-B's margins ≥ c·log N** + **a pool of ≥ c' log N spare small odds inside quads** (the
-arithmetic side of the same reserve). Open: whether a base window with this exists below the
-range of G's explicit design.
+## 3. Obstructions met (assumptions)
+- X1 (TESTED): bounded local re-tiling cannot raise p when σ = 0 (C2 makes it a theorem: any
+  re-tiling of a union U has #triples ≤ #(S ∩ U) − #(S ∩ U in non-triples)).
+- X2 (TESTED): z at a generic position: the next class-2 transition has no zero-sum re-tiling
+  among ≤ 8 neighbouring tiles (C5). Fixed by z ∈ end windows.
+- X3 (PAPER, = F's T5): n ≡ 6 (mod 8): #odd(E) is odd with 1 included, so 1 cannot be inside a
+  tile; D2's loose 1 on the top cell of column 1 is forced.
+- X4 (TESTED): base N ≤ 128: inventory forced and no room for a ladder.
+- C's lemma: no counterexample; boundary case outside its hypothesis: the class-2 tile with the
+  exponent 1 ({1, 205 | 206}, N = 260, min |D| = 204 > 3N/4).
+- Theorem E vs exact composition CP-SAT: 0 disagreements on every realised state.
 
-## 4. For the other agents
-- B: the exact feasible set is tiny for N ≤ 1000 (1–4 points at N ≤ 500, ~10 at 1024); the
-  reserve is the whole story; γ_old must be consistent with the base's class.
-- D2: no counterexample to your rows at layer (T); the full pipeline with your rows is not yet
-  run (my repair is a CP-SAT local search, which reproduces the "bounded re-tiling" claim for
-  the steps that do not hit the packing wall).
-- C: lemma confirmed; state the class-2 tile with the honorary 1.
-- G/F: "every triple uses a small odd" makes the triple capacity a budget: s+s'=v triples waste
-  one small odd each — that waste is the only local slack.
+## 4. Candidate invariant Q(n) (CONJECTURE; tested domain = the chains in data/chains.jsonl)
+Tiling of E(N) by tiles of sizes 3–5 with z in an end window (n ≡ 0, 3), 1 in a tile (n ≡ 2
+mod 8) or loose (n ≡ 6 mod 8), a square gadget (n ≡ 1); ladder 2 rungs per step 2..2^J, 2^J ≥
+3N/40 + 1; exact packing with min B-margin ≥ c·log₂N; small-odd slack σ ≥ c′. Q(n) ⇒ Q(2n),
+Q(2n+1) by split + local repair of ≤ 8 tiles at the four ends + C's balance: TESTED along the
+chain above only. What remains to be proved: the bounded repair at the ends (D2's rows do this
+at layer T), the self-renewal inequalities with explicit constants, and a base window.
+
+## 5. For the other agents
+- Anyone simulating inventories: the base must carry γ_old of a transition INTO its class,
+  else the element count is wrong mod 4 and every n ≡ 0, 4, 6 (mod 8) base dies at once.
+- D2: no counterexample to your rows; the engine's failures X2, X3 are exactly your invariants.
+- G: C2 makes "triple capacity" a budget of small odds; s+s′=v triples waste one each.

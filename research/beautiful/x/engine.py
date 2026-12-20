@@ -1072,6 +1072,8 @@ def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C',
         for r in range(0, rmax + 1):
             if strategy == 'ends':
                 extra = near[:r]
+            elif strategy == 'four-ends':
+                extra = list(dict.fromkeys(endall + near[:r]))
             elif strategy == 'steer':
                 extra = list(dict.fromkeys(near[:4] + evq[:2 * r + 2]))
             else:
@@ -1087,7 +1089,9 @@ def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C',
         return None, None, None, None
     evq = [i for i in near if len(new.tiles[i]) >= 4 and any(v % 2 == 0 for v, s in new.tiles[i])
            and any(v < N2 // 2 for v, s in new.tiles[i])]
-    for strategy in ('ends', 'ends+eighths', 'steer'):
+    ew = end_window(N2, 6)
+    endall = [i for i in cand if any(v in ew for v, s in new.tiles[i])]
+    for strategy in ('ends', 'four-ends', 'ends+eighths', 'steer'):
         res, extra, F, r = attempt(strategy, H)
         if res is not None:
             log['strategy'] = strategy

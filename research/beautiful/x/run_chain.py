@@ -1,7 +1,7 @@
 """Random chains n -> 2n / 2n+1 from a stored base state; every generation is realised and
 checked against the original statement. Usage: run_chain.py BASEFILE SEED NMAX [pattern]
 pattern: string of 0/1 (0: 2n, 1: 2n+1) to force a path; default random."""
-import sys, json, gzip, random, time
+import sys, os, json, gzip, random, time
 from engine import *
 
 base, seed, NMAX = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
@@ -44,3 +44,4 @@ while True:
         break
     st = new
     step += 1
+    json.dump(st.to_json(), gzip.open('/tmp/claude-0/s/745849741750/state_%s_%d_N%d.json.gz' % (os.path.basename(base), seed, st.N), 'wt'))
