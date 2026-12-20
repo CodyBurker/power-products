@@ -10,11 +10,13 @@ sums, so every leftover exponent (*crumb*) goes alone on a cell `2^j` of column 
 the classes `n mod 8`, the bit `h`, the window quad, the hole pair, the 1-triple, `1^(2^t)` and the
 parity lemmas disappear; only `d = #cells − #exponents ∈ {−1, 0, +1}` (`n mod 4`) remains.
 
-**Stage 1 (this directory, 2026-12-20): everything that does not depend on how the triples, fives
-and sixes are generated.** It is LEAN. **It is not a proof of the conjecture**: no layout, no
-cover, no position and no balance statement of the candidate exists in Lean yet (stage 2, after
-the orchestrator confirms the generator). Branch `exp/fc-lean` (from `exp/free6-lean`); `LN/`,
-`Slide/`, `Free6/`, `PowerProducts*`, `Certs/` are untouched; `FC/` imports only `LN/`.
+**Where we are (2026-12-20).** Stage 1 — everything that does not depend on how the triples,
+fives and sixes are generated — is LEAN (`Frame`, `Crumbs`, `Shed`). Stage 2 has started: the
+layout (`FC/Layout.lean`, definitions only) is written and TESTED end to end (section "Stage 2"
+below). **There is no Lean proof of the conjecture by this candidate yet**: cover, position and
+balance of the layout are OPEN. Branch `exp/fc-lean` (from `exp/free6-lean`); `LN/`, `Slide/`,
+`Free6/`, `PowerProducts*`, `Certs/` are untouched. `Frame`, `Crumbs`, `Shed` import only `LN/`;
+`Layout` also imports `Slide.Layout` (for `Slide.sqp`, the odd square root, only).
 
 ## Build and check
 
@@ -172,3 +174,53 @@ On the 340 values `n ≥ 4096`: `d = −1, 0, +1` occur 85, 170, 85 times; `r` t
 0..9; `use 1 ∈ {4, 8, 12, 16}`; the largest `torque cr / 2n` is 29.7 (bound: 45). So the generic
 statements of stage 1 fit C's construction for the three values of `d`. The scale hypotheses
 (`hg`, `hE`, `hpar`) are not tested here.
+
+## Stage 2 — the layout (`FC/Layout.lean`) and its end-to-end validation
+
+`FC/Layout.lean` (definitions only; the authoritative statement of the construction): the
+free-column version of Free Sixes with C's generators (fold + slide, fives from fold triples,
+free sixes); `FC.Params` (`n, σ, τ, m, F, H, p`), `params n`, no `h`, `ε`, `ι`, `θ`, `z`, window,
+hole pair, 1-triple: `c = |S| − m − 2·dn`, `a = m − c`; fold `s_i = σ + 2i`,
+`v_i = 2σ + 4(a − 1 − i)`, `b_i = s_i + v_i` (`+ 4` for the fives `i < F`); slide
+`s′_j = σ + 2a + 2j`, `b′_j = τ + 2 + 2j`, `v′_j = s′_j + b′_j`; square `(p², n)`, `(p, 2n)` with
+`p = sqroot n` = the largest odd `p` with `p² ≤ 3n/2`; free runs `Os = [R1] ++ R23 ++ [dom, R4]`
+(R23 split at the hole `p²` when `d = −1`), `Vs = [W]`; closure by `FC/Shed.lean` with
+`f = F + H`; `cr` = `2^t` (`d = +1`) ++ `crumbsOf Os Vs f`, sorted decreasingly (largest on the
+cell 1); the switch (fold triple `i = F`) by the parity of `Σ D + torque cr`. The chain table is
+in the header of the file.
+
+Deviations from C's `build_fc.py` (the Lean definition is authoritative):
+
+1. Fives take the first `F` pairs of difference 4 of `D4` (V-dominoes from the bottom of W, then
+   re-cuts), the sixes the next `H`, and the sixes' AP blocks are the first `H` AP quads that are
+   not re-cut, bottom-up (builder: sixes take the first `H` V-dominoes and blocks from the top of
+   R23; fives the rest).
+2. Re-cuts bottom-up (builder: from the top). The odd O-domino that is shed is the last leftover
+   domino in the order of the runs (builder: the top O-domino of all runs); the odd pair of
+   difference 4 is the last of `D4`.
+3. The hole `p²` is assumed to lie in R23 (builder: wherever it is free).
+4. The crumbs and the square are a fixed offset of the scale (the builder's `--offset` mode); the
+   five is in LN's order `fiveBlock`.
+
+**Validation (TESTED, discovery tools).** `lake env lean --run FC/TestLayout.lean check lo cnt
+[step]` evaluates every hypothesis of the frame theorem `solution_of_crumbs` on the layout
+(`room`, `l3..l4`, `c3 c5 c6`, `hexps` by sorting, `hF`, `hK`, `hM`, `hsmall`, `hE`, `hpar`);
+`… dump lo cnt [step] | python3 scripts/fc_verify.py` builds the solution from the Lean inventory
+(columns packed as in the frame theorem, greedy with the crumbs' torque as offset, bank) and
+**checks it exactly against the original statement** (the numbers `1..2n` once each, `n` powers,
+equal products prime by prime).
+
+| n | hypotheses (`check`) | exact check of the solution (`fc_verify.py`) |
+|---|---|---|
+| 150..1200 (1051 values) | 24 failures: `hE` (and `room`) at 150, 166, 182, 198, 214, 230, 246, 266, 282, …, 426 (step 16) and `hE` at 161; `room` only at 442, 458, 474, 490, 506 | 1032 ok; 19 failures = exactly the 19 values with `hE` false ("bank: residual unreachable"); every `n ≥ 427` ok |
+| 4096..4351 (256 values, every residue mod 256) | 0 failures | 256 ok |
+| 5000 + 7i, i < 128 | 0 failures | 128 ok |
+| 8185..8200, 16378..16393, 65530..65545 (around powers of two) | 0 failures | 48 ok |
+| 30000 + 13i, i < 32; 100000..100007; 250000..250003 | 0 failures | 44 ok |
+
+So for every tested `n ≥ 4096` (476 values, the three values of `d`) all hypotheses hold and the
+solution built from the Lean layout is exactly right; in [150, 1200] the layout itself never
+fails — the failures are the offset hypothesis `hE` for 19 values `n ≤ 426`, and `room` (the
+frame needs `3 ≤ use 1`; for `n ≡ 6, 10 (mod 16)`, `n < 512`, column 1 is all crumbs, `use 1 = 0`,
+which the Python packing accepts but `solution_of_inventory_offset` does not). Control: changing
+one exponent of the dump, or swapping two crumbs of different size, makes `fc_verify.py` fail.
