@@ -26,6 +26,8 @@ literal below is tied to the rules by a kernel-checked theorem (`decide`/`rfl`; 
 * `example_main`: the whole chain in one statement.
 -/
 
+set_option maxRecDepth 100000
+
 namespace PowerProducts.Example.Slide39
 
 open PowerProducts PowerProducts.TileFrame PowerProducts.Slide PowerProducts.Example

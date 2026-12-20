@@ -153,6 +153,7 @@ def gen (ver : String) (n : ℕ) : String := Id.run do
     "* `solution : Solution n` of the original specification with these sides (`valid`, `eqProd` by\n" ++
     "  `decide`), and `toSolution_lhs/rhs`: the frame theorem's own solution has the same sides;\n" ++
     "* `example_main`: the whole chain in one statement.\n-/\n\n"
+  s := s ++ "set_option maxRecDepth 100000\n\n"
   s := s ++ s!"namespace PowerProducts.Example.{modName}\n\n" ++
     "open PowerProducts PowerProducts.TileFrame PowerProducts.Slide PowerProducts.Example\n\n"
   -- columns

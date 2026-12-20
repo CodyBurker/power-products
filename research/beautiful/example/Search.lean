@@ -130,9 +130,26 @@ def line (ver : String) (n : ℕ) : String :=
 
 end EXSearch
 
+/-- which optional steps are active at `n` (slide version), for passing `n`:
+`lean --run … Search.lean`-independent entry point `flagsMain` is used via `FLAGS=1` -/
+def EXSearch.flags (ver : String) (n : ℕ) : String :=
+  let P := params n
+  let I := if ver = "free6" then EXSearch.free6Inv n else EXSearch.slideInv n
+  let win := if ver = "free6" then Free6.win P else P.win
+  let rec_ := if ver = "free6" then Free6.recuts P else P.recuts
+  let sw := (P.core.map (wsum 0)).sum + wsum 0 (tripleBlock P.sF P.vF)
+  let swActive := if ver = "free6" then
+      decide (Free6.switch P ≠ tripleBlock P.sF P.vF) else decide (P.switch ≠ tripleBlock P.sF P.vF)
+  let _ := sw
+  s!"{ver} n={n} ok={EXSearch.tilingOK I} r8={n % 8} h={P.h} t6={P.t6} win={win} recut={rec_} square={P.ε} " ++
+  s!"holepair={P.holePairs.length} oneTriple={P.ι} zv={P.zv} theta={P.θ} two^t={if n % 8 = 6 then 1 else 0} " ++
+  s!"switch={if swActive then 1 else 0} F={P.F} H={P.H} K={I.bank.length}"
+
 def main (args : List String) : IO Unit := do
   let ver := args.getD 0 "slide"
   let lo := (args.getD 1 "3").toNat!
   let hi := (args.getD 2 "40").toNat!
   for n in List.range' lo (hi + 1 - lo) do
-    IO.println (EXSearch.line ver n)
+    if args.getD 3 "" == "flags" then IO.println (EXSearch.flags ver n)
+    else IO.println (EXSearch.line ver n)
+
