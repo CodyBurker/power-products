@@ -301,7 +301,29 @@ def close(free, F, zpar, hole, N, info):
     return pairs + d2 + d4, z
 
 
+def show(n):
+    """Print the layout and the closure for one n (worked example of CLOSURE.md)."""
+    import parity
+    f, info = build(n)
+    assert check(n, f) == "ok"
+    d = parity.design(n)
+    N = 2 * n
+    print(f"n = {n} (n mod 8 = {n % 8}), N = {N}: sigma = {d['sigma']}, tau = {d['tau']}, "
+          f"m = {d['m']}, F = {d['F']}, H = {d['H']}, p = {info['p']}")
+    print(f"slides: h = {info['h']} (c = {info['c']}, a = {info['a']}), six block starts at "
+          f"y0 = x0 {info['six']:+d} = {info['x0'] + info['six']}, "
+          f"top: N - 1 loose = {n % 8 in (1, 2, 4, 7)}; z = {info['z']}")
+    print("free O-runs (bottom, length):", info['runsO'])
+    print("free V-runs (bottom, length):", info['runsV'])
+    print(f"hole pair used: {info['holepair']}; window quad used: {info['swap']}; exact check: ok")
+
+
 if __name__ == "__main__":
+    if '--show' in sys.argv:
+        for x in sys.argv[1:]:
+            if x.isdigit():
+                show(int(x))
+        sys.exit()
     flags = [a for a in sys.argv[1:] if a.startswith('-')]
     args = [int(x) for x in sys.argv[1:] if not x.startswith('-')]
     big = '--big' in flags

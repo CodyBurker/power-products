@@ -120,21 +120,21 @@ group exactly (integer row reduction of all quad relations): see §6.
 The orchestrator asked for "a union of long runs is a union of quads iff [congruences]". As
 stated this is false, already for one chain and two runs: X = {0} ∪ {g, g+1, g+2} (g odd)
 satisfies both conditions of Theorem 2, and is a quad only for g = 1. The same with long runs:
-[0, L) ∪ [g, g + L′) with L, L′ odd, L + L′ ≡ 0 (mod 4), g odd, and g > 3(L + L′): a quad
-containing elements of both runs has two elements in each (three in one run would force the
-fourth within distance L + L′ of it), and then both runs keep an odd number of elements for
-quads lying inside one run — impossible, as the runs are odd. Hence: congruences decide *signed*
-tilings (Theorem 2); honest tilings need every odd run to have a partner and a host within
-reach. The correct general statements are T3 (even runs: congruences + one window) and T5
+X = [0, L) ∪ [g, g + L′) with L, L′ odd, L + L′ ≡ 0 (mod 4), g odd (both conditions of Theorem 2
+hold) and g ≥ L + L′. If a quad a < c < d < b had three elements in one run and one in the
+other, the lone element would be a or b, and c − a = b − d would be at once ≥ g − L + 1 (a gap
+between the runs) and ≤ max(L, L′) − 1 (a gap inside a run): impossible. So every quad meets
+each run in 0, 2 or 4 elements, and an odd run cannot be exhausted. Hence: congruences decide
+*signed* tilings (Theorem 2); honest tilings need every odd run to have a partner and a host
+within reach (in one chain: within the length of a run; a second chain extends the reach). The correct general statements are T3 (even runs: congruences + one window) and T5
 (intervals of Z∖4Z: an exact iff).
 
 ## 3. Closing a union of runs: the moves (PAPER)
 
-d = 2 in O, d = 4 in V. Offsets are counted in chain steps from the bottom of a run. Removing
-elements at offsets (even, odd) with nothing removed between them... more precisely: removing a
-set of elements from an even run leaves even runs iff the removed offsets, in increasing order,
-are alternately even and odd, starting with even. For an odd run: iff they are even, odd, even,
-…, even (an odd number of them).
+d = 2 in O, d = 4 in V. Offsets are counted in chain steps from the bottom of a run.
+*Offset rule*: removing elements from an even run leaves even runs iff the removed offsets, in
+increasing order, are alternately even, odd, even, odd, … (an even number of them); from an odd
+run, iff they are even, odd, …, even (an odd number).
 
 ### 3.1 The five moves
 
@@ -172,9 +172,9 @@ of w + 1, w − 1 is at an even offset. If w + 1 is: {w + 1, w + 3} is a domino 
 {w, w + 4 ‖ w + 1, w + 3} is a quad. If w − 1 is: {w − 1, w + 1}, {w + 3, w + 5} are dominoes;
 replace them by the quad {w, w + 4 ‖ w − 1, w + 5} and the domino {w + 1, w + 3}. Either way
 one V-domino is used and the number of O-dominoes drops by one: apply (a) to the rest.
-(c) is the type law: o₁(X) = o + |P|·(0 or 2)/… — precisely, a hole pair has two elements of
-one class, so o₁(X) ≡ o (mod 2), and the fives' pairs (difference 4: V-pairs or same-class
-O-pairs) do not change the parity of o₁ of the remainder. ∎
+(c) is the type law: every O-domino has exactly one element ≡ 1 (mod 4) and a hole pair has
+0 or 2, so o₁(X) ≡ o (mod 2); the f pairs of difference 4 are V-pairs or same-class O-pairs
+and do not change the parity of o₁ of what is left for the quads. ∎
 
 ### 3.3 The discrete intermediate-value principle (repairs; not needed in §4)
 
@@ -299,10 +299,12 @@ taken at the bottom of W: {W₀, W₀ + 4 ‖ W₀ + 1, W₀ + 3} if t = 1 and
    them leaves even runs. If p² is an end of R1 there is one side, of even length. ∎
 
 *Why z may be put where the rule says.* The loose exponent exists iff n mod 8 ∉ {2, 6} (cells
-vs exponents, G §1). The count of free exponents is then odd, and by 1.–5. the only odd run
-(with θ = 0) is R4 in the classes 1, 4, 7 and W in the classes 0, 3, 5: z is *forced* to come
-from that chain (this re-proves F's parity rule for z and decides the class n ≡ 1), and taking
-the top element keeps a run a run.
+vs exponents, G §1). By 1.–5., before z is removed the only odd run is R4 (the O chain) in the
+classes 1, 4, 7 and W (the V chain) in the classes 0, 3, 5; removing its top element keeps a
+run a run. This agrees with the forced parity of z (every tile has an even number of odd
+elements, the gadget (p²)^e = p^(2e) has two odd exponents outside the tiles, so z is odd iff
+the O chain has odd length (N − 1 − σ)/2 + 1, i.e. iff n mod 8 ∈ {1, 4, 7}); in particular the
+class n ≡ 1 is decided: z is odd for n ≡ 1 and even for n ≡ 5 (mod 8).
 
 ### 4.3 What each slide toggles (the answer to "can the odd runs be prevented?")
 
@@ -320,8 +322,9 @@ the square. (TESTED: with the hole in R2 or R3 instead of R1 and the rules "(h):
 
 **Yes: the problematic runs are prevented by construction.** The run parities never depended
 on the fluctuating counts m, F, H — only on n mod 8 — and v3.0's search was walking a
-deterministic 8-row table in which R4 (classes 1, 2, 4, 7) and R2/R3 (classes 0, 3, 6) were
-left odd. The 21 failures (n ≡ 5 mod 8: R1 odd, alone in S) were the missing slide (h).
+deterministic 8-row table (TESTED, n ∈ [700, 2000), LOG) in which R4 (classes 1, 2, 4, 7) and
+R2, R3 (classes 0, 3, 6) were left odd and then repaired. The 21 failures of commit bb02613
+(all n ≡ 5 mod 8, G §11) had R1 odd, alone in S: the missing slide (h).
 
 ### 4.4 Positions (PAPER via G's Lemma C3; TESTED exactly)
 
@@ -331,7 +334,7 @@ The obligations are: c ≥ 1; 2 ≤ F ≤ a; |R2|, |R4| ≥ 0; |R3| ≥ 4; |W| �
 
     c ≥ N/24 − λ − 4,   c ≤ N/24 + λ + 2,   a ≥ N/24 − 2λ − 3,   a ≤ N/24 + 2λ + 4,
     |W| − 1 ≥ N/40 − 3λ − 5,  a − F ≥ N/40 − 3λ − 3,  |R2| ≥ N/24 − 5λ − 12,
-    |R3| ≥ N/20 − 6λ − 6,   |R4| ≥ N/24 − 4λ − 13,
+    |R3| ≥ N/20 − 6λ − 7,   |R4| ≥ N/24 − 4λ − 13,
     square: p² > N/2 − 4√(N/2) − 4, so p² ∈ R1 as soon as 2c ≥ 4√(N/2) + 6,
             i.e. N/12 − log₂N − 14 ≥ 2.83√N + 6.
 
