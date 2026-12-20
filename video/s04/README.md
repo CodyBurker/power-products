@@ -29,12 +29,25 @@ Source material (read-only):
 | 0.6–5.2 s | chapter 04; S03’s equation/tallies dissolve; the 22 rack tiles brighten and breathe together; `n = 11` returns to full strength |
 | 5.6–9.8 s | tile 6 lifts out of the rack and decomposes as `6 = 3 × 2¹` with “odd part” and “power of two” labels; returns to the rack |
 | 9.8–25.2 s | level axis appears; tile 1 and the chain 1→2→4→8→16 climb into column 1 with transient `×2` step labels; then 3→6→12; then 5, 10, 20; 7, 14; 9, 18; the rest cascade up to 21 alone; odd-part labels and the caption “bottom row: odd part · one step up: ×2” |
-| 25.2–46.4 s | **column 5**: others dim; 5, 10, 20 become cool-blue base tiles; an orange brace and “one 5 in each” label expose the shared factor 5; exponent badges 9 (R), 22 (L), 13 (R) attach; tally `5: 9 + 13 = 22 ✓` builds on the spoken numbers |
+| 25.2–46.4 s | **column 5**: others dim; the gold “exponents” pool box appears and the nine exponents not in column 7 (9, 11, 13, 15, 17, 18, 19, 21, 22) physically leave their columns and gather in it; 5, 10, 20 become cool-blue base tiles; an orange brace and “one 5 in each” label expose the shared factor 5; the SAME tokens 9, 13 and 22 move from the pool onto badges on 5 (R), 20 (R) and 10 (L); tally `5: 9 + 13 = 22 ✓` builds on the spoken numbers |
 | 47.0–64.1 s | **column 7**: 7 and 14 highlighted; ghost 28 at level 2 crossed out with “> 22”; two `e` badges (L on 7, R on 14) appear; captions “inside column 7, the two exponents must match” and “but one number cannot be used twice”; the second `e` is crossed out |
 | 64.5–75.5 s | thinking pause: question “How many cells to balance a column?” holds above the column-7 obstruction; 5 s of scripted silence with nothing moving |
 | 75.5–87.4 s | rule card: 1 cell (needs exponent 0, ✗), 2 cells (same e twice, ✗), 3 cells (a + b = c, ✓); a and b pulse as “two exponents on one side”, c as “their sum on the other” |
-| 87.4–103.9 s | **the reveal**: columns 1, 3, 5 become bases and keep their cells; all other numbers turn warm-gold and fly into the “exponents” pool box; the 7 tile stays behind, is highlighted on “Seven doesn’t vanish”, flies to a reserved pool dock, then arcs over the board and lands as the blue-rimmed exponent badge on 3 → 3⁷; the S03 gold ring fades as it locks in |
-| 104.0–127.0 s | “a choice” badge; 21 = 3 · 7 illustrates another source of sevens; common odd-part brackets with 3 / 5 chips on columns 3 and 5; badges 18 (R) and 11 (L) complete 3⁷, 6¹⁸, 12¹¹; tallies `3: 7 + 11 = 18 ✓`, `5: 9 + 13 = 22 ✓`; a sweep greys/strikes the odd parts with “odd parts cancel — all at once”; final row `2: only the twos remain`; fade |
+| 87.4–103.9 s | **the reveal**: columns 1, 3, 5 become bases and keep their cells; 14 leaves column 7 for the “exponents” pool (the other nine exponent tokens have been in it since the column-5 beat); the 7 tile stays behind, is highlighted on “Seven doesn’t vanish”, flies to a reserved pool dock, then arcs over the board and lands as the blue-rimmed exponent badge on 3 → 3⁷; the S03 gold ring fades as it locks in; the pool then holds exactly 11, 14, 15, 17, 18, 19, 21 |
+| 104.0–127.0 s | “a choice” badge; 21 = 3 · 7 illustrates another source of sevens; common odd-part brackets with 3 / 5 chips on columns 3 and 5; the SAME pool tokens 18 (R) and 11 (L) fly from the pool to finish 3⁷, 6¹⁸, 12¹¹; tallies `3: 7 + 11 = 18 ✓`, `5: 9 + 13 = 22 ✓`; a sweep greys/strikes the odd parts with “odd parts cancel — all at once”; final row `2: only the twos remain`; the pool shows exactly 14, 15, 17, 19, 21; fade |
+
+## Tile conservation invariant
+
+Every number 1…22 is a single physical token that lives in exactly one of:
+`board`, `pool`, or `badge:<base>`.  The shared module
+`video/tile_invariants.py` (`TileLedger`, `check_tile_conservation`) enforces
+it; `video/s04/tile_plan.py` encodes this scene’s choreography and final pool
+`{14, 15, 17, 19, 21}`.  The scene updates the ledger on every move, runs a
+live-mobject audit at each assignment beat and at the end, and writes
+`build/tile_audit.json`; `qa_check.py` fails the gate if the plan, the scene
+audit, or the 1…22 registry breaks.  Future S0x scenes should reuse the same
+module (see its docstring).  The dimmed S03 end-state equation at t = 0 is a
+marked `echo_snapshot` decoration, not an active token.
 
 ## Mathematical data and verification
 
@@ -117,12 +130,15 @@ video/s04/
   align_words.py        per-clip faster-whisper word cues -> timing.json
   components.py         palette, NumberTile, FactorChip, PowerSlot, ExpBadge, check path
   s04_scene.py          the complete Manim scene (data-driven, cue-driven)
+  tile_plan.py          S04 token choreography + final pool audit (shared data)
   contact_sheet.py      timestamped frame extraction + PIL contact sheets
   qa_check.py           arithmetic / column structure / timeline / container / A-V gate
   download_models.sh    local Kokoro model download
   render.sh             reproducible end-to-end pipeline
   requirements.txt      pinned Python dependencies
 ```
+
+Shared: `video/tile_invariants.py` (tile-conservation invariant used by S04 and available to later scenes).
 
 ## Review notes and known limitations
 
