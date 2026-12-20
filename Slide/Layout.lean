@@ -1,4 +1,4 @@
-import LN.Families
+import LN.LayoutBlocks
 import LN.Board
 import LN.Greedy
 
@@ -237,12 +237,9 @@ def oDom0 : ℕ := (P.r1Pieces.map Prod.snd).sum + P.r2Len / 2 + P.r3Len / 2 + 1
 def win : ℕ := P.oDom0 % 2
 
 /-- the window quad at the bottom of W, written from `r = r3Start`:
-`t6 = 1`: `{r+3, r+7 ‖ r+4, r+6}`; `t6 = 0`: `{r+1, r+5 ‖ r, r+6}` -/
-def windowBlock : Block :=
-  if P.t6 = 0 then
-    [(P.r3Start, false), (P.r3Start + 1, true), (P.r3Start + 5, true), (P.r3Start + 6, false)]
-  else
-    [(P.r3Start + 3, true), (P.r3Start + 4, false), (P.r3Start + 6, false), (P.r3Start + 7, true)]
+`t6 = 0`: `{r+1, r+5 ‖ r, r+6}` (`winLA0`, `D = −7`); `t6 = 1`: `{r+3, r+7 ‖ r+4, r+6}` (`winLA1`,
+`D = 5`) -/
+def windowBlock : Block := if P.t6 = 0 then winLA0 P.r3Start else winLA1 P.r3Start
 
 /-- R3 as even runs: whole, or (window used) one left-over domino and the rest from `r + 8` -/
 def r3Pieces : List (ℕ × ℕ) :=
@@ -336,8 +333,9 @@ def pieces : List Piece :=
    else if P.n % 8 = 2 then [] else [Piece.loose P.z]) ++
     (if P.ε = 1 then [Piece.square P.p P.e] else [])
 
-/-- bound for `|D|` of the mirrored blocks: `M = 3N` -/
-def M : ℤ := 6 * P.n
+/-- bound for `|D|` of the mirrored blocks: `M = 15N` (a block has at most 6 entries, each `≤ N`,
+at offsets `0..5`; the actual maximum is below `2N`) -/
+def M : ℤ := 30 * P.n
 
 end Params
 

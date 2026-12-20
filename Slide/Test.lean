@@ -1,11 +1,11 @@
-import Slide.Layout
+import Slide.Spec
 
 /-!
 # Test harness for the slide design (agent LA) — a discovery tool, NOT a proof
 
 `check n : List String` evaluates, for one `n`, every hypothesis of
-`solution_of_inventory_unsorted` on the inventory of `Slide/Layout.lean` and returns the names of
-the hypotheses that fail (`[]` = all hold). Permutations are tested by sorting. `info n` prints
+`solution_of_inventory_unsorted` on the inventory of `Slide/Layout.lean`, and every spec of
+`Slide/Spec.lean`, and returns the names of those that fail (`[]` = all hold). Permutations are tested by sorting. `info n` prints
 the parameters for comparison with `closure.py` / `parity.py` (exp/beauty-cl).
 
 Nothing in this file is used by any theorem. The `#eval`s are kept small; larger sweeps are run
@@ -51,7 +51,14 @@ def checks (n : ℕ) : List (String × Bool) :=
     ("hK", decide (2 ≤ P.bank.length)),
     ("hM", P.Fl.all fun b => decide (absD b ≤ P.M)),
     ("hsmall", decide (P.M ≤ 10 * K + ((P.Fl.map absD).filter (fun d => decide (d ≤ 10 * K))).sum)),
-    ("hpar", (P.Fl.map (wsum 0)).sum % 2 == 0) ]
+    ("hpar", (P.Fl.map (wsum 0)).sum % 2 == 0),
+    -- the specs of `Slide/Spec.lean` (CoverSpec is "hnum" above, tested by sorting)
+    ("CountSpec", decide (CountSpec n)),
+    ("PackSpec", decide (PackSpec n)),
+    ("BoardSpec", decide (BoardSpec n)),
+    ("PositionSpec", decide (PositionSpec n)),
+    ("ParitySpec", decide (ParitySpec n)),
+    ("BalanceSpec", decide (BalanceSpec n)) ]
 
 /-- names of the failing hypotheses (`[]` = all hold) -/
 def check (n : ℕ) : List String := ((checks n).filter fun x => !x.2).map Prod.fst
