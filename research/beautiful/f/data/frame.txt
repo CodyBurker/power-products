@@ -51,3 +51,4 @@
 88 n mod 4 = 0  OPTIMAL (verified)
 90 n mod 4 = 1  NO_SQUARE_COLUMN 
 90 n mod 4 = 1 spec345 OPTIMAL (verified)
+92 n=6 mod 8 skipped (impossible by A2)

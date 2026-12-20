@@ -107,8 +107,8 @@ n ≡ 4, 7 (mod 8). Per transition (cells to fill at M minus cells covered by th
   u = 2·|signed subset sum|).
 * n ≡ 4 (8) → 2n: z odd, z' even: the two odd children MUST both enter tiles and an even z' must
   leave one: "two odd in, one even out" (forced by T5).
-* n ≡ 3 (8) → 2n+1 (≡ 7): z even, z' odd, new 2N+1 odd: +2 cells; z' = 2N+1 forced unless the
-  even domino is split differently.
+* n ≡ 3 (8) → 2n+1 (≡ 7): z even, z' odd, new 2N+1 odd: +2 cells; either z' = 2N+1 and the even
+  domino is tiled, or z' is an odd exponent taken out of a tile (TESTED: both occur).
 * n ≡ 7 (8) → 2n+1: z odd, z' odd, new 2N+1: three odd free elements, two of them must be tiled.
 So EVERY transition re-tiles at least one child tile; no transition is "pure doubling + bookkeeping".
 **D2 (TESTED, `gen.py`, exact CP-SAT; one frame solution at N, fixed split signing per tile).**
@@ -121,13 +121,22 @@ tiles intact (layers T + C; layer L checked afterwards by CP-SAT with free mirro
 | 32 → 64 | 22 (even) | 1 | ≥ 3 (R ≤ 2 infeasible) |
 | 40 → 80 | 25 (odd) | 2 | ≥ 5 of 10 (R ≤ 4 infeasible) |
 | 48 → 96 | 26 (even) | 2 | ≥ 4 of 12 (R ≤ 3 infeasible) |
+| 56 → 112 | 39 (odd) | 2 | – |
+| 64 → 128 | 50 (even) | 1 | **1** (the repaired inventory (11,2) happens to be packable) |
+| 22 → 46 (odd step) | 14 (even) | 2 | (the R = 2 solution is packable) |
+| 30 → 62 (odd step) | 9 (odd) | 1 | – |
+| 38 → 78 (odd step) | 26 (even) | 1 | – |
+| 46 → 94 (odd step) | 23 (odd) | 1 | – |
+| 54 → 110 (odd step) | 34 (even) | 2 | – |
+| 62 → 126 (odd step) | 51 (odd) | 1 | – |
 
 Why (exact DP, `gen.packset`): the exactly packable inventories (p, q) are single points here —
 N = 24, 32, 40, 48: (1,0), (2,1), (2,1), (3,2); at 2N: (3,2), (6,1), (7,2), (10,1); doubled: (2,0),
 (4,2), (4,2), (6,4). The doubled inventory misses the target by up to +4 threes / −3 fives (digit
 corrections at short heights), and every extra triple costs a re-tiling.
 
-Reading: the ARITHMETIC interface costs 1–2 tiles (z even / z odd, as D1 predicts); at small N the
+Reading: the ARITHMETIC interface costs 1–2 tiles in all 13 transitions (both N → 2N and the odd
+step N → 2N+2; R = 0 is always infeasible, as D1 proves); at small N the
 GEOMETRIC interface is the expensive one — the doubled inventory is not packable at M and most
 tiles must change size. This is Agent B's rigidity (|F| = 1 for N ≤ 256; reserve needed), seen in
 the frame. **Collision found:** at N ≤ 64 the three mechanisms are not compatible without
