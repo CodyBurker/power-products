@@ -67,7 +67,9 @@ D = Σ (offset in tile)·(signed value), does not depend on where the tile sits 
 | 2 | 1 is not a base: **1 is an exponent** in the triple {1, b ‖ b+1} | levels 1..t | — |
 | 6 | 1^(2^t): the top cell 2^t becomes the exponent of 1 | levels 1..t−1 | — |
 
-Here t = ⌊log₂N⌋. Why: #bases − #exponents = 0, −1, +1, 0 for n ≡ 0, 1, 2, 3 (mod 4). n ≡ 1: one
+Here t = ⌊log₂N⌋. Why: #bases − n = 0, −1, +1, 0, i.e. **#bases − #exponents = 0, −2, +2, 0** for
+n ≡ 0, 1, 2, 3 (mod 4) (corrected 2026-12-20 after Agent LN; the earlier text said "#bases − #exponents
+= 0, −1, +1, 0"; PROOF.md Lemma 1.3). n ≡ 1: one
 base short, the square p² (an exponent) becomes a base with exponent σ, and the cell p takes 2σ
 on the other side ((p²)^σ = p^(2σ)), at level 0 of column p, which keeps height L_p − 1.
 n ≡ 2: one base too many, so one base becomes an exponent; that it can be the number 1 inside a
@@ -385,3 +387,13 @@ written out symbol by symbol here; it is the mechanical part. (G2) The geometric
 §5.4 are argued at density level; an explicit N₀ (like round 2's `ineq.py` corner check) is not
 yet computed for the v3.1 inequalities. (G3) The frame lemma and Lemma C3 are cited/argued as in
 round 2. (G4) The worked small example is the output of `tiling3.py -v` (no hand example yet).
+
+**Status after owner's adjustment 3 (2026-12-20).** v3.1 is the *fallback*; the primary
+construction is CL's slide design, proved completely in `PROOF.md` (n ≥ 4096, blueprint for
+Lean). Superseded by PROOF.md: (G1) — the parity table is replaced by CL's Theorem 4 (PROOF.md
+Theorem 5.1), proved symbol by symbol; (G2) — explicit N₀ with integer inequalities and margins
+(PROOF.md §4, `bounds.py`); (G3) — Lemma C3 is now LEAN (LC `Slide/Count.lean`) and the frame is
+LEAN (LN). (G4) stays open for both designs (a hand-worked small example). If v3.1 were revived,
+(G1) and (G2) would have to be redone for its own layout (the residue table §5.2, the P-host quad
+reach, p² ≤ 3N/4 in Q1), and its P-host quad would need its own |D| bound (pairs N/4 apart,
+|D| ≤ N + 8 still holds for any quad, so only the reach is genuinely open).

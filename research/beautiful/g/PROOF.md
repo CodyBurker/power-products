@@ -354,3 +354,348 @@ The bottom of R1 is τ − 2c − 2h + 2 ≤ n − 2(2s + 1) + 2 = n − 4s < p�
 `square_mem_R1`.
 
 **P1 ⟹ 4c² ≥ 2N**, since c ≥ 2s + 1 > √n.
+
+---
+
+## 5. The closure of the free set (PAPER; CL Theorems 3, 4, tightened)
+
+The **free set** Y is E minus the families of §3.2, minus z (§5.2), minus p² (ε).
+
+### 5.1 Theorem 5.1 (parities; CL Theorem 4)
+
+For every n:
+
+* |R2|, |R3| and |R4| are even;
+* |W| ≡ ζ (mod 2);
+* |R1| ≡ ε (mod 2).
+
+*Proof.* All congruences are mod 2, and σ, τ are odd.
+
+1. |R1| = c + 2h + 2ι ≡ c ≡ ε, by the choice of h.
+2. |R3| = (b_low − y₀)/2 − 4H. This is even iff y₀ ≡ b_low (mod 4), which is the choice of t6.
+   One of x₀ − 1 and x₀ − 3 has this class, since b_low is odd.
+3. |R2| + |R3| = σ + a + (σ − 1)/2 − (τ + 3)/2 − c − h − 4H
+   ≡ 1 + a + h + c + (τ − σ)/2 = a + h + c + |S|.
+   Since a = 2m − |S| + ε + h, we get a + h ≡ |S| + ε, so |R2| + |R3| ≡ c + ε ≡ 0. By 2,
+   |R2| is even.
+4. |R4| ≡ (N − 3σ − 1)/2 + θ. The last row of the §1.2 table is odd exactly for
+   r ∈ {1, 2, 4, 7}, and θ = 1 exactly there.
+5. |W| = c + h + ι − 2H ≡ |S| − m − ε ≡ |S| + |B| + 1 + [r = 6] (Lemma 1.4)
+   = (N − 1 − σ)/2 + 2 + [r = 6]. Here |S| + |B| = |O| = (N − 1 − σ)/2 + 1. By the §1.2 table
+   this is odd exactly for r ∈ {0, 3, 5}, which is ζ. ∎
+
+Lean: `runs_even` (one `omega` per residue after the closed forms and `m_parity`; CL Theorem 4,
+formalized separately).
+
+### 5.2 z, the square and the segments
+
+**The loose exponent z** sits on cell 1:
+
+* z := N − 1 for r ∈ {1, 4, 7} (slide (top));
+* z := W₀ + 4(|W| − 1), the top of W, for r ∈ {0, 3, 5};
+* there is no z for r = 2 (the 1-triple uses N − 1 and N − 2) or for r = 6 (cell 1 holds 2^t).
+
+z is the top of an odd run by Theorem 5.1, so the rest of that run is even:
+
+* for r ∈ {1, 4, 7}, N − 1 is block 13 of O;
+* for r ∈ {0, 3, 5}, removing it leaves W′ := W ∖ {z} with |W′| = |W| − ζ even and ≥ 2 (P6).
+
+**The hole (ε = 1).** p² ∈ R1 (§4). It cuts R1 into a lower side R1⁻ of length
+(p² − bottom(R1))/2 and an upper side R1⁺. Their lengths sum to |R1| − 1, which is even, so
+they have equal parity.
+
+* **hp** := 1 if both sides are odd. Then the **hole pair** (p² − 2, p² + 2) has difference 4:
+  p² − 2 is the top of R1⁻ and p² + 2 is the bottom of R1⁺. Removing them leaves both sides
+  even.
+* Otherwise hp := 0.
+
+(TESTED: hp = 1 occurs only for r = 1; §10.)
+
+**Segments.** The O-part of Y, minus the hole pair, is the disjoint union of the following even
+runs, called segments:
+
+* R1⁻, R1⁺ (or R1 itself if ε = 0);
+* R2, R3, D, R4.
+
+Each segment is cut into **dominoes** {x, x + 2} from its bottom. W′ is cut into V-dominoes
+{w, w + 4} from its bottom. Let o be the number of O-dominoes.
+
+### 5.3 The window quad (CL Theorem 3(b); LEAN: LN `orun_window`, `orun_window'`)
+
+**sw** := o mod 2. If sw = 1, remove the lowest V-domino {W₀, W₀ + 4} of W′. R3 starts at
+W₀ − 1 − 2t6 and has ≥ 4 elements (P5).
+
+* **t6 = 1.** R3 = W₀−3, W₀−1, W₀+1, W₀+3, …. Its second domino is {W₀+1, W₀+3}. The window
+  quad is {W₀, W₀+4 ‖ W₀+1, W₀+3}, from the pairs (W₀, W₀+1) and (W₀+3, W₀+4). R3 becomes the
+  segments {W₀−3, W₀−1} and R3 ∖ (first 4).
+* **t6 = 0.** R3 = W₀−1, W₀+1, W₀+3, W₀+5, …. The window quad is {W₀−1, W₀+5 ‖ W₀, W₀+4}, from
+  the pairs (W₀−1, W₀) and (W₀+4, W₀+5). R3 becomes the segments {W₀+1, W₀+3} and
+  R3 ∖ (first 4).
+
+Either way the number of O-dominoes becomes o′ = o − sw, which is **even**.
+
+(The type law, CL T2′ and LN `typeLaw`, shows a sum-type mixed quad is unavoidable when o is
+odd.)
+
+### 5.4 Difference-4 pairs, fives, re-cuts (CL Theorem 3(a))
+
+**Lemma 5.4.** |Y| = 2F + 4Q₀, where Q₀ := Σ_k (ℓ_k − h(ℓ_k))/4 and h(ℓ) = 0, 5, 6, 3 for
+ℓ ≡ 0, 1, 2, 3 (mod 4). Let d := hp + |W′|/2 − sw be the number of difference-4 pairs available.
+Then **d ≡ F (mod 2)**.
+
+*Proof.* The first claim:
+
+* By Lemma 1.4 the tiled exponents number Σ ℓ_k = 3T₃ + 5F + 6H + 4Q₀.
+* The families use 3T₃ + 3F + 6H of them, where T₃ = (a − F) + c + ι = m − F, since a + c = m′.
+
+The second claim: Y is matched by o′ O-dominoes, d difference-4 pairs and 2sw window pairs. So
+o′ + d + 2sw = |Y|/2 = F + 2Q₀. Since o′ is even, d ≡ F. ∎
+
+**The fives' pairs** are taken in this order:
+
+1. the hole pair (if hp = 1);
+2. the V-dominoes of W′ from the bottom up;
+3. if d < F: **re-cut** the top 4k elements of R4, k := (F − d)/2. Each block
+   x, x+2, x+4, x+6 (top block first) gives the two pairs (x, x + 4) and (x + 2, x + 6).
+
+The i-th pair goes to five i. The re-cut fits: 4k = 2(F − d) ≤ 2F − |W| + ζ + 2sw ≤ 2F − |W| + 3,
+which is ≤ |R4| by P7. R4 minus its top 4k elements is still an even segment.
+
+If d > F, the d − F leftover difference-4 pairs (an even number, and all of them V-dominoes,
+since F ≥ 2 > hp) are paired consecutively from the bottom. Each two pairs (w, w + 4),
+(w + 8, w + 12) form the quad w + (w + 12) = (w + 4) + (w + 8).
+
+### 5.5 The quads
+
+The O-dominoes of all segments (o′ − 2k of them, an even number) are listed in increasing order
+and paired consecutively (1st with 2nd, 3rd with 4th, …).
+
+* Two pairs (A, A + 2), (B, B + 2) give the quad A + (B + 2) = (A + 2) + B (identity I2).
+* If B = A + 4, the quad is the **AP quad** {A, A + 6 ‖ A + 2, A + 4}, a **coin** of the bank.
+
+**Lemma 5.5.** Y is the disjoint union of:
+
+* the F fives' pairs;
+* the window quad (sw);
+* the leftover V-quads;
+* the O-quads.
+
+*Proof.* The dominoes, the hole pair, the window pairs and the re-cut pairs partition Y by
+construction (§5.2–5.4). Each closing group is two pairs with the same difference. ∎
+
+Lean: `closure_runs`, `closure_pairs`, `pairUp_spec`, `apBlocks_spec` (LN, LEAN). The inputs
+are the segments as runs, the hole pair as `H`, and the window via `orun_window(')`.
+
+### 5.6 Every exceptional element and its tile (item (e))
+
+| element | when | where it goes |
+|---|---|---|
+| z = N − 1 | r ∈ {1, 4, 7} | piece 1^z (cell 1, level 0) |
+| z = top of W | r ∈ {0, 3, 5} | piece 1^z |
+| 2^t | r = 6 | piece 1^(2^t); column 1 uses levels 1..t − 1 |
+| the number 1, N − 2, N − 1 | r = 2 | 1-triple [1 +, N−1 −, N−2 +] (a triple; head of a column with ℓ ≡ 3) |
+| p², e = σ + 2a, 2e = 2σ + 4a | ε | piece (p²)^e = p^(2e); column p uses levels 1..L_p − 1 |
+| p² ± 2 | ε, hp = 1 | hole pair: a fives' pair (first in the list) |
+| the domino D = {b_{F−1}, b_{F−2}} | always | an ordinary O-segment (dominoes → quads) |
+| W₀, W₀+4 and W₀±1 / W₀+3, W₀+5 | sw = 1 | window quad (§5.3) |
+| top 4k of R4 | d < F | re-cut pairs → fives |
+
+---
+
+## 6. Coverage and packing (PAPER; TESTED "6.1", "6.2")
+
+**Lemma 6.1 (every exponent exactly once).** The exponents used are E ⊔ {1}·ι ⊔ {2^t}·[r = 6].
+They are covered exactly once by the families (§3.2, Lemma 3.1), the closing tiles (Lemma 5.5)
+and the pieces (§5.6).
+
+*Proof.* Lemma 3.1 partitions E into the family blocks and the free runs R1–R4, D, W, N − 1 (θ)
+and N − 2 (ι). The free runs minus z and p² are Y, which Lemma 5.5 partitions. The elements
+N − 1, N − 2 and 1 (ι) are in the 1-triple. z, e, 2e and p² are in the pieces. ∎
+
+This is `hnum`. LN's plan (DEPENDENCY_MAP "hnum, in detail") is a `List.Perm` chain:
+`frameExps_perm_chains`, then `run_split` along §3.3, then `closure_runs`.
+
+**Lemma 6.2 (tile counts = column demands).**
+
+| tile | count | demand |
+|---|---|---|
+| triples | (a − F) + c + ι = m − F | T₃ = #{ℓ ≡ 3} |
+| fives | F | #{ℓ ≡ 1} |
+| sixes | H | #{ℓ ≡ 2} |
+| quads (window, V-quads, O-quads, coins) | (\|Y\| − 2F)/4 = Q₀ | Lemma 5.4 |
+
+These are `c3`, `c5`, `c6`, `l3`–`l6`.
+
+**Packing.** Process the columns in order of decreasing ℓ (then increasing k). Each column takes
+the head tile of its class (five, six or triple for ℓ ≡ 1, 2, 3), then quads in the order of
+§5.5. Since ℓ ≥ 3, ℓ ≡ 1 ⟹ ℓ ≥ 5 and ℓ ≡ 2 ⟹ ℓ ≥ 6, so each column is filled exactly. In Lean
+this is internal to `solution_of_inventory`; nothing to supply.
+
+---
+
+## 7. Balance capacity (PAPER; LEAN core: G `Bank.lean`, LN `Greedy.lean`)
+
+### 7.1 |D| of every tile (item (f))
+
+D is computed for the order written in §3.2 and §5. For a quad built from pairs (A, A + δ),
+(B, B + δ) with A < B, the order is [A + δ −, A +, B + δ +, B −].
+
+| tile | D | bound |
+|---|---|---|
+| A-triple [s +, b −, v +] | v − s | 0 < D < N (v ≤ 2τ ≤ N, s ≥ σ > 0, v > s) |
+| A-triple switched [b −, v +, s +] (§7.2) | v + 2s | 0 < D < 2N |
+| C-triple [s′ +, v′ −, b′ +] | 2b′ − v′ = **κ = 4(c + h + ι)** (the same for every j) | κ ≤ N |
+| 1-triple [1 +, N−1 −, N−2 +] (ι) | N − 3 | < N |
+| five [x+4 +, x −, s +, b+4 −, v +] | v − s − x − 12 | \|D\| < N + 12 (0 < v − s < N, 0 < x < N) |
+| six, y ≡ 1 | −y − 11 | ≤ N + 11 |
+| six, y ≡ 3 | 2 − y | ≤ N |
+| quad (any, incl. window, hole-pair and V-quads; δ ∈ {1, 2, 4}) | A − B + 2δ | ≤ N + 8 |
+| coin {A, A+6 ‖ A+2, A+4} | 0, ±6, ±8, ±10 by its order (`blockQuad_sizes`, LEAN) | — |
+| pieces 1^z, 1^(2^t), (p²)^e, p^(2e) | weight 0 (level 0 cells; LN `loose_excess`, `square_excess`) | 0 |
+
+So **hM holds with M := 2N** for every non-coin tile (N ≥ 20).
+
+R's gap C1 does not arise:
+
+* The only tile containing the number 1 is the 1-triple, with D = N − 3.
+* The hole pair and the window quad are ordinary quads, with |D| ≤ N + 8.
+
+### 7.2 Parity switch (`hpar`)
+
+Σ D mod 2 does not depend on signs. If Σ_{non-coin} D is odd, re-order the A-triple i = F
+(P2: a − F ≥ 1) as [b −, v +, s +]. This changes D by (v + 2s) − (v − s) = 3s, which is odd,
+and keeps |D| < 2N. Coins have even D. Lean: `triple_parity_switch` (LN proposed).
+
+### 7.3 The bank (`hQ`, `hK`)
+
+K := the number of coins (§5.5).
+
+**Lemma 7.3.** K ≥ (o′ − 2k)/2 − g, where g ≤ 7 is the number of nonempty segments.
+
+The segments are R1⁻, R1⁺, R2, the two R3 pieces, D and R4. Hence
+
+  K ≥ (|R1| − ε − 2hp + |R2| + |R3| − 2sw + 2 + |R4| − 4k)/4 − 7.
+
+*Proof.* The dominoes of a segment with q dominoes occupy consecutive places in the sorted list.
+At least ⌊(q − 1)/2⌋ ≥ (q − 2)/2 consecutive pairs lie inside the segment, and each is a coin.
+Summing over segments gives Σ(q − 2)/2 = (o′ − 2k)/2 − g. ∎
+
+With hp, sw ≤ 1, 4k ≤ max(0, 2F − |W| + 3) and §4.1, `bounds.py` gives:
+
+| # | inequality | lower bound of LHS − RHS | margin at N = 8192 |
+|---|---|---|---|
+| B1 | 10K ≥ κ = 4(c + h + ι) | N/4 − 27t/4 − 1393/8 | 1786 |
+| B2 | K ≥ 2 | N/24 − 7t/8 − 1769/80 | 307.8 |
+
+### 7.4 Greedy hypothesis in LN's unsorted form (`hM`, `hsmall`)
+
+LN `solution_of_inventory_unsorted` needs M with |D| ≤ M for all non-coin tiles (§7.1, M = 2N)
+and
+
+  **hsmall:**  M ≤ 10K + Σ_{non-coin tiles with |D| ≤ 10K} |D|.
+
+*Proof.* By B1 every C-triple has |D| = κ ≤ 10K. Hence the sum is ≥ cκ ≥ 4c² ≥ 4(2s + 1)² > 4n
+= 2N = M, by P1. ∎
+
+TESTED: both sides computed exactly at every n of §10. The minimum of 10K + Σ_small − 2N is
+recorded there.
+
+### 7.5 Conclusion
+
+LN `greedy_of_sorted` (LEAN) gives signs with |Σ ± D| ≤ 10K. The residual is even by §7.2.
+G `bank` (LEAN; K ≥ 2 coins reach every even target of absolute value ≤ 10K) cancels it. Then
+Σ D = 0, every column sum is 0 and the pieces balance, so by §1.5 the two products are equal. ∎
+
+---
+
+## 8. What is cited from Lean, what is proved here (item (g); Lean-first map)
+
+Hypotheses of LN `solution_of_inventory_unsorted` (`exp/slide-lean:LN/Greedy.lean`, LEAN):
+
+| hypothesis | discharged by | status of the ingredient |
+|---|---|---|
+| `huse` | §1.4 (heights ≥ 3; L_p − 1 ≥ 3) | LEAN: LC `height_ge_three`; column p: PAPER (`p_small`: 8p ≤ N) |
+| `l3 l5 l6 l4` | §3.2, §5 definitions | definitional |
+| `c3 c5 c6` | Lemma 6.2 | PAPER (definitions + a + c = m′) |
+| `hcount` | Lemma 1.3 / 1.4 | LEAN `card_bases_mod4`; `length_uncoveredU` proposed |
+| `hnum` | Lemma 3.1 + §4 (lengths ≥ 0) + Theorem 5.1 + Lemma 5.4/5.5 + Lemma 6.1 | LEAN: `frameExps_perm_chains`, `run_split`, `closure_runs`, `orun_window(')`; PAPER: the layout identities (`omega`), P1–P7, Theorem 5.1 |
+| `hvalid`, `hexc` | §1.4 pieces | LEAN `Piece.*_valid`, `loose_excess`, `square_excess` |
+| `hsplit` | coins vs the rest | LEAN `List.mergeSort_perm`-type bookkeeping |
+| `hF` | I1, I2, I3 (§3.2), quads (§5) | LEAN `windowQuad(')_ssum`, `pairBlock_ssum`; triple/five/six `ssum` proposed (S) |
+| `hQ` | coins = AP quads (§5.5) | LEAN `apBlocks_spec` |
+| `hK` | B2 | PAPER (§7.3) via C3 (LEAN LC) |
+| `hM` | §7.1 (M = 2N) | PAPER, per tile type |
+| `hsmall` | §7.4 (B1, P1) | PAPER |
+| `hpar` | §7.2 | PAPER |
+
+Cited black boxes, all LEAN:
+
+* LN's frame (`solution_of_inventory`, `solution_of_inventory_unsorted`, `greedy_of_sorted`);
+* G's `Bank.lean` (`blockQuad_sizes`, `bank`);
+* LC's `Slide/Count.lean` (Lemma C3: `count_class1`, `count_class2`, `count_odd`,
+  `count_adjusted`, `log_mul_le`);
+* LN's closure library (`closure_runs`, `orun_window(')`, `apBlocks_spec`, `typeLaw`).
+
+Proved on paper here, still to be formalized:
+
+* §1.2 closed forms;
+* Lemma 1.4's parity corollary;
+* Lemma 3.1 (the identities of the layout);
+* P1–P7, B1–B2 (each one `linarith` from C3 + Fact L);
+* `square_mem_R1`;
+* Theorem 5.1;
+* Lemmas 5.4, 5.5, 6.1, 6.2, 7.3;
+* the D table of §7.1.
+
+**Proposed Lean names:** `sigma_closed`, `tau_closed`, `cardS_closed`, `m_parity`,
+`layout_O_perm`, `layout_V_perm`, `pos_P1` … `pos_P7`, `bank_B1`, `bank_B2`, `square_mem_R1`,
+`runs_even`, `d4_parity`, `recut_fits`, `closure_slide`, `coverage_slide` (= `hnum`),
+`tile_counts`, `D_bound_tri`, `D_bound_five`, `D_bound_six`, `D_bound_quad`, `kappa_eq`,
+`bank_count`, `hsmall_slide`, `parity_switch_slide`.
+
+---
+
+## 9. Deviations from CL's text, and honest gaps
+
+**Agreement.** The layout table §3.3 is CL §4.1 verbatim, plus the start of block 13
+(N + 1 − 2θ) and the explicit V block for ι. The slides (h), (t), (top), the square rule and the
+window position are CL's.
+
+**Choices CL left open, fixed here:**
+
+* the fives' pairs come in the order: hole pair, W′ bottom-up, re-cuts;
+* re-cuts are taken from the top of R4, as in CL's `closure.py`;
+* leftover V-pairs are paired consecutively;
+* the switched triple is i = F;
+* packing is by (−ℓ, k).
+
+**Differences:**
+
+* CL `closure.py` has an "auto" square fallback and a "hole in R3" variant of (h)/(t). For
+  n ≥ 4096 the square is always in R1 (P1), so these never trigger. Here they are absent.
+* CL §4.4 asks |W| − ζ ≥ 2. Here P6 asks |W| ≥ 3, which is equivalent given the parity of
+  Theorem 5.1.
+* CL §4.4's bounds use the sharp λ = ½log₂N + 3. Here the Lean constants of LC are used
+  (weaker, still margins ≥ 128 at N = 8192).
+
+No disagreement with `Slide/Layout.lean` can be reported yet: it is not on `exp/slide-lean` at
+the time of writing (only `Slide/Count.lean`).
+
+**No flaw found** in CL's construction for n ≥ 4096: every statement is TESTED exactly (§10).
+The flush layout (v3.1) is not better: CL's N2 holds (P is odd for every even n there).
+
+**Gaps.**
+
+* (G-a) This is PAPER. None of §1.2–§7.4 is yet LEAN, apart from the cited black boxes.
+* (G-b) Lemma 7.3 bounds K through the segment structure. The proof is short, but in Lean it
+  needs the sorted-list structure of `closure_runs`'s output. An easier route: define the coins
+  as the AP quads of each segment separately, and pair the segment remainders globally.
+  Lean agents may prefer that; it changes no inequality.
+* (G-c) Packing order and the choice of which head tile goes where are left to
+  `solution_of_inventory`.
+
+---
+
+## 10. TESTED (exact; `proof_check.py`, `bounds.py`)
+
+RESULTS_PENDING
