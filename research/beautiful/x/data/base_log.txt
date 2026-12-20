@@ -1,0 +1,5 @@
+256 cls 0 no tiling 151.6s
+258 cls 1 no tiling 0.0s
+256 cls 0 {'S_before_ladder': 252, 'ladder_range': 640} 41.3s inv (21, 11, 4) reserve (0, [0, 0, 0, 0, 0]) ladder {32: 1, 16: 1, 8: 1, 4: 1, 2: 2} realize True ok
+260 cls 2 {'S_before_ladder': 306, 'ladder_range': 640, 'C_violation': [('tile |D| >= 3N/4', [(1, 1), (206, -1), (205, 1)], 204)]} 31.2s inv (22, 11, 4) reserve (0, [0, 0, 0, 0, 0]) ladder {32: 1, 16: 1, 8: 1, 4: 1, 2: 2} realize True ok
+262 cls 3 {'S_before_ladder': -78, 'ladder_range': 640} 31.6s inv (22, 11, 4) reserve (0, [0, 0, 0, 0, 0]) ladder {32: 1, 16: 1, 8: 1, 4: 1, 2: 2} realize True ok

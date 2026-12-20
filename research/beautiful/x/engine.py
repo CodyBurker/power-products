@@ -229,6 +229,27 @@ def exact_packing(H, p, m, q, time_limit=30.0):
         out[L] = lst
     return out
 
+def theorem_E(H, p, r, q, time_limit=30.0):
+    """Agent B's Theorem E (EXACT.md) as a decision procedure: charges z_i per column with
+    z = L (mod 4), -L/3 <= z <= L/5, sum z = q - p, sum |z| <= p + q, #{L != 5z mod 8} <= r."""
+    if 3 * p + 4 * r + 5 * q != sum(L * c for L, c in H.items()):
+        return False
+    md = cp_model.CpModel()
+    Z = []; A = []; M = []
+    for L, c in H.items():
+        zs = [z for z in range(-L // 3 - 1, L // 5 + 2) if (z - L) % 4 == 0 and -L <= 3 * z and 5 * z <= L]
+        if not zs:
+            return False
+        ys = [md.NewIntVar(0, c, "") for _ in zs]
+        md.Add(sum(ys) == c)
+        for z, y in zip(zs, ys):
+            Z.append(z * y); A.append(abs(z) * y)
+            if (L - 5 * z) % 8:
+                M.append(y)
+    md.Add(sum(Z) == q - p); md.Add(sum(A) <= p + q); md.Add(sum(M) <= r)
+    sv = cp_model.CpSolver(); sv.parameters.max_time_in_seconds = time_limit; sv.parameters.num_workers = 1
+    return sv.Solve(md) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+
 def spf_table(N):
     spf = list(range(N + 1))
     for i in range(2, int(N ** 0.5) + 1):
@@ -269,6 +290,9 @@ def realize(st):
     p, m, q = st.inventory()
     H = st.heights()
     pk = exact_packing(H, p, m, q)
+    tE = theorem_E(H, p, m, q)
+    if tE != (pk is not None):
+        raise RuntimeError("Theorem E disagrees with the exact packing: N=%d inv=%r E=%r" % (N, (p, m, q), tE))
     if pk is None:
         raise PackingFailure("no exact packing for inventory (p,m,q)=(%d,%d,%d) at N=%d" % (p, m, q, N))
     pools = {3: [], 4: [], 5: []}
@@ -321,39 +345,87 @@ def gadget_candidates(N, avoid):
                 out.append(p)
     return out
 
-def enum_tiles(F, max5=60000, rng=None):
-    """All zero-sum tiles {P | Q} (P positive, |P| <= |Q|) of sizes 3, 4, 5 inside F; size-5
-    tiles sampled down to max5 if there are more."""
+def enum_tiles(F, max5=60000, rng=None, max4=60000):
+    """Zero-sum tiles {P | Q} (P positive, |P| <= |Q|) of sizes 3, 4, 5 inside F.
+    Small F (<= 60): all of them (size 5 sampled down to max5). Large F: all triples, 2v2 quads
+    sampled to max4, 3v1 quads and 2v3 fives by random sampling (memory-safe)."""
     F = sorted(F)
-    idx = {v: i for i, v in enumerate(F)}
-    by = {1: defaultdict(list), 2: defaultdict(list), 3: defaultdict(list), 4: defaultdict(list)}
-    for k in (1, 2, 3):
-        for c in itertools.combinations(F, k):
-            by[k][sum(c)].append(c)
+    Fs = set(F)
+    rng = rng or random.Random(1)
     out = []
-    five = []
     def emit(P, Q, lst):
-        if set(P) & set(Q):
+        if len(set(P) | set(Q)) != len(P) + len(Q):
             return
-        lst.append(tuple([(v, 1) for v in P] + [(v, -1) for v in Q]))
-    for s, Ps in by[1].items():
-        for Q in by[2].get(s, ()):
-            emit(Ps[0], Q, out)
-        for Q in by[3].get(s, ()):
-            emit(Ps[0], Q, out)
-    for s, Ps in by[2].items():
-        for i, P in enumerate(Ps):
-            for Q in Ps[i + 1:]:
-                emit(P, Q, out)
-            for Q in by[3].get(s, ()):
-                emit(P, Q, five)
-    if len(F) <= 70:
-        for c in itertools.combinations(F, 4):
-            s = sum(c)
-            if s in by[1]:
-                emit(by[1][s][0], c, five)
+        lst.append(tuple([(v, 1) for v in sorted(P)] + [(v, -1) for v in sorted(Q)]))
+    # triples c = a + b
+    for i, a in enumerate(F):
+        for b in F[i + 1:]:
+            if a + b in Fs:
+                emit((a + b,), (a, b), out)
+    # 2v2 quads
+    pairs = defaultdict(list)
+    for i, a in enumerate(F):
+        for b in F[i + 1:]:
+            pairs[a + b].append((a, b))
+    quads = []
+    if len(F) <= 150:
+        for s, Ps in pairs.items():
+            for i, P in enumerate(Ps):
+                for Q in Ps[i + 1:]:
+                    emit(P, Q, quads)
+    else:
+        keys = list(pairs)
+        qs = set()
+        for _ in range(4 * max4):
+            Ps = pairs[rng.choice(keys)]
+            if len(Ps) < 2:
+                continue
+            P, Q = rng.sample(Ps, 2)
+            if not set(P) & set(Q):
+                qs.add(tuple([(v, 1) for v in P] + [(v, -1) for v in Q]))
+            if len(qs) >= max4:
+                break
+        quads = list(qs)
+    if len(quads) > max4:
+        quads = rng.sample(quads, max4)
+    out += quads
+    small = len(F) <= 60
+    q31 = set(); five = set()
+    if small:
+        for c in itertools.combinations(F, 3):
+            if sum(c) in Fs:
+                q31.add(((sum(c), 1),) + tuple((v, -1) for v in c))
+        for s, Ps in pairs.items():
+            for c in itertools.combinations(F, 3):
+                pass
+            break
+        trip = defaultdict(list)
+        for c in itertools.combinations(F, 3):
+            trip[sum(c)].append(c)
+        for s, Ps in pairs.items():
+            for P in Ps:
+                for Q in trip.get(s, ()):
+                    if not set(P) & set(Q):
+                        five.add(tuple([(v, 1) for v in P] + [(v, -1) for v in Q]))
+    else:
+        tries = 40 * max5
+        for _ in range(tries):
+            a, b, c = rng.sample(F, 3)
+            if a + b + c in Fs and a + b + c not in (a, b, c):
+                x = sorted((a, b, c)); q31.add(((a + b + c, 1),) + tuple((v, -1) for v in x))
+            if len(q31) >= max4 // 4:
+                break
+        for _ in range(tries):
+            a, b, c, d = rng.sample(F, 4)
+            e = a + b - c - d
+            if e in Fs and e not in (a, b, c, d):
+                P = sorted((a, b)); Q = sorted((c, d, e))
+                five.add(tuple([(v, 1) for v in P] + [(v, -1) for v in Q]))
+            if len(five) >= max5:
+                break
+    out += list(q31)
+    five = list(five)
     if len(five) > max5:
-        rng = rng or random.Random(1)
         five = rng.sample(five, max5)
     return out + five
 
@@ -373,7 +445,7 @@ def enum_gadgets(F):
     return out
 
 def solve_tiling(F, N, base_inv, H, need_z, need_gadget, time_limit=20.0, maximize_reserve=True,
-                 prefer_z=None, max5=60000, rng=None):
+                 prefer_z=None, max5=60000, rng=None, opt_time=10.0):
     """Exact cover of F by zero-sum tiles of sizes 3..5 (+ z, + gadget (e, S)), with the total
     inventory (base_inv + new) admitting an EXACT packing of the heights H.
     Returns dict(tiles, z, gadget) or None."""
@@ -409,7 +481,9 @@ def solve_tiling(F, N, base_inv, H, need_z, need_gadget, time_limit=20.0, maximi
     mt = m0 + sum(v for v, t in zip(x, cands) if len(t) == 4)
     qt = q0 + sum(v for v, t in zip(x, cands) if len(t) == 5)
     Pp = []; Qq = []; Mm = []
-    for L, c in H.items():
+    if H is None:
+        maximize_reserve = False
+    for L, c in (H or {}).items():
         cs = comps(L)
         if not cs:
             return None
@@ -417,7 +491,35 @@ def solve_tiling(F, N, base_inv, H, need_z, need_gadget, time_limit=20.0, maximi
         md.Add(sum(ys) == c)
         for (a, b, cc), y in zip(cs, ys):
             Pp.append(a * y); Mm.append(b * y); Qq.append(cc * y)
-    md.Add(sum(Pp) == pt); md.Add(sum(Mm) == mt); md.Add(sum(Qq) == qt)
+    if H is not None:
+        md.Add(sum(Pp) == pt); md.Add(sum(Mm) == mt); md.Add(sum(Qq) == qt)
+    # phase 1: feasibility only
+    sv = cp_model.CpSolver(); sv.parameters.max_time_in_seconds = time_limit
+    sv.parameters.num_workers = 1
+    stt = sv.Solve(md)
+    if stt not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return None
+    hint = [sv.Value(v) for v in x]
+    zhint = {e: sv.Value(zr[e]) for e in F} if need_z else None
+    ghint = [sv.Value(v) for v in g] if need_gadget else None
+    def extract(sv):
+        res = dict(tiles=[list(t) for v, t in zip(x, cands) if sv.Value(v)], status=sv.StatusName(stt),
+                   ncand=len(cands))
+        if need_z:
+            res['z'] = [e for e in F if sv.Value(zr[e])][0]
+        if need_gadget:
+            e, es, S = [gg for v, gg in zip(g, gads) if sv.Value(v)][0]
+            res['e'] = e; res['esign'] = es; res['S'] = list(S)
+        return res
+    best = extract(sv)
+    for v, h in zip(x, hint):
+        md.AddHint(v, h)
+    if need_z:
+        for e in F:
+            md.AddHint(zr[e], zhint[e])
+    if need_gadget:
+        for v, h in zip(g, ghint):
+            md.AddHint(v, h)
     obj = []
     if maximize_reserve:
         mins = md.NewIntVar(-10 ** 9, 10 ** 9, "")
@@ -434,21 +536,15 @@ def solve_tiling(F, N, base_inv, H, need_z, need_gadget, time_limit=20.0, maximi
         obj.append(100 * mins)
     if prefer_z and need_z:
         obj.append(sum(zr[e] for e in F if e in prefer_z))
-    if obj:
-        md.Maximize(sum(obj))
-    sv = cp_model.CpSolver(); sv.parameters.max_time_in_seconds = time_limit
+    if not obj:
+        return best
+    md.Maximize(sum(obj))
+    sv = cp_model.CpSolver(); sv.parameters.max_time_in_seconds = opt_time
     sv.parameters.num_workers = 1
     stt = sv.Solve(md)
     if stt not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-        return None
-    res = dict(tiles=[list(t) for v, t in zip(x, cands) if sv.Value(v)], status=sv.StatusName(stt),
-               ncand=len(cands))
-    if need_z:
-        res['z'] = [e for e in F if sv.Value(zr[e])][0]
-    if need_gadget:
-        e, es, S = [gg for v, gg in zip(g, gads) if sv.Value(v)][0]
-        res['e'] = e; res['esign'] = es; res['S'] = list(S)
-    return res
+        return best
+    return extract(sv)
 
 # ----------------------------------------------------------------------------- balance
 
@@ -660,7 +756,7 @@ def c_top(N):
         d *= 2
     return d
 
-def choose_ladder(N, avoid, top_frac=None):
+def choose_ladder(N, avoid, top_frac=None, per_scale=1):
     """Two AP quads of odd numbers for each step d = 2, 4, ..., 2^J <= N/top_frac, disjoint,
     placed around the middle of the odd run (N/4, N]."""
     used = set(avoid)
@@ -674,7 +770,7 @@ def choose_ladder(N, avoid, top_frac=None):
         scales.append(d); d *= 2
     for d in reversed(scales):
         lad[d] = []
-        for tries in range(2):
+        for tries in range(2 if (d == 2 or per_scale == 2) else 1):
             ok = False
             for off in range(0, hi - lo):
                 for sgn in (1, -1):
@@ -812,22 +908,43 @@ def transition(st, odd, rmax=8, time_limit=20.0, rng=None, recut=True, mode='C')
                 if 0 <= jj < len(F0l):
                     best = min(best, abs(F0l[jj] - v))
         return best
-    cand.sort(key=dist)
-    cand = cand[:40]
+    near = sorted(cand, key=dist)[:80]
+    def near_point(x0):
+        return sorted(cand, key=lambda i: min(abs(v - x0) for v, s in new.tiles[i]))
+    sites = []
+    for x0 in (5 * N2 // 8, 7 * N2 // 8):
+        sites += near_point(x0)[:3]
+    strategies = [('ends', near), ('ends+eighths', [])]
     H = heights(N2, gp)
     res = None
-    for r in range(0, rmax + 1):
-        extra = cand[:r]
-        F = set(F0)
-        for i in extra:
-            F |= {v for v, s in new.tiles[i]}
-        inv = Counter(len(t) for i, t in new.tiles.items() if i not in extra)
-        res = solve_tiling(F, N2, (inv[3], inv[4], inv[5]), H, c1 in (0, 1, 3), c1 == 1,
-                           time_limit=time_limit, prefer_z=zc)
+    def attempt(strategy, Huse):
+        for r in range(0, rmax + 1):
+            if strategy == 'ends':
+                extra = near[:r]
+            elif strategy == 'steer':
+                extra = list(dict.fromkeys(near[:4] + evq[:2 * r + 2]))
+            else:
+                extra = list(dict.fromkeys(sites[:6] + near[:r]))
+            F = set(F0)
+            for i in extra:
+                F |= {v for v, s in new.tiles[i]}
+            inv = Counter(len(t) for i, t in new.tiles.items() if i not in extra)
+            res = solve_tiling(F, N2, (inv[3], inv[4], inv[5]), Huse, c1 in (0, 1, 3), c1 == 1,
+                               time_limit=time_limit, prefer_z=zc)
+            if res is not None:
+                return res, extra, F, r
+        return None, None, None, None
+    evq = [i for i in near if len(new.tiles[i]) >= 4 and any(v % 2 == 0 for v, s in new.tiles[i])
+           and any(v < N2 // 2 for v, s in new.tiles[i])]
+    for strategy in ('ends', 'ends+eighths', 'steer'):
+        res, extra, F, r = attempt(strategy, H)
         if res is not None:
+            log['strategy'] = strategy
             break
     if res is None:
-        log['fail'] = 'no local re-tiling within r=%d' % rmax
+        # diagnosis: is it the packing or the arithmetic?
+        res2 = attempt('ends+eighths', None)[0]
+        log['fail'] = 'no local re-tiling within r=%d (%s)' % (rmax, 'arithmetic feasible, EXACT PACKING blocks' if res2 else 'arithmetic: no zero-sum re-tiling even without packing')
         return None, log
     log['r'] = r
     log['retiled'] = sorted(F)
@@ -886,3 +1003,18 @@ if __name__ == '__main__':
         print('inv', st.inventory(), 'reserve', st.reserve())
         ok, msg, pairs = realize(st)
         print('realize', ok, msg)
+
+def from_json(js):
+    st = State(js['N'])
+    lad_sets = {}
+    for d, ts in js['ladder'].items():
+        lad_sets[int(d)] = [sorted(tuple(x) for x in t) for t in ts]
+    st.z = js['z']; st.gadget = js['gadget']
+    if st.gadget:
+        st.gadget['S'] = [tuple(x) for x in st.gadget['S']]
+    for t in js['tiles']:
+        i = st.add([tuple(x) for x in t])
+        for d, ts in lad_sets.items():
+            if sorted(st.tiles[i]) in ts:
+                st.ladder.setdefault(d, []).append(i)
+    return st
