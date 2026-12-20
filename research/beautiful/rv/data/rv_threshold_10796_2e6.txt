@@ -1,0 +1,24 @@
+# exact worst margins over even N in [10796, 2000000]
+c>=1             min margin      447 at n=5402 (n mod 8 = 2)
+a-F>=1           min margin      266 at n=5398 (n mod 8 = 6)
+F>=2             min margin      176 at n=5398 (n mod 8 = 6)
+R2>=0            min margin      438 at n=5398 (n mod 8 = 6)
+R3>=4            min margin      530 at n=5401 (n mod 8 = 1)
+R4>=0            min margin      440 at n=5418 (n mod 8 = 2)
+W-z>=2           min margin      266 at n=5400 (n mod 8 = 0)
+recut blocks     min margin      444 at n=5401 (n mod 8 = 1)
+K>=2             min margin      439 at n=5401 (n mod 8 = 1)
+kappa<=10K       min margin     2610 at n=5401 (n mod 8 = 1)
+c*kappa>=2N      min margin   784728 at n=5418 (n mod 8 = 2)
+sq: p2>=R1lo     min margin      322 at n=5621 (n mod 8 = 5)
+sq: p2<=R1hi     min margin        1 at n=5625 (n mod 8 = 1)
+col p height>=3  min margin        4 at n=5401 (n mod 8 = 1)
+# RV paper bounds: smallest N from which the bound is >= 0 throughout the range
+c>=1             paper bound holds for N >= 10796
+a-F>=1           paper bound holds for N >= 10796
+F>=2             paper bound holds for N >= 10796
+R2>=0            paper bound holds for N >= 10796
+R3>=4            paper bound holds for N >= 10796
+R4>=0            paper bound holds for N >= 10796
+W-z>=2           paper bound holds for N >= 10796
+sq: p2>=R1lo     paper bound holds for N >= 10796

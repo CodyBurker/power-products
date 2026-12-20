@@ -1,0 +1,2 @@
+# N in [16,2000000]: max |count - density*N| / (0.5 log2 N + 3): {'m': (0.561, 1747626), 'F': (0.371, 786), 'H': (0.308, 253402)}
+# CL §4.4 stated bounds violated: none
