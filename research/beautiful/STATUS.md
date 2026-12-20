@@ -232,7 +232,7 @@ exp/explainer-coins. Both derive from exp/fc-lean 87324ff, exp/example-coins a12
 re-runs `check_paper.py`, has the script's Lean references checked, then merges the documents
 into master.
 
-**09:00 UTC — explainer merged to master** (exp/explainer-coins 6cf0580): `EXPLAINER_SCRIPT.md`
+**08:47 UTC — explainer merged to master** (exp/explainer-coins 6cf0580): `EXPLAINER_SCRIPT.md`
 (22 scenes, 27:44 by `explainer/timing.py`), `MANIM_PLAN.md`, `STORYBOARD.md`, `explainer/`
 (data from the verified literals, cue sheet). Independent check done and its ten issues fixed
 (`review/explainer_check/REVIEW.md`); orchestrator re-ran `make_data.py` (its assertions on
