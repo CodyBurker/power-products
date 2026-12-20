@@ -1,0 +1,11 @@
+W2 free elements (top V-run, after z)         min     64 at n = 4106
+V-dominoes of W1 minus H                      min     67 at n = 4121
+AP blocks of gap A minus H                    min     67 at n = 4121
+top O-gap B: elements above the y-run         min    879 at n = 4106
+y-run above the X block (gap A = delta)       min    548 at n = 4096
+coins K                                       min    284 at n = 4101
+bank reach 10K minus |greedy residual|        min   1814 at n = 4141
+square: (p^2 - top of y-run)/2                min    218 at n = 4121
+square: (bottom of W2 - p^2)/2                min    396 at n = 4141
+devices used (count of n): {'hprime': 681, 'd': 796, 'window': 792, 'hole_pair': 197, 'n': 1581}
+range 4096..12000 step 5; COMPLETED

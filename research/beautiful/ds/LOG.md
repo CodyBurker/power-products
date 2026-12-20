@@ -55,3 +55,30 @@ D(tile) = Σ position · sign · exponent ≡ Σ of the positions of the odd exp
 Triple: even exponent in the middle. Five: s, v, b+4 on positions 4, 0, 2. Free six: already
 even. Quads within one chain: always even. A quad with two odd exponents (window quad, hole pair
 against a V-domino): the odd exponents two cells apart. Then Σ D is even with no parity switch.
+
+## 7. Later runs
+| what | implementation | range | failures | file |
+|---|---|---|---|---|
+| SS with B1 (even orders) | `ss.py --even` | every n ∈ [870, 12000] | 0 | `data/ss_even_870_12000.txt` (`COMPLETED`) |
+| SS margins and device counts | `margins.py 4096 12000 5` (exact check inside) | 1581 values | 0 | `data/ss_margins_4096_12000_step5.txt` |
+| B1 on free sixes, small n | `b1.py 3 437 --free6 -q` | [3, 437] | 106 (unchanged builder: 106) | not stored |
+| big-integer products (not only prime by prime) | `ss.py N --even`, N = 1000, 1001, 1002; `b1.py 1001 --free6` | 4 values | 0 | not stored |
+
+Mistake recorded: a sweep `b1.py 8001 60000` was started by error and stopped before it ran
+(my `pkill` also stopped the wrapper of the same command; the two sweeps were re-run cleanly).
+
+## 8. Dead ends inside SS (so nobody repeats them)
+* T odd, adjacent runs: impossible (class count mod 4). Gap of one element between the runs:
+  the stranded number g = b₀ + 2T cannot be absorbed by (a) one of the fives' runs (needs F odd),
+  (b) a lone fold triple σ + 2σ = 3σ (3σ lands within O(log N) of the y-run, on either side),
+  (c) a long quad with the bottom of B (partner pair lands inside W2 or B), (d) a lone five
+  (four boundary elements, one equation: no). A seven "five + domino" strands a single as well.
+* The bottom V-gap has δ/2 elements whatever is done: labels start at 2b₀ + 2δ. Fives' v cannot
+  go below the labels (v₀ ≥ 78N/120 is forced by y ≤ N). Hence rule (d).
+* Labels at the top of V (slide high in S) leave no room for the fives' three runs above N/2.
+* The square cannot sit in gap A (always δ elements, even); it sits in B.
+
+## 9. Not done
+* No paper proof of the position inequalities of SS from Lemma C3 (only TESTED margins).
+* The square rule of SS (7N/8) is untuned; it alone sets the threshold 870.
+* L6 (another architecture): no concrete idea, no time spent.
