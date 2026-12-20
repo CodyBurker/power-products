@@ -79,7 +79,7 @@ Implementation `scripts/antipode_fc.py` (commit 8c01d98), no search, no fallback
 violated obligation; verifier `build_n.verify` (permutation of 1..2n, prime-by-prime equality).
 * every n ∈ 3..12000: 11936 ok, 62 failures, all ≤ 108 (board 2, square 5, slide room 12, notes 14,
   re-orders 32). **Every n ∈ [109, 12000] passes** (K: [181, 12000]; FS rules: from 438).
-* around 2^14, 2^16 (43 values): 0 failures; sparse sample to 10⁶: `data/afc_sparse.txt`.
+* around 2^14, 2^16 (43 values): 0 failures; sparse sample 12001 + 4999i to 10⁶ (198 values): 0 failures.
 * n ≥ 4096: re-orders 0–3, O-runs ≤ 7, V-runs ≤ 3, crumbs ≤ 10 except **n = 10417, 11441: 11 crumbs** (E13).
 
 ## 5. Verdict

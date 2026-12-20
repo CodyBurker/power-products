@@ -1,0 +1,3 @@
+range 12001..1000001 step 4999: 198 ok, 0 failures; last failure None
+  maxima: {'crumbs': 10, 'reorders': 3, 'coins_used': 57452, 'minimal': 8306}
+completed
