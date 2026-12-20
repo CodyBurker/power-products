@@ -69,3 +69,10 @@ globs = ["Coins.+"]
 [[lean_lib]]
 name = "PowerProductsCoins"
 roots = ["PowerProductsCoins"]
+
+# Coins, crumbs, change with the balance BY RULE ("notes and change", Agent K's rule; Lean: agent
+# LF): `CoinsN/`, on top of `Coins/` (layout, counts, room, cover), `FC/` and `LN/`. Build with
+# `lake build CoinsN`; check with `scripts/check_coinsn.sh`.
+[[lean_lib]]
+name = "CoinsN"
+globs = ["CoinsN.+"]
