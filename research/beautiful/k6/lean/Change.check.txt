@@ -1,0 +1,7 @@
+'PowerProducts.TileFrame.K6c.dquad_D' depends on axioms: [propext]
+'PowerProducts.TileFrame.K6c.dquad_ssum' depends on axioms: [propext]
+'PowerProducts.TileFrame.K6c.triOdd_D' depends on axioms: [propext]
+'PowerProducts.TileFrame.K6c.triple_note' depends on axioms: [propext, Quot.sound]
+'PowerProducts.TileFrame.K6c.six_family' depends on axioms: [propext, Quot.sound]
+'PowerProducts.TileFrame.K6c.five_adjacent' depends on axioms: [propext, Quot.sound]
+'PowerProducts.TileFrame.K6c.coin_change' depends on axioms: [propext, Quot.sound]

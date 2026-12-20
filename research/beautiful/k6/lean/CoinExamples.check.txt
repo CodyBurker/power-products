@@ -1,0 +1,8 @@
+'PowerProducts.K6.ck11' does not depend on any axioms
+'PowerProducts.K6.ck14' does not depend on any axioms
+'PowerProducts.K6.ck37' does not depend on any axioms
+'PowerProducts.K6.ck39' does not depend on any axioms
+
+real	0m3.620s
+user	0m1.356s
+sys	0m0.545s

@@ -1,0 +1,49 @@
+3 FAIL board: no column 1
+4 FAIL board: a column has fewer than 3 usable cells
+5 FAIL square: no room for p
+6 FAIL triples: 14 is not available
+7 FAIL change: 1 notes needed, 0 triples on that side
+8 FAIL change: 2 notes needed, 0 triples on that side
+9 FAIL square: no room for p
+10 FAIL triples: 22 is not available
+12 FAIL change: 2 notes needed, 1 triples on that side
+13 FAIL square: no room for p
+15 FAIL change: 3 notes needed, 1 triples on that side
+16 FAIL change: 2 notes needed, 1 triples on that side
+17 FAIL square: no room for p
+18 FAIL triples: 38 is not available
+19 FAIL change: 2 notes needed, 1 triples on that side
+21 FAIL triples: 25 is not available
+23 FAIL change: 2 notes needed, 1 triples on that side
+24 FAIL change: 2 notes needed, 1 triples on that side
+25 FAIL square: no room for p
+26 FAIL fives: 54 is not available
+27 FAIL change: 4 notes needed, 2 triples on that side
+28 FAIL change: 2 notes needed, 1 triples on that side
+29 FAIL change: 4 notes needed, 2 triples on that side
+30 FAIL change: 3 notes needed, 2 triples on that side
+31 FAIL change: 3 notes needed, 1 triples on that side
+32 FAIL change: 3 notes needed, 1 triples on that side
+33 FAIL fives: 70 is not available
+34 FAIL fives: 70 is not available
+36 FAIL change: 3 notes needed, 2 triples on that side
+38 FAIL change: 4 notes needed, 2 triples on that side
+41 FAIL fives: 86 is not available
+42 FAIL fives: 86 is not available
+47 FAIL change: 4 notes needed, 3 triples on that side
+52 FAIL change: 11 notes needed, 3 triples on that side
+53 FAIL fives: 81 is not available
+55 FAIL change: 5 notes needed, 4 triples on that side
+57 FAIL change: 8 notes needed, 4 triples on that side
+59 FAIL change: 9 notes needed, 4 triples on that side
+61 FAIL change: 10 notes needed, 4 triples on that side
+63 FAIL change: 5 notes needed, 4 triples on that side
+64 FAIL change: 6 notes needed, 4 triples on that side
+70 FAIL change: 9 notes needed, 5 triples on that side
+73 FAIL fives: 121 is not available
+74 FAIL change: 13 notes needed, 5 triples on that side
+77 FAIL fives: 121 is not available
+78 FAIL change: 13 notes needed, 5 triples on that side
+81 FAIL sixes: 121 is not available
+106 FAIL fives: 214 is not available
+180 FAIL change: 13 notes needed, 12 triples on that side
