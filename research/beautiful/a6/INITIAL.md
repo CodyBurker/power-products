@@ -1,5 +1,8 @@
 # A6 INITIAL — Agent A, conservation-preserving construction (first report)
 
+> Snapshot of ≈ 05:17 UTC. Superseded by `CANDIDATE_ANTIPODE.md`, `PROOF_SKETCH.md` and
+> `data/EVIDENCE.md` (sweep to 20000 complete; release rule replaced by a parity law; sevens variant).
+
 2026-12-20, ≈ 05:20 UTC. Branch `exp/adj6-a-conserve`. Independent work: nothing of b6, c6, d6, k6,
 orch, ds or PAIRED_FIVES was read. Status words: LEAN / CAND / TESTED.
 
