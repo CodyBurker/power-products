@@ -1,0 +1,38 @@
+Sun Dec 20 03:34:08 UTC 2026
+== (a) spec checksum and untouched existing proof
+PowerProducts.lean: OK
+   ok: identical to origin/master (ae0b3a7)
+== (b) build
+   ok: 36 modules of LN/ and Slide/
+   ok: PowerProductsSlide
+== (c) placeholder scan
+   ok: 37 files clean
+== (d) axiom audit
+'PowerProducts.TileFrame.solution_of_inventory_unsorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.Params.solution_of_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.solution_of_specs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.slide_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.slide_of_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.count_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.pack_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.board_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.position_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.parity_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.cover_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Slide.bank_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.power_products_of_slide_specs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.power_products_of_slide_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.power_products_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+   ok: 442 theorems, axioms within {propext, Classical.choice, Quot.sound}
+== (e) obligations of Slide/Spec.lean
+   proved: count_obl
+   proved: pack_obl
+   proved: board_obl
+   proved: position_obl
+   proved: parity_obl
+   proved: cover_obl
+   proved: bank_obl
+   power_products_slide : PowerProductConjecture is PROVED (unconditional)
+ALL SLIDE CHECKS PASSED (--full); open obligations: 0
+EXIT 0
+Sun Dec 20 03:36:52 UTC 2026

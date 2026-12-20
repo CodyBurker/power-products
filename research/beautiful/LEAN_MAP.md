@@ -10,7 +10,7 @@ Lean development of the new proof: branch `exp/slide-lean` (shared worktree), li
 (frame, generic lemmas) and `Slide` (the construction); detailed hypothesis map:
 `research/beautiful/ln/DEPENDENCY_MAP.md` on that branch.
 
-Last update: 2026-12-20 ~03:25 UTC.
+Last update: 2026-12-20 ~03:55 UTC.
 
 ## 0. The top
 
@@ -18,7 +18,8 @@ Last update: 2026-12-20 ~03:25 UTC.
 |---|---|---|---|
 | Power Products conjecture, all n ≥ 3 (W1 construction + certificates ≤ 5397) | `PowerProducts.power_products_proven` | master, `PowerProductsFinal.lean` | LEAN (`scripts/check.sh`) |
 | Same, via the binary Design L (n ≥ 4096) + certificates ≤ 4099 | `PowerProducts.power_products_binary` | exp/binary-final, `PowerProductsBinary.lean` | LEAN (`scripts/check_binary.sh --full`, 2026-12-20) |
-| Same, via the slide design (the beautiful-proof candidate), n ≥ n₀ = 4096 + certificates | `power_products_slide` (planned) | exp/slide-lean, `PowerProductsSlide.lean` | OPEN — milestone M6 |
+| Same, via the **three-slide design** (baseline of the beautiful-proof program): n ≥ 4096 by the construction, 3 ≤ n ≤ 4095 by the existing certificates | `PowerProducts.power_products_slide` | exp/slide-lean @ **1d9d65b**, `PowerProductsSlide.lean` | **LEAN — M6 reached 2026-12-20 03:37 UTC.** Command: `scripts/check_slide.sh --full` (builds `LN`, `Slide`, `PowerProductsSlide`; placeholder scan; `#print axioms` of all 442 theorems; obligations). Result: `ALL SLIDE CHECKS PASSED (--full); open obligations: 0`, `power_products_slide : PowerProductConjecture is PROVED (unconditional)`, axioms ⊆ {propext, Classical.choice, Quot.sound}, spec checksum identical to master. Run twice by the orchestrator: on the shared build, and **from scratch** in a fresh checkout (`.claude/worktrees/audit-slide`: every `LN/*`, `Slide/*` and `PowerProductsSlide` olean rebuilt; only the unchanged `PowerProducts`/`Certs` outputs reused). Log: scratchpad `audit_slide_clean.log` (copied to `data/audit_slide_clean_1d9d65b.log`) |
+| Same, via **free sixes** (first compression candidate) | `power_products_free6` | exp/free6-lean, `PowerProductsFree6.lean` | in progress (LF); recorded here only after the orchestrator's audit |
 
 ## 1. The frame (layers C and L) — all LEAN
 
@@ -68,13 +69,11 @@ Re-check: on exp/slide-lean, `lake build LN` (the Lake library `LN` exists since
 
 ## 4. The slide design (construction-specific)
 
-Audit of record: **orchestrator, head 7b3fb22 of exp/slide-lean, 2026-12-20 03:22 UTC**:
-`scripts/check_slide.sh` (no file skipped) PASSED — 385 theorems, axioms within {propext,
-Classical.choice, Quot.sound}; obligations proved: count, pack, board, position, parity, bank;
-**OPEN: cover_obl** (1 of 7). (`--full`, which adds `PowerProductsSlide` with the certificates, was
-last passed by LA at 29bcad9 with two files skipped.) **A commit message saying "(LEAN)" is not
-evidence; only that script passing at the head is.** `n₀ = 4096`. Exact spec statements:
-`Slide/Spec.lean`; handoff: `Slide/README.md`.
+Audit of record: **orchestrator, head 1d9d65b of exp/slide-lean, 2026-12-20 03:37 UTC, from-scratch
+rebuild: `scripts/check_slide.sh --full` PASSED, 442 theorems, all seven obligations, standard axioms**
+(see §0). `n₀ = 4096`. Exact spec statements: `Slide/Spec.lean`; handoff and claim ↔ theorem table
+for the cover proof: `Slide/README.md`. A commit message saying "(LEAN)" is not evidence; only the
+audit script passing at that head is.
 
 | Claim (source) | Lean name | Owner / file | Status |
 |---|---|---|---|
@@ -89,8 +88,8 @@ evidence; only that script passing at the head is.** `n₀ = 4096`. Exact spec s
 | PositionSpec: 8 fields (c ≥ 1, F + 1 ≤ a, R2, R3, R4, W, square in R1, pairs) (G P1–P7, RV G1) | `position_obl : PositionObl` | LC, `Slide/Position.lean` (`PosBase`, `clean`, `lite`, `honest_runs`, `order_O`, `order_V`, `pos_P1`…`pos_P7`, `square_mem_R1`, `params_counts`, `log_sub12`) | **LEAN** (orchestrator's audit 7b3fb22; ~20 s build) |
 | BankSpec: K ≥ 2, \|κ\| ≤ 10K, M ≤ 10K + c\|κ\| (RV G3) | `bank_obl : BankObl` (`apA_length_ge`, `recuts_le`, `bank_length`, `pairs_enough`, `bank_numeric`) | LC, `Slide/Position.lean` | **LEAN** (same audit) |
 | ParitySpec: \|R1\| ≡ ε; R2, R3, R4, W even; pairs ≡ F (count mod 4; RV G2, CL §4.2 step 7) | `parity_obl : ParityObl` | LN, `Slide/Parity.lean` (`facts_of`, `r1_par`…`w_par`, `quads_par`, `sum_use`) | **LEAN** (same audit; repaired at 2b500ba after the first version failed to compile) |
-| CoverSpec = `hnum`: every exponent and uncovered cell exactly once | `cover_obl : CoverObl` | LA, `Slide/Cover.lean` | **OPEN** (stage 3 started) |
-| Main theorem | `power_products_slide : PowerProductConjecture` | LA, `PowerProductsSlide.lean` | **OPEN** (one line once the four obligations exist) |
+| CoverSpec = `hnum`: every exponent and uncovered cell exactly once | `cover_obl : CoverObl` (`cover_spec`, `cover_core`, `free_exps`, `r1_exps`, `r3w_exps`, `oChain_eq`, `vChain_eq`, `even_Os`, `even_pairs`; LN's `cover_of_exps`, `uncovered_perm`) | LA, `Slide/Cover.lean`, `CoverCore`, `CoverLin`, `CoverRuns`; LN, `Slide/CoverCells.lean` | **LEAN** (audit 1d9d65b); no spec had to change |
+| Main theorem | `power_products_slide : PowerProductConjecture` | LA, `PowerProductsSlide.lean` | **LEAN** (audit 1d9d65b, see §0) |
 
 Tested (discovery only): LA's Lean harness — the 17 hypotheses of `solution_of_inventory_unsorted`
 and the six specs evaluate true on 922 n in [4096, 100007]; `scripts/slide_specs.py`: no failing
