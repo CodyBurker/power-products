@@ -3,7 +3,7 @@
 Earlier versions of this file (the orchestrator's sketch after round 1) are in git history.
 Derived from the verified proof `power_products_coins_notes` (exp/fc-lean @ 87324ff, LEAN_MAP
 §0d) and the verified example and close-ups (exp/example-coins @ a12a6ee, §4b). Narration:
-`EXPLAINER_SCRIPT.md` (22 scenes, 26:33 at 150 wpm with pauses); animation: `MANIM_PLAN.md`.
+`EXPLAINER_SCRIPT.md` (22 scenes, 26:37 at 150 wpm with pauses); animation: `MANIM_PLAN.md`.
 
 | ID | picture | point |
 |---|---|---|
