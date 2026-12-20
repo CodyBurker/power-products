@@ -1,0 +1,642 @@
+{
+  "source": "verified Lean literals data_n48.json / data_n11.json, re-checked exactly by video/s10/make_data.py",
+  "n": 48,
+  "N": 96,
+  "layout": {
+    "T": 6,
+    "F": 1,
+    "H": 1,
+    "d": 0
+  },
+  "columns": [
+    {
+      "column": 1,
+      "height": 7,
+      "cells": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "head": {
+        "kind": "tray",
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "cells": [
+          1,
+          2,
+          4
+        ],
+        "quad_levels": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "quad_cells": [
+          8,
+          16,
+          32,
+          64
+        ]
+      },
+      "triple_cells": []
+    },
+    {
+      "column": 3,
+      "height": 6,
+      "cells": [
+        3,
+        6,
+        12,
+        24,
+        48,
+        96
+      ],
+      "head": {
+        "kind": "six",
+        "levels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "cells": [
+          3,
+          6,
+          12,
+          24,
+          48,
+          96
+        ]
+      },
+      "triple_cells": []
+    },
+    {
+      "column": 5,
+      "height": 5,
+      "cells": [
+        5,
+        10,
+        20,
+        40,
+        80
+      ],
+      "head": {
+        "kind": "five",
+        "levels": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "cells": [
+          5,
+          10,
+          20,
+          40,
+          80
+        ]
+      },
+      "triple_cells": []
+    },
+    {
+      "column": 7,
+      "height": 4,
+      "cells": [
+        7,
+        14,
+        28,
+        56
+      ],
+      "head": {
+        "kind": "quad",
+        "levels": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cells": [
+          7,
+          14,
+          28,
+          56
+        ]
+      },
+      "triple_cells": []
+    },
+    {
+      "column": 9,
+      "height": 4,
+      "cells": [
+        9,
+        18,
+        36,
+        72
+      ],
+      "head": {
+        "kind": "quad",
+        "levels": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cells": [
+          9,
+          18,
+          36,
+          72
+        ]
+      },
+      "triple_cells": []
+    },
+    {
+      "column": 11,
+      "height": 4,
+      "cells": [
+        11,
+        22,
+        44,
+        88
+      ],
+      "head": {
+        "kind": "quad",
+        "levels": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cells": [
+          11,
+          22,
+          44,
+          88
+        ]
+      },
+      "triple_cells": []
+    },
+    {
+      "column": 13,
+      "height": 3,
+      "cells": [
+        13,
+        26,
+        52
+      ],
+      "head": {
+        "kind": "triple",
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "cells": [
+          13,
+          26,
+          52
+        ]
+      },
+      "triple_cells": [
+        13,
+        26,
+        52
+      ]
+    },
+    {
+      "column": 15,
+      "height": 3,
+      "cells": [
+        15,
+        30,
+        60
+      ],
+      "head": {
+        "kind": "triple",
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "cells": [
+          15,
+          30,
+          60
+        ]
+      },
+      "triple_cells": [
+        15,
+        30,
+        60
+      ]
+    },
+    {
+      "column": 17,
+      "height": 3,
+      "cells": [
+        17,
+        34,
+        68
+      ],
+      "head": {
+        "kind": "triple",
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "cells": [
+          17,
+          34,
+          68
+        ]
+      },
+      "triple_cells": [
+        17,
+        34,
+        68
+      ]
+    },
+    {
+      "column": 19,
+      "height": 3,
+      "cells": [
+        19,
+        38,
+        76
+      ],
+      "head": {
+        "kind": "triple",
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "cells": [
+          19,
+          38,
+          76
+        ]
+      },
+      "triple_cells": [
+        19,
+        38,
+        76
+      ]
+    },
+    {
+      "column": 21,
+      "height": 3,
+      "cells": [
+        21,
+        42,
+        84
+      ],
+      "head": {
+        "kind": "triple",
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "cells": [
+          21,
+          42,
+          84
+        ]
+      },
+      "triple_cells": [
+        21,
+        42,
+        84
+      ]
+    },
+    {
+      "column": 23,
+      "height": 3,
+      "cells": [
+        23,
+        46,
+        92
+      ],
+      "head": {
+        "kind": "triple",
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "cells": [
+          23,
+          46,
+          92
+        ]
+      },
+      "triple_cells": [
+        23,
+        46,
+        92
+      ]
+    }
+  ],
+  "heights": {
+    "1": 7,
+    "3": 6,
+    "5": 5,
+    "7": 4,
+    "9": 4,
+    "11": 4,
+    "13": 3,
+    "15": 3,
+    "17": 3,
+    "19": 3,
+    "21": 3,
+    "23": 3
+  },
+  "triples": [
+    {
+      "column": 13,
+      "levels": [
+        0,
+        1,
+        2
+      ],
+      "cells": [
+        13,
+        26,
+        52
+      ]
+    },
+    {
+      "column": 15,
+      "levels": [
+        0,
+        1,
+        2
+      ],
+      "cells": [
+        15,
+        30,
+        60
+      ]
+    },
+    {
+      "column": 17,
+      "levels": [
+        0,
+        1,
+        2
+      ],
+      "cells": [
+        17,
+        34,
+        68
+      ]
+    },
+    {
+      "column": 19,
+      "levels": [
+        0,
+        1,
+        2
+      ],
+      "cells": [
+        19,
+        38,
+        76
+      ]
+    },
+    {
+      "column": 21,
+      "levels": [
+        0,
+        1,
+        2
+      ],
+      "cells": [
+        21,
+        42,
+        84
+      ]
+    },
+    {
+      "column": 23,
+      "levels": [
+        0,
+        1,
+        2
+      ],
+      "cells": [
+        23,
+        46,
+        92
+      ]
+    }
+  ],
+  "fives": [
+    {
+      "column": 5,
+      "levels": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cells": [
+        5,
+        10,
+        20,
+        40,
+        80
+      ]
+    }
+  ],
+  "sixes": [
+    {
+      "column": 3,
+      "levels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cells": [
+        3,
+        6,
+        12,
+        24,
+        48,
+        96
+      ]
+    }
+  ],
+  "quads": [
+    {
+      "column": 1,
+      "levels": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "cells": [
+        8,
+        16,
+        32,
+        64
+      ]
+    },
+    {
+      "column": 7,
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cells": [
+        7,
+        14,
+        28,
+        56
+      ]
+    },
+    {
+      "column": 9,
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cells": [
+        9,
+        18,
+        36,
+        72
+      ]
+    },
+    {
+      "column": 11,
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cells": [
+        11,
+        22,
+        44,
+        88
+      ]
+    }
+  ],
+  "tray_cells": [
+    1,
+    2,
+    4
+  ],
+  "ladder_O": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95
+  ],
+  "ladder_V": [
+    50,
+    54,
+    58,
+    62,
+    66,
+    70,
+    74,
+    78,
+    82,
+    86,
+    90,
+    94
+  ],
+  "ladder_ranges": {
+    "O": [
+      25,
+      95
+    ],
+    "V": [
+      50,
+      94
+    ]
+  },
+  "n11_quad": {
+    "numbers": [
+      15,
+      17,
+      19,
+      21
+    ],
+    "outside": [
+      15,
+      21
+    ],
+    "inside": [
+      17,
+      19
+    ],
+    "outside_sum": 36,
+    "inside_sum": 36,
+    "source": "data_n11.json ladder_O (four neighbouring exponents)"
+  },
+  "counts": {
+    "triples": 6,
+    "five": 1,
+    "six": 1,
+    "quads": 4,
+    "tray_cells": 3
+  }
+}
