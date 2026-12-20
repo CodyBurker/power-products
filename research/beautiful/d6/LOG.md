@@ -65,3 +65,12 @@ Branch `exp/adj6-d-bounds`, directory `research/beautiful/d6/`. Status words: LE
   2025, 2601, …): R1 shrinks when h goes down.
 - Inspection (CAND): Pack/Board use n₀ = 4096 only via height(col 1) ≥ 13, p ≥ 63, 8p ≤ 2n
   (`Slide/Pack.lean`, `Slide/Board.lean`); Parity via `Facts.hn`; all true far below 2048.
+
+## 05:40 UTC — wrap-up
+- Considered formalizing the self-similar count m(N) = m(⌊N/4⌋) + #odd(N/8, N/4] in Lean:
+  not done — `Slide/Count.lean` already proves C3 by a geometric sum of the same strength, so it
+  would be an explainer-friendly restatement, not a simplification.
+- Open for a Lean agent: lower `n₀` in Pack/Board/Parity/Cover (used only via height(1) ≥ 13,
+  p ≥ 63, 8p ≤ 2n, `Facts.hn`) to 2048 and combine with `position6_low`, `bankspec6_low` →
+  `free6_solutions` for n ≥ 2048 (certificates 3..2047). Sharper split of `bank_core` would go
+  to ≈ 770 (square estimate) and then 575 (r23 with C3).
