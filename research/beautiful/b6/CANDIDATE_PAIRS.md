@@ -13,7 +13,7 @@ composition depends only on n mod 16 (empty for n ≡ 7 mod 16), and one adjusta
 absorbs it. The fives are the owner's paired fives; the sixes, the triples and the coins follow
 the same pattern.
 
-## 1. The identities (all LEAN, `lean/PairedFives.lean`, `lean/PairedSixes.lean`)
+## 1. The identities (all LEAN: `lean/PairedFives.lean`, `lean/PairedSixes.lean`, `lean/Steelyard.lean`)
 
 | family | two tiles | common torque | theorem |
 |---|---|---|---|
@@ -24,6 +24,7 @@ the same pattern.
 | sixes | three coins = twelve consecutive odd numbers: [x, −(x+2), x+4, −(x+6), −(x+8), x+12] and its mirror image [x+10, −(x+16), −(x+20), x+18, x+22, −(x+14)] | 16 − x | `sixA_D`, `sixB_D`, `six_balance_at`, `six_exps` |
 | slider: two fold triples t apart in the order (s, −b, v), one turned over | | 6t | `fold_slider` |
 | trio: three fold triples in the three rotations | | 6t (t = distance of first and third) | `fold_trio`, `rot_sum` |
+| steelyard: f torques A − g·i, p of them plus, index sum T of the plus set anywhere in [p(p−1)/2, p(p−1)/2 + p(f−p)] | | (2p − f)·A − g·(2T − f(f−1)/2) | `exists_plus_set`, `steelyard` |
 
 "Balance" always means: one tile on each side, wherever the two tiles sit in their columns.
 
@@ -101,6 +102,17 @@ and two such dominoes are Θ(N) apart*. The least signed sum of the lone torques
 (median 0.76 N, maximum 1.21 N), so a bounded identity cannot absorb it; one adjustable device
 must, and both (a) and (b) do.
 
+**Why the cuts cannot do more (CAND, checked on n = 1600..1727 with 16 cut combinations × 2
+shifts, E13).** Every way of re-cutting a column (6 = 3+3, 8 = 3+5, 9 = 3+3+3, 10 = 5+5) changes
+the number of free V-dominoes by one and the parity of F or of H; so
+(free V-dominoes + F + H) mod 2 depends on n only, and the number of free O-dominoes mod 2 does
+not change at all. Hence in the classes with a window quad (9 of 16) every variant has a window
+quad, whose torque is odd (1, 5, 7 in the short orders) or about 2w: an identity cannot remove
+it, and it is the only reason a parity switch is needed (all paired tiles, coins, conserved
+triples and the trio are even). With F, H parities and the shift `hx` free, the least number
+of non-coin quads per class is 0 for n ≡ 7, 8, 14; 1 for n ≡ 1, 3, 4, 10, 11, 13; 2 for
+n ≡ 0, 2, 5, 6, 12, 15; 3 for n ≡ 9 (mod 16).
+
 ## 5. Comparison with Free Sixes (adjustment 6 §3)
 
 N's tally of FS: 23 moves, 16 choices, 5 constants, 9 exceptions, 12 hidden work. I have not
@@ -134,7 +146,7 @@ re-run N's protocol; the deltas below are my own count, item by item.
   image in a strip of twelve (sixes); the slide and fold lines are flat rows of equal torques.
   The viewer sees balance happen tile by tile; the "why does the greedy end near zero" question
   disappears for the fives, sixes and slide triples.
-* **Lean status:** all local identities LEAN (two files, 38 theorems, standard axioms). Layout,
+* **Lean status:** all local identities LEAN (three files, 41 theorems, standard axioms; the steelyard lemma included). Layout,
   cover, counts with cuts, lone-set bound, steelyard lemma: not started. Frame, closure, greedy,
   bank: reusable as they are.
 * **Where complexity moved:** from "the supply of pairs of difference 4" (W, re-cut) to "the
@@ -153,8 +165,8 @@ re-run N's protocol; the deltas below are my own count, item by item.
 **Pursue** the layout part (rules 1–4): it removes five FS concepts for two cut rules, keeps the
 threshold below 4096, and gives a worked example with no residual. Balance: keep FS's (a) for the
 Lean route (already kernel-checked as a tool); (b) is the better picture and removes the bank,
-but costs a new lemma and a bound on the lone total — **defer** (b) until the lone set is
-understood in closed form.
+its lemma is now LEAN, but it still needs a bound on the lone total — **defer** (b) until the
+lone set is understood in closed form.
 
 ## 7. Smallest statements that block completion
 
@@ -177,6 +189,7 @@ understood in closed form.
 | E10 | inline sweep `build(n, 'cut', bal=…)`, n = 20..299 | 8269cb1 | smallest successes: greedy 82, 84, 86, 87, 93; steelyard 82, 86, 87, 123 |
 | E11 | inline sweep, n = 1600..2111, extra cuts (x6, x8, x9, x10) ∈ {0,1,2}×{0,1}³ | 9e5549e | composition of the lone set identical for all combinations that close (x10 = 0), per class mod 16 |
 | E12 | inline, n = 1600..1615, `hx` = 0..3 | 9e5549e | `hx` toggles the first two O-runs mod 4; n ≡ 8 becomes free of irregular quads |
+| E13 | inline, n = 1600..1727, extra ∈ {0,1}⁴, `hx` ∈ {0,1}, `force=False` (odd F / H allowed: one old five / six) | this commit | (free V-dominoes + F + H) mod 2 and the window are constant in each class mod 16; least non-coin quads per class as stated in §4; no failure |
 
 E10–E12 were run from the command line (the snippets are in `LOG.md`); they use only
 `build_pf.build` and `build.verify`.

@@ -109,7 +109,7 @@ def steelyard(items, bank, info):
 
 
 
-def build(n, mode='overlay', info_only=False, bal='greedy', extra=(0, 0, 0, 0), hx=0):
+def build(n, mode='overlay', info_only=False, bal='greedy', extra=(0, 0, 0, 0), hx=0, force=True):
     N = 2 * n
     r8 = n % 8
     eps = 1 if n % 4 == 1 else 0
@@ -151,12 +151,12 @@ def build(n, mode='overlay', info_only=False, bal='greedy', extra=(0, 0, 0, 0), 
         # parity of the fives: one column of height 8 takes a triple and a five
         # extra = (x6, x8, x9, x10): voluntary cuts 6 -> 3+3, 8 -> 3+5, 9 -> 3+3+3, 10 -> 5+5 (experiments)
         x6, x8, x9, x10 = extra
-        if (H - x6 - x10) % 2:
+        if force and (H - x6 - x10) % 2:
             x6 += 1
-        if (F + x8 - x9) % 2:
+        if force and (F + x8 - x9) % 2:
             x8 += 1
         for height, cnt, pl, dH, dF, dm, name in ((6, x6, [3, 3], -1, 0, 2, '3+3'), (8, x8, [3, 1], 0, 1, 2, '3+5'),
-                                                  (9, x9, [3, 3, 3], 0, -1, 2, '3+3+3'), (10, x10, [1, 1], -1, 2, 0, '5+5')):
+                                                  (9, x9, [3, 3, 3], 0, -1, 2, '3+3+3'), (10, x10, [1, 1], -1, 2, 2, '5+5')):
             ks = [k for k in sorted(L) if L[k] == height]
             if len(ks) < cnt:
                 raise Fail(f"cut: not enough columns of height {height}")

@@ -92,4 +92,19 @@ O-runs mod 4 and frees n ≡ 8 (mod 16) of irregular quads. Table in `CANDIDATE_
 Dead end recorded: voluntary cuts cannot normalise the runs (they move every boundary by a
 multiple of 4 or break the V-track's parity).
 
-**05:45 UTC** `PAIRED_FIVES_EVAL.md` (pursue) and `CANDIDATE_PAIRS.md` written.
+**05:40 UTC** `PAIRED_FIVES_EVAL.md` (pursue) and `CANDIDATE_PAIRS.md` written.
+
+**05:45 UTC** E13 (inline; `build(n, 'cut', extra=…, hx=…, force=False)` for n = 1600..1727):
+the cuts all toggle the parity of the free V-dominoes together with the parity of F or H, and
+never the parity of the free O-dominoes; so the window quad cannot be cut away (invariant in
+`CANDIDATE_PAIRS.md` §4). Bug found and fixed on the way: the experimental cut 10 = 5 + 5 must
+add 2 to m (two more fold stubs); the default path (cuts 6 and 8 only) was not affected
+(regression: cut 39..1500 greedy 128 failures / last 525, steelyard 270 / 858, as before).
+`lean/Steelyard.lean` kernel-checked: `exists_plus_set`, `steelyard_total`, `steelyard`
+(axioms propext, Classical.choice, Quot.sound). One error on the way (a cast, fixed).
+
+Dead ends of phase 2 (for `failed_approaches`): (1) d = 4 paired fives from W — same V-domino
+consumption as FS; (2) normalising the free runs by voluntary cuts — impossible (invariant);
+(3) balancing the lone set by a bounded identity — its least signed sum is of order N;
+(4) one fold slider pair or the bank alone as the device — range N/4 and 10·coins are too small
+for the lone total (`lone.py`: 3264 resp. 3215 of 3675 n fail).
