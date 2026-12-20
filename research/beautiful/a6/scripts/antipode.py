@@ -155,26 +155,20 @@ def build(n, opts=None):
         free.discard(x); Vfree.discard(v)
     k = need - a1
     info.update(a1=a1, k=k + kG, released=len(released))
-    # ---------------- 4b. chain of k minimal triples at the bottom of the inner zone
-    inner = sorted(x for x in free if x not in released)
-    if k:
-        j0 = 1 if len(released) % 2 else 2
-        for t in range(k):
-            j = j0 + 3 * t
-            if j + 2 >= len(inner):
-                raise Fail("G chain: no room")
-            xl, xc, xr, xn = inner[j - 1], inner[j], inner[j + 1], inner[j + 2]
-            if not (xc - xl == 2 and xr - xc == 2 and xn - xr == 2):
-                raise Fail("G chain: hole")
-            makeG(xl, xr, 2 * xc, 2 * xr)
     # ---------------- 3. flips: loaded pairs = the top f small elements with a free token
     f = F + 2 * H
     cand = sorted((x for x in free if 2 * x in Vfree), reverse=True)
-    if len(cand) < f:
-        raise Fail("not enough loaded pairs")
+    if len(cand) < f + 3 * k + 1:
+        raise Fail("not enough small elements for the flips and the minimal triples")
     loaded = cand[:f]
     for x in loaded:
         free.discard(x); Vfree.discard(2 * x)
+    # ---------------- 4b. chain of k minimal triples right below the loaded zone (period 3)
+    for t in range(k):
+        xl, xc, xr, xn = cand[f + 3 * t + 3], cand[f + 3 * t + 2], cand[f + 3 * t + 1], cand[f + 3 * t]
+        if not (xc - xl == 2 and xr - xc == 2 and xn - xr == 2):
+            raise Fail("G chain: hole")
+        makeG(xl, xr, 2 * xc, 2 * xr)
     sixes, fives = [], []
     for i in range(H):
         x, y = loaded[2 * i + 1], loaded[2 * i]        # x < y

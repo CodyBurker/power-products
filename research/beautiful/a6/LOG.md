@@ -37,3 +37,15 @@ Ideas found on paper, in the order they appeared:
 
 Next: exact computation of the counts (a vs number of 3-columns, parity classes), then a builder
 with exact verification.
+
+## 05:00–05:20 Builder and first sweep (TESTED)
+
+* `scripts/antipode.py`: rules only, exact check with N's verifier. First version (G-chain at the
+  bottom of the inner zone with an offset bit, square with a forced G) — class 1 failed (a stray
+  double 2p²). Fixes: (i) square gadget e = p² − 4, the two widows (4 apart) against the V-domino
+  {2p² − 4, 2p²}: one form for both square classes; (ii) the chain of minimal triples sits right
+  below the flip zone, so the free doubles are one run and the offset bit disappears.
+* Sweep 3..3000: every n ≥ 622 passes (exact); 187 failures below, all "no room".
+  Class table (a − c3, released, extra G) by n mod 8: (0,0,0) (0,0,0) (−1,1,2) (−1,1,2) (0,1,1)
+  (1,1,0) (−1,0,1) (−1,0,1).
+* INITIAL.md written.

@@ -1,0 +1,187 @@
+3 3 FAIL column 1 has usable height 2
+4 4 FAIL no diagonal triple to release
+5 5 FAIL square: no room
+6 6 FAIL column 1 has usable height 2
+7 7 FAIL not enough small elements for the flips and the minimal triples
+8 0 FAIL not enough small elements for the flips and the minimal triples
+9 1 FAIL widows [13]
+10 2 FAIL no diagonal triple to release
+11 3 FAIL not enough small elements for the flips and the minimal triples
+12 4 FAIL not enough small elements for the flips and the minimal triples
+13 5 FAIL square: no room
+14 6 FAIL not enough small elements for the flips and the minimal triples
+15 7 FAIL not enough small elements for the flips and the minimal triples
+16 0 FAIL not enough small elements for the flips and the minimal triples
+17 1 FAIL square: no room
+18 2 FAIL not enough small elements for the flips and the minimal triples
+19 3 FAIL not enough small elements for the flips and the minimal triples
+20 4 FAIL not enough small elements for the flips and the minimal triples
+21 5 FAIL square: no room
+22 6 FAIL not enough small elements for the flips and the minimal triples
+23 7 FAIL not enough small elements for the flips and the minimal triples
+24 0 FAIL not enough small elements for the flips and the minimal triples
+25 1 FAIL not enough small elements for the flips and the minimal triples
+26 2 FAIL not enough small elements for the flips and the minimal triples
+27 3 FAIL not enough small elements for the flips and the minimal triples
+28 4 FAIL not enough small elements for the flips and the minimal triples
+29 5 FAIL not enough small elements for the flips and the minimal triples
+30 6 FAIL not enough small elements for the flips and the minimal triples
+31 7 FAIL not enough small elements for the flips and the minimal triples
+32 0 FAIL not enough small elements for the flips and the minimal triples
+33 1 FAIL not enough small elements for the flips and the minimal triples
+34 2 FAIL not enough small elements for the flips and the minimal triples
+35 3 FAIL not enough small elements for the flips and the minimal triples
+36 4 FAIL not enough small elements for the flips and the minimal triples
+37 5 FAIL not enough small elements for the flips and the minimal triples
+38 6 FAIL not enough small elements for the flips and the minimal triples
+39 7 FAIL not enough small elements for the flips and the minimal triples
+40 0 FAIL not enough small elements for the flips and the minimal triples
+41 1 FAIL widows [77]
+42 2 FAIL not enough small elements for the flips and the minimal triples
+43 3 FAIL not enough small elements for the flips and the minimal triples
+44 4 FAIL not enough small elements for the flips and the minimal triples
+45 5 FAIL square: no room
+46 6 FAIL not enough small elements for the flips and the minimal triples
+47 7 FAIL not enough small elements for the flips and the minimal triples
+48 0 FAIL not enough small elements for the flips and the minimal triples
+49 1 FAIL not enough small elements for the flips and the minimal triples
+50 2 FAIL not enough small elements for the flips and the minimal triples
+51 3 FAIL not enough small elements for the flips and the minimal triples
+52 4 FAIL not enough small elements for the flips and the minimal triples
+53 5 FAIL not enough small elements for the flips and the minimal triples
+54 6 FAIL not enough small elements for the flips and the minimal triples
+55 7 FAIL not enough small elements for the flips and the minimal triples
+56 0 FAIL not enough small elements for the flips and the minimal triples
+57 1 FAIL not enough small elements for the flips and the minimal triples
+58 2 FAIL not enough small elements for the flips and the minimal triples
+59 3 FAIL not enough small elements for the flips and the minimal triples
+60 4 FAIL not enough small elements for the flips and the minimal triples
+61 5 FAIL not enough small elements for the flips and the minimal triples
+62 6 FAIL not enough small elements for the flips and the minimal triples
+63 7 FAIL not enough small elements for the flips and the minimal triples
+64 0 FAIL not enough small elements for the flips and the minimal triples
+65 1 FAIL not enough small elements for the flips and the minimal triples
+66 2 FAIL not enough small elements for the flips and the minimal triples
+67 3 FAIL not enough small elements for the flips and the minimal triples
+68 4 FAIL not enough small elements for the flips and the minimal triples
+69 5 FAIL not enough small elements for the flips and the minimal triples
+70 6 FAIL not enough small elements for the flips and the minimal triples
+71 7 FAIL not enough small elements for the flips and the minimal triples
+72 0 FAIL not enough small elements for the flips and the minimal triples
+73 1 FAIL not enough small elements for the flips and the minimal triples
+74 2 FAIL not enough small elements for the flips and the minimal triples
+75 3 FAIL not enough small elements for the flips and the minimal triples
+76 4 FAIL not enough small elements for the flips and the minimal triples
+77 5 FAIL not enough small elements for the flips and the minimal triples
+78 6 FAIL not enough small elements for the flips and the minimal triples
+79 7 FAIL not enough small elements for the flips and the minimal triples
+80 0 FAIL not enough small elements for the flips and the minimal triples
+81 1 FAIL not enough small elements for the flips and the minimal triples
+82 2 FAIL not enough small elements for the flips and the minimal triples
+83 3 FAIL not enough small elements for the flips and the minimal triples
+84 4 FAIL not enough small elements for the flips and the minimal triples
+85 5 FAIL not enough small elements for the flips and the minimal triples
+86 6 FAIL not enough small elements for the flips and the minimal triples
+87 7 FAIL not enough small elements for the flips and the minimal triples
+88 0 FAIL not enough small elements for the flips and the minimal triples
+89 1 FAIL not enough small elements for the flips and the minimal triples
+90 2 FAIL not enough small elements for the flips and the minimal triples
+91 3 FAIL not enough small elements for the flips and the minimal triples
+92 4 FAIL not enough small elements for the flips and the minimal triples
+93 5 FAIL not enough small elements for the flips and the minimal triples
+94 6 FAIL not enough small elements for the flips and the minimal triples
+95 7 FAIL not enough small elements for the flips and the minimal triples
+96 0 FAIL not enough small elements for the flips and the minimal triples
+97 1 FAIL not enough small elements for the flips and the minimal triples
+98 2 FAIL not enough small elements for the flips and the minimal triples
+99 3 FAIL not enough small elements for the flips and the minimal triples
+100 4 FAIL not enough small elements for the flips and the minimal triples
+101 5 FAIL not enough small elements for the flips and the minimal triples
+102 6 FAIL not enough small elements for the flips and the minimal triples
+103 7 FAIL not enough small elements for the flips and the minimal triples
+104 0 FAIL not enough small elements for the flips and the minimal triples
+105 1 FAIL not enough small elements for the flips and the minimal triples
+106 2 FAIL not enough small elements for the flips and the minimal triples
+107 3 FAIL not enough small elements for the flips and the minimal triples
+108 4 FAIL not enough small elements for the flips and the minimal triples
+109 5 FAIL not enough small elements for the flips and the minimal triples
+110 6 FAIL not enough small elements for the flips and the minimal triples
+111 7 FAIL not enough small elements for the flips and the minimal triples
+112 0 FAIL not enough small elements for the flips and the minimal triples
+113 1 FAIL not enough small elements for the flips and the minimal triples
+114 2 FAIL not enough small elements for the flips and the minimal triples
+115 3 FAIL not enough small elements for the flips and the minimal triples
+116 4 FAIL not enough small elements for the flips and the minimal triples
+117 5 FAIL not enough small elements for the flips and the minimal triples
+118 6 FAIL not enough small elements for the flips and the minimal triples
+119 7 FAIL not enough small elements for the flips and the minimal triples
+120 0 FAIL not enough small elements for the flips and the minimal triples
+121 1 FAIL not enough small elements for the flips and the minimal triples
+122 2 FAIL not enough small elements for the flips and the minimal triples
+123 3 FAIL not enough small elements for the flips and the minimal triples
+124 4 FAIL not enough small elements for the flips and the minimal triples
+125 5 FAIL not enough small elements for the flips and the minimal triples
+126 6 FAIL not enough small elements for the flips and the minimal triples
+127 7 FAIL not enough small elements for the flips and the minimal triples
+130 2 FAIL not enough small elements for the flips and the minimal triples
+131 3 FAIL not enough small elements for the flips and the minimal triples
+134 6 FAIL not enough small elements for the flips and the minimal triples
+138 2 FAIL not enough small elements for the flips and the minimal triples
+139 3 FAIL not enough small elements for the flips and the minimal triples
+141 5 FAIL G chain: hole
+142 6 FAIL not enough small elements for the flips and the minimal triples
+145 1 FAIL G chain: hole
+146 2 FAIL not enough small elements for the flips and the minimal triples
+147 3 FAIL not enough small elements for the flips and the minimal triples
+149 5 FAIL odd V-run 222..230
+150 6 FAIL not enough small elements for the flips and the minimal triples
+153 1 FAIL odd V-run 230..230
+154 2 FAIL not enough small elements for the flips and the minimal triples
+155 3 FAIL not enough small elements for the flips and the minimal triples
+157 5 FAIL not enough small elements for the flips and the minimal triples
+158 6 FAIL not enough small elements for the flips and the minimal triples
+161 1 FAIL not enough small elements for the flips and the minimal triples
+162 2 FAIL not enough small elements for the flips and the minimal triples
+163 3 FAIL not enough small elements for the flips and the minimal triples
+165 5 FAIL not enough small elements for the flips and the minimal triples
+166 6 FAIL not enough small elements for the flips and the minimal triples
+170 2 FAIL not enough small elements for the flips and the minimal triples
+171 3 FAIL not enough small elements for the flips and the minimal triples
+174 6 FAIL not enough small elements for the flips and the minimal triples
+178 2 FAIL not enough small elements for the flips and the minimal triples
+179 3 FAIL not enough small elements for the flips and the minimal triples
+182 6 FAIL not enough small elements for the flips and the minimal triples
+186 2 FAIL not enough small elements for the flips and the minimal triples
+187 3 FAIL not enough small elements for the flips and the minimal triples
+190 6 FAIL not enough small elements for the flips and the minimal triples
+193 1 FAIL G chain: hole
+197 5 FAIL G chain: hole
+201 1 FAIL odd V-run 302..326
+213 5 FAIL odd V-run 318..326
+217 1 FAIL odd V-run 326..326
+221 5 FAIL odd V-run 222..222
+261 5 FAIL G chain: hole
+265 1 FAIL G chain: hole
+269 5 FAIL G chain: hole
+273 1 FAIL G chain: hole
+277 5 FAIL odd V-run 414..438
+281 1 FAIL odd V-run 422..438
+337 1 FAIL G chain: hole
+341 5 FAIL G chain: hole
+345 1 FAIL G chain: hole
+349 5 FAIL G chain: hole
+357 5 FAIL odd V-run 534..566
+417 1 FAIL G chain: hole
+421 5 FAIL G chain: hole
+425 1 FAIL G chain: hole
+429 5 FAIL G chain: hole
+433 1 FAIL G chain: hole
+437 5 FAIL G chain: hole
+513 1 FAIL G chain: hole
+517 5 FAIL G chain: hole
+521 1 FAIL G chain: hole
+525 5 FAIL G chain: hole
+609 1 FAIL G chain: hole
+613 5 FAIL G chain: hole
+617 1 FAIL G chain: hole
+621 5 FAIL G chain: hole
