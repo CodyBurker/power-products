@@ -226,3 +226,15 @@ which the Python packing accepts but `solution_of_inventory_offset` does not). C
 one exponent of the dump makes `fc_verify.py` fail ("EXACT CHECK FAILED"). (Reordering the crumbs
 does not: the verifier recomputes the torque and rebalances, and any order of the crumbs is a
 solution as long as the scale can absorb the torque.)
+
+## Status after the change of generator (2026-12-20)
+
+The orchestrator moved the Lean target to Agent K's design B (`Coins/`, see `Coins/README.md`).
+The layout with the Free Sixes generators stays here as a **validated alternative** (TESTED, table
+above) and is **not continued**: `FC/Layout.lean` (definitions), `FC/Balance.lean` (builds: size
+and balance hypotheses, closure, `solution_of_fc` — conditional on position, counts and cover,
+which are not proved) — there is no `FC/Spec`, `FC/Main`, `FC/Cover`. These two files import
+`Slide/`; the generic files `FC/Frame`, `FC/Crumbs`, `FC/Shed`, `FC/Greedy` import `LN/` only and
+are what `Coins/` uses. `FC/Greedy.lean`: `solution_of_crumbs_unsorted` (the frame theorem with
+`hg` replaced by `hM` + `hsmall`). The square's exponent is a parameter `e` of
+`solution_of_crumbs` since then (`e = n` for this layout).

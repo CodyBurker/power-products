@@ -16,8 +16,9 @@ on how the triples, fives and sixes are generated:
   `torque_le` (`torque cr ≤ tri r · B` if every crumb is `≤ B`; `tri r = Σ_{j<r} j`);
 * the count `d = #cells − #exponents ∈ {−1, 0, +1}` as two flags: `up n = 1` for `d = +1`
   (`n ≡ 2 mod 4`: the top cell `2^t` of column 1 is an exponent), `dn n = 1` for `d = −1`
-  (`n ≡ 1 mod 4`: the square `(p²)^n = p^(2n)`, which takes the cell `p`); `card_frame`;
-* the board `start n r p`, `use n r p`, `pieces n p cr` for an **arbitrary** number `r` of crumbs
+  (`n ≡ 1 mod 4`: the square `(p²)^e = p^(2e)`, which takes the cell `p`; the exponent `e` is a
+  parameter: `n` in Agent C's design, `σ` in Agent K's); `card_frame`;
+* the board `start n r p`, `use n r p`, `pieces n p e cr` for an **arbitrary** number `r` of crumbs
   and an arbitrary `p`, under `Room n r p` (the crumbs fit in column 1 with three cells to spare,
   `p` is an odd column `≥ 3` of height `≥ 4`): `pack` (`huse`), `uncovered_perm`, `board_count`
   (`hcount`, for the three values of `d` at once), `pieces_valid`, `pieces_excess`,
@@ -183,11 +184,12 @@ def start (n r p k : ℕ) : ℕ := if k = 1 then r else if dn n = 1 ∧ k = p th
 /-- usable height: `height − start`, and column 1 loses its top cell `2^t` when `d = +1` -/
 def use (n r p k : ℕ) : ℕ := height (2 * n) k - start n r p k - (if k = 1 then up n else 0)
 
-/-- the square `(p²)^n = p^(2n)` when `d = −1` -/
-def squarePieces (n p : ℕ) : List Piece := if dn n = 1 then [Piece.square p n] else []
+/-- the square `(p²)^e = p^(2e)` when `d = −1` (`e` = the square's exponent: `n` in Agent C's
+design, `σ` in Agent K's) -/
+def squarePieces (n p e : ℕ) : List Piece := if dn n = 1 then [Piece.square p e] else []
 
 /-- the pieces: the crumbs on column 1 and, for `d = −1`, the square -/
-def pieces (n p : ℕ) (cr : List ℕ) : List Piece := crumbs cr ++ squarePieces n p
+def pieces (n p e : ℕ) (cr : List ℕ) : List Piece := crumbs cr ++ squarePieces n p e
 
 /-- **Room** for `r` crumbs and the square at `p`: column 1 keeps at least three usable cells; for
 `d = −1`, `p` is an odd column `≥ 3` of height `≥ 4`. -/
@@ -316,42 +318,42 @@ theorem length_uncovered {n r p : ℕ} (hn : 2 ≤ n) (h : Room n r p) :
 
 /-! ## The pieces -/
 
-theorem pieces_valid (n p : ℕ) (cr : List ℕ) : ∀ q ∈ pieces n p cr, q.Valid := by
+theorem pieces_valid (n p e : ℕ) (cr : List ℕ) : ∀ q ∈ pieces n p e cr, q.Valid := by
   intro q hq
   rcases List.mem_append.1 hq with hq | hq
   · exact crumbs_valid cr q hq
   · unfold squarePieces at hq
     split_ifs at hq
-    · rw [List.mem_singleton.1 hq]; exact Piece.square_valid p n
+    · rw [List.mem_singleton.1 hq]; exact Piece.square_valid p e
     · simp at hq
 
 /-- the cells of the pieces: `1, …, 2^(r−1)` and, for `d = −1`, `p²` and `p` -/
-theorem pieces_cells (n p : ℕ) (cr : List ℕ) : (pieces n p cr).flatMap Piece.cells =
+theorem pieces_cells (n p e : ℕ) (cr : List ℕ) : (pieces n p e cr).flatMap Piece.cells =
     ((List.range cr.length).map fun i => 2 ^ i) ++ (if dn n = 1 then [p ^ 2, p] else []) := by
   rw [pieces, List.flatMap_append, crumbs_cells]
   congr 1
   unfold squarePieces
   split_ifs <;> rfl
 
-/-- the exponents of the pieces: the crumbs and, for `d = −1`, `n` and `2n` -/
-theorem pieces_exps (n p : ℕ) (cr : List ℕ) : (pieces n p cr).flatMap Piece.exps =
-    cr ++ (if dn n = 1 then [n, 2 * n] else []) := by
+/-- the exponents of the pieces: the crumbs and, for `d = −1`, `e` and `2e` -/
+theorem pieces_exps (n p e : ℕ) (cr : List ℕ) : (pieces n p e cr).flatMap Piece.exps =
+    cr ++ (if dn n = 1 then [e, 2 * e] else []) := by
   rw [pieces, List.flatMap_append, crumbs_exps]
   congr 1
   unfold squarePieces
   split_ifs <;> rfl
 
 /-- the square has no torque: the offset is the torque of the crumbs -/
-theorem pieces_excess (n p : ℕ) (cr : List ℕ) :
-    ((pieces n p cr).map Piece.excess).sum = (torque cr : ℤ) := by
+theorem pieces_excess (n p e : ℕ) (cr : List ℕ) :
+    ((pieces n p e cr).map Piece.excess).sum = (torque cr : ℤ) := by
   rw [pieces, List.map_append, List.sum_append, crumbs_excess]
   unfold squarePieces
   split_ifs <;> simp
 
 /-- **`hcount`** — the board count, for any number of crumbs and the three values of `d`. -/
-theorem board_count {n p : ℕ} (cr : List ℕ) (hn : 2 ≤ n) (h : Room n cr.length p) :
-    (frameBases (2 * n)).length + ((pieces n p cr).flatMap Piece.cells).length +
-        ((pieces n p cr).flatMap Piece.exps).length =
+theorem board_count {n p : ℕ} (e : ℕ) (cr : List ℕ) (hn : 2 ≤ n) (h : Room n cr.length p) :
+    (frameBases (2 * n)).length + ((pieces n p e cr).flatMap Piece.cells).length +
+        ((pieces n p e cr).flatMap Piece.exps).length =
       2 * (uncoveredU (2 * n) (start n cr.length p) (use n cr.length p)).length +
         (frameExps (2 * n)).length := by
   rw [pieces_cells, pieces_exps, length_uncovered hn h]
@@ -359,12 +361,12 @@ theorem board_count {n p : ℕ} (cr : List ℕ) (hn : 2 ≤ n) (h : Room n cr.le
   rcases dn_cases n with hd | hd <;> simp [hd] <;> omega
 
 /-- **`hnum` from the exponents.** If the blocks' exponents `E`, the crumbs and (for `d = −1`) the
-three numbers `p², n, 2n` are exactly the frame's exponents and (for `d = +1`) `2^t`, then every
+three numbers `p², e, 2e` are exactly the frame's exponents and (for `d = +1`) `2^t`, then every
 number is used once. -/
-theorem hnum_of_exps {n p : ℕ} (cr : List ℕ) (hn : 2 ≤ n) (h : Room n cr.length p) (E : List ℕ)
-    (hE : (E ++ cr ++ (if dn n = 1 then [p ^ 2, n, 2 * n] else [])).Perm
+theorem hnum_of_exps {n p : ℕ} (e : ℕ) (cr : List ℕ) (hn : 2 ≤ n) (h : Room n cr.length p)
+    (E : List ℕ) (hE : (E ++ cr ++ (if dn n = 1 then [p ^ 2, e, 2 * e] else [])).Perm
       ((if up n = 1 then [2 ^ Nat.log 2 (2 * n)] else []) ++ frameExps (2 * n))) :
-    ((pieces n p cr).flatMap Piece.cells ++ E ++ (pieces n p cr).flatMap Piece.exps).Perm
+    ((pieces n p e cr).flatMap Piece.cells ++ E ++ (pieces n p e cr).flatMap Piece.exps).Perm
       (uncoveredU (2 * n) (start n cr.length p) (use n cr.length p) ++ frameExps (2 * n)) := by
   have hu := uncovered_perm hn h
   rw [pieces_cells, pieces_exps]
@@ -506,13 +508,14 @@ theorem classCount_use (n r p j : ℕ) :
   rw [use_cols3 n r p hk, use3]
 
 /-- **The frame theorem for the free column with crumbs.** `cr` = the crumbs (in the order of
-their cells `1, 2, 4, …`), `p` = the root of the square (used only when `d = −1`). Given room,
+their cells `1, 2, 4, …`), `p` = the root of the square, `e` = its exponent: `(p²)^e = p^(2e)`
+(both used only when `d = −1`). Given room,
 an inventory that meets the demand of the columns `m ≥ 3`, exponents that are exactly the frame's
 (with the corrections for `d = ±1`), and a scale that absorbs the crumbs' torque as an offset,
 there is a solution. The pieces' validity, `huse`, `hcount`, the reduction of `hnum`, and the
 class of column 1 are discharged here. The demand (`c3`, `c5`, `c6`) is stated with `use3`, which
 does not depend on the crumbs. -/
-theorem solution_of_crumbs (n : ℕ) (hn : 2 ≤ n) (p : ℕ) (cr : List ℕ)
+theorem solution_of_crumbs (n : ℕ) (hn : 2 ≤ n) (p e : ℕ) (cr : List ℕ)
     (hroom : Room n cr.length p) (T3 T5 T6 Q : List Block)
     (l3 : ∀ b ∈ T3, b.length = 3) (l5 : ∀ b ∈ T5, b.length = 5) (l6 : ∀ b ∈ T6, b.length = 6)
     (l4 : ∀ b ∈ Q, b.length = 4)
@@ -520,7 +523,7 @@ theorem solution_of_crumbs (n : ℕ) (hn : 2 ≤ n) (p : ℕ) (cr : List ℕ)
     (c5 : T5.length = classCount (use3 n p) (cols3 (2 * n)) 1)
     (c6 : T6.length = classCount (use3 n p) (cols3 (2 * n)) 2)
     (hexps : ((T3 ++ T5 ++ T6 ++ Q).flatMap (List.map Prod.fst) ++ cr ++
-        (if dn n = 1 then [p ^ 2, n, 2 * n] else [])).Perm
+        (if dn n = 1 then [p ^ 2, e, 2 * e] else [])).Perm
       ((if up n = 1 then [2 ^ Nat.log 2 (2 * n)] else []) ++ frameExps (2 * n)))
     (F Qa : List Block) (xs : List ℕ) (hsplit : (F ++ Qa).Perm (T3 ++ T5 ++ T6 ++ Q))
     (hF : ∀ b ∈ F, ssum b = 0) (hQ : List.Forall₂ IsAPQuad xs Qa) (hK : 2 ≤ xs.length)
@@ -530,9 +533,9 @@ theorem solution_of_crumbs (n : ℕ) (hn : 2 ≤ n) (p : ℕ) (cr : List ℕ)
     (hpar : Even ((F.map (wsum 0)).sum + (torque cr : ℤ))) :
     Nonempty (Solution n) := by
   refine solution_of_free_column n hn (start n cr.length p) (use n cr.length p) T3 T5 T6 Q
-    (pieces n p cr) (pack hroom) l3 l5 l6 l4 (by rw [classCount_use]; exact c3)
-    (by rw [classCount_use]; exact c5) (by rw [classCount_use]; exact c6) (board_count cr hn hroom)
-    (hnum_of_exps cr hn hroom _ hexps) (pieces_valid n p cr) F Qa xs hsplit hF hQ hK hg ?_ ?_
+    (pieces n p e cr) (pack hroom) l3 l5 l6 l4 (by rw [classCount_use]; exact c3)
+    (by rw [classCount_use]; exact c5) (by rw [classCount_use]; exact c6)
+    (board_count e cr hn hroom) (hnum_of_exps e cr hn hroom _ hexps) (pieces_valid n p e cr) F Qa xs hsplit hF hQ hK hg ?_ ?_
   · rw [pieces_excess, abs_of_nonneg (by positivity)]; exact hE
   · rw [pieces_excess]; exact hpar
 

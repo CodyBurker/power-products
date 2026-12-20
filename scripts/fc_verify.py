@@ -1,14 +1,16 @@
-"""End-to-end validation of the Lean layout FC/Layout.lean (agent LF).  A discovery tool, not a proof.
+"""End-to-end validation of the Lean layouts FC/Layout.lean and Coins/Layout.lean (agent LF).
+A discovery tool, not a proof.
 
-Reads from stdin the dump of `lake env lean --run FC/TestLayout.lean dump lo cnt [step]`:
-    N n p dn up            header
+Reads from stdin the dump of `lake env lean --run FC/TestLayout.lean dump lo cnt [step]`
+(or of `Coins/TestLayout.lean`):
+    N n p dn up [e]        header (e = the exponent of the square, default n)
     C e0 e1 ...            crumbs, in the order of their cells 1, 2, 4, ...
     B e s e s ...          a block balanced by mirroring (exponent, sign 1/0), bottom cell first
     K x                    a bank quad {x, x+2, x+4, x+6}
     E
 For each n it builds a solution exactly as the frame theorem does -- columns m >= 3: head by usable
 height mod 4, then quads; column 1: crumbs, then quads (2^t is not a cell when up = 1); the square
-(p^2)^n = p^(2n) when dn = 1; balance: the crumbs' torque is a fixed offset, greedy over the blocks
+(p^2)^e = p^(2e) when dn = 1; balance: the crumbs' torque is a fixed offset, greedy over the blocks
 by decreasing |D|, then the bank -- and CHECKS IT EXACTLY against the original statement: the 2n
 numbers are 1..2n, each once, n powers, and the two products are equal prime by prime.
 
@@ -25,7 +27,7 @@ def torque(tile):
     return sum(j * s * e for j, (e, s) in enumerate(tile))
 
 
-def solve(n, p, dn, up, crumbs, blocks, bank):
+def solve(n, p, dn, up, crumbs, blocks, bank, sq=None):
     N = 2 * n
     cols = {}
     for k in range(1, N // 4 + 1, 2):
@@ -49,8 +51,10 @@ def solve(n, p, dn, up, crumbs, blocks, bank):
     if dn:
         if p not in cols or p < 3:
             raise Fail("square: p is not a column >= 3")
-        lhs.append((p * p, n))
-        rhs.append((p, N))
+        if sq is None:
+            sq = n
+        lhs.append((p * p, sq))
+        rhs.append((p, 2 * sq))
     pool = {3: [], 5: [], 6: [], 4: []}
     for b in blocks:
         if len(b) not in pool:
@@ -166,7 +170,8 @@ def main():
         if not t:
             continue
         if t[0] == 'N':
-            cur = dict(n=int(t[1]), p=int(t[2]), dn=int(t[3]), up=int(t[4]), crumbs=[], blocks=[], bank=[])
+            cur = dict(n=int(t[1]), p=int(t[2]), dn=int(t[3]), up=int(t[4]), crumbs=[], blocks=[], bank=[],
+                       sq=int(t[5]) if len(t) > 5 else None)
         elif t[0] == 'C':
             cur['crumbs'] = [int(x) for x in t[1:]]
         elif t[0] == 'B':

@@ -324,7 +324,7 @@ theorem solution_of_fc (hn : 2 ≤ P.n) (hroom : Room P.n P.cr.length P.p)
     refine le_of_hexps hexps (List.mem_append_left _ (List.mem_append_left _ ?_))
     rw [List.mem_flatMap]
     exact ⟨b, P.hsplit.subset (List.mem_append_left _ hb), hx⟩
-  exact solution_of_crumbs_unsorted P.n hn P.p P.cr hroom P.T3 P.T5 P.T6 P.Q
+  exact solution_of_crumbs_unsorted P.n hn P.p P.n P.cr hroom P.T3 P.T5 P.T6 P.Q
     (fun b hb => (P.T3_spec b hb).1) (fun b hb => (P.T5_spec b hb).1)
     (fun b hb => (P.T6_spec b hb).1) (fun b hb => (P.Q_spec b hb).1) c3 c5 c6 hexps
     P.Fl P.Qa P.bank P.hsplit P.Fl_ssum P.hQ hK P.M (P.hM hle) (P.hsmall hκ hcκ) (P.hE hoff)

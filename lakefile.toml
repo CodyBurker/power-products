@@ -56,3 +56,9 @@ roots = ["PowerProductsFree6"]
 [[lean_lib]]
 name = "FC"
 globs = ["FC.+"]
+
+# Coins, crumbs, change (Agent K's design B, adjustment 6; Lean: agent LF): `Coins/`, on top of
+# `LN/` and the generic files of `FC/` only. Build with `lake build Coins`.
+[[lean_lib]]
+name = "Coins"
+globs = ["Coins.+"]
