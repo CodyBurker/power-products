@@ -58,7 +58,7 @@ def checks (n : ℕ) : List (String × Bool) :=
     ("BoardSpec", decide (BoardSpec n)),
     ("PositionSpec", decide (PositionSpec n)),
     ("ParitySpec", decide (ParitySpec n)),
-    ("BalanceSpec", decide (BalanceSpec n)) ]
+    ("BankSpec", decide (BankSpec n)) ]
 
 /-- names of the failing hypotheses (`[]` = all hold) -/
 def check (n : ℕ) : List String := ((checks n).filter fun x => !x.2).map Prod.fst

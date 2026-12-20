@@ -1,4 +1,4 @@
-import Slide.Layout
+import Slide.Balance
 
 /-!
 # The proof obligations of the slide design (agent LA)
@@ -7,15 +7,18 @@ import Slide.Layout
 construction of `Slide/Layout.lean` (`params n`, `start n`, `use n`). `Slide/Main.lean` proves
 
     solution_of_specs : PackSpec n → BoardSpec n → PositionSpec n → ParitySpec n → CoverSpec n →
-      BalanceSpec n → Nonempty (Solution n)
+      BankSpec n → Nonempty (Solution n)
 
 and the obligations are the theorems `∀ n, n₀ ≤ n → XSpec n`, to be proved in separate files
 (owners and status: `Slide/README.md`). A proof of one spec may assume the specs listed in its
 obligation (`PositionObl`, `ParityObl`, … at the end of this file); there is no cycle:
 
     CountSpec ─→ PositionSpec ─→ ParitySpec ─→ CoverSpec
-    PackSpec ──────────────────↗        (Position, Parity, Cover, Count) ─→ BalanceSpec
+    PackSpec ──────────────────↗        (Count, Position, Parity) ─→ BankSpec
     BoardSpec (independent)
+
+The balance layer proper (block sizes, zero sums, `hsplit`, `hQ`, `hpar`, `hM`, `hsmall`) is LN's
+`Slide/Balance.lean` (LEAN, for arbitrary `Params`); only its numeric inputs remain (`BankSpec`).
 
 Every spec is decidable (`Slide/Test.lean` evaluates all of them as `Bool`s), except that
 `CoverSpec` is tested by sorting both sides.
@@ -141,20 +144,18 @@ def CoverSpec (n : ℕ) : Prop :=
       (params n).pieces.flatMap Piece.exps).Perm
     (uncoveredU (2 * n) (start n) (use n) ++ frameExps (2 * n))
 
-/-! ## BalanceSpec — `hK`, `hM`, `hsmall`, `hpar` -/
+/-! ## BankSpec — the numeric inputs of the balance layer -/
 
-/-- **BalanceSpec**: the hypotheses of the balance layer for the blocks `Fl` and the bank:
-at least two AP quads in the bank; `|D| ≤ M = 15N` for every mirrored block; the small blocks
-(`|D| ≤ 10K`) add up to at least `M − 10K`; `Σ D` even (by the `switch` triple). -/
-def BalanceSpec (n : ℕ) : Prop :=
+/-- **BankSpec**: the numeric hypotheses of LN's `Params.balance_slide` / `Params.solution_of_slide`
+(`Slide/Balance.lean`, LEAN), which turn into `hK`, `hM`, `hsmall` of the frame theorem: the bank
+has `K ≥ 2` AP quads; the common size `κ = cB0 − cS0` of the C-triples is at most `10K`; and the
+`c` C-triples add up to at least `M − 10K` (`M = 3N = 6n`). -/
+def BankSpec (n : ℕ) : Prop :=
   2 ≤ (params n).bank.length ∧
-  (∀ b ∈ (params n).Fl, |wsum 0 b| ≤ (params n).M) ∧
-  (params n).M ≤ 10 * (params n).bank.length +
-    ((((params n).Fl.map fun b => |wsum 0 b|).filter
-      (· ≤ 10 * ((params n).bank.length : ℤ))).sum) ∧
-  Even (((params n).Fl.map (wsum 0)).sum)
+  |(params n).κ| ≤ 10 * ((params n).bank.length : ℤ) ∧
+  (params n).M ≤ 10 * ((params n).bank.length : ℤ) + (params n).c * |(params n).κ|
 
-instance (n : ℕ) : Decidable (BalanceSpec n) := by unfold BalanceSpec; infer_instance
+instance (n : ℕ) : Decidable (BankSpec n) := by unfold BankSpec; infer_instance
 
 /-! ## The obligations (the theorems to prove, one per spec) -/
 
@@ -176,8 +177,7 @@ def ParityObl : Prop := ∀ n, n₀ ≤ n → PackSpec n → PositionSpec n → 
 /-- obligation of `CoverSpec`: from the positions and the parities -/
 def CoverObl : Prop := ∀ n, n₀ ≤ n → PositionSpec n → ParitySpec n → CoverSpec n
 
-/-- obligation of `BalanceSpec`: from everything before it -/
-def BalanceObl : Prop :=
-  ∀ n, n₀ ≤ n → CountSpec n → PositionSpec n → ParitySpec n → CoverSpec n → BalanceSpec n
+/-- obligation of `BankSpec`: from the counts and the positions -/
+def BankObl : Prop := ∀ n, n₀ ≤ n → CountSpec n → PositionSpec n → ParitySpec n → BankSpec n
 
 end PowerProducts.Slide

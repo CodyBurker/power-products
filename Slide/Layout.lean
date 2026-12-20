@@ -333,9 +333,8 @@ def pieces : List Piece :=
    else if P.n % 8 = 2 then [] else [Piece.loose P.z]) ++
     (if P.ε = 1 then [Piece.square P.p P.e] else [])
 
-/-- bound for `|D|` of the mirrored blocks: `M = 15N` (a block has at most 6 entries, each `≤ N`,
-at offsets `0..5`; the actual maximum is below `2N`) -/
-def M : ℤ := 30 * P.n
+/-- bound for `|D|` of the mirrored blocks: `M = 3N` (LN's `hM_slide`) -/
+def M : ℤ := 6 * P.n
 
 end Params
 
