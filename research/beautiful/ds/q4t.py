@@ -97,50 +97,66 @@ def quad_D(q, lv):
 
 
 # ---------------------------------------------------------------- finder (run once per class)
-def find_class(n):
+def heads_of(cls, N, small, O, V, M):
+    """the allowed ways to fill column 1, each with the bottom members it needs.
+    (name, bO, bV, bM, col1 [(level, exponent, sign)], fixed quads [(quad, levels, side)], z_free)"""
+    s0, v0 = O[0], V[0]
+    out = []
+    if cls == 2 and small == [4, 8]:
+        out.append(('1^4 2^8', 0, 0, 0, [(0, 4, 1), (1, 8, 1)], [], False))
+        if v0 == 2 * s0:          # 1^(s+2) 2^(2s) against the quad {4, s+4 | 8, s}: net 2^4
+            out.append(('1^(s+2) 2^(2s); quad 4,8,s,s+4', 3, 1, 0, [(0, s0 + 2, 1), (1, v0, 1)],
+                        [((4, 8, s0, s0 + 4), (0, 2, 1, 3), -1)], False))
+    if cls == 3 and small == [8]:
+        if v0 == 2 * s0:
+            out.append(('1^8 4^s = 2^(2s)', 1, 1, 0, [(0, 8, 1), (1, v0, 1), (2, s0, -1)], [], False))
+        if V[-1] == N and O[-1] == N - 1:   # 1^z 2^8 4^N against the twisted top window: net 2^8
+            for bO, bV, bM in ((0, 0, 0), (1, 0, 0), (0, 0, 1)):
+                out.append(('1^z 2^8 4^N; twisted top window', bO, bV, bM, [(1, 8, 1), (2, N, 1)],
+                            [((N - 7, N - 5, N - 3, N - 1), (1, 2, 0, 3), -1)], True))
+    if cls in (0, 1) and not small:
+        for bO, bV, bM in ((0, 0, 0), (1, 0, 0), (0, 0, 1)):
+            out.append(('1^z + balanced powers of two', bO, bV, bM, None, [], True))
+    return out
+
+
+def find_class(n, wide=False):
     N = 2 * n
     best = None
+    cls = n % 4
     for j in range(4):
         try:
             N, A, B, mB, k1, small, M, V, O = frame(n, j)
         except Fail:
             continue
-        cls = n % 4
-        for bO, bV, bM in product((0, 1), (0, 1), (0, 1)):
-            if (mB + j) % 2 and bO != bV:
-                continue
-            if cls == 3 and (bO, bV, bM) != (1, 1, 0):
-                continue
-            if cls == 2 and (bO, bV, bM) != (0, 0, 0):
-                continue
-            if cls in (0, 1) and bO + bV + bM > 1:
-                continue
-            for xO, xV, xM in product((0, 4), (0, 4), (0, 4, 8)):
+        for name, bO, bV, bM, col1_fixed, fixed_quads, z_free in heads_of(cls, N, small, O, V, M):
+            for xO, xV, xM in product((0, 4, 8) if wide else (0, 4), (0, 4), (0, 4, 8)):
                 tO = (len(O) - bO) % 4 + xO
                 tV = (len(V) - bV) % 4 + xV
                 tM = (len(M) - bM) % 4 + xM
                 if tM > len(M) - bM:
                     continue
-                if cut_all(O, bO, tO) is None or cut_all(V, bV, tV) is None or cut_all(M, bM, tM) is None:
+                wO, wV, wM = cut_all(O, bO, tO), cut_all(V, bV, tV), cut_all(M, bM, tM)
+                if wO is None or wV is None or wM is None:
+                    continue
+                if (mB + j) % 2 and three_of(wO, wV) is None:
                     continue
                 top = O[len(O) - tO:] + V[len(V) - tV:] + M[len(M) - tM:]
                 special = O[:bO] + V[:bV] + M[:bM]
-                size = len(top) + len(special) + len(small)
-                if (size - (k1 + 1)) % 4 or size < k1 + 1 or len(top) > 14:
+                pool = small + special + top
+                if (len(pool) - (k1 + 1)) % 4 or len(pool) < k1 + 1 or len(top) > (16 if wide else 14):
                     continue
-                sol = clean_end_game(cls, k1, small, special, top, O, V)
-                if sol is not None and (mB + j) % 2:
-                    wO, wV = cut_all(O, bO, tO), cut_all(V, bV, tV)
-                    if len(wO) < 3 or len(wV) < 2 or wO[0][0] + wO[2][0] != wV[1][0]:
-                        sol = None
+                sol = clean_end_game(cls, k1, pool, special, top, col1_fixed, fixed_quads, z_free)
                 if sol is None:
                     continue
                 col1, quads, T = sol
-                cost = (len(quads), abs(T), j, bO + bV + bM)
+                cost = (len(quads), abs(T), bO + bV + bM, j)
                 if best is None or cost < best[0]:
-                    best = (cost, dict(j=j, bO=bO, bV=bV, bM=bM, tO=tO, tV=tV, tM=tM,
+                    best = (cost, dict(head=name, j=j, bO=bO, bV=bV, bM=bM, tO=tO, tV=tV, tM=tM,
                                        col1=[(lv, rel(e, N, O, V, M), s) for lv, e, s in col1],
-                                       quads=[(tuple(x - N for x in q), lv, s) for q, lv, s in quads], T=T))
+                                       quads=[([rel(x, N, O, V, M) for x in q], lv, s) for q, lv, s in quads], T=T))
+    if best is None and not wide:
+        return find_class(n, wide=True)
     if best is None:
         raise Fail("no clean end game")
     return best[1]
@@ -151,51 +167,68 @@ def rel(e, N, O, V, M):
         return ('abs', e)
     if e == M[0]:
         return ('m0', 0)
-    if e == O[0]:
-        return ('sigma', 0)
+    if 0 <= e - O[0] <= 8 and e % 2:
+        return ('sigma', e - O[0])
     if e == V[0]:
         return ('v0', 0)
     return ('N', e - N)
 
 
-def clean_end_game(cls, k1, small, special, top, O, V):
+def clean_end_game(cls, k1, pool, special, top, col1_fixed, fixed_quads, z_free):
+    """column 1 and end quads; everything not fixed by the head is near N and placed invariantly"""
     best = None
-    if cls == 2:
-        if small != [4, 8] or special:
-            return None
-        heads = [([(0, 4, 1), (1, 8, 1)], 8, top)]
-    elif cls == 3:
-        if small != [8] or special != [O[0], V[0]] or V[0] != 2 * O[0]:
-            return None
-        heads = [([(0, 8, 1), (1, V[0], 1), (2, O[0], -1)], 0, top)]
+    used = set()
+    T0 = 0
+    for q, lv, s in fixed_quads:
+        used |= set(q)
+        T0 += s * quad_D(q, lv)
+    heads = []
+    if col1_fixed is not None and not z_free:
+        heads.append((col1_fixed, T0 + sum(lv * s * e for lv, e, s in col1_fixed)))
+    elif col1_fixed is not None:
+        t1 = T0 + sum(lv * s * e for lv, e, s in col1_fixed)
+        took = {e for _, e, _ in col1_fixed} | used
+        zs = [x for x in special if x not in took] or [x for x in top if x not in took]
+        for z in zs:
+            heads.append(([(0, z, 1)] + col1_fixed, t1))
     else:
-        if small:
-            return None
-        heads = []
         zs = special if special else top
         pat = (1, 1, -1) if cls == 0 else (1, -1, -1, 1)
         for z in zs:
             others = [x for x in top if x != z]
             for sel in permutations(others, k1):
                 t1 = sum((i + 1) * s * e for i, (e, s) in enumerate(zip(sel, pat)))
-                if abs(t1) > 40:
-                    continue
-                heads.append(([(0, z, 1)] + [(i + 1, e, s) for i, (e, s) in enumerate(zip(sel, pat))], t1,
-                              [x for x in others if x not in sel]))
-    for col1, t1, restpool in heads:
-        if len(restpool) % 4:
+                if abs(t1) <= 40:
+                    heads.append(([(0, z, 1)] + [(i + 1, e, s) for i, (e, s) in enumerate(zip(sel, pat))], t1))
+    for col1, t1 in heads:
+        took = {e for _, e, _ in col1} | used
+        if len(took) != len(col1) + len(used) or not took <= set(pool):
+            continue
+        restpool = [x for x in pool if x not in took]
+        if len(restpool) % 4 or any(x not in top for x in restpool):
             continue
         for parts in quad_partitions(restpool):
             for lvs in product(INV, repeat=len(parts)):
                 for sides in product((1, -1), repeat=len(parts)):
                     T = t1 + sum(s * quad_D(q, lv) for q, lv, s in zip(parts, lvs, sides))
                     if T % 2 == 0 and abs(T) <= 40:
-                        cand = (col1, [(q, lv, s) for q, lv, s in zip(parts, lvs, sides)], T)
-                        if best is None or (len(parts), abs(T)) < (len(best[1]), abs(best[2])):
+                        cand = (col1, list(fixed_quads) + [(q, lv, s) for q, lv, s in zip(parts, lvs, sides)], T)
+                        if best is None or (len(cand[1]), abs(T)) < (len(best[1]), abs(best[2])):
                             best = cand
             if best is not None and best[2] == 0:
                 return best
     return best
+
+
+def three_of(wO, wV):
+    """the three: two windows of O and one of V with least members x + x' = x'' (first match)"""
+    for t in range(0, min(3, len(wV))):
+        for w in range(1, min(5, len(wO))):
+            for u in range(0, w):
+                if (shape(wO[u]) == shape(wO[w]) == (2, 2, 2) and shape(wV[t]) == (4, 4, 4)
+                        and wO[u][0] + wO[w][0] == wV[t][0]):
+                    return u, w, t
+    return None
 
 
 # ---------------------------------------------------------------- the builder (rules + table)
@@ -212,7 +245,7 @@ def build_q4t(n, table):
 
     def absval(ref):
         kind, x = ref
-        return {'abs': x, 'sigma': O[0], 'v0': V[0], 'm0': M[0], 'N': N + x}[kind]
+        return {'abs': x, 'sigma': O[0] + x, 'v0': V[0] + x, 'm0': M[0] + x, 'N': N + x}[kind]
     lhs, rhs = [], []
     used = []
 
@@ -226,7 +259,7 @@ def build_q4t(n, table):
         T += lv * s * x
     endq = []
     for q, lv, s in e['quads']:
-        q = tuple(N + x for x in q)
+        q = tuple(absval(x) for x in q)
         if q[0] + q[3] != q[1] + q[2]:
             raise Fail("end quad not symmetric")
         used.extend(q)
@@ -240,15 +273,14 @@ def build_q4t(n, table):
     need = len(B)
     groups, rest = [], []
     if need % 2:                                 # one three: two windows of O against one of V
-        if len(wO) < 3 or len(wV) < 2:
-            raise Fail("B-columns: no room for the three")
-        t1, t2, t3 = wO[0], wO[2], wV[1]
-        if shape(t1) != (2, 2, 2) or shape(t2) != (2, 2, 2) or shape(t3) != (4, 4, 4) or t1[0] + t2[0] != t3[0]:
+        uwt = three_of(wO, wV)
+        if uwt is None:
             raise Fail("B-columns: the three does not close")
-        groups.append(([t1, t2, t3], (1, 1, -1)))
+        u, w, t = uwt
+        groups.append(([wO[u], wO[w], wV[t]], (1, 1, -1)))
         need -= 3
-        wO = [wO[1]] + wO[3:]
-        wV = [wV[0]] + wV[2:]
+        wO = [x for i, x in enumerate(wO) if i not in (u, w)]
+        wV = [x for i, x in enumerate(wV) if i != t]
     six_done = need % 4 == 0
     kept = 0
     for ws in (wO, wV, wM):
