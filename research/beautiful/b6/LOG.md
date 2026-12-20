@@ -26,3 +26,20 @@ Read MISSION_ADJUSTMENT_6, ADJ6_BRIEF, N's ONE_PAGE and PATH_FREE_SIXES, `Free6/
 * `scripts/families.py`: sizes and parities of the families of the Free Sixes inventory,
   n = 438..3000: all 16 parity patterns of (slide, fold, five, six) occur; 1–5 non-coin quads
   per n with n-dependent torques of order N.
+
+## 05:00 complementary pairs, steelyard (TESTED)
+* `scripts/pairs_search.py`: two neighbouring baseline fives sharing a re-cut coin never cancel
+  identically (least |D1 + D2| = 2 over all 120 × 120 orders); stretch-2 fives on consecutive
+  O-dominoes do (12 forms). Free sixes: no constant order when pair and coin move together
+  (parity: offsets 0..5 sum to 15).
+* `scripts/steelyard.py`: balance of the Free Sixes inventory with no sorting, no greedy, one
+  coin: fold triples (baseline order, AP of step 6) signed by a sliding block of plus signs.
+  `steelyard.py 39 4200 -q`: exact verification passes for every n in [733, 4200]; 241 failures
+  (capacity k² too small), last n = 732. Residual |R| ≲ 1.3 N.
+* Side facts checked: rotation trio = ±6; zero-torque five {101, 103, 251 ‖ 258, 197};
+  window quads have small torques 1, 5, 7 / 3, 7, 9, 11 (odd only).
+
+## 05:10 INITIAL.md written and pushed (phase 1 closed; PAIRED_FIVES.md not yet read)
+Best perspective: even exponent in the middle, torque of a family = its invariant (fold: C).
+Verdict on STEELYARD: defer (relocates about as much as it removes). Leads: column 1 needs no
+zero-sum; homogeneous families; self-balanced fives.
