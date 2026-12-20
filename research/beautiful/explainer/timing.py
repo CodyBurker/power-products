@@ -28,7 +28,7 @@ def main():
     for sc in scenes:
         title, body = sc
         words, pause = 0, 0
-        for line in body.splitlines():
+        for line in body.split("\n## ")[0].splitlines():
             if not line.startswith("| ") or line.startswith("| SPOKEN") or line.startswith("|---"):
                 continue
             cells = [c.strip() for c in line.strip().strip("|").split(" | ")]

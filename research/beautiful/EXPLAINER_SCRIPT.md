@@ -123,7 +123,7 @@ the **Scene notes**.
 ---
 
 ### S06 — The prime 2 is a torque
-**Time:** 6:10–7:39 · **Guiding question:** The odd primes are settled. What about the twos?
+**Time:** 6:10–7:42 · **Guiding question:** The odd primes are settled. What about the twos?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -142,7 +142,7 @@ the **Scene notes**.
 ---
 
 ### S07 — Tiles can slide and flip
-**Time:** 7:39–8:45 · **Guiding question:** If a balanced group of exponents moves inside a column, what happens to its torque?
+**Time:** 7:42–8:51 · **Guiding question:** If a balanced group of exponents moves inside a column, what happens to its torque?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -161,7 +161,7 @@ the **Scene notes**.
 ---
 
 ### S08 — The tray
-**Time:** 8:45–9:37 · **Guiding question:** Column 1 contains no odd prime. Does it need to balance at all?
+**Time:** 8:51–9:43 · **Guiding question:** Column 1 contains no odd prime. Does it need to balance at all?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -178,7 +178,7 @@ the **Scene notes**.
 ---
 
 ### S09 — Give or take one
-**Time:** 9:37–11:04 · **Guiding question:** When the count is off by one, what changes role?
+**Time:** 9:43–11:13 · **Guiding question:** When the count is off by one, what changes role?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -199,7 +199,7 @@ the **Scene notes**.
 ---
 
 ### S10 — Which tiles do the columns need?
-**Time:** 11:04–12:45 · **Guiding question:** How big are the tiles, and how many of each kind do we need?
+**Time:** 11:13–12:54 · **Guiding question:** How big are the tiles, and how many of each kind do we need?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -218,7 +218,7 @@ the **Scene notes**.
 ---
 
 ### S11 — One slide makes all the triples
-**Time:** 12:45–14:18 · **Guiding question:** Can one motion produce every triple a + b = c at once?
+**Time:** 12:54–14:31 · **Guiding question:** Can one motion produce every triple a + b = c at once?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -237,7 +237,7 @@ the **Scene notes**.
 ---
 
 ### S12 — Fives and sixes
-**Time:** 14:18–15:31 · **Guiding question:** Can the same sliding trick make the tiles of five and six?
+**Time:** 14:31–15:44 · **Guiding question:** Can the same sliding trick make the tiles of five and six?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -257,7 +257,7 @@ the **Scene notes**.
 ---
 
 ### S13 — Coins and crumbs
-**Time:** 15:31–16:50 · **Guiding question:** After the triples, fives and sixes, what is left on the ladders, and how is it tiled?
+**Time:** 15:44–17:06 · **Guiding question:** After the triples, fives and sixes, what is left on the ladders, and how is it tiled?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -277,7 +277,7 @@ the **Scene notes**.
 ---
 
 ### S14 — Everything exactly once
-**Time:** 16:50–17:30 · **Guiding question:** Is every number used, and none twice?
+**Time:** 17:06–17:46 · **Guiding question:** Is every number used, and none twice?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -293,7 +293,7 @@ the **Scene notes**.
 ---
 
 ### S15 — Is there room?
-**Time:** 17:30–18:30 · **Guiding question:** Do the sliding strips fit on the ladders without colliding?
+**Time:** 17:46–18:48 · **Guiding question:** Do the sliding strips fit on the ladders without colliding?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -312,7 +312,7 @@ the **Scene notes**.
 ---
 
 ### S16 — Fixed sides: plus, minus, minus, plus
-**Time:** 18:30–20:02 · **Guiding question:** How do we choose which way each tile faces, without searching?
+**Time:** 18:48–20:20 · **Guiding question:** How do we choose which way each tile faces, without searching?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -333,7 +333,7 @@ the **Scene notes**.
 ---
 
 ### S17 — An odd remainder
-**Time:** 20:02–20:57 · **Guiding question:** Can an odd leftover ever be paid?
+**Time:** 20:20–21:15 · **Guiding question:** Can an odd leftover ever be paid?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -350,7 +350,7 @@ the **Scene notes**.
 ---
 
 ### S18 — Notes and change
-**Time:** 20:57–22:15 · **Guiding question:** How do we pay an even leftover exactly, with no search?
+**Time:** 21:15–22:36 · **Guiding question:** How do we pay an even leftover exactly, with no search?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -370,7 +370,7 @@ the **Scene notes**.
 ---
 
 ### S19 — The whole machine
-**Time:** 22:15–23:03 · **Guiding question:** What does the finished solution for n = 48 look like?
+**Time:** 22:36–23:24 · **Guiding question:** What does the finished solution for n = 48 look like?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -386,7 +386,7 @@ the **Scene notes**.
 ---
 
 ### S20 — Every n
-**Time:** 23:03–24:01 · **Guiding question:** Does this really cover every n from 3 on?
+**Time:** 23:24–24:24 · **Guiding question:** Does this really cover every n from 3 on?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -404,7 +404,7 @@ the **Scene notes**.
 ---
 
 ### S21 — What "checked by a computer" means
-**Time:** 24:01–24:53 · **Guiding question:** What exactly did the computer check?
+**Time:** 24:24–25:16 · **Guiding question:** What exactly did the computer check?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -418,7 +418,7 @@ the **Scene notes**.
 ---
 
 ### S22 — What feels inevitable, and what is still a list
-**Time:** 24:53–26:10 · **Guiding question:** Is this the proof, or just a proof?
+**Time:** 25:16–26:33 · **Guiding question:** Is this the proof, or just a proof?
 
 | SPOKEN | ON SCREEN |
 |---|---|
@@ -447,24 +447,24 @@ transition per scene). The time ranges in the scene headers above are written by
 | S03 | One prime at a time | 156 | 4 | 1:08 | 1:57–3:05 |
 | S04 | Where did 7 go? | 300 | 5 | 2:07 | 3:05–5:12 |
 | S05 | Two ladders, and a count | 139 | 0 | 0:58 | 5:12–6:10 |
-| S06 | The prime 2 is a torque | 217 | 0 | 1:29 | 6:10–7:39 |
-| S07 | Tiles can slide and flip | 161 | 0 | 1:06 | 7:39–8:45 |
-| S08 | The tray | 125 | 0 | 0:52 | 8:45–9:37 |
-| S09 | Give or take one | 212 | 0 | 1:27 | 9:37–11:04 |
-| S10 | Which tiles do the columns need? | 248 | 0 | 1:41 | 11:04–12:45 |
-| S11 | One slide makes all the triples | 228 | 0 | 1:33 | 12:45–14:18 |
-| S12 | Fives and sixes | 176 | 0 | 1:12 | 14:18–15:31 |
-| S13 | Coins and crumbs | 194 | 0 | 1:20 | 15:31–16:50 |
-| S14 | Everything exactly once | 95 | 0 | 0:40 | 16:50–17:30 |
-| S15 | Is there room? | 145 | 0 | 1:00 | 17:30–18:30 |
-| S16 | Fixed sides: plus, minus, minus, plus | 208 | 6 | 1:31 | 18:30–20:02 |
-| S17 | An odd remainder | 125 | 3 | 0:55 | 20:02–20:57 |
-| S18 | Notes and change | 190 | 0 | 1:18 | 20:57–22:15 |
-| S19 | The whole machine | 106 | 4 | 0:48 | 22:15–23:03 |
-| S20 | Every n | 140 | 0 | 0:58 | 23:03–24:01 |
-| S21 | What "checked by a computer" means | 124 | 0 | 0:52 | 24:01–24:53 |
-| S22 | What feels inevitable, and what is still a list | 172 | 7 | 1:18 | 24:53–26:10 |
-| **total** | 22 scenes | **3721** | **38** | **26:10** | |
+| S06 | The prime 2 is a torque | 217 | 3 | 1:32 | 6:10–7:42 |
+| S07 | Tiles can slide and flip | 161 | 3 | 1:09 | 7:42–8:51 |
+| S08 | The tray | 125 | 0 | 0:52 | 8:51–9:43 |
+| S09 | Give or take one | 212 | 3 | 1:30 | 9:43–11:13 |
+| S10 | Which tiles do the columns need? | 248 | 0 | 1:41 | 11:13–12:54 |
+| S11 | One slide makes all the triples | 228 | 4 | 1:37 | 12:54–14:31 |
+| S12 | Fives and sixes | 176 | 0 | 1:12 | 14:31–15:44 |
+| S13 | Coins and crumbs | 194 | 3 | 1:23 | 15:44–17:06 |
+| S14 | Everything exactly once | 95 | 0 | 0:40 | 17:06–17:46 |
+| S15 | Is there room? | 145 | 2 | 1:02 | 17:46–18:48 |
+| S16 | Fixed sides: plus, minus, minus, plus | 208 | 6 | 1:31 | 18:48–20:20 |
+| S17 | An odd remainder | 125 | 3 | 0:55 | 20:20–21:15 |
+| S18 | Notes and change | 190 | 3 | 1:21 | 21:15–22:36 |
+| S19 | The whole machine | 106 | 4 | 0:48 | 22:36–23:24 |
+| S20 | Every n | 140 | 2 | 1:00 | 23:24–24:24 |
+| S21 | What "checked by a computer" means | 124 | 0 | 0:52 | 24:24–25:16 |
+| S22 | What feels inevitable, and what is still a list | 172 | 7 | 1:18 | 25:16–26:33 |
+| **total** | 22 scenes | **3721** | **61** | **26:33** | |
 
-Speech 24:48 at 150 wpm + pauses 0:38 + transitions 0:44 = **26:10** (26.2 min; target 20–30 min: OK).
+Speech 24:48 at 150 wpm + pauses 1:01 + transitions 0:44 = **26:33** (26.6 min; target 20–30 min: OK).
 <!-- TIMING:END -->
