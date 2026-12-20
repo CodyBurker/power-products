@@ -87,10 +87,12 @@ G3 (frame lemma) is no longer a citation: it is LEAN (`solution_of_tiling`, exp/
 
 | claim | implementation @ commit | variants / fallback | range, classes | verification | failures | complete? |
 |---|---|---|---|---|---|---|
-| CL slide design closes | `cl/closure.py` @ eb741d5 | none; no fallback | every n in [262, 3000] | `lite.check` (permutation + prime balance) | 14, all n ≤ 437, n ≡ 1 (mod 4), square below R1 | yes (commit message); full sweep to 20000 *pending* |
+| CL slide design closes | `cl/closure.py` @ e153b4d (`closure.py 262 20000`) | none; no fallback; square rule `auto` (largest odd square ≤ N/2, else the next larger odd squares in turn — used beyond the first candidate for 13 values n ≤ 437) | every n in [262, 20000] (19739 values, all classes mod 8) | `lite.check` (permutation + prime balance) | 1 (n = 265, square placement) | yes (`cl/data/closure_262_20000.txt`, final line `range 262..20000 step 1: failures 1 (last 265)`; record in `cl/data/README.md`) |
+| slide design, RV's independent implementation from the text | `rv/rv_construct.py` (exp/beauty-rv) | none | every n in [262, 20000] | RV's own exact checker | see `rv/data/rv_sweep_262_20000.txt` (RV's review, pending final verdict) | *pending RV's report* |
+| slide design, N's independent implementation | `n/build.py` (exp/beauty-n) | none | every n in [438, 8000] | N's exact check | 0 (N's commit message) | *pending N's report* |
 | square rule p² ≤ n in R1 | `sq/tiling3_sq.py` @ 2450b69 (`leN2 --r1odd`) | none; no fallback | every n ≡ 1 (mod 4) in [265, 20000] (4934 values) | G's exact check | 14, all n ≤ 437 | yes (`sq/data/sweep_leN2_r1odd.txt`) |
-| G v3.1 closes | `g/tiling3.py` @ c6ad912 | none exist in v3.1 | G's SUMMARY claims [726, 20000]; **the committed file ends at "8000 progress"** | `lite.check` | 0 through 8000 | **no** — discrepancy noted by the owner; G asked to push or correct |
-| G v3.1 closes (orchestrator's re-run) | `g/tiling3.py` @ c6ad912, driver and verifier by the orchestrator | none | every n in [726, 20000] | own verifier: permutation of 1..2n + balance of every prime (own sieve) | see `data/orch_v31_*.txt` | *pending* |
+| G v3.1 closes | `g/tiling3.py` @ c6ad912 | none exist in v3.1 | every n in [3001, 20000] (G, commit 3655967: sweep completed, premature claim corrected) | `lite.check` | 0 | yes (G's computation records on exp/beauty-g) |
+| G v3.1 closes (orchestrator's re-run) | `g/tiling3.py` @ c6ad912, driver `data/orch_sweep.py` and verifier by the orchestrator | none | every n in [726, 20000] (19275 values) | own verifier: permutation of 1..2n + balance of every prime (own sieve) | **0** | **yes**: `data/orch_v31_726_10000.txt` (`COMPLETE range 726..10000: 9275 values, failures 0`), `data/orch_v31_10001_20000.txt` (`COMPLETE range 10001..20000: 10000 values, failures 0`) |
 | v3.0 with search | `g/tiling3_search.py` | search menu + variants | [262, 20000] | `lite.check` | 0 (G's claim) | historical; superseded |
 
 A finite sweep is evidence for the absence of implementation errors and for small-n thresholds;

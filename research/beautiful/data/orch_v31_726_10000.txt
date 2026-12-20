@@ -1,0 +1,21 @@
+# orchestrator re-run of g/tiling3.py @ c6ad912 (v3.1, no options), own verifier; range 726..10000, every n
+1000 progress; failures so far 0; 2s
+1500 progress; failures so far 0; 6s
+2000 progress; failures so far 0; 13s
+2500 progress; failures so far 0; 22s
+3000 progress; failures so far 0; 35s
+3500 progress; failures so far 0; 51s
+4000 progress; failures so far 0; 69s
+4500 progress; failures so far 0; 93s
+5000 progress; failures so far 0; 119s
+5500 progress; failures so far 0; 145s
+6000 progress; failures so far 0; 176s
+6500 progress; failures so far 0; 203s
+7000 progress; failures so far 0; 223s
+7500 progress; failures so far 0; 246s
+8000 progress; failures so far 0; 270s
+8500 progress; failures so far 0; 295s
+9000 progress; failures so far 0; 326s
+9500 progress; failures so far 0; 386s
+10000 progress; failures so far 0; 458s
+COMPLETE range 726..10000: 9275 values, failures 0 []
