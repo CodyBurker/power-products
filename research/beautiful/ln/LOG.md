@@ -16,3 +16,8 @@
   blocks per column + pieces; one permutation hypothesis on the uncovered cells and exponents).
   Build order: `lake env lean research/beautiful/ln/TileFrame.lean -o .lake/build/lib/lean/LN/TileFrame.olean`,
   then the same for Columns (module names `LN.TileFrame`, `LN.Columns`).
+- `Example32Columns.lean` (LEAN): same instance through `solution_of_columns`, all by `decide`.
+- `Balance.lean` (LEAN): `flipB` (negates D, keeps exponents and zero sum), `apOrders x` (8 orders
+  of the AP quad, D ∈ {0, ±6, ±8, ±10}), Agent G's `bank`/`greedy` copied with attribution,
+  `orient`, `balance_blocks` (greedy + bank ⇒ flips and quad orders with Σ D = 0), `packing`
+  (L ≥ 3 ⇒ head 0/5/6/3 + quads), `blocksLen_head_quads`.
