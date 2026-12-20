@@ -46,3 +46,7 @@ roots = ["PowerProductsSlide"]
 [[lean_lib]]
 name = "Free6"
 globs = ["Free6.+"]
+
+[[lean_lib]]
+name = "PowerProductsFree6"
+roots = ["PowerProductsFree6"]

@@ -77,7 +77,8 @@ theorem length_T3 (hpos : Position6 P) : (T3 P).length + P.F = P.m := by
   have hc := hpos.c_pos
   have hlen : (T3 P).length = (P.a - P.F - 1) + P.c + (if P.ι = 1 then 1 else 0) + 1 := by
     unfold T3 Params.T3rest Params.aRest Params.cRun
-    split_ifs <;> simp [length_aTriples, cTriples] <;> omega
+    split_ifs <;> simp [length_aTriples, cTriples]
+    omega
   rw [hlen]
   split_ifs at hι ⊢ <;> omega
 

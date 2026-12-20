@@ -228,6 +228,9 @@ theorem T6_exps' (hpos : Position6 P) (hpar : Parity6 P) :
 
 /-! ## The closure: the free runs -/
 
+-- `if_pos` / `if_neg` are deprecated aliases in this Mathlib; they are used as in LA's files
+set_option linter.deprecated false
+
 theorem r23Pieces_sum (L : Lin6 P) : ((r23Pieces P).map Prod.snd).sum + win P = r23Len P / 2 := by
   have h1 := L.hroom
   have hw : win P = oDom0 P % 2 := rfl
@@ -408,16 +411,16 @@ theorem cover_of_exps' {n : ℕ} (hn : n₀ ≤ n) (E : List ℕ)
   · have h2 : ¬ n % 8 = 2 := by omega
     have h4 : ¬ n % 4 = 1 := by omega
     simp [List.count_cons, h6, h4] at hx ⊢
-    first | exact hx | omega | (split_ifs at hx ⊢ <;> omega)
+    exact hx
   · by_cases h2 : n % 8 = 2
     · have h4 : ¬ n % 4 = 1 := by omega
       simp [List.count_cons, h2, h4] at hx ⊢
-      first | exact hx | omega | (split_ifs at hx ⊢ <;> omega)
+      exact hx
     · by_cases h4 : n % 4 = 1
       · simp [List.count_cons, h6, h2, h4] at hx ⊢
-        first | exact hx | omega | (split_ifs at hx ⊢ <;> omega)
+        omega
       · simp [List.count_cons, h6, h2, h4] at hx ⊢
-        first | exact hx | omega | (split_ifs at hx ⊢ <;> omega)
+        exact hx
 
 /-- **`CoverSpec6 n`** for `n ≥ n₀`, from `PositionSpec6 n` and `ParitySpec6 n`. -/
 theorem cover_spec6 (n : ℕ) (hn : n₀ ≤ n) (hpos : PositionSpec6 n) (hpar : ParitySpec6 n) :

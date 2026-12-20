@@ -8,13 +8,15 @@ For any `P` with LC's `PosBase P` (`Slide/Position.lean`; `base_params n hn` pro
 `params n`, `n ≥ 4096`). Reused from LC: `Params.lite`, `Params.par`, `Params.lin`, `Params.clean`
 (the entries about `y0`, `t6`, `r2Start`, `r3Start`, `wStart` are dropped), `Params.pos_P1`
 (`c ≥ 96`), `Params.pos_P2` (`F + 1 ≤ a`), `Params.pos_r4`, `Params.pos_P6`,
-`Params.square_mem_R1`, `Params.honest_runs` (R4 only).
+`Params.square_mem_R1`. LC's lemmas about the six block (`pos_P4`, `pos_P5`, `honest_runs`,
+`order_O`, `order_V`, `pairs_enough`, `bank_numeric`) are not used.
 
 New here (FREE6.md §3):
 
 * `pos_r23`: `r23Start + 401 ≤ x0` (room below the window; the offset `q` is honest);
 * `pos_room`: `x0 + 607 ≤ bLow` (room for the window in R23);
 * `honest6`: `r23Start + 2·|R23| = bLow`, `|W| + zv = c + h + ι`, `r23Start + 2q + 1 = x0`;
+  `honest_r4`, `kappa6`;
 * `apA_length_ge`: the AP blocks of R23 (after the window) and R4;
 * `pairs_enough`, `blocks_enough`: `F + H` pairs of difference 4 and `H` AP blocks;
 * `bank_numeric`: `K ≥ 2`, `4(c + h + ι) ≤ 10K`, `6n ≤ 10K + 4c(c + h + ι)`;
@@ -55,6 +57,19 @@ theorem honest6 : r23Start P + 2 * r23Len P = P.bLow ∧ wLen P + P.zv = P.c + P
   have d4 : q P = (P.x0 - 1 - r23Start P) / 2 := rfl
   omega
 
+/-- R4 is honest: `r4Start + 2·|R4| + 2θ = N + 1` -/
+theorem honest_r4 : P.r4Start + 2 * P.r4Len + 2 * P.θ = 2 * P.n + 1 := by
+  have r4 := Params.pos_r4 B
+  have hp := Params.par B
+  have d1 : P.r4Start = 3 * P.σ + 4 * P.a + 2 := rfl
+  have d2 : P.r4Len = (2 * P.n + 1 - 2 * P.θ - P.r4Start) / 2 := rfl
+  omega
+
+/-- the common size of the C-triples: `cB0 − cS0 = 4(c + h + ι)` -/
+theorem kappa6 : P.cB0 = P.cS0 + 4 * (P.c + P.h + P.ι) := by
+  obtain ⟨c1, c2, c3, -, -, -, c7, c8, -⟩ := Params.clean B
+  omega
+
 omit B in
 /-- the AP blocks of R23 (after the window quad) and of R4 -/
 theorem apA_length_ge : r23Len P / 2 / 2 + P.r4Len / 2 / 2 ≤ (apA P).length + 2 := by
@@ -81,7 +96,7 @@ theorem bank_core : 4 * (P.c + P.h + P.ι) + 60 + 5 * (P.F + P.H) + 10 * P.H ≤
   have e1 : 4 * (r23Len P / 2 / 2) + 3 ≥ r23Len P := by omega
   have e3 : 4 * (P.r4Len / 2 / 2) + 3 ≥ P.r4Len := by omega
   obtain ⟨h1, -, -⟩ := honest6 B
-  have h3 := (Params.honest_runs B).2.2.1
+  have h3 := honest_r4 B
   have d1 : r23Start P = P.cB0 + 2 * P.c := rfl
   lf_base; linarith
 
@@ -137,7 +152,7 @@ theorem bank_obl6 : BankObl6 := by
   have B := base_params n hn
   obtain ⟨h1, h2, h3⟩ := bank_numeric B
   have hκ : (params n).κ = ((4 * ((params n).c + (params n).h + (params n).ι) : ℕ) : ℤ) := by
-    have := (Params.honest_misc B).2.2
+    have := kappa6 B
     unfold Params.κ; rw [this]; push_cast; ring
   refine ⟨h1, ?_, ?_⟩
   · rw [hκ, abs_of_nonneg (by positivity)]; exact_mod_cast h2
