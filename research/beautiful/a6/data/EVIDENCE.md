@@ -107,8 +107,8 @@ in 622..1499 (e.g. n = 700: 1748 > 380 + 1020). One-off, recorded in LOG 05:20�
 ## E12. ANTIPODE + FREE COLUMN around powers of two and sparse large n
 
 * same implementation and verification; `data/afc_pow2.txt`: n = 16376..16400 and 65528..65545,
-  43 ok, 0 failures; `data/afc_sparse.txt`: n = 12001 + 4999 i up to 10⁶ (see the file's
-  completion line).
+  43 ok, 0 failures; `data/afc_sparse.txt`: n = 12001 + 4999 i up to 10⁶ 198 ok, 0 failures;
+  completion line `range 12001..1000001 step 4999: 198 ok, 0 failures; last failure None`.
 
 ## E13. Crumb count (Room of `FC.solution_of_crumbs`)
 
