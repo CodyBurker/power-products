@@ -1,0 +1,478 @@
+{
+  "source": "computed by video/s16/make_data.py from verified data_n48.json (exp/example-coins @ a12a6ee, N48); n=48, N=96",
+  "n": 48,
+  "N": 96,
+  "layout": {
+    "d": 0,
+    "sigma": 25,
+    "p": 9,
+    "T": 6,
+    "F": 1,
+    "H": 1,
+    "Delta": 12
+  },
+  "layout_extra": {
+    "crumb_torque": 26
+  },
+  "rule": {
+    "R0": 145,
+    "switch": true,
+    "R1": 28,
+    "notes": 1,
+    "change_after_notes": 4
+  },
+  "bases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96
+  ],
+  "exponents": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    50,
+    51,
+    53,
+    54,
+    55,
+    57,
+    58,
+    59,
+    61,
+    62,
+    63,
+    65,
+    66,
+    67,
+    69,
+    70,
+    71,
+    73,
+    74,
+    75,
+    77,
+    78,
+    79,
+    81,
+    82,
+    83,
+    85,
+    86,
+    87,
+    89,
+    90,
+    91,
+    93,
+    94,
+    95
+  ],
+  "families": {
+    "triples": [
+      25,
+      27,
+      29,
+      31,
+      33,
+      35,
+      37,
+      39,
+      41,
+      43,
+      45,
+      47,
+      62,
+      66,
+      70,
+      74,
+      78,
+      82
+    ],
+    "five": [
+      49,
+      67,
+      51,
+      86,
+      53
+    ],
+    "six": [
+      50,
+      54,
+      65,
+      63,
+      61,
+      59
+    ],
+    "quad": [
+      57,
+      55,
+      95,
+      93
+    ],
+    "coins": [
+      69,
+      71,
+      73,
+      75,
+      77,
+      79,
+      81,
+      83,
+      85,
+      87,
+      89,
+      91
+    ],
+    "crumbs": [
+      58,
+      90,
+      94
+    ]
+  },
+  "triples": {
+    "count": 6,
+    "torque": 12,
+    "torques": [
+      12,
+      -12,
+      12,
+      -12,
+      12,
+      -12
+    ],
+    "signs": [
+      "+",
+      "-",
+      "+",
+      "-",
+      "+",
+      "-"
+    ],
+    "signed_torques": [
+      12,
+      -12,
+      12,
+      -12,
+      12,
+      -12
+    ],
+    "running": [
+      12,
+      0,
+      12,
+      0,
+      12,
+      0
+    ],
+    "members": [
+      {
+        "index": 0,
+        "members": [
+          25,
+          62,
+          37
+        ],
+        "x": 25,
+        "y": 37,
+        "w": 62,
+        "sign": "+",
+        "torque": 12
+      },
+      {
+        "index": 1,
+        "members": [
+          27,
+          66,
+          39
+        ],
+        "x": 27,
+        "y": 39,
+        "w": 66,
+        "sign": "-",
+        "torque": -12
+      },
+      {
+        "index": 2,
+        "members": [
+          29,
+          70,
+          41
+        ],
+        "x": 29,
+        "y": 41,
+        "w": 70,
+        "sign": "+",
+        "torque": 12
+      },
+      {
+        "index": 3,
+        "members": [
+          31,
+          74,
+          43
+        ],
+        "x": 31,
+        "y": 43,
+        "w": 74,
+        "sign": "-",
+        "torque": -12
+      },
+      {
+        "index": 4,
+        "members": [
+          33,
+          78,
+          45
+        ],
+        "x": 33,
+        "y": 45,
+        "w": 78,
+        "sign": "+",
+        "torque": 12
+      },
+      {
+        "index": 5,
+        "members": [
+          82,
+          35,
+          47
+        ],
+        "x": 35,
+        "y": 47,
+        "w": 82,
+        "sign": "-",
+        "torque": -12
+      }
+    ]
+  },
+  "five_family": {
+    "step": -2,
+    "step_abs": 2,
+    "torques": [
+      -11,
+      -13,
+      -15,
+      -17
+    ],
+    "terms": [
+      "A",
+      "A - 2",
+      "A - 4",
+      "A - 6"
+    ],
+    "signs": [
+      "+",
+      "-",
+      "-",
+      "+"
+    ],
+    "offsets": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "strike_terms": [
+      2,
+      4,
+      -6
+    ],
+    "residual": 0,
+    "ap_coeff_sum": 0,
+    "ap_d_coeff_sum": 0
+  },
+  "leftovers": {
+    "order": [
+      "five",
+      "six",
+      "domino_quad",
+      "crumbs"
+    ],
+    "five": {
+      "label": "five",
+      "torque": -11,
+      "members": [
+        49,
+        67,
+        51,
+        86,
+        53
+      ]
+    },
+    "six": {
+      "label": "six",
+      "torque": 164,
+      "members": [
+        50,
+        54,
+        65,
+        63,
+        61,
+        59
+      ]
+    },
+    "domino_quad": {
+      "label": "domino quad",
+      "torque": -34,
+      "members": [
+        57,
+        55,
+        95,
+        93
+      ]
+    },
+    "crumbs": {
+      "label": "crumbs",
+      "torque": 26,
+      "members": [
+        58,
+        90,
+        94
+      ],
+      "sides": [
+        "L",
+        "R",
+        "L"
+      ],
+      "torques": [
+        0,
+        -90,
+        116
+      ]
+    },
+    "coins": {
+      "count": 3,
+      "torques": [
+        0,
+        0,
+        0
+      ],
+      "total": 0,
+      "members": [
+        69,
+        71,
+        73,
+        75,
+        77,
+        79,
+        81,
+        83,
+        85,
+        87,
+        89,
+        91
+      ]
+    },
+    "sum": 145,
+    "R0": 145
+  },
+  "visual": {
+    "triple_count": 6,
+    "coin_count": 3,
+    "leftover_count": 4,
+    "leftover_labels": [
+      "five",
+      "six",
+      "domino quad",
+      "crumbs"
+    ],
+    "leftover_values": [
+      -11,
+      164,
+      -34,
+      26
+    ],
+    "triple_signs": [
+      "+",
+      "-",
+      "+",
+      "-",
+      "+",
+      "-"
+    ],
+    "triple_running": [
+      12,
+      0,
+      12,
+      0,
+      12,
+      0
+    ],
+    "five_labels": [
+      "A",
+      "A - 2",
+      "A - 4",
+      "A - 6"
+    ]
+  },
+  "captions": {
+    "illustration": "ILLUSTRATION",
+    "triple_row": "triples \u00b7 torque 12 each",
+    "five_caption": "+ \u2212 \u2212 + kills any arithmetic progression",
+    "bound": "magnitude of leftover \u2264 a constant \u00d7 n"
+  },
+  "checks": {
+    "triples": 6,
+    "five": 1,
+    "six": 1,
+    "coins": 3,
+    "crumbs": 3,
+    "R0": 145,
+    "leftover_sum": 145,
+    "token_total": 96
+  }
+}
