@@ -57,3 +57,9 @@
 - Incident: commit 7a87430 imported Slide.Spec while LA's Spec had started importing Slide.Balance
   (import cycle on the branch for a few minutes); fixed in 1a03284 (no Spec import; `bank_of_numeric`
   states BankSpec's three facts directly).
+
+## 2026-12-20 — round 6
+- Slide/Pack.lean (pack_obl), Slide/Board.lean (board_obl), Slide/Parity.lean (parity_obl).
+- 4a379d5 broken (hFm; quads_par omega OOM, 11–13 GB); lesson: omega uses ALL hypotheses in context —
+  keep big disjunctions out (separate lemmas with minimal hypotheses), case-split n mod 16 with norm_num first.
+- Repaired 2b500ba; scripts/check_slide.sh (SLIDE_SKIP=Slide/Position.lean) passed: count/pack/board/parity proved.

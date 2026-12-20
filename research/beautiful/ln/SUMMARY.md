@@ -228,3 +228,23 @@ For LA (CoverSpec): `closure_slide` + `T5_exps` + `aTriples_exps`/`cTriples_exps
 + `frameExps_perm_chains` + `orun_window(')` are the pieces of `hnum`. `|fivePairs| = F` (for `c5`)
 needs `recuts ≤ |apA|` (Position.pairs) and `|pairs4| + F` even.
 What remains hypothesis (BankSpec, for LC's positions): `K ≥ 2`, `4(c+h+ι) ≤ 10K`, `6n ≤ 10K + 4c(c+h+ι)`.
+
+## Round 6 (2026-12-20): PackObl, BoardObl, ParityObl — LEAN (check_slide.sh passed at 2b500ba, SLIDE_SKIP=Slide/Position.lean)
+
+| obligation | Lean name | file | notes |
+|---|---|---|---|
+| PackObl | `pack_obl` (`pack_spec`, `sqp_ge`: p ≥ 63, `eight_sqp_le`: 8p ≤ 2n, `height_ge_of`) | `Slide/Pack.lean` | column 1 height ≥ 13 |
+| BoardObl | `board_obl` (`length_uncovered_slide`: u = 1 + [n≡1 mod 4] + [n≡6 mod 8]; `npairs_slide`: P = [n≢2 mod 8] + 2[n≡1 mod 4]) | `Slide/Board.lean` | with `card_bases_mod4`, `hcount_iff` |
+| ParityObl | `parity_obl` (`facts_of`, `r1_par` … `w_par`, `quads_par`; arithmetic core `quads_arith`/`quads_final` by n mod 16) | `Slide/Parity.lean` | uses only PositionSpec (PackSpec is re-proved by `pack_spec`); no BoardSpec needed |
+
+**RV's gap G2, paper version (now LEAN as `Facts.hcnt` + `quads_par`).**
+(1) Columns partition the bases: Σ_k height_k = #bases, so the tiled cells are Σ_k use_k = #bases − u.
+(2) By the packing (`sum_use`), Σ use = 3(m − F) + 5F + 6H + 4Q, so 3m + 2F + 6H ≡ #bases − u (mod 4), with
+#bases = n, n − 1, n + 1 for n ≡ {0,3}, 1, 2 (mod 4) and u = 1 + ε + [n ≡ 6 mod 8].
+(3) Twice this, mod 8, removes m, F, H from 4·(#pairs) = 4c + 4h + 8ι + 2n + 4F − 2ε − 2m − τ − 1 − 2θ − 12H − 2zv
+(y0 cancels between R2 and R3, c ≡ ε), leaving a congruence in n mod 16 only, which holds in all 16 classes.
+The parity of m (needed by `w` and `r4`) is the same count mod 2.
+
+Resources: `lake build Slide.Parity` 51 s, 2.1 GB anonymous memory (5.3 GB RSS including mapped Mathlib oleans).
+Incident: 4a379d5 did not compile (hFm; a monolithic omega ran out of memory) — repaired in 2b500ba.
+For LC: BankSpec's facts with the current M = 6n: K ≥ 2, 4(c+h+ι) ≤ 10K, 6n ≤ 10K + 4c(c+h+ι) (`bank_of_numeric`, needs c ≥ 1, a ≥ 1).
