@@ -1,5 +1,14 @@
 # EXAMPLE.md — worked examples (Agent N)
 
+> **SUPERSEDED (2026-12-20) for n = 39 by the kernel-checked examples** of agent EX
+> (`exp/example-lean` @ 8814d8d, `Example/Slide39.lean`, `Example/Free6_39.lean`, trace in
+> `research/beautiful/example/TRACE.md`), which the two path files `PATH_THREE_SLIDE.md` and
+> `PATH_FREE_SIXES.md` use. This file follows CL's text, not the Lean definitions, and differs
+> from them: in the Lean three-slide version the change of order of a triple **is** active at
+> n = 39; tiles land on other columns (Lean's `assign`); the first n per class mod 8 at which the
+> Lean pipeline works are 56, 81, 130, 83, 68, 93, 70, 39 (not the list given below). Kept as the
+> round-1 record.
+
 **PRELIMINARY — a discovery aid, to be re-derived from the verified Lean proof.**
 Everything here is TESTED: produced by `scripts/build.py` (my own re-implementation of the
 selected construction from the text of `cl/CLOSURE.md` §4.1 and `g/TILING3.md` §6–7; it never

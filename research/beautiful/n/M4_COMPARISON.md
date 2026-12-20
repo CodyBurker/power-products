@@ -93,11 +93,15 @@ verified fallback; the choice should be confirmed by a cold review of Moves 12, 
    every class, or a known mechanism would have to do the same job. One does in part: a hole in a
    gap with an odd number of members below it turns a domino into a pair of difference 4 (the
    hole pair of Move 16), which flips the same parity. Where a single odd exponent leaves the
-   track anyway — the loose exponent N − 1 (n ≡ 9, 12, 15 mod 16; take N − 3 instead, with the
-   pair {N − 5, N − 1}), the square (n ≡ 5) — the window quad could be replaced by a hole pair
-   (PAPER, one line; not tested as a full construction). For n ≡ 0, 3, 6 (mod 16) no single odd
-   exponent leaves, and I see no replacement (n ≡ 2: the group 1 + (N − 2) = N − 1 takes N − 1; not
-   examined). So this route does not remove the exception; it
+   track anyway, it can be moved: for n ≡ 9, 12, 15 (mod 16) take N − 3 instead of N − 1 as the
+   loose exponent, with the ready-made pair {N − 5, N − 1}, and no window quad. TESTED
+   (`scripts/hole_for_window.py`, `data/hole_for_window.txt`: all 162 such n in 438..1300, both
+   versions, complete solutions; exact products up to n = 470). For n ≡ 0, 3, 6 (mod 16) no
+   single odd exponent leaves the tracks (the loose exponent is even or is 2^t), for n ≡ 5 the
+   square cannot do it (all odd squares sit at the same parity of offset), and n ≡ 2 has the
+   group 1 + (N − 2) = N − 1 (not examined). In general: with o free odd exponents, o ≡ 2 (mod 4),
+   the cut closes exactly when an odd number of odd pairs of difference 4 is formed; a re-cut
+   makes two, a hole makes one. So this route does not remove the exception; it
    would split it. *What can be done now:* say the two forms as one rule (two odd numbers at
    equal distance from the centre of the bottom domino of W, chosen so that an even number of
    members remains below).

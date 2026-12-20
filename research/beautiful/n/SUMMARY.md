@@ -1,69 +1,63 @@
 # SUMMARY — Agent N (narrative), branch `exp/beauty-n`
 
-**All deliverables are PRELIMINARY — discovery aids, to be re-derived from the verified Lean
-proof** (owner's adjustment 4). Labels: LEAN / CAND (candidate paper argument) / TESTED.
+Current as of 2026-12-20 (round 2 and strategic adjustment 6). Labels: LEAN (kernel-checked) /
+TESTED (evaluation) / PAPER / PRELIMINARY (my judgement, not yet reviewed).
 
 ## Files
-`COLD.md` (cold start, written before reading any construction) · `FIVE_SENTENCES.md` ·
-`ONE_PAGE.md` · `NARRATIVE.md` (discovery path with the five questions per stage; the
-minimalist's interrogation; arbitrary-feeling steps with ranked proposals) · `EXAMPLE.md`
-(n = 39 complete, n = 83, n = 89) · `STORYBOARD.md` (12 scenes) · `CONCEPTS.md` (25 concepts;
-verdict on A–D; scores) · `scripts/` (`build.py` re-implementation + exact check, `example.py`,
-`leftover_rule.py`, cold-start scripts) · `data/` (sweep records, example outputs) · `LOG.md`.
 
-## 1. Strongest results
+**Round 2 — derived from the verified Lean proofs** (`exp/slide-lean` @ 1d9d65b,
+`exp/free6-lean` @ 2307610; worked example `exp/example-lean` @ 8814d8d):
+`PATH_THREE_SLIDE.md`, `PATH_FREE_SIXES.md` (the two discovery paths, 23 moves, one source) ·
+`M4_COMPARISON.md` (diff, tally, recommendation, remaining arbitrary steps) ·
+`REVIEW_PACKET.md` (cold-review procedure; not yet run) ·
+`TALLY_METHOD.md` (counting rules, audits, the 42 items of Free Sixes by mechanism, ranking) ·
+`lean/Dump.lean` (evaluates both Lean layouts) · `scripts/make_paths.py`, `from_lean.py`,
+`ex_data.py`, `path_rules.py`, `review_split.py`, `tally.py`, `hole_for_window.py` · `data/`.
+
+**Round 1 — PRELIMINARY discovery aids** (follow CL's text, not the Lean definitions):
+`COLD.md`, `FIVE_SENTENCES.md`, `ONE_PAGE.md`, `NARRATIVE.md`, `EXAMPLE.md` (superseded for
+n = 39), `STORYBOARD.md`, `CONCEPTS.md`, `scripts/build.py` and the cold-start scripts.
+
+## 1. Results of round 2
 
 | # | statement | label | where |
 |---|---|---|---|
-| N1 | Independent re-implementation of the selected construction from the text of CLOSURE.md §4.1 (no search; every obligation asserted; check against the original statement: permutation of 1..2n and prime-by-prime equality, big integers on demand): **every n in [438, 8000] passes**; in [262, 437] 14 failures, all n ≡ 1 (mod 4), all "square in a used block". | TESTED | `scripts/build.py`, `data/sweep_438_4000.txt`, `data/sweep_4001_8000.txt` |
-| N2 | The same rules, unchanged, already give a solution at **n = 39** (the smallest such n; all of 3..38 fail), and at n = 68, 71, 76, 78–81, 83, …; n = 83 exhibits every generic ingredient (all three slides on, window quad, re-cut, parity switch), n = 89 the square with a hole pair. So the worked example can be the *actual general mechanism* with all 78 numbers shown. | TESTED | `EXAMPLE.md`, `data/example_n*.txt` |
-| N3 | **Proposal P1 (free sixes).** Delete the six block, the window identity I3 and slide (t); after the closure let each six take one V-domino and two consecutive O-dominoes ((w+4) + x + (x+4) = w + (x+2) + (x+6)). The merged run is automatically even once (h) is set (CL Thm 4 step 3). Passes the exact check for **every n in [438, 8000]**; below 438 it fails only where the selected design fails. | TESTED (construction change: replaces nothing until formalised) | `build.py --free6`, `data/sweep_free6_*.txt`, `NARRATIVE.md` III A1 |
-| N4 | **P2 (leftover = top of the odd gap).** Before the leftover is removed the only odd free runs are the top runs of the tracks, and their tops are exactly what the mod-8 rule removes (1 odd run in classes 0, 1, 3, 4, 5, 7; none in 6; two in class 2 = the 1-triple). Same as CL's laws L2/L3 (`cl/PARITY.md`), re-derived independently; recommended as the statement of ParitySpec and of the exposition. | TESTED [438, 2000], both variants | `scripts/leftover_rule.py`, `data/leftover_rule_*.txt` |
-| N5 | Cold start: from the bare puzzle one reaches columns (with a hint), the forced half-and-half split with its ±1 by n mod 4, the torque picture, tile shapes by height mod 4, the neutral/adjustable AP quad, greedy + coins, and a hand solution for n = 32; one gets stuck exactly at (S2) a uniform layout with even leftovers and (S1) the ±1 — the two places where the program needed its last ideas. | HAND + TESTED | `COLD.md` |
-| N6 | The most natural triple layout (one sliding family) is exactly critical: it fails by a rounding error whose sign follows the binary digits of n (cold: 1667 needed vs 1666 at n = 10000 under 3 + 3; agrees with U §1.5). A good dramatic beat, and the honest reason for "fold + slide". | TESTED (`cold6_tile_census.py`) | `COLD.md` Q8, `NARRATIVE.md` Stage 8 |
-| N7 | Small-case facts for the film: n = 3 has exactly one solution; n = 4, 5 two each; n = 6: 77 (6 of column type); n = 7: 214 (none of column type); both solutions for n = 5 use 9 as a base. | TESTED (exhaustive) | `scripts/cold3_enumerate_small.py` |
+| R1 | The tally. Free sixes: 23 moves, 16 choices, 5 constants, 9 exceptions, 12 hidden, 7 missing links. Three-slide: 23, 18, 7, 10, 12, 7. Moves 2–9 and 11 are word for word the same; the proofs differ in Moves 12, 13, 14, 17, 19. | derived from LEAN definitions; tags PRELIMINARY | `data/path_tally.md`, `M4_COMPARISON.md` |
+| R2 | The rules as the path text states them reproduce the Lean inventories tile for tile: 80 values of n (39, 54, 64, …, 130, 438–470, 1000–1015, 4096–4111), both versions, 0 differences. | TESTED | `scripts/path_rules.py`, `data/path_rules_vs_lean.txt` |
+| R3 | My independent evaluation of the Lean layouts, completed by the mirrored scale and purse, reproduces all eight kernel-checked example files of EX exactly (tiles, placement, order, running totals, coins, both sides). | TESTED against LEAN data | `scripts/ex_data.py`, `data/ex_vs_dump.txt` |
+| R4 | Evaluating the Lean definitions for 3 ≤ n ≤ 4095: the rules fail for 107 values (three-slide) and 104 (free sixes), all ≤ 437; from 123 on only n ≡ 1 (mod 4); every spec of the general proof holds for every n in 438..4095. | TESTED | `data/lean_rules_work_3_4095.txt` |
+| R5 | Recommendation: free sixes, by a modest margin (2 choices, 2 constants, 1 exception fewer; same hidden work, same small-n situation). None of the three most arbitrary steps is touched by the choice. | PRELIMINARY | `M4_COMPARISON.md` §4 |
+| R6 | Where the complexity sits (Free Sixes, 42 items): count gadgets + loose exponent 12.5 (5 of 9 exceptions; the square alone 5.25); rigid tiles 8.17, all choices; balance 6.5; leftover management 6.33 (3 exceptions); room + small n 5, all hidden; frame 3.5. | derived; shares PRELIMINARY | `TALLY_METHOD.md` §6–8 |
+| R7 | Indicator audit: the Lean definitions of Free Sixes contain exactly nine global conditions (ε, ι, n ≡ 6, θ/zv, hole offset parity, win, q parity, re-cut, parity of Σ D) — the nine exceptions; and one free bit (h). Obligation audit: 12 hidden items cover the hypotheses of `solution_of_specs6`. | checked by hand against the Lean sources | `TALLY_METHOD.md` §3 |
+| R8 | The window quad can be replaced by a hole pair at the loose exponent (z = N − 3, pair {N − 5, N − 1}) for n ≡ 9, 12, 15 (mod 16): all 162 such n in 438..1300, both versions. Not by this route for n ≡ 0, 3, 5, 6 (mod 16). With o ≡ 2 (mod 4) free odd exponents the cut needs an odd number of odd pairs of difference 4: a re-cut makes two, a hole one. So the exception would be split, not removed. | TESTED; structural constraint PAPER | `scripts/hole_for_window.py`, `data/hole_for_window.txt`, `M4_COMPARISON.md` §5.1 |
 
-## 2. Obstructions / negative findings
-* No uniform fix for n ≡ 2 vs 6 (mod 8) inside the column frame (parity of the number of odd
-  exponents; `NARRATIVE.md` A5) — HAND argument, consistent with F's A2.
-* Fives cannot be made "free" the way sixes can: a single domino is not zero-sum, so one corner
-  of the triple must move (A4).
-* The layout itself cannot be made inevitable by exposition (it is one member of U's family;
-  U's Theorem N says a macroscopic interval structure is intrinsic). It must be shown.
-* A naive CP-SAT model of the column scheme (4n² booleans) is useless beyond n ≈ 8.
+## 2. MISSING Lean links (7, the same in both paths)
 
-## 3. The narrative I believe in
-Spine: **free tiles against rigid tiles.** Eight ideas: columns · half-and-half · torque/tile ·
-free quad (domino, coin) · rigid triple (fold + slide) · even gaps by sliding one boundary ·
-three gadgets for the count · scale and purse. Running example: n = 39.
-Scores (my estimates, mission scorecard): selected form 67; with P1 + P2 73 (Tier B+ / A−).
+1. Move 3: "a zero-sum column needs three members, hence this rule for bases" — motivation only.
+2. Move 9: a triple has exactly one even member; "N/8 available, N/12 needed".
+3. Move 9: one family alone cannot work (tested only).
+4. Move 15: the principle "the loose exponent is the top of the odd top gap" — Lean has the
+   table by n mod 8.
+5. Move 17: a mixed quad is unavoidable when the dominoes of track O are odd in number
+   (`typeLaw` exists in Lean, unused).
+6. Move 19: the true range of the rules (438 on) — Lean states 4096.
+7. Move 22: the number of small n where the rules already work — an evaluation.
 
-Verdict (details in `CONCEPTS.md` §2):
-* (B) essential ideas without extensive casework: **yes**, with two limits (the layout is shown,
-  not derived; a dozen inequalities are trusted).
-* (C) suitable for a rigorous and satisfying animation: **not yet, close.** Smallest change:
-  adopt P1 and state the leftover by P2; and, by the owner's rule, wait for Lean.
-* (A), (D): not established; candidate + frame LEAN. Smallest statement in the way: the blocks
-  of the layout table partition the two tracks for n ≥ n₀ (CoverSpec + PositionSpec + Lemma C3).
+## 3. The three steps that still feel most arbitrary (Free Sixes)
 
-Which beats rest on what: scenes 1–7 and 11 of the storyboard on LEAN theorems
-(`solution_of_columns`, `card_bases_mod4`, `solution_of_tiling`, `wsum_shift`, `packing`,
-`apOrders_D`, `pairUp_spec`, `closure_runs`, `greedy`, `bank`, `balance_blocks`); scenes 8
-(fold + slide layout), 9 (parities of this layout), 10 (where the square lies; class split) and
-12 (positions, threshold) on CANDIDATE arguments.
+1. The window quad and its two forms (see R8).
+2. The tables by n mod 8 for the gadgets and the loose exponent — removable from the story by
+   one principle (an odd track gives up its top; what is given up goes to the number 1), which
+   needs a Lean statement in that form; the square stays.
+3. "Large enough": nine inequalities, the threshold 4096 and 4093 foreign certificates, where
+   the rules themselves work from 438 on and fail for only 104 smaller n.
 
-## 4. For the other agents
-* LA / LN: `scripts/build.py` is a second executable specification of the layout (≈ 300 lines,
-  no dependency on G's or CL's code); `--free6` gives the P1 variant. If P1 is adopted, the
-  tracks have 9 + 3 blocks instead of 11 + 4 and ParitySpec loses the (t) lemma.
-* CL: P1 contracts the edge (t) of your slide graph; (L1) becomes |R1| + |R23| ≡ ε.
-* G (PROOF.md): suggested wording for (h): "of the m rigid tiles, c come from the slide; take
-  the c that makes the gap between the slide's two blocks even (odd if it holds the square)".
-* H / manuscript: use n = 39 as the worked example; use n = 3, 4, 5, 6 to introduce the four
-  classes; drop the names A/C-run, R1–R4, W, ε, ι, θ, h, t from anything a reader sees.
+## 4. Open
 
-## 5. Open / what I would do next
-* Re-derive the positional inequalities for P1 (budget of long dominoes: ≈ N/48 produced,
-  N/120 for sixes, N/80 left for N/60 fives, the rest by re-cuts — the same as now).
-* Extend the P1 sweep beyond 8000 and have a second agent re-implement it.
-* A reduced example in the class n ≡ 2 (mod 8) (first passing n is 130).
+* No cold review has been run. The tags that say "a newcomer cannot derive this" are mine.
+* The n mod 16 pattern of the window quad is TESTED on two periods plus the examples, not proved
+  by me (Lean's `quads_par` has the sixteen classes).
+* Round-1 files have not been re-derived from the Lean proof; manuscript, storyboard and
+  explainer work is deferred by the owner (adjustment 6).
+* Round-1 results N1–N7 (cold start, re-implementation, P1 = free sixes, P2 = leftover rule,
+  small-case facts) are unchanged; see `COLD.md`, `NARRATIVE.md`, `LOG.md` entries 1–2.

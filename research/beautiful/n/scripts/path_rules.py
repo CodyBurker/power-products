@@ -26,7 +26,11 @@ def runs(xs, step):
     return out
 
 
-def rules(n, variant):
+def rules(n, variant, alt=False):
+    """alt=True: EXPERIMENT (not part of either verified proof; M4_COMPARISON.md section 5.1):
+    when the dominoes of track O are odd in number and the loose exponent is N - 1, take N - 3 as
+    the loose exponent instead; {N - 5, N - 1} is then a ready-made pair of difference 4 and no
+    window quad is used."""
     N = 2 * n
     # Move 3: bases, tracks
     cols = [k for k in range(1, N // 4 + 1, 2)]
@@ -137,6 +141,17 @@ def rules(n, variant):
     assert all(len(g) % 2 == 0 for g in gO) and len(W) % 2 == 0, "every gap is even"
     # Move 17: cut and serve
     win = []
+    used_alt = False
+    if alt and sum(len(g) // 2 for g in gO) % 2 == 1 and r8 in (1, 4, 7):
+        top = [g for g in gO if g[-1] == N - 3]
+        assert top and len(top[0]) >= 2, "alt: the top gap needs two members"
+        top[0].pop()
+        top[0].pop()
+        gO = [g for g in gO if g]
+        assert pieces[0] == ('loose', N - 1)
+        pieces[0] = ('loose', N - 3)
+        ready_hole = ready_hole + [N - 5]
+        used_alt = True
     if sum(len(g) // 2 for g in gO) % 2 == 1:
         w = W[0]
         if variant == 'S':
@@ -189,7 +204,9 @@ def rules(n, variant):
     if (sum(D(b) for b in T3rest + T5 + T6 + Qrest) + D(sw)) % 2:
         sw = [(s + v, False), (v, True), (s, True)]
     return dict(m=m, F=F, H=H, h=h, c=c, a=a, T3=[sw] + T3rest, T5=T5, T6=T6, Qrest=Qrest,
-                bank=blocks, pieces=pieces)
+                bank=blocks, pieces=pieces, window=bool(win), used_alt=used_alt,
+                cols=[(k, (height(k), (height(k) - use[k] - (1 if (k == 1 and n % 8 == 6) else 0), use[k])))
+                      for k in cols])
 
 
 def compare(path):

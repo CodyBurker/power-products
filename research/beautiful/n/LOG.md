@@ -43,3 +43,43 @@ S3 (constants in the balance estimate), S4 (5-tiles need small elements).
   to stages/scenes; proposals ranked by formal saving.
 * Wrote FIVE_SENTENCES, ONE_PAGE, NARRATIVE, EXAMPLE, STORYBOARD, CONCEPTS, SUMMARY.
 * Not done: positional inequalities for P1 on paper; example for n ≡ 2 (mod 8).
+
+## 2026-12-20, entry 3 — Round 2: discovery paths of the two verified proofs
+
+* Read the verified versions (`exp/slide-lean` @ 1d9d65b, `exp/free6-lean` @ 2307610): layouts,
+  specs, READMEs. `lean/Dump.lean` evaluates both Lean layouts (run read-only against a built
+  worktree); `scripts/from_lean.py` completes a dump to a solution and checks it exactly.
+* `scripts/make_paths.py`: one source for `PATH_THREE_SLIDE.md` and `PATH_FREE_SIXES.md` (23 moves;
+  a field that is a string is shared word for word). Every quoted number is asserted before
+  writing.
+* Lean evaluation 3..4095 (`data/lean_rules_work_3_4095.txt`): the rules fail for 107 (three-slide)
+  / 104 (free sixes) values, all ≤ 437; every spec holds on 438..4095.
+* `scripts/path_rules.py`: the rules as the path text states them, compared with Lean dumps:
+  80 values of n, 0 differences.
+* Dead end avoided: my first completion used another tie rule in the scale (first tile on the
+  plus side) and another coin table, so its sides differed from EX's. Replaced by an exact mirror
+  of EX's `greedySigns` / `bankTwo` / `bankCoins`.
+
+## 2026-12-20, entry 4 — Round 2: EX's verified example, comparison, packet, tally method
+
+* EX's data arrived (`exp/example-lean` @ 8814d8d). `scripts/ex_data.py` reads the literals of the
+  eight example files into `data/ex_verified.json` and compares: my Lean evaluation + completion
+  reproduces all eight files exactly (15 comparisons each, `data/ex_vs_dump.txt`). The path files
+  now use EX's numbers, mark every mechanism inactive at n = 39 and name the close-up
+  (78, 80, 81, 130; free sixes 54, 81), with a table at the end. One MISSING link closed (the
+  sides are now Lean functions and theorems of EX): 7 remain in each path.
+* `REVIEW_PACKET.md` + `scripts/review_split.py`: the cold-review procedure (not yet run).
+* `M4_COMPARISON.md`: diff, tally, recommendation (free sixes, by a modest margin), remaining
+  arbitrary steps.
+* Strategic adjustment 6: `TALLY_METHOD.md` + `scripts/tally.py`: counting rules, ten rules against
+  gaming, indicator audit (9 conditionals ↔ 9 exceptions) and obligation audit (12 hidden items),
+  the 42 items by mechanism, ranking. Gadgets + loose exponent 12.5 of 42; rigid tiles 8.17 (all
+  choices); balance 6.5; leftover management 6.33; room + small n 5; frame 3.5.
+* Experiment (TESTED): the window quad can be replaced by a hole pair at the loose exponent
+  (z = N − 3, pair {N − 5, N − 1}) for n ≡ 9, 12, 15 (mod 16): all 162 such n in 438..1300, both
+  versions (`scripts/hole_for_window.py`). Not possible by this route for n ≡ 0, 3, 5, 6 (mod 16):
+  no single odd exponent leaves the tracks there, and all odd squares have the same offset parity.
+  So it splits the exception instead of removing it — recorded as a structural constraint:
+  with o ≡ 2 (mod 4) free odd exponents the cut needs an odd number of odd pairs of difference 4.
+* Not done: no cold review was run; the proposals of M4_COMPARISON §5 (parity principle for the
+  loose exponent as a Lean statement; threshold 438) are not attempted.

@@ -163,10 +163,11 @@ def complete(d, design):
         rhs += pr
     ok_perm = sorted(x for pr in lhs + rhs for x in pr) == list(range(1, 2 * n + 1)) and len(lhs) + len(rhs) == n
     P = Qv = 1
-    for a, b in lhs:
-        P *= a ** b
-    for a, b in rhs:
-        Qv *= a ** b
+    if not globals().get('_NO_PRODUCT'):       # set by hole_for_window.py for large n
+        for a, b in lhs:
+            P *= a ** b
+        for a, b in rhs:
+            Qv *= a ** b
     return dict(n=n, placed=placed, trace=trace, coins=coins, lhs=lhs, rhs=rhs, K=K,
                 hg=hg, hsmall=hsmall, hpar=hpar, ok_perm=ok_perm, ok_prod=(P == Qv),
                 residual=run, digits=len(str(P)),
