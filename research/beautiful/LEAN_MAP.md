@@ -10,7 +10,7 @@ Lean development of the new proof: branch `exp/slide-lean` (shared worktree), li
 (frame, generic lemmas) and `Slide` (the construction); detailed hypothesis map:
 `research/beautiful/ln/DEPENDENCY_MAP.md` on that branch.
 
-Last update: 2026-12-20 ~03:05 UTC.
+Last update: 2026-12-20 ~03:25 UTC.
 
 ## 0. The top
 
@@ -68,11 +68,13 @@ Re-check: on exp/slide-lean, `lake build LN` (the Lake library `LN` exists since
 
 ## 4. The slide design (construction-specific)
 
-Audit of record: LA, head 29bcad9 of exp/slide-lean:
-`SLIDE_SKIP="Slide/Position.lean Slide/Parity.lean" scripts/check_slide.sh --full` PASSED
-(spec checksum identical to master; 27 modules + `PowerProductsSlide`; 327 theorems; standard
-axioms only). **A commit message saying "(LEAN)" is not evidence; only that script passing at the
-head is.** `n₀ = 4096`. Exact spec statements: `Slide/Spec.lean`; handoff: `Slide/README.md`.
+Audit of record: **orchestrator, head 7b3fb22 of exp/slide-lean, 2026-12-20 03:22 UTC**:
+`scripts/check_slide.sh` (no file skipped) PASSED — 385 theorems, axioms within {propext,
+Classical.choice, Quot.sound}; obligations proved: count, pack, board, position, parity, bank;
+**OPEN: cover_obl** (1 of 7). (`--full`, which adds `PowerProductsSlide` with the certificates, was
+last passed by LA at 29bcad9 with two files skipped.) **A commit message saying "(LEAN)" is not
+evidence; only that script passing at the head is.** `n₀ = 4096`. Exact spec statements:
+`Slide/Spec.lean`; handoff: `Slide/README.md`.
 
 | Claim (source) | Lean name | Owner / file | Status |
 |---|---|---|---|
@@ -84,9 +86,9 @@ head is.** `n₀ = 4096`. Exact spec statements: `Slide/Spec.lean`; handoff: `Sl
 | Balance hypotheses for LA's inventory, any `Params`: sizes, zero sums, hsplit, hQ, hpar (switch), hM, hsmall from κ = 4(c+h+ι) | `Params.balance_slide`, `Params.solution_of_slide`, `kappa_eq`, `bank_of_numeric`, `closure_slide`, `T5_exps`; `LN/ClosureExplicit.closure_explicit` | LN, `Slide/Balance.lean` | **LEAN** (LA's audit) |
 | Six specs ⟹ solution; all n ≥ n₀ from the specs | `solution_of_specs`, `slide_theorem`, `slide_of_obligations` | LA, `Slide/Main.lean` | **LEAN** (conditional) |
 | Obligations + certificates 3..4099 ⟹ conjecture | `power_products_of_slide_obligations` | LA, `PowerProductsSlide.lean` | **LEAN** (conditional) |
-| PositionSpec: 8 fields (c ≥ 1, F + 1 ≤ a, R2, R3, R4, W, square in R1, pairs) (G P1–P7, RV G1) | `position_obl : PositionObl` | LC, `Slide/Position.lean` | **OPEN** (WIP file was OOM-killed at build) |
-| BankSpec: K ≥ 2, \|κ\| ≤ 10K, M ≤ 10K + c\|κ\| (RV G3) | `bank_obl : BankObl` | LC | **OPEN** |
-| ParitySpec: \|R1\| ≡ ε; R2, R3, R4, W even; pairs ≡ F (count mod 4; RV G2, CL §4.2 step 7) | `parity_obl : ParityObl` | LN, `Slide/Parity.lean` | **OPEN** — the committed file does not compile (one failing omega; `quads_par` exhausts memory); repair assigned |
+| PositionSpec: 8 fields (c ≥ 1, F + 1 ≤ a, R2, R3, R4, W, square in R1, pairs) (G P1–P7, RV G1) | `position_obl : PositionObl` | LC, `Slide/Position.lean` (`PosBase`, `clean`, `lite`, `honest_runs`, `order_O`, `order_V`, `pos_P1`…`pos_P7`, `square_mem_R1`, `params_counts`, `log_sub12`) | **LEAN** (orchestrator's audit 7b3fb22; ~20 s build) |
+| BankSpec: K ≥ 2, \|κ\| ≤ 10K, M ≤ 10K + c\|κ\| (RV G3) | `bank_obl : BankObl` (`apA_length_ge`, `recuts_le`, `bank_length`, `pairs_enough`, `bank_numeric`) | LC, `Slide/Position.lean` | **LEAN** (same audit) |
+| ParitySpec: \|R1\| ≡ ε; R2, R3, R4, W even; pairs ≡ F (count mod 4; RV G2, CL §4.2 step 7) | `parity_obl : ParityObl` | LN, `Slide/Parity.lean` (`facts_of`, `r1_par`…`w_par`, `quads_par`, `sum_use`) | **LEAN** (same audit; repaired at 2b500ba after the first version failed to compile) |
 | CoverSpec = `hnum`: every exponent and uncovered cell exactly once | `cover_obl : CoverObl` | LA, `Slide/Cover.lean` | **OPEN** (stage 3 started) |
 | Main theorem | `power_products_slide : PowerProductConjecture` | LA, `PowerProductsSlide.lean` | **OPEN** (one line once the four obligations exist) |
 

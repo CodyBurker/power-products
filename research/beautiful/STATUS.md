@@ -6,7 +6,7 @@ verbatim; the third is the current strategy). Candidate selection: `COMPARISON.m
 `ELEGANCE_SCORECARD.md`, `BEST_PROOF.md`, `STORYBOARD.md`, `DEPENDENCIES.md`. Resuming after a
 reset: `HANDOFF.md`. Rules for agents: `RULES.md`.
 
-Last update: 2026-12-20 ~03:05 UTC.
+Last update: 2026-12-20 ~03:25 UTC.
 
 ## Lean-first (owner, MISSION_ADJUSTMENT_4, 2026-12-20 ~02:10 UTC)
 Nothing below is *established* unless LEAN_MAP.md says LEAN. Milestone order is now
@@ -17,15 +17,12 @@ worktree; agents LA (architect, Fable: layout, specs, glue, coverage), LC (Opus:
 with threshold n₀ = 4096; RV reviews; N continues only as a discovery aid. U finished (8547b38:
 UNIFY.md, Parallelogram.lean LEAN; verdict Tier B, 65/100, ≈ 72–75 once closure is a short theorem).
 
-## Lean progress board (03:05 UTC) — details and exact statements in LEAN_MAP.md §4
-* Audit of record (LA, exp/slide-lean 29bcad9): `scripts/check_slide.sh --full` passes with
-  Position and Parity skipped: 327 theorems, standard axioms. LEAN: frame + inventory theorem,
-  generic closure, Chains/Families/Board/DBounds (LN), Lemma C3 (LC), Layout definitions, Spec
-  statements, `count_obl`, `pack_obl`, `board_obl`, balance layer for the actual inventory (LN),
-  `slide_theorem` and `power_products_of_slide_obligations` (conditional; certificates 3..4099).
-* **Four obligations OPEN**: `position_obl`, `bank_obl` (LC), `parity_obl` (LN; committed file does
-  not compile — repair assigned), `cover_obl` (LA, stage 3, the bulk). Then `power_products_slide`
-  is one line.
+## Lean progress board (03:25 UTC) — details and exact statements in LEAN_MAP.md §4
+* **Audit of record (orchestrator, exp/slide-lean 7b3fb22): `scripts/check_slide.sh` passes with no
+  file skipped: 385 theorems, standard axioms; six of seven obligations proved (count, pack, board,
+  position, parity, bank). OPEN: `cover_obl` only** (LA, `Slide/Cover.lean`; LN helps with
+  `Slide/CoverCells.lean`, `Slide/CoverV.lean`). Then `power_products_slide` is one line and
+  `scripts/check_slide.sh --full` is the acceptance test of M6.
 * Machine: 15 GB RAM shared; a Lean process near 11 GB is killed. Agents told: light proofs,
   case-split before omega, one build at a time.
 * Paper side finished: G blueprint (`g/PROOF.md` §0–§9), CL final (corrected Theorem 3, F₂/graph
