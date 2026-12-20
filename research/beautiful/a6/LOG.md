@@ -58,3 +58,15 @@ with exact verification.
 `tile_of_pieces`, `pair_piece`, `loaded_piece`, `flip_double`, `diag_ssum`, `diag_D`, `diag_D'`,
 `quad_ssum`, `quad_D`, `five_ssum`, `six_ssum`, `minimal_ssum`, `minimal_D`, `echo_ssum`,
 `widows_apart`. These are local identities only; the global inventory is TESTED, not LEAN.
+
+## 05:20–05:27 UTC — block-order torques (negative for the greedy), candidate file
+
+* Scratch test (not in repo): tiles written as "piece block above piece block" have torques that
+  depend only on the tile type (diagonal triple (x̄, v, x): C; six: −3C; quad of neighbouring
+  pairs: −2C − 2; five: y − 2C). With these orders the baseline balance (parity switch + greedy +
+  bank) FAILS its hypothesis for most n (808 failures in 622..1499; e.g. n = 700:
+  1748 > 380 + 1020): no small change left. TESTED negative. The constant torques are a lead for
+  a pair-cancellation balance (Agent B), not for the greedy. Committed builder keeps its orders.
+* `CANDIDATE_ANTIPODE.md` written (comparison of adjustment 6 §3, draft tally 20/12/3/5/11
+  against 23/16/5/9/12, where the complexity moved, open points O1–O3).
+* Sweep 3..20000 still running (PID 28681).
