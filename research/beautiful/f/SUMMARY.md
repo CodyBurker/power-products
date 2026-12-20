@@ -70,8 +70,8 @@ Branch `exp/beauty-f`.
 
 ## Round 2 (2026-12-20) — attack on the three-layer frame; forcedness. Details: ROUND2.md
 - **Frame lemma (SYNTHESIS_1 §1): correct** for n ≡ 0, 3 (PAPER); exact CP-SAT frame solutions
-  (`frame.py`, every solution re-checked by exact products) exist for every N in [18, 90] except
-  N = 20, 28 (n ≡ 2, small / parity), 44, 76 (n ≡ 6 mod 8, parity) — smallest N per class:
+  (`frame.py`, every solution re-checked by exact products) exist for every even N in [18, 160] except
+  N = 20 (small), n ≡ 6 mod 8 (parity, A2), and UNKNOWN at 96, 100, 102, 118 (solver time) — smallest N per class:
   n≡0: 24, n≡1: 18, n≡2: 36, n≡3: 22.
 - **NEG A2 (PAPER):** §4's n ≡ 2 rule ("1 inside a tile, nothing left out") is impossible for
   n ≡ 6 (mod 8) by parity; use another dropped cell (e.g. top of column 1). (G's design is not

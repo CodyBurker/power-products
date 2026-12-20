@@ -35,8 +35,8 @@ Parity for n ≡ 1: 1 + [z odd] + [e odd] ≡ #odd(E) (mod 2) (p² is odd) — a
 
 **A5 (TESTED, exact CP-SAT, 90 s each, `data/frame.txt`).** Smallest N with a frame solution:
 n ≡ 0: N = 24; n ≡ 1: N = 18; n ≡ 2: N = 36 (n ≡ 2 mod 8 only, A2); n ≡ 3: N = 22.
-Every N from 18 up (see the data file for the current range) is solved except: N = 20, 28 (n ≡ 2,
-infeasible), 44 (n ≡ 6 mod 8: UNKNOWN, impossible by A2), and the A3 values without --spec345.
+Every even N in [18, 160] is solved (60–90 s each) except: UNKNOWN (solver time) at N = 96, 100, 102, 118; N = 20, 28 (n ≡ 2,
+infeasible), 44, 60, 76, … (n ≡ 6 mod 8: impossible by A2), and the A3 values without --spec345.
 
 ## B. The ladder (§2)
 

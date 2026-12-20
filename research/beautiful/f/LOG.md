@@ -40,3 +40,10 @@ shadows.py re-derives C's C2 table (sizes 3–5 agree; sizes 6–8 counted). sha
 SC tile of size s ≤ 8 is (−s) mod 4 (fails at s = 9: one even can be SC). sc_budget.py: if every
 length-5 and single-6-group length-6 column is SC, evens needed ≈ N/8 + N/192 > N/8 available; deficit
 for every Z-exact N ≥ 496 (≤ 40000) and on paper for N > 2115. Forward to Agent C.
+
+## 2026-12-20 — round 2 (orchestrator brief): frame attack, forcedness, generations
+ROUND2.md: frame lemma correct for n ≡ 0, 3; NEG A2 (n ≡ 6 mod 8: "1 inside a tile" impossible by
+parity), NEG A3 (square column height 4/5 for 34 N ≤ 346; fix with 3/4/5-cell piece), A4 (special
+piece not placement-independent); frame.py exact CP-SAT sweep N ≤ 160; AP quad values and "quad =
+smallest coin" (B1, B2); forcedness chain C1–C11; generation compatibility D1–D2 (gen.py: arithmetic
+radius 1–2 tiles in 13 transitions; packing forces 4–5 re-tilings at N ≤ 48); D3 G's tiling re-checked.
