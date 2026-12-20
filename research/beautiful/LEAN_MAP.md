@@ -10,7 +10,7 @@ Lean development of the new proof: branch `exp/slide-lean` (shared worktree), li
 (frame, generic lemmas) and `Slide` (the construction); detailed hypothesis map:
 `research/beautiful/ln/DEPENDENCY_MAP.md` on that branch.
 
-Last update: 2026-12-20 ~04:10 UTC.
+Last update: 2026-12-20 ~04:50 UTC.
 
 ## 0. The top
 
@@ -94,6 +94,28 @@ audit script passing at that head is.
 Tested (discovery only): LA's Lean harness — the 17 hypotheses of `solution_of_inventory_unsorted`
 and the six specs evaluate true on 922 n in [4096, 100007]; `scripts/slide_specs.py`: no failing
 field for n in [438, 4·10⁶].
+
+## 4a. The worked example (M4a) — exp/example-lean @ 8814d8d
+
+Replay: `lake build Example` and `lake env lean research/beautiful/example/Axioms.lean`.
+Orchestrator's run (fresh checkout, Example built from scratch, 2026-12-20 04:45 UTC):
+`Build completed successfully (6440 jobs)`; 182 theorems: 173 on {propext, Classical.choice,
+Quot.sound}, 9 on no axioms; no placeholder in `Example/`. Trace for the animator (generated from
+the verified literals): `research/beautiful/example/TRACE.md`; search tables: `…/SUMMARY.md`.
+
+| Claim | Lean name | File | Status |
+|---|---|---|---|
+| n = 39, exact rules, three-slide: rules → tiles (`(params 39).T3/T5/T6/Q/pieces`) → placement (`assign`) → order (`sortByD`) → greedy signs and coins → the displayed pairs → `Solution 39` of the original spec | `Example.Slide39.example_main` (+ `params_eq`, `layout_*`, `T3_eq`…`pieces_eq`, `placement_eq`, `Fs_eq`, `signs_eq`, `running_eq`, `coins_eq`, `final_eq`, `tiling`, `solution`, `general_route`) | `Example/Slide39.lean` | **LEAN** |
+| the same for free sixes | `Example.Free6_39.example_main` | `Example/Free6_39.lean` | **LEAN** |
+| n = 39 is the smallest n at which the exact deterministic pipeline works (both versions): for 3 ≤ n ≤ 38 the computed tiling fails (cover fails, except n = 22 and, in free sixes, n = 32, where the bank is empty) | `Example.MinimalSlide.N<n>.tilingFails`, `Example.MinimalFree6.N<n>.tilingFails`, `coverFails`, `residual_eq`, `bank_length` | `Example/MinimalSlide.lean`, `MinimalFree6.lean` | **LEAN** (proved minimum for the stated rules) |
+| close-ups of steps inactive at n = 39 (exact rules): n = 78 (1^(2^t), slide (t), re-cut), 80 (slides (h), (t), window quad, re-cut, z = top of W), 81 (square 81^51 = 9^102, hole, hole pair), 130 (1-triple); free sixes: 54 (window, re-cut, 1^64), 81 (square) | `Example.Slide78/80/81/130.example_main`, `Example.Free6_54/81.example_main` | `Example/*.lean` | **LEAN** |
+| n = 22 **variant** (exact layout, tiles, order, packing; mirror signs by exhaustive search instead of greedy because the bank is empty; no fives, no sixes) | `Example.Slide22_signs.*` | `Example/Slide22_signs.lean` | **LEAN**, labelled variant; "smallest found", minimality among variants TESTED only |
+| n ≤ 20 with the exact rules | — | — | impossible for this pipeline (the minimality theorems); documented parameter variants (forced h, c/a split, forced t, no switch when a = F, other odd p) found nothing below 39 (TESTED) |
+| computable versions of the balance witnesses (`greedySigns`, `orientB`, `bankCoins`, `apOrderFor`, `chosen`, `finalBlocks`, `exTiles`), mirroring `TileFrame.greedy`, `orient`, `bank`, `apOrders_D`, `balance_blocks`, `solution_of_columns_choice` | `Example/Basic.lean` | | **LEAN** (definitions + per-example equalities) |
+
+Note: the general theorem's bound M = 6n is not met at small n (`hsmall` with M = 6n fails for
+every n ≤ 500); the examples check the frame theorem with M = max |D| (`general_route`). The
+construction does not depend on M.
 
 ## 5. Computational evidence (discovery tools, never acceptance)
 See `COMPARISON.md` §4 for the records in the owner's required form.

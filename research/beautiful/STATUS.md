@@ -35,6 +35,11 @@ UNIFY.md, Parallelogram.lean LEAN; verdict Tier B, 65/100, ≈ 72–75 once clos
     (free fives, one triple family, uniform count exceptions, window quad, balance, threshold);
   - discovery paths of both verified versions derived from the Lean definitions (N resumed),
     then fresh cold reviewers.
+* **M4a verified (04:45 UTC, both candidate versions; to be tied to the chosen one after M4)**:
+  exp/example-lean 8814d8d, `Example.Slide39.example_main` / `Example.Free6_39.example_main`;
+  n = 39 is the proved minimum for the exact rules (n ≤ 20 impossible for this pipeline; n = 22
+  only as a labelled sign variant without fives and sixes); close-ups at 78, 80, 81, 130 / 54, 81;
+  animator's trace `research/beautiful/example/TRACE.md` on that branch. LEAN_MAP.md §4a.
 * Then M5 (manuscript, storyboard) and M5a (`EXPLAINER_SCRIPT.md`, `MANIM_PLAN.md`) from the chosen
   verified version. Counting distinct solutions: deferred by the owner.
 * Machine: 15 GB RAM shared; a Lean process near 11 GB is killed; light proofs, one build at a time.
