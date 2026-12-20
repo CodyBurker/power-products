@@ -109,6 +109,132 @@ def steelyard(items, bank, info):
 
 
 
+def identities(items, bank, info):
+    """Balance by the local identities only (no greedy, no bank, no steelyard, no parity switch):
+    paired fives / sixes fixed; coins and V-coins in the zero order; slide triples two by two
+    (torque Delta each); fold triples two by two in the order (-b, v, s) (torque C each); if the
+    number of fold (slide) triples is odd, the last three form a trio (one in each rotation,
+    total 6) and one coin takes -6.  Any other tile with torque: Fail."""
+    slide = sorted((it for it in items if it.get('lab') == 'slide'), key=lambda it: it['tile'][0][0])
+    fold = sorted((it for it in items if it.get('lab') == 'fold'), key=lambda it: it['tile'][0][0])
+    for it in bank:
+        it['tile'] = COIN[0](it['x'])
+        it['side'] = +1
+    for it in items:
+        if it.get('paired') or it['kind'] == 'coin' or it.get('lab') in ('slide', 'fold'):
+            continue
+        if torque(it['tile']) != 0:
+            raise Fail(f"identities: a lone {it.get('lab') or it['kind']}")
+        it['side'] = +1
+    trios = 0
+    for fam, name in ((fold, 'fold'), (slide, 'slide')):
+        rest = fam
+        if len(fam) % 2:
+            if len(fam) < 3:
+                raise Fail(f"identities: a lone {name} triple")
+            rest, trio = fam[:-3], [fam[-3], fam[-1], fam[-2]]   # rotations 0, 1, 2: distance of first and third is 1
+            for it, rot in zip(trio, (0, 1, 2)):
+                (x, _), (y, _), (z, _) = it['tile']         # (p, -q, r): p + r = q
+                it['tile'] = [[(x, +1), (y, -1), (z, +1)], [(y, -1), (z, +1), (x, +1)], [(z, +1), (x, +1), (y, -1)]][rot]
+                it['side'] = +1
+            t = sum(torque(it['tile']) for it in trio)
+            if abs(t) not in (6, 12):
+                raise Fail(f"identities: trio torque {t}")
+            if trios >= len(bank):
+                raise Fail("identities: no coin for the trio")
+            c0 = bank[trios]
+            if abs(t) == 6:
+                c0['tile'] = COIN[6](c0['x'])
+                c0['side'] = -1 if torque(c0['tile']) == t else +1
+            else:
+                raise Fail("identities: trio torque 12")
+            trios += 1
+        for i, it in enumerate(rest):
+            if name == 'fold':
+                (s, _), (b, _), (v, _) = it['tile']
+                it['tile'] = [(b, -1), (v, +1), (s, +1)]
+            it['side'] = +1 if i % 2 == 0 else -1
+    info['trios'] = trios
+    info['switched'] = False
+
+
+ROT = lambda t: [[t[0], t[1], t[2]], [t[1], t[2], t[0]], [t[2], t[0], t[1]]]
+
+
+def ruler(items, bank, info):
+    """Balance by ONE ruler (no sorting, no greedy, no bank, no large parity switch).
+    The slide triples (s', -v', b') all have torque Delta; the fold triples (s, -b, v) have torques
+    Delta + d0 + 6k (k = 0, 1, ...; d0 small and odd): together one ruler.
+    1. paired fives / sixes fixed; coins in the zero order (one tuning coin); lone tiles alternate: R.
+    2. d = R mod 2.  If the number of fold (slide) triples is not = d mod 2, three of them form a
+       trio (one in each rotation: torque 6).
+    3. (f + d)/2 fold triples on the plus side, (c + d)/2 slide triples on the minus side:
+       Delta cancels, and the total of the triples is d*d0 + 6*(2*sum of the plus indices - f(f-1)/2).
+    4. the tuning coin fixes the residue mod 12; the plus indices are a block with one gap."""
+    slide = sorted((it for it in items if it.get('lab') == 'slide'), key=lambda it: it['tile'][0][0])
+    fold = sorted((it for it in items if it.get('lab') == 'fold'), key=lambda it: torque(it['tile']))
+    lone = [it for it in items if not it.get('paired') and it.get('lab') not in ('slide', 'fold') and it['kind'] != 'coin']
+    lone = [it for it in lone if torque(it['tile']) != 0] + [it for it in lone if torque(it['tile']) == 0]
+    R = 0
+    for i, it in enumerate(lone):
+        it['side'] = +1 if i % 2 == 0 else -1
+        R += it['side'] * torque(it['tile'])
+    for it in bank:
+        it['tile'] = COIN[0](it['x'])
+        it['side'] = +1
+    info['lone'] = sum(1 for it in lone if torque(it['tile']))
+    info['R0'] = R
+    d = R % 2
+    info['switched'] = bool(d)
+    info['trios'] = 0
+    for fam in (fold, slide):
+        if (len(fam) - d) % 2:
+            if len(fam) < 3:
+                raise Fail("ruler: no trio")
+            trio = [fam[-1], fam[-3], fam[-2]]
+            del fam[-3:]
+            for it, rot in zip(trio, (0, 1, 2)):
+                it['tile'] = ROT(it['tile'])[rot]
+                it['side'] = +1
+            t = sum(torque(it['tile']) for it in trio)
+            if abs(t) != 6:
+                raise Fail(f"ruler: trio torque {t}")
+            R += t
+            info['trios'] += 1
+    f, c = len(fold), len(slide)
+    if d and (not f or not c):
+        raise Fail("ruler: no fold or no slide triple for the odd step")
+    delta = torque(slide[0]['tile']) if slide else 0
+    d0 = torque(fold[0]['tile']) - delta if (fold and slide) else 0
+    info['d0'] = d0
+    if fold and any(torque(it['tile']) != torque(fold[0]['tile']) + 6 * k for k, it in enumerate(fold)):
+        raise Fail("ruler: fold torques are not in progression")
+    if not bank:
+        raise Fail("no coin")
+    p = (f + d) // 2
+    lo = p * (p - 1) // 2
+    for cval in (0, 6, -6, 8, -8, 10, -10):
+        num = 3 * f * (f - 1) - R - cval - d * d0
+        if num % 12 == 0:
+            break
+    else:
+        raise Fail("coin: no value")
+    T = num // 12
+    info.update(R=R, f=f, need=T - lo, room=p * (f - p))
+    if not lo <= T <= lo + p * (f - p):
+        raise Fail(f"ruler: sum of plus indices {T} outside [{lo}, {lo + p * (f - p)}]")
+    c0 = bank[0]
+    c0['tile'] = COIN[abs(cval)](c0['x'])
+    c0['side'] = +1 if torque(c0['tile']) == cval else -1
+    q, r = divmod(T - lo, p) if p else (0, 0)
+    P = set(range(q, q + p - r)) | set(range(q + p - r + 1, q + p + 1))
+    assert len(P) == p and sum(P) == T and (not P or max(P) < f)
+    for k, it in enumerate(fold):
+        it['side'] = +1 if k in P else -1
+    for j, it in enumerate(slide):
+        it['side'] = -1 if j < (c + d) // 2 else +1
+
+
 def build(n, mode='overlay', info_only=False, bal='greedy', extra=(0, 0, 0, 0), hx=0, force=True):
     N = 2 * n
     r8 = n % 8
@@ -367,6 +493,12 @@ def build(n, mode='overlay', info_only=False, bal='greedy', extra=(0, 0, 0, 0), 
     if bal == 'steelyard':
         steelyard(items, bank, info)
         return emit(items, fixed, cols, info)
+    if bal == 'identities':
+        identities(items, bank, info)
+        return emit(items, fixed, cols, info)
+    if bal == 'ruler':
+        ruler(items, bank, info)
+        return emit(items, fixed, cols, info)
     # ---------------- balance: paired tiles are fixed; parity switch, greedy, bank on the others
     others = [it for it in items if it['kind'] != 'coin' and not it.get('paired')]
     info['greedy_tiles'] = len(others)
@@ -427,13 +559,14 @@ if __name__ == "__main__":
     args = [int(x) for x in sys.argv[1:] if x.isdigit()]
     mode = [x for x in sys.argv[1:] if x in ('fs', 'overlay', 'pairs', 'cut')][0]
     quiet = '-q' in sys.argv
-    bal = 'steelyard' if 'steelyard' in sys.argv else 'greedy'
+    bal = 'steelyard' if 'steelyard' in sys.argv else 'identities' if 'identities' in sys.argv else 'ruler' if 'ruler' in sys.argv else 'greedy'
+    hx = 1 if 'hx1' in sys.argv else 0
     if len(args) == 1:
         n = args[0]
-        lhs, rhs, info = build(n, mode, bal=bal)
+        lhs, rhs, info = build(n, mode, bal=bal, hx=hx)
         ok = verify(n, lhs, rhs, big=True)
         for k in ('n', 'N', 'r8', 'm', 'F', 'H', 'cuts', 'a', 'c', 'h', 'Fold', 'Fpair', 'Hpair', 'Hold', 'free_O', 'free_V',
-                  'window', 'blocks', 'recut', 'left2', 'v_quads', 'bank', 'counts', 'greedy_tiles', 'switched', 'residual', 'lone', 'R0', 'R', 'f', 'need', 'room'):
+                  'window', 'blocks', 'recut', 'left2', 'v_quads', 'bank', 'counts', 'greedy_tiles', 'switched', 'residual', 'lone', 'R0', 'R', 'f', 'need', 'room', 'd0', 'trios'):
             if k in info:
                 print(f"  {k} = {info[k]}")
         for it in info['items']:
@@ -442,10 +575,11 @@ if __name__ == "__main__":
         print("exact check (permutation of 1..2n, big-integer products):", "OK" if ok else "FAILED")
     else:
         lo, hi = args
-        fails, recuts, stats = [], 0, []
+        fails, recuts, stats, okn = [], 0, [], []
         for n in range(lo, hi + 1):
             try:
-                lhs, rhs, info = build(n, mode, bal=bal)
+                lhs, rhs, info = build(n, mode, bal=bal, hx=hx)
+                okn.append(n)
                 if not verify(n, lhs, rhs):
                     raise Fail("CHECK FAILED")
                 recuts += info['recut'] > 0
@@ -455,3 +589,10 @@ if __name__ == "__main__":
                     print(n, n % 8, "FAIL", ex, flush=True)
         print(f"mode {mode}, balance {bal}, range {lo}..{hi}: {hi - lo + 1 - len(fails)} ok, {len(fails)} failures, last failure "
               f"{fails[-1] if fails else None}; n with re-cuts: {recuts}")
+        if bal == 'identities':
+            from collections import Counter
+            print("successes by n mod 16:", sorted(Counter(k % 16 for k in okn).items()), " first:", okn[:12])
+            for r in sorted(set(k % 16 for k in okn)):
+                cls = [k for k in okn if k % 16 == r]
+                missing = [k for k in range(cls[0], hi + 1, 16) if k not in cls]
+                print(f"  class {r}: first success {cls[0]}, last missing in the class {missing[-1] if missing else None}")

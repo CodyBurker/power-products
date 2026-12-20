@@ -1,0 +1,8 @@
+mode cut, balance identities, range 39..4200: 509 ok, 3653 failures, last failure 4200; n with re-cuts: 0
+successes by n mod 16: [(7, 256), (14, 253)]  first: [87, 110, 126, 135, 151, 167, 174, 183, 190, 199, 215, 222]
+  class 7: first success 87, last missing in the class 119
+  class 14: first success 110, last missing in the class 206
+mode cut, balance identities, range 39..4200: 254 ok, 3908 failures, last failure 4199; n with re-cuts: 0
+successes by n mod 16: [(8, 254)]  first: [56, 120, 168, 184, 216, 232, 248, 264, 280, 296, 312, 328]
+  class 8: first success 56, last missing in the class 200
+Sun Dec 20 05:47:55 UTC 2026

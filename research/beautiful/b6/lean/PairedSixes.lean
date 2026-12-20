@@ -34,7 +34,8 @@ over balances the pair wherever the two tiles start (`six_balance_at`); the twel
   (`rot_sum`);
 * two fold triples `i` steps apart in the order `tripleBlock`, one turned over: `6 i`
   (`fold_slider`);
-* three fold triples of one run, one in each rotation, same side: `6 t` (`fold_trio`).
+* three fold triples of one run, one in each rotation, same side: `6 t` (`fold_trio`);
+* the fold torques continue the slide torque: `ruler_gap` (arithmetic of the layout's budget).
 -/
 
 namespace PowerProducts.B6
@@ -168,6 +169,15 @@ theorem fold_trio (s v t s' v' : ℕ) (h : v' + 2 * s' = v + 4 * t + 2 * s) :
   rw [tripleBlock_D, tripleBlock'_D, tripleBlock''_D]
   push_cast; linarith
 
+/-- **one ruler**: the least fold torque `v − s = 2σ − (σ + 2(a − 1))` (last fold triple, order
+`(s, −b, v)`) exceeds the slide torque `Δ = 4(c + h + ι)` by `2σ − τ + 2ε − 2h`, a small odd
+number, because `S = {σ, σ+2, …, τ}` is used up as `a + ε + c + (c + h + 2ι)`.  So the torques of
+the triples are `Δ` (slide) and `Δ + d₀ + 6k` (fold): one ruler. -/
+theorem ruler_gap (σ τ S a c h ε ι : ℤ) (hS : 2 * S = τ - σ + 2)
+    (hb : a + ε + c + (c + h + 2 * ι) = S) :
+    (2 * σ - (σ + 2 * (a - 1))) - 4 * (c + h + ι) = 2 * σ - τ + 2 * ε - 2 * h := by
+  linarith
+
 /-! ## The example of n = 87: `x = 105`, both sixes have `D = −89` -/
 
 example : sixA 105 = [(105, true), (107, false), (109, true), (111, false), (113, false),
@@ -192,3 +202,4 @@ end PowerProducts.B6
 #print axioms PowerProducts.B6.rot_sum
 #print axioms PowerProducts.B6.fold_slider
 #print axioms PowerProducts.B6.fold_trio
+#print axioms PowerProducts.B6.ruler_gap
