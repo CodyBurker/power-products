@@ -19,10 +19,11 @@ Only d = #cells - #exponents in {-1, 0, +1} is used (n mod 4 = 1: -1; n mod 4 = 
   loaded    the top small numbers x (x in S) whose pair is intact and double free:
             fives  {2x, C-x || x, y, C-y}  (y = the innermost intact pairs above S),
             sixes  {2x, C-x, y || x, C-y, 2y} (x, y consecutive loaded numbers).
-  minimal   the T - a missing triples: x + (x+4) = 2(x+2), x scanning down from just below
-            the loaded numbers (from tau if there are none): take x whenever x, x+4 and 2x+4
-            are free.  Order (x, 2x+4, x+4): torque -4 (constant).
-            (--blocks: the older rule, blocks of four x..x+6 with the doubles of the middle two.)
+  slide     the k = T - a missing triples: one small slide x + (x+D) = 2x + D, D = 2k rounded up
+            to a multiple of 4, x = x0, x0+2, ..., the y-run ending just below the loaded numbers
+            (at tau if there are none).  Order (x, 2x+D, x+D): torque D (constant).
+            (--scan: minimal triples x + (x+4) = 2(x+2), x scanning down, torque 4;
+             --blocks: the same in blocks of four.  Same threshold, but many V-runs.)
   closure   every number not used is free (a broken pair's widow too); free runs are cut into
             coins from the bottom; the rest of a run (<= 3): two form a domino, dominoes of one
             ladder pair into quads, the odd one out and singles are crumbs (C's / K's rule).
@@ -53,7 +54,7 @@ def runs_of(xs, step):
     return [tuple(r) for r in out]
 
 
-def build(n, blocks=False, oppose=False, sq_sigma=False):
+def build(n, blocks=False, oppose=False, sq_sigma=False, slide=True):
     N = 2 * n
     r = n % 4
     cols = {}
@@ -156,15 +157,25 @@ def build(n, blocks=False, oppose=False, sq_sigma=False):
     k = T - a
     mins = []
     z = (loaded[-1] if loaded else tau + 2) - 2
+    if slide and k > 0:                # variant: the missing triples as one small slide x + (x+D) = 2x+D
+        D = 4 * ((k + 1) // 2)
+        top = z if loaded else tau
+        x0 = top - 2 * (k - 1) - D
+        if x0 < sigma:
+            raise Fail("minimal: no room")
+        for i in range(k):
+            x = x0 + 2 * i
+            take([x, x + D, 2 * x + D], "minimal")
+            mins.append([(x, +1), (2 * x + D, -1), (x + D, +1)])       # torque D
     x = z + 2 if loaded else tau
-    while not blocks and len(mins) < k:      # variant: one triple at a time, the highest free x
+    while not blocks and not slide and len(mins) < k:      # variant: one triple at a time, the highest free x
         if x < sigma:
             raise Fail("minimal: no room")
         if x in freeO and x + 4 in freeO and 2 * x + 4 in freeV:
             take([x, x + 4, 2 * x + 4], "minimal")
             mins.append([(x, +1), (2 * x + 4, -1), (x + 4, +1)])
         x -= 2
-    while len(mins) < k:
+    while blocks and len(mins) < k:
         # the next block x = z-6 .. z of free small numbers whose middle doubles are free
         x = z - 6
         if x < sigma:
@@ -316,7 +327,7 @@ if __name__ == "__main__":
     flags = [x for x in sys.argv[1:] if x.startswith('-')]
     if len(args) == 1:
         n = args[0]
-        lhs, rhs, info = build(n, '--blocks' in flags, '--oppose' in flags, '--sigma' in flags)
+        lhs, rhs, info = build(n, '--blocks' in flags, '--oppose' in flags, '--sigma' in flags, not ('--scan' in flags or '--blocks' in flags))
         ok = verify(n, lhs, rhs, big=n <= 400)
         print(info)
         print("exact check against the original statement:", "OK" if ok else "FAILED")
@@ -331,7 +342,7 @@ if __name__ == "__main__":
         for n in range(lo, hi + 1, step):
             tot += 1
             try:
-                lhs, rhs, info = build(n, '--blocks' in flags, '--oppose' in flags, '--sigma' in flags)
+                lhs, rhs, info = build(n, '--blocks' in flags, '--oppose' in flags, '--sigma' in flags, not ('--scan' in flags or '--blocks' in flags))
                 if not verify(n, lhs, rhs):
                     raise Fail("CHECK FAILED")
                 nok += 1
