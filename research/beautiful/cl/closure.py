@@ -30,6 +30,8 @@ def square(N, tau, rule):
     """The odd p with p^2 the square of the gadget (p^2)^e = p^(2e).  Rules (all search-free):
     'half': the largest odd p with p^2 <= N/2 (owner's adjustment 2);
     'g'   : the odd square nearest to 5N/8 (Agent G)."""
+    if isinstance(rule, int):
+        return rule
     ps = [q for q in range(3, isqrt(N) + 1, 2) if 4 * q * q > N]
     if not ps:
         raise Fail("no p")
@@ -43,6 +45,30 @@ def square(N, tau, rule):
 
 
 def build(n, opts=None):
+    """Rule 'auto' for the square (n = 1 mod 4): the largest odd square <= N/2 if it is free
+    (it is, for every n >= 441 tested); otherwise the next larger odd squares in turn, the first
+    one that lies in a free run R1, R2 or R3.  This is a choice of the square only (Agent SQ's
+    subject); the closure itself never searches."""
+    opts = dict(opts or {})
+    if n % 4 == 1 and opts.get('prule', 'auto') == 'auto':
+        N = 2 * n
+        p0 = square(N, None, 'half')
+        last = None
+        for q in range(p0, isqrt(N) + 1, 2):
+            opts['prule'] = q
+            try:
+                f, info = build1(n, opts)
+                info['pstep'] = (q - p0) // 2
+                return f, info
+            except Fail as ex:
+                last = ex
+        raise last
+    f, info = build1(n, opts)
+    info['pstep'] = 0
+    return f, info
+
+
+def build1(n, opts=None):
     opts = opts or {}
     N = 2 * n
     t = N.bit_length() - 1
@@ -64,6 +90,8 @@ def build(n, opts=None):
     p = None
     if n % 4 == 1:
         p = square(N, tau, opts.get('prule', 'half'))
+        if 4 * p * p <= N or p * p > N:
+            raise Fail('no p')
         cells[p] = cells[p][1:]
     Ls = {k: len(c) for k, c in cells.items()}
     if min(Ls.values()) < 3:
@@ -281,6 +309,8 @@ if __name__ == "__main__":
     for fl in flags:
         if fl.startswith('--prule='):
             opts['prule'] = fl[8:]
+            if opts['prule'].isdigit():
+                opts['prule'] = int(opts['prule'])
     lo, hi = args[0], args[1]
     step = args[2] if len(args) > 2 else 1
     nfail = 0
@@ -293,7 +323,7 @@ if __name__ == "__main__":
             res = check(n, f, big)
             if res != "ok":
                 raise Fail("CHECK " + res)
-            key = (n % 8, info['h'], info['six'], info['holeR'], info['holepair'], info['swap'])
+            key = (n % 8, info['h'], info['six'], info['holeR'], info['holepair'], info['swap'], info['pstep'])
             stats[key] = stats.get(key, 0) + 1
             if n % 1000 == 0:
                 print(n, "progress ok so far; failures", nfail, flush=True)
@@ -306,6 +336,6 @@ if __name__ == "__main__":
             if '-q' not in flags:
                 print(n, n % 8, "FAIL", ex, flush=True)
     print(f"range {lo}..{hi} step {step}: failures {nfail} (last {last}) by n mod 8 {byres}")
-    print("cases (n mod 8, h, six start - x0, run of the hole, hole pair, swap): count")
+    print("cases (n mod 8, h, six start - x0, run of the hole, hole pair, swap, square step): count")
     for k in sorted(stats):
         print("  ", k, stats[k])

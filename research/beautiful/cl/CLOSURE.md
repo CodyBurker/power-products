@@ -1,0 +1,438 @@
+# CLOSURE — quads, folds, and a design in which every free run is even (Agent CL, 2026-12-20)
+
+Labels: PAPER (complete hand proof here), TESTED (script and exact range given), OPEN, REFUTED.
+Scripts in this directory: `closure.py` (full construction with the search-free closure, exact
+end-to-end check), `parity.py` (closed formulas for the free runs; every obligation of §4 checked
+without building), `tilegroup.py` (tiling group, brute force for Theorem 5), `sqscan.py`.
+`g_tiling3.py`, `lite.py` are verbatim copies of Agent G's v3.0 files (packing, balance, checker).
+
+Setting (as in G's TILING3 §1). N = 2n. The exponents are two chains: **O** = odd numbers in
+(N/4, N] (step 2) and **V** = numbers ≡ 2 (mod 4) in (N/2, N] (step 4). A *run* is a set of
+consecutive elements of one chain. A **quad** is a set of four exponents {a, b ‖ c, d} with
+a + b = c + d. The *free set* X is what the families (triples, fives, sixes) leave; it must be
+split into quads after F pairs of difference 4 have been given to the fives.
+
+## 0. Results at a glance
+
+| # | statement | label |
+|---|---|---|
+| T1 | A quad is a centrally symmetric 4-set; X is a union of quads iff X has a perfect matching in which every *difference* (equivalently: every *sum*) occurs an even number of times. | PAPER §1 |
+| T2 | **Tiling group.** Z^U/⟨quads⟩ ≅ Z/4 ⊕ Z/2 for U = O ∪ V, by X ↦ (\|X\| mod 4, \|X ∩ O\| mod 2); for one chain alone it is Z/4 ⊕ Z/2 by (\|X\| mod 4, #{x ≡ 1 mod 4} mod 2). There are no other additive invariants. | PAPER §2; TESTED `tilegroup.py` |
+| T2′ | **Type law.** In every quad tiling of X ⊂ O ∪ V the number of quads of type o + o′ = v + v′ is ≡ #{x ∈ X ∩ O : x ≡ 1 mod 4} (mod 2). So when X ∩ O is a union of even runs with ≡ 2 (mod 4) elements, a quad mixing the chains "by sum" is *forced*. | PAPER §2 |
+| T3 | **Closure of even unions.** If every run of X is even (up to "hole pairs"), X closes by dominoes and at most one window quad {4k−2, 4k+2 ‖ 4k∓1, 4k±1 or 4k∓3, 4k±3}. | PAPER §3 |
+| T4 | **The design rule.** In Tiling v3.0's layout the parity of every free run is a function of n mod 8, and three one-step slides — (h) trade one C-triple for an A-triple, (t) the other form of the window identity I3, (top) the top exponent N − 1 is the loose one — make **every free run even for every n**; the square is a hole in R1 whose neighbours are a difference-4 pair. No repair quad, no search, no table of cases beyond the three slides. | PAPER §4 (parities: complete; positions: Lemma C3 margins, N ≥ 2000) ; TESTED §6 |
+| T5 | **Intervals of Z∖4Z.** The non-multiples of 4 in an interval [u, u′] are a disjoint union of quads iff their number is divisible by 4 and an even number of them are odd. | PAPER §3.4; TESTED brute force |
+| N1 | No congruence criterion can characterise quad-tileable unions of runs in general (hosts must be within reach): explicit examples. | PAPER §2.4 |
+| N2 | Exact mirror symmetry of the whole free set is impossible in this family of layouts; in the flush layout (G's v3.1) the parity of the run P cannot be changed by any slide, so a long-range repair quad is unavoidable there in the classes n ≡ 0, 2, 6 (mod 8). | PAPER §5 |
+
+## 1. The geometry of a quad (PAPER)
+
+Let a < c < d < b be integers. Then a + b = c + d is the only way four distinct integers can be
+split 2 ‖ 2 with equal sums (a + c < d + b and a + d < c + b), and it has three readings:
+
+* **fold**: the pairs {a, b}, {c, d} have the same midpoint — the set is symmetric about (a+b)/2;
+* **translate**: {a, c} + (d − a) = {d, b} — two pairs of the same length c − a = b − d;
+* **translate′**: {a, d} and {c, b} — two pairs of the same length d − a = b − c.
+
+So *a quad is a centrally symmetric set of four points*, and
+
+**Lemma 1 (pairs).** A finite set X ⊂ Z is a disjoint union of quads iff it has a perfect matching
+in which every difference occurs an even number of times, iff it has a perfect matching in which
+every sum occurs an even number of times. ∎ (Pair the pairs.)
+
+Two families of sets are matched "for free":
+
+* **Fold lemma.** If X is symmetric about a centre (X = M − X, M/2 ∉ X), the involution
+  x ↦ M − x cuts X into pairs of sum M; any two of them form a quad. So X is a union of quads iff
+  |X| ≡ 0 (mod 4), whatever its internal structure (run parities do not matter).
+* **Translate lemma.** If X = Y ⊔ (Y + δ), the pairs {y, y + δ} all have difference δ; X is a
+  union of quads as soon as |Y| is even.
+
+A run of even length 2k and step d is both at once: folded about its midpoint it gives pairs of
+differences d, 3d, …, (2k−1)d; cut into **dominoes** {x, x + d} it is Y ⊔ (Y + d) with Y its
+elements at even offsets. Four consecutive elements x, x+d, x+2d, x+3d have exactly three
+pairings: (d, d) two dominoes, (2d, 2d) the **re-cut**, (d, 3d) the fold. All closing tiles
+below are instances of these pictures.
+
+## 2. Invariants: what can obstruct a quad tiling (PAPER)
+
+### 2.1 The tiling group
+
+Let U = O ∪ V with O = all odd integers, V = all integers ≡ 2 (mod 4) (the statement for the
+finite set of exponents is in 2.3). Let G(U) be the free abelian group on U modulo the relations
+[a] + [b] + [c] + [d] = 0 for every quad {a, b ‖ c, d} ⊂ U. A set X with a quad tiling — even a
+*signed* one — has class [X] = Σ_{x∈X} [x] = 0.
+
+**Theorem 2.** G(U) ≅ Z/4 ⊕ Z/2, by X ↦ (|X| mod 4, |X ∩ O| mod 2). For one chain alone,
+G(O) ≅ Z/4 ⊕ Z/2 by X ↦ (|X| mod 4, #{x ∈ X : x ≡ 1 mod 4} mod 2) (and the same for V with
+classes mod 8, and for Z with classes mod 2).
+
+*Proof.* (O alone.) For odd x: the quads {x, x+6 ‖ x+2, x+4} and {x+2, x+8 ‖ x+4, x+6} give
+[x] = [x+8]; the quad {x, x+8 ‖ x+2, x+6} and the first one give [x+8] = [x+4]. So [x] = g₁ or g₃
+according to x mod 4, and every quad relation becomes one of 4g₁ = 0, 4g₃ = 0, 2g₁ + 2g₃ = 0
+(a quad of odd numbers has 0, 2 or 4 elements ≡ 1 mod 4: the two pairs have the same sum mod 4,
+and 1+1 ≡ 3+3 ≢ 1+3). Hence G(O) = ⟨g₁, g₃ | 4g₁, 4g₃, 2g₁+2g₃⟩ ≅ Z/4 ⊕ Z/2, and the class of
+X is |X|·g₁ + #{x ≡ 3}·(g₃ − g₁) with g₃ − g₁ of order 2.
+(V alone: the same with step 4: classes h₂, h₆ of y mod 8.)
+(Both chains.) Mixed quads are of two types. *Sum type* o + o′ = v + v′: then o + o′ ≡ 0 (mod 4),
+so o ≢ o′ (mod 4); the instances 1 + 7 = 2 + 6, 3 + 9 = 2 + 10, 9 + 11 = 6 + 14 give
+g₁ + g₃ + h₂ + h₆ = g₁ + g₃ + 2h₂ = g₁ + g₃ + 2h₆ = 0, hence h₂ = h₆ =: h. *Difference type*
+o + v = o′ + v′: then o ≡ o′ (mod 4); the instances 1 + 6 = 5 + 2 and 3 + 6 = 7 + 2 give
+2g₁ + 2h = 2g₃ + 2h = 0; with g₁ + g₃ + 2h = 0 this forces g₁ = g₃ =: g. Every quad relation is
+now one of 4g = 0, 4h = 0, 2g + 2h = 0, so G(U) = ⟨g, h | 4g, 4h, 2g + 2h⟩ ≅ Z/4 ⊕ Z/2 and
+[X] = |X|·g + |X ∩ V|·(h − g), which vanishes iff |X| ≡ 0 (mod 4) and |X ∩ V| (equivalently
+|X ∩ O|) is even. ∎
+
+So the *only* additive obstructions are the two obvious ones: **4 divides |X|, and X has an
+even number of odd elements.** Everything else is geometry (reach).
+
+### 2.2 The type law (the orchestrator's invariant (a), made precise)
+
+Write o₁(X) = #{x ∈ X ∩ O : x ≡ 1 (mod 4)}. A quad inside O has an even number of elements
+≡ 1 (mod 4); a sum-type mixed quad has exactly one; a difference-type mixed quad has 0 or 2. Hence
+
+**Type law.** In every quad tiling of X ⊂ O ∪ V,
+#(sum-type mixed quads) ≡ o₁(X) (mod 2).
+(One level up: with v₂(X) = #{y ∈ X ∩ V : y ≡ 2 mod 8},
+v₂(X) ≡ #(sum-type quads with o + o′ ≡ 0 mod 8) + #(difference-type quads with o − o′ ≡ 4 mod 8).)
+
+This is **not** an obstruction to tiling X (Theorem 2: the group is only Z/4 ⊕ Z/2); it says
+which *kind* of quad any tiling must contain. Consequences:
+
+* If X ∩ O is a union of even runs, o₁ = |X ∩ O|/2. So when |X ∩ O| ≡ 2 (mod 4) every tiling
+  contains a quad o + o′ = v + v′: the "domino swap"/window quad of G's §5.3 is forced, not an
+  artifact of cutting into dominoes.
+* Within one chain (no V available, or V out of reach) the law *is* an obstruction: a union of
+  runs of O with exactly two odd runs is not a union of quads when the two odd runs start in the
+  same class mod 4 and |X| ≡ 0 (mod 4) (then o₁ = |X|/2 + 1 is odd). This is G's "remaining gap"
+  (R2 and R4 odd, same class, R3 even): any closure must use a sum-type mixed quad or a V-pair,
+  and G's menu offered a sum-type quad only to singles of *opposite* classes. The gap is one of
+  reach, and §3.5 gives the move that closes it; §4 removes the situation altogether.
+
+### 2.3 Finite universes (TESTED)
+
+For the actual exponent set E(N) the proof of Theorem 2 goes through as soon as (N/2, N]
+contains the small quads used (all inside a window of length 14). `tilegroup.py` computes the
+group exactly (integer row reduction of all quad relations): see §6.
+
+### 2.4 No congruence criterion in general (N1; PAPER)
+
+The orchestrator asked for "a union of long runs is a union of quads iff [congruences]". As
+stated this is false, already for one chain and two runs: X = {0} ∪ {g, g+1, g+2} (g odd)
+satisfies both conditions of Theorem 2, and is a quad only for g = 1. The same with long runs:
+[0, L) ∪ [g, g + L′) with L, L′ odd, L + L′ ≡ 0 (mod 4), g odd, and g > 3(L + L′): a quad
+containing elements of both runs has two elements in each (three in one run would force the
+fourth within distance L + L′ of it), and then both runs keep an odd number of elements for
+quads lying inside one run — impossible, as the runs are odd. Hence: congruences decide *signed*
+tilings (Theorem 2); honest tilings need every odd run to have a partner and a host within
+reach. The correct general statements are T3 (even runs: congruences + one window) and T5
+(intervals of Z∖4Z: an exact iff).
+
+## 3. Closing a union of runs: the moves (PAPER)
+
+d = 2 in O, d = 4 in V. Offsets are counted in chain steps from the bottom of a run. Removing
+elements at offsets (even, odd) with nothing removed between them... more precisely: removing a
+set of elements from an even run leaves even runs iff the removed offsets, in increasing order,
+are alternately even and odd, starting with even. For an odd run: iff they are even, odd, even,
+…, even (an odd number of them).
+
+### 3.1 The five moves
+
+| move | picture | what it does |
+|---|---|---|
+| **domino** | translate by d | an even run becomes dominoes; two dominoes of the same chain are a quad |
+| **re-cut** | 4-AP, pairing (2d, 2d) | two consecutive O-dominoes become two pairs of difference 4 (the fives' currency; a V-domino is one already) |
+| **hole pair** | fold about a missing point | if u ∉ X but u − 2, u + 2 ∈ X ∩ O, the pair {u − 2, u + 2} has difference 4: a hole in O looks like a V-domino. Removing it from the two odd sides of a hole leaves even runs |
+| **window quad** | fold about a multiple of 4 | {w, w + 4 ‖ w + 1, w + 3} or {w, w + 4 ‖ w − 1, w + 5}, w ≡ 2 (mod 4): a V-domino and the O-pair with the same midpoint w + 2. It removes one domino from each chain's count |
+| **flip** (not needed in §4) | 3 consecutive elements q − 2, q, q + 2 of an odd O-run, q at an *odd* offset | the run becomes even runs, and gives the single q of the *other* class mod 4 plus the difference-4 pair {q − 2, q + 2} |
+
+Why V has twice the step of O matters here: V = 2S, so a V-domino has length 4 = the length of
+the gap around a hole in O = the length of a re-cut pair. All "odd" phenomena of O are paid in
+one currency, pairs of difference 4, and the fives consume exactly that currency.
+
+### 3.2 Theorem 3 (closure of even unions)
+
+**Theorem 3.** Let X ⊂ O ∪ V be finite, P a set of disjoint hole pairs {u − 2, u + 2} ⊂ X, and
+suppose every run of X′ = X ∖ ⋃P is even. Let o, v be the numbers of O- and V-dominoes of X′
+and f ≥ 0 an integer with |X| ≡ 2f (mod 4). Assume there are at least (f − v − |P|)/2 disjoint
+blocks of four consecutive elements in the O-runs (true with a large margin in §4). Then
+
+* (a) if o is even, X is the disjoint union of f pairs of difference 4 and of quads;
+* (b) if o is odd and some V-domino {w, w + 4} of X′ has w − 1, w + 1, w + 3, w + 5 in one run
+  of X′, the same holds, using one window quad;
+* (c) if o is odd, every such decomposition contains a sum-type mixed quad (so (b) cannot be
+  improved to "no mixed quad").
+
+*Proof.* The dominoes and hole pairs are a perfect matching of X with o pairs of difference 2
+and v + |P| of difference 4, and o + v + |P| ≡ f (mod 2). (a) o even: if v + |P| ≥ f, give f of
+them to the fives; an even number remains, pair them; pair the O-dominoes. Otherwise
+f − v − |P| = 2k > 0 is even; re-cut k blocks of two consecutive O-dominoes into 2k pairs of
+difference 4; o − 2k is even. Lemma 1 concludes. (b) In the run containing w − 1, …, w + 5 one
+of w + 1, w − 1 is at an even offset. If w + 1 is: {w + 1, w + 3} is a domino of the cut and
+{w, w + 4 ‖ w + 1, w + 3} is a quad. If w − 1 is: {w − 1, w + 1}, {w + 3, w + 5} are dominoes;
+replace them by the quad {w, w + 4 ‖ w − 1, w + 5} and the domino {w + 1, w + 3}. Either way
+one V-domino is used and the number of O-dominoes drops by one: apply (a) to the rest.
+(c) is the type law: o₁(X) = o + |P|·(0 or 2)/… — precisely, a hole pair has two elements of
+one class, so o₁(X) ≡ o (mod 2), and the fives' pairs (difference 4: V-pairs or same-class
+O-pairs) do not change the parity of o₁ of the remainder. ∎
+
+### 3.3 The discrete intermediate-value principle (repairs; not needed in §4)
+
+Two arithmetic progressions with the same step and the same residue whose convex hulls
+intersect have a common element. For two odd runs A, B ⊂ O and an even host run C ⊂ O this is
+the whole content of G's sum repair: the sums u + w (u ∈ A, w ∈ B at even offsets) are *all*
+numbers ≡ a₀ + b₀ (mod 4) between a₀ + b₀ and a_top + b_top, the host sums y + y′ (offsets even,
+odd) are *all* numbers ≡ 2c₀ + 2 (mod 4) between 2c₀ + 2 and 2c_top − 2; a repair exists iff the
+classes agree (A, B of opposite classes mod 4) and the windows meet. Likewise for differences
+and for hosts in V (classes mod 8).
+
+### 3.4 Theorem 5 (intervals of Z∖4Z) — a statement independent of Power Products
+
+Above N/2 the exponents are exactly the integers not divisible by 4.
+
+**Theorem 5.** Let u ≤ u′ be integers and X the set of integers in [u, u′] not divisible by 4.
+X is a disjoint union of quads {a, b ‖ c, d}, a + b = c + d, **iff |X| ≡ 0 (mod 4) and X
+contains an even number of odd numbers.**
+
+*Proof.* Necessity is Theorem 2. Sufficiency: X ∩ O and X ∩ V are single runs, both even by the
+two conditions; cut them into dominoes. If the number o of O-dominoes is even, so is the number
+of V-dominoes: done. If o is odd, there is a V-domino; let {w, w + 4} be the lowest. Then
+w + 1, w + 3 ∈ X. At most two odd elements of X lie below w (w is the least element ≡ 2 mod 4).
+If their number is even, {w + 1, w + 3} is a domino of the cut: use {w, w+4 ‖ w+1, w+3}. If it
+is one, it is w − 1, and the O-run, of even length, contains w − 1, w + 1, w + 3 and hence w + 5:
+use {w, w + 4 ‖ w − 1, w + 5}; {w + 1, w + 3} becomes a domino. ∎
+
+(Example: every block of 16 consecutive integers; G's remark that a 16-window splits into three
+quads is the case of length 16.)
+
+### 3.5 Closing G's v3.0 gap directly (PAPER; superseded by §4)
+
+Two odd O-runs A, B of the *same* class, far apart, everything else even: apply the flip to B
+(q at an odd offset of B): now the singles u ∈ A (even offset) and q have opposite classes, the
+sum repair of 3.3 applies with any even host C in O or the host W in V (for R2, R4 in v3.0:
+u + q sweeps [3/2, 5/3]·N, inside 2W ≈ [1.47, 1.67]·N), and {q − 2, q + 2} is a pair of
+difference 4. So the v3.0 menu plus the flip closes every residue case; the "same-class,
+widely separated" configuration was never an obstruction, only a missing move.
+
+## 4. The design rule: every free run is even (T4)
+
+### 4.1 Layout (G's v3.0, with three explicit slides)
+
+σ = least odd > N/4, τ = greatest odd ≤ N/2, |S| = (τ − σ)/2 + 1; ε = [n ≡ 1 mod 4],
+ι = [n ≡ 2 mod 8]; m, F, H = numbers of columns of height odd, ≡ 1, ≡ 2 (mod 4) (as in G §2);
+m′ = m − ι. Square (ε = 1): p = the largest odd number with p² ≤ N/2.
+
+**The three slides** (each is a one-step choice the families allow):
+
+* **(h)** h ∈ {0, 1} is chosen so that **c := |S| − m′ − ε − h − 2ι ≡ ε (mod 2)**; a := m′ − c.
+  (Passing from h = 0 to h = 1 trades the lowest C-triple for one more A-triple.)
+* **(t)** the six block starts at **y₀ ∈ {x₀ − 1, x₀ − 3} with y₀ ≡ b_low (mod 4)**, where
+  x₀ = 2σ + 4a + 4ε and b_low = 3σ + 2a − 2 is the lowest b of the A-run. (Both forms of I3 use
+  the same V-elements x₀, x₀ + 4, …; the form moves the O-part of the block by one place.)
+* **(top)** θ := [n mod 8 ∈ {1, 2, 4, 7}]: in these classes **the top exponent N − 1 is the
+  loose one**: z = N − 1 for n ≡ 1, 4, 7; for n ≡ 2 the 1-triple is **{1, N − 2 ‖ N − 1}** (the
+  two top exponents; 1 + (N − 2) = N − 1). In the classes n ≡ 0, 3, 5 the loose exponent is
+  z = the top of W; for n ≡ 6 there is none.
+
+Families (i < a, j < c, k < H):
+
+    A-run   s_i = σ + 2i,  v_i = 2σ + 4(a − 1 − i),  b_i = s_i + v_i = 3σ + 4a − 4 − 2i;
+            fives i < F use b_i + 4 and a pair (x, x + 4)
+    C-run   b′_j = τ + 2 + 2h + 2j,  v′_j = 2τ − 4ι − 4(c − 1 − j),  s′_j = v′_j − b′_j
+    sixes   the windows [y₀ + 8k, y₀ + 8k + 7]
+    square  (p²)^e = p^(2e),  e = σ + 2a   (ε = 1)
+
+S is used exactly: s′_0 = σ + 2a + 2ε is the definition of c. The chains, bottom to top:
+
+| chain | block | ends | length |
+|---|---|---|---|
+| O | A-run s; e | σ … σ + 2a − 2; σ + 2a | a + ε |
+| O | C-run s′ | σ + 2a + 2ε … τ − 4ι − 2c − 2h | c |
+| O | **R1** | τ − 4ι − 2c − 2h + 2 … τ + 2h | c + 2h + 2ι |
+| O | C-run b′ | τ + 2 + 2h … τ + 2c + 2h | c |
+| O | **R2** | τ + 2c + 2h + 2 … y₀ − 2 | σ + 2a + 2ε − (τ+3)/2 − c − h − t |
+| O | sixes | y₀ … y₀ + 8H − 2 | 4H |
+| O | **R3** | y₀ + 8H … b_low − 2 | (σ − 1)/2 − a − 2ε − 4H + t |
+| O | A-run b (triples) | b_low … 3σ + 4a − 4 − 2F | a − F |
+| O | **domino** | 3σ + 4a − 2F − 2, 3σ + 4a − 2F | 2 |
+| O | fives' b + 4 | 3σ + 4a − 2F + 2 … 3σ + 4a | F |
+| O | **R4** | 3σ + 4a + 2 … N − 1 − 2θ | (N − 3σ − 1)/2 − 2a − θ |
+| V | A-run v; 2e | 2σ … 2σ + 4a − 4; 2σ + 4a | a + ε |
+| V | sixes | x₀ … x₀ + 8H − 4 | 2H |
+| V | **W** | x₀ + 8H … 2τ − 4ι − 4c | c + h + ι − 2H |
+| V | C-run v′; N − 2 (ι) | 2τ − 4ι − 4c + 4 … 2τ − 4ι; 2τ | c + ι |
+
+(t := (x₀ − 1 − y₀)/2 ∈ {0, 1}. For ε = 1 the hole p² is removed from R1. `parity.py` evaluates
+exactly this table.)
+
+### 4.2 Theorem 4 (parities; PAPER, complete)
+
+**Theorem 4.** Suppose the blocks of 4.1 are in the listed order (4.4). Then for every n:
+|R2|, |R3|, |R4| and |W| − [n mod 8 ∈ {0, 3, 5}] are even, and |R1| ≡ ε (mod 2). Consequently,
+after removing z, the free set consists of even runs, except that for ε = 1 the hole p² cuts
+the odd run R1 into two sides which are both even or both odd; in the second case the hole
+pair {p² − 2, p² + 2} makes them even. Theorem 3 then closes the free set, with the window quad
+taken at the bottom of W: {W₀, W₀ + 4 ‖ W₀ + 1, W₀ + 3} if t = 1 and
+{W₀, W₀ + 4 ‖ W₀ − 1, W₀ + 5} if t = 0 (W₀ = x₀ + 8H; R3 starts at W₀ − 1 − 2t).
+
+*Proof.* All congruences are mod 2; σ, τ are odd.
+
+1. |R1| = c + 2h + 2ι ≡ c ≡ ε by (h). (h) is always possible: c changes by one with h.
+2. |R3| = (b_low − y₀)/2 − 4H is even iff y₀ ≡ b_low (mod 4): this is (t).
+3. |R2| + |R3| = σ + a + (σ − 1)/2 − (τ + 3)/2 − c − h − 4H ≡ 1 + (σ + τ + 2)/2 + c + (a + h).
+   From a = m′ − c and the definition of c: a = 2m′ − |S| + ε + h + 2ι, so a + h ≡ |S| + ε
+   ≡ (τ − σ)/2 + 1 + ε. Hence |R2| + |R3| ≡ τ + 1 + c + ε ≡ c + ε ≡ 0. With 2., |R2| is even.
+   *(The sum |R2| + |R3| does not depend on any count: that is why one toggle suffices.)*
+4. |R4| ≡ (N − 3σ − 1)/2 + θ. Writing n = 8q + r: σ = 4q + 1, 4q + 1, 4q + 3, 4q + 3, 4q + 3,
+   4q + 3, 4q + 5, 4q + 5 for r = 0, …, 7, and (N − 3σ − 1)/2 = 2q − 2, 2q − 1, 2q − 3, 2q − 2,
+   2q − 1, 2q, 2q − 2, 2q − 1: odd exactly for r ∈ {1, 2, 4, 7}, which is where θ = 1.
+5. |W| = c + h + ι − 2H ≡ c + h + ι ≡ |S| + m + ε (definition of c, m′ = m − ι). The parity of
+   m is forced: m ≡ Σ (column heights) = (number of tiled cells), and the tiled cells are all
+   bases except the cell 1, the cell p (ε), and the cell 2^t (n ≡ 6 mod 8); the bases are the
+   N − |E| numbers that are not exponents, |E| = 2|S| + |B|, |B| = (N − 1 − τ)/2. So
+   m ≡ |B| + 1 + ε + [r = 6] and |W| ≡ |S| + |B| + 1 + [r = 6] ≡ (N − 1 − σ)/2 + [r = 6]
+   (|S| + |B| = (N − 1 − σ)/2 + 1 is the length of the O chain). With the table of σ:
+   (N − 1 − σ)/2 = 6q − 1, 6q, 6q, 6q + 1, 6q + 2, 6q + 3, 6q + 3, 6q + 4 for r = 0, …, 7, so
+   |W| is odd exactly for r ∈ {0, 3, 5}: the classes in which z is taken from the top of W.
+6. Hole: R1 is odd, so the two sides of p² have equal parity; if odd, p² − 2 and p² + 2 are the
+   top and bottom elements of the two sides (even offsets counted from the hole), and removing
+   them leaves even runs. If p² is an end of R1 there is one side, of even length. ∎
+
+*Why z may be put where the rule says.* The loose exponent exists iff n mod 8 ∉ {2, 6} (cells
+vs exponents, G §1). The count of free exponents is then odd, and by 1.–5. the only odd run
+(with θ = 0) is R4 in the classes 1, 4, 7 and W in the classes 0, 3, 5: z is *forced* to come
+from that chain (this re-proves F's parity rule for z and decides the class n ≡ 1), and taking
+the top element keeps a run a run.
+
+### 4.3 What each slide toggles (the answer to "can the odd runs be prevented?")
+
+| slide | parities toggled | available because |
+|---|---|---|
+| (h) | R1 and R3 | S is used exactly by a + ε + 2c + h + 2ι = \|S\|: a one-parameter family |
+| (t) | R2 and R3 | the window identity I3 has two forms with the same V-elements |
+| (top) | R4 (with z or the 1-triple), W (with z) | the loose exponent may be any free element |
+
+The three toggles act on (R1, R2, R3) through (1,0,1) and (0,1,1): they reach every parity
+pattern of even weight, and |R1| + |R2| + |R3| ≡ ε always (step 3). So for ε = 0 all three can
+be made even, and for ε = 1 exactly one is odd and *we may choose which* — the one containing
+the square. (TESTED: with the hole in R2 or R3 instead of R1 and the rules "(h): c even,
+(t): R3 ≡ [hole ∈ R3]" the same closure works: `closure.py --prule=g`, `sqscan.py`.)
+
+**Yes: the problematic runs are prevented by construction.** The run parities never depended
+on the fluctuating counts m, F, H — only on n mod 8 — and v3.0's search was walking a
+deterministic 8-row table in which R4 (classes 1, 2, 4, 7) and R2/R3 (classes 0, 3, 6) were
+left odd. The 21 failures (n ≡ 5 mod 8: R1 odd, alone in S) were the missing slide (h).
+
+### 4.4 Positions (PAPER via G's Lemma C3; TESTED exactly)
+
+The obligations are: c ≥ 1; 2 ≤ F ≤ a; |R2|, |R4| ≥ 0; |R3| ≥ 4; |W| − [z ∈ V] ≥ 2; and for
+ε = 1 the square lies in R1: τ − 2c − 2h + 2 ≤ p² ≤ τ. With λ = ½log₂N + 3 (Lemma C3:
+|m − N/12|, |F − N/60|, |H − N/120| ≤ λ) and |S| ≥ N/8 − ½:
+
+    c ≥ N/24 − λ − 4,   c ≤ N/24 + λ + 2,   a ≥ N/24 − 2λ − 3,   a ≤ N/24 + 2λ + 4,
+    |W| − 1 ≥ N/40 − 3λ − 5,  a − F ≥ N/40 − 3λ − 3,  |R2| ≥ N/24 − 5λ − 12,
+    |R3| ≥ N/20 − 6λ − 6,   |R4| ≥ N/24 − 4λ − 13,
+    square: p² > N/2 − 4√(N/2) − 4, so p² ∈ R1 as soon as 2c ≥ 4√(N/2) + 6,
+            i.e. N/12 − log₂N − 14 ≥ 2.83√N + 6.
+
+All hold for N ≥ 2000 (the square is the binding one; the others hold from N ≈ 1300).
+`parity.py` checks the obligations exactly for every n in the range of §6. The square window is
+now R1, of width ≈ N/12 against a gap 2.83√N between odd squares; G's former binding inequality
+(O1p), which gave the paper threshold N ≥ 6352, disappears.
+
+The balance layer is untouched: every closing quad is two dominoes of one chain (paired in
+increasing order, so consecutive O-dominoes still form the bank's AP quads), or contains the
+hole pair, or is the window quad; there is no long-range repair quad.
+
+## 5. The design decisions, questioned (N2)
+
+* **Why are there odd runs at all?** Because the three block boundaries (b′ block, six block,
+  top) were placed without regard to parity. Nothing else: Theorem 4.
+* **Mirror symmetry of the whole free set** (orchestrator's (d): then all fold pairs would share
+  one centre and no parity would matter). PAPER: impossible exactly. The A-run is a reflection
+  (s_i + b_i is constant), but the C-run is a translation (b′_j − s′_j is constant) and cannot
+  be symmetric about the centre 5N/8 of O, since symmetric blocks would give
+  v′ = s′ + b′ ≈ 5N/4 > N; and a ≠ c in general, so the used blocks do not match in length.
+  At the level of densities v3.0's free O-set is nearly symmetric about 17N/24
+  (R1 ↔ R4, b′ ↔ A-run b, R2 ↔ the upper part of R3); the six block breaks it.
+* **A-run flush at the top** (orchestrator's (d); G's v3.1). The top of the A-run is
+  3σ + 4a + (terms in c): flushness *defines* c (G v3.1: c = (4m′ + s₀ + w₀ − N − 3)/2), S-top and
+  B-bottom merge into one run P and R4 disappears. But then |P| = τ + 2 − 2c − s₀ − m′ has a
+  parity that no slide changes (m′ mod 2 is forced; the b′ block moves only in steps of two
+  places because v′ ≡ 2 mod 4 and s′ is flush at the bottom of S): P is odd for all even n, and
+  in the classes 0, 2, 6 only a long-range "P-host quad" repairs it (G v3.1 §5.3; its pairs are
+  ≈ N/4 apart). In v3.0 the corresponding run R1 lies *between* the s′ block and the b′ block
+  of the same C-run, and trading one C-triple for an A-triple moves that boundary by one place:
+  that is slide (h). **So the layout decision that matters is: keep the free run of S between
+  the two O-blocks of the C-run.** v3.0 has it; v3.1 gave it up for flushness.
+* **One free run per chain?** Impossible for O with these families: b′ ≤ N − s′ forces the b′
+  block below 2N/3, the s′ block is below it, and free elements exist on both sides (count:
+  S has N/8 elements for N/12 triples; B has N/4 for 7N/60). Two free O-runs is the minimum
+  (v3.1 has three, v3.0 four, plus the fives' domino).
+
+## 6. TESTED
+
+All checks are exact (`lite.check`: 1..2n used once as base or exponent, every prime exponent
+balanced). The closure never searches and has no fallback.
+
+RESULTS_PLACEHOLDER
+
+## 7. The picture, the five sentences, a worked example
+
+**Figures** (each is one diagram).
+
+1. *A quad is two arcs with the same centre* — or, redrawn, two bars of the same length. Four
+   dots on a line; fold the paper at the centre and the dots land on each other.
+2. *An even run closes by itself*: cut it into dominoes (bars of length d); any two bars of the
+   same length are a quad. (Or fold the run about its midpoint: a rainbow of concentric arcs.)
+3. *The two chains as two tracks*, O with ticks every 2 from N/4 to N, V with ticks every 4
+   from N/2 to N; the families are coloured blocks, the free runs are the white gaps
+   R1 … R4, W. Three blocks carry a slider with two positions: the bottom of the b′ block
+   (h), the six block (t), the top end N − 1 (top). In every gap write its length: all even.
+4. *The square is a missing tooth* in R1; its two neighbours are 4 apart — exactly one tick of
+   the V track, exactly what a five wants.
+5. *The window*: around every multiple of 4 above N/2 the four nearest exponents 4k ± 1, 4k ± 2
+   are symmetric — one V-domino and one O-domino with the same centre. It is used at most once,
+   and the count mod 4 says when.
+
+**Five sentences.** (1) Four numbers with a + b = c + d are a centrally symmetric set: two
+pairs with a common midpoint, or equally two pairs of the same length. (2) So a run of even
+length closes by itself — cut it into dominoes, any two dominoes of a chain are a quad — and
+the only enemy is a run of odd length. (3) The lengths of the free runs depend only on n mod 8,
+and three blocks of the layout can each slide by one step (one triple changes family, the
+window identity has two forms, the loose exponent can be the top one): the slides make every
+free run even, and counting cells shows nothing else can be odd. (4) The square is a hole in an
+even-on-both-sides position or its two neighbours, 4 apart, are a ready-made pair for a five.
+(5) Because the two chains interleave symmetrically around every multiple of 4, one "window"
+quad mixing them repairs the count mod 4 whenever the invariant Z/4 ⊕ Z/2 demands it.
+
+**Worked example.** EXAMPLE_PLACEHOLDER
+
+## 8. Every exceptional rule that remains (honest list)
+
+| rule | when | why | forced? |
+|---|---|---|---|
+| slide (h): c ≡ ε (mod 2) | every n (h depends on n mod 8 only) | R1 even (odd when it holds the square) | a choice; without it R1 is odd for n ≡ 0, 2, 3, 5 (v3.0's 21 failures) |
+| slide (t): six block starts in the class of b_low | every n | R3 even, hence R2 | a choice between the two forms of I3 |
+| slide (top): N − 1 is loose | n ≡ 1, 2, 4, 7 (mod 8) | R4 even | z's chain is forced by the count; taking the top is the choice |
+| z = top of W | n ≡ 0, 3, 5 (mod 8) | W even | chain forced, position chosen |
+| 1-triple {1, N − 2 ‖ N − 1}; C-run's v′ one place lower | n ≡ 2 (mod 8) | 1 must be an exponent (count); uses the two top exponents | the triple is forced, its place chosen |
+| hole pair {p² − 2, p² + 2} | n ≡ 1 (mod 8) (with p² ≤ N/2; never for n ≡ 5) | both sides of the hole odd | consequence of p² ≡ 1 (mod 8) and the class of R1's bottom |
+| window quad at the bottom of W | when the number of O-dominoes is odd (about half of all n, not a function of n mod 8) | count mod 4 | **forced** (type law, T2′) |
+| square = largest odd square ≤ N/2 | n ≡ 1 (mod 4) | must lie in a free run | lies in R1 for every n ≥ 441 (TESTED), N ≥ 2000 (PAPER); below, see §6 |
+
+Not rules but facts used: the parity of m (cells), p² ≡ 1 (mod 8), Lemma C3.
+
+Removed relative to G's v3.0 closure: the search over z, matchings, sum/difference repairs,
+the fallback variants (other h, other v for the 1-triple, other p²). Removed relative to G's
+v3.1 closure: the P-host quad (3 classes), the residue table of bottom classes, the search for
+the 1-triple's b, the 7-window cousin as a separate case, z in four different runs.
+
+## 9. Open / not done
+
+* OPEN: an exact criterion for unions of runs with far-apart odd runs (N1 shows it is not a
+  congruence condition; it is a reach condition, probably without a clean form).
+* The small n: n = 265 has no odd square in R1 ∪ R2 ∪ R3 (its squares 225, 289, 361, 441 fall
+  into used blocks and 529 = N − 1); it is inside the Lean-certified range.
+* Lean: nothing formalised here. Theorem 4's parity table is a finite computation mod 8 plus
+  the definition of c; Theorem 3 is elementary.

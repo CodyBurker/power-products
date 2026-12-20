@@ -1,0 +1,17 @@
+265 1 FAIL z not free
+1000 progress ok so far; failures 1
+2000 progress ok so far; failures 1
+3000 progress ok so far; failures 1
+4000 progress ok so far; failures 1
+5000 progress ok so far; failures 1
+6000 progress ok so far; failures 1
+7000 progress ok so far; failures 1
+8000 progress ok so far; failures 1
+9000 progress ok so far; failures 1
+10000 progress ok so far; failures 1
+11000 progress ok so far; failures 1
+12000 progress ok so far; failures 1
+13000 progress ok so far; failures 1
+14000 progress ok so far; failures 1
+15000 progress ok so far; failures 1
+16000 progress ok so far; failures 1
