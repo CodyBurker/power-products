@@ -74,3 +74,7 @@ Branch `exp/adj6-d-bounds`, directory `research/beautiful/d6/`. Status words: LE
   p ≥ 63, 8p ≤ 2n, `Facts.hn`) to 2048 and combine with `position6_low`, `bankspec6_low` →
   `free6_solutions` for n ≥ 2048 (certificates 3..2047). Sharper split of `bank_core` would go
   to ≈ 770 (square estimate) and then 575 (r23 with C3).
+
+## 2026-12-20 round 2
+- FC (C free column): fields port, 0 mismatches vs build_fc n<=8000; Lean FCPosition.lean (fc_position n>=512, fc_square n>=2688). FC_FIELDS.md. Stopped on retarget.
+- K coins: k_fields.py exact slacks (0 mismatches n<=6000), thresholds C3 I1 746 / I2 421 / I3 314; Lean KRoom.lean (k_room n>=1024, k_room_sq, change, offset n>=3072). K_ROOM.md.
