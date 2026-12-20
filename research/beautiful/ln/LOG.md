@@ -34,3 +34,8 @@
   TILING3 §1's "#bases − #exponents" should read "#bases − n"), `height_eq_iff`, `card_height`
   (columns of height L+1 = odd integers in (N/2^(L+1), N/2^L]), `card_height_approx` (= N/2^(L+2)
   or +1), `classCount_eq_sum`. Lemma C3 itself not done (summation against the geometric series).
+- Round 3 (owner adjustment 3 §7). `Closure.lean` (LEAN): `pairBlock`, `apBlock` (= IsAPQuad),
+  `pairUp_spec` (CL Lemma 1, constructive), runs (`run_split`, `run_dominoes`, `orun_perm`: an
+  O-run is AP quads + ≤ 1 domino), `closure_pairs` (Theorem 3 (a) abstract, with re-cuts),
+  `closure_runs` (Theorem 3 (a) for runs + hole pairs), `windowQuad`/`windowQuad'`, `typeLaw`,
+  `quad_odd_even`.
