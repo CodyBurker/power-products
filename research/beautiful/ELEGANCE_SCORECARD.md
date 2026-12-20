@@ -86,3 +86,64 @@ identity across columns (such as the square) is unavoidable in that class.
 * Pending for the M4 decision: N's independent tally and discovery path for the verified coins
   proof; the worked example from the Lean definitions (M4a recheck); DS's Q4 candidate and
   verdict (exp/beauty-ds 984facb) to be read.
+
+### Independent tally and M4 review of the verified coins proof (N2, exp/beauty-n 72333a6; ≈ 07:10 UTC)
+Files: `n/PATH_COINS.md` (discovery path, move by move, following the Lean), `n/ADJ6_TALLY.md`
+(all candidates by the rules of `n/TALLY_METHOD.md`), `n/M4_REVIEW_COINS.md`. One reviewer's
+judgement; no cold review of the coins path has been run yet.
+
+| candidate | Lean status | moves / choices / constants / exceptions / hidden | total | rules work from |
+|---|---|---|---|---|
+| Free Sixes (baseline) | verified end to end | 23 / 16 / 5 / 9 / 12 | **42** | 438 |
+| **Coins, crumbs, change, as verified** | **verified end to end** | 21 / 17 / 3 / 5 / 11 | **36** (designer's own count ≈ 28) | Lean layout: all hypotheses from 463; paper rules from 181 (and n = 11) |
+| C: free column on the Free Sixes generators | frame LEAN, layout TESTED | ≈ 21 / 18 / 3 / 6 / 11 | ≈ 38 | 150 |
+| A: Antipode + free column | identities LEAN | ≈ 21 / 18 / 4 / 6 / 12 | ≈ 40 | 109 |
+| C2: fine weight on coins | frame LEAN (single file) | ≈ 21 / 17 / 3 / 4 / 11 | ≈ 35 | 484 |
+| B: pairs (greedy kept / ruler) | identities LEAN | ≈ 23 / 15 / 5–6 / 10 / 13 | ≈ 43–44 | 526 / 603 |
+| DS: single slide (+ even orders B1) | identities LEAN | 23 / 14 / 6 / 8 / 12 | 40 | 490 |
+| DS: Q4, columns of four | identities, 2 solutions LEAN | ≈ 10 / 6 / 4 / 6 / 7 **+ a searched table of 32 rows** | ≈ 23 + table (strictly ≥ 54) | 155 |
+
+* **Why 36 and not 28.** The designer counted the paper balance (families cancel by signs, the
+  remainder is paid in notes and change). The Lean proof at 9facc66 balances with the baseline's
+  sorted greedy and bank, with the crumbs as a one-sided offset: its hidden inequalities
+  (45N ≤ TΔ, Δ + 20 ≤ 10K, |D| ≤ 6N) and choices are counted. Real gains: exceptions 9 → 5,
+  constants 5 → 3; choices do not drop (16 → 17); the balance group grew (6.5 → 9).
+* **Where complexity moved (one line each).** Coins: from count gadgets and leftover parities
+  into the tray (removed) and the tray's torque into the balance (added), one slide paid by a
+  tight I1 (slack N/127). C: the same tray, re-cut and two families stay. A: from placement in
+  the odd ladder into a coarse change. C2: from the switch into a fine weight, paid in small n.
+  B: from the pair supply into cut columns and a lone set by n mod 16. SS: from the second
+  family into a trade column and a radius rule. Q4: from the layout into a searched end-game
+  table.
+* **What a viewer still has to be told (grade F):** the square (p²)^σ = p^(2σ) (necessary — C's
+  theorem — but its form is told); shape and place of the fives; shape and place of the sixes;
+  the balance as verified; crumbs "largest on the cell 1".
+* **DS's verdict (`ds/VERDICT.md`), read by N2:** inside the column frame of Free Sixes a
+  substantially simpler proof is not expected (≈ 80 %); fold and slide are not redundant; SS
+  relocates; B1 (even orders) removes the parity switch on Free Sixes but does not transfer to
+  the free column (the crumbs' parity is not controlled by tile orders); Q4 changes the frame
+  (every column four cells, one tile = four consecutive exponents, no position inequality) at
+  the price of a second prime and an end-game table of 32 identities by n mod 32 found by
+  search, with no generating rule.
+* **Reviewer's recommendation.** Adopt coins, crumbs, change as the chosen verified version in
+  place of Free Sixes, on two conditions: (1) the full audit on a certificate build — **done**
+  (orchestrator, `check_coins.sh --full --closed`, LEAN_MAP §0c); (2) a kernel-checked worked
+  example produced from the Lean definitions — **open** (n = 11 and n = 39 of the paper rules
+  are not instances of the pipeline at 9facc66). Stop broad exploration: every candidate after
+  coins relocates (A, B, SS), trades an exception for small n and the example (C2), or rests on
+  a searched table (Q4). Continue only: the balance (make the verified balance the one that is
+  told), the example, a cold review of `PATH_COINS.md`, and — the one question that could still
+  change the architecture — a rule generating Q4's table.
+
+### Orchestrator's decisions after the review (≈ 07:15 UTC; M4 decision provisional until S2)
+1. **Provisional choice: coins, crumbs, change** (verified, exp/fc-lean 9facc66). Free Sixes,
+   three-slide, Design L and master's proof stay verified and untouched.
+2. **Balance by rule in Lean** (LF, running): "notes and change" as a second root theorem beside
+   the audited one, so that the told balance is the verified balance and small n (n = 11)
+   become instances. Until it passes the orchestrator's audit, the verified balance is greedy +
+   bank and nothing else may be told as proved.
+3. **Worked example** (EX): gap note now; the example itself after 2.
+4. **Q4's table**: one bounded attempt at a generating rule (or a reason why none exists).
+5. Broad exploration (A, B, SS, pairs + free column, lower thresholds) is **stopped**: the
+   criterion of adjustment 6 §5 is met for these lines — they relocate.
+6. Production (manuscript, storyboard, script) stays deferred until S2 closes the review.

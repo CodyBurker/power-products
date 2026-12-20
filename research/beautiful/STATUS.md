@@ -167,3 +167,12 @@ using U's and N's findings; then the A–D decision report.
    manuscript (M5) and the Lean plan on LN's frame theorem (M6).
 3. Merge exp/binary-final to master when machine time allows the full check.
 4. Stop before the owner's deadline (assumed Mon 2026-12-21 03:00 UTC) with everything pushed.
+
+**07:15 UTC — independent review of the verified coins proof (N2, exp/beauty-n 72333a6).** Tally of
+the proof *as verified*: 21 moves / 17 choices / 3 constants / 5 exceptions / 11 hidden = **36**
+(Free Sixes 42; the designer's ≈ 28 counted the paper balance, which Lean does not yet use).
+Recommendation: adopt coins over Free Sixes; stop broad exploration; continue the balance, the
+example, a cold review, and one bounded look at Q4's table. Recorded in `ELEGANCE_SCORECARD.md`
+(table, where complexity moved, decisions). Running: **LF** (Opus) — balance by rule ("notes and
+change") as a second root theorem on exp/fc-lean; **EX** (Opus) — `example/COINS_GAP.md` on
+exp/example-coins, then the verified example after LF. Next checkpoint S2 ≈ 12:00 UTC.
