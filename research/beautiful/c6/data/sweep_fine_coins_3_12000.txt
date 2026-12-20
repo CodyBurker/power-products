@@ -1,0 +1,14 @@
+range 3..12000 (pair): 11792 ok, 206 failures; last failure 483
+  board: 2 (max 4)
+  square: 5 (max 25)
+  triples: 4 (max 21)
+  fine: 52 (max 171)
+  crumbs: 53 (max 483)
+  change: 80 (max 334)
+  fives: 9 (max 106)
+  sixes: 1 (max 81)
+  crumbs histogram: {0: 16, 1: 202, 2: 957, 3: 1483, 4: 896, 5: 2122, 6: 3252, 7: 2015, 8: 404, 9: 318, 10: 127}
+  max |R0|/N = 8.96; max notes = 34; max change coins = 158
+  residuals paid by the fine weight: {-11: 4, -10: 268, -9: 583, -8: 563, -7: 596, -6: 591, -5: 610, -4: 591, -3: 636, -2: 617, -1: 579, 0: 565, 1: 589, 2: 548, 3: 636, 4: 589, 5: 580, 6: 564, 7: 624, 8: 587, 9: 588, 10: 274, 11: 10}
+  Lean hypotheses (hg c=11, hE, room) fail at 357 ok values; last 1119
+completed
