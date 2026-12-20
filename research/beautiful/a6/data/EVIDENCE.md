@@ -68,9 +68,22 @@ all OK.
 * implementation: `scripts/antipode7.py` at commit `84bd4f4` (unchanged since)
 * command: `antipode7.py 3 4000`; output `data/sweep7_3_4000.txt`; exact, every n
 * completion line: `range 3..4000: 3821 ok, 177 failures; last failure 621`
-* full sweep to 20000 and large sample: see E8, E9 below
+* full sweep to 20000 and large sample: E8, E9
 
-## E8, E9. (appended when the runs complete)
+## E8. Variant ANTIPODE-7, full sweep
+
+* implementation: `scripts/antipode7.py` at commit `84bd4f4` (unchanged since)
+* command: `antipode7.py 3 20000`; output `data/sweep7_3_20000.txt`
+* range: every n with 3 ≤ n ≤ 20000; verification: exact, every n
+* result: 19821 ok, 177 failures, last failure n = 621. **Every n with 622 ≤ n ≤ 20000 passes.**
+* completion line: `range 3..20000: 19821 ok, 177 failures; last failure 621`
+
+## E9. Variant ANTIPODE-7, sparse large n
+
+* implementation: `scripts/sample_large.py antipode7` (same 328 values of n as E3; the script
+  was given its module argument after the E3 run, the list of n is unchanged)
+* verification: exact, every n; output `data/sample_large7.txt`
+* completion line: `sample_large [antipode7]: 328 values of n (max 1000007), 328 ok, 0 failures`
 
 ## E10. Negative result: block-order torques against the greedy
 

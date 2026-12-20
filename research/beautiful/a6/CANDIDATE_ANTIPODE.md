@@ -10,6 +10,26 @@ parities, the five-pairs, the re-cut, the window quad, the hole pair.
 Notation: N = 2n; O = odd exponents (odd numbers in (N/4, N]); S = the small ones (≤ N/2);
 V = 2·S = even exponents. For x ∈ S the number 2x is *the double of x*.
 
+## 0. Answer to the owner's question, property by property
+
+"Begin with a complete, easily understood partition of the exponent inventory and transform it by
+local exchanges that automatically preserve …":
+
+| property | how it is kept | status |
+|---|---|---|
+| starting partition | the odd exponents in antipodal pairs (Gauss's pairing): all sums equal, so any two pairs are a quad; the even exponents are still in stock | LEAN (`antipodePairs_perm`, `_sum`) |
+| complete coverage, distinctness | a move never takes an exponent out: a flip adds stock (a double, or two neighbours of a double) to an existing tile; the diagonal attaches one even exponent to one pair | by construction; global list statement PAPER |
+| arithmetic cancellation | a flip conserves the signed sum (`flip_pay`); pair + its difference is zero-sum (`diagonal_tile`) | LEAN |
+| valid sizes | quad flipped 0, 1, 2 times = 4, 5, 6 (and 7 in the variant §10); triple = diagonal | LEAN (forms) |
+| leftovers | unused pairs: any two are a quad. Unused doubles: one run, length ≡ 0 mod 4 by a cell count | PAPER (`PROOF_SKETCH.md` §3) |
+| weighted balance ΣD = 0 | **not automatic**: unchanged from the baseline (one triple in its even order, greedy, bank of coins) | LEAN frame, hypotheses PAPER |
+| what does not follow from the moves | the count gadgets by n mod 4 (unchanged); the minimal triples with their echo quads (a third device: ≈ N/240 + (0..2) of them in the main candidate, only 0–2 by n mod 8 in the variant; at least one sum-type triple is forced in the classes 2, 3, 6, 7); room (two inequalities); small n | PAPER / TESTED |
+
+So: interval layout, gap parities, the two triple families and their sizing, five-pairs, re-cut,
+window quad and hole pair are replaced by two generating moves (attach the difference; flip and
+pay twice) and one small device (minimal triple with echo). Leftover management disappears as an independent problem on the odd track and
+shrinks to one count on the even track. Balancing and the base-count gadgets are untouched.
+
 ## 1. The construction on one page
 
 **A. Antipodes (the complete partition we start from).** Let O′ be the odd exponents that go
@@ -137,7 +157,7 @@ double exist above the diagonal (≈ 11N/240 against N/16); (ii) F plain pairs e
 v − x ∈ (N/8, N/2) and are the small change); (iv) for n ≡ 1 mod 4 the square lies among the
 loaded elements (p² ≥ n − 4√n against a zone of length ≈ 2n/15) and 8p ≤ N.
 
-**Finite certificates.** TESTED threshold of the rules: every n ≥ 622 (to 3000; 20000 running).
+**Finite certificates.** TESTED threshold of the rules: every n ≥ 622 (to 20000, and a sample to 10⁶).
 Below: 187 failures (baseline: 104, last 437). Not better; the rules were not tuned for small n
 (flips and minimal triples compete for the upper half of S). Certificates stay.
 
@@ -213,13 +233,20 @@ The numbers are a draft by the author of the candidate, not a cold review.
   difference of two odd exponents is D0).
 * O3 (settled, PAPER): the release bit is the parity law of §1.D.
 
-## 7. Evidence record
+## 7. Evidence (records in `data/EVIDENCE.md`)
 
-Implementation: `research/beautiful/a6/scripts/antipode.py` (rules of §1; no search, no
-fallback; `Fail` on any violated obligation), verifier `build_n.verify` (Agent N's: permutation
-of 1..2n and prime-by-prime equality of the two products). Parameters: none.
-Sweep and result: see `data/EVIDENCE.md` (written when the sweep to 20000 completes).
-Single big-integer checks (products compared as Python integers): n = 128, 191, 200.
+Implementation: `scripts/antipode.py` (rules of §1; no search, no fallback; `Fail` on any violated
+obligation), verifier `build_n.verify` (Agent N's: permutation of 1..2n and prime-by-prime
+equality of the two products). Parameters: none.
+
+* every n in 3..20000: 19811 ok, 187 failures, last failure 621 (E1; identical in an earlier run
+  with the old release rule, E2);
+* 328 sparse values up to n = 1000007: 0 failures (E3);
+* variant with sevens (`scripts/antipode7.py`): 3..20000: 19821 ok, 177 failures, last failure
+  621 (E8); the same 328 sparse values: 0 failures (E9);
+* big-integer products compared for n = 128, 191, 200 and (variant) 128, 200, 700..707 (E4);
+* counts by n mod 8 against closed forms, 16 ≤ n ≤ 2·10⁶: 0 failures (E5);
+* room inequalities R1, R4 as arithmetic statements, 64 ≤ n ≤ 2·10⁶: last failures 190 and 621 (E6).
 
 ## 8. Lean
 
@@ -282,8 +309,9 @@ doubles 2(x − 2), 2x, 2(x + 2): no broken pair, no widow.
 In the other classes one or two minimal triples with their echo quads repair the class count;
 at least one sum-type triple is forced in the classes 2, 3, 6, 7 (O2).
 
-**Evidence.** `antipode7.py`, exact, no search: see `data/EVIDENCE.md` (same thresholds as the
-main candidate: every n ≥ 622 passes; the room inequality is the same, 3 doubles per seven).
+**Evidence.** `antipode7.py`, exact, no search: every n with 622 ≤ n ≤ 20000 passes and 328 sparse
+values up to 1000007 (`data/EVIDENCE.md` E7–E9). Same threshold as the main candidate: the room
+inequality is the same (3 doubles per seven).
 
 **Comparison with the main candidate (minimal-triple chain).**
 

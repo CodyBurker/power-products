@@ -109,3 +109,16 @@ with exact verification.
   (16 at 1e5, 8 at 1e6, 304 pseudo-random in (20000, 400000)): 328 ok, 0 failures.
 * Lead, not pursued: column 1 carries no odd prime, so it could hold O(log N) non-zero-sum
   leftovers (frame change; for the synthesis with Agent C).
+
+## 05:58–06:04 UTC — sweeps complete, evidence records, room as arithmetic
+
+* Main builder, final code (commit 7c1ce30), n = 3..20000:
+  `range 3..20000: 19811 ok, 187 failures; last failure 621`. Sparse sample to n = 1000007:
+  328 ok, 0 failures.
+* Variant with sevens (commit 84bd4f4), n = 3..20000:
+  `range 3..20000: 19821 ok, 177 failures; last failure 621`; same sparse sample: 0 failures.
+* R1 and R4 written as arithmetic statements (`scripts/room_check.py`), checked for
+  64 ≤ n ≤ 2·10⁶: last failures n = 190 (R1) and n = 621 (R4); they agree with the builder's
+  failures. Paper bound: R1 for N ≥ 2400.
+* `data/EVIDENCE.md` holds the records E1–E10. `CANDIDATE_ANTIPODE.md` §0: answer to the owner's
+  question property by property.
