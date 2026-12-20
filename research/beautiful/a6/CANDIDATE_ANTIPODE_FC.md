@@ -34,9 +34,16 @@ are coins), the greedy over all tiles and the bank. **What remains of greedy/ban
 → K's coin change; the parity switch → the first re-order (`diag_reorder_odd`); the greedy → at
 most 4 re-orders (observed 0–3 for n ≥ 4096), each "the triple whose C − 3x is nearest".
 
-## 2. Smallest worked example (n = 30; the rule fails for every n ≤ 29, so none ≤ 20)
+## 2. Worked examples (the rule works for n = 21, 22, 30, 35, 42, 43, 46, 57 below 60; none ≤ 20)
 
-N = 60, d = +1, O = 17…59, C = 76, T = 4, F = 1, H = 0. Diagonal: 17 + 42 = 59, 19 + 38 = 57,
+**Smallest, n = 21** (d = −1): 25^21 = 5^42; odd row 11…41 without 21, 25; C = 52; diagonal
+11 + 30 = 41, 13 + 26 = 39, 15 + 22 = 37 (a = T = 3, no slide); coin 27‖29‖31‖33; crumbs
+38, 35, 34, 23, 19, 17 fill column 1 (1 … 32); one note, one re-order. Exact check OK:
+
+    1^38 4^34 6^27 10^37 12^33 14^26 16^19 18^30 25^21 28^13 36^11
+    = 2^35 3^29 5^42 7^39 8^23 9^41 20^15 24^31 32^17 40^22
+
+**Richest small one, n = 30** (all devices but six and square): N = 60, d = +1, O = 17…59, C = 76, T = 4, F = 1, H = 0. Diagonal: 17 + 42 = 59, 19 + 38 = 57,
 21 + 34 = 55 (a = 3). Five: 58 + 47 = 29 + 31 + 45. Slide (k = 1, D = 4): 23 + 27 = 50. Coin
 33‖35‖37‖39; domino quad {41, 43 | 49, 51}; crumbs 54, 53, 46, 32 (= 2^t), 25 on 1, 2, 4, 8, 16.
 Change: 2 notes, 1 re-order, 0 coins. Exact check OK:
@@ -53,9 +60,9 @@ Change: 2 notes, 1 re-order, 0 coins. Exact check OK:
 | exceptions (N's tags) | square (d = −1); 2^t crumb (d = +1); odd progression → top free; odd one out of a run; odd R → re-order | 9 → 5 | K 4. **+1** (the odd progression) |
 | independent choices | columns; bases; p; crumb order/sides; outside-in + top dropped; outermost diagonal; loaded = top of S; plain = innermost; five shape; six = consecutive loaded; slide place, D; coins from bottom; signs; nearest-x re-order; coin orders | 16 → ≈ 15 | K ≈ 12. **+3** |
 | hidden bookkeeping | base count; T, F, H with log errors; a ≈ N/16 and k = T − a > 0; crumbs ≤ 10 (O-runs ≤ 7, V-runs ≤ 3 observed); cover of ≈ 12 intervals (diagonal both ends + doubles, loaded + partners + doubles, plain pairs, slide x/y/w, free runs); R bound; notes ≤ triples on a side; re-order and coin capacity | 12 → ≈ 11 | K ≈ 9. **+2** |
-| capacity inequalities | (1) F + 2H loaded above the diagonal zone (≈ N/30 of ≈ N/16); (2) F plain pairs above S (N/60 of N/16); (3) slide 2k + D ≤ middle zone (≈ N/60 of ≈ N/32); (4) crumbs ≤ t − 2; (5) notes; (6) re-orders ≤ 4 cover |R| ≤ C ≈ 1.25N; (7) coins ≈ 10·N/16·… ≥ rest; (8) square p² in a free stretch | 9 → 8 | K 6 (one tight: N/127). Ours have slack ≥ N/32 except (6)–(7), which are tight by design |
+| capacity inequalities | (1) F + 2H loaded above the diagonal zone (≈ N/30 of ≈ N/16); (2) F plain pairs above S (N/60 of N/16); (3) slide 2k + D ≤ middle zone (≈ N/60 of ≈ N/32); (4) crumbs ≤ t − 2; (5) notes; (6) re-orders ≤ 4 cover |R| ≤ C ≈ 1.25N; (7) coin capacity ≈ 0.42N ≥ rest; (8) square p² in a free stretch | 9 → 8 | K 6 (one tight: N/127). Ours have slack ≥ N/32 except (6)–(7), which are tight by design |
 | certificates | rule works for every n ∈ [109, 12000] + sparse/2-powers (§4); 65 failures ≤ 108 | FS 438 | K 181; **better threshold** |
-| smallest example | n = 30 | FS 39 | K n = 11. **worse; nothing ≤ 20** (notes 2C are too coarse for 1–2 triples) |
+| smallest example | n = 21 (then 22, 30) | FS 39 | K n = 11. **worse; nothing ≤ 20** (notes 2C are too coarse for 1–3 triples) |
 | visual | the folded odd row; triples are vertical coincidences (difference = even exponent); fives/sixes pick up their own double | better | K's three parallel strips are one picture too; ours needs the fold *and* a small strip |
 | Lean | local identities LEAN (`Antipode.lean` 19, `AntipodeFC.lean` 6); layout/cover/room/balance CAND | — | K: identities LEAN + 4 examples by `decide` |
 | complexity moved | out of the odd track (pairing makes triples/fives/sixes canonical) into the **change**: one triple torque is C ≈ 1.25N, not K's Δ ≈ N/7.5 | | |
@@ -79,10 +86,10 @@ Results: see E11–E13 (filled in from `data/afc_*.txt`).
 any orientation, O2 of `CANDIDATE_ANTIPODE.md`) while the columns need T ≈ N/15, so a second
 family (a K-slide of k ≈ N/240) is unavoidable; (2) *two* change denominations where K has one:
 the only constant torques of a diagonal triple are ±C (`diag_orders`), so notes are 2C ≈ 2.5N
-and leave up to C ≈ 1.25N, more than the coins (≈ 0.6N) pay; a re-order stage (≤ 4 triples,
+and leave up to C ≈ 1.25N, more than the coins pay (10·#O-coins ≈ 0.42N, measured at n = 4096, 8000, 12000); a re-order stage (≤ 4 triples,
 nearest x) is needed — a residual greedy; (3) one more parity exception (odd progression). It is
 better on threshold (109 vs 181) and its fold picture is a genuine visual asset; it is worse on
-the smallest example (30 vs 11). Best use: the diagonal as the *picture* of where triples come
+the smallest example (21 vs 11). Best use: the diagonal as the *picture* of where triples come
 from; K's strips as the *proof*.
 
 ## 6. Lean plan (through `FC.solution_of_crumbs`, `exp/fc-lean`)
