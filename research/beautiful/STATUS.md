@@ -223,3 +223,11 @@ coins, crumbs, change balanced by rule (exp/fc-lean 87324ff, example exp/example
 Exploration under adjustment 6 closed; Q4 with a tray (exp/adj6-q4-rule e7808d6, TESTED from
 512) stays on record as the leading unverified candidate. **Now: production** — manuscript PDF,
 storyboard, EXPLAINER_SCRIPT.md, MANIM_PLAN.md, derived from the verified proof.
+
+**08:30 UTC — production started** (both Opus, own worktrees): **M** — manuscript, LaTeX + PDF,
+exp/paper-coins, `research/beautiful/paper/` (with `check_paper.py`, a builder from the paper's
+own statement); **E** — `EXPLAINER_SCRIPT.md`, `MANIM_PLAN.md`, `STORYBOARD.md`,
+exp/explainer-coins. Both derive from exp/fc-lean 87324ff, exp/example-coins a12a6ee,
+`n/PATH_COINS_RULE.md` and the cold review's defect list. On return: orchestrator checks the PDF,
+re-runs `check_paper.py`, has the script's Lean references checked, then merges the documents
+into master.
