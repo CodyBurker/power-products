@@ -17,6 +17,9 @@ Quot.sound only); **TESTED** = computation with an evidence record below; anythi
 | `Coins/TestLayout.lean` | harness: `check` (every hypothesis of the frame theorem as a `Bool`), `dump` (inventory for `scripts/fc_verify.py`), `info` | discovery tool, not a proof |
 | `Coins/Spec.lean` | the obligations as named Props | builds; definitions only |
 | `Coins/Main.lean` | `solution_of_specs`, `coins_of_obligations` (conditional on the five obligations) | LEAN (conditional) |
+| `Coins/Count.lean` | LC's Lemma C3 (copy), `count_obl` | LEAN |
+| `Coins/Cover.lean` | `cover_obl`: ladders as segments (`oChain`, `vChain`), families as runs (`T3_exps`, `T5_exps`, `T6_exps`), free runs (`closure0`) | LEAN |
+| `scripts/check_coins.sh` | audit: untouched spec/proof/LN, build, placeholder scan, imports (no Slide/Free6), axioms of every theorem, proved/open obligations (`--closed` fails if one is open) | passes, 3 obligations open |
 
 Change in `FC/` made for this library: the square's exponent is now a parameter `e` of
 `FC.squarePieces`, `FC.pieces`, `FC.solution_of_crumbs`, `FC.solution_of_crumbs_unsorted`
@@ -95,10 +98,10 @@ by `FC.solution_of_crumbs_unsorted`. Proved in `Main` from the definitions: shap
 
 | obligation | statement | status |
 |---|---|---|
-| `CountObl` | `∀ n, CountSpec n` (Lemma C3, shape of `count_adjusted`, j = 2) | open (copy of `Slide/Count.lean` planned) |
+| `CountObl` | `∀ n, CountSpec n` (Lemma C3, shape of `count_adjusted`, j = 2) | **LEAN**: `count_obl` (`Coins/Count.lean`; LC's lemma copied from `Slide/Count.lean`) |
 | `PositionObl` | `n ≥ n₀ → CountSpec n → Position P`: I1 `om + 4F ≤ 2τ + 4`, I2 `de + 2F ≤ top`, I3 `8H ≤ Δ`, `1 ≤ T`, square window | open (Agent D's `KRoom.lean`: `k_room`, `k_room_sq`) |
 | `CapacityObl` | `… → Capacity P`: `Δ + 20 ≤ 10·#bank`, `45N ≤ T·Δ` | open (D's `B.change`, `Q.change`, `B.offset`; needs `#bank ≥` coins of the top O-run) |
-| `CoverObl` | `n ≥ n₀ → Position P → CoverSpec P` (`hexps`) | open (step 3, LF) |
+| `CoverObl` | `n ≥ n₀ → Position P → CoverSpec P` (`hexps`) | **LEAN**: `cover_obl` (`Coins/Cover.lean`) |
 | `BalanceObl` | `… → BalanceSpec P`: `hF`, `hM` (M = 6N), `hsmall`, `hE`, `hpar` | open |
 
 Hints for the provers. `Position` is stated with `P.om = 2a₀ + Δ + 4T`, `P.de + 2F = a₀ + 2Δ + 2T
