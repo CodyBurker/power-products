@@ -1,4 +1,27 @@
-# Agent G — Simplification of Design L: SUMMARY (round 2, 2026-12-19)
+# Agent G — Simplification of Design L: SUMMARY (round 3, 2026-12-20; round 2 below)
+
+## Round 3 — Tiling v3.1 (`TILING3.md`, `tiling3.py`)
+
+* **Theorem G3.1** (PAPER modulo gaps G1–G4 of TILING3 §12; TESTED every n in [726, 20000]
+  with NO search): every column, column 1 included, is a stack of zero-sum tiles; no junk; every
+  choice is a rule. Layout: the A-run ends exactly at N − 1 (this *defines* c), the C-run sits at
+  S[1/4,1/3] × V[5/6,1] → B[7/12,2/3], sixes at [23/30, 5/6]; the free set is five runs
+  P = [5/12, 7/12] (across N/2), Q1, Q2, a domino, W.
+* **Residue table (PAPER, TESTED):** parities and bottom classes of P, Q1, Q2, W depend only on
+  n mod 8 (m ≡ #cells mod 2). An 8-row table places z, the square (p² = largest odd square
+  ≤ 3N/4, inside Q1, neighbour quad), the 1-triple {1, b ‖ b+1} (n ≡ 2 mod 8), the six type, and
+  a P-host quad (u + w = y + y′) for n ≡ 0, 2, 6; one window quad {x, x+2 ‖ x−1, x+3} (or the
+  7-window cousin) fixes the domino parity, forced by the invariant "#x ≡ 1 mod 4 counts OO‖VV
+  quads mod 2".
+* **The 21 failures of v3.0** (bb02613, all n ≡ 5 mod 8): caused by an odd S-top run R1 that has
+  no repair host; cured by the h-shift (c even) in v3.0 already; v3.1 removes the cause (P merges
+  S-top with B-bottom and its parity is in the table).
+* **Φ:** the interval picture is Φ-invariant at density level; not exactly (head tiles cycle
+  quads → five → six → triple; residue classes map to even classes only).
+* **R's C1–C3** answered (TILING3 §7.1): fixed pieces have weight 0; own step-2 bank, parity
+  switch before the greedy; the coins are consecutive O-dominoes of the closure itself.
+
+# Round 2 summary (2026-12-19)
 
 Branch `exp/beauty-g`, directory `research/beautiful/g/`:
 `TILING.md` (round-2 deliverable: the proof in the three-layer frame), `tiling.py` (build + exact

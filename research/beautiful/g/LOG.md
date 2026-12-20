@@ -105,3 +105,15 @@ was ~23:15–23:30 UTC)
 * Φ: the interval picture is Φ-invariant at density level; the exact design is not (heights
   shift by one under doubling, head tiles cycle quads → five → six → triple → quads; boundary
   discrepancies O(log N)).
+
+## 2026-12-20 ~01:30–03:30 UTC — round 3, v3.1 (rule-based closure)
+
+* v3.0 search sweep finished: every n in [262, 20000], 0 failures; in [3001, 20000] no variant
+  was ever used (the h-shift alone cured the 21 failures of bb02613).
+* R's review (C1–C3) answered in TILING3 §7.1.
+* Owner's adjustment 2 (closure must be a rule): new layout v3.1 — A-run flush at N − 1, C-run
+  S[1/4,1/3] × V[5/6,1] → B[7/12,2/3], sixes under C v′. Free set = P, Q1, Q2, domino, W.
+  Discovery: all parities/classes are functions of n mod 8 (m ≡ #cells mod 2) → 8-row table.
+  Gadgets: neighbour quad (square), 1-triple at Q1∩W, P-host quad, window quad.
+* tiling3.py rewritten (no search; obligations raise); old version kept as tiling3_search.py.
+  v3.1 TESTED every n in [726, 3000]; failures ≤ 725 only (square window at small N).
