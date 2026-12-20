@@ -24,3 +24,17 @@ Branch `exp/adj6-d-bounds`, directory `research/beautiful/d6/`. Status words: LE
   alternating series of A_L = ⌊N/2^{L+1}⌋ + b_L. N ≤ 40000, 0 mismatches. TESTED.
 - `scripts/thresholds.py` → `data/thresholds.txt`.
 - FAILURES.md, INITIAL.md (partial) written.
+
+## ~06:00 UTC — LEAN: lower thresholds for the position and bank layers
+- `lean/LowPosition.lean` (checked with `lake env lean` in the audit-slide tree, 14 s; axioms
+  propext, Classical.choice, Quot.sound; no sorry):
+  * `linear_fields`: the six linear fields of `Position6` (c_pos, F_lt_a, r23, room, r4, w) for
+    every n ≥ 664, from `Slide.params_counts` (Lemma C3, valid for all n) and `tl ≤ 10 + N/1024`.
+  * `position6_low : ∀ n ≥ 2048, Free6.PositionSpec6 n` and
+    `bankspec6_low : ∀ n ≥ 2048, Free6.BankSpec6 n` (vs n ≥ 4096 in `position_obl6`, `bank_obl6`).
+    Binding inequality at 2048: the bank/AP-block budget `4(c+h+ι) + 20 + 5(F+H) + 10H ≤
+    10(⌊|R23|/4⌋ + ⌊|R4|/4⌋)` (slack ≈ n/12 − 115 − 5.75·tl with C3 bounds; numerically
+    its C3-worst case fails last at n = 1661).
+- An earlier attempt (nlinarith for sq, omega over the whole context) timed out at 15 min;
+  fixed by `linarith only` and cleared omega contexts.
+- Python `scripts/build_mod.py` (N's builder + rule modification `sq23`) started; see below.
