@@ -1,4 +1,5 @@
 import Slide.Layout
+import Slide.Spec
 import LN.LayoutBlocks
 import LN.ClosureExplicit
 
@@ -365,12 +366,12 @@ variable (P : Params)
 
 /-- `hle` follows from `hnum` and `huse` -/
 theorem hle_of_hnum {start use : ℕ → ℕ}
-    (huse : ∀ k ∈ oddCols (2 * P.n), 3 ≤ use k ∧ start k + use k ≤ height (2 * P.n) k)
+    (huse : ∀ k ∈ oddCols (2 * P.n), start k + use k ≤ height (2 * P.n) k)
     (hnum : (P.pieces.flatMap Piece.cells ++ (P.T3 ++ P.T5 ++ P.T6 ++ P.Q).flatMap (List.map Prod.fst) ++
         P.pieces.flatMap Piece.exps).Perm (uncoveredU (2 * P.n) start use ++ frameExps (2 * P.n))) :
     ∀ b ∈ P.Fl, ∀ x ∈ b.map Prod.fst, x ≤ 2 * P.n := by
   intro b hb x hx
-  refine le_of_hnum (fun k hk => (huse k hk).2) hnum (B := (P.T3 ++ P.T5 ++ P.T6 ++ P.Q).flatMap
+  refine le_of_hnum huse hnum (B := (P.T3 ++ P.T5 ++ P.T6 ++ P.Q).flatMap
     (List.map Prod.fst)) ?_
   rw [List.mem_flatMap]
   exact ⟨b, P.hsplit_slide.subset (List.mem_append_left _ hb), hx⟩
@@ -396,7 +397,7 @@ theorem solution_of_slide (start use : ℕ → ℕ)
     :
     Nonempty (Solution P.n) := by
   obtain ⟨hs, hF, hQ, hK', hM, hsm, hpar⟩ :=
-    P.balance_slide hσ hK hκ hcκ (P.hle_of_hnum huse hnum)
+    P.balance_slide hσ hK hκ hcκ (P.hle_of_hnum (fun k hk => (huse k hk).2) hnum)
   exact solution_of_inventory_unsorted P.n start use P.T3 P.T5 P.T6 P.Q P.pieces huse
     (fun b hb => (P.T3_spec b hb).1) (fun b hb => (P.T5_spec b hb).1)
     (fun b hb => (P.T6_spec b hb).1) (fun b hb => (P.Q_spec b hb).1) c3 c5 c6 hcount hnum
@@ -406,5 +407,72 @@ end Params
 
 /-- for the real parameters, `σ` is odd -/
 theorem params_sigma_odd (n : ℕ) : (params n).σ % 2 = 1 := (sigma_spec (2 * n)).1
+
+
+/-! ## `BalanceSpec` from the cover and three numeric facts -/
+
+theorem start_add_use_le (n k : ℕ) : start n k + use n k ≤ height (2 * n) k := by
+  have : start n k ≤ 1 := by unfold start; split_ifs <;> omega
+  have : 1 ≤ height (2 * n) k := by unfold height; omega
+  unfold use; omega
+
+namespace Params
+
+variable (P : Params)
+
+/-- the common `D` of the C-triples is `κ = 4(c + h + ι)` (RV's G3), once the subtractions of
+`c` and `a` are honest -/
+theorem kappa_eq (hσ : P.σ % 2 = 1) (hτ : P.τ % 2 = 1) (hστ : P.σ ≤ P.τ) (hc : 1 ≤ P.c)
+    (ha : 1 ≤ P.a) : P.κ = 4 * ((P.c : ℤ) + P.h + P.ι) := by
+  have e1 : P.c + (P.m + P.ε + P.h + P.ι) = P.S := by unfold c at hc ⊢; omega
+  have e2 : P.a + P.ι + P.c = P.m := by unfold a at ha ⊢; omega
+  have e3 : P.σ + 2 * P.S = P.τ + 2 := by unfold S; omega
+  unfold κ cB0 cS0
+  push_cast
+  omega
+
+end Params
+
+/-- **`BalanceSpec` from `CoverSpec`** and the numeric facts `K ≥ 2`, `|κ| ≤ 10K`,
+`M ≤ 10K + c·|κ|` (with `K = |bank|`, `M = 15N`). -/
+theorem balanceSpec_of (n : ℕ) (hcov : CoverSpec n) (hK : 2 ≤ (params n).bank.length)
+    (hκ : |(params n).κ| ≤ 10 * ((params n).bank.length : ℤ))
+    (hcκ : (params n).M ≤ 10 * ((params n).bank.length : ℤ) + (params n).c * |(params n).κ|) :
+    BalanceSpec n := by
+  have hle := (params n).hle_of_hnum (start := start n) (use := use n)
+    (fun k _ => start_add_use_le n k) hcov
+  obtain ⟨-, -, -, -, hM, hsm, hpar⟩ :=
+    (params n).balance_slide (params_sigma_odd n) hK hκ hcκ hle
+  exact ⟨hK, hM, hsm, hpar⟩
+
+
+theorem params_tau_odd {n : ℕ} (hn : 1 ≤ n) : (params n).τ % 2 = 1 := (tau_spec (by omega)).1
+
+theorem params_sigma_le_tau {n : ℕ} (hn : 4 ≤ n) : (params n).σ ≤ (params n).τ := by
+  show sigma (2 * n) ≤ tau (2 * n)
+  unfold sigma tau; omega
+
+/-- **`BalanceSpec` from the cover, the positions and three numeric facts about `c` and the bank**
+(`K = |bank|`, `κ = 4(c + h + ι)`, `M = 30n`): `K ≥ 2`, `4(c + h + ι) ≤ 10K`,
+`30n ≤ 10K + 4c(c + h + ι)`. -/
+theorem balanceSpec_of_numeric (n : ℕ) (hn : 4 ≤ n) (hcov : CoverSpec n) (hpos : PositionSpec n)
+    (hK : 2 ≤ (params n).bank.length)
+    (hκ : 4 * ((params n).c + (params n).h + (params n).ι) ≤ 10 * (params n).bank.length)
+    (hcκ : 30 * n ≤ 10 * (params n).bank.length +
+      4 * (params n).c * ((params n).c + (params n).h + (params n).ι)) :
+    BalanceSpec n := by
+  have hk := (params n).kappa_eq (params_sigma_odd n) (params_tau_odd (by omega))
+    (params_sigma_le_tau hn) hpos.c_pos (by have := hpos.F_lt_a; omega)
+  have hnn : |(params n).κ| = 4 * (((params n).c : ℤ) + (params n).h + (params n).ι) := by
+    rw [hk, abs_of_nonneg (by positivity)]
+  refine balanceSpec_of n hcov hK ?_ ?_
+  · rw [hnn]; exact_mod_cast hκ
+  · rw [hnn]
+    show (30 * ((params n).n : ℤ)) ≤ _
+    have : ((30 * n : ℕ) : ℤ) ≤ ((10 * (params n).bank.length +
+      4 * (params n).c * ((params n).c + (params n).h + (params n).ι) : ℕ) : ℤ) := by exact_mod_cast hcκ
+    push_cast at this
+    have e : (params n).n = n := rfl
+    rw [e]; nlinarith
 
 end PowerProducts.Slide
