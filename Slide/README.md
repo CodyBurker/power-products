@@ -4,14 +4,14 @@
 Quot.sound}. A *spec* is a statement, not a result. TESTED = evaluated by the `#eval` harness or
 a Python scout (discovery tools, not proofs).
 
-**Where we are.** The construction is defined (`Slide/Layout.lean`), the proof is decomposed into
-seven specs (`Slide/Spec.lean`), and the reduction "specs ⟹ conjecture" is LEAN
-(`Slide/Main.lean`, `PowerProductsSlide.lean`). Three obligations are LEAN (`count_obl`,
-`pack_obl`, `board_obl`); four are open (`position_obl`, `bank_obl`, `parity_obl`, `cover_obl`).
-For `parity_obl` a file exists (`Slide/Parity.lean`, LN, commit 4a379d5) but it does **not**
-compile as committed (see the audit state below), so it is not LEAN.
-The conjecture itself is therefore **not** yet proved by this route: it is conditional on the
-four open obligations.
+**Where we are (LA, 2026-12-20, head c7fec89 + this README).** The conjecture is proved by this
+route: `PowerProducts.power_products_slide : PowerProductConjecture` (`PowerProductsSlide.lean`)
+is LEAN. `scripts/check_slide.sh --full`, with nothing skipped, passes: all seven obligations
+(`count_obl`, `pack_obl`, `board_obl`, `position_obl`, `parity_obl`, `cover_obl`, `bank_obl`) are
+proved, 442 theorems with axioms ⊆ {propext, Classical.choice, Quot.sound} (exact output below).
+The construction is `Slide/Layout.lean`; the proof is decomposed into seven specs
+(`Slide/Spec.lean`); `Slide/Main.lean` reduces the conjecture for `n ≥ 4096` to them; the
+certificates of `Certs/` cover `3 ≤ n ≤ 4095`.
 
 ## Layout changes (newest first) — read this if you prove things about `Slide/Layout.lean`
 
@@ -36,26 +36,53 @@ The definitions are meant to be stable from here on. Any further change will be 
     nice -n 5 lake build PowerProductsSlide    # + certificates 3 ≤ n ≤ 4099 (compiled .olean must be in .lake/build)
     scripts/check_slide.sh                     # spec unchanged, build, placeholder scan, axiom audit of every theorem, open obligations
     scripts/check_slide.sh --full              # the same + PowerProductsSlide
-    SLIDE_SKIP="Slide/Position.lean Slide/Parity.lean" scripts/check_slide.sh --full   # leave out files that do not build (reported as SKIPPED; their obligations are reported OPEN)
+    SLIDE_SKIP="Slide/X.lean" scripts/check_slide.sh --full   # leave out a file that does not build (reported as SKIPPED, its obligations as OPEN; not a full audit)
 
-State of the audit at the end of stage 2 (LA, 2026-12-20, branch head 4a379d5 + this README,
-`SLIDE_SKIP="Slide/Position.lean Slide/Parity.lean" scripts/check_slide.sh --full`): PASSED —
-spec identical to origin/master (b6a64dd); 27 modules + `PowerProductsSlide` built, 28 files
-clean, 327 theorems with axioms ⊆ {propext, Classical.choice, Quot.sound}; obligations proved:
-`count_obl`, `pack_obl`, `board_obl`; open: `position_obl`, `bank_obl`, `parity_obl`,
-`cover_obl`; `power_products_slide` does not exist yet. Without `SLIDE_SKIP` the script FAILS at
-the build step, because of the two skipped files:
+**Audit at head c7fec89** (LA, 2026-12-20; `scripts/check_slide.sh --full`, no `SLIDE_SKIP`,
+17 s with everything already built):
 
-* `Slide/Position.lean` (LC, work in progress at 2a15e5b): `lake build` ran 303 s and Lean was
-  killed for memory (exit 137). Not re-tested since; LC has newer uncommitted work.
-* `Slide/Parity.lean` (LN, 4a379d5, announced as LEAN): **does not compile as committed.**
-  (i) line 52, `hFm := by show _ ≤ _ + _; omega` — `omega could not prove the goal`
-  (`(params n).F` stays an atom; `hFm := Nat.le_add_right _ _` works); (ii) the last `omega` of
-  `quads_par` (line 135) exhausts memory: three `lake build Slide.Parity` runs were killed by the
-  memory cgroup (exit 137) after ≈ 190 s at ≈ 11 GB resident. With (i) fixed and that one `omega`
-  replaced by `sorry`, the file compiles in ≈ 40 s under 4.5 GB (scratch test, nothing
-  committed), so `r1_par` … `w_par` are fine and `quads_par` is the only obstacle: it needs a
-  lighter proof (case split on the flags first, or separate lemmas for `|R2| + |R3|` etc.).
+    == (a) spec checksum and untouched existing proof
+    PowerProducts.lean: OK
+       ok: identical to origin/master (168e091)
+    == (b) build
+       ok: 36 modules of LN/ and Slide/
+       ok: PowerProductsSlide
+    == (c) placeholder scan
+       ok: 37 files clean
+    == (d) axiom audit
+    'PowerProducts.TileFrame.solution_of_inventory_unsorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.Slide.Params.solution_of_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.Slide.solution_of_specs' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.Slide.slide_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.Slide.slide_of_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.Slide.count_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.Slide.pack_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.Slide.board_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.Slide.position_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.Slide.parity_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.Slide.cover_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.Slide.bank_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.power_products_of_slide_specs' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.power_products_of_slide_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PowerProducts.power_products_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+       ok: 442 theorems, axioms within {propext, Classical.choice, Quot.sound}
+    == (e) obligations of Slide/Spec.lean
+       proved: count_obl
+       proved: pack_obl
+       proved: board_obl
+       proved: position_obl
+       proved: parity_obl
+       proved: cover_obl
+       proved: bank_obl
+       power_products_slide : PowerProductConjecture is PROVED (unconditional)
+    ALL SLIDE CHECKS PASSED (--full); open obligations: 0
+
+History: at the end of stage 2 (head 4a379d5) only `count_obl`, `pack_obl`, `board_obl` were
+proved; `Slide/Parity.lean` did not compile as first committed (an `omega` failure and an `omega`
+that ran out of memory at 11 GB) and `Slide/Position.lean` was killed for memory; both were
+repaired by their owners (LN 2b500ba, LC 7b3fb22). Lesson for every file here: **`omega` with
+`/` or `%` in the goal and the whole layout in the context can take > 10 GB** — hand it only the
+facts it needs (see `Slide/CoverCore.lean`: `even_Os`, `r3w_exps`).
 
 Never run `lake update`, `lake clean`, `lake exe cache get`; if Lake starts compiling `Mathlib.*`
 or `Certs.*`, stop. Lake libraries (in `lakefile.toml`): `LN` (globs `LN.+`), `Slide` (globs
@@ -78,13 +105,18 @@ Tests (discovery tools):
 | `Slide/Spec.lean` | LA | the seven specs and their obligations | statements |
 | `Slide/Main.lean` | LA | `solution_of_specs`, `slide_theorem`, `slide_of_obligations`, `count_obl` | LEAN |
 | `Slide/Test.lean`, `Slide/TestRun.lean` | LA | `#eval` harness, recorded runs | not proofs |
-| `Slide/Cover.lean` | LA | `cover_obl : CoverObl` | to do (stage 3) |
+| `Slide/CoverRuns.lean` | LA | pure run lemmas: `run_fold`, `hole_even`, `hole_odd`, `window0`, `window1` | LEAN |
+| `Slide/CoverLin.lean` | LA | `Params.Base`, `Params.Lin` (the layout as honest linear equations), `lin_of`, `hole_facts`, `params_base` | LEAN |
+| `Slide/CoverCore.lean` | LA | `oChain_eq`, `vChain_eq`, family exponents, `r1_exps`, `r3w_exps`, `free_exps`, `cover_core` (generic `P`) | LEAN |
+| `Slide/Cover.lean` | LA | `extras_perm`, `sqs_perm`, `cover_spec`, **`cover_obl : CoverObl`** | LEAN |
+| `Slide/CoverCells.lean` | LN | `uncovered_perm`, `pieces_cells`, `pieces_exps`, `cover_of_exps` (CoverSpec from exponents only; used by `cover_spec`) | LEAN |
+| `Slide/CoverV.lean`, `Slide/CoverO.lean` | LN | the chains as lists via LC's `PosBase` (`vchain_params`, `ochain_params`); not used by `cover_obl` (see "Notes for LN") | LEAN |
 | `Slide/Count.lean` | LC | Lemma C3 for the raw heights, `count_adjusted` | LEAN |
-| `Slide/Position.lean` | LC | `position_obl : PositionObl`, `bank_obl : BankObl` | in progress |
+| `Slide/Position.lean` | LC | `position_obl : PositionObl`, `bank_obl : BankObl` | LEAN |
 | `Slide/Balance.lean` | LN | balance layer for arbitrary `Params` (`balance_slide`, `solution_of_slide`), closure part of hnum (`closure_slide`, `T5_exps`) | LEAN |
 | `Slide/Pack.lean`, `Slide/Board.lean` | LN | `pack_obl : PackObl`, `board_obl : BoardObl` | LEAN |
-| `Slide/Parity.lean` | LN | `parity_obl : ParityObl` | committed (4a379d5) but does not compile: `hFm` (line 52) fails, `quads_par` runs out of memory — not LEAN |
-| `PowerProductsSlide.lean` | LA | certificates 3 ≤ n ≤ 4095 + slide design ⟹ `PowerProductConjecture` (conditional) | LEAN reductions |
+| `Slide/Parity.lean` | LN | `parity_obl : ParityObl` | LEAN (repaired at 2b500ba) |
+| `PowerProductsSlide.lean` | LA | certificates 3 ≤ n ≤ 4095 + slide design: **`power_products_slide : PowerProductConjecture`** (and the two conditional reductions) | LEAN |
 | `scripts/check_slide.sh`, `scripts/slide_crosscheck.py`, `scripts/slide_specs.py`, `lakefile.toml` | LA | audit, cross-check, scout | — |
 
 Commit only your own files:
@@ -110,10 +142,10 @@ Commit only your own files:
 | `CountSpec n` | Lemma C3 for `(params n).F, H, m` (LC's `count_adjusted (2n) 2 (use n)`, classes 1, 2, 3) | `CountObl := ∀ n, CountSpec n` | LA, `Slide/Main.lean` | **LEAN** (`count_obl`) |
 | `PackSpec n` | `∀ k ∈ oddCols (2n), 3 ≤ use n k ∧ start n k + use n k ≤ height (2n) k` | `PackObl := ∀ n, n₀ ≤ n → PackSpec n` | LN, `Slide/Pack.lean` | **LEAN** (`pack_obl`) |
 | `BoardSpec n` | `hcount` for `(params n).pieces`, `start n`, `use n` | `BoardObl := ∀ n, n₀ ≤ n → BoardSpec n` | LN, `Slide/Board.lean` | **LEAN** (`board_obl`) |
-| `PositionSpec n` = `Position (params n)` | 8 fields: `c_pos`, `F_lt_a`, `r2`, `r3`, `r4`, `w`, `sq`, `pairs` | `PositionObl := ∀ n, n₀ ≤ n → CountSpec n → PositionSpec n` | LC, `Slide/Position.lean` | open (M), in progress |
-| `ParitySpec n` = `Parity (params n)` | `r1Len % 2 = ε`; `r2Len`, `r3Len`, `r4Len`, `wLen` even; `quads`: (#O-dominoes + #V-dominoes + #hole pairs + F) even | `ParityObl := ∀ n, n₀ ≤ n → PackSpec n → PositionSpec n → ParitySpec n` | LN, `Slide/Parity.lean` | open: file exists, does not compile yet (S to repair) |
-| `CoverSpec n` | `hnum`: pieces' cells ++ exponents of `T3 ++ T5 ++ T6 ++ Q` ++ pieces' exponents ~ `uncoveredU (2n) (start n) (use n) ++ frameExps (2n)` | `CoverObl := ∀ n, n₀ ≤ n → PositionSpec n → ParitySpec n → CoverSpec n` | LA, `Slide/Cover.lean` | open (L) |
-| `BankSpec n` | `2 ≤ K`, `\|κ\| ≤ 10K`, `6n ≤ 10K + c·\|κ\|` (`K = bank.length`, `κ = cB0 − cS0`) | `BankObl := ∀ n, n₀ ≤ n → CountSpec n → PositionSpec n → ParitySpec n → BankSpec n` | LC, `Slide/Position.lean` | open (S–M) |
+| `PositionSpec n` = `Position (params n)` | 8 fields: `c_pos`, `F_lt_a`, `r2`, `r3`, `r4`, `w`, `sq`, `pairs` | `PositionObl := ∀ n, n₀ ≤ n → CountSpec n → PositionSpec n` | LC, `Slide/Position.lean` | **LEAN** (`position_obl`) |
+| `ParitySpec n` = `Parity (params n)` | `r1Len % 2 = ε`; `r2Len`, `r3Len`, `r4Len`, `wLen` even; `quads`: (#O-dominoes + #V-dominoes + #hole pairs + F) even | `ParityObl := ∀ n, n₀ ≤ n → PackSpec n → PositionSpec n → ParitySpec n` | LN, `Slide/Parity.lean` | **LEAN** (`parity_obl`) |
+| `CoverSpec n` | `hnum`: pieces' cells ++ exponents of `T3 ++ T5 ++ T6 ++ Q` ++ pieces' exponents ~ `uncoveredU (2n) (start n) (use n) ++ frameExps (2n)` | `CoverObl := ∀ n, n₀ ≤ n → PositionSpec n → ParitySpec n → CoverSpec n` | LA, `Slide/Cover.lean` | **LEAN** (`cover_obl`) |
+| `BankSpec n` | `2 ≤ K`, `\|κ\| ≤ 10K`, `6n ≤ 10K + c·\|κ\|` (`K = bank.length`, `κ = cB0 − cS0`) | `BankObl := ∀ n, n₀ ≤ n → CountSpec n → PositionSpec n → ParitySpec n → BankSpec n` | LC, `Slide/Position.lean` | **LEAN** (`bank_obl`) |
 
 Reductions that are LEAN now:
 
@@ -123,15 +155,50 @@ Reductions that are LEAN now:
 * `PowerProducts.power_products_of_slide_specs`, `PowerProducts.power_products_of_slide_obligations :
   PackObl → BoardObl → PositionObl → ParityObl → CoverObl → BankObl → PowerProductConjecture`.
 
-When every obligation is proved, add to the end of `PowerProductsSlide.lean`:
+The unconditional theorem (LEAN, at the end of `PowerProductsSlide.lean`):
 
     theorem power_products_slide : PowerProductConjecture :=
-      power_products_of_slide_obligations Slide.pack_obl Slide.board_obl Slide.position_obl
-        Slide.parity_obl Slide.cover_obl Slide.bank_obl
+      power_products_of_slide_obligations pack_obl board_obl position_obl parity_obl cover_obl
+        bank_obl
 
-(and import the files that hold the proofs).
+## Spec changes
 
-### Notes for the owners
+None. `CoverObl` needed no field beyond `Position` and `Parity`: the upper end of the square
+(`p² ≤ τ + 2h`) follows from `p² ≤ n` (`Params.hole_facts`); `|fivePairs| = F` is
+`Params.length_fivePairs` (`Slide/Main.lean`); `r3Len ≥ 4` and `wLen ≥ 2` (window) follow from
+`Position.r3`, `Position.w`; a hole at an end of R1 needs no special case (an empty side is an
+even run of length 0), so RV's remark "p² is never an end of R1" is not used.
+
+## How `cover_obl` is proved (claim ↔ Lean theorem)
+
+| claim | Lean |
+|---|---|
+| every truncated subtraction/division of the layout is honest (as linear equations between the layout's quantities) | `Params.lin_of : Base P → Position P → Lin P` (`CoverLin.lean`) |
+| the O chain is the blocks of the layout table, in order | `Params.oChain_eq` (list equality; `run_fold`) |
+| the V chain likewise | `Params.vChain_eq` |
+| exponents of the switch triple, the A-triples, the C-triples, the fives, the sixes are runs | `switch_exps`, `aRest_exps`, `cRun_exps`, `T5_exps'`, `T6_exps'` (from LN's `aTriples_exps`, `cTriples_exps`, `T5_exps`, `sixes1/3_exps`) |
+| R1 = its even pieces + hole pair + hole `p²` | `r1_exps` (`hole_even`, `hole_odd`, `hole_facts`) |
+| R3 and W = their even pieces + window quad | `r3w_exps` (`window0`, `window1`) |
+| the closure is legal: the number of O-dominoes after the window is even, `|pairs4| + F` is even | `even_Os`, `even_pairs` (from `Parity.quads`) |
+| the fives' pairs, all quads and the hole are exactly R1, R2, R3, domino, R4, W | `free_exps` (LN's `closure_slide`) |
+| all exponents (with `e`, `2e`, `p²`, `N−1`, top of W, `N−2` by the flags) are the two chains | `Params.cover_core` |
+| the 1-triple, `z`, the square's `p², e, 2e` class by class mod 8 | `extras_perm`, `sqs_perm` (`Cover.lean`) |
+| `CoverSpec n` | `cover_spec` (with LN's `cover_of_exps`, `frameExps_perm_chains`) ; `cover_obl` |
+
+The proofs are counting arguments: each lemma is an equation between `List.count x` of the same
+runs, and `omega` adds them up. For the free-sixes variant: the six block and the R2/R3 split
+enter through `T6_exps'`, the two chain lemmas and the fields `hy0`, `hr2`, `hr3`, `dr3S`, `dwS`
+of `Lin`; `r3w_exps` and `free_exps` see them only through `Lin` and the names of the runs.
+
+### Notes for LN
+
+`cover_of_exps` (CoverCells) is used as is — thank you, its shape was right. `Slide/CoverV.lean`
+and `Slide/CoverO.lean` are not used: `Params.oChain_eq` / `vChain_eq` were already there
+(self-contained, from `Lin`, without LC's `PosBase`), with one-element blocks written as runs
+(`run P.sF 2 1`, `run P.e 2 P.ε`, …) so that the counts match syntactically. They are LEAN and
+harmless; delete them or keep them as an independent second derivation, your choice.
+
+### Notes for the owners (historical: written before the obligations were proved)
 
 * **Position** (LC). The fields are exactly what `Main`/`Cover` use. With `σ = sigma (2n)`,
   `τ = tau (2n)` (both odd, `omega` after `unfold sigma tau`) they imply the whole block order of
@@ -273,4 +340,4 @@ Parity, Bank); `CoverSpec` is the hypothesis `hnum`, tested by sorting.
 
 With the current layout that is 16 + 64 + 6·128 + 64 + 16 + 8 + 8 = 944 checks, 922 distinct
 n ≥ 4096 (22 values of 5120..5183 occur twice), all true. These are tests, not proofs: the largest
-tested n is 100 007, and nothing here replaces the open obligations.
+tested n is 100 007. They were the discovery stage; the statement for every n is the Lean theorem.

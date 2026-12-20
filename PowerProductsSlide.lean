@@ -103,6 +103,11 @@ import Certs.Range4025_4049
 import Certs.Range4050_4074
 import Certs.Range4075_4099
 import Slide.Main
+import Slide.Pack
+import Slide.Board
+import Slide.Position
+import Slide.Parity
+import Slide.Cover
 
 /-!
 # The Power Products conjecture via the slide design (reduction to the specs)
@@ -782,7 +787,19 @@ theorem power_products_of_slide_obligations (hPack : PackObl) (hBoard : BoardObl
   · exact slide_of_obligations count_obl hPack hBoard hPos hPar hCov hBank n
       (by unfold n₀; omega)
 
+/-- **The Power Products conjecture, by the slide design.** For every `n ≥ 3` there is a
+`Solution n`: two products of powers of equal value in which each of the numbers `1, …, 2n` is
+used exactly once, as a base or as an exponent (`PowerProducts.lean`, the immutable
+specification). Certificates for `3 ≤ n ≤ 4095`; for `n ≥ 4096` the slide design
+(`Slide/Layout.lean`) with the seven obligations of `Slide/Spec.lean`, all proved:
+`count_obl` (LA, `Slide/Main.lean`), `pack_obl`, `board_obl`, `parity_obl` (LN), `position_obl`,
+`bank_obl` (LC, `Slide/Position.lean`), `cover_obl` (LA, `Slide/Cover.lean`). -/
+theorem power_products_slide : PowerProductConjecture :=
+  power_products_of_slide_obligations pack_obl board_obl position_obl parity_obl cover_obl
+    bank_obl
+
 end PowerProducts
 
 #print axioms PowerProducts.power_products_of_slide_specs
 #print axioms PowerProducts.power_products_of_slide_obligations
+#print axioms PowerProducts.power_products_slide
