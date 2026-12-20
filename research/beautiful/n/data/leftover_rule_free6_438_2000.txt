@@ -1,0 +1,10 @@
+classes (n mod 8, number of odd free runs before the leftover is removed): count
+   (0, 1) 196
+   (1, 1) 195
+   (2, 2) 195
+   (3, 1) 195
+   (4, 1) 195
+   (5, 1) 195
+   (6, 0) 196
+   (7, 1) 196
+mismatches (tops of the odd runs != the removed elements): 0
