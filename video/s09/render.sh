@@ -80,9 +80,9 @@ times = [
     mid("S09_L4c", 0.93),
     mid("S09_L4d", 0.72),
     mid("S09_L4e", 0.74),
+    44.0,
     mid("S09_L5a", 0.72),
     mid("S09_L5b", 0.82),
-    44.0,
 ]
 print(",".join(f"{t:.2f}" for t in times))
 PY

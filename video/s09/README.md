@@ -50,7 +50,7 @@ No duplicate token is ever FadeIn'd; the n = 14 board fades out completely
 (audited “board14 cleared”) before the n = 37 board enters. The scene runs a
 live mobject audit at every checkpoint, writes `build/tile_audit.json`, and
 `qa_check.py` re-validates both ledgers, both final role sets, the required
-checkpoints and the drift (`+0.048 s`).
+checkpoints and the drift (`+0.015 s`).
 
 ## Mathematical data and verification
 
@@ -75,7 +75,7 @@ data file cannot silently render.
   reconstruct them exactly. The scripted 3 s pause after L4 is a real silence.
 - `align_words.py` writes per-word timestamps (`faster-whisper base.en`); the
   scene schedules every reveal with `_cue(segment, word)`.
-- Measured drift: scene clock 52.667 s vs timeline 52.619 s (+0.048 s).
+- Measured drift (final render): scene clock 52.633 s vs timeline 52.619 s (+0.015 s).
 
 ## Rendering
 
