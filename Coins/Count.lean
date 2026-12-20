@@ -3,8 +3,8 @@ import Coins.Spec
 /-!
 # Coins — Lemma C3: class counts of column heights (agent LC), and `count_obl`
 
-Everything up to `log_mul_le` is a **verbatim copy of `Slide/Count.lean`** (agent LC), in the
-namespace `PowerProducts.Coins`, so that `Coins/` does not import `Slide/`. The last section
+Everything up to `log_mul_le` is a **verbatim copy of `Slide/Count.lean`** (agent LC), put in
+the namespace `PowerProducts.Coins`, so that `Coins/` does not import `Slide/`. The last section
 (`useC`, `countP_useC_ne`, `count_spec`, `count_obl`; agent LF) transfers `count_adjusted` with
 `j = 2` to the demand `T, F, H` of `Coins/Layout.lean` (columns `m ≥ 3`, column `p` one cell
 shorter when `d = −1`).
