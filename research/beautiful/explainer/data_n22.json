@@ -1,0 +1,723 @@
+{
+ "n": 22,
+ "N": 44,
+ "source": {
+  "branch": "exp/example-coins",
+  "commit": "a12a6ee",
+  "file": "Example/CoinsRule.lean",
+  "namespace": "PowerProducts.Example.CoinsRule.N22",
+  "theorems": [
+   "example_main",
+   "lay_eq",
+   "rule_eq",
+   "cr_eq",
+   "LR_eq",
+   "torques_eq",
+   "lhs_eq",
+   "rhs_eq",
+   "solution"
+  ],
+  "status": "LEAN literals; re-checked exactly by make_data.py"
+ },
+ "layout": {
+  "d": 1,
+  "sigma": 13,
+  "p": 5,
+  "T": 3,
+  "F": 0,
+  "H": 0,
+  "Delta": 8,
+  "bank_coins": 2,
+  "crumb_torque": 26
+ },
+ "rule": {
+  "R0": 34,
+  "switch": false,
+  "R1": 34,
+  "notes": 2,
+  "change_after_notes": 2,
+  "coins_paying": 2
+ },
+ "ladder_O": [
+  13,
+  15,
+  17,
+  19,
+  21,
+  23,
+  25,
+  27,
+  29,
+  31,
+  33,
+  35,
+  37,
+  39,
+  41,
+  43
+ ],
+ "ladder_V": [
+  26,
+  30,
+  34,
+  38,
+  42
+ ],
+ "blocks_with_final_sides": [
+  {
+   "index": 0,
+   "kind": "triple",
+   "members_bottom_to_top": [
+    {
+     "exp": 13,
+     "side": "R"
+    },
+    {
+     "exp": 34,
+     "side": "L"
+    },
+    {
+     "exp": 21,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -8
+  },
+  {
+   "index": 1,
+   "kind": "triple",
+   "members_bottom_to_top": [
+    {
+     "exp": 15,
+     "side": "R"
+    },
+    {
+     "exp": 38,
+     "side": "L"
+    },
+    {
+     "exp": 23,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -8
+  },
+  {
+   "index": 2,
+   "kind": "triple",
+   "members_bottom_to_top": [
+    {
+     "exp": 17,
+     "side": "R"
+    },
+    {
+     "exp": 42,
+     "side": "L"
+    },
+    {
+     "exp": 25,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -8
+  },
+  {
+   "index": 3,
+   "kind": "coin",
+   "members_bottom_to_top": [
+    {
+     "exp": 27,
+     "side": "R"
+    },
+    {
+     "exp": 29,
+     "side": "L"
+    },
+    {
+     "exp": 31,
+     "side": "L"
+    },
+    {
+     "exp": 33,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -8
+  },
+  {
+   "index": 4,
+   "kind": "coin",
+   "members_bottom_to_top": [
+    {
+     "exp": 39,
+     "side": "R"
+    },
+    {
+     "exp": 35,
+     "side": "L"
+    },
+    {
+     "exp": 41,
+     "side": "L"
+    },
+    {
+     "exp": 37,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 6
+  }
+ ],
+ "crumbs": [
+  {
+   "exp": 43,
+   "cell": 1,
+   "level": 0,
+   "side": "L",
+   "torque": 0
+  },
+  {
+   "exp": 32,
+   "cell": 2,
+   "level": 1,
+   "side": "R",
+   "torque": -32
+  },
+  {
+   "exp": 30,
+   "cell": 4,
+   "level": 2,
+   "side": "L",
+   "torque": 60
+  },
+  {
+   "exp": 26,
+   "cell": 8,
+   "level": 3,
+   "side": "R",
+   "torque": -78
+  },
+  {
+   "exp": 19,
+   "cell": 16,
+   "level": 4,
+   "side": "L",
+   "torque": 76
+  }
+ ],
+ "square_pair": null,
+ "lhs": [
+  [
+   6,
+   29
+  ],
+  [
+   12,
+   31
+  ],
+  [
+   10,
+   35
+  ],
+  [
+   20,
+   41
+  ],
+  [
+   14,
+   34
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   22,
+   42
+  ],
+  [
+   1,
+   43
+  ],
+  [
+   4,
+   30
+  ],
+  [
+   16,
+   19
+  ]
+ ],
+ "rhs": [
+  [
+   3,
+   27
+  ],
+  [
+   24,
+   33
+  ],
+  [
+   5,
+   39
+  ],
+  [
+   40,
+   37
+  ],
+  [
+   7,
+   13
+  ],
+  [
+   28,
+   21
+  ],
+  [
+   9,
+   15
+  ],
+  [
+   36,
+   23
+  ],
+  [
+   11,
+   17
+  ],
+  [
+   44,
+   25
+  ],
+  [
+   2,
+   32
+  ],
+  [
+   8,
+   26
+  ]
+ ],
+ "columns": {
+  "1": {
+   "cells": [
+    {
+     "cell": 1,
+     "level": 0,
+     "exp": 43,
+     "side": "L"
+    },
+    {
+     "cell": 2,
+     "level": 1,
+     "exp": 32,
+     "side": "R"
+    },
+    {
+     "cell": 4,
+     "level": 2,
+     "exp": 30,
+     "side": "L"
+    },
+    {
+     "cell": 8,
+     "level": 3,
+     "exp": 26,
+     "side": "R"
+    },
+    {
+     "cell": 16,
+     "level": 4,
+     "exp": 19,
+     "side": "L"
+    }
+   ],
+   "signed_sum": 34,
+   "torque": 26
+  },
+  "3": {
+   "cells": [
+    {
+     "cell": 3,
+     "level": 0,
+     "exp": 27,
+     "side": "R"
+    },
+    {
+     "cell": 6,
+     "level": 1,
+     "exp": 29,
+     "side": "L"
+    },
+    {
+     "cell": 12,
+     "level": 2,
+     "exp": 31,
+     "side": "L"
+    },
+    {
+     "cell": 24,
+     "level": 3,
+     "exp": 33,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -8
+  },
+  "5": {
+   "cells": [
+    {
+     "cell": 5,
+     "level": 0,
+     "exp": 39,
+     "side": "R"
+    },
+    {
+     "cell": 10,
+     "level": 1,
+     "exp": 35,
+     "side": "L"
+    },
+    {
+     "cell": 20,
+     "level": 2,
+     "exp": 41,
+     "side": "L"
+    },
+    {
+     "cell": 40,
+     "level": 3,
+     "exp": 37,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 6
+  },
+  "7": {
+   "cells": [
+    {
+     "cell": 7,
+     "level": 0,
+     "exp": 13,
+     "side": "R"
+    },
+    {
+     "cell": 14,
+     "level": 1,
+     "exp": 34,
+     "side": "L"
+    },
+    {
+     "cell": 28,
+     "level": 2,
+     "exp": 21,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -8
+  },
+  "9": {
+   "cells": [
+    {
+     "cell": 9,
+     "level": 0,
+     "exp": 15,
+     "side": "R"
+    },
+    {
+     "cell": 18,
+     "level": 1,
+     "exp": 38,
+     "side": "L"
+    },
+    {
+     "cell": 36,
+     "level": 2,
+     "exp": 23,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -8
+  },
+  "11": {
+   "cells": [
+    {
+     "cell": 11,
+     "level": 0,
+     "exp": 17,
+     "side": "R"
+    },
+    {
+     "cell": 22,
+     "level": 1,
+     "exp": 42,
+     "side": "L"
+    },
+    {
+     "cell": 44,
+     "level": 2,
+     "exp": 25,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -8
+  }
+ },
+ "board_roles": {
+  "1": {
+   "role": "base",
+   "column": 1,
+   "level": 0
+  },
+  "2": {
+   "role": "base",
+   "column": 1,
+   "level": 1
+  },
+  "3": {
+   "role": "base",
+   "column": 3,
+   "level": 0
+  },
+  "4": {
+   "role": "base",
+   "column": 1,
+   "level": 2
+  },
+  "5": {
+   "role": "base",
+   "column": 5,
+   "level": 0
+  },
+  "6": {
+   "role": "base",
+   "column": 3,
+   "level": 1
+  },
+  "7": {
+   "role": "base",
+   "column": 7,
+   "level": 0
+  },
+  "8": {
+   "role": "base",
+   "column": 1,
+   "level": 3
+  },
+  "9": {
+   "role": "base",
+   "column": 9,
+   "level": 0
+  },
+  "10": {
+   "role": "base",
+   "column": 5,
+   "level": 1
+  },
+  "11": {
+   "role": "base",
+   "column": 11,
+   "level": 0
+  },
+  "12": {
+   "role": "base",
+   "column": 3,
+   "level": 2
+  },
+  "13": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#0"
+  },
+  "14": {
+   "role": "base",
+   "column": 7,
+   "level": 1
+  },
+  "15": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#1"
+  },
+  "16": {
+   "role": "base",
+   "column": 1,
+   "level": 4
+  },
+  "17": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#2"
+  },
+  "18": {
+   "role": "base",
+   "column": 9,
+   "level": 1
+  },
+  "19": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "crumb"
+  },
+  "20": {
+   "role": "base",
+   "column": 5,
+   "level": 2
+  },
+  "21": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#0"
+  },
+  "22": {
+   "role": "base",
+   "column": 11,
+   "level": 1
+  },
+  "23": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#1"
+  },
+  "24": {
+   "role": "base",
+   "column": 3,
+   "level": 3
+  },
+  "25": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#2"
+  },
+  "26": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "crumb"
+  },
+  "27": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#3"
+  },
+  "28": {
+   "role": "base",
+   "column": 7,
+   "level": 2
+  },
+  "29": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#3"
+  },
+  "30": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "crumb"
+  },
+  "31": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#3"
+  },
+  "32": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "crumb"
+  },
+  "33": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#3"
+  },
+  "34": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "triple#0"
+  },
+  "35": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#4"
+  },
+  "36": {
+   "role": "base",
+   "column": 9,
+   "level": 2
+  },
+  "37": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#4"
+  },
+  "38": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "triple#1"
+  },
+  "39": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#4"
+  },
+  "40": {
+   "role": "base",
+   "column": 5,
+   "level": 3
+  },
+  "41": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#4"
+  },
+  "42": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "triple#2"
+  },
+  "43": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "crumb"
+  },
+  "44": {
+   "role": "base",
+   "column": 11,
+   "level": 2
+  }
+ },
+ "checks": {
+  "product_digits": 329,
+  "prime_exponents": {
+   "2": {
+    "left": 458,
+    "right": 458
+   },
+   "3": {
+    "left": 136,
+    "right": 136
+   },
+   "5": {
+    "left": 76,
+    "right": 76
+   },
+   "7": {
+    "left": 34,
+    "right": 34
+   },
+   "11": {
+    "left": 42,
+    "right": 42
+   }
+  }
+ }
+}

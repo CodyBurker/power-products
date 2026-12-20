@@ -1,0 +1,67 @@
+{
+ "n": 4096,
+ "N": 8192,
+ "T": 546,
+ "F": 136,
+ "H": 68,
+ "Delta": 1092,
+ "status": "ILLUSTRATION / TESTED (builder of review/cold_coins_rule, Coins/Layout formulas)",
+ "O": {
+  "bottom": 2049,
+  "top": 8191,
+  "members": 3072,
+  "x_strip": [
+   2049,
+   3139,
+   546
+  ],
+  "y_strip": [
+   3141,
+   4231,
+   546
+  ],
+  "fives_abc": [
+   4233,
+   5047,
+   408
+  ],
+  "six_O_dominoes": [
+   5597,
+   6139,
+   272
+  ],
+  "fives_d": [
+   6141,
+   6411,
+   136
+  ]
+ },
+ "V": {
+  "bottom": 4098,
+  "top": 8190,
+  "members": 1024,
+  "six_V_dominoes": [
+   4098,
+   4638,
+   136
+  ],
+  "triples_w": [
+   5190,
+   7370,
+   546
+  ],
+  "fives_w": [
+   7374,
+   7914,
+   136
+  ],
+  "free_above_fives_w": 69
+ },
+ "builder_log": [
+  "n=4096 N=8192 d=0 T=546 F=136 H=68 Delta=1092 a0=2049 b0=4098 p=None",
+  "  O runs [(5049, 5595), (6413, 8191)]  V runs [(4642, 5186), (7918, 8190)]",
+  "  crumbs [8190, 5186] (cells 14)",
+  "  R0=-7778",
+  "  R1=-7778 notes=4 r=958"
+ ]
+}

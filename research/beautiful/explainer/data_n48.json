@@ -1,0 +1,1476 @@
+{
+ "n": 48,
+ "N": 96,
+ "source": {
+  "branch": "exp/example-coins",
+  "commit": "a12a6ee",
+  "file": "Example/CoinsRule.lean",
+  "namespace": "PowerProducts.Example.CoinsRule.N48",
+  "theorems": [
+   "example_main",
+   "lay_eq",
+   "rule_eq",
+   "cr_eq",
+   "LR_eq",
+   "torques_eq",
+   "lhs_eq",
+   "rhs_eq",
+   "solution"
+  ],
+  "status": "LEAN literals; re-checked exactly by make_data.py"
+ },
+ "layout": {
+  "d": 0,
+  "sigma": 25,
+  "p": 9,
+  "T": 6,
+  "F": 1,
+  "H": 1,
+  "Delta": 12,
+  "bank_coins": 3,
+  "crumb_torque": 26
+ },
+ "rule": {
+  "R0": 145,
+  "switch": true,
+  "R1": 28,
+  "notes": 1,
+  "change_after_notes": 4,
+  "coins_paying": 2
+ },
+ "ladder_O": [
+  25,
+  27,
+  29,
+  31,
+  33,
+  35,
+  37,
+  39,
+  41,
+  43,
+  45,
+  47,
+  49,
+  51,
+  53,
+  55,
+  57,
+  59,
+  61,
+  63,
+  65,
+  67,
+  69,
+  71,
+  73,
+  75,
+  77,
+  79,
+  81,
+  83,
+  85,
+  87,
+  89,
+  91,
+  93,
+  95
+ ],
+ "ladder_V": [
+  50,
+  54,
+  58,
+  62,
+  66,
+  70,
+  74,
+  78,
+  82,
+  86,
+  90,
+  94
+ ],
+ "blocks_with_final_sides": [
+  {
+   "index": 0,
+   "kind": "triple",
+   "members_bottom_to_top": [
+    {
+     "exp": 25,
+     "side": "R"
+    },
+    {
+     "exp": 62,
+     "side": "L"
+    },
+    {
+     "exp": 37,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -12
+  },
+  {
+   "index": 1,
+   "kind": "triple",
+   "members_bottom_to_top": [
+    {
+     "exp": 27,
+     "side": "R"
+    },
+    {
+     "exp": 66,
+     "side": "L"
+    },
+    {
+     "exp": 39,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -12
+  },
+  {
+   "index": 2,
+   "kind": "triple",
+   "members_bottom_to_top": [
+    {
+     "exp": 29,
+     "side": "L"
+    },
+    {
+     "exp": 70,
+     "side": "R"
+    },
+    {
+     "exp": 41,
+     "side": "L"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 12
+  },
+  {
+   "index": 3,
+   "kind": "triple",
+   "members_bottom_to_top": [
+    {
+     "exp": 31,
+     "side": "R"
+    },
+    {
+     "exp": 74,
+     "side": "L"
+    },
+    {
+     "exp": 43,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -12
+  },
+  {
+   "index": 4,
+   "kind": "triple",
+   "members_bottom_to_top": [
+    {
+     "exp": 33,
+     "side": "L"
+    },
+    {
+     "exp": 78,
+     "side": "R"
+    },
+    {
+     "exp": 45,
+     "side": "L"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 12
+  },
+  {
+   "index": 5,
+   "kind": "triple",
+   "members_bottom_to_top": [
+    {
+     "exp": 82,
+     "side": "L"
+    },
+    {
+     "exp": 35,
+     "side": "R"
+    },
+    {
+     "exp": 47,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -129
+  },
+  {
+   "index": 6,
+   "kind": "five",
+   "members_bottom_to_top": [
+    {
+     "exp": 49,
+     "side": "L"
+    },
+    {
+     "exp": 67,
+     "side": "R"
+    },
+    {
+     "exp": 51,
+     "side": "L"
+    },
+    {
+     "exp": 86,
+     "side": "R"
+    },
+    {
+     "exp": 53,
+     "side": "L"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -11
+  },
+  {
+   "index": 7,
+   "kind": "six",
+   "members_bottom_to_top": [
+    {
+     "exp": 50,
+     "side": "R"
+    },
+    {
+     "exp": 54,
+     "side": "L"
+    },
+    {
+     "exp": 65,
+     "side": "R"
+    },
+    {
+     "exp": 63,
+     "side": "L"
+    },
+    {
+     "exp": 61,
+     "side": "R"
+    },
+    {
+     "exp": 59,
+     "side": "L"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 164
+  },
+  {
+   "index": 8,
+   "kind": "domino_quad",
+   "members_bottom_to_top": [
+    {
+     "exp": 57,
+     "side": "R"
+    },
+    {
+     "exp": 55,
+     "side": "L"
+    },
+    {
+     "exp": 95,
+     "side": "L"
+    },
+    {
+     "exp": 93,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -34
+  },
+  {
+   "index": 9,
+   "kind": "coin",
+   "members_bottom_to_top": [
+    {
+     "exp": 69,
+     "side": "R"
+    },
+    {
+     "exp": 73,
+     "side": "L"
+    },
+    {
+     "exp": 71,
+     "side": "L"
+    },
+    {
+     "exp": 75,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -10
+  },
+  {
+   "index": 10,
+   "kind": "coin",
+   "members_bottom_to_top": [
+    {
+     "exp": 81,
+     "side": "R"
+    },
+    {
+     "exp": 77,
+     "side": "L"
+    },
+    {
+     "exp": 83,
+     "side": "L"
+    },
+    {
+     "exp": 79,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 6
+  },
+  {
+   "index": 11,
+   "kind": "coin",
+   "members_bottom_to_top": [
+    {
+     "exp": 87,
+     "side": "R"
+    },
+    {
+     "exp": 85,
+     "side": "L"
+    },
+    {
+     "exp": 91,
+     "side": "L"
+    },
+    {
+     "exp": 89,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 0
+  }
+ ],
+ "crumbs": [
+  {
+   "exp": 94,
+   "cell": 1,
+   "level": 0,
+   "side": "L",
+   "torque": 0
+  },
+  {
+   "exp": 90,
+   "cell": 2,
+   "level": 1,
+   "side": "R",
+   "torque": -90
+  },
+  {
+   "exp": 58,
+   "cell": 4,
+   "level": 2,
+   "side": "L",
+   "torque": 116
+  }
+ ],
+ "square_pair": null,
+ "lhs": [
+  [
+   16,
+   55
+  ],
+  [
+   32,
+   95
+  ],
+  [
+   6,
+   54
+  ],
+  [
+   24,
+   63
+  ],
+  [
+   96,
+   59
+  ],
+  [
+   5,
+   49
+  ],
+  [
+   20,
+   51
+  ],
+  [
+   80,
+   53
+  ],
+  [
+   14,
+   73
+  ],
+  [
+   28,
+   71
+  ],
+  [
+   18,
+   77
+  ],
+  [
+   36,
+   83
+  ],
+  [
+   22,
+   85
+  ],
+  [
+   44,
+   91
+  ],
+  [
+   26,
+   62
+  ],
+  [
+   30,
+   66
+  ],
+  [
+   17,
+   29
+  ],
+  [
+   68,
+   41
+  ],
+  [
+   38,
+   74
+  ],
+  [
+   21,
+   33
+  ],
+  [
+   84,
+   45
+  ],
+  [
+   23,
+   82
+  ],
+  [
+   1,
+   94
+  ],
+  [
+   4,
+   58
+  ]
+ ],
+ "rhs": [
+  [
+   8,
+   57
+  ],
+  [
+   64,
+   93
+  ],
+  [
+   3,
+   50
+  ],
+  [
+   12,
+   65
+  ],
+  [
+   48,
+   61
+  ],
+  [
+   10,
+   67
+  ],
+  [
+   40,
+   86
+  ],
+  [
+   7,
+   69
+  ],
+  [
+   56,
+   75
+  ],
+  [
+   9,
+   81
+  ],
+  [
+   72,
+   79
+  ],
+  [
+   11,
+   87
+  ],
+  [
+   88,
+   89
+  ],
+  [
+   13,
+   25
+  ],
+  [
+   52,
+   37
+  ],
+  [
+   15,
+   27
+  ],
+  [
+   60,
+   39
+  ],
+  [
+   34,
+   70
+  ],
+  [
+   19,
+   31
+  ],
+  [
+   76,
+   43
+  ],
+  [
+   42,
+   78
+  ],
+  [
+   46,
+   35
+  ],
+  [
+   92,
+   47
+  ],
+  [
+   2,
+   90
+  ]
+ ],
+ "columns": {
+  "1": {
+   "cells": [
+    {
+     "cell": 1,
+     "level": 0,
+     "exp": 94,
+     "side": "L"
+    },
+    {
+     "cell": 2,
+     "level": 1,
+     "exp": 90,
+     "side": "R"
+    },
+    {
+     "cell": 4,
+     "level": 2,
+     "exp": 58,
+     "side": "L"
+    },
+    {
+     "cell": 8,
+     "level": 3,
+     "exp": 57,
+     "side": "R"
+    },
+    {
+     "cell": 16,
+     "level": 4,
+     "exp": 55,
+     "side": "L"
+    },
+    {
+     "cell": 32,
+     "level": 5,
+     "exp": 95,
+     "side": "L"
+    },
+    {
+     "cell": 64,
+     "level": 6,
+     "exp": 93,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 62,
+   "torque": -8
+  },
+  "3": {
+   "cells": [
+    {
+     "cell": 3,
+     "level": 0,
+     "exp": 50,
+     "side": "R"
+    },
+    {
+     "cell": 6,
+     "level": 1,
+     "exp": 54,
+     "side": "L"
+    },
+    {
+     "cell": 12,
+     "level": 2,
+     "exp": 65,
+     "side": "R"
+    },
+    {
+     "cell": 24,
+     "level": 3,
+     "exp": 63,
+     "side": "L"
+    },
+    {
+     "cell": 48,
+     "level": 4,
+     "exp": 61,
+     "side": "R"
+    },
+    {
+     "cell": 96,
+     "level": 5,
+     "exp": 59,
+     "side": "L"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 164
+  },
+  "5": {
+   "cells": [
+    {
+     "cell": 5,
+     "level": 0,
+     "exp": 49,
+     "side": "L"
+    },
+    {
+     "cell": 10,
+     "level": 1,
+     "exp": 67,
+     "side": "R"
+    },
+    {
+     "cell": 20,
+     "level": 2,
+     "exp": 51,
+     "side": "L"
+    },
+    {
+     "cell": 40,
+     "level": 3,
+     "exp": 86,
+     "side": "R"
+    },
+    {
+     "cell": 80,
+     "level": 4,
+     "exp": 53,
+     "side": "L"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -11
+  },
+  "7": {
+   "cells": [
+    {
+     "cell": 7,
+     "level": 0,
+     "exp": 69,
+     "side": "R"
+    },
+    {
+     "cell": 14,
+     "level": 1,
+     "exp": 73,
+     "side": "L"
+    },
+    {
+     "cell": 28,
+     "level": 2,
+     "exp": 71,
+     "side": "L"
+    },
+    {
+     "cell": 56,
+     "level": 3,
+     "exp": 75,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -10
+  },
+  "9": {
+   "cells": [
+    {
+     "cell": 9,
+     "level": 0,
+     "exp": 81,
+     "side": "R"
+    },
+    {
+     "cell": 18,
+     "level": 1,
+     "exp": 77,
+     "side": "L"
+    },
+    {
+     "cell": 36,
+     "level": 2,
+     "exp": 83,
+     "side": "L"
+    },
+    {
+     "cell": 72,
+     "level": 3,
+     "exp": 79,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 6
+  },
+  "11": {
+   "cells": [
+    {
+     "cell": 11,
+     "level": 0,
+     "exp": 87,
+     "side": "R"
+    },
+    {
+     "cell": 22,
+     "level": 1,
+     "exp": 85,
+     "side": "L"
+    },
+    {
+     "cell": 44,
+     "level": 2,
+     "exp": 91,
+     "side": "L"
+    },
+    {
+     "cell": 88,
+     "level": 3,
+     "exp": 89,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 0
+  },
+  "13": {
+   "cells": [
+    {
+     "cell": 13,
+     "level": 0,
+     "exp": 25,
+     "side": "R"
+    },
+    {
+     "cell": 26,
+     "level": 1,
+     "exp": 62,
+     "side": "L"
+    },
+    {
+     "cell": 52,
+     "level": 2,
+     "exp": 37,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -12
+  },
+  "15": {
+   "cells": [
+    {
+     "cell": 15,
+     "level": 0,
+     "exp": 27,
+     "side": "R"
+    },
+    {
+     "cell": 30,
+     "level": 1,
+     "exp": 66,
+     "side": "L"
+    },
+    {
+     "cell": 60,
+     "level": 2,
+     "exp": 39,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -12
+  },
+  "17": {
+   "cells": [
+    {
+     "cell": 17,
+     "level": 0,
+     "exp": 29,
+     "side": "L"
+    },
+    {
+     "cell": 34,
+     "level": 1,
+     "exp": 70,
+     "side": "R"
+    },
+    {
+     "cell": 68,
+     "level": 2,
+     "exp": 41,
+     "side": "L"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 12
+  },
+  "19": {
+   "cells": [
+    {
+     "cell": 19,
+     "level": 0,
+     "exp": 31,
+     "side": "R"
+    },
+    {
+     "cell": 38,
+     "level": 1,
+     "exp": 74,
+     "side": "L"
+    },
+    {
+     "cell": 76,
+     "level": 2,
+     "exp": 43,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -12
+  },
+  "21": {
+   "cells": [
+    {
+     "cell": 21,
+     "level": 0,
+     "exp": 33,
+     "side": "L"
+    },
+    {
+     "cell": 42,
+     "level": 1,
+     "exp": 78,
+     "side": "R"
+    },
+    {
+     "cell": 84,
+     "level": 2,
+     "exp": 45,
+     "side": "L"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": 12
+  },
+  "23": {
+   "cells": [
+    {
+     "cell": 23,
+     "level": 0,
+     "exp": 82,
+     "side": "L"
+    },
+    {
+     "cell": 46,
+     "level": 1,
+     "exp": 35,
+     "side": "R"
+    },
+    {
+     "cell": 92,
+     "level": 2,
+     "exp": 47,
+     "side": "R"
+    }
+   ],
+   "signed_sum": 0,
+   "torque": -129
+  }
+ },
+ "board_roles": {
+  "1": {
+   "role": "base",
+   "column": 1,
+   "level": 0
+  },
+  "2": {
+   "role": "base",
+   "column": 1,
+   "level": 1
+  },
+  "3": {
+   "role": "base",
+   "column": 3,
+   "level": 0
+  },
+  "4": {
+   "role": "base",
+   "column": 1,
+   "level": 2
+  },
+  "5": {
+   "role": "base",
+   "column": 5,
+   "level": 0
+  },
+  "6": {
+   "role": "base",
+   "column": 3,
+   "level": 1
+  },
+  "7": {
+   "role": "base",
+   "column": 7,
+   "level": 0
+  },
+  "8": {
+   "role": "base",
+   "column": 1,
+   "level": 3
+  },
+  "9": {
+   "role": "base",
+   "column": 9,
+   "level": 0
+  },
+  "10": {
+   "role": "base",
+   "column": 5,
+   "level": 1
+  },
+  "11": {
+   "role": "base",
+   "column": 11,
+   "level": 0
+  },
+  "12": {
+   "role": "base",
+   "column": 3,
+   "level": 2
+  },
+  "13": {
+   "role": "base",
+   "column": 13,
+   "level": 0
+  },
+  "14": {
+   "role": "base",
+   "column": 7,
+   "level": 1
+  },
+  "15": {
+   "role": "base",
+   "column": 15,
+   "level": 0
+  },
+  "16": {
+   "role": "base",
+   "column": 1,
+   "level": 4
+  },
+  "17": {
+   "role": "base",
+   "column": 17,
+   "level": 0
+  },
+  "18": {
+   "role": "base",
+   "column": 9,
+   "level": 1
+  },
+  "19": {
+   "role": "base",
+   "column": 19,
+   "level": 0
+  },
+  "20": {
+   "role": "base",
+   "column": 5,
+   "level": 2
+  },
+  "21": {
+   "role": "base",
+   "column": 21,
+   "level": 0
+  },
+  "22": {
+   "role": "base",
+   "column": 11,
+   "level": 1
+  },
+  "23": {
+   "role": "base",
+   "column": 23,
+   "level": 0
+  },
+  "24": {
+   "role": "base",
+   "column": 3,
+   "level": 3
+  },
+  "25": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#0"
+  },
+  "26": {
+   "role": "base",
+   "column": 13,
+   "level": 1
+  },
+  "27": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#1"
+  },
+  "28": {
+   "role": "base",
+   "column": 7,
+   "level": 2
+  },
+  "29": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#2"
+  },
+  "30": {
+   "role": "base",
+   "column": 15,
+   "level": 1
+  },
+  "31": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#3"
+  },
+  "32": {
+   "role": "base",
+   "column": 1,
+   "level": 5
+  },
+  "33": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#4"
+  },
+  "34": {
+   "role": "base",
+   "column": 17,
+   "level": 1
+  },
+  "35": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#5"
+  },
+  "36": {
+   "role": "base",
+   "column": 9,
+   "level": 2
+  },
+  "37": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#0"
+  },
+  "38": {
+   "role": "base",
+   "column": 19,
+   "level": 1
+  },
+  "39": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#1"
+  },
+  "40": {
+   "role": "base",
+   "column": 5,
+   "level": 3
+  },
+  "41": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#2"
+  },
+  "42": {
+   "role": "base",
+   "column": 21,
+   "level": 1
+  },
+  "43": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#3"
+  },
+  "44": {
+   "role": "base",
+   "column": 11,
+   "level": 2
+  },
+  "45": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#4"
+  },
+  "46": {
+   "role": "base",
+   "column": 23,
+   "level": 1
+  },
+  "47": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "triple#5"
+  },
+  "48": {
+   "role": "base",
+   "column": 3,
+   "level": 4
+  },
+  "49": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "five#6"
+  },
+  "50": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "six#7"
+  },
+  "51": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "five#6"
+  },
+  "52": {
+   "role": "base",
+   "column": 13,
+   "level": 2
+  },
+  "53": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "five#6"
+  },
+  "54": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "six#7"
+  },
+  "55": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "domino_quad#8"
+  },
+  "56": {
+   "role": "base",
+   "column": 7,
+   "level": 3
+  },
+  "57": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "domino_quad#8"
+  },
+  "58": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "crumb"
+  },
+  "59": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "six#7"
+  },
+  "60": {
+   "role": "base",
+   "column": 15,
+   "level": 2
+  },
+  "61": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "six#7"
+  },
+  "62": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "triple#0"
+  },
+  "63": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "six#7"
+  },
+  "64": {
+   "role": "base",
+   "column": 1,
+   "level": 6
+  },
+  "65": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "six#7"
+  },
+  "66": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "triple#1"
+  },
+  "67": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "five#6"
+  },
+  "68": {
+   "role": "base",
+   "column": 17,
+   "level": 2
+  },
+  "69": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#9"
+  },
+  "70": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "triple#2"
+  },
+  "71": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#9"
+  },
+  "72": {
+   "role": "base",
+   "column": 9,
+   "level": 3
+  },
+  "73": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#9"
+  },
+  "74": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "triple#3"
+  },
+  "75": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#9"
+  },
+  "76": {
+   "role": "base",
+   "column": 19,
+   "level": 2
+  },
+  "77": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#10"
+  },
+  "78": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "triple#4"
+  },
+  "79": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#10"
+  },
+  "80": {
+   "role": "base",
+   "column": 5,
+   "level": 4
+  },
+  "81": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#10"
+  },
+  "82": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "triple#5"
+  },
+  "83": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#10"
+  },
+  "84": {
+   "role": "base",
+   "column": 21,
+   "level": 2
+  },
+  "85": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#11"
+  },
+  "86": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "five#6"
+  },
+  "87": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#11"
+  },
+  "88": {
+   "role": "base",
+   "column": 11,
+   "level": 3
+  },
+  "89": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#11"
+  },
+  "90": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "crumb"
+  },
+  "91": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "coin#11"
+  },
+  "92": {
+   "role": "base",
+   "column": 23,
+   "level": 2
+  },
+  "93": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "domino_quad#8"
+  },
+  "94": {
+   "role": "exponent",
+   "ladder": "V",
+   "tile": "crumb"
+  },
+  "95": {
+   "role": "exponent",
+   "ladder": "O",
+   "tile": "domino_quad#8"
+  },
+  "96": {
+   "role": "base",
+   "column": 3,
+   "level": 5
+  }
+ },
+ "checks": {
+  "product_digits": 2023,
+  "prime_exponents": {
+   "2": {
+    "left": 2762,
+    "right": 2762
+   },
+   "3": {
+    "left": 640,
+    "right": 640
+   },
+   "5": {
+    "left": 219,
+    "right": 219
+   },
+   "7": {
+    "left": 222,
+    "right": 222
+   },
+   "11": {
+    "left": 176,
+    "right": 176
+   },
+   "13": {
+    "left": 62,
+    "right": 62
+   },
+   "17": {
+    "left": 70,
+    "right": 70
+   },
+   "19": {
+    "left": 74,
+    "right": 74
+   },
+   "23": {
+    "left": 82,
+    "right": 82
+   }
+  }
+ }
+}
