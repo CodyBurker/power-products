@@ -1,0 +1,27 @@
+== (a) spec checksum, untouched existing proof, untouched frame
+PowerProducts.lean: OK
+   ok: existing proof identical to origin/master (930b00c); LN/ identical to origin/exp/slide-lean (1d9d65b)
+== (b) build
+   ok: 10 modules of Coins/
+   ok: PowerProductsCoins
+== (c) placeholder scan
+   ok: 15 files clean
+== (d) imports and axiom audit
+   ok: imports stay inside Coins/, FC/{Frame,Crumbs,Shed,Greedy}, LN/ (no Slide/, no Free6/)
+'PowerProducts.FC.solution_of_inventory_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.FC.solution_of_crumbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.FC.solution_of_crumbs_unsorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Coins.solution_of_specs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Coins.coins_of_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.power_products_coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+   ok: 183 theorems, axioms within {propext, Classical.choice, Quot.sound}
+== (e) obligations
+   proved: CountObl (Coins.count_obl)
+   proved: PositionObl (Coins.position_obl)
+   proved: CapacityObl (Coins.capacity_obl)
+   proved: CoverObl (Coins.cover_obl)
+   proved: BalanceObl (Coins.balance_obl)
+   Coins.coins_solutions : ∀ n, 4096 ≤ n → Nonempty (Solution n) is PROVED
+   power_products_coins : PowerProductConjecture is PROVED (unconditional)
+ALL COINS CHECKS PASSED (--full)
+EXIT 0

@@ -46,7 +46,7 @@ complexity moved; tally (moves / choices / constants / exceptions / hidden).
 | Single-slide (SS) | DS | TESTED (every n ∈ [2001, 12000], samples to 300000; fails below 870) | — | active candidate |
 | Paired fives / pairs (owner's lead `PAIRED_FIVES.md`; B, exp/adj6-b-symmetry 2884b11, `b6/PAIRED_FIVES_EVAL.md`, `CANDIDATE_PAIRS.md`) | owner, B | **local lemma LEAN** (`b6/lean/PairedFives.lean`: both signed sums, both torques equal, the flip, the ten exponents distinct, for all d and x; orchestrator's check 06:00 UTC: no errors, standard axioms). Also LEAN: paired sixes (twelve consecutive odd numbers = a six and its mirror), constant torque of slide and fold triples, steelyard lemma. Global: TESTED on the Free Sixes layout (39..4200, no search): last failure 437 as Free Sixes, never a re-cut; with two "cut" rules (8 = 3 + 5, 6 = 3 + 3 on one column for odd F or H) last failure 525; identities alone (no balance stage) exact only for n ≡ 7, 8, 14 (mod 16) | B's own deltas, not N's count | **B: pursue.** Removes b + 4, the domino island, pairs of difference 4, the re-cut, the V-domino six; price: two cut rules, a new layout layer in Lean. Not class-free on its own: a lone set of ≤ 5 tiles by n mod 16 and dominoes Θ(N) apart keep greedy + bank. **Orchestrator: pursue in combination with the free column** (which removes exactly those parity leftovers); decision on adoption at S1; nothing adopted before end-to-end Lean. |
 | Coin grid, pure (tiles in fours, + − − +) | orchestrator, K (`k6/INITIAL.md`) | TESTED every n ∈ [1442, 9000]; identities LEAN | ≈ 32 (K) | **killed as stand-alone**: balance and leftovers go, but a seam of residue rules (loose exponent, trims, bottom six, two head trades, alignment bit, 4²) comes in |
-| **Coins, crumbs, change** (one slide, run fives, sixes, coins, crumbs on column 1, notes + change) | K + C (exp/adj6-k-coins fe4ce33, `k6/CANDIDATE_COINS.md`) | TESTED n = 11 and every n ∈ [181, 12000], samples to 196612 (orchestrator's re-run [3, 3000]: last failure 180); identities and examples n = 11, 14, 37, 39 LEAN (orchestrator's check) | ≈ 28 (K; N to recount): choices 12.3, constants 3, exceptions 4, hidden 9 | **Lean target since S1** (`Coins/` on exp/fc-lean). Class-free (only d). Price: room inequality I1 tight (N/127), scale not gone (notes + change; greedy in Lean), parity switch stays. |
+| **Coins, crumbs, change** (one slide, run fives, sixes, coins, crumbs on column 1, notes + change) | K + C (exp/adj6-k-coins fe4ce33, `k6/CANDIDATE_COINS.md`) | TESTED n = 11 and every n ∈ [181, 12000], samples to 196612 (orchestrator's re-run [3, 3000]: last failure 180); identities and examples n = 11, 14, 37, 39 LEAN (orchestrator's check) | ≈ 28 (K; N to recount): choices 12.3, constants 3, exceptions 4, hidden 9 | **LEAN, unconditional: `power_products_coins` at exp/fc-lean 9facc66 (orchestrator's full audit 06:55 UTC, `LEAN_MAP.md` §0c).** Strongest verified candidate. Class-free (only d). Price: room inequality I1 tight (N/127), scale not gone (notes + change; greedy in Lean), parity switch stays. |
 | **Antipode** (Gauss pairs; difference = triple; loaded pairs = 5, 6) | A (exp/adj6-a-conserve 952fdab, `a6/CANDIDATE_ANTIPODE.md`) | TESTED every n ∈ [622, 20000], samples to 10^6; local identities LEAN (orchestrator's check) | 12 / 3 / 5 / ≈ 11 (A; N to recount) | most unified tile generation; keeps count gadgets by n mod 8, minimal triples + echo quads, greedy + bank. **Being combined with the free column and pair-cancel balance (A).** |
 | **Free column** ("pair up; the odd one out goes to column 1") | C (exp/adj6-c-uniform 80935a4, `c6/CANDIDATE_FREE_COLUMN.md`) | construction CAND + TESTED (C: every n ∈ [150, 8000], 280 samples to 65540, no search; orchestrator's re-run [150, 1200]: 0 failures); frame theorem with offset, crumb piece, three examples (n = 38, 39, 53) and the necessity theorems LEAN as single files (orchestrator's check 05:45 UTC: no errors, standard axioms) | 21 / 15 / 3 / 5 / 11.5 (C's count by N's rules; N to recount) | strongest simplification so far: removes every n mod 8 case, bit h, window quad, hole pair, 1-triple, 1^(2^t), loose-exponent table, parity lemmas; complexity moved into the scale (crumbs' torque) and one offset frame theorem. Lean fork of Free6 needed before adoption. |
 
@@ -64,3 +64,25 @@ form and the rule for bit t; hidden work and small n unchanged). No cold review 
 base (column boundaries cannot be adjusted). `not_columnBalanced_of_mod4_eq_one`,
 `exists_base_off_frame`: for n ≡ 1 (mod 4) every solution has a base outside the frame, so an
 identity across columns (such as the square) is unavoidable in that class.
+
+### After S1 (≈ 07:00 UTC)
+* **Coins, crumbs, change is verified end to end** (`power_products_coins`, exp/fc-lean 9facc66):
+  now the strongest verified construction; Free Sixes and three-slide remain verified baselines.
+* **Antipode + free column** (A2, exp/adj6-a-conserve 750a650): class-free, TESTED every
+  n ∈ [109, 12000] and samples to 10^6, smallest n = 21; but two triple families (the diagonal
+  gives ≤ N/16 triples, the columns need N/15), two change steps (LEAN `diag_orders`: the only
+  constant torques of a diagonal triple are ±C, so a re-order step is needed between notes and
+  coins) and one more parity exception; author's tally ≈ 35 against ≈ 28. **Not simpler than
+  the three strips: not pursued further.** Its picture (Gauss's pairing) stays a possible
+  narrative device.
+* **Fine weight on the coins design** (C2, exp/adj6-c-uniform 99492d0; frame theorem
+  `solution_of_crumbs_fine` LEAN as a single file): removes the parity switch and the bank's
+  three coin orders (tally ≈ 28 → ≈ 26.5, exceptions 4 → 3), but the rules then start at 484
+  instead of 181 and the smallest example is n = 64 instead of 11. **Deferred**: the small
+  example matters more for the explanation than one exception; reconsider if a placement of the
+  fine weight is found that keeps small n.
+* **Room** (D): every inequality of the coins design proved for n ≥ 1024 with the existing count
+  bounds; realistic n₀ 2048–3072; kept at 4096 (lowering is numerical, not conceptual).
+* Pending for the M4 decision: N's independent tally and discovery path for the verified coins
+  proof; the worked example from the Lean definitions (M4a recheck); DS's Q4 candidate and
+  verdict (exp/beauty-ds 984facb) to be read.

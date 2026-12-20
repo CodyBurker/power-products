@@ -64,6 +64,12 @@ A2 (Antipode + free column, exp/adj6-a-conserve), C2 (fine weight on K's design 
 exp/adj6-c-uniform). Not relaunched for now: B (pairs + free column balance), N (independent
 tally — one Opus pass at S2), DS. (The S1 time above should read ≈ 06:05 UTC.)
 
+**07:00 UTC — `power_products_coins : PowerProductConjecture` is LEAN** (exp/fc-lean 9facc66;
+orchestrator's `scripts/check_coins.sh --full --closed` passed; `LEAN_MAP.md` §0c). A2: Antipode +
+free column is not simpler (not pursued). C2: fine weight removes the parity switch but loses the
+small example (deferred). Next: worked example from the Lean definitions of `Coins/` (M4a
+recheck), N-style tally and discovery path of the verified coins proof, M4 decision, S2.
+
 Common brief: `ADJ6_BRIEF.md`. Independence until the **first synthesis checkpoint (S1): when the
 first reports are in, target 09:00 UTC**; then cross-sharing and the combinations of adjustment 6 §2.
 At each checkpoint: is further research likely to remove a concept, an exception or a substantial

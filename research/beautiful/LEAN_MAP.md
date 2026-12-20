@@ -10,7 +10,7 @@ Lean development of the new proof: branch `exp/slide-lean` (shared worktree), li
 (frame, generic lemmas) and `Slide` (the construction); detailed hypothesis map:
 `research/beautiful/ln/DEPENDENCY_MAP.md` on that branch.
 
-Last update: 2026-12-20 ~04:20 UTC.
+Last update: 2026-12-20 ~07:00 UTC.
 
 ## 0. The top
 
@@ -94,6 +94,39 @@ audit script passing at that head is.
 Tested (discovery only): LA's Lean harness — the 17 hypotheses of `solution_of_inventory_unsorted`
 and the six specs evaluate true on 922 n in [4096, 100007]; `scripts/slide_specs.py`: no failing
 field for n in [438, 4·10⁶].
+
+## 0c. Coins, crumbs, change (adjustment 6) — exp/fc-lean @ 9facc66 — **LEAN, unconditional**
+
+`PowerProducts.power_products_coins : PowerProductConjecture` (`PowerProductsCoins.lean`):
+`Coins.coins_solutions : ∀ n, 4096 ≤ n → Nonempty (Solution n)` + the existing certificates for
+3 ≤ n ≤ 4095. Command: `scripts/check_coins.sh --full --closed`. Orchestrator's run
+(2026-12-20 06:55 UTC, audit worktree, `Coins/`, `FC/` and `PowerProductsCoins` built there from
+scratch): `ALL COINS CHECKS PASSED (--full)`, exit 0; spec checksum OK; existing proof identical
+to origin/master, `LN/` identical to exp/slide-lean 1d9d65b; 15 files without placeholders;
+183 theorems, all on {propext, Classical.choice, Quot.sound}; the five obligations proved.
+Log: `data/audit_coins_9facc66.log`. Standalone: imports only `LN/` and
+`FC/{Frame, Crumbs, Shed, Greedy}` (no `Slide/`, no `Free6/`). Sizes: `Coins/` 1924 lines
+(incl. Count 369 copied from Slide/Count, Room 167 by D, TestLayout 124), generic FC 1145.
+
+| Claim | Lean name | File | Owner |
+|---|---|---|---|
+| frame theorem with an offset (pieces with torque E on column 1) | `FC.solution_of_inventory_offset`, `balance_blocks_offset` | `FC/Frame.lean` | C |
+| free column: crumbs on the cells of column 1, board count for d = −1, 0, +1, column 1 ≡ 0 (mod 4) from the count alone, inventory + crumbs → `Solution n` | `FC.board_count`, `use_one_mod4`, `pieces_valid`, `solution_of_crumbs` | `FC/Crumbs.lean` | LF |
+| "pair up; the odd one out": closure of free runs with no parity hypothesis | `FC.run_shed`, `pairUp_shed`, `closure_shed_runs`, `length_crumbsOf_le` | `FC/Shed.lean` | LF |
+| layout: one slide of triples, one run of fives, one run of sixes, coins, crumbs; square (p²)^σ = p^(2σ) for d = −1; 2^t a crumb for d = +1 | `Coins.Params`, `params` | `Coins/Layout.lean` | K (design), LF |
+| counts T, F, H (Lemma C3 with j = 2) | `Coins.count_obl` | `Coins/Count.lean` | LC, LF |
+| room I1, I2, I3, square window; capacity Δ + 20 ≤ 10K, 45N ≤ T·Δ | `Coins.position_obl`, `capacity_obl` (`KRoom.k_room`, `k_room_sq`, `B.change`, `Q.change`, `B.offset`) | `Coins/Position.lean`, `Coins/Room.lean` | D, LF |
+| every exponent exactly once | `Coins.cover_obl` | `Coins/Cover.lean` | LF |
+| balance (frame's greedy with the crumbs as offset; parity by the order of the last triple) | `Coins.balance_obl` | `Coins/Balance.lean` | LF |
+| n ≥ 4096 | `Coins.coins_solutions` | `Coins/Final.lean` | LF |
+
+Notes: the Lean balance is the greedy of the frame, not K's "notes and change" (paper form).
+Identities of the paper form are LEAN as single files on the agents' branches (not part of the
+library): K `k6/lean/Foursome.lean`, `Change.lean`, examples n = 11, 14, 37, 39
+(`CoinExamples.lean`); C `c6/lean/C6Rigid.lean` (necessity), `C6Fine.lean`, `C6FineFrame.lean`
+(fine weight; C2); B `b6/lean/PairedFives.lean`, `PairedSixes.lean`, `Steelyard.lean`;
+A `a6/lean/Antipode.lean`, `AntipodeFC.lean`. The worked example of §4a is for the two older
+versions and has to be redone for this one (M4a recheck).
 
 ## 4a. The worked example (M4a) — exp/example-lean @ 8814d8d
 
