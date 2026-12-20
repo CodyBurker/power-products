@@ -21,3 +21,7 @@
   of the AP quad, D ∈ {0, ±6, ±8, ±10}), Agent G's `bank`/`greedy` copied with attribution,
   `orient`, `balance_blocks` (greedy + bank ⇒ flips and quad orders with Σ D = 0), `packing`
   (L ≥ 3 ⇒ head 0/5/6/3 + quads), `blocksLen_head_quads`.
+- `Assemble.lean` (LEAN): `Rel` (re-ordering/re-signing of a tile), `solution_of_columns_choice`
+  (layers T/C on canonical blocks, balance on chosen versions in any order; distinctness of the
+  blocks is derived from the exponent permutation), `solution_of_columns_balanced` (balance layer
+  discharged by `balance_blocks`: fixed tiles F in greedy order, K ≥ 2 AP quads, Σ D(F) even).
