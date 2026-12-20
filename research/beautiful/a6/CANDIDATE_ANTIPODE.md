@@ -105,11 +105,11 @@ parity law of the odd track); the 16-class count behind "the pairs come out even
 
 **Concepts introduced.** Antipodal pair and its sum C; the diagonal (differences = even
 exponents); piece of sum C, loaded pair (flip-and-double); minimal triple with echo quad;
-the release bit.
+the open outermost pair (parity law).
 
 **Exceptional cases.** Baseline 9: square pair, 1 + (N−2) = N−1, 1^(2^t), loose table,
 hole pair, window quad, its two forms, re-cut, parity switch. Here 5: square pair (with its
-echo, one form), 1 + (N−2) = N−1, 1^(2^t), release bit, parity switch. Eliminated: loose
+echo, one form), 1 + (N−2) = N−1, 1^(2^t), open outermost pair, parity switch. Eliminated: loose
 table, hole pair, window quad, two forms, re-cut. Introduced: the parity law of the diagonal (one bit).
 
 **Independent choices.** Baseline 16. Here (the frame's choices are unchanged): columns
@@ -140,14 +140,22 @@ loaded elements (p² ≥ n − 4√n against a zone of length ≈ 2n/15) and 8p 
 Below: 187 failures (baseline: 104, last 437). Not better; the rules were not tuned for small n
 (flips and minimal triples compete for the upper half of S). Certificates stay.
 
-**Smallest faithful worked example.** n = 128 (N = 256, C = 320): O′ = 65, …, 255 (254 is
-loose); diagonal 65 + 190 = 255, 67 + 186 = 253, …, 95 + 130 = 225 (16 triples for 16 of the
-17 columns of height 3/7); one minimal triple 103 + 107 = 210 with echo
-217 + 214 = 213 + 218; four fives, e.g. 203 + 234 = 191 + 129 + 117 (pair {117, 203} loaded
-with 234, against the pair {129, 191}); two sixes, e.g. 246 + 197 + 125 = 123 + 195 + 250;
-free doubles 194, …, 206 and 214… → V-quads; free pairs → 6 coins and 3 quads. All activated
-mechanisms at once except the release bit and the gadgets. (Baseline: n = 39. A smaller
-example needs a cheaper source of the missing triples, §5.)
+**Smallest faithful worked example.** n = 128 (N = 256; `scripts/antipode.py 128 --full`,
+big-integer check OK). Loose: 1^254. Odd track 65, …, 255: 48 pairs of sum C = 320.
+
+* diagonal (16 triples): 65 + 190 = 255, 67 + 186 = 253, …, 95 + 130 = 225;
+* loaded pairs (the top 8 small numbers that still own their double): 125, 123, 121, 119 make two
+  sixes, e.g. 246 + 197 + 125 = 123 + 195 + 250; 117, 115, 113, 111 make four fives with the plain
+  pairs of 129, 131, 133, 135, e.g. 203 + 234 = 191 + 129 + 117;
+* one minimal triple right below: 103 + 107 = 210, echo 217 + 214 = 213 + 218;
+* leftovers: doubles 194, 198, 202, 206 (one V-quad); 14 free pairs: quads {97, 99}, {101, 105},
+  {109, 127} with their antipodes, and 137…143 | 177…183, 145…151 | 169…175, 153…159 | 161…167
+  as six coins.
+
+17 triples, 4 fives, 2 sixes, 11 quads for 32 columns (heights 8, 7, 6 ×2, 5 ×4, 4 ×8, 3 ×16
+after the cell 1 is taken out). All mechanisms are active except the open outermost pair and
+the base-count gadgets. (Baseline: n = 39. Below 128 the rules have no room: the minimal triples
+cost three doubles each and the logarithmic terms dominate.)
 
 **Visual and pedagogical advantages.** One picture carries the construction: the odd track
 folded in the middle (antipodes on top of each other), the even track laid along the fold at
@@ -174,10 +182,11 @@ The numbers are a draft by the author of the candidate, not a cold review.
 
 ## 5. Where the complexity moved (explicit)
 
-1. **From gap parities to one release bit.** The four parities of the gaps and their repairs
+1. **From gap parities to one parity law.** The four parities of the gaps and their repairs
    (h, window quad, hole pair, re-cut) are gone because pairs need no neighbours. What remains
    is one global parity (number of pairs outside triples), settled at the end of the diagonal.
-   It is still a rule that depends on n mod 8.
+   It is one law (the diagonal has the parity of the pairs); it still costs one bit (the open
+   outermost pair) and is counted as an exception below.
 2. **From "two families sized to the demand" to "diagonal + minimal triples".** The diagonal is
    canonical (no parameter) but its size is what it is: a = c3 + (0, 0, −1, −1, 0, 1, −1, −1).
    The difference to the demand, and the columns of height 7, are served by a second device.
