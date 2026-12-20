@@ -1,0 +1,38 @@
+n = 39, free sixes (Free6/Layout.lean)
+Lean checks failing (of the 17 hypotheses of solution_of_inventory_unsorted + specs): ['hsmall', 'BankSpec6']
+greedy hypothesis hg (solution_of_inventory): True; hsmall: False; hpar: True
+columns (odd part k; cells bottom-up; each tile: exponents bottom-up with side, D of the tile as defined, turned?):
+  column 1: height 7, start level 1, usable 6
+    six    cells [2, 4, 8, 16, 32, 64]: 33− 35+ 62− 58+ 39+ 37−   D = +56 (turned)
+  column 3: height 5, start level 0, usable 5
+    five   cells [3, 6, 12, 24, 48]: 21+ 71− 46+ 54+ 50−   D = -17 (as defined)
+  column 5: height 4, start level 0, usable 4
+    quad   cells [5, 10, 20, 40]: 67+ 69− 73− 75+   D = +10 (as defined)
+  column 7: height 4, start level 0, usable 4
+    quad   cells [7, 14, 28, 56]: 49+ 53− 51− 55+   D = +10 (coin)
+  column 9: height 4, start level 0, usable 4
+    quad   cells [9, 18, 36, 72]: 57− 59+ 61+ 63−   D = -8 (coin)
+  column 11: height 3, start level 0, usable 3
+    triple cells [11, 22, 44]: 23− 65+ 42−   D = -19 (turned)
+  column 13: height 3, start level 0, usable 3
+    triple cells [13, 26, 52]: 25− 66+ 41−   D = -16 (turned)
+  column 15: height 3, start level 0, usable 3
+    triple cells [15, 30, 60]: 27− 70+ 43−   D = -16 (turned)
+  column 17: height 3, start level 0, usable 3
+    triple cells [17, 34, 68]: 29+ 74− 45+   D = +16 (as defined)
+  column 19: height 3, start level 0, usable 3
+    triple cells [19, 38, 76]: 31− 78+ 47−   D = -16 (turned)
+greedy trace (tile as defined, D, turned, running sum):
+    33+ 35− 62+ 58− 39− 37+                  D =  -56  turned  running +56
+    23+ 65− 42+                              D =  +19  turned  running +37
+    21+ 71− 46+ 54+ 50−                      D =  -17          running +20
+    25+ 66− 41+                              D =  +16  turned  running +4
+    27+ 70− 43+                              D =  +16  turned  running -12
+    29+ 74− 45+                              D =  +16          running +4
+    31+ 78− 47+                              D =  +16  turned  running -12
+    67+ 69− 73− 75+                          D =  +10          running -2
+residual -2; bank of 2 coins pays: coin at 49: +10, coin at 57: -8
+pieces: [([(1, 77)], [])]
+LHS: 1^77 · 3^21 · 4^35 · 5^67 · 7^49 · 12^46 · 16^58 · 17^29 · 18^59 · 22^65 · 24^54 · 26^66 · 30^70 · 32^39 · 36^61 · 38^78 · 40^75 · 56^55 · 68^45
+RHS: 2^33 · 6^71 · 8^62 · 9^57 · 10^69 · 11^23 · 13^25 · 14^53 · 15^27 · 19^31 · 20^73 · 28^51 · 34^74 · 44^42 · 48^50 · 52^41 · 60^43 · 64^37 · 72^63 · 76^47
+original statement: every number of 1..78 once in 39 pairs: True; equal products (big integers, 1283 digits): True
