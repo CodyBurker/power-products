@@ -76,3 +76,10 @@ roots = ["PowerProductsCoins"]
 [[lean_lib]]
 name = "CoinsN"
 globs = ["CoinsN.+"]
+
+# Final statement of the CoinsN development: `PowerProductsCoinsNotes.lean` (certificates for
+# 3 <= n <= 4095, `CoinsN.rule_solutions` above). Build with `lake build PowerProductsCoinsNotes`;
+# check with `scripts/check_coinsn.sh --full`.
+[[lean_lib]]
+name = "PowerProductsCoinsNotes"
+roots = ["PowerProductsCoinsNotes"]
