@@ -10,7 +10,7 @@ Lean development of the new proof: branch `exp/slide-lean` (shared worktree), li
 (frame, generic lemmas) and `Slide` (the construction); detailed hypothesis map:
 `research/beautiful/ln/DEPENDENCY_MAP.md` on that branch.
 
-Last update: 2026-12-20 ~02:35 UTC.
+Last update: 2026-12-20 ~03:05 UTC.
 
 ## 0. The top
 
@@ -66,19 +66,33 @@ Re-check: on exp/slide-lean, `lake build LN` (the Lake library `LN` exists since
 | Triple parity switch (D changes by 3s); \|D\| ≤ 3N for every tile type; window quads with D = 5 / 3; the triple {1, N−2 ‖ N−1} has D = N − 3 | `triple_parity_switch`, `tripleBlock_perm`, `tripleBlock_absD`, `fiveBlock_absD`, `six1_absD`, `six3_absD`, `pairBlock_absD`, `apBlock_absD`, `windowQuadA_absD`, `windowQuadB_absD`, `oneTriple_D` | LN/DBounds | LEAN (same) |
 | LA's block orders (five, six, window, 1-triple) = LN's blocks up to permutation, with D | `fiveLA_*`, `six1LA_*`, `six3LA_*`, `winLA0_*`, `winLA1_*`, `sixes1LA_exps`, `sixes3LA_exps`, `aPairs_eq_map`, `oneTriple_eq` | LN/LayoutBlocks | LEAN (same) |
 
-## 4. The slide design (construction-specific) — all open in Lean
+## 4. The slide design (construction-specific)
 
-| Claim (source) | Planned Lean obligation | Owner | Status |
+Audit of record: LA, head 29bcad9 of exp/slide-lean:
+`SLIDE_SKIP="Slide/Position.lean Slide/Parity.lean" scripts/check_slide.sh --full` PASSED
+(spec checksum identical to master; 27 modules + `PowerProductsSlide`; 327 theorems; standard
+axioms only). **A commit message saying "(LEAN)" is not evidence; only that script passing at the
+head is.** `n₀ = 4096`. Exact spec statements: `Slide/Spec.lean`; handoff: `Slide/README.md`.
+
+| Claim (source) | Lean name | Owner / file | Status |
 |---|---|---|---|
-| The construction itself as functions of n (CL §4.1) | `Slide/Layout.lean` (executable definitions: `Params`, `params n`, families, free runs, closure, inventory `Fl`/`Qa`, pieces; authoritative) | LA | definitions pushed (9915880); tested by `Slide/Test.lean` |
-| Lemma C3: class counts of column heights, with L = log₂N: \|60·cnt₁ − N\| ≤ 60⌊L/4⌋ + 63; \|120·cnt₂ − N\| ≤ 120⌊(L−1)/4⌋ + 127; \|15·cnt₃ − N\| ≤ 15⌊(L+2)/4⌋ + 15; class 0: 30, +31; odd heights: 12, +24; transfer to an adjusted `use`; 630·L ≤ N for N ≥ 8192 (G §2) | `Slide.count_class1`, `count_class2`, `count_class3`, `count_class0`, `count_odd`, `count_coarse`, `classCount_diff`, `count_adjusted`, `log_mul_le` | LC, `Slide/Count.lean` | **LEAN** (orchestrator re-built and checked axioms 2026-12-20 02:10 UTC). Caveat: at N = 8192 the constant terms are large (class 2: up to 487 against N/40 ≈ 205), so position margins at the threshold need the exact forms |
-| Positions: blocks in order, runs non-empty, F ≤ a, pairs for the fives, window available (CL §4.4; G PROOF.md §4 P1–P7; RV's extra inequalities) | `Slide/Position.lean`: `params_counts`, `pos_P1`…`pos_P7`, `square_mem_R1` | LC (round 2, running) | CANDIDATE (paper: N ≥ 2000; TESTED) |
-| Square: largest odd p² ≤ n lies in R1; hole pair iff n ≡ 1 (mod 8) (SQ Lemma SQ, CL Thm 4.6) | part of Position/ParitySpec | tbd | CANDIDATE (paper: n ≥ 770) |
-| Parity: every free run even after the three slides (CL Theorem 4) | `ParitySpec`, `Slide/Parity.lean` | CL | CANDIDATE |
-| Coverage: every exponent in exactly one tile or piece (`hnum`) | `CoverSpec` | LA | CANDIDATE — the bulk |
-| Packing counts: #triples, #fives, #sixes = column demands; board count | `PackSpec` | tbd | CANDIDATE |
-| Balance capacity: |D| bounds, K ≥ 2, greedy hypothesis, parity switch | `Slide/Balance.lean` (hM, hpar, hK, hg, hsmall) | LN (round 5, running) | CANDIDATE |
-| Main theorem from the specs; glue with certificates | `slide_theorem`, `power_products_slide` | LA | OPEN |
+| The construction as functions of n (CL §4.1; deviations in README) | `Params`, `params n`, namespace `Params` | LA, `Slide/Layout.lean` | definitions (LEAN-compiled; `sqp_spec` LEAN) |
+| Lemma C3 (G §2) | `count_class1/2/3/0`, `count_odd`, `count_adjusted`, `log_mul_le` | LC, `Slide/Count.lean` | **LEAN** (orchestrator re-built) |
+| CountSpec for `params n` | `count_obl : CountObl` | LA, `Slide/Main.lean` | **LEAN** (LA's audit) |
+| PackSpec: usable heights ≥ 3 (column 1; column p: 8p ≤ 2n) | `pack_obl : PackObl` | LN, `Slide/Pack.lean` | **LEAN** (LA's audit) |
+| BoardSpec: cell count `hcount` per class | `board_obl : BoardObl` | LN, `Slide/Board.lean` | **LEAN** (LA's audit) |
+| Balance hypotheses for LA's inventory, any `Params`: sizes, zero sums, hsplit, hQ, hpar (switch), hM, hsmall from κ = 4(c+h+ι) | `Params.balance_slide`, `Params.solution_of_slide`, `kappa_eq`, `bank_of_numeric`, `closure_slide`, `T5_exps`; `LN/ClosureExplicit.closure_explicit` | LN, `Slide/Balance.lean` | **LEAN** (LA's audit) |
+| Six specs ⟹ solution; all n ≥ n₀ from the specs | `solution_of_specs`, `slide_theorem`, `slide_of_obligations` | LA, `Slide/Main.lean` | **LEAN** (conditional) |
+| Obligations + certificates 3..4099 ⟹ conjecture | `power_products_of_slide_obligations` | LA, `PowerProductsSlide.lean` | **LEAN** (conditional) |
+| PositionSpec: 8 fields (c ≥ 1, F + 1 ≤ a, R2, R3, R4, W, square in R1, pairs) (G P1–P7, RV G1) | `position_obl : PositionObl` | LC, `Slide/Position.lean` | **OPEN** (WIP file was OOM-killed at build) |
+| BankSpec: K ≥ 2, \|κ\| ≤ 10K, M ≤ 10K + c\|κ\| (RV G3) | `bank_obl : BankObl` | LC | **OPEN** |
+| ParitySpec: \|R1\| ≡ ε; R2, R3, R4, W even; pairs ≡ F (count mod 4; RV G2, CL §4.2 step 7) | `parity_obl : ParityObl` | LN, `Slide/Parity.lean` | **OPEN** — the committed file does not compile (one failing omega; `quads_par` exhausts memory); repair assigned |
+| CoverSpec = `hnum`: every exponent and uncovered cell exactly once | `cover_obl : CoverObl` | LA, `Slide/Cover.lean` | **OPEN** (stage 3 started) |
+| Main theorem | `power_products_slide : PowerProductConjecture` | LA, `PowerProductsSlide.lean` | **OPEN** (one line once the four obligations exist) |
+
+Tested (discovery only): LA's Lean harness — the 17 hypotheses of `solution_of_inventory_unsorted`
+and the six specs evaluate true on 922 n in [4096, 100007]; `scripts/slide_specs.py`: no failing
+field for n in [438, 4·10⁶].
 
 ## 5. Computational evidence (discovery tools, never acceptance)
 See `COMPARISON.md` §4 for the records in the owner's required form.

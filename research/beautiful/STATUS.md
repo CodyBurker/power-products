@@ -6,7 +6,7 @@ verbatim; the third is the current strategy). Candidate selection: `COMPARISON.m
 `ELEGANCE_SCORECARD.md`, `BEST_PROOF.md`, `STORYBOARD.md`, `DEPENDENCIES.md`. Resuming after a
 reset: `HANDOFF.md`. Rules for agents: `RULES.md`.
 
-Last update: 2026-12-20 ~02:35 UTC.
+Last update: 2026-12-20 ~03:05 UTC.
 
 ## Lean-first (owner, MISSION_ADJUSTMENT_4, 2026-12-20 ~02:10 UTC)
 Nothing below is *established* unless LEAN_MAP.md says LEAN. Milestone order is now
@@ -17,18 +17,21 @@ worktree; agents LA (architect, Fable: layout, specs, glue, coverage), LC (Opus:
 with threshold n₀ = 4096; RV reviews; N continues only as a discovery aid. U finished (8547b38:
 UNIFY.md, Parallelogram.lean LEAN; verdict Tier B, 65/100, ≈ 72–75 once closure is a short theorem).
 
-## Lean progress board (02:35 UTC)
-* LEAN and re-built by the orchestrator: frame + inventory theorem (LN/…), generic closure, Chains,
-  Families, Board, DBounds, LayoutBlocks (LN rounds 1–4), Lemma C3 (LC, `Slide/Count.lean`).
-* Definitions: `Slide/Layout.lean` (LA, pushed 9915880). LA is writing Spec/Main/CoverSpec.
-* Running: LC round 2 → `Slide/Position.lean` (P1–P7, honesty of subtractions, square in R1);
-  LN round 5 → `Slide/Balance.lean` (hM, hpar, hK, hg, hsmall); CL → `Slide/Parity.lean` after its
-  paper tasks; G → blueprint `g/PROOF.md` (§0–§9 pushed, a884b2f), `proof_check.py` sweep running.
-* Review (RV, draft ad7e19f): CL's Theorem 3(b) is false as stated (8-element counterexample);
-  construction unaffected; six gaps with fixes (balance constants were the fallback's; tile orders
-  unspecified; |X| ≡ 2F mod 4 not derived; frame lemma must cover the square piece …) → G and LA.
-* Evidence records complete in COMPARISON.md §4 (orchestrator re-run of v3.1: 0 failures on
-  [726, 20000]; CL's sweep of the primary [262, 20000]: 1 failure, n = 265).
+## Lean progress board (03:05 UTC) — details and exact statements in LEAN_MAP.md §4
+* Audit of record (LA, exp/slide-lean 29bcad9): `scripts/check_slide.sh --full` passes with
+  Position and Parity skipped: 327 theorems, standard axioms. LEAN: frame + inventory theorem,
+  generic closure, Chains/Families/Board/DBounds (LN), Lemma C3 (LC), Layout definitions, Spec
+  statements, `count_obl`, `pack_obl`, `board_obl`, balance layer for the actual inventory (LN),
+  `slide_theorem` and `power_products_of_slide_obligations` (conditional; certificates 3..4099).
+* **Four obligations OPEN**: `position_obl`, `bank_obl` (LC), `parity_obl` (LN; committed file does
+  not compile — repair assigned), `cover_obl` (LA, stage 3, the bulk). Then `power_products_slide`
+  is one line.
+* Machine: 15 GB RAM shared; a Lean process near 11 GB is killed. Agents told: light proofs,
+  case-split before omega, one build at a time.
+* Paper side finished: G blueprint (`g/PROOF.md` §0–§9), CL final (corrected Theorem 3, F₂/graph
+  verdict, `FREE6.md`), RV final review (construction not broken; gaps G1–G6 listed), N narrative.
+* Compression candidate no. 1: free sixes (N, CL). Replaces nothing until kernel-checked; to be
+  formalized after the current design is complete.
 
 ## Phase
 Round 5, under the owner's **strategic adjustment 3** (convergence, unification, compression).
