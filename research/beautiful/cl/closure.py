@@ -1,0 +1,311 @@
+"""Agent CL: Tiling v3 with a search-free closure of the free set (design rule "every free run is even").
+
+Untrusted discovery aid + exact checker.  Statement and proof: CLOSURE.md.
+
+The layout is Agent G's Tiling v3 (g_tiling3.py is a verbatim copy of G's tiling3.py; `balance`
+and the packing are reused unchanged), with these changes, all of them one-step slides of a block:
+
+  (h)  the C-run's b' block starts at tau + 2 + 2h, h in {0,1}, so that c is even
+       (c odd iff the square p^2 lies in the run R1, i.e. p^2 <= tau)            [G's shift]
+  (t)  the six block starts at y0 in {x0 - 1, x0 - 3} with y0 = b_low (mod 4), b_low = the lowest
+       b of the A-run (the other value iff the square lies in R3)                [identity I3, both forms]
+  (top) the top exponent N - 1 is the loose one in the classes n = 1, 2, 4, 7 (mod 8):
+       z = N - 1 for n = 1, 4, 7;  the 1-triple is {1, N-2 || N-1} for n = 2 (the C-run's v' block
+       then ends at N - 6).  For n = 0, 3, 5 the loose exponent z is the top of the free V-run W.
+
+After that every free run has even length, except the two sides of the hole p^2 when they are
+odd; then the hole's neighbours {p^2 - 2, p^2 + 2} are a pair of difference 4.  The free set is
+cut into dominoes; if the number of O-dominoes is odd, one "window quad" (a V-domino {w, w+4}
+and the O-pair with the same midpoint) is used.  NO search, no fallback variant.
+
+Usage: python closure.py LO HI [STEP] [--big] [-q] [-v] [--prule=NAME]
+"""
+import sys
+from math import isqrt
+from lite import odd, check, Fail
+from g_tiling3 import runs, balance
+
+
+def square(N, tau, rule):
+    """The odd p with p^2 the square of the gadget (p^2)^e = p^(2e).  Rules (all search-free):
+    'half': the largest odd p with p^2 <= N/2 (owner's adjustment 2);
+    'g'   : the odd square nearest to 5N/8 (Agent G)."""
+    ps = [q for q in range(3, isqrt(N) + 1, 2) if 4 * q * q > N]
+    if not ps:
+        raise Fail("no p")
+    if rule == 'half':
+        ps = [q for q in ps if 2 * q * q <= N]
+        if not ps:
+            raise Fail("no p")
+        return ps[-1]
+    ps.sort(key=lambda q: (abs(8 * q * q - 5 * N), q))
+    return ps[0]
+
+
+def build(n, opts=None):
+    opts = opts or {}
+    N = 2 * n
+    t = N.bit_length() - 1
+    r8 = n % 8
+    cols = {}
+    for x in range(1, N + 1):
+        k = odd(x)
+        if 4 * k <= N:
+            cols.setdefault(k, []).append(x)
+    E = set(x for x in range(1, N + 1) if 4 * odd(x) > N)
+    fixed = {}
+    cells = {k: list(c) for k, c in cols.items()}
+    cells[1] = [1 << i for i in range(1, t + 1)]
+    if r8 == 6:
+        cells[1].pop()
+        fixed[1] = 1 << t
+    sigma = N // 4 + 1 + (N // 4) % 2
+    tau = n - 1 + n % 2
+    p = None
+    if n % 4 == 1:
+        p = square(N, tau, opts.get('prule', 'half'))
+        cells[p] = cells[p][1:]
+    Ls = {k: len(c) for k, c in cells.items()}
+    if min(Ls.values()) < 3:
+        raise Fail("column of height < 3")
+    m = sum(L % 2 for L in Ls.values())
+    F = sum(L % 4 == 1 for L in Ls.values())
+    H = sum(L % 4 == 2 for L in Ls.values())
+    eps = 1 if p else 0
+    one = 1 if r8 == 2 else 0
+    mm = m - one
+    S = (tau - sigma) // 2 + 1
+    # ---- rule (h): c even, except c odd when the hole p^2 is in R1 (p^2 <= tau)
+    hole_in_R1 = 1 if (p and p * p <= tau) else 0
+    h = (S - mm - eps - hole_in_R1) % 2
+    c = S - mm - eps - h - 2 * one
+    a = mm - c
+    if a < F or c < 0:
+        raise Fail("a < F")
+    free = set(E)
+
+    def take(xs):
+        for x in xs:
+            if x not in free:
+                raise Fail(f"element {x} not free")
+            free.discard(x)
+    tiles = []
+    fives = []
+    for i in range(a):              # A-run  s + v = b
+        s, v = sigma + 2 * i, 2 * sigma + 4 * (a - 1 - i)
+        if i < F:
+            take([s, v, s + v + 4])
+            fives.append([s, v, s + v + 4])
+        else:
+            take([s, v, s + v])
+            tiles.append(('tri', [(s, 1), (s + v, -1), (v, 1)]))
+    vtop = 2 * tau - 4 * one        # rule (top), n = 2 mod 8: N - 2 belongs to the 1-triple
+    for j in range(c):              # C-run  s' + b' = v'
+        b, v = tau + 2 + 2 * h + 2 * j, vtop - 4 * (c - 1 - j)
+        take([v - b, b, v])
+        tiles.append(('tri', [(v - b, 1), (v, -1), (b, 1)]))
+    x0 = 2 * sigma + 4 * a + 4 * eps
+    b_low = 3 * sigma + 2 * a - 2
+    six_top = x0 + 8 * H            # (upper bound of the six block, any t)
+    hole_in_R3 = 1 if (p and p * p > six_top) else 0
+    # ---- rule (t): the six block starts at y0 = b_low (mod 4); the other value iff hole in R3
+    y0 = x0 - 1
+    if (y0 - b_low) % 4 != 0:
+        y0 = x0 - 3
+    if hole_in_R3:
+        y0 = (x0 - 1) + (x0 - 3) - y0
+    for j in range(H):
+        y = y0 + 8 * j
+        if y % 4 == 1:
+            take([y, y + 1, y + 2, y + 4, y + 5, y + 6])
+            tiles.append(('six', [(y + 2, 1), (y, -1), (y + 4, -1), (y + 6, 1), (y + 1, 1), (y + 5, -1)]))
+        else:
+            take([y, y + 2, y + 3, y + 4, y + 6, y + 7])
+            tiles.append(('six', [(y, 1), (y + 2, -1), (y + 3, -1), (y + 4, 1), (y + 7, 1), (y + 6, -1)]))
+    if p:
+        e = sigma + 2 * a
+        take([e, 2 * e, p * p])
+        fixed[p * p] = e
+        fixed[p] = -2 * e
+    if one:                         # rule (top): {1, N-2 || N-1}
+        take([N - 2, N - 1])
+        tiles.append(('tri', [(1, 1), (N - 1, -1), (N - 2, 1)]))
+    ncells = sum(Ls.values())
+    need = ncells - sum(len(g) for _, g in tiles) - 3 * F
+    extra = len(free) - need
+    if extra not in (0, 1):
+        raise Fail(f"count mismatch {extra}")
+    zpar = None
+    if extra == 1:
+        if 1 in fixed:
+            raise Fail("z but cell 1 taken")
+        zpar = sum(1 for x in free if x % 2) % 2
+    info = dict(N=N, t=t, m=m, F=F, H=H, a=a, c=c, h=h, p=p, zpar=zpar, sigma=sigma, tau=tau,
+                x0=x0, six=(y0 - x0), holeR=(1 if hole_in_R1 else 3 if hole_in_R3 else 2 if p else 0))
+    pairs, z = close(free, F, zpar, p * p if p else None, N, info)
+    if zpar is not None:
+        fixed[1] = z
+    # ---------- from here on: G's code, unchanged (fives, quads by equal difference, pack, balance)
+    d4 = [pq for pq in pairs if pq[1] - pq[0] == 4]
+    if len(d4) < F:
+        raise Fail("not enough difference-4 pairs for the fives")
+    used = set()
+    for fv, pq in zip(fives, d4):
+        s, v, b4 = fv
+        x = pq[0]
+        tiles.append(('five', [(x + 4, 1), (x, -1), (s, 1), (b4, -1), (v, 1)]))
+        used.add(pq)
+    rest = [pq for pq in pairs if pq not in used]
+    byd = {}
+    for pq in rest:
+        byd.setdefault(pq[1] - pq[0], []).append(pq)
+    quads = []
+    for d, lst in byd.items():
+        if len(lst) % 2:
+            raise Fail(f"odd number of pairs of difference {d}")
+        lst.sort()
+        for i in range(0, len(lst), 2):
+            quads.append((lst[i], lst[i + 1]))
+    heads = {1: [g for k, g in tiles if k == 'five'], 2: [g for k, g in tiles if k == 'six'],
+             3: [g for k, g in tiles if k == 'tri']}
+    qi = 0
+    items = []
+    for k in sorted(Ls, key=lambda k: (-Ls[k], k)):
+        L = Ls[k]
+        cl = cells[k]
+        pos = 0
+        if L % 4:
+            if not heads[L % 4]:
+                raise Fail(f"no head tile of size {L % 4}")
+            g = heads[L % 4].pop()
+            items.append(dict(cells=cl[:len(g)], vals=g, quad=None))
+            pos = len(g)
+        while pos < L:
+            if qi >= len(quads):
+                raise Fail("quads exhausted")
+            (A, A2), (B, B2) = quads[qi]
+            qi += 1
+            items.append(dict(cells=cl[pos:pos + 4], vals=[(A2, -1), (A, 1), (B2, 1), (B, -1)],
+                              quad=(A, B, A2 - A)))
+            pos += 4
+        if pos != L:
+            raise Fail("overfull column")
+    if any(heads.values()) or qi != len(quads):
+        raise Fail("tiles left over")
+    balance(items, info)
+    f = dict(fixed)
+    for it in items:
+        for cc, (x, sg) in zip(it['cells'], it['vals']):
+            if cc in f:
+                raise Fail("base used twice")
+            f[cc] = it['sign'] * sg * x
+    info['items'] = len(items)
+    return f, info
+
+
+def close(free, F, zpar, hole, N, info):
+    """The closure of the free set, with no search (CLOSURE.md, Lemma 3).
+    Returns (pairs, z): pairs = a perfect matching of free - {z} in which every difference other
+    than 4 occurs an even number of times and difference 4 occurs F + (even) times."""
+    free = set(free)
+    z = None
+    if zpar == 1:                               # rule (top): the loose odd exponent is N - 1
+        z = N - 1
+    elif zpar == 0:                             # the loose even exponent is the top of W
+        z = max(x for x in free if x % 2 == 0)
+    if z is not None:
+        if z not in free:
+            raise Fail("z not free")
+        free.discard(z)
+    pairs = []
+    info['holepair'] = 0
+    RO = runs([x for x in free if x % 2], 2)
+    RV = runs([x for x in free if x % 2 == 0], 4)
+    info['runsO'] = [(lo, (hi - lo) // 2 + 1) for lo, hi in RO]
+    info['runsV'] = [(lo, (hi - lo) // 4 + 1) for lo, hi in RV]
+    if hole is not None and hole - 2 in free and hole + 2 in free:
+        left = next(r for r in RO if r[1] == hole - 2)
+        if ((left[1] - left[0]) // 2 + 1) % 2:  # both sides odd: the hole's neighbours pair up
+            free.discard(hole - 2)
+            free.discard(hole + 2)
+            pairs.append((hole - 2, hole + 2))
+            info['holepair'] = 1
+            RO = runs([x for x in free if x % 2], 2)
+    d2, d4 = [], []
+    for d, R, out in ((2, RO, d2), (4, RV, d4)):
+        for lo, hi in R:
+            L = (hi - lo) // d + 1
+            if L % 2:
+                raise Fail(f"odd free run [{lo}, {hi}] step {d} (design rule violated)")
+            for k in range(0, L, 2):
+                out.append((lo + d * k, lo + d * (k + 1)))
+    info['swap'] = 0
+    if len(d2) % 2:                             # the window quad: V-domino {w, w+4} and the O-pair
+        if not d4:                              # with the same midpoint w + 2
+            raise Fail("swap: no V-domino")
+        w = d4[0][0]                            # the bottom domino of W
+        if (w + 1, w + 3) in d2:
+            d2.remove((w + 1, w + 3))
+            pairs += [(w, w + 1), (w + 3, w + 4)]
+        elif (w - 1, w + 1) in d2 and (w + 3, w + 5) in d2:
+            d2.remove((w - 1, w + 1))
+            d2.remove((w + 3, w + 5))
+            d2.append((w + 1, w + 3))
+            pairs += [(w - 1, w), (w + 4, w + 5)]
+        else:
+            raise Fail("swap: no O-pair around the bottom V-domino")
+        d4 = d4[1:]
+        info['swap'] = 1
+    info['z'] = z
+    # fives: V-dominoes and the hole pair first, then re-cut pairs of consecutive O-dominoes
+    d2.sort(reverse=True)
+    need = F - len(d4) - len([pq for pq in pairs if pq[1] - pq[0] == 4])
+    keep = []
+    while need > 0 and len(d2) >= 2:
+        p2, p1 = d2[0], d2[1]
+        if p2[0] == p1[0] + 4:
+            d2 = d2[2:]
+            d4 += [(p1[0], p1[0] + 4), (p1[1], p1[1] + 4)]
+            need -= 2
+        else:
+            keep.append(d2.pop(0))
+    d2 += keep
+    return pairs + d2 + d4, z
+
+
+if __name__ == "__main__":
+    flags = [a for a in sys.argv[1:] if a.startswith('-')]
+    args = [int(x) for x in sys.argv[1:] if not x.startswith('-')]
+    big = '--big' in flags
+    opts = {}
+    for fl in flags:
+        if fl.startswith('--prule='):
+            opts['prule'] = fl[8:]
+    lo, hi = args[0], args[1]
+    step = args[2] if len(args) > 2 else 1
+    nfail = 0
+    last = None
+    byres = {}
+    stats = {}
+    for n in range(lo, hi + 1, step):
+        try:
+            f, info = build(n, opts)
+            res = check(n, f, big)
+            if res != "ok":
+                raise Fail("CHECK " + res)
+            key = (n % 8, info['h'], info['six'], info['holeR'], info['holepair'], info['swap'])
+            stats[key] = stats.get(key, 0) + 1
+            if n % 1000 == 0:
+                print(n, "progress ok so far; failures", nfail, flush=True)
+            if '-v' in flags:
+                print(n, n % 8, "ok", {k: info[k] for k in ('h', 'six', 'holeR', 'holepair', 'swap', 'z', 'p')}, flush=True)
+        except Fail as ex:
+            nfail += 1
+            last = n
+            byres[n % 8] = byres.get(n % 8, 0) + 1
+            if '-q' not in flags:
+                print(n, n % 8, "FAIL", ex, flush=True)
+    print(f"range {lo}..{hi} step {step}: failures {nfail} (last {last}) by n mod 8 {byres}")
+    print("cases (n mod 8, h, six start - x0, run of the hole, hole pair, swap): count")
+    for k in sorted(stats):
+        print("  ", k, stats[k])
