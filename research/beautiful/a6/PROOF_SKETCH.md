@@ -77,27 +77,40 @@ diagonal | free run | minimal triples (3 each) | loaded | (loose), each consumed
 A Lean proof is a `List.Perm` between the two tracks and the flattening of seven lists — the same
 kind of statement as `Free6/Cover*.lean`, with 5 blocks on V and no parities on O.
 
-## 5. Room — OPEN (linear inequalities with O(log N) errors; TESTED by the sweep)
+## 5. Room — PAPER for large n, exact arithmetic check below (TESTED), not in Lean
 
-With F, H, T7 the numbers of columns of usable height ≡ 1, 2, 3 (≥ 7) mod 4:
-F = N/60 + O(log N), H = N/120 + O(log N), T7 = N/240 + O(log N) (column counts as in
-`Slide/Count.lean`).
+F, H, T7 := numbers of columns of usable height ≡ 1, 2, 3 (mod 4) (the last: ≥ 7). Column counts:
+the number of columns of height exactly h is the number of odd m in (N/2^h, N/2^(h−1)], i.e.
+N/2^(h+1) up to ±1 (as in `Slide/Count.lean`). Main terms F ≈ N/60, H ≈ N/120, T7 ≈ N/240.
 
-* **R1** F + 2H + 3k + 1 ≤ |S| − a − (0 or 1 or 3): the upper half of S has room for the loaded
-  pairs and the minimal triples. Main terms 11N/240 against 15N/240.
+* **R1 (the doubles suffice).** The small exponents above the diagonal that still own their double
+  number ⌊n/8⌋ + (−1, −2, 0, 0, 1, −3, 1, 2)[r] (§2). They must hold F + 2H loaded pairs, 3 per
+  minimal triple (resp. per seven) and one more. As one arithmetic statement:
+
+      F + 2H + 3·T7 ≤ ⌊n/8⌋ − (2, 3, 7, 7, 3, 4, 3, 2)[r].
+
+  PAPER: left side ≤ 11N/240 + (3/2)·log₂N + 11, right side ≥ 15N/240 − 8; true for N ≥ 2400.
+  TESTED (`scripts/room_check.py 64 2000000`, the two sides computed from interval counts): false
+  for 88 values of n, the last one n = 190; margin ≥ 2 on 191..382 and ≈ N/60 beyond. The
+  formula agrees with the builder's failure "not enough small elements" for every n in
+  166..20000.
+* **R4 (n ≡ 1 mod 4: the square sits among the loaded pairs).** With p the largest odd number,
+  p² ≤ n: (n − p²)/2 − [r = 5] ≤ F + 2H. PAPER: n − p² < 4√n and F + 2H ≥ n/15 − O(log n).
+  TESTED (same script): false for 52 values of n ≥ 64, the last one n = 621; slack 0 at n = 725,
+  ≥ 25 from 1245, growing like n/15 − 2√n.
 * **R2** F ≤ number of pairs with lower element in (n, C/2) (≈ N/16 against N/60).
 * **R3** at least 2 coins among the free pairs (≈ 3N/80 coins in fact), and the greedy
   hypothesis. The diagonal triples have torques v − x = C − 3x, all different, between N/8 and
   N/2, and there are ≈ N/16 of them; every tile has |D| ≤ 15N (at most six cells, exponents
-  ≤ N); 10K ≈ 3N/8 (K coins). The hypothesis `|D_i| ≤ 10K + Σ smaller` then holds in three
-  ranges: |D_i| ≤ 3N/8 by the bank alone; 3N/8 < |D_i| ≤ N/2 by the ≈ N/24 diagonal triples of
-  torque < 3N/8 (sum ≥ N²/192); |D_i| > N/2 by all diagonal triples (sum ≈ N²/51 ≥ 15N for
-  N ≥ 800). Parity: one diagonal triple in its even order.
-* **R4** (r = 1, 5) p² − 4 lies among the loaded elements: n − p² < 4√n and the loaded zone has
-  length ≈ 2n/15. Paper threshold about n ≥ 1000, TESTED threshold n ≥ 622.
+  ≤ N; 21N with sevens); 10K ≈ 3N/8 (K coins). The hypothesis `|D_i| ≤ 10K + Σ smaller` then
+  holds in three ranges: |D_i| ≤ 3N/8 by the bank alone; 3N/8 < |D_i| ≤ N/2 by the ≈ N/24
+  diagonal triples of torque < 3N/8 (sum ≥ N²/192); |D_i| > N/2 by all diagonal triples (sum
+  ≈ N²/51 ≥ 21N for N ≥ 1100). Parity: one diagonal triple in its even order.
 * **R5** usable heights ≥ 3 (column 1 without its bottom cell, column p without one cell).
 
-TESTED: all five hold for every n with 622 ≤ n ≤ 20000 (sweep), with failures only below 622.
+TESTED end to end: the builder passes for every n with 622 ≤ n ≤ 20000 and on a sample up to
+n = 1000007 (`data/EVIDENCE.md`); below 622 it fails exactly where R1, R4 or R5 fail (and passes
+by luck for four n where R4 fails).
 
 ## 6. Stack and balance — LEAN frame, hypotheses OPEN
 
@@ -108,7 +121,11 @@ by instantiating it; nothing of `Free6/Layout`, `Free6/Parity`, the window quad 
 is needed. Estimated size: Cover (lists above) + Count (§2 by `omega`, §5 from `Slide/Count`) +
 Balance bound; not started.
 
-## 7. Smallest precise statement that blocks a proof
+## 7. What blocks a proof
 
-For every n ≥ n₀ (n₀ ≈ 1000 on paper, 622 by test): inequalities R1, R3, R4 of §5. Everything
-else is LEAN (§1), PAPER with a complete elementary argument (§0, §2, §3, §4), or inherited.
+No mathematical statement is open on paper: §0–§4 are complete elementary arguments, §5 is two
+explicit inequalities (R1, R4) with a paper bound for large n and an exact check below, plus the
+routine R2, R3, R5. What is missing is the kernel check of §2–§6: the coverage permutation, the
+counts by n mod 8, R1 and R4 with the column-count lemma, and the greedy hypothesis — an
+instantiation of `solution_of_inventory`, comparable to `Free6/` without its Layout and Parity
+parts. For n < 622 certificates are needed as before (the rules themselves fail there).

@@ -1,0 +1,28 @@
+R1 fails for 88 values in 64..2000000; last 190
+  n in 191..382: smallest margin 2 at n = 194  (n/60 = 3.2, N/60 = 6.5)
+  n in 383..766: smallest margin 6 at n = 386  (n/60 = 6.4, N/60 = 12.9)
+  n in 767..1534: smallest margin 18 at n = 770  (n/60 = 12.8, N/60 = 25.7)
+  n in 1535..3070: smallest margin 42 at n = 1538  (n/60 = 25.6, N/60 = 51.3)
+  n in 3071..6142: smallest margin 98 at n = 3074  (n/60 = 51.2, N/60 = 102.5)
+  n in 6143..12286: smallest margin 198 at n = 6146  (n/60 = 102.4, N/60 = 204.9)
+  n in 12287..24574: smallest margin 402 at n = 12290  (n/60 = 204.8, N/60 = 409.7)
+  n in 24575..49150: smallest margin 810 at n = 24578  (n/60 = 409.6, N/60 = 819.3)
+  n in 49151..98302: smallest margin 1634 at n = 49154  (n/60 = 819.2, N/60 = 1638.5)
+  n in 98303..196606: smallest margin 3270 at n = 98306  (n/60 = 1638.4, N/60 = 3276.9)
+  n in 196607..393214: smallest margin 6546 at n = 196610  (n/60 = 3276.8, N/60 = 6553.7)
+  n in 393215..786430: smallest margin 13098 at n = 393218  (n/60 = 6553.6, N/60 = 13107.3)
+  n in 786431..1572862: smallest margin 26210 at n = 786434  (n/60 = 13107.2, N/60 = 26214.5)
+  n in 1572863..2000000: smallest margin 52422 at n = 1572866  (n/60 = 26214.4, N/60 = 52428.9)
+R4 fails for 52 values in 64..2000000; last 621
+  n in 622..1244: smallest slack 0 at n = 725
+  n in 1245..2490: smallest slack 25 at n = 1365
+  n in 2491..4982: smallest slack 75 at n = 2597
+  n in 4983..9966: smallest slack 198 at n = 5037
+  n in 9967..19934: smallest slack 484 at n = 10197
+  n in 19935..39870: smallest slack 1082 at n = 20445
+  n in 39871..79742: smallest slack 2297 at n = 40397
+  n in 79743..159486: smallest slack 4778 at n = 80085
+  n in 159487..318974: smallest slack 9923 at n = 160797
+  n in 318975..637950: smallest slack 20158 at n = 319221
+  n in 637951..1275902: smallest slack 40971 at n = 638397
+  n in 1275903..2000000: smallest slack 83020 at n = 1279157
