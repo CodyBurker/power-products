@@ -108,16 +108,19 @@ def inequalities(L):
         'P4  |R2| >= 0': [R2],
         'P5  |R3| >= 4': [R3 - 4],
         'P6  |W| >= 3': [W - 3],
-        'P7  |R4| >= 4k (k re-cut blocks; 4k <= max(0, 2F - |W| + 3))': [R4, R4 - (F * 2 - W + 3)],
+        'P7  |R4| >= 0': [R4],
     }
-    # bank: K >= o''/2 - 7, o'' = (|R1| - eps - 2hp + |R2| + |R3| - 2sw + 2 + |R4| - 4k)/2
+    # bank (Slide/Layout.lean): apA = AP quads of each O-run, K = |apA| - k (re-cuts taken from apA)
+    # |apA| >= (o' - g)/2 with g <= 7 runs, o' = (|R1| - eps - 2hp + |R2| + |R3| - 2sw + 2 + |R4|)/2,
+    # k <= max(0, 2F - |W| + 3)/4
     bank = []
+    o2 = (R1 - eps - 2 + R2 + R3 - 2 + 2 + R4) / 2
     for cut in (Lin(), F * 2 - W + 3):
-        o2 = (R1 - eps - 2 + R2 + R3 - 2 + 2 + R4 - cut) / 2
-        K = o2 / 2 - 7
+        K = (o2 - 7) / 2 - cut / 4
         bank.append((K * 10 - (c + h + iota) * 4, K - 2))
     out['B1  10K >= kappa = 4(c+h+iota)'] = [b[0] for b in bank]
-    out['B2  K >= 2'] = [b[1] for b in bank]
+    out['B2  K = |apA| - k >= 2 (re-cuts fit, Position.pairs)'] = [b[1] for b in bank]
+    out['B3  c >= N/32 and c >= 120 (=> c*kappa >= 4c^2 >= 15N = M)'] = [c - N / 32, c - 120]
     return out
 
 

@@ -8,9 +8,12 @@ checks, for every n given, every numbered statement of PROOF.md:
   (P1-P7, B1, B2)  position and capacity inequalities of §4/§7 (exact values; margins recorded)
   (T4)  parities of every free run (Theorem 5.1)
   (X)   coverage: every exponent in exactly one tile or piece; tile counts = column demands (§6)
-  (D)   |D| bound of every tile type (Lemma 7.1), hM and hsmall of LN's
-        solution_of_inventory_unsorted with M = 2N (exact both sides), K, kappa, parity switch,
-        greedy residual, bank
+  (D)   |D| bound of every tile type (Lemma 7.1; all |D| <= 2N), hsmall of LN's
+        solution_of_inventory_unsorted and BankSpec with Layout's M = 15N (exact both sides),
+        K, kappa, parity switch, greedy residual, bank
+  The closure and the block orders follow Slide/Layout.lean (exp/slide-lean) exactly:
+  per-run AP quads (apA), left-over dominoes paired (pairUp 2), pairs4 = V-dominoes ++ hole pair,
+  re-cuts = the first k AP quads of apA, bank = apA.drop k, LN's tripleBlock/fiveBlock/six1/six3.
   (E2E) the exact end-to-end criterion (lite.check: 1..2n used once; every prime balances)
 
 Any violated statement raises AssertionError with its PROOF.md number; nothing is retried.
@@ -136,36 +139,38 @@ def build(n, rec):
     assert LR2 % 2 == 0 and LR3 % 2 == 0, "5.1 R2 R3"
     assert LR4 % 2 == 0, "5.1 R4"
     assert (LW - zeta) % 2 == 0, "5.1 W"
-    # ---------- §4: families
-    tiles = []      # (kind, vals) vals = [(x, sign)]
+    # ---------- §4: families, in the block orders of LN/Families.lean (used by Slide/Layout.lean)
+    def tripleBlock(s_, v_):       # {s, v || s+v}: D = v - s
+        return [(s_, 1), (s_ + v_, -1), (v_, 1)]
+    tiles = []      # [kind, vals, tag]  vals = [(x, sign)]
     fam = []
     for i in range(a):
         s, v = sigma + 2 * i, 2 * sigma + 4 * (a - 1 - i)
         if i < F:
-            fam.append(('fiveA', i, s, v, s + v + 4))
+            fam.append((s, v))
         else:
-            tiles.append(['tri', [(s, 1), (s + v, -1), (v, 1)], 'A'])
-    for j in range(c):
+            tiles.append(['tri', tripleBlock(s, v), 'A' if i > F else 'Aswitch'])
+    for j in range(c):              # cTriples cS0 cB0 c: tripleBlock(s'_j, b'_j)
         b, v = tau + 2 + 2 * h + 2 * j, 2 * tau - 4 * iota - 4 * (c - 1 - j)
-        tiles.append(['tri', [(v - b, 1), (v, -1), (b, 1)], 'C'])
+        assert (v - b) + b == v and v - b == sigma + 2 * a + 2 * eps + 2 * j, "3.1 C-run"
+        tiles.append(['tri', tripleBlock(v - b, b), 'C'])
     for k in range(H):
         y = y0 + 8 * k
-        if y % 4 == 1:
-            tiles.append(['six', [(y + 2, 1), (y, -1), (y + 4, -1), (y + 6, 1), (y + 1, 1), (y + 5, -1)], ''])
+        if t6 == 0:
+            assert y % 4 == 1
+            tiles.append(['six', [(y + 1, 1), (y, -1), (y + 4, -1), (y + 6, 1), (y + 5, -1), (y + 2, 1)], ''])
         else:
-            tiles.append(['six', [(y, 1), (y + 2, -1), (y + 3, -1), (y + 4, 1), (y + 7, 1), (y + 6, -1)], ''])
+            assert y % 4 == 3
+            tiles.append(['six', [(y + 6, -1), (y + 4, 1), (y + 7, 1), (y + 2, -1), (y + 3, -1), (y, 1)], ''])
     if iota:
-        tiles.append(['tri', [(1, 1), (N - 1, -1), (N - 2, 1)], '1'])
+        tiles.append(['tri', tripleBlock(1, N - 2), '1'])
     pieces = {}     # base -> signed exponent (weight-0 pieces)
     if eps:
         R1s, R1L = blk['R1']
         assert R1s <= p * p <= R1s + 2 * (R1L - 1), "P1 square in R1"
         pieces[p * p] = e
         pieces[p] = -2 * e
-    # ---------- §5: closure
-    def run(nm, step=2):
-        s, L = blk[nm]
-        return [s + step * i for i in range(L)]
+    # ---------- §5: closure, exactly as Slide/Layout.lean (runs as (start, #dominoes))
     z = None
     if r in (1, 4, 7):
         z = N - 1
@@ -175,94 +180,68 @@ def build(n, rec):
         pieces[1] = z
     if r == 6:
         pieces[1] = 1 << t
-    segs = []
-    R1 = run('R1')
+    r1s, r1L = blk['R1']
     hp = 0
-    holepair = None
     if eps:
-        i = R1.index(p * p)
-        lo_, hi_ = R1[:i], R1[i + 1:]
-        assert len(lo_) % 2 == len(hi_) % 2, "5.1 hole sides"
-        if len(lo_) % 2:
-            hp = 1
-            holepair = (p * p - 2, p * p + 2)
-            lo_, hi_ = lo_[:-1], hi_[1:]
-        segs += [lo_, hi_]
+        off = (p * p - r1s) // 2
+        assert (off % 2) == ((r1L - 1 - off) % 2), "5.1 hole sides"
+        hp = off % 2
+        r1p = [(r1s, off // 2), (p * p + 2 + 2 * hp, (r1L - 1 - off) // 2)]
     else:
-        segs.append(R1)
-    segs.append(run('R2'))
-    R3 = run('R3')
-    segs.append(R3)
-    segs.append(run('D'))
-    R4 = run('R4')
-    segs.append(R4)
-    Wl = run('W', 4)
-    if zeta:
-        assert Wl[-1] == z
-        Wl = Wl[:-1]
-    for sg in segs:
-        assert len(sg) % 2 == 0, "5.1 even segments"
-    o = sum(len(sg) // 2 for sg in segs)
+        assert r1L % 2 == 0, "5.1 R1"
+        r1p = [(r1s, r1L // 2)]
+    for nm in ('R2', 'R3', 'R4'):
+        assert blk[nm][1] % 2 == 0, "5.1 " + nm
+    LWz = LW - zeta
+    assert LWz % 2 == 0 and LWz >= 2, "5.1/P6 W"
+    r2s, r2L = blk['R2']
+    r3s, r3L = blk['R3']
+    r4s, r4L = blk['R4']
+    dom = 3 * sigma + 4 * a - 2 * F - 2
+    o = sum(k_ for _, k_ in r1p) + r2L // 2 + r3L // 2 + 1 + r4L // 2
     sw = o % 2
-    quads = []      # list of (pair1, pair2) with equal difference, pair = (A, A+d)
+    quads = []      # [kind, vals]
     if sw:
-        assert R3[0] == W0 - 1 - 2 * t6 and len(R3) >= 4, "5.3 window"
-        if t6 == 1:
-            # R3 = W0-3, W0-1, W0+1, W0+3, ...: remove the domino {W0+1, W0+3}
-            segs[segs.index(R3)] = None
-            segs += [[W0 - 3, W0 - 1], R3[4:]]
-            quads.append(((W0, W0 + 1), (W0 + 3, W0 + 4)))
-        else:
-            # R3 = W0-1, W0+1, W0+3, W0+5, ...: {W0-1, W0+5 || W0, W0+4}, domino {W0+1, W0+3}
-            segs[segs.index(R3)] = None
-            segs += [[W0 + 1, W0 + 3], R3[4:]]
-            quads.append(((W0 - 1, W0), (W0 + 4, W0 + 5)))
-        Wl = Wl[2:]
+        assert r3s == W0 - 1 - 2 * t6 and r3L >= 4, "5.3 window"
+        rr = r3s
+        if t6 == 0:   # winLA0 r: {r+1, r+5 || r, r+6} = {W0, W0+4 || W0-1, W0+5}
+            quads.append([(rr, -1), (rr + 1, 1), (rr + 5, 1), (rr + 6, -1)])
+        else:         # winLA1 r: {r+3, r+7 || r+4, r+6} = {W0, W0+4 || W0+1, W0+3}
+            quads.append([(rr + 3, 1), (rr + 4, -1), (rr + 6, -1), (rr + 7, 1)])
+        r3p = [(rr + 2 * (1 - t6), 1), (rr + 8, r3L // 2 - 2)]
+        wp = [(W0 + 8, LWz // 2 - 1)]
         rec['sw'] += 1
-    segs = sorted([sg for sg in segs if sg], key=lambda x: x[0])
-    vd = [(Wl[2 * i], Wl[2 * i + 1]) for i in range(len(Wl) // 2)]
-    assert len(Wl) % 2 == 0
-    d4 = ([holepair] if hp else []) + vd
-    assert (len(d4) - F) % 2 == 0, "5.4 d4 = F mod 2"
-    k = max(0, (F - len(d4)) // 2)
-    assert 4 * k <= len(R4), "P7 re-cut fits in R4"
-    assert 4 * k <= max(0, 2 * F - LW + 3), "P7 bound on k"
+    else:
+        r3p = [(r3s, r3L // 2)]
+        wp = [(W0, LWz // 2)]
+    Os = r1p + [(r2s, r2L // 2)] + r3p + [(dom, 1)] + [(r4s, r4L // 2)]
+    assert len(Os) <= 7, "7.3 runs"
+    apA, left2 = [], []
+    for st, kd in Os:
+        apA += [st + 8 * j for j in range(kd // 2)]
+        if kd % 2:
+            left2.append(st + 4 * (kd - 1))
+    pairs4 = [st + 8 * j for st, kd in wp for j in range(kd)] + ([p * p - 2] if hp else [])
+    assert (len(pairs4) - F) % 2 == 0 and len(left2) % 2 == 0, "5.4 parity (ParitySpec.quads)"
+    k = max(0, (F - len(pairs4)) // 2)
+    assert F <= len(pairs4) + 2 * len(apA), "Position.pairs"
     rec['k'] = max(rec['k'], k)
-    if k:
-        top = R4[len(R4) - 4 * k:]
-        segs = [sg if sg is not R4 else R4[:len(R4) - 4 * k] for sg in segs]
-        recut = []
-        for j in range(k):          # top block first
-            x = top[4 * (k - 1 - j)]
-            recut += [(x, x + 4), (x + 2, x + 6)]
-        d4 = d4 + recut
-    fivepairs, rest4 = d4[:F], d4[F:]
-    assert len(rest4) % 2 == 0
-    for i in range(0, len(rest4), 2):
-        quads.append((rest4[i], rest4[i + 1]))
-    od = []
-    nseg = 0
-    for sg in segs:
-        if sg:
-            nseg += 1
-            od += [(sg[2 * i], sg[2 * i + 1]) for i in range(len(sg) // 2)]
-    assert len(od) % 2 == 0, "5.4 O-dominoes even"
-    bank = []
-    for i in range(0, len(od), 2):
-        A, B = od[i], od[i + 1]
-        if B[0] == A[0] + 4:
-            bank.append(A[0])
-        else:
-            quads.append((A, B))
+    fivepairs = pairs4[:F] + [y_ for x_ in apA[:k] for y_ in (x_, x_ + 2)]
+    bank = apA[k:]
     K = len(bank)
-    assert nseg <= 7, "7.3 segments"
-    assert K >= len(od) // 2 - nseg, "7.3 K lower bound"
-    for (fa, i, s, v, b4), (x, x4) in zip(fam, fivepairs):
-        assert x4 == x + 4
-        tiles.append(['five', [(x + 4, 1), (x, -1), (s, 1), (b4, -1), (v, 1)], ''])
-    for (A, A2), (B, B2) in quads:
-        assert A2 - A == B2 - B and A < B
-        tiles.append(['quad', [(A2, -1), (A, 1), (B2, 1), (B, -1)], ''])
+    rest4 = pairs4[F:]
+    def pairBlock(d, x, y):
+        return [(x, 1), (x + d, -1), (y, -1), (y + d, 1)]
+    for i in range(0, len(rest4), 2):
+        quads.append(pairBlock(4, rest4[i], rest4[i + 1]))
+    for i in range(0, len(left2), 2):
+        quads.append(pairBlock(2, left2[i], left2[i + 1]))
+    assert K >= (sum(kd for _, kd in Os) - 7) // 2 - k, "7.3 K lower bound"
+    assert len(fivepairs) == F
+    for (s, v), x in zip(fam, fivepairs):   # fiveBlock s v x
+        tiles.append(['five', [(s, 1), (s + v + 4, -1), (v, 1), (x + 4, 1), (x, -1)], ''])
+    for q_ in quads:
+        tiles.append(['quad', q_, ''])
     # ---------- (X) coverage
     E = [x for x in range(1, N + 1) if 4 * odd(x) > N]
     used = []
@@ -319,12 +298,12 @@ def build(n, rec):
         assert abs(d) <= 2 * N, "7.1 |D| <= 2N"
         if kind == 'tri' and tl[2] == 'C':
             assert d == kappa, "7.1 kappa"
-        if kind == 'tri' and tl[2] == 'A':
+        if kind == 'tri' and tl[2] in ('A', 'Aswitch'):
             assert 0 < d < N, "7.1 A-triple"
         if kind == 'five':
-            assert abs(d) < N + 12, "7.1 five"
+            assert abs(d) <= N + 8, "7.1 five"
         if kind == 'six':
-            assert abs(d) <= N + 11, "7.1 six"
+            assert 0 < d <= N, "7.1 six"
         if kind == 'quad':
             assert abs(d) <= N + 8, "7.1 quad"
     assert K >= 2, "B2"
@@ -332,16 +311,18 @@ def build(n, rec):
     # parity switch on the first A-triple
     tot = sum(D(tl[1]) for _, tl in nb)
     if tot % 2:
-        tl = next(tl for _, tl in nb if tl[0] == 'tri' and tl[2] == 'A')
+        tl = next(tl for _, tl in nb if tl[0] == 'tri' and tl[2] == 'Aswitch')
         (s, _), (b, _), (v, _) = tl[1]
-        tl[1] = [(b, -1), (v, 1), (s, 1)]
+        tl[1] = [(b, -1), (v, 1), (s, 1)]       # tripleBlock' s v
         assert D(tl[1]) == v + 2 * s and abs(D(tl[1])) <= 2 * N, "7.2 switch"
         rec['switch'] += 1
     Ds = [D(tl[1]) for _, tl in nb]
     assert sum(Ds) % 2 == 0, "7.2 parity"
-    M = 2 * N
+    assert max(abs(d) for d in Ds) <= 2 * N, "7.1 hM with M = 2N"
+    M = 15 * N                                   # Slide/Layout.lean M = 30 n
     small = sum(abs(d) for d in Ds if abs(d) <= 10 * K)
     assert M <= 10 * K + small, "7.4 hsmall"
+    assert M <= 10 * K + c * kappa, "BankSpec (3)"
     rec['hsmall_margin'] = min(rec['hsmall_margin'], 10 * K + small - M)
     rec['B1_margin'] = min(rec['B1_margin'], 10 * K - kappa)
     # greedy
@@ -385,7 +366,7 @@ def build(n, rec):
     assert tot2 == 0, "7 sum D = 0"
     rec['hp'][r] = rec['hp'].get(r, 0) + hp
     rec['m'] = dict(P1=c - 2 * isqrt(n) - 1, P2=a - F - 1, P3=F - 2, P4=LR2, P5=LR3 - 4, P6=LW - 3,
-                    P7=len(R4) - 4 * k, B1=10 * K - kappa, B2=K - 2)
+                    P7=r4L, B1=10 * K - kappa, B2=K - 2, B3=min(c - N // 32, c - 120))
     return f
 
 
@@ -409,7 +390,7 @@ def main():
     print(f"range {lo}..{hi} step {step}: {cnt} values of n, ALL CHECKS PASSED")
     print(f"  window quad used {rec['sw']} times; parity switch {rec['switch']} times; "
           f"max re-cut blocks k = {rec['k']}; hole pair by n mod 8: {rec['hp']}")
-    print(f"  min hsmall margin (10K + sum_small - 2N) = {rec['hsmall_margin']}; "
+    print(f"  min hsmall margin (10K + sum_small - M, M = 15N) = {rec['hsmall_margin']}; "
           f"min (10K - kappa) = {rec['B1_margin']}")
     print("  exact minimum margins (value, n):", {k: v for k, v in sorted(mins.items())})
 
