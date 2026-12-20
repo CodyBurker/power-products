@@ -206,3 +206,9 @@ then S2 and the M4 decision.
 `PATH_COINS_RULE.md`); flat against the greedy version, 4 below Free Sixes. Running: EX (verified
 example on `CoinsN/`, exp/example-coins), cold reviewer (reads only `PATH_COINS_RULE.md`; notes in
 the session scratchpad, to be copied to `research/beautiful/review/`). Idle: LF, Q, N2, D.
+
+**08:17 UTC — worked example for the chosen version is LEAN** (exp/example-coins a12a6ee,
+`Example/CoinsRule.lean`; re-checked by the orchestrator; LEAN_MAP §4b). n = 11 is the smallest
+order at which the rule's hypotheses hold (`Small.rule_min`), with the displayed equation
+1^14·3^7·4^15·8^21·10^22·12^11 = 2^17·5^9·6^18·16^19·20^13; close-ups n = 14, 22, 37, 48.
+n = 11 shows almost no mechanism; n = 48 is the first order showing all. Waiting: cold review.
