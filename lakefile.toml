@@ -70,6 +70,20 @@ globs = ["Coins.+"]
 name = "PowerProductsCoins"
 roots = ["PowerProductsCoins"]
 
+# Coins, crumbs, change with the balance BY RULE ("notes and change", Agent K's rule; Lean: agent
+# LF): `CoinsN/`, on top of `Coins/` (layout, counts, room, cover), `FC/` and `LN/`. Build with
+# `lake build CoinsN`; check with `scripts/check_coinsn.sh`.
+[[lean_lib]]
+name = "CoinsN"
+globs = ["CoinsN.+"]
+
+# Final statement of the CoinsN development: `PowerProductsCoinsNotes.lean` (certificates for
+# 3 <= n <= 4095, `CoinsN.rule_solutions` above). Build with `lake build PowerProductsCoinsNotes`;
+# check with `scripts/check_coinsn.sh --full`.
+[[lean_lib]]
+name = "PowerProductsCoinsNotes"
+roots = ["PowerProductsCoinsNotes"]
+
 # Worked examples of the Coins construction (agent EX): `ExampleCoins/`.
 # Build with `lake build ExampleCoins`.
 [[lean_lib]]
