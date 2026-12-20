@@ -231,3 +231,10 @@ exp/explainer-coins. Both derive from exp/fc-lean 87324ff, exp/example-coins a12
 `n/PATH_COINS_RULE.md` and the cold review's defect list. On return: orchestrator checks the PDF,
 re-runs `check_paper.py`, has the script's Lean references checked, then merges the documents
 into master.
+
+**09:00 UTC — explainer merged to master** (exp/explainer-coins 6cf0580): `EXPLAINER_SCRIPT.md`
+(22 scenes, 27:44 by `explainer/timing.py`), `MANIM_PLAN.md`, `STORYBOARD.md`, `explainer/`
+(data from the verified literals, cue sheet). Independent check done and its ten issues fixed
+(`review/explainer_check/REVIEW.md`); orchestrator re-ran `make_data.py` (its assertions on
+every quoted tile pass) and `timing.py`. Open: a timed human read-through (cannot be done by an
+agent). Paper: referee report in `review/referee_paper/REPORT.md`; M is applying the fixes.
