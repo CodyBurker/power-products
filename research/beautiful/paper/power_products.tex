@@ -1,0 +1,1027 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% ------------------------------------------------------------------ author placeholder
+\newcommand{\paperauthor}{[author]}
+
+% ------------------------------------------------------------------ macros
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\def\UrlBreaks{\do\.\do\_\do\/\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\V\do\W}
+\newcommand{\LEAN}{\textup{\textsf{\textbf{[Lean]}}}}
+\newcommand{\PAPER}{\textup{\textsf{\textbf{[paper proof]}}}}
+\newcommand{\TESTED}{\textup{\textsf{\textbf{[tested]}}}}
+\newcommand{\NF}{\textup{\textsf{NotesFit}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Oc}{\mathcal{O}}
+\newcommand{\Vc}{\mathcal{V}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Lf}{\mathrm{L}}
+\newcommand{\Rt}{\mathrm{R}}
+\newcommand{\plus}{{+}}
+\newcommand{\minus}{{-}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.12}
+
+\title{Power Products: every $n\ge 3$ works\\[0.3em]
+\large Coins, crumbs and change --- a kernel-checked proof of a conjecture of Erich Friedman}
+\author{\paperauthor}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erich Friedman asked whether, for every $n\ge 3$, the numbers $1,2,\dots,2n$ can each be used once
+to write $n$ powers $a^b$ that split into two groups with equal products. We prove that they can.
+For $n\ge 4096$ the solution is built by one explicit rule: the numbers whose odd part is at
+most $n/2$ are the bases, and they are stacked in columns $k,2k,4k,\dots$; every other number is an
+exponent. Odd primes then cancel column by column, and the prime~$2$ becomes a \emph{torque}.
+Small zero-sum groups of exponents (triples $x+y=w$, ``fives'', ``sixes'' and ``coins'' of four)
+fill the columns, and the leftover exponents (\emph{crumbs}) go to the column of powers of two.
+The torque is then cancelled exactly, by alternating signs and a short payment in ``notes'' and
+``change''. The values $3\le n\le 4095$ are covered by explicit certificates.
+The whole argument is formalised in Lean~4 with Mathlib. The root theorem
+$\texttt{power\_products\_coins\_notes} : \texttt{PowerProductConjecture}$ is checked by the
+kernel and uses only the standard axioms.
+\end{abstract}
+
+\tableofcontents
+
+% =====================================================================================
+\section{Introduction}\label{sec:intro}
+
+\paragraph{The puzzle.} In December 2000 Erich Friedman posed the following problem on his
+\emph{Math Magic} pages \cite{friedman}: use each of the numbers $1,2,\dots,2n$ exactly once to write
+$n$ powers $a^b$, and split the powers into a left and a right group so that the two products are
+equal. For $n=3$ there is a solution:
+\[
+  4^3 \;=\; 2^6\cdot 1^5 .
+\]
+Both sides are $64$. Every number $1,\dots,6$ appears exactly once, as a base or as an exponent.
+Friedman conjectured that a solution exists for every $n\ge 3$; we found no published proof or
+disproof. For $n=11$ the construction of this paper gives
+\begin{equation}\label{eq:n11}
+  1^{14}\cdot 3^{7}\cdot 4^{15}\cdot 8^{21}\cdot 10^{22}\cdot 12^{11}
+  \;=\; 2^{17}\cdot 5^{9}\cdot 6^{18}\cdot 16^{19}\cdot 20^{13}.
+\end{equation}
+
+\begin{theorem}[Main theorem]\label{thm:main}
+For every $n\ge 3$ the numbers $1,\dots,2n$ can be arranged into $n$ powers $a^b$, each number used
+exactly once, split into two groups with equal products.
+\end{theorem}
+
+\paragraph{The idea in one paragraph.} Two products are equal when every prime occurs equally
+often. Group the bases by their odd part~$k$ into \emph{columns} $k,2k,4k,\dots$. The odd primes of a
+column cancel as soon as its exponents on the left add up to those on the right. The prime~$2$
+appears $j$ times in the base $k\cdot 2^j$, so it behaves like a lever: an exponent on level~$j$
+counts $j$ times. This lever is a \emph{torque}, to be balanced at the end. A zero-sum group of
+exponents placed on consecutive cells of a column (a \emph{tile}) has the same torque wherever it
+sits. The proof therefore has three steps. We cut the exponents into tiles, built from two
+arithmetic ladders of exponents by one ``slide''. We stack the tiles on the columns. The column of
+powers of two needs no zero sum, so it absorbs every leftover exponent. Finally we choose the
+sides of the tiles so that the total torque is zero. Alternating signs cancel almost everything,
+and the small remainder is paid exactly by turning over a few triples (\emph{notes}) and
+re-ordering a few groups of four (\emph{change}).
+
+\paragraph{What is verified, and how this paper says so.} The proof is formalised in Lean~4
+with Mathlib; the formalisation is the authority for every definition and formula in this paper.
+We mark each statement with its status:
+\begin{itemize}
+\item \LEAN: the statement is a named Lean theorem, checked by the kernel. Appendix~\ref{app:map}
+  gives the declaration, the file and the commit;
+\item \PAPER: the statement is proved completely in this paper. We say whether the Lean
+  development proves it by the same route or by a different one;
+\item \TESTED: the statement was checked by an exact computer computation only.
+\end{itemize}
+Section~\ref{sec:lean} describes the formal verification. Section~\ref{sec:small} explains
+honestly how the small values of $n$ are handled.
+
+\paragraph{Notation.} Throughout, $N=2n$, and $t=\lfloor\log_2 N\rfloor$, so $2^t\le N<2^{t+1}$.
+For an integer $x$, $\sgn x=+1$ if $x>0$ and $\sgn x=-1$ if $x\le 0$. The two groups are called
+the left side ($\Lf$, sign $+$) and the right side ($\Rt$, sign $-$).
+
+% =====================================================================================
+\section{The frame: columns, torque and tiles}\label{sec:frame}
+
+\subsection{Columns}
+Every positive integer is uniquely $k\cdot 2^j$ with $k$ odd; $k$ is its \emph{odd part} and $j$ its
+\emph{level}. The \emph{column} of an odd $k$ is the list of its \emph{cells}
+$k,2k,4k,\dots$ up to~$N$; it has
+\[
+  h(k)=\lfloor \log_2(N/k)\rfloor+1
+\]
+cells. Column~$1$ consists of the powers of two $1,2,\dots,2^t$.
+
+\begin{lemma}[odd primes column by column]\label{lem:odd}
+Let a candidate solution be given. If, for every odd $k\ge 3$, the exponents of the bases of
+column~$k$ on the left add up to the exponents of the bases of column~$k$ on the right, then every
+odd prime occurs equally often on the two sides. \PAPER\ (Lean: \lean{solution_of_columns}, same route.)
+\end{lemma}
+\begin{proof}
+An odd prime $q$ occurs in $k\cdot 2^j$ exactly $v_q(k)$ times, independently of~$j$. Hence the
+exponent of $q$ in a product of powers is $\sum_k v_q(k)\cdot(\text{sum of the exponents of
+column } k)$. The difference between the two sides is therefore
+$\sum_k v_q(k)(S_\Lf(k)-S_\Rt(k))=0$. Column~$1$ contributes nothing, because $v_q(1)=0$.
+\end{proof}
+
+\subsection{The prime 2 as a torque}
+The base $k\cdot 2^j$ with exponent $e$ contributes $j\cdot e$ factors~$2$. Give an exponent the
+sign $+1$ on the left and $-1$ on the right. The prime~$2$ then balances if and only if
+\[
+  \sum_{\text{powers } (k2^j)^e} (\pm 1)\, j\, e \;=\;0 .
+\]
+We call this sum the \emph{total torque}.
+
+\subsection{Tiles}
+\begin{definition}
+A \emph{block} is a finite list $\big((e_0,s_0),\dots,(e_{h-1},s_{h-1})\big)$ of exponents $e_i$
+with signs $s_i\in\{+1,-1\}$, read from the bottom up, whose signed sum
+$\sum_i s_i e_i$ is zero. Its \emph{torque} is $D=\sum_{i} i\cdot s_i e_i$. A \emph{tile} is a block
+placed on $h$ consecutive cells $k2^{\ell},\dots,k2^{\ell+h-1}$ of a column: the exponent $e_i$ goes
+on the cell $k2^{\ell+i}$, on the side given by $s_i$. \emph{Turning a block over} means changing all its signs.
+\end{definition}
+
+\begin{lemma}[position independence and turning over]\label{lem:pos}
+A tile placed at level $\ell$ contributes exactly $D$ to the total torque, for every~$\ell$.
+Turning the block over changes $D$ into $-D$. \LEAN\ (\lean{wsum_shift}, \lean{wsum_flipB}.)
+\end{lemma}
+\begin{proof}
+$\sum_i (\ell+i)s_ie_i=\ell\sum_i s_ie_i+\sum_i i s_ie_i=\ell\cdot 0+D$. Turning over multiplies
+every term by $-1$.
+\end{proof}
+
+\noindent We often write a block as a list like $(x^\plus, w^\minus, y^\plus)$: the exponents from
+the bottom up, each with its side.
+
+Two further kinds of pieces occur. A \emph{crumb} is a single exponent $e$ on a cell $2^j$ of
+column~$1$. Column~$1$ has no odd prime, so a crumb needs no partner; it contributes $\pm j e$ to
+the torque. The \emph{square pair} $(p^2)^\sigma=p^{2\sigma}$ (Section~\ref{sec:count}) is an
+identity between two powers of odd bases; it contributes nothing to the prime~$2$.
+
+\begin{theorem}[frame theorem]\label{thm:frame}
+Suppose the numbers $1,\dots,N$ are arranged so that
+\begin{enumerate}
+\item every number is used exactly once, as a cell (base) or as an exponent;
+\item every cell of every column $k\ge 3$ is covered by exactly one tile (except, possibly, the
+  cell $p$ of the square pair), and column~$1$ carries crumbs on its lowest cells and tiles above
+  them;
+\item the total torque $\sum D(\text{tiles})+\sum(\text{crumb torques})$ is $0$.
+\end{enumerate}
+Then reading off the powers gives a solution. \LEAN\ (\lean{solution_of_tiling},
+\lean{solution_of_inventory_orders}, \lean{solution_of_orders}.)
+\end{theorem}
+\begin{proof}
+Odd primes: every tile has signed sum zero, so every column $k\ge 3$ has equal exponent sums on
+both sides, and Lemma~\ref{lem:odd} applies. The square pair is balanced on its own, since
+$(p^2)^\sigma=p^{2\sigma}$. The prime $2$: by Lemma~\ref{lem:pos} its balance is the total torque,
+which is~$0$.
+\end{proof}
+
+% =====================================================================================
+\section{Who is a base, and the free column}\label{sec:count}
+
+\subsection{Columns of height at least three}
+\begin{lemma}\label{lem:three}
+A column $k\ge3$ that is balanced on its own and contains at least one base contains at least
+three bases. \PAPER\ (In Lean the frame is not derived from this lemma; see
+Remark~\ref{rem:rigid}.)
+\end{lemma}
+\begin{proof}
+One base with exponent $e\ge1$ cannot balance. Two bases on the same side cannot balance either.
+Two bases on opposite sides would need equal exponents, but all exponents are distinct numbers.
+\end{proof}
+
+We therefore take a column in full if it has at least three cells, that is if $4k\le N$, and
+otherwise not at all:
+
+\begin{definition}[bases and exponents]
+A number $x\le N$ is a \emph{base} if its odd part is at most $N/4$ (equivalently: $4\mid x$, or
+$x\equiv 2 \pmod 4$ and $2x\le N$, or $x$ odd and $4x\le N$), and an \emph{exponent} otherwise.
+The exponents form two \emph{ladders}:
+\[
+  \Oc=\{\text{odd } x : N/4< x\le N\},\qquad
+  \Vc=\{2u : u \text{ odd},\ N/4<u\le N/2\}.
+\]
+Let $\sigma$ be the least odd number $>N/4$ (the bottom of $\Oc$) and $\tau$ the greatest odd
+number $\le N/2$, so that $\Vc=\{2\sigma,2\sigma+4,\dots,2\tau\}$. Steps are $2$ on $\Oc$ and $4$ on
+$\Vc$. \LEAN\ (\lean{isBase}, \lean{frameBases}, \lean{frameExps}, \lean{sigma}, \lean{tau}.)
+\end{definition}
+
+\begin{proposition}[the count]\label{prop:count}
+Let $d=\#\{\text{bases}\}-n$. Then
+\[
+d=\begin{cases} 0 & n\equiv 0,3 \pmod 4,\\ -1 & n\equiv 1\pmod 4,\\ +1 & n\equiv 2 \pmod 4.\end{cases}
+\]
+\LEAN\ (\lean{card_frame}, from \lean{card_bases_mod4}); \PAPER\ below, a different route (Lean
+counts the bases by closed forms of progressions in four cases).
+\end{proposition}
+\begin{proof}
+Let $q=\lfloor N/4\rfloor=\lfloor n/2\rfloor$. There are $n$ odd numbers $\le N$, of which
+$\lfloor (q+1)/2\rfloor$ are $\le q$; so $|\Oc|=n-\lfloor (q+1)/2\rfloor$. Likewise
+$|\Vc|=\lceil n/2\rceil-\lfloor (q+1)/2\rfloor$. The number of bases is $N-|\Oc|-|\Vc|$, hence
+$d=n-|\Oc|-|\Vc|=2\lfloor (q+1)/2\rfloor-\lceil n/2\rceil$. Write $n=4a+r$. For $r=0,1,2,3$ we get
+$q=2a,2a,2a+1,2a+1$ and $\lceil n/2\rceil=2a,2a+1,2a+1,2a+2$, so $d=0,-1,+1,0$.
+\end{proof}
+
+\subsection{The free column and the two exceptions}\label{sec:free}
+Column~$1$ contains no odd prime, so it needs no zero sum: any exponent can sit alone on a cell
+$2^j$. This makes column~$1$ the \emph{free column}. Every exponent left over by the tiling of the
+columns $k\ge3$ (a \emph{crumb}) goes there, one per cell, as described in
+Section~\ref{sec:crumbs}. The count is then corrected as follows.
+
+\begin{itemize}
+\item $d=0$ ($n\equiv0,3\bmod 4$): nothing to do.
+\item $d=+1$ ($n\equiv 2\bmod 4$): there is one cell too many. The top cell $2^t$ of column~$1$
+  is used as an \emph{exponent}: it becomes a crumb like any other.
+\item $d=-1$ ($n\equiv1\bmod 4$): there is one cell too few. Let $p$ be the largest odd number with
+  $p^2<N$. We use the \emph{square pair}
+  \[ (p^2)^{\sigma}\ \text{on the left},\qquad p^{2\sigma}\ \text{on the right}.\]
+  Here $p^2\in\Oc$ becomes a base, the cell $p$ (the bottom of column~$p$) is taken, and the
+  exponents $\sigma\in\Oc$ and $2\sigma\in\Vc$ are used. The two powers are equal, and neither
+  involves the prime~$2$. Column~$p$ then starts at the cell $2p$, and the ladders are used from
+  $\sigma+2$ and $2\sigma+4$ on.
+\end{itemize}
+\LEAN\ (\lean{FC.up}, \lean{FC.dn}, \lean{Coins.root}, \lean{Piece.square}, \lean{square_valid},
+\lean{FC.squarePieces}, \lean{FC.start}.) With these corrections, the cells still to be covered
+and the exponents still to be used are equally many: see Lemma~\ref{lem:tray}.
+
+\begin{remark}[an exception for $n\equiv 1 \bmod 4$ is unavoidable]\label{rem:rigid}
+Call a solution \emph{column-balanced} if every odd column $k\ge3$ balances on its own. By
+Lemma~\ref{lem:three}, every base of a column-balanced solution is a base in the sense above. For
+$n\equiv 1\pmod 4$ there are only $n-1$ such numbers (Proposition~\ref{prop:count}), but a
+solution needs $n$ bases. So \emph{no solution with $n\equiv1\pmod 4$ is column-balanced}, and
+some identity across columns, such as the square pair, is unavoidable. \PAPER. A Lean proof
+(\lean{C6.not_columnBalanced_of_mod4_eq_one}) exists as a single file on the experiment branch
+\lean{exp/adj6-c-uniform} (\lean{research/beautiful/c6/lean/C6Rigid.lean}). It is \emph{not} part
+of the audited library of the main proof.
+\end{remark}
+
+% =====================================================================================
+\section{The layout: what goes where}\label{sec:layout}
+
+In this section $d$, $\sigma$, $\tau$ and $p$ are as in Section~\ref{sec:count}.
+
+\subsection{Usable heights, head tiles and the demand}
+The \emph{usable height} of a column is the number of its cells still to be covered by tiles. For
+a column $k\ge3$ it is $h(k)$, except that column~$p$ has $h(p)-1$ when $d=-1$. Column~$1$ is
+treated separately (Section~\ref{sec:tray}). Every usable height is at least~$3$: $4k\le N$ gives
+$h(k)\ge 3$, and for $d=-1$ we shall have $8p\le N$, so column~$p$ keeps at least three cells.
+
+A \emph{quad} is a block of four exponents. A column of usable height $L$ takes one \emph{head
+tile}, which depends on $L \bmod 4$, followed by quads:
+\[
+L\equiv 0:\ \text{no head};\qquad L\equiv 1:\ \text{a five};\qquad L\equiv 2:\ \text{a six};
+\qquad L\equiv 3:\ \text{a triple}.
+\]
+(Here $L\equiv 1$ means $L\ge5$, and $5+4m$, $6+4m$, $3+4m$ cells are filled exactly.) Let
+\[
+T,\ F,\ H = \text{the numbers of columns } k\ge 3 \text{ whose usable height is } \equiv 3,\ 1,\ 2 \pmod 4 .
+\]
+These are the numbers of triples, fives and sixes we must build. \LEAN\ (\lean{FC.use3},
+\lean{FC.cols3}, \lean{classCount}, \lean{headOf}, \lean{Coins.params}.)
+
+For later use we set
+\[
+  a_0=\sigma+2[d=-1],\quad b_0=2a_0,\quad \Delta=4\Big\lceil \frac{T}{2}\Big\rceil \ (\text{the least multiple of 4 that is}\ \ge 2T),
+\]
+\[
+  E=a_0+\Delta+2T,\qquad \omega=b_0+\Delta+4T,\qquad \delta=E+6F+\Delta .
+\]
+Here $a_0$ and $b_0$ are the least \emph{free} members of $\Oc$ and $\Vc$: when $d\neq-1$ they are
+$\sigma$ and $2\sigma$; when $d=-1$ these two are taken by the square pair. \LEAN\
+(\lean{Coins.Params.a0}, \lean{b0}, \texttt{Params.}$\Delta$, \lean{E}, \lean{om}, \lean{de}.)
+
+\subsection{The three strips: triples, fives, sixes}\label{sec:strips}
+All three families are runs of consecutive ladder members; one motion, a ``slide'' of the $\Oc$-runs
+against the $\Vc$-runs, makes each of them.
+
+\paragraph{Triples (two steps of 2 make a step of 4).} For $0\le i<T$:
+\[
+  x_i=a_0+2i,\qquad y_i=x_i+\Delta,\qquad w_i=b_0+\Delta+4i,\qquad x_i+y_i=w_i .
+\]
+The $x_i$ and $y_i$ are two runs on $\Oc$; the $w_i$ are a run on $\Vc$. The identity holds
+because $x_i+y_i=2a_0+\Delta+4i=b_0+\Delta+4i$. We could not take $\Delta$ smaller than $2T$: the
+$y$'s must lie above the $x$'s.
+
+\paragraph{Fives (three steps of 2 against a step of 2 and a step of 4).} For $0\le i<F$:
+\[
+  a_i=E+2i,\quad b_i=E+2F+2i,\quad c_i=E+4F+2i,\quad d_i=\delta+2i,\quad w'_i=\omega+4i,
+\]
+\[
+  a_i+b_i+c_i=d_i+w'_i .
+\]
+The $a,b,c$ are three consecutive runs of length $F$ on $\Oc$, directly above the $y$'s. The $w'$ are
+a run on $\Vc$, directly above the triples' $w$. The $d$'s are a run on $\Oc$ starting at $\delta$; the
+top $c$ is $E+6F-2$, so the bottom $d$ lies $\Delta+2$ above the top $c$. (This corrects the
+informal description ``a distance $\Delta$ above the $c$'s''.) The identity holds because
+$a_i+b_i+c_i=3E+6F+6i$, $d_i+w'_i=\delta+\omega+6i=E+6F+\Delta+\omega+6i$, and
+$2E=2a_0+2\Delta+4T=\omega+\Delta$.
+
+\paragraph{Sixes (one step of 4 against two steps of 2).} Put $X=\delta-4$. For $0\le j<H$ the
+six consists of the $\Vc$-domino $\{v_j,v_j+4\}$, $v_j=b_0+8j$, and the two $\Oc$-dominoes
+$\{u_j,u_j+2\}$, $\{u'_j,u'_j+2\}$ with $u_j=X-4j$ and $u'_j=X-4H-4j$:
+\[
+  (v_j+4)+u_j+u'_j \;=\; v_j+(u_j+2)+(u'_j+2).
+\]
+The $\Vc$-dominoes fill the $2H$ lowest free members of $\Vc$ (from $b_0$ up). The $\Oc$-dominoes
+fill the $4H$ members of $\Oc$ just below $\delta$, from $\delta-8H$ to $\delta-2$. The definition
+does not depend on whether $F=0$: $\delta=E+\Delta$ then, and the sixes still lie just below~$\delta$.
+\LEAN\ (\lean{Coins.Params.tri}, \lean{five}, \lean{six}; \lean{fiveB}, \lean{sixB}.)
+
+\subsection{The free runs}\label{sec:runs}
+Assume for now the \emph{room inequalities} (proved for $n\ge4096$ in Section~\ref{sec:room}):
+\begin{equation}\label{eq:room}
+\text{(I1) } \omega+4F\le 2\tau+4,\qquad \text{(I2) } \delta+2F\le \mathrm{top},\qquad
+\text{(I3) } 8H\le\Delta ,
+\end{equation}
+where $\mathrm{top}=N+1$ if $d\neq -1$ and $\mathrm{top}=p^2$ if $d=-1$. Read from the bottom, the
+ladders are then cut into the following consecutive segments. A segment written ``$(b,\ell)$'' starts
+at $b$ and has $\ell$ members.
+
+\medskip
+\noindent\begin{tabular}{@{}lll@{}}
+\toprule
+ladder $\Oc$ (step 2) & segment & members\\ \midrule
+$x_0,\dots,x_{T-1}$ & triples & $(a_0,T)$\\
+gap $G_1$ & free & $(a_0+2T,\ \Delta/2-T)$, so $0$ or $1$ member\\
+$y_0,\dots,y_{T-1}$ & triples & $(a_0+\Delta,T)$\\
+$a$'s, $b$'s, $c$'s & fives & $(E,3F)$\\
+gap $G_2$ & free & $(E+6F,\ \Delta/2-4H)$\\
+the sixes' $\Oc$-dominoes & sixes & $(\delta-8H,4H)$\\
+$d_0,\dots,d_{F-1}$ & fives & $(\delta,F)$\\
+top $G_3$ & free & $(\delta+2F,\ (N+1-\delta-2F)/2)$, ending at $N-1$\\ \midrule
+ladder $\Vc$ (step 4) & & \\ \midrule
+the sixes' $\Vc$-dominoes & sixes & $(b_0,2H)$\\
+gap $G_4$ & free & $(b_0+8H,\ (\Delta-8H)/4)$\\
+$w_0,\dots,w_{T-1}$ & triples & $(b_0+\Delta,T)$\\
+$w'_0,\dots,w'_{F-1}$ & fives & $(\omega,F)$\\
+top $G_5$ & free & $(\omega+4F,\ (2\tau+4-\omega-4F)/4)$, ending at $2\tau$\\
+\bottomrule
+\end{tabular}
+\medskip
+
+When $d=-1$, the number $p^2$ lies in $G_3$ (by (I2)); it is removed, which cuts $G_3$ into two
+pieces. Below $a_0$ lie only the numbers $\sigma$ and $2\sigma$ of the square pair. A \emph{free run}
+is a maximal stretch of consecutive free members of one ladder. Empty gaps are dropped, and gaps
+that touch (because a family between them is empty) are joined. For example, if $F=H=0$ then $G_2$
+and $G_3$ form one run. So $\Oc$ has at most four free runs and $\Vc$ at most two.
+\LEAN\ (\lean{CoinsN.Os3}, \lean{cut}, \lean{merge}, \lean{CoinsN.Os}, \lean{CoinsN.Vs}.)
+
+\subsection{Coins, dominoes and crumbs}\label{sec:crumbs}
+A \emph{domino} is a pair of neighbours on a ladder: $\{x,x+2\}$ on $\Oc$, $\{v,v+4\}$ on $\Vc$.
+A \emph{coin} is two consecutive dominoes of a run, that is four consecutive members $x,x+s,x+2s,x+3s$
+($s=2$ on $\Oc$, $s=4$ on $\Vc$). Two dominoes $\{x,x+s\}$ and $\{y,y+s\}$ of the same ladder always
+form a zero-sum quad, since $x+(y+s)=(x+s)+y$; we call it a \emph{domino quad}.
+
+\paragraph{The rule (``pair up; the odd one out goes to column 1'').}
+\begin{enumerate}
+\item[\emph{Level 1.}] Cut every free run, from the bottom, into coins. At most three members are left
+  at its top. If two or three are left, the lower two form a \emph{left-over domino}. If an odd
+  number is left, the topmost member is a crumb.
+\item[\emph{Level 2.}] On each ladder, the left-over dominoes, taken in order from the bottom, are
+  paired into domino quads. If their number is odd, the last one is split into two crumbs.
+\item[\emph{Extra.}] If $d=+1$, the number $2^t$ is a crumb.
+\end{enumerate}
+\LEAN\ (\lean{FC.apO}, \lean{FC.left2}, \lean{FC.tops}, \lean{CoinsN.vstarts}, \lean{vleftover},
+\lean{bank}, \lean{vbank}, \lean{oleft}, \lean{vleft}, \lean{crRaw}, \lean{cr}.)
+
+\begin{lemma}\label{lem:tencrumbs}
+There are at most ten crumbs and at most three domino quads. \PAPER\ (Lean:
+\lean{CoinsN.length_cr_le}, \lean{length_dqs_le}, the same count.)
+\end{lemma}
+\begin{proof}
+Each free run gives at most one top crumb and at most one left-over domino. If $d=-1$ there is no
+$2^t$, and there are at most $4+2$ runs. If $d\neq-1$ there are at most $3+2$ runs and possibly
+$2^t$. Level~2 adds at most two crumbs per ladder. So there are at most $6+2+2=10$ crumbs, resp.\
+$5+2+2+1=10$. There are at most $4$ left-over $\Oc$-dominoes (two quads) and $2$ $\Vc$-dominoes
+(one quad).
+\end{proof}
+
+\begin{lemma}[everything exactly once]\label{lem:cover}
+Under (I1)--(I3), the exponents of the triples, fives, sixes, coins and domino quads, together with
+the crumbs and (for $d=-1$) the numbers $p^2,\sigma,2\sigma$, are exactly the exponents
+$\Oc\cup\Vc$, together with $2^t$ when $d=+1$. Each of them occurs once. \LEAN\ (\lean{CoinsN.CoverN},
+\lean{cover_n}); \PAPER: the table of Section~\ref{sec:runs} lists the ladders as consecutive
+segments, the families occupy the stated segments, and every free run is the disjoint union of its
+coins, its left-over domino and its top crumb. The Lean proof follows the same route.
+\end{lemma}
+
+\subsection{Column 1 and the tray count}\label{sec:tray}
+The crumbs $c_0\ge c_1\ge\dots\ge c_{r-1}$, sorted from the largest down, are placed on column~1:
+\[
+  c_j \text{ on the cell } 2^j,\qquad \text{on the left if } j \text{ is even, on the right if } j \text{ is odd}.
+\]
+Their torque is $\sum_j(-1)^j\,j\,c_j$. The cells of column~1 above the crumbs (excluding $2^t$
+when $d=+1$) take quads. We call column~1 the \emph{tray}. It may be completely full: at $n=37$
+seven crumbs fill all seven cells. \LEAN\ (\lean{scrumbPiece}, \lean{scrumbs}, \lean{storque},
+\lean{Tray}.)
+
+\begin{lemma}[the tray count]\label{lem:tray}
+Suppose the crumbs fit, $r+[d=+1]\le t+1$, every column $k\ge3$ is filled by its head tile and
+quads, and Lemma~\ref{lem:cover} holds. Then the number of cells of column~1 left free is a
+multiple of~$4$, and exactly that many quads remain for it. No case distinction on $n$ is needed.
+\LEAN\ (\lean{FC.use_one_quads}, \lean{use_one_mod4}, \lean{board_count}); \PAPER, same route.
+\end{lemma}
+\begin{proof}
+Count cells and exponents that are still free after the crumbs and the two exceptions. By
+Proposition~\ref{prop:count} there are $n+d$ bases and $n-d$ exponents. The cells to be covered by
+tiles number $(n+d)-[d=-1]-[d=+1]-r=n-2[d=-1]-r$; the subtracted terms are the cell $p$, the cell
+$2^t$ and the crumbs' cells. The exponents to be used in tiles number
+$(n-d)+[d=+1]-3[d=-1]-r=n-2[d=-1]-r$ as well: we add $2^t$, and remove $p^2,\sigma,2\sigma$ and the
+crumbs. Every tile has as many cells as exponents. Every column $k\ge3$ is filled exactly. Hence
+the free cells of column~1 equal the exponents of the quads not used on the columns $k\ge3$, which
+is four times their number.
+\end{proof}
+
+% =====================================================================================
+\section{Orders on the columns}\label{sec:orders}
+
+A tile's torque depends on the order of its exponents on the column. Table~\ref{tab:orders} lists
+every order used by the construction (bottom first), with its torque. All torques are elementary
+to check; each line is also a Lean computation (\lean{tripleBlock_D}, \lean{tripleBlock'_D},
+\lean{fiveB_D}, \lean{sixB_D}, \lean{dqB_D}, \lean{coinB_D}). \LEAN.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+tile & order (bottom $\to$ top) & torque\\ \midrule
+triple $x+y=w$ & $x^\plus,\ w^\minus,\ y^\plus$ & $y-x=\Delta$\\
+switched triple & $w^\minus,\ x^\plus,\ y^\plus$ & $x+2y$ (odd)\\
+five $a+b+c=d+w'$ & $a^\plus,\ d^\minus,\ b^\plus,\ w'^\minus,\ c^\plus$ & $-d+2b-3w'+4c$\\
+six $(v,u,u')$ & $v^\minus,\ (v{+}4)^\plus,\ (u{+}2)^\minus,\ u^\plus,\ (u'{+}2)^\minus,\ u'^\plus$ & $v+u+u'-8$\\
+domino quad $\{x,x{+}s\},\{y,y{+}s\}$ & $(x{+}s)^\minus,\ x^\plus,\ (y{+}s)^\plus,\ y^\minus$ & $x+2s-y$\\
+$\Vc$-coin $v,\dots,v{+}12$ & $(v{+}4)^\minus,\ v^\plus,\ (v{+}12)^\plus,\ (v{+}8)^\minus$ & $0$\\
+$\Oc$-coin $x,\dots,x{+}6$, order $q_0$ & $(x{+}2)^\minus,\ x^\plus,\ (x{+}6)^\plus,\ (x{+}4)^\minus$ & $0$\\
+\quad order $q_6$ & $(x{+}4)^\minus,\ x^\plus,\ (x{+}6)^\plus,\ (x{+}2)^\minus$ & $6$\\
+\quad order $q_8$ & $x^\plus,\ (x{+}2)^\minus,\ (x{+}4)^\minus,\ (x{+}6)^\plus$ & $8$\\
+\quad order $q_{10}$ & $x^\plus,\ (x{+}4)^\minus,\ (x{+}2)^\minus,\ (x{+}6)^\plus$ & $10$\\
+\quad orders $-6,-8,-10$ & $q_6,q_8,q_{10}$ turned over & $-6,-8,-10$\\
+crumb $c_j$ on the cell $2^j$ & left for even $j$, right for odd $j$ & $(-1)^j\,j\,c_j$\\
+\bottomrule
+\end{tabular}
+\caption{The orders of all tiles. A $\Vc$-coin is the domino quad of its two dominoes ($s=4$,
+$y=x+8$); so is the order $q_0$ of an $\Oc$-coin ($s=2$, $y=x+4$).}\label{tab:orders}
+\end{table}
+
+\paragraph{Two consequences.}
+(a) Every triple has torque $\Delta$. Turning a triple over moves the total by $2\Delta$.
+(b) The five of index $i$ has torque $A-2i$ with $A=6E+20F-\delta-3\omega$, so consecutive fives
+differ by $-2$ (\lean{five_step}). The six of index $j$ has torque
+$S=b_0+2\delta-16-4H$, the same for all $j$ (\lean{six_D}). Both follow by substituting the
+formulas of Section~\ref{sec:strips}.
+
+\paragraph{Stacking.} Which tile goes on which column does not matter for the torque
+(Lemma~\ref{lem:pos}). To be definite (and to reproduce the displayed examples), the Lean
+construction proceeds as follows. The tiles form one list: triples, fives, sixes, then the quads in
+the order $\Oc$-domino quads, $\Vc$-domino quads, $\Vc$-coins, $\Oc$-coins, each from the bottom of
+its ladder. The columns $1,3,5,\dots$ are filled in increasing order. Column~1 takes the next quads
+above its crumbs. A column $k\ge3$ takes, from its lowest usable cell, the next head tile of its
+kind, then the next quads. \LEAN\ (\lean{assign}, \lean{Qc}, \lean{LR}.)
+
+% =====================================================================================
+\section{Balance: signs, notes and change}\label{sec:balance}
+
+All sides are now given by an explicit rule; nothing is searched. Turning a tile over is written
+``$+$'' (as in Table~\ref{tab:orders}) or ``$-$'' (turned over).
+
+\subsection{The foursome principle}
+\begin{lemma}[foursome]\label{lem:foursome}
+Let $f(i+1)=f(i)+c$ for all $i$ (torques in arithmetic progression). With signs
+$+,-,-,+$ repeating with period four, $\sum_{i<F}\pm f(i)$ equals
+$0$, $f(F-1)$, $-c$ or $-c-f(F-1)$ for $F\equiv 0,1,2,3\pmod 4$. With signs $+,-,+,-,\dots$ on
+constant torques $W$, $\sum_{i<H}\pm W=W\cdot(H\bmod 2)$. \LEAN\ (\lean{foursome},
+\lean{alt_const}); \PAPER: $f(i)-f(i+1)-f(i+2)+f(i+3)=0$ for every $i$, and the remaining $F\bmod 4$
+terms are as stated.
+\end{lemma}
+
+\subsection{\texorpdfstring{Fixed sides and the remainder $R_0$}{Fixed sides and the remainder R0}}
+\begin{itemize}
+\item Triples: $+,-,+,-,\dots$ (index $0$ on $+$); they sum to $\Delta\cdot(T\bmod 2)$.
+\item Fives: $+,-,-,+$ repeating. Sixes: $+,-,+,-,\dots$
+\item Domino quads ($\Oc$ first, then $\Vc$): $+,-,+$. $\Vc$-coins and $\Oc$-coins: order of torque~$0$.
+\item Crumbs: as in Section~\ref{sec:tray}.
+\end{itemize}
+Let $R_0$ be the resulting total torque:
+\[
+R_0=\Delta\,(T\bmod 2)+\underbrace{\textstyle\sum\text{fives}+\sum\text{sixes}+\sum\text{domino quads}+\sum_j(-1)^jjc_j}_{=:\ \rho}.
+\]
+\LEAN\ (\lean{fivesR}, \lean{sixesR}, \lean{dquadsR}, \lean{vcoinsR}, \lean{rest}, \lean{R0}.)
+
+\subsection{The parity switch}
+Notes and change move the total by even amounts only, so $R_0$ must first be made even. If $R_0$ is
+odd (and $T\ge1$), the last triple $T-1$ is written in the switched order
+$(w^\minus,x^\plus,y^\plus)$, of torque $x+2y$, which is odd because $x$ is odd. It is put on the left
+if $R_0\le 0$ and on the right (turned over) if $R_0>0$. The switched triple is \emph{not} a note;
+the \emph{notes} are the other $m=T-1$ triples. If $R_0$ is even, nothing is switched and $m=T$.
+Write $C=\rho$ plus, if switched, the switched triple's signed torque, and
+\[
+  R_1=\Delta\,(m\bmod 2)+C .
+\]
+This is the total after the switch, with the notes still on $+,-,+,\dots$. \LEAN\ (\lean{sw},
+\lean{swSide}, \lean{m}, \lean{C}, \lean{R1}.)
+
+\begin{lemma}\label{lem:even}
+$R_1$ is even. \LEAN\ (\lean{R1_even}); \PAPER, same route.
+\end{lemma}
+\begin{proof}
+$\Delta\equiv 0\pmod 4$. Without a switch, $R_1=R_0$ is even. With a switch,
+$R_1\equiv\rho+(x+2y)\equiv\rho+1\equiv R_0+1\equiv 0 \pmod 2$.
+\end{proof}
+
+\subsection{Notes and change}
+\paragraph{Notes.} Let $k=\big\lfloor (|R_1|+\Delta)/(2\Delta)\big\rfloor$, the nearest integer to
+$|R_1|/2\Delta$. If $R_1>0$, the first $k$ notes on the $+$ side (indices $0,2,\dots,2k-2$) are
+turned to $-$. If $R_1\le 0$, the first $k$ notes on the $-$ side (indices $1,3,\dots,2k-1$) are
+turned to $+$. This is possible when those notes exist:
+\[
+  \NF:\quad k=0\quad\text{or}\quad 2(k-1)+[R_1\le 0]<m .
+\]
+What is left is $r=R_1-\sgn(R_1)\cdot 2\Delta k$.
+
+\begin{lemma}\label{lem:notes}
+$|r|\le\Delta$ and $r$ is even. If $|R_1|<m\Delta$ then \NF holds. \LEAN\
+(\lean{afterNotes_le}, \lean{afterNotes_even}, \lean{notesFit_of_lt}); \PAPER, same route.
+\end{lemma}
+\begin{proof}
+With $a=|R_1|$: $2\Delta k\le a+\Delta<2\Delta k+2\Delta$, so $-\Delta\le a-2\Delta k<\Delta$. Evenness
+follows from Lemma~\ref{lem:even}. If $a<m\Delta$ then $k\le (a+\Delta)/(2\Delta)<(m+1)/2$, so
+$2k\le m$ and $2(k-1)+1<m$.
+\end{proof}
+
+\paragraph{Change.} The rest $r$ is paid by the lowest $\Oc$-coins, re-ordered. For an even
+$a\ge0$ let
+\[
+\mathrm{change}(a)=\underbrace{10,\dots,10}_{\lfloor a/10\rfloor}\ \text{followed by}\
+\begin{cases} \text{nothing} & a\bmod 10=0\\ 8,-6 & a\bmod 10=2\\ 10,-6 & a\bmod 10=4\\ 6 & a\bmod 10=6\\ 8 & a\bmod 10=8.\end{cases}
+\]
+Its terms add up to $a$, and it has at most $a/10+2$ terms. The $i$-th $\Oc$-coin (from the bottom)
+is put in the order of torque $-\sgn(r)\cdot z_i$, where $z_i$ is the $i$-th term of
+$\mathrm{change}(|r|)$ (Table~\ref{tab:orders}). The remaining coins keep torque~$0$. So the
+coins contribute exactly $-r$. For example $r=4$ gives coin torques $-10,+6$, and $r=-8$ gives $+8$.
+\LEAN\ (\lean{change}, \lean{change_sum}, \lean{change_length}, \lean{pay}, \lean{pay_sum},
+\lean{coinB}.)
+
+\begin{theorem}[the rule gives a solution]\label{thm:rule}
+For every $n\ge2$, if the following five decidable conditions hold, the construction of
+Sections~\ref{sec:layout}--\ref{sec:balance} is a solution:
+\begin{enumerate}
+\item \emph{tray}: $r+[d=+1]\le t+1$, and for $d=-1$: $p$ is odd, $p\ge3$ and $8p\le N$;
+\item \emph{cover}: the statement of Lemma~\ref{lem:cover};
+\item \emph{switch}: if $R_0$ is odd then $T\ge1$;
+\item \emph{notes}: \NF;
+\item \emph{change}: $\mathrm{change}(|r|)$ has at most as many terms as there are $\Oc$-coins.
+\end{enumerate}
+\LEAN\ (\lean{CoinsN.solution_of_rule}; the balance identity is \lean{notes_and_change}.)
+\end{theorem}
+\begin{proof}[Proof sketch \PAPER, same route as Lean]
+By Lemma~\ref{lem:tray} and the stacking rule, every cell is covered exactly once, and by (2)
+every exponent is used once. The total torque is
+$\big(\Delta(m\bmod 2)-2\sgn(R_1)\Delta k\big)+C+(-r)=R_1-\sgn(R_1)2\Delta k-r=0$, by the definition of
+$r$. Theorem~\ref{thm:frame} finishes the proof.
+\end{proof}
+
+\subsection{The remainder is small}
+\begin{proposition}\label{prop:remainder}
+If every exponent is at most $N$, then $|R_1|\le\Delta+39N+14$. \LEAN\ (\lean{fives_abs},
+\lean{sixes_abs}, \lean{dquads_abs}, \lean{storque_bounds}, inside \lean{fits}); \PAPER, same
+five estimates.
+\end{proposition}
+\begin{proof}
+We bound the five contributions to $R_1$.
+\emph{Notes} on $+,-,\dots$: at most $\Delta$.
+\emph{Fives}: a five's torque $-d+2b-3w'+4c$ lies in $[-4N,6N]$. By Lemma~\ref{lem:foursome} with
+$c=-2$, the sum is $0$, $f$, $2$ or $2-f$ for some five torque $f$; so it is at most $6N+2$ in
+absolute value.
+\emph{Sixes}: at most one six's torque $v+u+u'-8\in[-8,3N]$ is left; so at most $3N$.
+\emph{Domino quads}: at most three (Lemma~\ref{lem:tencrumbs}), each of torque $x+2s-y$ with
+$|x+2s-y|\le N+4$; so at most $3(N+4)$.
+\emph{Crumbs}: at most ten crumbs, each $\le N$, on the levels $0,\dots,9$. The positive part is at
+most $(0+2+4+6+8)N=20N$ and the negative part at least $-(1+3+5+7+9)N=-25N$; so at most $25N$.
+\emph{Switched triple}: $x+2y=w+y\le 2N$.
+The total is $\Delta+6N+2+3N+3N+12+25N+2N=\Delta+39N+14$.
+\end{proof}
+
+% =====================================================================================
+\section{\texorpdfstring{Room: the conditions hold for every $n\ge 4096$}{Room: the conditions hold for every n >= 4096}}\label{sec:room}
+
+\subsection{How many triples, fives and sixes}
+\begin{lemma}[counts]\label{lem:counts}
+Let $L=\lfloor\log_2N\rfloor$. For every $n\ge2$,
+\[
+\begin{aligned}
+15T&\le N+15\lfloor\tfrac{L+2}{4}\rfloor+30, & N&\le 15T+15\lfloor\tfrac{L+2}{4}\rfloor+45,\\
+60F&\le N+60\lfloor\tfrac{L}{4}\rfloor+120, & N&\le 60F+60\lfloor\tfrac{L}{4}\rfloor+183,\\
+120H&\le N+120\lfloor\tfrac{L-1}{4}\rfloor+240, & N&\le 120H+120\lfloor\tfrac{L-1}{4}\rfloor+367.
+\end{aligned}
+\]
+\LEAN\ (\lean{Coins.count_spec}, \lean{CountSpec}).
+\end{lemma}
+\begin{proof}[Idea of the proof (the Lean proof follows this route)]
+The odd $k$ with $h(k)=h$ are the odd $k$ in $(N/2^{h},N/2^{h-1}]$; there are $N/2^{h+1}$ of
+them up to an error of at most one. Columns of height $\equiv 3\pmod 4$ have heights
+$3,7,11,\dots$, so $T\approx N(2^{-4}+2^{-8}+\dots)=N/15$. Likewise $F\approx N/60$ (heights
+$5,9,\dots$) and $H\approx N/120$ (heights $6,10,\dots$). The errors are at most one per height
+class, plus one for column~$p$, which loses a cell when $d=-1$. Summing the geometric series
+exactly gives the stated constants.
+\end{proof}
+
+We use the lemma in a linear form. For $N\ge 8192$ we have $630L\le N$ (\lean{log_mul_le}; it
+holds at $N=8192$, where $630\cdot 13=8190$, and doubling $N$ raises $L$ by one). Since
+$15\lfloor (L+2)/4\rfloor\le 4L+8$, $60\lfloor L/4\rfloor\le 15L$, $120\lfloor (L-1)/4\rfloor\le 30L$
+and $1\le N/8192$, Lemma~\ref{lem:counts} gives, for $n\ge4096$,
+\begin{equation}\label{eq:numeric}
+0.0658\,N\le T\le 0.0675\,N,\qquad F\le 0.0174\,N,\qquad H\le 0.0090\,N,\qquad 2T\le\Delta\le 2T+2 .
+\end{equation}
+For example, $15T\le N+4L+38\le N(1+4/630+38/8192)\le 1.0111\,N$, and
+$15T\ge N-4L-53\ge N(1-4/630-53/8192)\ge 0.9871\,N$. The other bounds are obtained in the same way.
+The ladder ends satisfy $N/4<\sigma\le N/4+2$ and $N-2\le 2\tau\le N$. In particular
+$a_0\le N/4+4$, since $a_0\le\sigma+2$.
+
+\subsection{The room inequalities}
+\begin{proposition}[room]\label{prop:room}
+For $n\ge4096$: (I1), (I2), (I3) of \eqref{eq:room} hold; $T\ge1$; and for $d=-1$, $p$ is odd,
+$p\ge3$, $8p\le N$ and $N/4<p^2$. \LEAN\ (\lean{Coins.position_obl}, from \lean{KRoom.k_room},
+\lean{k_room_sq}, \lean{root_spec}); \PAPER\ below. The paper proof uses the same inequalities but
+the cruder logarithm bound $630L\le N$; Lean uses $1024L\le N+10240$ and works from $n\ge1024$.
+\end{proposition}
+\begin{proof}
+All estimates use \eqref{eq:numeric}.
+
+(I1) $\omega+4F=2a_0+\Delta+4T+4F\le (N/2+8)+(6T+2)+4F\le N/2+10+0.405N+0.070N=0.975N+10$.
+This is at most $N+2\le 2\tau+4$, since $0.025N\ge 204>8$. The margin is about $N/30$: at
+$n=4096$, $2\tau+4-(\omega+4F)=276$ while $N/30\approx273$ \TESTED.
+
+(I2) $\delta+2F=a_0+2\Delta+2T+8F\le (N/4+4)+(6T+4)+8F\le 0.25N+0.405N+0.140N+8=0.795N+8$.
+If $d\neq-1$, this is $\le N+1$. If $d=-1$: $p$ is the largest odd number with $p^2<N$, so
+$N<(p+2)^2$ and $p^2>N-4p-4\ge N-4\sqrt N-4\ge 0.95N$ for $N\ge 8192$. Hence $\delta+2F<p^2$.
+
+(I3) $8H\le 0.072N<0.13N\le 2T\le\Delta$.
+
+$T\ge 0.0658N\ge1$. For $d=-1$: $p$ is odd by definition; $p^2\ge 0.95N$ gives $p\ge3$ and
+$p^2>N/4$; and $p<\sqrt N\le N/8$ gives $8p\le N$.
+\end{proof}
+
+\subsection{Capacity, and the five conditions}
+\begin{proposition}[capacity]\label{prop:capacity}
+For $n\ge4096$ let $K$ be the number of $\Oc$-coins. Then (a) $\Delta+20\le 10K$, and (b)
+$45N\le T\Delta$. \LEAN\ (\lean{Coins.capacity_obl}: \lean{KRoom.B.change}, \lean{Q.change},
+\lean{B.offset}; \lean{CoinsN.bank_ge}); \PAPER, same route with the bounds above.
+\end{proposition}
+\begin{proof}
+(a) The $\Oc$-members from $\delta+2F$ up to $\mathrm{top}-2$ are free and consecutive. There are at
+least $(0.95N-0.795N-8)/2\ge 0.077N-4$ of them. They lie in one free run (possibly joined with
+lower runs, which only adds coins). That run contains at least $\lfloor m/4\rfloor\ge(m-3)/4$ coins,
+where $m$ is that number of members, so $10K\ge 0.19N-18$. On the other side,
+$\Delta+20\le 2T+22\le 0.135N+22$, and $0.055N\ge 40$.
+(b) $T\Delta\ge 2T^2\ge 2(0.0658N)^2\ge 0.0086N^2\ge 45N$, since $N\ge 8192>45/0.0086$.
+\end{proof}
+
+\begin{theorem}[the rule works for every $n\ge4096$]\label{thm:large}
+For every $n\ge4096$ the five conditions of Theorem~\ref{thm:rule} hold; hence a solution exists.
+\LEAN\ (\lean{CoinsN.rule_solutions}, with \lean{fits}, \lean{cover_n}, \lean{room_of_le}.)
+\end{theorem}
+\begin{proof}[Proof \PAPER, same route as Lean]
+\emph{Tray}: at most ten crumbs (Lemma~\ref{lem:tencrumbs}), and $t+1\ge14$ since $N\ge 8192$;
+the square conditions hold by Proposition~\ref{prop:room}.
+\emph{Cover}: Lemma~\ref{lem:cover} with Proposition~\ref{prop:room}.
+\emph{Switch}: $T\ge1$.
+\emph{Notes}: by Propositions~\ref{prop:remainder} and~\ref{prop:capacity}(b), and $\Delta\le N$,
+\[
+|R_1|\le\Delta+39N+14<45N-\Delta\le T\Delta-\Delta=(T-1)\Delta\le m\Delta,
+\]
+because $2\Delta+14<6N$. Lemma~\ref{lem:notes} then gives \NF.
+\emph{Change}: $|r|\le\Delta$, so at most $\Delta/10+2\le K$ coins are used, by
+Proposition~\ref{prop:capacity}(a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $n\ge4096$ use Theorem~\ref{thm:large}. For $3\le n\le4095$ use the certificates of
+Section~\ref{sec:small}. \LEAN\ (\lean{PowerProducts.power_products_coins_notes}.)
+\end{proof}
+
+% =====================================================================================
+\section{\texorpdfstring{Small $n$, honestly}{Small n, honestly}}\label{sec:small}
+
+The room inequalities were proved for $n\ge4096$. The cases $3\le n\le4095$ are covered in the
+formal proof by \emph{certificates}: for each such $n$, an explicit solution found by computer, as
+a literal list of powers, and checked by the Lean kernel against the specification. These
+certificates come from the repository's earlier verified proof. \emph{They are not produced by the
+construction of this paper.} The construction itself does much better than $4096$:
+\begin{itemize}
+\item \LEAN: the five conditions of Theorem~\ref{thm:rule} hold, by kernel evaluation, at
+  $n=11,14,37,39,181$ (\lean{CoinsN.rule_11}, \dots, \lean{rule_181}) and at $n=22,48$ (the
+  examples, \lean{Example.CoinsRule.N22.rule_instance}, \lean{N48.rule_instance}).
+\item \LEAN: for $3\le n\le 10$ at least one of the five conditions fails
+  (\lean{Example.CoinsRule.Small.rule_min}). For $n=3,4$ the switch has no triple; for $5,6,9,10$
+  there is no tray; for $7,8$ \NF fails. So $n=11$ is the smallest order at which
+  \emph{this rule} applies. This is not a claim of minimality over all constructions.
+\item \TESTED: the rule yields an exactly verified solution for every $n\in[181,1200]$
+  ($1020/1020$), for $476$ sampled values $n\ge4096$ (by the Lean layout's harness), and for $129$
+  of the $178$ values $3\le n\le180$. The $49$ failures are $3$--$10$, $12$, $13$, $15$--$19$, $21$,
+  $23$--$34$, $36$, $38$, $41$, $42$, $47$, $52$, $53$, $55$, $57$, $59$, $61$, $63$, $64$, $70$,
+  $73$, $74$, $77$, $78$, $81$, $106$, $180$. The program \texttt{check\_paper.py}, which accompanies
+  this paper and implements exactly the rules stated here, reproduces this success set
+  (Appendix~\ref{app:check}).
+\end{itemize}
+Replacing the certificates on $[181,4095]$ by kernel evaluation of the rule is possible in
+principle; we estimate about 100 CPU hours. We have not done it, and it would move computation
+rather than remove it.
+
+% =====================================================================================
+\section{Worked examples}\label{sec:examples}
+
+All numbers in this section are literals of the Lean file \lean{Example/CoinsRule.lean}. Each
+example is proved there to be the output of the general definitions and to be a solution
+(\lean{N11.example_main}, \lean{N48.example_main}, \dots). \LEAN. The program of
+Appendix~\ref{app:check} reproduces all of them from the rules of this paper.
+
+\subsection{\texorpdfstring{$n=11$, step by step}{n = 11, step by step}}
+$N=22$, $t=4$. The bases are the numbers with odd part $\le 5$, in three columns:
+\[
+\text{column }1: 1,2,4,8,16;\qquad \text{column }3: 3,6,12;\qquad \text{column }5: 5,10,20 .
+\]
+The exponents are $\Oc=\{7,9,\dots,21\}$ and $\Vc=\{14,18,22\}$: eleven of each, so $d=0$. Columns
+3 and 5 have usable height $3$, so $T=2$, $F=H=0$, and $\Delta=4$. Further $a_0=\sigma=7$ and
+$b_0=14$.
+
+\emph{Triples.} $x=7,9$; $y=11,13$; $w=18,22$: $\ 7+11=18$ and $9+13=22$.
+
+\emph{Free runs.} On $\Oc$, $G_1$ is empty ($\Delta/2-T=0$), $G_2=\{15,17\}$ and
+$G_3=\{19,21\}$ touch and form the run $15,17,19,21$: one coin. On $\Vc$, $G_4=\{14\}$: a top
+crumb. So the only crumb is $14$, on the cell $1$ (left).
+
+\emph{Sides.} Triples $+,-$: torques $+4,-4$. The coin is in order $q_0$ on the cells $2,4,8,16$:
+$17^\minus,15^\plus,21^\plus,19^\minus$, torque $0$. The crumb is on level $0$, torque $0$. Hence
+$R_0=0$: no switch, $R_1=0$, $k=0$ notes, $r=0$, no change.
+
+\emph{Columns.} Column~1: $1^{14}$ (L), $2^{17}$ (R), $4^{15}$ (L), $8^{21}$ (L), $16^{19}$ (R).
+Column~3: $3^{7}$ (L), $6^{18}$ (R), $12^{11}$ (L). Column~5 (the second triple, turned over):
+$5^{9}$ (R), $10^{22}$ (L), $20^{13}$ (R). Reading off gives \eqref{eq:n11}.
+
+The example is the smallest one, but it shows almost no mechanism: no fives, sixes, switch, notes,
+change or exception. The close-ups below show these (Table~\ref{tab:closeups}).
+
+\subsection{\texorpdfstring{A richer close-up: $n=48$ (fives, sixes, switch, note, change)}{A richer close-up: n = 48}}
+$N=96$, $d=0$, $\sigma=25$, $\tau=47$; $\Oc=\{25,\dots,95\}$, $\Vc=\{50,54,\dots,94\}$. The column
+heights are: column~3: 6 cells (a six); column~5: 5 (a five); columns 7, 9, 11: 4 (quads only);
+columns $13,\dots,23$: 3 (triples). So $T=6$, $F=H=1$, $\Delta=12$, $a_0=25$, $b_0=50$, $E=49$,
+$\omega=86$, $\delta=67$.
+
+\emph{Families.} Triples $25+37=62$, $27+39=66$, \dots, $35+47=82$. The five:
+$49+51+53=67+86$. The six: the $\Vc$-domino $\{50,54\}$ against the $\Oc$-dominoes $\{63,65\}$ and
+$\{59,61\}$ ($54+63+59=50+65+61$).
+
+\emph{Free runs and crumbs.} $\Oc$: $G_1$ empty, $G_2=\{55,57\}$, $G_3=\{69,\dots,95\}$ (14 members).
+$\Vc$: $G_4=\{58\}$, $G_5=\{90,94\}$. $G_3$ gives three coins (bottoms $69,77,85$) and the left-over
+domino $\{93,95\}$. $G_2$ is a left-over domino, so the two $\Oc$-dominoes form one domino quad.
+$G_4$ gives the top crumb $58$. $G_5$ is a single left-over $\Vc$-domino, which is split into the
+crumbs $90,94$. Crumbs: $94,90,58$, with torque $0\cdot94-1\cdot90+2\cdot58=26$.
+
+\emph{Fixed sides.} The five ($+$): torque $-11$. The six ($+$): $50+63+59-8=164$. The domino quad
+$57^\minus,55^\plus,95^\plus,93^\minus$ ($+$): $55+4-93=-34$. Triples $+,-,+,-,+,-$: $0$. So
+$R_0=-11+164-34+26=145$, which is odd.
+
+\emph{Switch.} The last triple $35+47=82$ is switched to $(82^\minus,35^\plus,47^\plus)$, torque
+$129$, and put on the right since $R_0>0$. Then $m=5$, $C=145-129=16$, $R_1=12\cdot1+16=28$.
+
+\emph{Note.} $k=\lfloor (28+12)/24\rfloor=1$: note $0$ ($25+37=62$) turns from $+$ to $-$. The
+triple torques are now $-12,-12,+12,-12,+12$ and $-129$, and $r=28-24=4$.
+
+\emph{Change.} $\mathrm{change}(4)=(10,-6)$; since $r>0$ the first two $\Oc$-coins get torques
+$-10$ (coin $69$, $q_{10}$ turned over) and $+6$ (coin $77$, $q_6$). Total: $0$.
+
+\emph{Columns.} Column~1 (crumbs, then the domino quad):
+$1^{94}$ (L), $2^{90}$ (R), $4^{58}$ (L), $8^{57}$ (R), $16^{55}$ (L), $32^{95}$ (L), $64^{93}$ (R).
+Column~3 (the six): $3^{50}$ (R), $6^{54}$ (L), $12^{65}$ (R), $24^{63}$ (L), $48^{61}$ (R), $96^{59}$ (L).
+Column~5 (the five): $5^{49}$ (L), $10^{67}$ (R), $20^{51}$ (L), $40^{86}$ (R), $80^{53}$ (L).
+Columns 7, 9, 11 carry the coins $69,77,85$. Columns $13,\dots,23$ carry the triples; column~23
+carries the switched one: $23^{82}$ (L), $46^{35}$ (R), $92^{47}$ (R). The resulting equation
+(checked in Lean) is
+\begin{multline*}
+1^{94}4^{58}5^{49}6^{54}14^{73}16^{55}17^{29}18^{77}20^{51}21^{33}22^{85}23^{82}24^{63}\\
+26^{62}28^{71}30^{66}32^{95}36^{83}38^{74}44^{91}68^{41}80^{53}84^{45}96^{59}\\
+=2^{90}3^{50}7^{69}8^{57}9^{81}10^{67}11^{87}12^{65}13^{25}15^{27}19^{31}34^{70}40^{86}\\
+42^{78}46^{35}48^{61}52^{37}56^{75}60^{39}64^{93}72^{79}76^{43}88^{89}92^{47}.
+\end{multline*}
+
+\subsection{\texorpdfstring{The exceptions: $n=14$ ($d=+1$) and $n=37$ ($d=-1$)}{The exceptions: n = 14 and n = 37}}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrrrrrl@{}}
+\toprule
+$n$ & $d$ & $T$ & $F$ & $H$ & $\Delta$ & $R_0$ & $R_1$ & notes & crumbs; remarks\\ \midrule
+11 & 0 & 2 & 0 & 0 & 4 & 0 & 0 & 0 & $14$; nothing to pay\\
+14 & $+1$ & 2 & 0 & 0 & 4 & $-37$ & $8$ & 1 & $27,25,18,16$ ($16=2^4$); switch\\
+22 & $+1$ & 3 & 0 & 0 & 8 & 34 & 34 & 2 & $43,32,30,26,19$; change $r=2$: coins $-8,+6$\\
+37 & $-1$ & 5 & 1 & 0 & 12 & 64 & 64 & 3 & $73,71,59,50,46,42,31$; $49^{19}=7^{38}$; $r=-8$\\
+48 & 0 & 6 & 1 & 1 & 12 & 145 & 28 & 1 & $94,90,58$; switch; $r=4$\\
+\bottomrule
+\end{tabular}
+\caption{The verified examples (\texttt{Example/CoinsRule.lean}: \texttt{lay\_eq}, \texttt{rule\_eq},
+\texttt{cr\_eq}). That each close-up is the smallest $n$ showing its feature is \protect\TESTED.}\label{tab:closeups}
+\end{table}
+
+\emph{$n=14$.} $N=28$, $n\equiv2\pmod4$: the top cell $16=2^4$ of column~1 becomes an exponent and
+a crumb. The crumbs $27,25,18,16$ sit on $1,2,4,8$ (L, R, L, R), with torque $-25+36-48=-37=R_0$,
+which is odd. The last triple $11+15=26$ is switched to $(26^\minus,11^\plus,15^\plus)$, torque
+$41$, and put on the left because $R_0\le0$. Then $R_1=4\cdot1-37+41=8$, one note turns, and $r=0$.
+
+\emph{$n=37$.} $N=74$, $n\equiv1\pmod4$, $\sigma=19$, $p=7$ ($49<74<81$). The square pair is
+$49^{19}=7^{38}$. Column~7 starts at $14$ and carries a triple; the ladders start at $a_0=21$ and
+$b_0=42$. Column~1 is completely filled by seven crumbs. $R_0=R_1=64$, $k=3$ notes turn
+($64-72=-8$), and one coin in order $q_8$ pays $+8$.
+
+% =====================================================================================
+\section{How one might find it, and what remains a list}\label{sec:why}
+
+\paragraph{Motivation for each choice.}
+\emph{Columns} are forced once one balances odd primes column by column (Lemma~\ref{lem:odd}).
+\emph{All-or-nothing columns of height $\ge3$} come from Lemma~\ref{lem:three}. In a
+column-balanced solution they are forced (Remark~\ref{rem:rigid}).
+\emph{The free column} is the one column with no odd prime, so it is the natural place for
+leftovers.
+\emph{The count} then leaves only $d\in\{-1,0,1\}$, and $d=-1$ needs an identity across columns.
+\emph{Tiles of sizes $3,5,6,4$} are the smallest zero-sum groups that fill heights in each class
+mod~4.
+\emph{The ladders} are arithmetic progressions with steps $2$ and $4$. A step of $4$ is two steps
+of~$2$, and this one fact gives the triple ($x+(x+\Delta)=w$, sliding together), the six
+(a $\Vc$-domino against two $\Oc$-dominoes) and the coin.
+\emph{Torque} is linear along a run, so alternating sign patterns cancel it, and the foursome
+$+,-,-,+$ cancels a linear drift.
+\emph{Notes} use the one family whose torques are all equal, and \emph{change} uses the
+freedom in ordering a coin.
+
+\paragraph{What remains a list.} Several parts are stated rather than derived. These are the
+shapes and places of the fives and sixes (Sections~\ref{sec:strips}, \ref{sec:runs}); the square
+pair and the window for $p^2$ (Section~\ref{sec:free}); the parity switch; the change table with
+its coin orders $q_6,q_8,q_{10}$; and the threshold $4096$, together with the certificates below it.
+An independent reviewer who used the same tally rules counted 38 items of choice, constant,
+exception and hidden work for this construction, against 42 for the previous verified
+construction of the project. This is a modest simplification; the larger gain is that a reader
+can rebuild the whole construction from the text (Appendix~\ref{app:check}).
+
+% =====================================================================================
+\section{Formal verification}\label{sec:lean}
+
+\paragraph{The specification.} The file \lean{PowerProducts.lean} contains, using only Lean's core
+library,
+\begin{verbatim}
+structure Solution (n : Nat) where
+  lhs : List (Nat x Nat)
+  rhs : List (Nat x Nat)
+  valid : isPermOfRange (flattenPairs (lhs ++ rhs)) (2 * n) = true
+  eqProd : prodPow lhs = prodPow rhs
+
+def PowerProductConjecture : Prop :=
+  forall n : Nat, n >= 3 -> Nonempty (Solution n)
+\end{verbatim}
+(Lean's symbols $\times,\forall,\ge,\to$ are written here in ASCII.) Here \texttt{isPermOfRange} checks that the list of all bases and exponents is a permutation of
+$1,\dots,2n$, and \texttt{prodPow} evaluates $\prod a^b$. The file is immutable; a checksum guards it.
+
+\paragraph{The root theorem.}
+\[\texttt{PowerProducts.power\_products\_coins\_notes : PowerProductConjecture}\]
+(file \lean{PowerProductsCoinsNotes.lean}, branch \lean{exp/fc-lean}, commit \texttt{87324ff}).
+It combines \lean{CoinsN.rule_solutions} ($\forall n\ge4096$) with the certificates for
+$3\le n\le4095$. The audit command \texttt{scripts/check\_coinsn.sh --full} checks the following:
+\begin{itemize}
+\item the specification's checksum, and that the older proofs are unchanged;
+\item a build from scratch;
+\item that the development contains no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide},
+  \texttt{axiom}, \texttt{implemented\_by} or \texttt{@[extern]};
+\item \texttt{\#print axioms} for every theorem: only \texttt{propext}, \texttt{Classical.choice}
+  and \texttt{Quot.sound} occur;
+\item the type of the root theorem;
+\item that no search-based balancing (``greedy'') is in the dependency closure of
+  \lean{rule_solutions}: every side is given by the rule of Section~\ref{sec:balance}.
+\end{itemize}
+The audit passed on 2026-12-20 (log \lean{data/audit_coinsn_87324ff.log}). The worked examples are
+in \lean{Example/CoinsRule.lean} on branch \lean{exp/example-coins}, commit \texttt{a12a6ee}. They
+are checked with \texttt{decide +kernel}, with the same three axioms or none.
+
+\paragraph{What the formalisation adds.} The Lean development is the authority for every rule
+of this paper. Writing it forced every case to be explicit: the merging of touching gaps, the cut
+at $p^2$, which leftover is the crumb, the coin orders, and the side of the switched triple. One
+link of the worked examples holds by construction rather than as a lemma: the map from canonical
+tiles to their oriented versions inside the frame theorem is the same function written twice. The
+statements \emph{proved} for $n\ge4096$ do not depend on this link.
+
+% =====================================================================================
+\section{A remark on another architecture (tested only)}\label{sec:q4}
+
+During the search, a different design was explored: columns of four ($c,2c,4c,8c$, or
+$c,2c,3c,4c$ near the top), with one tile type for everything and a tray, and \emph{no position
+inequality at all}. Its main line is simpler than the construction above. Its end game, however,
+went through three versions without a single reason why ``the crumbs fit the tray''; each version
+rests on a check over $32$ residue classes. It is \TESTED\ only, it is not formalised, and we do
+not claim it as a proof.
+
+% =====================================================================================
+\section*{Acknowledgements}
+The problem is due to Erich Friedman \cite{friedman}. The proof in this paper was found and
+formalised with AI assistance (Claude, by Anthropic). Every result marked \LEAN\ was checked by the
+Lean~4 kernel with the Mathlib library.
+
+\begin{thebibliography}{9}
+\bibitem{friedman} E.~Friedman, \emph{Power Products}, Math Magic problem page, December 2000.
+\bibitem{lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming
+  language}, in: Automated Deduction --- CADE 28, Lecture Notes in Computer Science 12699, Springer,
+  2021.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of
+  CPP 2020, ACM, 2020.
+\end{thebibliography}
+
+% =====================================================================================
+\appendix
+\section{Claims and Lean declarations}\label{app:map}
+
+Branch \lean{exp/fc-lean} at commit \texttt{87324ff} (main proof). Branch \lean{exp/example-coins} at
+commit \texttt{a12a6ee} (examples, namespace \lean{PowerProducts.Example.CoinsRule}). Unqualified
+names are in the namespace \lean{PowerProducts.CoinsN} unless the file says otherwise.
+
+{\small
+\begin{longtable}{@{}>{\raggedright}p{0.36\textwidth}>{\raggedright}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+claim (this paper) & Lean declaration & file\\ \midrule\endhead
+\bottomrule\endfoot
+Specification, Theorem~\ref{thm:main} & \lean{Solution}, \lean{PowerProductConjecture}, \lean{power_products_coins_notes} & \lean{PowerProducts.lean}, \lean{PowerProductsCoinsNotes.lean}\\
+Lemma~\ref{lem:odd} (columns) & \lean{solution_of_columns} & \lean{LN/Columns.lean}\\
+Lemma~\ref{lem:pos} (position, turning) & \lean{TileFrame.wsum_shift}, \lean{wsum_flipB} & \lean{LN/TileFrame.lean}, \lean{LN/Balance.lean}\\
+Theorem~\ref{thm:frame} (frame) & \lean{solution_of_tiling}; \lean{solution_of_inventory_orders}, \lean{solution_of_orders} & \lean{LN/TileFrame.lean}; \lean{CoinsN/Frame.lean}\\
+Bases, ladders, $\sigma,\tau$ & \lean{isBase}, \lean{frameBases}, \lean{frameExps}; \lean{sigma}, \lean{tau} & \lean{LN/Columns.lean}, \lean{LN/Chains.lean}\\
+Proposition~\ref{prop:count} (count $d$) & \lean{FC.card_frame}, \lean{card_bases_mod4} & \lean{FC/Crumbs.lean}, \lean{LN/Counting.lean}\\
+$d=\pm1$: $2^t$ a crumb; square pair & \lean{FC.up}, \lean{FC.dn}, \lean{Coins.root}, \lean{Piece.square}, \lean{square_valid}, \lean{FC.squarePieces}, \lean{FC.start} & \lean{FC/Crumbs.lean}, \lean{Coins/Layout.lean}, \lean{LN/TileFrame.lean}\\
+Remark~\ref{rem:rigid} (unavoidable exception) & \lean{C6.not_columnBalanced_of_mod4_eq_one} (single file, branch \lean{exp/adj6-c-uniform}; \emph{not} in the audited library) & \lean{research/beautiful/c6/lean/C6Rigid.lean}\\
+Usable heights, demand $T,F,H$, head tiles & \lean{FC.use3}, \lean{FC.cols3}, \lean{classCount}, \lean{headOf}, \lean{assign}, \lean{Coins.params} & \lean{FC/Crumbs.lean}, \lean{LN/Inventory.lean}, \lean{Coins/Layout.lean}\\
+Parameters $a_0,b_0,\Delta,E,\omega,\delta$; the three strips & \lean{Coins.Params.a0}, \lean{b0}, \texttt{Params.}$\Delta$, \lean{E}, \lean{om}, \lean{de}, \lean{tri}, \lean{triOdd}, \lean{five}, \lean{six}; \lean{fiveB}, \lean{sixB} & \lean{Coins/Layout.lean}\\
+Free runs & \lean{Os3}, \lean{cut}, \lean{join}, \lean{merge}, \lean{Os}, \lean{Vs} & \lean{CoinsN/Layout.lean}\\
+Coins, left-over dominoes, crumbs & \lean{FC.apO}, \lean{FC.left2}, \lean{FC.tops}, \lean{vstarts}, \lean{vleftover}, \lean{bank}, \lean{vbank}, \lean{oleft}, \lean{vleft}, \lean{crRaw}, \lean{cr}, \lean{Qc} & \lean{FC/Shed.lean}, \lean{CoinsN/Layout.lean}\\
+Lemma~\ref{lem:tencrumbs} & \lean{length_cr_le}, \lean{length_dqs_le} & \lean{CoinsN/Cover.lean}, \lean{CoinsN/Balance.lean}\\
+Lemma~\ref{lem:cover} (cover) & \lean{CoverN}, \lean{cover_n} (on \lean{Coins.cover_spec}) & \lean{CoinsN/Main.lean}, \lean{CoinsN/Cover.lean}\\
+Crumbs on alternating sides; tray & \lean{scrumbPiece}, \lean{scrumbs}, \lean{storque}, \lean{storque_bounds}, \lean{Tray} & \lean{CoinsN/Frame.lean}\\
+Lemma~\ref{lem:tray} (tray count) & \lean{FC.use_one_quads}, \lean{FC.use_one_mod4}, \lean{FC.board_count} & \lean{FC/Crumbs.lean}\\
+Table~\ref{tab:orders} (orders, torques) & \lean{tripleBlock_D}, \lean{tripleBlock'_D}; \lean{fiveB_D}, \lean{sixB_D}; \lean{dqB_D}; \lean{q0}, \lean{q6}, \lean{q8}, \lean{q10}, \lean{coinB}, \lean{coinB_D}; \lean{apOrders} & \lean{LN/Families.lean}, \lean{Coins/Balance.lean}, \lean{CoinsN/Main.lean}, \lean{CoinsN/Change.lean}, \lean{LN/Balance.lean}\\
+Fives drift by $-2$; sixes constant & \lean{five_step}, \lean{six_D} & \lean{CoinsN/Balance.lean}\\
+Stacking & \lean{assign}, \lean{LR}, \lean{rel} & \lean{LN/Inventory.lean}, \lean{CoinsN/Layout.lean}, \lean{CoinsN/Main.lean}\\
+Lemma~\ref{lem:foursome} (foursome) & \lean{foursome}, \lean{alt_const} & \lean{CoinsN/Signs.lean}\\
+Fixed sides, $R_0$, switch, $R_1$ & \lean{fivesR}, \lean{sixesR}, \lean{dquadsR}, \lean{vcoinsR}, \lean{rest}, \lean{R0}, \lean{sw}, \lean{swSide}, \lean{m}, \lean{C}, \lean{R1}, \lean{triplesR} & \lean{CoinsN/Layout.lean}\\
+Lemma~\ref{lem:even} ($R_1$ even) & \lean{R1_even} & \lean{CoinsN/Main.lean}\\
+Notes, Lemma~\ref{lem:notes} & \lean{noteSign}, \lean{notesK}, \lean{afterNotes}, \lean{afterNotes_le}, \lean{afterNotes_even}, \lean{NotesFit}, \lean{notesR}; \lean{notesFit_of_lt} & \lean{CoinsN/Change.lean}, \lean{CoinsN/Signs.lean}\\
+Change & \lean{change}, \lean{change_sum}, \lean{change_length}, \lean{pay}, \lean{pay_sum}, \lean{payCoins}, \lean{changeR} & \lean{CoinsN/Change.lean}\\
+Theorem~\ref{thm:rule} & \lean{solution_of_rule}, \lean{balance}, \lean{notes_and_change} & \lean{CoinsN/Main.lean}, \lean{CoinsN/Change.lean}\\
+Proposition~\ref{prop:remainder} & \lean{fives_abs}, \lean{sixes_abs}, \lean{dquads_abs}, \lean{storque_bounds}, in \lean{fits} & \lean{CoinsN/Balance.lean}, \lean{CoinsN/Frame.lean}\\
+Lemma~\ref{lem:counts} (counts) & \lean{Coins.count_spec}, \lean{CountSpec}, \lean{log_mul_le} & \lean{Coins/Count.lean}, \lean{Coins/Spec.lean}\\
+Proposition~\ref{prop:room} (room) & \lean{Coins.Position}, \lean{position_obl}, \lean{KRoom.k_room}, \lean{k_room_sq}, \lean{root_spec} & \lean{Coins/Spec.lean}, \lean{Coins/Position.lean}, \lean{Coins/Room.lean}\\
+Proposition~\ref{prop:capacity} (capacity) & \lean{Coins.Capacity}, \lean{capacity_obl}, \lean{KRoom.B.change}, \lean{Q.change}, \lean{B.offset}; \lean{bank_ge} & \lean{Coins/Position.lean}, \lean{Coins/Room.lean}, \lean{CoinsN/Cover.lean}\\
+Theorem~\ref{thm:large} ($n\ge4096$) & \lean{rule_solutions}, \lean{fits}, \lean{FC.room_of_le} & \lean{CoinsN/Final.lean}, \lean{CoinsN/Balance.lean}, \lean{FC/Crumbs.lean}\\
+Instances $n=11,14,37,39,181$ & \lean{rule_11}, \lean{rule_14}, \lean{rule_37}, \lean{rule_39}, \lean{rule_181} & \lean{CoinsN/Small.lean}\\
+Rule fails for $3\le n\le10$ & \lean{Small.rule_min}, \lean{fails_3}, \dots, \lean{fails_10} & \lean{Example/CoinsRule.lean}\\
+Examples $n=11,14,22,37,48$ (numbers, equations) & \lean{N11.example_main}, \lean{lay_eq}, \lean{rule_eq}, \lean{cr_eq}, \lean{LR_eq}, \lean{lhs_eq}, \lean{rhs_eq}; \lean{N14}, \lean{N22}, \lean{N37}, \lean{N48} likewise & \lean{Example/CoinsRule.lean}\\
+\end{longtable}}
+
+\paragraph{Statements proved in this paper but not tied individually to one Lean declaration.}
+The proof of Proposition~\ref{prop:count} (Lean proves the same statement by another count).
+Lemma~\ref{lem:three} (Lean does not derive the frame from it). The numeric bounds
+\eqref{eq:numeric} and the paper proofs of Propositions~\ref{prop:room} and~\ref{prop:capacity}.
+These use the bound $630L\le N$; Lean proves the same inequalities from the counts with
+$1024L\le N+10240$. The ``about $N/30$'' margin of (I1). Remark~\ref{rem:rigid}, which is verified
+only outside the audited library. All the \emph{statements} of Sections~\ref{sec:frame}--\ref{sec:room}
+used by the main theorem are Lean theorems.
+
+% =====================================================================================
+\section{The accompanying program}\label{app:check}
+
+The file \texttt{check\_paper.py} (next to this paper) implements the construction exactly as
+stated in Sections~\ref{sec:count}--\ref{sec:balance}, with no search. It then checks the result
+exactly: the $2n$ numbers form a permutation of $1,\dots,2n$, and the two sides have equal prime
+exponents, computed by factoring every base. It is a discovery and consistency tool, not part of
+the proof. Its output (\TESTED):
+\begin{itemize}
+\item $n=11,14,22,37,39,48$: exactly verified. For $n=11,14,22,37,48$ it reproduces every literal
+  of \lean{Example/CoinsRule.lean}: the numbers $d,\sigma,T,F,H,\Delta$, the number of coins, the
+  crumb torque, $R_0$, switch, $R_1$, notes, $r$, the coins paying, the crumbs, and both sides of
+  the equation. The $n=11$ output is exactly \eqref{eq:n11}.
+\item every $n\in[181,1200]$: $1020/1020$ exactly verified;
+\item $3\le n\le 180$: the rule fails for exactly the $49$ values listed in Section~\ref{sec:small};
+\item a sample of $n\ge 4096$ ($4096$--$4099$, $5001$, $8191$, $8192$, $12345$, $30001$): all
+  exactly verified.
+\end{itemize}
+
+\end{document}
