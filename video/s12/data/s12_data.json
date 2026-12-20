@@ -1,0 +1,1153 @@
+{
+  "source": "computed by video/s12/make_data.py from verified data_n48.json (exp/example-coins @ a12a6ee, N48); n=48, N=96",
+  "n": 48,
+  "N": 96,
+  "layout": {
+    "d": 0,
+    "sigma": 25,
+    "p": 9,
+    "T": 6,
+    "F": 1,
+    "H": 1,
+    "Delta": 12
+  },
+  "bases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96
+  ],
+  "exponents": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    50,
+    51,
+    53,
+    54,
+    55,
+    57,
+    58,
+    59,
+    61,
+    62,
+    63,
+    65,
+    66,
+    67,
+    69,
+    70,
+    71,
+    73,
+    74,
+    75,
+    77,
+    78,
+    79,
+    81,
+    82,
+    83,
+    85,
+    86,
+    87,
+    89,
+    90,
+    91,
+    93,
+    94,
+    95
+  ],
+  "ladders": {
+    "O": [
+      25,
+      27,
+      29,
+      31,
+      33,
+      35,
+      37,
+      39,
+      41,
+      43,
+      45,
+      47,
+      49,
+      51,
+      53,
+      55,
+      57,
+      59,
+      61,
+      63,
+      65,
+      67,
+      69,
+      71,
+      73,
+      75,
+      77,
+      79,
+      81,
+      83,
+      85,
+      87,
+      89,
+      91,
+      93,
+      95
+    ],
+    "V": [
+      50,
+      54,
+      58,
+      62,
+      66,
+      70,
+      74,
+      78,
+      82,
+      86,
+      90,
+      94
+    ]
+  },
+  "columns": {
+    "1": {
+      "cells": [
+        {
+          "cell": 1,
+          "level": 0,
+          "exp": 94,
+          "side": "L"
+        },
+        {
+          "cell": 2,
+          "level": 1,
+          "exp": 90,
+          "side": "R"
+        },
+        {
+          "cell": 4,
+          "level": 2,
+          "exp": 58,
+          "side": "L"
+        },
+        {
+          "cell": 8,
+          "level": 3,
+          "exp": 57,
+          "side": "R"
+        },
+        {
+          "cell": 16,
+          "level": 4,
+          "exp": 55,
+          "side": "L"
+        },
+        {
+          "cell": 32,
+          "level": 5,
+          "exp": 95,
+          "side": "L"
+        },
+        {
+          "cell": 64,
+          "level": 6,
+          "exp": 93,
+          "side": "R"
+        }
+      ],
+      "torque": -8
+    },
+    "3": {
+      "cells": [
+        {
+          "cell": 3,
+          "level": 0,
+          "exp": 50,
+          "side": "R"
+        },
+        {
+          "cell": 6,
+          "level": 1,
+          "exp": 54,
+          "side": "L"
+        },
+        {
+          "cell": 12,
+          "level": 2,
+          "exp": 65,
+          "side": "R"
+        },
+        {
+          "cell": 24,
+          "level": 3,
+          "exp": 63,
+          "side": "L"
+        },
+        {
+          "cell": 48,
+          "level": 4,
+          "exp": 61,
+          "side": "R"
+        },
+        {
+          "cell": 96,
+          "level": 5,
+          "exp": 59,
+          "side": "L"
+        }
+      ],
+      "torque": 164
+    },
+    "5": {
+      "cells": [
+        {
+          "cell": 5,
+          "level": 0,
+          "exp": 49,
+          "side": "L"
+        },
+        {
+          "cell": 10,
+          "level": 1,
+          "exp": 67,
+          "side": "R"
+        },
+        {
+          "cell": 20,
+          "level": 2,
+          "exp": 51,
+          "side": "L"
+        },
+        {
+          "cell": 40,
+          "level": 3,
+          "exp": 86,
+          "side": "R"
+        },
+        {
+          "cell": 80,
+          "level": 4,
+          "exp": 53,
+          "side": "L"
+        }
+      ],
+      "torque": -11
+    },
+    "7": {
+      "cells": [
+        {
+          "cell": 7,
+          "level": 0,
+          "exp": 69,
+          "side": "R"
+        },
+        {
+          "cell": 14,
+          "level": 1,
+          "exp": 73,
+          "side": "L"
+        },
+        {
+          "cell": 28,
+          "level": 2,
+          "exp": 71,
+          "side": "L"
+        },
+        {
+          "cell": 56,
+          "level": 3,
+          "exp": 75,
+          "side": "R"
+        }
+      ],
+      "torque": -10
+    },
+    "9": {
+      "cells": [
+        {
+          "cell": 9,
+          "level": 0,
+          "exp": 81,
+          "side": "R"
+        },
+        {
+          "cell": 18,
+          "level": 1,
+          "exp": 77,
+          "side": "L"
+        },
+        {
+          "cell": 36,
+          "level": 2,
+          "exp": 83,
+          "side": "L"
+        },
+        {
+          "cell": 72,
+          "level": 3,
+          "exp": 79,
+          "side": "R"
+        }
+      ],
+      "torque": 6
+    },
+    "11": {
+      "cells": [
+        {
+          "cell": 11,
+          "level": 0,
+          "exp": 87,
+          "side": "R"
+        },
+        {
+          "cell": 22,
+          "level": 1,
+          "exp": 85,
+          "side": "L"
+        },
+        {
+          "cell": 44,
+          "level": 2,
+          "exp": 91,
+          "side": "L"
+        },
+        {
+          "cell": 88,
+          "level": 3,
+          "exp": 89,
+          "side": "R"
+        }
+      ],
+      "torque": 0
+    },
+    "13": {
+      "cells": [
+        {
+          "cell": 13,
+          "level": 0,
+          "exp": 25,
+          "side": "R"
+        },
+        {
+          "cell": 26,
+          "level": 1,
+          "exp": 62,
+          "side": "L"
+        },
+        {
+          "cell": 52,
+          "level": 2,
+          "exp": 37,
+          "side": "R"
+        }
+      ],
+      "torque": -12
+    },
+    "15": {
+      "cells": [
+        {
+          "cell": 15,
+          "level": 0,
+          "exp": 27,
+          "side": "R"
+        },
+        {
+          "cell": 30,
+          "level": 1,
+          "exp": 66,
+          "side": "L"
+        },
+        {
+          "cell": 60,
+          "level": 2,
+          "exp": 39,
+          "side": "R"
+        }
+      ],
+      "torque": -12
+    },
+    "17": {
+      "cells": [
+        {
+          "cell": 17,
+          "level": 0,
+          "exp": 29,
+          "side": "L"
+        },
+        {
+          "cell": 34,
+          "level": 1,
+          "exp": 70,
+          "side": "R"
+        },
+        {
+          "cell": 68,
+          "level": 2,
+          "exp": 41,
+          "side": "L"
+        }
+      ],
+      "torque": 12
+    },
+    "19": {
+      "cells": [
+        {
+          "cell": 19,
+          "level": 0,
+          "exp": 31,
+          "side": "R"
+        },
+        {
+          "cell": 38,
+          "level": 1,
+          "exp": 74,
+          "side": "L"
+        },
+        {
+          "cell": 76,
+          "level": 2,
+          "exp": 43,
+          "side": "R"
+        }
+      ],
+      "torque": -12
+    },
+    "21": {
+      "cells": [
+        {
+          "cell": 21,
+          "level": 0,
+          "exp": 33,
+          "side": "L"
+        },
+        {
+          "cell": 42,
+          "level": 1,
+          "exp": 78,
+          "side": "R"
+        },
+        {
+          "cell": 84,
+          "level": 2,
+          "exp": 45,
+          "side": "L"
+        }
+      ],
+      "torque": 12
+    },
+    "23": {
+      "cells": [
+        {
+          "cell": 23,
+          "level": 0,
+          "exp": 82,
+          "side": "L"
+        },
+        {
+          "cell": 46,
+          "level": 1,
+          "exp": 35,
+          "side": "R"
+        },
+        {
+          "cell": 92,
+          "level": 2,
+          "exp": 47,
+          "side": "R"
+        }
+      ],
+      "torque": -129
+    }
+  },
+  "five": {
+    "block_index": 6,
+    "members": [
+      {
+        "exp": 49,
+        "side": "L",
+        "cell": 5,
+        "level": 0,
+        "column": 5
+      },
+      {
+        "exp": 67,
+        "side": "R",
+        "cell": 10,
+        "level": 1,
+        "column": 5
+      },
+      {
+        "exp": 51,
+        "side": "L",
+        "cell": 20,
+        "level": 2,
+        "column": 5
+      },
+      {
+        "exp": 86,
+        "side": "R",
+        "cell": 40,
+        "level": 3,
+        "column": 5
+      },
+      {
+        "exp": 53,
+        "side": "L",
+        "cell": 80,
+        "level": 4,
+        "column": 5
+      }
+    ],
+    "order": [
+      49,
+      67,
+      51,
+      86,
+      53
+    ],
+    "lhs_terms": [
+      49,
+      51,
+      53
+    ],
+    "rhs_terms": [
+      67,
+      86
+    ],
+    "lhs_sum": 153,
+    "rhs_sum": 153,
+    "torque": -11,
+    "column": 5
+  },
+  "six": {
+    "block_index": 7,
+    "members": [
+      {
+        "exp": 50,
+        "side": "R",
+        "cell": 3,
+        "level": 0,
+        "column": 3
+      },
+      {
+        "exp": 54,
+        "side": "L",
+        "cell": 6,
+        "level": 1,
+        "column": 3
+      },
+      {
+        "exp": 65,
+        "side": "R",
+        "cell": 12,
+        "level": 2,
+        "column": 3
+      },
+      {
+        "exp": 63,
+        "side": "L",
+        "cell": 24,
+        "level": 3,
+        "column": 3
+      },
+      {
+        "exp": 61,
+        "side": "R",
+        "cell": 48,
+        "level": 4,
+        "column": 3
+      },
+      {
+        "exp": 59,
+        "side": "L",
+        "cell": 96,
+        "level": 5,
+        "column": 3
+      }
+    ],
+    "order": [
+      50,
+      54,
+      65,
+      63,
+      61,
+      59
+    ],
+    "v_domino": [
+      50,
+      54
+    ],
+    "o_dominoes": [
+      [
+        65,
+        63
+      ],
+      [
+        61,
+        59
+      ]
+    ],
+    "lhs_terms": [
+      54,
+      50
+    ],
+    "lhs_value": 4,
+    "rhs_pairs": [
+      [
+        65,
+        63
+      ],
+      [
+        61,
+        59
+      ]
+    ],
+    "rhs_values": [
+      2,
+      2
+    ],
+    "rhs_value": 4,
+    "step_four": 4,
+    "step_two": [
+      2,
+      2
+    ],
+    "torque": 164,
+    "column": 3
+  },
+  "triple_badges": [
+    {
+      "exp": 25,
+      "side": "R",
+      "cell": 13,
+      "level": 0,
+      "column": 13,
+      "block": 0
+    },
+    {
+      "exp": 27,
+      "side": "R",
+      "cell": 15,
+      "level": 0,
+      "column": 15,
+      "block": 1
+    },
+    {
+      "exp": 29,
+      "side": "L",
+      "cell": 17,
+      "level": 0,
+      "column": 17,
+      "block": 2
+    },
+    {
+      "exp": 31,
+      "side": "R",
+      "cell": 19,
+      "level": 0,
+      "column": 19,
+      "block": 3
+    },
+    {
+      "exp": 33,
+      "side": "L",
+      "cell": 21,
+      "level": 0,
+      "column": 21,
+      "block": 4
+    },
+    {
+      "exp": 35,
+      "side": "R",
+      "cell": 46,
+      "level": 1,
+      "column": 23,
+      "block": 5
+    },
+    {
+      "exp": 37,
+      "side": "R",
+      "cell": 52,
+      "level": 2,
+      "column": 13,
+      "block": 0
+    },
+    {
+      "exp": 39,
+      "side": "R",
+      "cell": 60,
+      "level": 2,
+      "column": 15,
+      "block": 1
+    },
+    {
+      "exp": 41,
+      "side": "L",
+      "cell": 68,
+      "level": 2,
+      "column": 17,
+      "block": 2
+    },
+    {
+      "exp": 43,
+      "side": "R",
+      "cell": 76,
+      "level": 2,
+      "column": 19,
+      "block": 3
+    },
+    {
+      "exp": 45,
+      "side": "L",
+      "cell": 84,
+      "level": 2,
+      "column": 21,
+      "block": 4
+    },
+    {
+      "exp": 47,
+      "side": "R",
+      "cell": 92,
+      "level": 2,
+      "column": 23,
+      "block": 5
+    },
+    {
+      "exp": 62,
+      "side": "L",
+      "cell": 26,
+      "level": 1,
+      "column": 13,
+      "block": 0
+    },
+    {
+      "exp": 66,
+      "side": "L",
+      "cell": 30,
+      "level": 1,
+      "column": 15,
+      "block": 1
+    },
+    {
+      "exp": 70,
+      "side": "R",
+      "cell": 34,
+      "level": 1,
+      "column": 17,
+      "block": 2
+    },
+    {
+      "exp": 74,
+      "side": "L",
+      "cell": 38,
+      "level": 1,
+      "column": 19,
+      "block": 3
+    },
+    {
+      "exp": 78,
+      "side": "R",
+      "cell": 42,
+      "level": 1,
+      "column": 21,
+      "block": 4
+    },
+    {
+      "exp": 82,
+      "side": "L",
+      "cell": 23,
+      "level": 0,
+      "column": 23,
+      "block": 5
+    }
+  ],
+  "triple_members": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    62,
+    66,
+    70,
+    74,
+    78,
+    82
+  ],
+  "initial_ladders": {
+    "O": [
+      49,
+      51,
+      53,
+      55,
+      57,
+      59,
+      61,
+      63,
+      65,
+      67,
+      69,
+      71,
+      73,
+      75,
+      77,
+      79,
+      81,
+      83,
+      85,
+      87,
+      89,
+      91,
+      93,
+      95
+    ],
+    "V": [
+      50,
+      54,
+      58,
+      86,
+      90,
+      94
+    ]
+  },
+  "placed": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    50,
+    51,
+    53,
+    54,
+    59,
+    61,
+    62,
+    63,
+    65,
+    66,
+    67,
+    70,
+    74,
+    78,
+    82,
+    86
+  ],
+  "free_runs": {
+    "O": [
+      [
+        55,
+        57
+      ],
+      [
+        69,
+        95
+      ]
+    ],
+    "V": [
+      [
+        58,
+        58
+      ],
+      [
+        90,
+        94
+      ]
+    ]
+  },
+  "free": {
+    "O": [
+      55,
+      57,
+      69,
+      71,
+      73,
+      75,
+      77,
+      79,
+      81,
+      83,
+      85,
+      87,
+      89,
+      91,
+      93,
+      95
+    ],
+    "V": [
+      58,
+      90,
+      94
+    ]
+  },
+  "family": {
+    "E": 49,
+    "om": 86,
+    "de": 67,
+    "a0": 25,
+    "b0": 50,
+    "five_torques": [
+      -11,
+      -13,
+      -15,
+      -17
+    ],
+    "five_step": -2,
+    "six_torques": [
+      164,
+      164,
+      164
+    ],
+    "six_torque": 164,
+    "five_blocks": [
+      [
+        [
+          49,
+          "L"
+        ],
+        [
+          67,
+          "R"
+        ],
+        [
+          51,
+          "L"
+        ],
+        [
+          86,
+          "R"
+        ],
+        [
+          53,
+          "L"
+        ]
+      ],
+      [
+        [
+          51,
+          "L"
+        ],
+        [
+          69,
+          "R"
+        ],
+        [
+          53,
+          "L"
+        ],
+        [
+          90,
+          "R"
+        ],
+        [
+          55,
+          "L"
+        ]
+      ],
+      [
+        [
+          53,
+          "L"
+        ],
+        [
+          71,
+          "R"
+        ],
+        [
+          55,
+          "L"
+        ],
+        [
+          94,
+          "R"
+        ],
+        [
+          57,
+          "L"
+        ]
+      ],
+      [
+        [
+          55,
+          "L"
+        ],
+        [
+          73,
+          "R"
+        ],
+        [
+          57,
+          "L"
+        ],
+        [
+          98,
+          "R"
+        ],
+        [
+          59,
+          "L"
+        ]
+      ]
+    ],
+    "six_blocks": [
+      [
+        [
+          50,
+          "R"
+        ],
+        [
+          54,
+          "L"
+        ],
+        [
+          65,
+          "R"
+        ],
+        [
+          63,
+          "L"
+        ],
+        [
+          61,
+          "R"
+        ],
+        [
+          59,
+          "L"
+        ]
+      ],
+      [
+        [
+          58,
+          "R"
+        ],
+        [
+          62,
+          "L"
+        ],
+        [
+          61,
+          "R"
+        ],
+        [
+          59,
+          "L"
+        ],
+        [
+          57,
+          "R"
+        ],
+        [
+          55,
+          "L"
+        ]
+      ],
+      [
+        [
+          66,
+          "R"
+        ],
+        [
+          70,
+          "L"
+        ],
+        [
+          57,
+          "R"
+        ],
+        [
+          55,
+          "L"
+        ],
+        [
+          53,
+          "R"
+        ],
+        [
+          51,
+          "L"
+        ]
+      ]
+    ]
+  },
+  "checks": {
+    "bases_count": 48,
+    "exponents_count": 48,
+    "triples": 6,
+    "fives": 1,
+    "sixes": 1,
+    "free_count": 19,
+    "initial_ladder_count": 30
+  }
+}
