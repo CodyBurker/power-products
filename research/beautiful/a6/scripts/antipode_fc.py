@@ -18,9 +18,10 @@ Only d = #cells - #exponents in {-1, 0, +1} is used (n mod 4 = 1: -1; n mod 4 = 
   loaded    the top small numbers x (x in S) whose pair is intact and double free:
             fives  {2x, C-x || x, y, C-y}  (y = the innermost intact pairs above S),
             sixes  {2x, C-x, y || x, C-y, 2y} (x, y consecutive loaded numbers).
-  minimal   the T - a missing triples: x + (x+4) = 2(x+2), taken from the free small numbers
-            just below the loaded ones, in blocks of four (x, x+2 | x+4, x+6 -> doubles of the
-            middle two).  Order (x, 2x+4, x+4): torque -4 (constant).
+  minimal   the T - a missing triples: x + (x+4) = 2(x+2), x scanning down from just below
+            the loaded numbers (from tau if there are none): take x whenever x, x+4 and 2x+4
+            are free.  Order (x, 2x+4, x+4): torque -4 (constant).
+            (--blocks: the older rule, blocks of four x..x+6 with the doubles of the middle two.)
   closure   every number not used is free (a broken pair's widow too); free runs are cut into
             coins from the bottom; the rest of a run (<= 3): two form a domino, dominoes of one
             ladder pair into quads, the odd one out and singles are crumbs (C's / K's rule).
@@ -51,7 +52,7 @@ def runs_of(xs, step):
     return [tuple(r) for r in out]
 
 
-def build(n):
+def build(n, blocks=False, oppose=False):
     N = 2 * n
     r = n % 4
     cols = {}
@@ -149,6 +150,14 @@ def build(n):
     k = T - a
     mins = []
     z = (loaded[-1] if loaded else tau + 2) - 2
+    x = z + 2 if loaded else tau
+    while not blocks and len(mins) < k:      # variant: one triple at a time, the highest free x
+        if x < sigma:
+            raise Fail("minimal: no room")
+        if x in freeO and x + 4 in freeO and 2 * x + 4 in freeV:
+            take([x, x + 4, 2 * x + 4], "minimal")
+            mins.append([(x, +1), (2 * x + 4, -1), (x + 4, +1)])
+        x -= 2
     while len(mins) < k:
         # the next block x = z-6 .. z of free small numbers whose middle doubles are free
         x = z - 6
@@ -198,6 +207,9 @@ def build(n):
 
     def total():
         return sum(s * torque(t) for key in fam for s, t in zip(sg[key], fam[key])) + Ecr
+    if oppose and (total() - Ecr) * Ecr > 0:       # option: the crumbs start on the lighter side
+        csign = [-c for c in csign]
+        Ecr = -Ecr
     R0 = R = total()
     # ---------------- change: notes
     notes = (abs(R) + C) // (2 * C)
@@ -222,7 +234,7 @@ def build(n):
             if best is None or abs(Rn) < abs(best[0]):
                 best = (Rn, i)
         if best is None or reorders >= 4:
-            raise Fail("change: re-orders")
+            raise Fail(f"change: re-orders R={R} C={C} cap={cap} a={a} k={len(mins)} crumbs={len(crumbs)} R0={R0}")
         Rn, i = best
         x, v, xb = diag[i]
         diagT[i] = [(xb, -1), (x, +1), (v, +1)]                         # torque 2C - 3x
@@ -298,7 +310,7 @@ if __name__ == "__main__":
     flags = [x for x in sys.argv[1:] if x.startswith('-')]
     if len(args) == 1:
         n = args[0]
-        lhs, rhs, info = build(n)
+        lhs, rhs, info = build(n, '--blocks' in flags, '--oppose' in flags)
         ok = verify(n, lhs, rhs, big=n <= 400)
         print(info)
         print("exact check against the original statement:", "OK" if ok else "FAILED")
@@ -313,7 +325,7 @@ if __name__ == "__main__":
         for n in range(lo, hi + 1, step):
             tot += 1
             try:
-                lhs, rhs, info = build(n)
+                lhs, rhs, info = build(n, '--blocks' in flags, '--oppose' in flags)
                 if not verify(n, lhs, rhs):
                     raise Fail("CHECK FAILED")
                 nok += 1
