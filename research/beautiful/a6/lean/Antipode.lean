@@ -1,0 +1,132 @@
+import LN.TileFrame
+
+/-!
+# A6 — foundational identities of the ANTIPODE candidate (Agent A, adjustment 6)
+
+Everything here is elementary and kernel-checked on top of `LN/TileFrame.lean` (`ssum`, `wsum`).
+It is NOT a proof of the conjecture: it fixes the local facts on which the candidate rests.
+
+* `antipode_diff`     : pairing consecutive odd numbers from the outside in, the differences are
+                         `4(P - i) - 2`: every number `≡ 2 (mod 4)` up to the largest, each once.
+* `ssum_append`, `ssum_neg`, `tile_of_pieces` : two pieces with the same signed sum, on opposite
+                         sides, form a zero-sum tile.
+* `pair_piece`, `loaded_piece` : the pair `{x, x̄}` and the loaded pair `{2x, x̄ ‖ x}` both have
+                         signed sum `x + x̄`.
+* `flip_double`       : in any tile, `(+y) → (−y, +2y)` conserves the signed sum.
+* tile forms with their torques: `diag_*`, `quad_*`, `five_*`, `six_*`, `minimal_*`, `echo_*`.
+-/
+
+namespace PowerProducts.A6
+
+open PowerProducts.TileFrame
+
+/-- Antipodal differences: with `o_j = o + 2j` (`j < 2P`), the pair `{o_i, o_(2P-1-i)}` has
+difference `4(P - i) - 2`. -/
+theorem antipode_diff (o P i : ℕ) (h : i < P) :
+    ((o + 2 * (2 * P - 1 - i) : ℕ) : ℤ) - ((o + 2 * i : ℕ) : ℤ) = 4 * ((P : ℤ) - i) - 2 := by
+  omega
+
+/-- ... and the same sum `2o + 2(2P-1)` for every pair. -/
+theorem antipode_sum (o P i : ℕ) (h : i < P) :
+    (o + 2 * (2 * P - 1 - i)) + (o + 2 * i) = 2 * o + 2 * (2 * P - 1) := by
+  omega
+
+theorem ssum_append (a b : List (ℕ × Bool)) : ssum (a ++ b) = ssum a + ssum b := by
+  induction a with
+  | nil => simp [ssum]
+  | cons p a ih => obtain ⟨e, s⟩ := p; simp [ssum, ih, add_assoc]
+
+/-- all entries moved to the other side -/
+def neg (a : List (ℕ × Bool)) : List (ℕ × Bool) := a.map (fun p => (p.1, !p.2))
+
+theorem ssum_neg (a : List (ℕ × Bool)) : ssum (neg a) = - ssum a := by
+  induction a with
+  | nil => simp [neg, ssum]
+  | cons p a ih =>
+      obtain ⟨e, s⟩ := p
+      have ih' : ssum (List.map (fun p : ℕ × Bool => (p.1, !p.2)) a) = - ssum a := ih
+      cases s <;> simp [neg, ssum, sgn, ih'] <;> ring
+
+/-- **Pieces.** Two pieces with the same signed sum, put on opposite sides, form a zero-sum
+tile. -/
+theorem tile_of_pieces (a b : List (ℕ × Bool)) (h : ssum a = ssum b) :
+    ssum (a ++ neg b) = 0 := by
+  rw [ssum_append, ssum_neg, h]; ring
+
+/-- the antipodal pair is a piece of sum `x + x̄` -/
+theorem pair_piece (x xb : ℕ) : ssum [(x, true), (xb, true)] = (x : ℤ) + xb := by
+  simp [ssum, sgn]
+
+/-- the loaded pair `{2x, x̄ ‖ x}` is a piece of the same sum -/
+theorem loaded_piece (x xb : ℕ) :
+    ssum [(2 * x, true), (xb, true), (x, false)] = (x : ℤ) + xb := by
+  simp [ssum, sgn]; ring
+
+/-- **Flip-and-double**: in any list, `(y, s)` may be replaced by `(2y, s), (y, !s)`. -/
+theorem flip_double (y : ℕ) (s : Bool) (es : List (ℕ × Bool)) :
+    ssum ((2 * y, s) :: (y, !s) :: es) = ssum ((y, s) :: es) := by
+  cases s <;> simp [ssum, sgn] <;> ring
+
+/-! ## The tile forms used by `scripts/antipode.py`, with their torques -/
+
+/-- diagonal triple `{x, v ‖ x̄}`, `x + v = x̄` -/
+theorem diag_ssum (x xb v : ℕ) (h : x + v = xb) :
+    ssum [(x, true), (xb, false), (v, true)] = 0 := by
+  simp [ssum, sgn]; omega
+
+theorem diag_D (x xb v : ℕ) (h : x + v = xb) :
+    wsum 0 [(x, true), (xb, false), (v, true)] = (v : ℤ) - x := by
+  simp [wsum, sgn]; omega
+
+/-- the other order of the same triple (parity switch): torque `v + 2x` -/
+theorem diag_D' (x xb v : ℕ) :
+    wsum 0 [(xb, false), (v, true), (x, true)] = (v : ℤ) + 2 * x := by
+  simp [wsum, sgn]
+
+/-- quad of two antipodal pairs -/
+theorem quad_ssum (x xb y yb : ℕ) (h : x + xb = y + yb) :
+    ssum [(x, true), (y, false), (yb, false), (xb, true)] = 0 := by
+  simp [ssum, sgn]; omega
+
+theorem quad_D (x xb y yb : ℕ) (h : x + xb = y + yb) :
+    wsum 0 [(x, true), (y, false), (yb, false), (xb, true)] = (xb : ℤ) - x + ((y : ℤ) - x) := by
+  simp [wsum, sgn]; omega
+
+/-- five = loaded pair against a pair -/
+theorem five_ssum (x xb y yb : ℕ) (h : x + xb = y + yb) :
+    ssum [(xb, true), (yb, false), (y, false), (2 * x, true), (x, false)] = 0 := by
+  simp [ssum, sgn]; omega
+
+/-- six = loaded pair against a loaded pair -/
+theorem six_ssum (x xb y yb : ℕ) (h : x + xb = y + yb) :
+    ssum [(x, false), (2 * x, true), (yb, false), (xb, true), (2 * y, false), (y, true)] = 0 := by
+  simp [ssum, sgn]; omega
+
+/-- minimal triple `{r-2, r+2 ‖ 2r}` (written with `xl + xr = v`), torque `xr - xl` -/
+theorem minimal_ssum (xl xr v : ℕ) (h : xl + xr = v) :
+    ssum [(xl, true), (v, false), (xr, true)] = 0 := by
+  simp [ssum, sgn]; omega
+
+theorem minimal_D (xl xr v : ℕ) (h : xl + xr = v) :
+    wsum 0 [(xl, true), (v, false), (xr, true)] = (xr : ℤ) - xl := by
+  simp [wsum, sgn]; omega
+
+/-- echo quad: two odd exponents 4 apart against a V-domino (also the square's quad) -/
+theorem echo_ssum (B w : ℕ) :
+    ssum [(B + 4, true), (B, false), (w + 4, false), (w, true)] = 0 := by
+  simp [ssum, sgn]; ring
+
+/-- the widows of a minimal triple are 4 apart: if `xl + A = xr + B` (same antipodal sum) and
+`xr = xl + 4` then `A = B + 4`. -/
+theorem widows_apart (xl xr A B : ℕ) (h : xl + A = xr + B) (h4 : xr = xl + 4) : A = B + 4 := by
+  omega
+
+end PowerProducts.A6
+
+#print axioms PowerProducts.A6.antipode_diff
+#print axioms PowerProducts.A6.tile_of_pieces
+#print axioms PowerProducts.A6.flip_double
+#print axioms PowerProducts.A6.five_ssum
+#print axioms PowerProducts.A6.six_ssum
+#print axioms PowerProducts.A6.echo_ssum
+

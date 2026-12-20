@@ -49,3 +49,12 @@ with exact verification.
   Class table (a − c3, released, extra G) by n mod 8: (0,0,0) (0,0,0) (−1,1,2) (−1,1,2) (0,1,1)
   (1,1,0) (−1,0,1) (−1,0,1).
 * INITIAL.md written.
+
+## 05:20–05:30 Foundational identities in Lean (LEAN)
+
+`lean/Antipode.lean` (imports `LN.TileFrame`; checked with
+`cd …/worktrees/audit-slide && lake env lean …/a6/lean/Antipode.lean`, no errors, no sorry; axioms
+⊆ {propext, Quot.sound}): `antipode_diff`, `antipode_sum`, `ssum_append`, `ssum_neg`,
+`tile_of_pieces`, `pair_piece`, `loaded_piece`, `flip_double`, `diag_ssum`, `diag_D`, `diag_D'`,
+`quad_ssum`, `quad_D`, `five_ssum`, `six_ssum`, `minimal_ssum`, `minimal_D`, `echo_ssum`,
+`widows_apart`. These are local identities only; the global inventory is TESTED, not LEAN.
