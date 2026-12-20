@@ -82,3 +82,64 @@ Mistake recorded: a sweep `b1.py 8001 60000` was started by error and stopped be
 * No paper proof of the position inequalities of SS from Lemma C3 (only TESTED margins).
 * The square rule of SS (7N/8) is untuned; it alone sets the threshold 870.
 * L6 (another architecture): no concrete idea, no time spent.
+
+## 10. After adjustment 6: SS tightened, Lean scratch files
+* Square rule of SS: (1,1) fails sporadically up to n = 4857 (the hole meets the window quad, or
+  p² = N − 1 is the loose exponent); (7,8) last failure 869; **(15,16) last failure 489**; adopted.
+  `data/ss_sq1516_even_30_12000.txt` (11825 ok, 146 failures, last 489, COMPLETED) and
+  `data/ss_sq1516_even_samples.txt` (757 + 65 samples, 0 failures).
+* B1 on free sixes, samples: `data/b1_free6_samples.txt` (865 to 40000, 65 to 300000, 0 failures).
+* Lean (single files, `lake env lean` in the audit-slide tree): `SSIdentities.lean` (identities,
+  torque parity lemma), `Example32.lean` (`ss32 : Solution 32`), `Closeups.lean` (ss34, ss48,
+  ss52, ss94, ss129), all compile; the solutions depend on no axioms. Generator of Closeups:
+  `example.py` output pasted with `valid := by decide`, `eqProd := by decide`.
+
+## 11. One common operation (adjustment 6, item 1)
+Read U's UNIFY.md (ghost corner). Added the head rule and the free/anchored split
+(INITIAL.md §2). Then asked whether the ghost can be a real cell. Count that started Q4:
+#{odd c : N/8 < c ≤ N/4} = #{multiples of 16 ≤ N} = N/16 exactly (N = 8192, 20000, 100000).
+
+## 12. Candidate Q4 — trail
+1. `q4.py`: class n ≡ 0 (mod 16) only (all runs split into windows; column 1 takes the top
+   window of O′). n = 256, 320, 1024, 4096 passed at once. Sweep n = 16..6000 step 16:
+   failures only 16, 32, 48, 80 (two coins).
+2. `q4x.py`: exploratory, searches the end zone for each n (NOT a candidate; used to see which
+   end games exist). 31 of 32 classes at n = 320..351.
+3. Obstructions met and how they went away: number of odd exponents odd / V count / strays
+   ≡ 8 (mod 16) → j free in 0..3 and B-groups of three and six; n ≡ 2 (mod 4): column 1 = {1, 2}
+   cannot be neutral → 1^4 · 2^8 pays one unpaired window; n ≡ 3 (mod 4): 1^8 · 4^s = 2^(2s)
+   needs v₀ = 2s₀ (half the classes) → the twisted top window with 1^z · 2^8 · 4^N.
+4. `q4t.py --find 640`: one row per class by bounded search (23 → 27 → 31 classes as heads
+   were added); class 6 by the wide search at n = 646. Rows are written relative to N.
+   `q4t.py` then builds from the rules and the table only; it asserts that the leftover pool
+   and its charge are the row's.
+5. Coins: 8 → last failure 159; 2 → last failure 154 and smallest passing n = 93.
+
+| check | range | result | file |
+|---|---|---|---|
+| `q4t.py`, two coins | every n ∈ [8, 12000] | 11887 ok, 106 failures, last 154, COMPLETED | `data/q4t_8_12000.txt` |
+| the same | 12001..40000 step 37 | 757 ok, 0 failures, COMPLETED | `data/q4t_sample_12001_40000_step37.txt` |
+| the same | 40001..300000 step 4001 | 65 ok, 0 failures, COMPLETED | `data/q4t_sample_40001_300000_step4001.txt` |
+| the same | 1000000..1000031 | 32 ok, 0 failures, COMPLETED | `data/q4t_1000000_1000031.txt` |
+| `q4t.py`, eight coins | every n ∈ [40, 12000] | 11867 ok, 94 failures, last 159, COMPLETED | `data/q4t_40_12000.txt` |
+| capacity (`q4_margins.py`) | 4096..12000 step 5 | least spare 369 windows (n = 4106) | printed |
+| `Q4Identities.lean` | | compiles; axioms: propext | |
+| `Q4Examples.lean` (n = 64, 93) | | compiles; no axioms | |
+
+Lean note: `ring` does not relate 8^k to 2^(3k) when 8 is a numeral. The identities are proved
+for a general base t (`window_A_gen` …) and then read at t = 2 with `norm_num`.
+
+## 13. Dead ends and non-gains around Q4
+* Fours only (number of B-columns forced ≡ 0 mod 4, no six, no three): 28 of 32 classes have a
+  row (n ≡ 3 mod 8 do not, within the search bounds), with up to 5 end quads. Relocation.
+* Table by n mod 16: the lengths of V and M are periodic mod 16 and 32, and the alignment at
+  the lower zone border of O′ is periodic mod 32. 8 of the 16 pairs (r, r + 16) have the same
+  row up to j. Not reduced further.
+* Leftovers at the bottom of the runs instead of the top: they sit at three different scales
+  (N/4, N/2, 16), so no identity relates them. The top is the only place.
+* Smaller n: the rules need about 36 windows; below n = 93 nothing passes. n = 64 passes with
+  `q4.py` and one coin; n = 16, 32, 48 do not (two or four B-columns cannot form a block).
+
+## 14. Not done
+* No paper proof of Q4's alignment, block count or remainder bound; no rule for the table.
+* No Lean beyond identities and example solutions.
