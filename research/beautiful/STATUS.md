@@ -186,3 +186,10 @@ V-coin torque 16 instead of 0, the M bound. EX waits for LF's balance by rule.
 **Agent Q** (Opus, exp/adj6-q4-rule, `q4/`): one bounded attempt (≈ 2.5 h) at a uniform rule for
 the end game of DS's Q4 (columns of four) in place of its searched 32-row table, with the
 free-column principle as lead; or the precise obstruction.
+
+**07:35 UTC — agent Q: Q4's table has a rule** (exp/adj6-q4-rule 85ae493, `q4/RULE.md`; TESTED,
+not LEAN; re-run by the orchestrator on [60, 4000]: last failure n = 120). Free tray 1 … 2^K
+(K = 3, 4, 5, 6 by n mod 4, top root dropped for n ≡ 2, 3), crumb walk, one j-switch, one parity
+swap, halving signs; the three and the six are unavoidable in that frame. Agent's count ≈ 31, no
+table. Leading unverified candidate; its Lean verification (new frame) is NOT started — budget.
+Recorded in the scorecard. Running: LF (balance by rule). Idle: EX (waits for LF), Q, N2, D.

@@ -147,3 +147,43 @@ judgement; no cold review of the coins path has been run yet.
 5. Broad exploration (A, B, SS, pairs + free column, lower thresholds) is **stopped**: the
    criterion of adjustment 6 §5 is met for these lines — they relocate.
 6. Production (manuscript, storyboard, script) stays deferred until S2 closes the review.
+
+### Q4 with a free tray: the end-game table is replaced by a rule (agent Q, exp/adj6-q4-rule 85ae493; ≈ 07:30 UTC) — TESTED, not LEAN
+The bounded question of decision 4 has a positive answer. File `q4/RULE.md`, builder
+`q4/q4rule.py` (no search, no lookup, exact check). **Orchestrator's re-run:** n = 71 exact
+(big integers); every n ∈ [60, 4000]: 3904 pass, 37 fail, last failure n = 120 — as reported.
+Agent's range: every n ∈ [121, 12000], 12001…200000 step 997, samples at 10^5 and 10^6.
+
+Rule (main line of DS's Q4 unchanged: every column four cells c, 2c, 4c, 8c or c, 2c, 3c, 4c;
+one tile, the window of four consecutive members of a run; "every column is wrong by 2^8";
+B-columns cancel + − − +): (1) column 1 is a tray 1, 2, …, 2^K needing no zero sum; for
+n ≡ 2, 3 (mod 4) the top root is not a column; the count forces K = 3, 4, 5, 6; (2) walk each
+run from the bottom, take a window when the next four form one, else the lowest is a crumb;
+crumbs go to the tray; (3) j = 0 extra B-columns, j = 2 if the crumbs do not fill the tray
+exactly; (4) crumbs ascending on the tray, a parity swap at the top, signs halving the levels
+(3 = 1 + 2, 1 + 4 = 2 + 3, 2 + 5 = 3 + 4, 2 + 3 + 5 = 4 + 6); (5) the tray's charge |T| ≤ N is
+paid by the general balance and two coins.
+
+* **Eliminated:** the 32-row table, end quads, the twisted window, the four column-1
+  identities. **Retained:** the three and the six (proved unavoidable in this frame in 10 of 32
+  classes), second prime, greedy, two coins. **Introduced:** drop the top root for n ≡ 2, 3;
+  the j-switch; the parity swap; the halving signs. **Relocated:** into two unproved facts —
+  "the crumbs fill the tray exactly for j = 0 or j = 2" (periodic mod 32, checked, **not a
+  reason**) and one capacity inequality (margin ≥ 0.15N tested).
+* **Count** (agent's own, strict; not independently recounted): 8 moves / 9 choices /
+  3 constants / 5 exceptions / 6 hidden ≈ **31, no table** (DS's version ≈ 23 + table, strictly
+  ≥ 54; coins as verified 36). By the experience with the coins count (28 claimed, 36 counted)
+  an independent count would probably land in the mid-thirties.
+* **Smallest example:** n = 65 (rules work for every n ≥ 121); written example n = 71.
+* **Assessment (orchestrator).** The picture is the strongest of all candidates: a rectangle of
+  equal columns, one tile, no position inequality at all (nine room inequalities → one capacity
+  inequality). The end game is no longer a table but still rests on a 32-class counting fact,
+  a second prime and three B-gadgets; the smallest example is larger (65 against 11 for the
+  coins rules). It is the **leading unverified candidate**. Under adjustments 4 and 6 it cannot
+  replace anything until verified end to end, and that needs a new frame in Lean (partition of
+  the layout through the 32 classes, the crumb count, capacity, B-groups; the window identities
+  exist as single files) — estimated well beyond the remaining budget of this session.
+  **Decision:** do not start its Lean verification now; finish the coins chain (balance by
+  rule, example), close the review at S2, and record Q4 with a tray as the first direction to
+  take up if the owner reopens the search (what it needs is listed in `q4/RULE.md` §"What a
+  Lean verification would need").
