@@ -130,3 +130,87 @@ cases (n mod 8, h, six start - x0, run of the hole, hole pair, swap, square step
 # square rule: auto (auto = largest odd square <= N/2, else the next larger odd squares in turn; the column 'square step' counts how far it went)
 # closure: rules (h), (t), (top), hole pair, window quad; NO search, NO fallback variant
 # verification of every n: lite.check = 1..2n each used exactly once as base or exponent, and the exponent of every prime balanced (exact integers); plus products modulo 5 large primes
+range 262140..262150 step 1: failures 0 (last None) by n mod 8 {}
+COMPLETED: 11 values of n, 0 failures
+cases (n mod 8, h, six start - x0, run of the hole, hole pair, swap, square step): count
+   (0, 1, -3, 0, 0, 1, 0) 1
+   (1, 1, -3, 1, 1, 0, 0) 1
+   (2, 1, -1, 0, 0, 1, 0) 1
+   (3, 1, -3, 0, 0, 1, 0) 1
+   (4, 0, -1, 0, 0, 0, 0) 1
+   (4, 0, -1, 0, 0, 1, 0) 1
+   (5, 0, -1, 1, 0, 0, 0) 1
+   (5, 0, -1, 1, 0, 1, 0) 1
+   (6, 0, -3, 0, 0, 0, 0) 1
+   (6, 0, -3, 0, 0, 1, 0) 1
+   (7, 0, -1, 0, 0, 1, 0) 1
+
+# closure.py (Agent CL), last commit of the file: e85c4ec; arguments: 300000 300015 --big
+# range: every n in [300000, 300015] step 1 (all residue classes met by the step)
+# square rule: auto (auto = largest odd square <= N/2, else the next larger odd squares in turn; the column 'square step' counts how far it went)
+# closure: rules (h), (t), (top), hole pair, window quad; NO search, NO fallback variant
+# verification of every n: lite.check = 1..2n each used exactly once as base or exponent, and the exponent of every prime balanced (exact integers); plus products modulo 5 large primes
+300000 progress ok so far; failures 0
+range 300000..300015 step 1: failures 0 (last None) by n mod 8 {}
+COMPLETED: 16 values of n, 0 failures
+cases (n mod 8, h, six start - x0, run of the hole, hole pair, swap, square step): count
+   (0, 1, -3, 0, 0, 0, 0) 1
+   (0, 1, -3, 0, 0, 1, 0) 1
+   (1, 1, -3, 1, 1, 0, 0) 1
+   (1, 1, -3, 1, 1, 1, 0) 1
+   (2, 1, -1, 0, 0, 0, 0) 1
+   (2, 1, -1, 0, 0, 1, 0) 1
+   (3, 1, -3, 0, 0, 0, 0) 1
+   (3, 1, -3, 0, 0, 1, 0) 1
+   (4, 0, -1, 0, 0, 0, 0) 1
+   (4, 0, -1, 0, 0, 1, 0) 1
+   (5, 0, -1, 1, 0, 0, 0) 1
+   (5, 0, -1, 1, 0, 1, 0) 1
+   (6, 0, -3, 0, 0, 0, 0) 1
+   (6, 0, -3, 0, 0, 1, 0) 1
+   (7, 0, -1, 0, 0, 0, 0) 1
+   (7, 0, -1, 0, 0, 1, 0) 1
+
+# closure.py (Agent CL), last commit of the file: e85c4ec; arguments: 524285 524292 --big
+# range: every n in [524285, 524292] step 1 (all residue classes met by the step)
+# square rule: auto (auto = largest odd square <= N/2, else the next larger odd squares in turn; the column 'square step' counts how far it went)
+# closure: rules (h), (t), (top), hole pair, window quad; NO search, NO fallback variant
+# verification of every n: lite.check = 1..2n each used exactly once as base or exponent, and the exponent of every prime balanced (exact integers); plus products modulo 5 large primes
+range 524285..524292 step 1: failures 0 (last None) by n mod 8 {}
+COMPLETED: 8 values of n, 0 failures
+cases (n mod 8, h, six start - x0, run of the hole, hole pair, swap, square step): count
+   (0, 1, -3, 0, 0, 1, 0) 1
+   (1, 1, -3, 1, 1, 0, 0) 1
+   (2, 1, -1, 0, 0, 1, 0) 1
+   (3, 1, -3, 0, 0, 1, 0) 1
+   (4, 0, -1, 0, 0, 0, 0) 1
+   (5, 0, -1, 1, 0, 0, 0) 1
+   (6, 0, -3, 0, 0, 0, 0) 1
+   (7, 0, -1, 0, 0, 1, 0) 1
+
+# closure.py (Agent CL), last commit of the file: e85c4ec; arguments: 1000000 1000015 --big
+# range: every n in [1000000, 1000015] step 1 (all residue classes met by the step)
+# square rule: auto (auto = largest odd square <= N/2, else the next larger odd squares in turn; the column 'square step' counts how far it went)
+# closure: rules (h), (t), (top), hole pair, window quad; NO search, NO fallback variant
+# verification of every n: lite.check = 1..2n each used exactly once as base or exponent, and the exponent of every prime balanced (exact integers); plus products modulo 5 large primes
+1000000 progress ok so far; failures 0
+range 1000000..1000015 step 1: failures 0 (last None) by n mod 8 {}
+COMPLETED: 16 values of n, 0 failures
+cases (n mod 8, h, six start - x0, run of the hole, hole pair, swap, square step): count
+   (0, 1, -3, 0, 0, 0, 0) 1
+   (0, 1, -3, 0, 0, 1, 0) 1
+   (1, 1, -3, 1, 1, 0, 0) 1
+   (1, 1, -3, 1, 1, 1, 0) 1
+   (2, 1, -1, 0, 0, 0, 0) 1
+   (2, 1, -1, 0, 0, 1, 0) 1
+   (3, 1, -3, 0, 0, 0, 0) 1
+   (3, 1, -3, 0, 0, 1, 0) 1
+   (4, 0, -1, 0, 0, 0, 0) 1
+   (4, 0, -1, 0, 0, 1, 0) 1
+   (5, 0, -1, 1, 0, 0, 0) 1
+   (5, 0, -1, 1, 0, 1, 0) 1
+   (6, 0, -3, 0, 0, 0, 0) 1
+   (6, 0, -3, 0, 0, 1, 0) 1
+   (7, 0, -1, 0, 0, 0, 0) 1
+   (7, 0, -1, 0, 0, 1, 0) 1
+

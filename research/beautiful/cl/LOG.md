@@ -39,3 +39,10 @@
 * Adjustment 4 (Lean-first): next, `Slide/Parity.lean` in the shared worktree.
 * Note: `closure.py` now carries a copy of G's `balance` with a linear-time list filter (the
   original `it not in bank` is quadratic; same result), needed for n ≈ 10⁶.
+
+## Task 1 closed (adjustment 4): sweep records complete
+
+* `data/closure_samples.txt`: nine ranges up to n = 1000015 (131 values, `--big`), 9 `COMPLETED`
+  lines, **0 failures**. `data/closure_prule_g.txt`: variant "square in R2", every n in
+  [262, 3000]: 18 failures, all "square not free", last n = 629.
+* CLOSURE.md §6 has no placeholder left; `data/README.md` has the computation record of each file.
