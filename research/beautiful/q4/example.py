@@ -1,6 +1,8 @@
 """print a solution of q4rule.py column by column (markdown table): cells, exponent+side, charges"""
 import sys
-from q4rule import build, verify
+import importlib
+mod = importlib.import_module(sys.argv[2] if len(sys.argv) > 2 else "q4rule")
+build, verify = mod.build, mod.verify
 
 n = int(sys.argv[1])
 lhs, rhs, info = build(n)
