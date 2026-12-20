@@ -117,6 +117,13 @@ STRIP_Y = -3.38
 STRIP_SIZE = 0.47
 STRIP_PITCH = 0.56
 
+# Explicit paint order (Manim's Cairo camera sorts mobjects by z_index).
+# Backdrops/rings sit behind everything; every exponent sits above every base
+# no matter what order the strip tiles were created or transformed in.
+Z_BACKDROP = -2.0
+Z_BASE = -1.0
+Z_EXP = 0.0
+
 GRID_CX = 2.65
 GRID_CY = -0.25
 GRID_PITCH = 0.35
@@ -188,6 +195,7 @@ class S02S03Preview(Scene):
         self.camera.background_color = BG
         self.clock = 0.0
         self.summary_objs = []
+        self.add_updater(lambda _dt: self._enforce_paint_order())
         self._chapter_02()
         self._s02_intro()
         self._s02_check_numbers()
@@ -236,8 +244,28 @@ class S02S03Preview(Scene):
         self.clock = now
 
     def _play(self, *anims, run_time: float = 0.6, **kwargs):
+        self._enforce_paint_order()
         self.play(*anims, run_time=run_time, **kwargs)
+        self._enforce_paint_order()
         self.clock = self._now()
+
+    def _enforce_paint_order(self):
+        """Force backdrop < base < exponent z-order on every tile family.
+
+        Called before and after each play, and as a scene updater so the order
+        also holds on every rendered frame of every animation/transform.
+        """
+        for slot in getattr(self, "ghost_slots", ()):
+            slot.set_z_index(Z_BACKDROP, family=True)
+        for slot in getattr(self, "slots", {}).values():
+            slot.set_z_index(Z_BACKDROP, family=True)
+        for glow in getattr(self, "even_glows", ()):
+            glow.set_z_index(Z_BACKDROP, family=True)
+        for p in POWERS:
+            if "base_tile" in p:
+                p["base_tile"].set_z_index(Z_BASE, family=True)
+            if "exp_tile" in p:
+                p["exp_tile"].set_z_index(Z_EXP, family=True)
 
     def _play_at(self, when: float, *anims, run_time: float = 0.6, **kwargs):
         self._wait_to(when)
@@ -296,6 +324,8 @@ class S02S03Preview(Scene):
         self.strip_tiles = {}
         for m in range(1, N_NUMBERS + 1):
             tile = NumberTile(m, size=STRIP_SIZE).move_to(strip_pos(m))
+            role = POWER_OF_NUM[m][2]
+            tile.set_z_index(Z_EXP if role == "exponent" else Z_BASE, family=True)
             self.strip_tiles[m] = tile
         t_tiles = max(SEG["S02_L1b"]["start"] + 0.05,
                       self._cue("S02_L1b", ["one", "1"], 0.18) - 0.08)
@@ -1053,7 +1083,7 @@ class S02S03Preview(Scene):
                     p["base_tile"], color=TWOS, buff=0.07, corner_radius=0.10,
                     stroke_width=2.8, stroke_opacity=0.95,
                 )
-                glow.set_z_index(-1)  # keep the ring behind the exponent badge
+                glow.set_z_index(Z_BACKDROP, family=True)  # behind base and exponent
                 self.even_glows.append(glow)
         self._play(
             LaggedStart(*[Create(g) for g in self.even_glows], lag_ratio=0.08),

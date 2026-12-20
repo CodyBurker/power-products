@@ -62,11 +62,20 @@ EQ_R2_ORIGIN = np.array([R2_X, EQ_Y, 0.0])
 L4_ROW_Y = 0.35
 GEN_ROW_Y = -0.35
 
+# Explicit paint order (Manim's Cairo camera sorts mobjects by z_index).
+# Backdrops/frames sit behind everything; every exponent sits above every base,
+# independent of the order the row tiles were created or transformed in.
+Z_BACKDROP = -2.0
+Z_BASE = -1.0
+Z_EXP = 0.0
+POWER_TILES = ((BASE_L, EXP_L), (BASE_R1, EXP_R1), (BASE_R2, EXP_R2))
+
 
 class S01ThePuzzle(Scene):
     def construct(self):
         self.camera.background_color = BG
         self.clock = 0.0
+        self.add_updater(lambda _dt: self._enforce_paint_order())
 
         # ------------------------------------------------------------------ #
         # Narration-synced timing helpers
@@ -121,8 +130,31 @@ class S01ThePuzzle(Scene):
         self.clock = now
 
     def _play(self, *anims, run_time: float = 0.6, **kwargs):
+        self._enforce_paint_order()
         self.play(*anims, run_time=run_time, **kwargs)
+        self._enforce_paint_order()
         self.clock = self._now()
+
+    def _enforce_paint_order(self):
+        """Force backdrop < base < exponent z-order on the power tiles.
+
+        Called before and after each play, and as a scene updater so the order
+        also holds on every rendered frame of every animation/transform.
+        """
+        row = getattr(self, "row", {})
+        for base_num, exp_num in POWER_TILES:
+            if base_num in row:
+                row[base_num].set_z_index(Z_BASE, family=True)
+            if exp_num in row:
+                row[exp_num].set_z_index(Z_EXP, family=True)
+        for obj in (
+            getattr(self, "demo_slot", None),
+            getattr(self, "slot_r1", None),
+            getattr(self, "slot_r2", None),
+            getattr(self, "r2_glow", None),
+        ):
+            if obj is not None:
+                obj.set_z_index(Z_BACKDROP, family=True)
 
     def _play_at(self, when: float, *anims, run_time: float = 0.6, **kwargs):
         self._wait_to(when)
@@ -150,9 +182,14 @@ class S01ThePuzzle(Scene):
         # Row of 2n number tiles (n = 3, so 1..6): reveal over the spoken count.
         self.row = {}
         spacing = 1.10
+        role_z = {}
+        for base_num, exp_num in POWER_TILES:
+            role_z[base_num] = Z_BASE
+            role_z[exp_num] = Z_EXP
         for i in range(1, 2 * N_MIN + 1):
             x = (i - 3.5) * spacing
             self.row[i] = NumberTile(i, size=0.86).move_to([x, ROW_Y, 0])
+            self.row[i].set_z_index(role_z.get(i, Z_BASE), family=True)
 
         t = max(SEG["L1_2"]["start"] + 0.05,
                 self._cue("L1_2", ["one", "1"], 0.18) - 0.12)
