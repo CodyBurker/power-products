@@ -132,3 +132,31 @@ all disjoint): every even N' ∈ [344, 8200) passes, every transition and residu
 2^12..2^30 by classes (§3).
 Base cases needed: Q(n) for n in one window [n₀, 2n₀+1] with n₀ ≥ 172, with inventory inside B's
 polytope (to be built, e.g. by Agent G's explicit tiling with the reserves imposed).
+
+## 6. Round-2 updates (Agent D2, 2026-12-20) — see END_LEMMA.md
+
+- **Classes.** The table depends on N' mod 8 only (end-only rows) and N' mod 16 (rows with an
+  eighth site): within such a class every gadget element is αN' + const (affine lemma), so a rank
+  tiling that is zero-sum at two N' is zero-sum on the class. `rows.py` re-derives all 16 rows with
+  the fewest odd tiles and checks each at 33 values N' ∈ [2^10, 2^40] of its class (`rows_out.txt`).
+  The 16 rows of `rows_out.txt` are therefore **PAPER** (each a few explicit linear identities in
+  N', checkable by hand); D's representative tilings of §3 are PAPER by the same argument. The finer classes mod 256 were an artifact of how the search was run.
+- **End Lemma** (END_LEMMA §3): every residue vector r is tileable iff two parity conditions hold;
+  the 16 rows are just the residues the end table produces.
+- **(δp, δq) table (for Agent B).** γ(T) = (number of 3-tiles, number of 5-tiles) of the gadget of
+  transition T (both rows of a transition have the same counts):
+
+  | T | 0→0 | 0→1 | 1→2 | 1→3 | 2→0 | 2→1 | 3→2 | 3→3 |
+  |---|---|---|---|---|---|---|---|---|
+  | γ = (n3, n5) | (1,0) | (0,0) | (0,2) | (0,2) | (1,0) | (1,1) | (0,1) | (0,2) |
+
+  The bulk inventory doubles exactly; (p, q)(N') = 2[(p, q)(N) − γ(T_old)] + γ(T_new), so
+  δ = γ(T_new) − 2γ(T_old) ∈ [−2, 1] × [−4, 2]. K_p = 2, K_q = 4 (the old bound K = 12 was a crude
+  "≤ 4 tiles" count). Quads: by the size count.
+- **Class 2 variants (F's A2).** Rows 1→2 (n' ≡ 2 mod 8): the number 1 is inside a tile (the unit five
+  1 + x + (N'−1) = (x+2) + (N'−2)). Rows 3→2 (n' ≡ 6 mod 8): 1 is a loose exponent on a column-1
+  cell (forced: #odd(E) is even there). Packing: column 1 then holds tiles of total size t − 1 plus
+  the single 1; balance: the single at level i contributes ±i, its level is data (it is the only
+  placement-dependent item besides the n ≡ 1 special piece). F's alternative (drop the top cell of
+  column 1 instead) is not used by this table.
+- **Terminal n ≡ 1**: TERMINAL.md.

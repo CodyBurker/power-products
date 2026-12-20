@@ -54,7 +54,11 @@ if __name__ == '__main__':
     j, f, one = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
     Jmax = int(sys.argv[4]) if len(sys.argv) > 4 else 1
     Ns = [8 * ((1 << 17) + 5) + 2 * j, 8 * ((1 << 19) + 22) + 2 * j]
+    skip = len(sys.argv) > 5     # skip residues excluded by the parity lemma (necessity is PAPER)
     for r in itertools.product(range(4), repeat=4):
+        if skip and ((j in (0, 3) and r[0] % 2 and r[1] % 2) or (j == 2 and r[0] % 2)):
+            print('j=%d r=%s NONE (parity lemma, not solved)' % (j, r), flush=True)
+            continue
         lifts = sorted(itertools.product(range(Jmax + 1), repeat=4), key=lambda J: (sum(J), J))
         found = None
         unk = False
