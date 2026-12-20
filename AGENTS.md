@@ -9,7 +9,8 @@ The conjecture is proven in Lean (master, `power_products_proven`; and the binar
 `exp/binary-final`). The standing mission is now **`research/beautiful/MISSION.md`** (the owner's
 text, verbatim): discover a substantially more elegant proof (target Tier A, stretch Tier S), fit
 for a 3Blue1Brown-style explainer, with a portfolio of research agents A–H. Read it first, then
-`research/beautiful/MISSION_ADJUSTMENT_1.md` (owner's strategic adjustment after round 1, verbatim),
+`research/beautiful/MISSION_ADJUSTMENT_1.md` and `MISSION_ADJUSTMENT_2.md` (owner's strategic adjustments,
+verbatim; the second makes Tiling v3 the primary target and sets milestones M1–M6),
 `SYNTHESIS_1.md` (the three-layer frame: tiles / clock / ladder), `HANDOFF.md` and `STATUS.md` (the orchestrator's running state; the central
 directory also holds RESEARCH_PLAN, DISCOVERIES, CONJECTURES, OBSTRUCTIONS, ELEGANCE_SCORECARD,
 DEPENDENCIES, BEST_PROOF, STORYBOARD), and keep them current. Never modify or compromise the certified proofs.
