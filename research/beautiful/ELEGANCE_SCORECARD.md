@@ -187,3 +187,18 @@ paid by the general balance and two coins.
   rule, example), close the review at S2, and record Q4 with a tray as the first direction to
   take up if the owner reopens the search (what it needs is listed in `q4/RULE.md` §"What a
   Lean verification would need").
+
+### The told balance is now the verified balance (≈ 08:05 UTC)
+`power_products_coins_notes` (exp/fc-lean 87324ff) passed the orchestrator's full audit
+(`check_coinsn.sh --full`; LEAN_MAP §0d). Every side is given by the rule — fixed signs per
+family (foursome), crumbs alternating on column 1, a parity switch, notes, change — and the
+audit checks that no greedy constant is among the dependencies. Balance obligations: 2 instead
+of 5; `CoinsN/Balance.lean` 180 lines against 279; the three unexplained inequalities of the
+greedy version (45N ≤ TΔ, Δ + 20 ≤ 10K, |D| ≤ 6N) are replaced by one remainder bound
+|R| ≤ Δ + 39N + 14 < (T − 1)Δ. n = 11, 14, 37, 39, 181 are kernel-checked instances of the same
+theorem `solution_of_rule` — the reviewer's second condition is met in substance (the display
+still has to be tied to the definitions: EX). The reviewer estimated this step as "about
+neutral in count, but every sentence of the explainer's balance becomes a theorem"; an
+independent recount of this version has not been made (the designer's ≈ 28 was for this
+balance; the reviewer's 36 for the greedy one — the truth for this version lies between).
+**Provisional choice updated: coins, crumbs, change balanced by rule (§0d).**

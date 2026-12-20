@@ -1,0 +1,38 @@
+Cli
+LeanSearchClient
+Qq
+EXIT 0
+== (a) spec checksum, untouched existing proof, untouched frame, untouched audited Coins
+PowerProducts.lean: OK
+   ok: existing proof identical to origin/master (1c3bef7); LN/ identical to origin/exp/slide-lean (1d9d65b); Coins proof identical to 9facc66
+== (b) build
+   ok: 10 modules of CoinsN/
+   ok: PowerProductsCoinsNotes
+== (c) placeholder scan
+   ok: 25 files clean
+== (d) imports and axiom audit
+   ok: imports stay inside CoinsN/, Coins/, FC/{Frame,Crumbs,Shed,Greedy}, LN/ (no Slide/, no Free6/)
+'PowerProducts.CoinsN.notes_and_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.CoinsN.solution_of_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.CoinsN.solution_of_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.CoinsN.cover_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.CoinsN.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.CoinsN.rule_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Coins.count_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Coins.position_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Coins.capacity_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.Coins.cover_obl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.power_products_coins_notes' depends on axioms: [propext, Classical.choice, Quot.sound]
+   ok: 115 theorems, axioms within {propext, Classical.choice, Quot.sound}
+== (e) the theorem
+   CoinsN.rule_solutions : ∀ n, 4096 ≤ n → Nonempty (Solution n) is PROVED
+   power_products_coins_notes : PowerProductConjecture is PROVED (unconditional)
+== (f) by rule: no greedy scale among the dependencies of CoinsN.rule_solutions
+   ok: Coins.Balance Coins.Count Coins.Cover Coins.Layout Coins.Main Coins.Position Coins.Room Coins.Spec CoinsN.Balance CoinsN.Change CoinsN.Cover CoinsN.Final CoinsN.Frame CoinsN.Layout CoinsN.Main CoinsN.Signs FC.Crumbs FC.Shed LN.Assemble LN.Balance LN.Board LN.Chains LN.Closure LN.Columns LN.Counting LN.Families LN.Inventory LN.TileFrame PowerProducts PowerProducts.Basic — no *.Greedy, no greedy constant
+ALL COINSN CHECKS PASSED (--full)
+
+real	0m34.419s
+user	0m42.709s
+sys	0m10.425s
+
+[exited with code 0]

@@ -193,3 +193,11 @@ not LEAN; re-run by the orchestrator on [60, 4000]: last failure n = 120). Free 
 swap, halving signs; the three and the six are unavoidable in that frame. Agent's count ≈ 31, no
 table. Leading unverified candidate; its Lean verification (new frame) is NOT started — budget.
 Recorded in the scorecard. Running: LF (balance by rule). Idle: EX (waits for LF), Q, N2, D.
+
+**08:05 UTC — `power_products_coins_notes` is LEAN** (exp/fc-lean 87324ff; orchestrator's run of
+`scripts/check_coinsn.sh --full`: ALL COINSN CHECKS PASSED, 115 theorems, standard axioms, no
+greedy constant in the dependencies of `CoinsN.rule_solutions`; log
+`data/audit_coinsn_87324ff.log`; LEAN_MAP §0d). The balance told (signs, notes, change) is the
+balance verified; n = 11, 14, 37, 39, 181 are kernel-checked instances (`CoinsN/Small.lean`).
+Next: EX — the displayed example tied to these definitions and the smallest instance (M4a);
+then S2 and the M4 decision.

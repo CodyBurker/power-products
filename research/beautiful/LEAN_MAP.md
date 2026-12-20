@@ -128,6 +128,38 @@ library): K `k6/lean/Foursome.lean`, `Change.lean`, examples n = 11, 14, 37, 39
 A `a6/lean/Antipode.lean`, `AntipodeFC.lean`. The worked example of §4a is for the two older
 versions and has to be redone for this one (M4a recheck).
 
+## 0d. Coins, crumbs, change — balanced BY RULE (notes and change) — exp/fc-lean @ 87324ff — **LEAN, unconditional**
+
+`PowerProducts.power_products_coins_notes : PowerProductConjecture` (`PowerProductsCoinsNotes.lean`):
+`CoinsN.rule_solutions : ∀ n, 4096 ≤ n → Nonempty (Solution n)` + the existing certificates for
+3 ≤ n ≤ 4095. Command: `scripts/check_coinsn.sh --full`. Orchestrator's run (2026-12-20
+08:02 UTC, audit worktree, `CoinsN/` and `PowerProductsCoinsNotes` built there from scratch):
+`ALL COINSN CHECKS PASSED (--full)`, exit 0; spec checksum OK; existing proof identical to
+origin/master, `LN/` identical to exp/slide-lean 1d9d65b, the audited Coins proof identical to
+9facc66; 25 files without placeholders; 115 theorems on {propext, Classical.choice, Quot.sound};
+**part (f): the dependency closure of `rule_solutions` contains no `*.Greedy` module and no
+greedy constant** — every side is given by the rule. Direct check by the orchestrator:
+`#check (power_products_coins_notes : PowerProductConjecture)` and `#print axioms` (standard).
+Log: `data/audit_coinsn_87324ff.log`. `CoinsN/` 1979 lines on top of `Coins/` (layout of the
+families, counts, room, cover), `FC/{Crumbs, Shed}`, `LN/`. §0c stays verified and untouched.
+
+| claim (told in the explainer) | Lean | status |
+|---|---|---|
+| Foursome: torques in arithmetic progression with sides + − − + cancel in fours | `CoinsN.foursome`, `alt_const` (`Signs.lean`) | LEAN |
+| Notes and change: m notes of equal torque Δ, coins, an even remainder ⇒ explicit sides with total 0 (round(R/2Δ) notes change side; the rest ≤ Δ is paid by coins in orders 10, 8, 6) | `CoinsN.notes_and_change`, `afterNotes_le`, `pay_sum` (`Change.lean`) | LEAN |
+| Frame with chosen orders; crumbs on column 1 on alternating sides; column 1 may be full | `CoinsN.solution_of_orders`, `storque_bounds`, `Tray` (`Frame.lean`) | LEAN |
+| The rule gives a solution whenever five decidable conditions hold (every n ≥ 2): tray, cover, switch ⇒ T ≥ 1, the notes exist, the change ≤ the coins | `CoinsN.solution_of_rule` (`Main.lean`) | LEAN |
+| The five conditions hold for every n ≥ 4096 (|R| ≤ Δ + 39N + 14 < (T − 1)Δ) | `CoinsN.cover_n`, `CoinsN.fits`, `CoinsN.rule_solutions` | LEAN |
+| n = 11, 14, 37, 39, 181 are instances of the same theorem (the kernel evaluates the five conditions; `decide +kernel`, no `native_decide`) | `CoinsN.rule_11`, `rule_14`, `rule_37`, `rule_39`, `rule_181` (`Small.lean`) | LEAN |
+| The rule works for every n ≥ 181 and for 129 values below (49 failures in [3, 180]) | `TestLayout.check` + `scripts/rule_verify.py`: [181, 1200] 1020/1020; 476 samples ≥ 4096 | TESTED (agent's run; not re-run by the orchestrator) |
+
+Notes. (1) The free part of `CoinsN/Layout.lean` is the designer's (adjacent free runs joined,
+p² cut out of its run, V-coins per run), not `Coins/Layout.lean`'s; the three families, counts,
+room and cover statements are shared. (2) Replacing the certificates on [181, 4095] by kernel
+evaluation of the rule is possible in principle (≈ 20 s at n = 1000, ≈ 100 CPU hours in all):
+not done, and it would move computation, not complexity. (3) The displayed worked example
+(M4a) must still be tied to these definitions: §4a describes the older versions.
+
 ## 4a. The worked example (M4a) — exp/example-lean @ 8814d8d
 
 Replay: `lake build Example` and `lake env lean research/beautiful/example/Axioms.lean`.
