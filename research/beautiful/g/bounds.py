@@ -166,8 +166,11 @@ def main():
     print(f"Threshold N >= 2^{T0} = {2 ** T0} (n >= {2 ** (T0 - 1)}); worst case over n mod 8, h, t6:")
     for k in sorted(worstv):
         g0, r, h, t6, A, B, C = worstv[k]
+        lin = (A - B / 630) * 8192 - C       # Lean route: 630 t <= N (log_mul_le), N >= 8192
+        if k.startswith('P1'):
+            lin = (A - B / 630 - Fr(1, 64)) * 8192 - C - 1   # 2s <= N/64 since s^2 <= N/2, N >= 8192
         print(f"  {k}\n      bound = {A}*N - {B}*t - {C};  margin at N = {2 ** T0}: {float(g0):.2f}"
-              f"  (worst r = {r}, h = {h}, t6 = {t6})")
+              f"  (worst r = {r}, h = {h}, t6 = {t6});  linear-route margin (630t <= N): {float(lin):.2f}")
     print("ALL INEQUALITIES PROVED FOR N >= %d" % 2 ** T0 if allok else "SOME INEQUALITY FAILS")
 
 
