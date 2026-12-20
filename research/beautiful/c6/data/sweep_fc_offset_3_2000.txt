@@ -1,0 +1,112 @@
+3 3 FAIL a column has fewer than 3 usable cells
+4 4 FAIL a column has fewer than 3 usable cells
+5 5 FAIL square: p^2 <= N/4
+6 6 FAIL counts: a=1 c=0 F=0
+7 7 FAIL bank: fewer than 2 coins
+8 0 FAIL bank: fewer than 2 coins
+9 1 FAIL a column has fewer than 3 usable cells
+10 2 FAIL counts: a=2 c=0 F=0
+11 3 FAIL bank: fewer than 2 coins
+12 4 FAIL counts: a=-1 c=2 F=0
+13 5 FAIL counts: a=2 c=0 F=0
+14 6 FAIL bank: fewer than 2 coins
+15 7 FAIL bank: fewer than 2 coins
+16 0 FAIL bank: fewer than 2 coins
+17 1 FAIL a column has fewer than 3 usable cells
+18 2 FAIL fold: 37 is not available
+19 3 FAIL bank: fewer than 2 coins
+20 4 FAIL counts: a=-1 c=3 F=0
+21 5 FAIL bank: fewer than 2 coins
+22 6 FAIL bank: fewer than 2 coins
+23 7 FAIL bank: fewer than 2 coins
+24 0 FAIL bank: fewer than 2 coins
+25 1 FAIL counts: a=5 c=0 F=1
+26 2 FAIL five: 61 is not available
+27 3 FAIL five: 57 is not available
+28 4 FAIL bank: fewer than 2 coins
+29 5 FAIL five: 61 is not available
+30 6 FAIL five: 63 is not available
+31 7 FAIL bank: fewer than 2 coins
+32 0 FAIL bank: fewer than 2 coins
+33 1 FAIL five: 71 is not available
+34 2 FAIL five: 73 is not available
+35 3 FAIL bank: fewer than 2 coins
+36 4 FAIL parity switch: no triple
+37 5 FAIL bank: fewer than 2 coins
+38 6 FAIL offset hypothesis: |E| = 826 > 20 + 196
+39 7 FAIL offset hypothesis: |E| = 178 > 30 + 122
+40 0 FAIL bank: fewer than 2 coins
+41 1 FAIL five: 91 is not available
+42 2 FAIL five: 93 is not available
+43 3 FAIL five: 89 is not available
+44 4 FAIL offset hypothesis: |E| = 251 > 30 + 177
+45 5 FAIL five: 93 is not available
+46 6 FAIL five: 95 is not available
+49 1 FAIL square: 49 is not available
+52 4 FAIL parity switch: no triple
+54 6 FAIL offset hypothesis: |E| = 1062 > 30 + 378
+56 0 FAIL offset hypothesis: |E| = 1600 > 20 + 438
+57 1 FAIL five: 115 is not available
+58 2 FAIL five: 117 is not available
+59 3 FAIL offset hypothesis: |E| = 1742 > 20 + 400
+61 5 FAIL offset hypothesis: |E| = 1707 > 20 + 417
+62 6 FAIL offset hypothesis: |E| = 1126 > 30 + 396
+65 1 FAIL offset hypothesis: |E| = 2499 > 20 + 589
+66 2 FAIL offset hypothesis: |E| = 1981 > 30 + 473
+71 7 FAIL offset hypothesis: |E| = 556 > 40 + 508
+73 1 FAIL square: 81 is not available
+74 2 FAIL five: 149 is not available
+75 3 FAIL offset hypothesis: |E| = 730 > 30 + 642
+76 4 FAIL offset hypothesis: |E| = 3314 > 30 + 638
+77 5 FAIL square: 81 is not available
+79 7 FAIL offset hypothesis: |E| = 3234 > 30 + 808
+81 1 FAIL free sixes: O-block not available
+82 2 FAIL offset hypothesis: |E| = 2548 > 30 + 974
+90 2 FAIL offset hypothesis: |E| = 2760 > 30 + 960
+91 3 FAIL offset hypothesis: |E| = 1052 > 50 + 1000
+92 4 FAIL offset hypothesis: |E| = 4010 > 50 + 966
+95 7 FAIL offset hypothesis: |E| = 4186 > 50 + 1198
+97 1 FAIL offset hypothesis: |E| = 3788 > 60 + 1008
+98 2 FAIL offset hypothesis: |E| = 2820 > 50 + 1202
+105 1 FAIL square: 121 is not available
+106 2 FAIL five: 213 is not available
+108 4 FAIL offset hypothesis: |E| = 4794 > 70 + 1168
+109 5 FAIL square: 121 is not available
+111 7 FAIL offset hypothesis: |E| = 4658 > 70 + 1426
+113 1 FAIL free sixes: O-block not available
+114 2 FAIL offset hypothesis: |E| = 3324 > 70 + 1664
+122 2 FAIL offset hypothesis: |E| = 3536 > 70 + 1630
+124 4 FAIL offset hypothesis: |E| = 5490 > 70 + 1656
+127 7 FAIL offset hypothesis: |E| = 5666 > 70 + 1984
+129 1 FAIL offset hypothesis: |E| = 2215 > 100 + 1587
+134 6 FAIL offset hypothesis: |E| = 5980 > 80 + 1876
+140 4 FAIL offset hypothesis: |E| = 2722 > 100 + 2064
+143 7 FAIL offset hypothesis: |E| = 2782 > 100 + 2442
+145 1 FAIL square: 169 is not available
+149 5 FAIL square: 169 is not available
+150 6 FAIL offset hypothesis: |E| = 6548 > 100 + 2416
+156 4 FAIL offset hypothesis: |E| = 3042 > 100 + 2692
+161 1 FAIL offset hypothesis: |E| = 2799 > 120 + 2461
+166 6 FAIL offset hypothesis: |E| = 7157 > 120 + 3097
+172 4 FAIL offset hypothesis: |E| = 3362 > 120 + 3030
+182 6 FAIL offset hypothesis: |E| = 7677 > 120 + 3837
+198 6 FAIL offset hypothesis: |E| = 8197 > 150 + 4347
+214 6 FAIL offset hypothesis: |E| = 8717 > 150 + 5223
+230 6 FAIL offset hypothesis: |E| = 9309 > 170 + 5733
+246 6 FAIL offset hypothesis: |E| = 9829 > 190 + 6649
+266 2 FAIL offset hypothesis: |E| = 15682 > 190 + 8180
+282 2 FAIL offset hypothesis: |E| = 16442 > 190 + 9376
+298 2 FAIL offset hypothesis: |E| = 17306 > 210 + 10042
+314 2 FAIL offset hypothesis: |E| = 18035 > 230 + 10623
+330 2 FAIL offset hypothesis: |E| = 18747 > 240 + 11569
+346 2 FAIL offset hypothesis: |E| = 19459 > 260 + 12885
+362 2 FAIL offset hypothesis: |E| = 20259 > 280 + 13623
+378 2 FAIL offset hypothesis: |E| = 20971 > 280 + 15179
+394 2 FAIL offset hypothesis: |E| = 21715 > 280 + 16999
+410 2 FAIL offset hypothesis: |E| = 22427 > 300 + 18595
+426 2 FAIL offset hypothesis: |E| = 23227 > 320 + 19481
+442 2 FAIL offset hypothesis: |E| = 23939 > 320 + 21333
+458 2 FAIL offset hypothesis: |E| = 24651 > 350 + 22523
+474 2 FAIL offset hypothesis: |E| = 25363 > 350 + 24511
+490 2 FAIL offset hypothesis: |E| = 26163 > 370 + 25517
+range 3..2000: 1887 ok, 111 failures; last failure 490; leftovers histogram {0: 196, 1: 40, 2: 129, 3: 425, 4: 407, 5: 96, 6: 192, 7: 218, 8: 183, 9: 1}

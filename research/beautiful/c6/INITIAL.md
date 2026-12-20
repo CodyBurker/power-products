@@ -7,7 +7,9 @@ Classical.choice, Quot.sound}), **CAND** (paper argument), **TESTED** (computati
 **Addendum (05:15 UTC, same day).** A stronger candidate grew out of §3: **FREE COLUMN** —
 column 1 needs no zero sums, so it takes whatever is left over ("pair up; the odd one out goes to
 column 1"). It removes, besides the items of §1, the bit h, the window quad and all parity lemmas;
-no n mod 8 remains. TESTED end to end: every n ≥ 246 (baseline 438), 0 failures to 8000. See
+no n mod 8 remains. For d = −1 its gadget is the plain square **(p²)^n = p^(2n)** (the hole is
+harmless there). TESTED end to end: every n ≥ 150 up to 8000 (baseline 438) and 280 of 280 sampled
+n up to 65540. See
 `CANDIDATE_FREE_COLUMN.md`; the design of §3 is kept as `CANDIDATE_UNIFORM_GADGETS.md`. Lemma R of
 §2 is now **LEAN** in full (`lean/C6Rigid.lean`).
 
@@ -121,12 +123,12 @@ disappears from the definition of z and from the proof for R4.
 
 | item of the baseline | verdict | under which assumptions | proof / counterexample |
 |---|---|---|---|
-| pattern d = 0, −1, +1, 0 | **necessary** | column-balanced solutions | Lemma R: bases ⊆ frame (CAND); count LEAN |
-| "columns in full or not at all" | **forced** for d = 0 | column-balanced | Lemma R (CAND) |
-| adjustable column boundaries | **impossible** | column-balanced | Lemma R (CAND) |
+| pattern d = 0, −1, +1, 0 | **necessary** | column-balanced solutions | Lemma R: bases ⊆ frame (LEAN, `bases_in_frame_of_columnBalanced`); count LEAN |
+| "columns in full or not at all" | **forced** for d = 0 | column-balanced | LEAN, `bases_eq_frame_of_columnBalanced` |
+| adjustable column boundaries | **impossible** | column-balanced | Lemma R (LEAN); n ≡ 1 (4): `not_columnBalanced_of_mod4_eq_one` (LEAN) |
 | a square-type identity, n ≡ 1 (4) | **necessary** | none (every solution) | `exists_base_off_frame` (LEAN); smallest pattern {p, p²} (CAND); n = 5, 9 exhaustive (TESTED) |
 | one identity for both signs | **impossible** | column frame | deficit needs an unbalanced column (LEAN/CAND), surplus is met inside balanced columns |
-| the hole in a run | **artifact** | — | coin square (identity LEAN; end to end TESTED) |
+| the hole in a run | **artifact** (two ways) | — | removed by the coin square (identity LEAN; end to end TESTED); or made harmless by FREE COLUMN, where the plain (p²)^n = p^(2n) works (TESTED) |
 | the hole pair (n ≡ 1 mod 8) | **artifact** | — | same |
 | choice of e; use of 2e ∈ V; ε-shifts | **artifact** | — | same |
 | position of p² (threshold 438) | **partly necessary** | any repair by a square | squares cannot be steered: "some free run contains an odd square with room" stays. Artifact: the restriction to R1 (the coin square needs no label of S; any free run of track O will do) |
@@ -135,6 +137,9 @@ disappears from the definition of z and from the proof for R4.
 | 1^(2^t) | **artifact** | — | same |
 | a loose exponent on the cell 1 | **necessary** for n ≡ 4, 7 (8) | all cells but 1 in zero-sum tiles | \|O\| is odd and a zero-sum tile has evenly many odd exponents (LEAN parity principle); elsewhere a uniform choice |
 | which z, table by n mod 8 | **artifact** of presentation | — | shed law (TESTED; CAND §4) |
+| "exactly one loose exponent, on the cell 1" | **artifact** | — | FREE COLUMN: column 1 takes any number of leftovers, one per cell (TESTED every n ≥ 150 to 8000; `crumbPiece_valid`, `solution_of_inventory_offset` LEAN) |
+| the bit h, the window quad and its two forms, ε/ι shifts, parity lemmas | **artifact** of the previous row | — | same: they exist only to make every run even |
+| the classes n mod 8 | **artifact**; only d = b₁ − b₀ (n mod 4) is real | column frame | same, with rows 1 and 4 |
 
 ## 6. Evidence records
 

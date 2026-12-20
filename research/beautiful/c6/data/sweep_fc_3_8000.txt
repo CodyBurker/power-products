@@ -53,3 +53,4 @@
 113 1 FAIL free sixes: O-block not available
 145 1 FAIL square: 169 is not available
 149 5 FAIL square: 169 is not available
+range 3..8000: 7943 ok, 55 failures; last failure 149; leftovers histogram {0: 204, 1: 668, 2: 1594, 3: 433, 4: 812, 5: 1742, 6: 1659, 7: 233, 8: 338, 9: 260}
