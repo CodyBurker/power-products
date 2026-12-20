@@ -1,0 +1,2 @@
+sample of 150 values of n in [8188, 196612]: 150 ok, 0 failures; max crumbs 8, max |R0|/N 3.96, max notes 11
+completed

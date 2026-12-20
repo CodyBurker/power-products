@@ -18,7 +18,8 @@ records in §11). Neither design is a Lean proof of the conjecture; the frame bo
   slide of triples, one run of fives, one run of sixes, coins, crumbs to column 1; the families
   cancel by signs, and the little that is left is paid in notes (triples change side) and small
   change (coins). **TESTED: n = 11 and every n ∈ [181, 12000]** (4044 of the 4093 values
-  n ≤ 4095; baseline 3989, rules from 438), no search, exact check. Four examples are **LEAN**
+  n ≤ 4095; baseline 3989, rules from 438) and 150 of 150 sampled n up to 196612; no search,
+  exact check. Four examples are **LEAN**
   (`ck11`, `ck14`, `ck37`, `ck39`: `Solution n` of the specification by `decide`, no axioms).
   Tally ≈ 28 against 42 (C's free column: 34.5).
 * What B is not: the scale is not gone. Exact local cancellation holds for the bulk; the crumbs
@@ -212,8 +213,10 @@ or window cases). Blocking statement, smallest precise form:
 ## 9. Open, and what it combines with
 
 * **A proof on paper of the five inequalities** (column statistics as in the baseline).
-* **The parity switch.** A crumb's level is a weight; C notes that crumbs on the cells 2, 4 can
-  pay a residual. Not examined: whether moving one crumb can replace the change of order.
+* **The parity switch stays.** Parity of R = F + the number of odd crumbs on odd levels
+  (TESTED, n = 11 … 3000, no violation). Exchanging an odd and an even crumb on neighbouring
+  cells would change it, but for 589 of these 2949 values of n all crumbs have one parity (or
+  there is none): no arrangement of the tray replaces the change of order of one tile.
 * **A's exact molecules** (zero-torque sixes, top identities) are not needed by B, but are the
   only known exact devices if one wants no scale at all.
 * Combines with: C (crumbs, offset theorem: used); N's tally; any agent's sharper column
@@ -221,7 +224,7 @@ or window cases). Blocking statement, smallest precise form:
 
 ## 10. Files
 
-`scripts/coins_fc.py` (B), `scripts/coins.py` (A), `scripts/room_fc.py`,
+`scripts/coins_fc.py` (B), `scripts/coins.py` (A), `scripts/room_fc.py`, `scripts/sample_fc.py`,
 `scripts/crumb_molecules.py`, `scripts/molecule.py`; `lean/Foursome.lean`, `lean/Change.lean`,
 `lean/CoinExamples.lean` with their `*.check.txt`; `data/`; `INITIAL.md` (A, independent), `LOG.md`.
 
@@ -236,6 +239,10 @@ fallback; `verify`; 11949 ok, 49 failures: 3–10, 12, 13, 15–19, 21, 23–34,
 52, 53, 55, 57, 59, 61, 63, 64, 70, 73, 74, 77, 78, 81, 106, 180 (28 "notes", 9 "fives" room,
 5 square, 4 triples, 2 board, 1 sixes); crumbs 0–9; max |R|/N = 4.44, max notes 17;
 `data/sweep_fc_pair_3_12000.txt`, "completed".
+The final file (commit fb8a42e) reproduces the same list of failures for n = 3 … 3000.
+**E2′ (B, large n).** `scripts/sample_fc.py` (seeded; around 2^t and 3·2^(t−1), t = 13 … 17, and
+60 random n < 140000): 150 values of n in [8188, 196612], 150 ok, 0 failures; max crumbs 8,
+max |R|/N 3.96, max notes 11; `data/sample_fc_large.txt`, "completed".
 **E3 (B, only coins: `--shed`).** n = 3 … 6000: 64 failures, last 486 (too many crumbs for
 column 1; up to 13 crumbs); `data/sweep_fc_shed_3_6000.txt`, "completed".
 **E4 (B, `--oppose`: the crumbs' sides mirrored if that lowers |R|).** n = 3 … 6000: 42 failures,

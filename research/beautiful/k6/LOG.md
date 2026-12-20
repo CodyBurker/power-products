@@ -56,3 +56,6 @@ Branch `exp/adj6-k-coins`. Status words: LEAN / CAND / TESTED.
   `CANDIDATE_COINS.md` §1.
 * 06:00 UTC. `CANDIDATE_COINS.md` written (both designs, comparison list, tally ≈ 28 against 42,
   Lean plan, evidence records E1–E7).
+* 06:02 UTC. **TESTED** large-n sample of B (`scripts/sample_fc.py`): 150 of 150 values of n in
+  [8188, 196612]. Parity of R = F + number of odd crumbs on odd levels (no violation for
+  n ≤ 3000); the tray alone cannot fix it for about a fifth of n: the parity switch stays.
