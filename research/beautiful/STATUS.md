@@ -52,6 +52,10 @@ bank specs for n ≥ 2048. D now redoes this for the free column. LF: FC stage 1
 passed, `FC.solution_of_crumbs : … → Nonempty (Solution n)` on the standard axioms (generic
 part LEAN; layout, cover, position, balance of the candidate are stage 2, started).
 
+**06:20 UTC — checkpoint S1 held early: `SYNTHESIS_2.md`.** Lean target: K's "coins, crumbs,
+change" (`Coins/` on exp/fc-lean, LF; room inequalities D). A: Antipode + free column. B, C:
+balance in the free-column world. N: independent tally. DS still independent. S2 ≈ 12:00 UTC.
+
 Common brief: `ADJ6_BRIEF.md`. Independence until the **first synthesis checkpoint (S1): when the
 first reports are in, target 09:00 UTC**; then cross-sharing and the combinations of adjustment 6 §2.
 At each checkpoint: is further research likely to remove a concept, an exception or a substantial
