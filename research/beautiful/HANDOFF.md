@@ -25,3 +25,20 @@
    `flock /home/user/power-products/.git/slide.lock`). A fresh machine needs `.lake/packages` linked
    and the PowerProducts + Certs ≤ 4099 oleans (see RULES.md "Machine"). Every claim's Lean status
    is in `LEAN_MAP.md`; nothing is called proved before its row says LEAN.
+
+
+## Operational lessons of 2026-12-20 (read before running Lean agents)
+* Agents with an isolated worktree cannot write or run git in the shared worktree
+  `.claude/worktrees/slide-lean`; they work in their own worktree on a local branch tracking
+  `origin/exp/slide-lean` (or `origin/exp/free6-lean`), copy the small LN/Slide build outputs
+  (never the Certs build: disk), merge origin before each push. `flock .git/…` fails in a worktree
+  (`.git` is a file); plain git works.
+* 15 GB RAM: a Lean process near 11 GB is killed (exit 137). `omega` takes every hypothesis in
+  context: keep disjunctions out, case-split on flags first, lemmas for an arbitrary `P : Params`
+  with a facts structure (never unfold `params n` inside a proof). One build at a time per agent.
+* "LEAN" in a commit message is not evidence. Evidence = `scripts/check_slide.sh` (later
+  `--full`, and `scripts/check_free6.sh`) passing at that head, run after the last edit; the
+  orchestrator re-runs it before recording LEAN in LEAN_MAP.md.
+* Agent ids for resuming (this session only): LA ae52fd22b3a78c51f, LN a582764a83b795016,
+  LC a0f4c18e96da059ed, LF a1580e2d48514a5b7, G aaf86ce7e9d5ba792, CL a0057917f8c6711e0,
+  RV a598b7f344d5f9484, N ab681f9ee7c1c968a.

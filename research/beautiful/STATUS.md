@@ -23,6 +23,12 @@ UNIFY.md, Parallelogram.lean LEAN; verdict Tier B, 65/100, ≈ 72–75 once clos
   position, parity, bank). OPEN: `cover_obl` only** (LA, `Slide/Cover.lean`; LN helps with
   `Slide/CoverCells.lean`, `Slide/CoverV.lean`). Then `power_products_slide` is one line and
   `scripts/check_slide.sh --full` is the acceptance test of M6.
+* LN's chain equalities for Cover are in (184b85b: `uncovered_perm`, `cover_of_exps`,
+  `vchain_params`, `ochain_params`; audit passes, 420 theorems); LA assembles `cover_obl`.
+* **Free sixes in Lean started (03:35 UTC)**: agent LF (Fable, own worktree, branch
+  `exp/free6-lean` based on exp/slide-lean, library `Free6/` reusing `Slide.Params` and every
+  definition/lemma that does not involve the sixes). Target `power_products_free6`. Replaces
+  nothing until its own audit passes.
 * Machine: 15 GB RAM shared; a Lean process near 11 GB is killed. Agents told: light proofs,
   case-split before omega, one build at a time.
 * Paper side finished: G blueprint (`g/PROOF.md` §0–§9), CL final (corrected Theorem 3, F₂/graph
