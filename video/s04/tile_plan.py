@@ -8,13 +8,11 @@ from the pool for which base.
 The 22 tokens start on the board.  Every exponent assignment is a physical
 move of the SAME token:
 
-    pool formed at L2a:  all exponents except 7 and 14 leave their columns
-                         -> pool = {9, 11, 13, 15, 17, 18, 19, 21, 22}
-    L2d/L2e:             pool -> badge: 9->5 (R), 13->20 (R), 22->10 (L)
-    L6c:                 14 (column 7) -> pool
-    L6e:                 7 (column 7) -> pool -> badge:3 (L)
-    L7d:                 pool -> badge: 18->6 (R), 11->12 (L)
-    end:                 pool = {14, 15, 17, 19, 21}   (the column-1 exponents)
+    L6a:  all 11 exponents (every short-column tile) leave the board for the
+          pool -> pool = {7, 9, 11, 13, 14, 15, 17, 18, 19, 21, 22}
+    L6c:  7 -> pool -> badge:3 (L)
+    L7e:  18->6 (R), 11->12 (L)  then  9->5 (R), 22->10 (L), 13->20 (R)
+    end:  pool = {14, 15, 17, 19, 21}
 
 Run ``python video/s04/tile_plan.py`` to audit the plan.
 """
@@ -68,10 +66,9 @@ if sorted(m for k in ODD_COLUMNS if k not in BASE_COLUMNS
     raise SystemExit("tile_plan short columns disagree with the solution exponents")
 
 # (base, exponent, side); sides read from data_n11 columns.
-ASSIGN_INITIAL = [(5, 9, "R"), (20, 13, "R"), (10, 22, "L")]
-ASSIGN_SEVEN = (3, 7, "L")
-ASSIGN_LATE = [(6, 18, "R"), (12, 11, "L")]
-ALL_ASSIGNMENTS = ASSIGN_INITIAL + [ASSIGN_SEVEN] + ASSIGN_LATE
+ASSIGN_L6 = (3, 7, "L")
+ASSIGN_L7 = [(6, 18, "R"), (12, 11, "L"), (5, 9, "R"), (10, 22, "L"), (20, 13, "R")]
+ALL_ASSIGNMENTS = [ASSIGN_L6] + ASSIGN_L7
 
 for base, exp, side in ALL_ASSIGNMENTS:
     if (base, exp) not in ALL_PAIRS:
@@ -85,21 +82,20 @@ for col, expected in (
     if got != expected:
         raise SystemExit(f"tile_plan sides disagree with column {col}: {got}")
 
-POOL_INITIAL = sorted(m for m in EXPS_SOL if m not in (7, 14))
-if POOL_INITIAL != [9, 11, 13, 15, 17, 18, 19, 21, 22]:
+# At L6a every short-column tile (all 11 solution exponents) leaves the board
+# for the pool.
+POOL_INITIAL = sorted(EXPS_SOL)
+if POOL_INITIAL != [7, 9, 11, 13, 14, 15, 17, 18, 19, 21, 22]:
     raise SystemExit(f"unexpected initial pool: {POOL_INITIAL}")
 ASSIGNED_EXPS = {exp for _, exp, _ in ALL_ASSIGNMENTS}
-POOL_FINAL = sorted(m for m in EXPS_SOL if m not in ASSIGNED_EXPS)
+POOL_FINAL = sorted(m for m in POOL_INITIAL if m not in ASSIGNED_EXPS)
 EXPECTED_POOL_FINAL = [14, 15, 17, 19, 21]
 if POOL_FINAL != EXPECTED_POOL_FINAL:
     raise SystemExit(f"pool final is {POOL_FINAL}, expected {EXPECTED_POOL_FINAL}")
 
 EVENTS = (
     [("pool", m) for m in POOL_INITIAL]
-    + [("badge", exp, base) for base, exp, _ in ASSIGN_INITIAL]
-    + [("pool", 14)]
-    + [("pool", 7), ("badge", 7, 3)]
-    + [("badge", exp, base) for base, exp, _ in ASSIGN_LATE]
+    + [("badge", exp, base) for base, exp, _ in ALL_ASSIGNMENTS]
 )
 
 

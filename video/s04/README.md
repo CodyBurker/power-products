@@ -1,15 +1,25 @@
-# Power Products — S04 preview: “Where did 7 go?”
+# Power Products — S04 preview: “Where did 7 go?” (revised 2026-12-20 script)
 
 A 3Blue1Brown-inspired, fully rendered preview of **S04 “Where did 7 go?”**,
-continuing directly from the approved S02–S03 ending (dimmed equation, three
-prime-tally rows, highlighted 7 tile with its unanswered question) and built on
-the approved S01/S02–S03 pipeline (`video/s01`, `video/s02_s03`). Those scenes
-are untouched.
+reworked to the revised recording script (commits 33df8eff / 368b4266 on master):
+it starts from the fives we just counted (5 → 10 → 20), grows 3 → 6 → 12, sorts
+all 22 tiles into doubling columns, returns briefly to the S02 equation to
+predict the hidden exponent 22 and morph `9 + 13 = 22` into `a + b = c`, meets
+the column-7 obstruction (28 > 22, the same exponent twice), pauses for the
+“how many cells?” question, builds the 1/2/3-cell mini-columns, keeps the tall
+columns as bases while all 11 other tiles go into the exponent pool, moves 7
+onto 3 and expands `3⁷` into seven threes, then balances columns 3 and 5 and
+leaves exactly 14, 15, 17, 19, 21 in the pool.
+
+Continues directly from the approved S03 end state (dimmed equation, three
+prime-tally rows, highlighted 7 tile with its unanswered question) and uses the
+approved S01/S02–S03 pipeline (`video/s01`, `video/s02_s03`). Those scenes are
+untouched.
 
 Source material (read-only):
 
-- `research/beautiful/EXPLAINER_SCRIPT.md` — exact spoken script for S04
-- `research/beautiful/MANIM_PLAN.md` — S04 choreography, palette, object conventions
+- `research/beautiful/EXPLAINER_SCRIPT.md` — exact revised S04 spoken script
+- `research/beautiful/MANIM_PLAN.md` — palette, object conventions
 - `research/beautiful/STORYBOARD.md` — one-page storyboard and reviewer notes
 - `research/beautiful/explainer/CUES.md` — estimated timing reference (not used at render time)
 - `research/beautiful/explainer/data_n11.json` — verified n = 11 solution and checks
@@ -17,7 +27,7 @@ Source material (read-only):
 **Deliverables in `video/s04/build/`** (gitignored; regenerate with `render.sh`)
 
 - `S04_preview.mp4` — 1920×1080, 30 fps, H.264 High / yuv420p, AAC 48 kHz stereo,
-  faststart, ~127.0 s
+  faststart, ~125.3 s
 - `S04_contact_sheet.jpg` — timestamped frames from the final preview
 - `timing.json`, `narration.wav`, per-clause clips, Manim intermediates
 
@@ -26,15 +36,28 @@ Source material (read-only):
 | time | beat |
 |---|---|
 | 0.0–0.6 s | exact S03 end state: chapter 03, dimmed equation and tallies, 22 ticked rack tiles, 7 ringed in gold with “?”, `n = 11` |
-| 0.6–5.2 s | chapter 04; S03’s equation/tallies dissolve; the 22 rack tiles brighten and breathe together; `n = 11` returns to full strength |
-| 5.6–9.8 s | tile 6 lifts out of the rack and decomposes as `6 = 3 × 2¹` with “odd part” and “power of two” labels; returns to the rack |
-| 9.8–25.2 s | level axis appears; tile 1 and the chain 1→2→4→8→16 climb into column 1 with transient `×2` step labels; then 3→6→12; then 5, 10, 20; 7, 14; 9, 18; the rest cascade up to 21 alone; odd-part labels and the caption “bottom row: odd part · one step up: ×2” |
-| 25.2–46.4 s | **column 5**: others dim; the gold “exponents” pool box appears and the nine exponents not in column 7 (9, 11, 13, 15, 17, 18, 19, 21, 22) physically leave their columns and gather in it; 5, 10, 20 become cool-blue base tiles; an orange brace and “one 5 in each” label expose the shared factor 5; the SAME tokens 9, 13 and 22 move from the pool onto badges on 5 (R), 20 (R) and 10 (L); tally `5: 9 + 13 = 22 ✓` builds on the spoken numbers |
-| 47.0–64.1 s | **column 7**: 7 and 14 highlighted; ghost 28 at level 2 crossed out with “> 22”; two `e` badges (L on 7, R on 14) appear; captions “inside column 7, the two exponents must match” and “but one number cannot be used twice”; the second `e` is crossed out |
-| 64.5–75.5 s | thinking pause: question “How many cells to balance a column?” holds above the column-7 obstruction; 5 s of scripted silence with nothing moving |
-| 75.5–87.4 s | rule card: 1 cell (needs exponent 0, ✗), 2 cells (same e twice, ✗), 3 cells (a + b = c, ✓); a and b pulse as “two exponents on one side”, c as “their sum on the other” |
-| 87.4–103.9 s | **the reveal**: columns 1, 3, 5 become bases and keep their cells; 14 leaves column 7 for the “exponents” pool (the other nine exponent tokens have been in it since the column-5 beat); the 7 tile stays behind, is highlighted on “Seven doesn’t vanish”, flies to a reserved pool dock, then arcs over the board and lands as the blue-rimmed exponent badge on 3 → 3⁷; the S03 gold ring fades as it locks in; the pool then holds exactly 11, 14, 15, 17, 18, 19, 21 |
-| 104.0–127.0 s | “a choice” badge; 21 = 3 · 7 illustrates another source of sevens; common odd-part brackets with 3 / 5 chips on columns 3 and 5; the SAME pool tokens 18 (R) and 11 (L) fly from the pool to finish 3⁷, 6¹⁸, 12¹¹; tallies `3: 7 + 11 = 18 ✓`, `5: 9 + 13 = 22 ✓`; a sweep greys/strikes the odd parts with “odd parts cancel — all at once”; final row `2: only the twos remain`; the pool shows exactly 14, 15, 17, 19, 21; fade |
+| 0.6–3.2 s | chapter 04; S03’s equation/tallies dissolve; the 22 rack tiles brighten and breathe; `n = 11` returns to full strength |
+| 3.6–5.0 s | **L1b**: tiles 5, 10, 20 lift out of the rack as the three blue bases recalled from S03 |
+| 5.3–10.8 s | **L1c**: gold `×2` arrows between 5→10→20; orange `5` chips pin one five inside each; caption “one 5 in each” |
+| 11.1–13.8 s | **L1d**: 5, 10, 20 stack into column 5 (level 0–2) |
+| 14.1–16.3 s | **L1e**: 3, 6, 12 join as column 3 with `×2` step labels |
+| 16.6–18.2 s | **L1f**: every odd number takes its bottom-row level-0 slot, labels 1,3,…,21 appear |
+| 18.6–25.2 s | **L1g**: level axis appears; 2, 4, 8, 16 climb column 1 and 14, 18, 22 take their `×2` doubles; caption “bottom row: odd part · one step up: ×2” |
+| 25.7–28.8 s | **L2a**: board steps aside except column 5; the bright S02 equation returns (chapter mark hidden); orange rings mark 5⁹, 20¹³ and 10²² |
+| 29.2–34.9 s | **L2b–c**: 9 and 13 pulse; other powers dim; three curved arrows trace 5⁹, 20¹³, 10²² to the column-5 tiles 5, 20, 10; 5 and 20 pulse |
+| 35.2–38.0 s | **L2d**: 9 and 13 pulse with the caption `9 + 13 = 22 fives` |
+| 38.4–44.5 s | **L2e–f**: a gold `?` cover hides the exponent on 10 (viewers predict); at “Twenty-two.” the cover lifts and 22 is uncovered |
+| 45.0–53.7 s | **L2g–h**: `9 + 13 = 22` morphs into `a + b = c`; column 5 pulses with “three-cell column”; then the unassigned board is restored |
+| 54.2–67.6 s | **L3**: column 7 highlighted; 7 and 14 pulse; an empty cell appears, then ghost 28 is crossed out with `> 22`; two neutral `e` slots appear on 7 and 14 and the second turns red with “used twice” |
+| 68.0–77.8 s | **L4**: question “How many cells to balance an odd factor in one column?” holds for the exact 5 s PAUSE |
+| 77.8–85.1 s | **L5**: rule card: 1 cell (✗, “nothing to pair”), 2 cells (e/e, ✗, “same e, twice”), 3 cells (a, b, c badges, green tick and green `a + b = c`) |
+| 85.6–91.3 s | **L6a**: card clears; columns 1, 3, 5 become blue bases (“tall columns stay as bases”); the pool box appears and all 11 other tiles physically fly into it; tile conservation checked |
+| 91.7–95.6 s | **L6b–c**: the missing 7 pulses in its pool dock (gold ring); then the SAME tile arcs over the board and lands as the blue-rimmed exponent badge on 3 → 3⁷ |
+| 96.0–101.4 s | **L6d**: 3⁷ briefly expands into seven teal 3-chips with “no factor of 7” |
+| 101.9–109.9 s | **L7a–c**: “a choice” badge; 21 = 3 · 7 appears under the pool; common odd-part brackets and 3 / 5 chips frame columns 3 and 5 |
+| 110.2–113.6 s | **L7d**: “same odd part in every cell” caption; chips pulse |
+| 114.0–121.5 s | **L7e**: the SAME pool tokens 18 (R) and 11 (L) fly to 6 and 12; tally `3: 7 + 11 = 18 ✓`; then 9 (R), 22 (L), 13 (R) fly to 5, 10, 20; tally `5: 9 + 13 = 22 ✓`; a sweep greys the matching odd parts with “odd parts cancel — all at once”; the pool now holds only 14, 15, 17, 19, 21 |
+| 121.9–125.3 s | **L7f**: `2: only the twos remain`; final hold, tile audit, clean fade |
 
 ## Tile conservation invariant
 
@@ -71,15 +94,16 @@ data file cannot silently render.
 ## Narration and synchronization
 
 - Same local, free voice as S01: **Kokoro 0.6.1 ONNX**, voice `am_michael`, speed `0.90`.
-- S04 text is split only at natural clause boundaries into 33 clips
+- Revised S04 text is split only at natural clause boundaries into 33 clips
   (`narration.py`); the module asserts that the concatenated clips reproduce the
-  approved script exactly.
-- Measured clip durations and tuned gaps build `timing.json` and `narration.wav`.
-  The 5 s thinking pause after L4 is an exact real silence.
+  revised approved script exactly.
+- Measured clip durations and tuned gaps build `timing.json` and `narration.wav`
+  (total 125.31 s). The 5 s thinking pause after L4 is an exact real silence.
 - `align_words.py` writes relative per-word timestamps with `faster-whisper`;
   the scene calls `_cue(segment, word)` so reveals land on the actual spoken
-  numbers and words (the merged ASR tokens in “seven, fourteen” and “nine,
-  eighteen” use measured clause fractions).
+  numbers and words (the merged ASR tokens in “five, ten, twenty”, “seven,
+  fourteen”, “nine, thirteen” and “twenty-one … seven” use measured clause
+  fractions / digit forms).
 - Animation timing was checked with Manim dry runs: no late cue exceeds 0.12 s
   at the draft frame rate and the scene clock matches the narration timeline.
 
