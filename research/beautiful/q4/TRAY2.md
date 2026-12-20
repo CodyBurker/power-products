@@ -37,7 +37,7 @@ plain consecutive windows).
 
 - 3 … 4000: every n ≥ 121 passes except n ≡ 15 (mod 16) below 512 ("tray too tall": 2^10 > N).
   **Every n ≥ 512 passes** in the tested ranges below; below that, passing n start at 59.
-- full range and samples: see `data/q4tray2_3_12000.txt`, `data/q4tray2_sparse.txt`
+- [3, 12000]: 11872 ok, last failure 511. 12001…200000 step 997: 189 ok, 0 failures. 10^5, 10^5+1, +2, +3, +15 and 10^6, +1, +2, +3, +15: all OK. Logs: `data/q4tray2_3_12000.txt`, `data/q4tray2_sparse.txt`
   (12001…200000 step 997), `data/q4tray2_big.txt` (10^5…, 10^6…).
 - capacity: |T| ≤ capacity with minimal margin 0.207 N over n ∈ [512, 1600) ∪ [5000, 5100).
 - fixed signs vs. optimal signs (`--minsign`): identical pass set from 512 on.
