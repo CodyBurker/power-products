@@ -1,0 +1,771 @@
+{
+  "source": {
+    "n48": "research/beautiful/explainer/data_n48.json (LEAN literals, exp/example-coins @ a12a6ee)",
+    "room": "research/beautiful/explainer/data_room_n4096.json (ILLUSTRATION / TESTED)",
+    "note": "all sets, signs, torques, orders and bounds computed exactly by video/s18/make_data.py"
+  },
+  "n": 48,
+  "N": 96,
+  "Delta": 12,
+  "layout": {
+    "d": 0,
+    "sigma": 25,
+    "p": 9,
+    "T": 6,
+    "F": 1,
+    "H": 1,
+    "Delta": 12,
+    "bank_coins": 3,
+    "crumb_torque": 26
+  },
+  "rule": {
+    "R0": 145,
+    "switch": true,
+    "R1": 28,
+    "notes": 1,
+    "change_after_notes": 4,
+    "coins_paying": 2
+  },
+  "bases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96
+  ],
+  "exponents": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    50,
+    51,
+    53,
+    54,
+    55,
+    57,
+    58,
+    59,
+    61,
+    62,
+    63,
+    65,
+    66,
+    67,
+    69,
+    70,
+    71,
+    73,
+    74,
+    75,
+    77,
+    78,
+    79,
+    81,
+    82,
+    83,
+    85,
+    86,
+    87,
+    89,
+    90,
+    91,
+    93,
+    94,
+    95
+  ],
+  "groups": {
+    "triple0": [
+      25,
+      37,
+      62
+    ],
+    "triple5": [
+      35,
+      47,
+      82
+    ],
+    "coin9": [
+      69,
+      71,
+      73,
+      75
+    ],
+    "coin10": [
+      77,
+      79,
+      81,
+      83
+    ],
+    "coin11": [
+      85,
+      87,
+      89,
+      91
+    ],
+    "triple1": [
+      27,
+      39,
+      66
+    ],
+    "triple2": [
+      29,
+      41,
+      70
+    ],
+    "triple3": [
+      31,
+      43,
+      74
+    ],
+    "triple4": [
+      33,
+      45,
+      78
+    ],
+    "five": [
+      49,
+      51,
+      53,
+      67,
+      86
+    ],
+    "six": [
+      50,
+      54,
+      59,
+      61,
+      63,
+      65
+    ],
+    "domino": [
+      55,
+      57,
+      93,
+      95
+    ],
+    "crumbs": [
+      58,
+      90,
+      94
+    ]
+  },
+  "triples": [
+    {
+      "index": 0,
+      "before_note_bottom_to_top": [
+        {
+          "exp": 25,
+          "side": "L"
+        },
+        {
+          "exp": 62,
+          "side": "R"
+        },
+        {
+          "exp": 37,
+          "side": "L"
+        }
+      ],
+      "after_note_bottom_to_top": [
+        {
+          "exp": 25,
+          "side": "R"
+        },
+        {
+          "exp": 62,
+          "side": "L"
+        },
+        {
+          "exp": 37,
+          "side": "R"
+        }
+      ],
+      "before_torque": 12,
+      "after_torque": -12,
+      "needs_note": true
+    },
+    {
+      "index": 1,
+      "before_note_bottom_to_top": [
+        {
+          "exp": 27,
+          "side": "R"
+        },
+        {
+          "exp": 66,
+          "side": "L"
+        },
+        {
+          "exp": 39,
+          "side": "R"
+        }
+      ],
+      "after_note_bottom_to_top": [
+        {
+          "exp": 27,
+          "side": "R"
+        },
+        {
+          "exp": 66,
+          "side": "L"
+        },
+        {
+          "exp": 39,
+          "side": "R"
+        }
+      ],
+      "before_torque": -12,
+      "after_torque": -12,
+      "needs_note": false
+    },
+    {
+      "index": 2,
+      "before_note_bottom_to_top": [
+        {
+          "exp": 29,
+          "side": "L"
+        },
+        {
+          "exp": 70,
+          "side": "R"
+        },
+        {
+          "exp": 41,
+          "side": "L"
+        }
+      ],
+      "after_note_bottom_to_top": [
+        {
+          "exp": 29,
+          "side": "L"
+        },
+        {
+          "exp": 70,
+          "side": "R"
+        },
+        {
+          "exp": 41,
+          "side": "L"
+        }
+      ],
+      "before_torque": 12,
+      "after_torque": 12,
+      "needs_note": false
+    },
+    {
+      "index": 3,
+      "before_note_bottom_to_top": [
+        {
+          "exp": 31,
+          "side": "R"
+        },
+        {
+          "exp": 74,
+          "side": "L"
+        },
+        {
+          "exp": 43,
+          "side": "R"
+        }
+      ],
+      "after_note_bottom_to_top": [
+        {
+          "exp": 31,
+          "side": "R"
+        },
+        {
+          "exp": 74,
+          "side": "L"
+        },
+        {
+          "exp": 43,
+          "side": "R"
+        }
+      ],
+      "before_torque": -12,
+      "after_torque": -12,
+      "needs_note": false
+    },
+    {
+      "index": 4,
+      "before_note_bottom_to_top": [
+        {
+          "exp": 33,
+          "side": "L"
+        },
+        {
+          "exp": 78,
+          "side": "R"
+        },
+        {
+          "exp": 45,
+          "side": "L"
+        }
+      ],
+      "after_note_bottom_to_top": [
+        {
+          "exp": 33,
+          "side": "L"
+        },
+        {
+          "exp": 78,
+          "side": "R"
+        },
+        {
+          "exp": 45,
+          "side": "L"
+        }
+      ],
+      "before_torque": 12,
+      "after_torque": 12,
+      "needs_note": false
+    }
+  ],
+  "triple0": {
+    "index": 0,
+    "before_note_bottom_to_top": [
+      {
+        "exp": 25,
+        "side": "L"
+      },
+      {
+        "exp": 62,
+        "side": "R"
+      },
+      {
+        "exp": 37,
+        "side": "L"
+      }
+    ],
+    "before_torque": 12,
+    "after_note_bottom_to_top": [
+      {
+        "exp": 25,
+        "side": "R"
+      },
+      {
+        "exp": 62,
+        "side": "L"
+      },
+      {
+        "exp": 37,
+        "side": "R"
+      }
+    ],
+    "after_torque": -12,
+    "note_before": 12,
+    "note_after": -12
+  },
+  "triple5": {
+    "index": 5,
+    "column": 23,
+    "cells_bottom_to_top": [
+      23,
+      46,
+      92
+    ],
+    "before_switch_bottom_to_top": [
+      {
+        "exp": 35,
+        "side": "R"
+      },
+      {
+        "exp": 82,
+        "side": "L"
+      },
+      {
+        "exp": 47,
+        "side": "R"
+      }
+    ],
+    "before_torque": -12,
+    "reordered": [
+      82,
+      35,
+      47
+    ],
+    "left_facing_terms": [
+      [
+        0,
+        82
+      ],
+      [
+        1,
+        35
+      ],
+      [
+        2,
+        47
+      ]
+    ],
+    "left_facing_value": 129,
+    "final_bottom_to_top": [
+      {
+        "exp": 82,
+        "side": "L"
+      },
+      {
+        "exp": 35,
+        "side": "R"
+      },
+      {
+        "exp": 47,
+        "side": "R"
+      }
+    ],
+    "final_torque": -129
+  },
+  "leftovers": {
+    "triples_before": [
+      12,
+      -12,
+      12,
+      -12,
+      12,
+      -12
+    ],
+    "five": -11,
+    "six": 164,
+    "domino_quad": -34,
+    "crumbs": 26,
+    "coins_initial": 0
+  },
+  "crumb_total": 26,
+  "R0": 145,
+  "R1": 28,
+  "flip_delta": 24,
+  "notes": 1,
+  "after_notes": 4,
+  "parity": {
+    "moves": [
+      24,
+      6,
+      8,
+      10
+    ],
+    "all_even": true,
+    "R0": 145,
+    "R0_odd": true,
+    "one_away": true,
+    "repair": {
+      "switch": true,
+      "triple_index": 5,
+      "new_torque": -129
+    }
+  },
+  "coins": [
+    {
+      "index": 9,
+      "kind": "coin",
+      "range": [
+        69,
+        75
+      ],
+      "label": "69\u201375",
+      "members_sorted": [
+        69,
+        71,
+        73,
+        75
+      ],
+      "bank_bottom_to_top": [
+        71,
+        69,
+        75,
+        73
+      ],
+      "final_bottom_to_top": [
+        {
+          "exp": 69,
+          "side": "R"
+        },
+        {
+          "exp": 73,
+          "side": "L"
+        },
+        {
+          "exp": 71,
+          "side": "L"
+        },
+        {
+          "exp": 75,
+          "side": "R"
+        }
+      ],
+      "torque": -10,
+      "pays": true
+    },
+    {
+      "index": 10,
+      "kind": "coin",
+      "range": [
+        77,
+        83
+      ],
+      "label": "77\u201383",
+      "members_sorted": [
+        77,
+        79,
+        81,
+        83
+      ],
+      "bank_bottom_to_top": [
+        79,
+        77,
+        83,
+        81
+      ],
+      "final_bottom_to_top": [
+        {
+          "exp": 81,
+          "side": "R"
+        },
+        {
+          "exp": 77,
+          "side": "L"
+        },
+        {
+          "exp": 83,
+          "side": "L"
+        },
+        {
+          "exp": 79,
+          "side": "R"
+        }
+      ],
+      "torque": 6,
+      "pays": true
+    },
+    {
+      "index": 11,
+      "kind": "coin",
+      "range": [
+        85,
+        91
+      ],
+      "label": "85\u201391",
+      "members_sorted": [
+        85,
+        87,
+        89,
+        91
+      ],
+      "bank_bottom_to_top": [
+        87,
+        85,
+        91,
+        89
+      ],
+      "final_bottom_to_top": [
+        {
+          "exp": 87,
+          "side": "R"
+        },
+        {
+          "exp": 85,
+          "side": "L"
+        },
+        {
+          "exp": 91,
+          "side": "L"
+        },
+        {
+          "exp": 89,
+          "side": "R"
+        }
+      ],
+      "torque": 0,
+      "pays": false
+    }
+  ],
+  "coin_cycle": {
+    "magnitudes": [
+      6,
+      8,
+      10
+    ],
+    "min_coin": 6,
+    "zero_levels": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "torques": [
+      -10,
+      -8,
+      -6,
+      0,
+      6,
+      8,
+      10
+    ],
+    "all_orders": {
+      "-10": [
+        [
+          3,
+          1,
+          2,
+          0
+        ]
+      ],
+      "-8": [
+        [
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      "-6": [
+        [
+          2,
+          0,
+          3,
+          1
+        ]
+      ],
+      "0": [
+        [
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ]
+      ],
+      "6": [
+        [
+          1,
+          3,
+          0,
+          2
+        ]
+      ],
+      "8": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "10": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  },
+  "pay_sum": [
+    4,
+    -10,
+    6,
+    0
+  ],
+  "room": {
+    "status": "ILLUSTRATION / TESTED (builder of review/cold_coins_rule, Coins/Layout formulas)",
+    "n": 4096,
+    "N": 8192,
+    "T": 546,
+    "F": 136,
+    "H": 68,
+    "Delta": 1092,
+    "R0": -7778,
+    "R1": -7778,
+    "notes": 4,
+    "remainder": 958,
+    "coins": 341,
+    "coins_O": 290,
+    "coins_V": 51,
+    "flip_capacity": {
+      "lhs": 7778,
+      "rhs": 595140,
+      "formula": "|R1| < (T - 1) Delta",
+      "also": "T Delta >= 45 N",
+      "t_delta": 596232,
+      "fortyfive_n": 368640
+    },
+    "coin_supply": {
+      "lhs": 1112,
+      "rhs": 3410,
+      "formula": "Delta + 20 <= 10 * #coins",
+      "coins": 341
+    },
+    "change_coins_needed": 96,
+    "growth": {
+      "4096": {
+        "T": 546,
+        "Delta": 1092,
+        "N": 8192
+      },
+      "8192": {
+        "T": 1092,
+        "Delta": 2184,
+        "N": 16384
+      }
+    },
+    "caveat": "ILLUSTRATION / TESTED: computed by Coins/Layout formulas, not a Lean literal"
+  }
+}
