@@ -68,3 +68,35 @@
   the base must itself look like the output of a transition). With γ_old = γ(parent class →
   class): every even N₀ ∈ [1000, 1040] has an exactly packable (p, q) all of whose 64
   depth-6 descendants pack exactly (TESTED).
+
+## 2026-12-20 — reserve base at 512, long chain, two forced invariants
+- inv_sim scan, even N₀ ∈ [150, 700], depth 8 (data/inv_scan_d8.txt): 83/276 bases have an
+  exactly packable (p, q) all of whose 256 descendants pack; last failure at 678; no complete
+  base window [N₀, 2N₀ + 2] inside [150, 700].
+- run_base2.py: base N = 512 with the inv_sim survivor inventory (46, 9) fixed: found in 111 s,
+  reserve 1, realised and checked exactly (data/base_N00512_p46_q9.json.gz).
+- Chain seed 1 from it, first attempt: 512 → 1026 → 2054 → 4110 → 8222 → 16446 fine, then
+  16446 → 32892 (3 → 2) failed: "no zero-sum re-tiling even without packing". Cause: the free
+  z had been put at a generic position by the search (children 23753, …): site balance (D's NEG)
+  makes it untileable locally. Fix: z restricted to the 6 extreme elements of the four chain
+  ends (end_window).
+- Second attempt failed at the same step for a different reason: n' = 16446 ≡ 6 (mod 8), and
+  E ∪ {1} has an odd number of odd elements, so 1 cannot lie in a zero-sum tile (F's T5).
+  Fix: D2's convention, 1 loose on the top cell 2^t of column 1 (column 1 height t − 1,
+  torque +t); implemented in heights/realize/balance.
+- Third attempt: still no re-tiling among tiles near α = 1 (5 uncovered elements at Ohi/Chi,
+  odd count: a tile made only of elements near α = 1 has signed count 0, so the repair must reach
+  another site). Fix: strategy 'four-ends' (all tiles meeting the end windows of all four ends).
+- Result (TESTED): 512 → 1026 → 2054 → 4110 → 8222 → 16446 → 32892 → 65786 → 131574 → 263148 →
+  526296, classes 0,1,3,3,3,3,2,1,3,2,0, each state realised and checked exactly; repairs: 'ends'
+  (r ≤ 8 nearest tiles), 'four-ends' (end tiles of all four ends), and once 'ends+eighths' — at
+  1 → 3 (65786 → 131574), the eighth sites D2 proved necessary after n ≡ 1. Packing reserve (min
+  B margin) 2, 6, 10, 17, 33, 70, 140, 289, 572, 1144: doubles each generation (C3/B).
+  No C-lemma violation, no broken ladder rung, Theorem E = exact packing everywhere.
+- Further chains from the same 512 base (TESTED, data/chains.jsonl, seeds 100 = pattern of 2n
+  only, 2, 3; 4 interrupted at wrap-up): seed 3 ok to 131386; seed 100 failed 32768 → 65536 by
+  exact packing (need (0, −12); lower B margins 33: the exact region is two-sided); seed 2:
+  reserve eroded to 0 (search repairs lost triples, Δp ∈ [−9, +1]) and the square at 32784 →
+  65570 was placed generically (partners 40190, 56831): no local re-tiling. Totals: 51
+  transitions from the 512 base, 46 realised and exactly checked, 5 failures (incl. the two
+  fixed seed-1 attempts and the interrupted run).

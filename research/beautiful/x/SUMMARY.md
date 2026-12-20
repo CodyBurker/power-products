@@ -8,20 +8,30 @@ inventory level, exact packing), `feas.py`; data in `data/` (`base_N*.json.gz`, 
 = one line per transition with all recorded quantities, `inv_scan_d8.txt`). Log: `LOG.md`.
 Python is a discovery aid: nothing here is more than TESTED unless marked PAPER.
 
-## 0. Verdict in four lines
-- The three layers DO compose over many generations once the base carries a reserve: from a
-  base at N = 512 (built with an inventory chosen by the inventory simulation) the engine ran
-  512 → 1026 → 2054 → 4110 → 8222 → 16446 (classes 0→1→3→3→3→3), every generation realised
-  and checked exactly against the original statement, bounded repairs (r ≤ 6 tiles), packing
-  reserve 2 → 6 → 10 → 17 → 33 (doubling). TESTED, one chain (status of longer chains: LOG).
-- They do NOT compose from small bases: every base I can build at N ≤ 262 has reserve 0 and dies
-  in ≤ 2 generations, and local repairs can never create the missing triples (§2 (1)-(2)).
-- Two further invariants were forced by failures, both already in D2's rules: the free z must
-  live at a chain end (a z at a generic position makes the next class-2 step impossible), and
-  for n ≡ 6 (mod 8) the exponent 1 must be loose on a column-1 cell (parity).
-- Recommendation: the recursion needs base + reserve + end discipline + class conventions —
-  more machinery than G's explicit construction. Keep it as an EXPLANATION (conservation laws
-  below), not as the existence proof.
+## 0. Verdict
+- **Compatible over long chains when the base carries a reserve, but not robustly (TESTED).**
+  From one base at N = 512 (inventory fixed to an inv_sim survivor), 7 chains were run; every
+  produced state (46 transitions) was realised and checked exactly against the original
+  statement. Seed 1: 512 → 1026 → … → 526296 (10 generations, classes 0,1,3,3,3,3,2,1,3,2,0),
+  reserve 2 → 1144, doubling. Seed 3: to 131386 (8 generations). Three chains FAILED:
+  (a) the all-doubling chain 512 → … → 32768 → 65536 (0 → 0): exact packing, need (Δp, Δq) =
+  (0, −12) after the local repair; B's lower margins were 33 (the exact region is two-sided:
+  too many fives is as fatal as too few triples, and the only local moves found are
+  (−3,+1), (−1,−1), (−2,+2) — none raises p, none removes fives at fixed p);
+  (b) seed 2: the search repairs lost triples in 9 of 11 steps (Δp = −1 … −9 against 2p), the
+  reserve fell to 0 and the chain died at 32784 → 65570 (0 → 1): the randomly placed square p²
+  left its tile partners at generic positions (C5), no local re-tiling; (c) the first seed-1
+  attempts (fixed by two invariants, below).
+- **Small bases fail:** every base I can build at N ≤ 262 has reserve 0 and dies in ≤ 2 steps;
+  local repairs can never create the missing triples (§2 (1)-(2)).
+- **Forced invariants found by failures** (all already in D2's rules): z in an end window; the
+  exponent 1 loose on column 1 for n ≡ 6 (mod 8); repairs that reach all four ends (a single end
+  cannot rebalance an odd number of elements near α = 1); eighth sites after n ≡ 1 (used once,
+  65786 → 131574); the square in a structured position (D2's runways), not anywhere.
+- **Recommendation:** the recursion needs base + two-sided packing reserve + fixed end rows (my
+  search repairs drift: they lose triples; D2's rows have γ₃ ≥ 0) + structured square — more
+  machinery than G's explicit construction. Keep it as an EXPLANATION via the conservation
+  laws below.
 
 ## 1. Conservation laws (the explanatory results)
 Notation: S = odd ∩ (N/4, N/2] ("small odds"), L = odd ∩ (N/2, N], V = 2·odd ∩ (N/2, N]
@@ -58,8 +68,10 @@ Notation: S = odd ∩ (N/4, N/2] ("small odds"), L = odd ∩ (N/2, N], V = 2·od
    gadgets it changes by O(1) per transition (D2's rows: n3 ≤ 1).
 3. **Arithmetic reserve indefinitely?** Inequality (PAPER from C1/C3 + B): if a generation
    consumes at most K_S slack small odds (new triples) then σ' ≥ 2σ − K_S, so σ ≥ K_S is
-   self-renewing; likewise B's μ' ≥ 2μ − e − K. TESTED: reserve 2 → 6 → 10 → 17 → 33 on the
-   N = 512 chain. Obstruction at small N: max reserve ≈ N/260, consumption per generation up
+   self-renewing; likewise B's μ' ≥ 2μ − e − K. TESTED: reserve 2 → 1144 along seed 1, but it
+   is consumed when the repairs lose triples (seed 2) and the LOWER margins are not enough:
+   exact packing also needs room on the upper side (spare 4+4 slots for extra fives, B's
+   Theorem R pools) — chain (a) died with lower margin 33. The reserve must be two-sided. Obstruction at small N: max reserve ≈ N/260, consumption per generation up
    to ~popcount + 3, so bases below N ≈ 500 are sporadic (inv_sim: even N₀ ∈ [150, 700], depth
    8: 83 of 276 survive, last failure 678, no complete window [N₀, 2N₀+2] below 700).
    OPEN: a complete window (needs the scan above 700; inv_sim says every N₀ ∈ [1000, 1040]
@@ -74,7 +86,7 @@ Notation: S = odd ∩ (N/4, N/2] ("small odds"), L = odd ∩ (N/2, N], V = 2·od
    checked exactly: 256 → 514 (p = 13, S = 310 + 350 + 366 = 2·513) and 512 → 1026, and the exits
    1026 → 2054 (1 → 3) work. The square is built by the same local search (r ≤ 5). D2's chord
    piece (2–4 cells) is not implemented. Caveat: a shortened gadget column changes f₃ (item 1).
-6. **Initial configuration (TESTED).** N = 512 (n = 256): tiling + exact packing (inventory
+6. **Initial configuration (TESTED; the exhibited one is not sufficient for all paths).** N = 512 (n = 256): tiling + exact packing (inventory
    (46, 9), reserve 1) + ladder + C balance, built by CP-SAT in 111 s with the inventory fixed to
    an inv_sim survivor, realised and checked exactly. Not built: D2's end discipline in the base
    (my z is placed by search, kept at the ends afterwards). Below: 256, 260, 262 exist but have
