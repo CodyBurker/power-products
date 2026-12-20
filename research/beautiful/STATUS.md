@@ -238,3 +238,13 @@ into master.
 (`review/explainer_check/REVIEW.md`); orchestrator re-ran `make_data.py` (its assertions on
 every quoted tile pass) and `timing.py`. Open: a timed human read-through (cannot be done by an
 agent). Paper: referee report in `review/referee_paper/REPORT.md`; M is applying the fixes.
+
+**08:52 UTC — paper merged to master** (exp/paper-coins 870595d): `paper/power_products.pdf`,
+22 pages, with source and `check_paper.py`. Referee pass (no mathematical error in the main
+line; 17 issues) applied; orchestrator rebuilt the PDF from source (clean), re-ran
+`check_paper.py` (all pass), read the layout and tray sections. Author line is a placeholder for
+the owner; no e-mail in the paper. `BEST_PROOF.md` and LEAN_MAP §4c updated.
+**Deliverables of adjustment 5/6 now on master:** chosen verified proof (branches), example,
+scorecard decision, paper, explainer script + Manim plan + storyboard. Open: timed human
+read-through of the script; author name; (optional) merging `CoinsN/` into master's verified
+library; Q4-with-tray Lean verification (not started).

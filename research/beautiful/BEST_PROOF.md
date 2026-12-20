@@ -1,5 +1,21 @@
 # BEST PROOF — the most elegant complete proof found so far
 
+**Current holder (2026-12-20): "coins, crumbs, change", balanced by rule.** Lean-verified end to
+end: `power_products_coins_notes : PowerProductConjecture`, exp/fc-lean @ 87324ff (audit
+`scripts/check_coinsn.sh --full`; LEAN_MAP §0d); worked example n = 11 and close-ups, exp/example-coins
+@ a12a6ee (LEAN_MAP §4b). Manuscript: `paper/power_products.pdf` (22 pages, refereed against the
+Lean sources; `paper/check_paper.py` rebuilds the construction from the paper's own statement).
+Explainer: `EXPLAINER_SCRIPT.md`, `MANIM_PLAN.md`, `STORYBOARD.md`. Decision and honest assessment:
+`SYNTHESIS_3.md` (tally 38 against 42 for Free Sixes; fives, sixes, the square pair and the change
+table are still a list). Leading unverified candidate: columns of four with a tray
+(exp/adj6-q4-rule e7808d6, TESTED from 512).
+
+Earlier holders, all still verified and untouched: Free Sixes (exp/free6-lean 2307610),
+three-slide (exp/slide-lean 1d9d65b), Design L (exp/binary-final), master's proof. The text
+below is the record of the earlier state.
+
+---
+
 **Current holder: Design L (binary design, explicit construction).** Complete and Lean-verified
 for n ≥ 4096 (`binaryTheorem`, exp/binary-final); n ≤ 4095 by kernel-checked certificates.
 Manuscript: `paper/power_products.pdf` on exp/binary-final (16 pages, first complete draft).

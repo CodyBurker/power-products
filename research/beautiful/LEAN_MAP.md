@@ -205,5 +205,12 @@ triples of torque +4 and −4, one coin, one crumb on the cell 1; it shows no fi
 switch, notes, change or square. It is the smallest instance, not a faithful display of the
 mechanisms: those need the close-ups, and n = 48 is the first order showing them together.
 
+## 4c. Documents derived from the verified proof (2026-12-20)
+
+| document | where | derived from | checks |
+|---|---|---|---|
+| Paper, 22 pages | `paper/power_products.tex`, `.pdf` (from exp/paper-coins 870595d) | §0d, §4b; every statement tagged [Lean] / [paper proof] / [tested]; appendix A: claim ↔ declaration ↔ file | `paper/check_paper.py` (builder from the paper's own statement: literals of n = 11, 14, 22, 37, 48 reproduced; [181, 1200] 1020/1020; samples ≥ 4096) re-run by the orchestrator; independent referee pass against the Lean sources (`review/referee_paper/REPORT.md`, 17 issues, all applied); rebuilt from source by the orchestrator (22 pages, no warnings) |
+| Explainer script, 22 scenes, 27:44 | `EXPLAINER_SCRIPT.md`, `MANIM_PLAN.md`, `STORYBOARD.md`, `explainer/` (from exp/explainer-coins 6cf0580) | §0d, §4b; scene notes name declaration, file, branch @ commit | `explainer/make_data.py` (numbers from the Lean literals, assertions on every quoted tile), `explainer/timing.py`; independent check (`review/explainer_check/REVIEW.md`, 10 issues, all applied). Open: a timed human read-through |
+
 ## 5. Computational evidence (discovery tools, never acceptance)
 See `COMPARISON.md` §4 for the records in the owner's required form.
