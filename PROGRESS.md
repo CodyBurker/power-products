@@ -5,6 +5,9 @@
 
 _Last updated: 2026-12-06 (the conjecture is PROVEN in Lean: `power_products_proven`)._
 
+**2026-12-20 · Beautiful proof.** [Paired fives](research/beautiful/PAIRED_FIVES.md)
+is queued for M4 review after the independent simplification pass. OPEN.
+
 ## Status of the main conjecture
 
 `PowerProductConjecture` (∀ n ≥ 3, `Nonempty (Solution n)`): **PROVEN in Lean (2026-12-06).**

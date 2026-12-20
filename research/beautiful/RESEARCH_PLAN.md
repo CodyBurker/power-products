@@ -9,6 +9,11 @@ the proof. Record the decision before M4a (verified example), M5 (narrative
 and storyboard) and M5a (recording script and animation plan). Defer counting
 distinct solutions until the owner reopens that question.
 
+**Next M4 checkpoint.** After DS reports its independent findings, review
+[paired fives](PAIRED_FIVES.md) before selecting the proof. Record whether
+the exchange simplifies the whole construction in `ELEGANCE_SCORECARD.md`.
+This is an open lead awaiting Lean verification.
+
 ## Phases
 1. Exploration (started 2026-12-19 ~22:55 UTC): eight independent agents, first round, no
    cross-talk except Agent F's FOUNDATIONS.md (verified statements of the doubling facts).

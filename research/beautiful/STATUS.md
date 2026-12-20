@@ -8,6 +8,10 @@ reset: `HANDOFF.md`. Rules for agents: `RULES.md`.
 
 Last update: 2026-12-20 ~04:10 UTC.
 
+**Pending M4 review.** After DS's independent pass, assess
+[paired fives](PAIRED_FIVES.md) at the next checkpoint and record the
+decision in `ELEGANCE_SCORECARD.md`. The local exchange awaits Lean verification.
+
 ## Lean-first (owner, MISSION_ADJUSTMENT_4, 2026-12-20 ~02:10 UTC)
 Nothing below is *established* unless LEAN_MAP.md says LEAN. Milestone order is now
 M1 ✓ → M2 (generic closure LEAN; parity statement candidate) → M3 blueprint → **M6 Lean end-to-end**

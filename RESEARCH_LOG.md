@@ -1143,3 +1143,9 @@ rename to `roughB` clashed with `TwinlessLag.lean`; now `certDecodeRough7`). `Ce
 (unused, duplicate `certified_n_3000`) removed. Clean build of 5ba90de from a fresh clone:
 2 h 11 min, peak 9.9 GB system memory with 4 parallel Lean processes; check_final.sh, check.sh,
 check_certs.sh pass; axioms propext, Classical.choice, Quot.sound. Write-up: FINAL_PROOF.md.
+
+## 2026-12-20 — Paired fives proposed for M4
+
+Recorded the [sum exchange](research/beautiful/PAIRED_FIVES.md) and its worked
+example. The local argument is PAPER pending Lean verification. Global coverage
+and the cost to the balancing bank remain OPEN. No proof changes.
