@@ -16,3 +16,4 @@
 541 near58 p=25 0.5776 used L=0 off=-1 h=1 c=44 FAIL Fail: element 625 not free
 625 near58 p=27 0.5832 used L=0 off=-1 h=0 c=52 FAIL Fail: element 729 not free
 629 near58 p=29 0.6685 used L=0 off=-1 h=1 c=52 FAIL Fail: element 841 not free
+# near58 n=1 mod 4 in [265,20000] step 4: 4934 built, 18 failures, 419s
