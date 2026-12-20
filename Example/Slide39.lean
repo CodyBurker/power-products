@@ -124,35 +124,35 @@ theorem layout_runs : [PN.r1Pieces, PN.r3Pieces, PN.wPieces, PN.Os, PN.Vs] = lay
 
 def T3D : List Block := [[(65, false), (42, true), (23, true)], [(25, true), (66, false), (41, true)], [(27, true), (70, false), (43, true)], [(29, true), (74, false), (45, true)], [(31, true), (78, false), (47, true)]]
 
-theorem T3_eq : (params 39).T3 = T3D := by rw [params_eq]; decide
+theorem T3_eq : ((params 39).T3) = T3D := by rw [params_eq]; decide
 
 def T5D : List Block := [[(21, true), (71, false), (46, true), (62, true), (58, false)]]
 
-theorem T5_eq : (params 39).T5 = T5D := by rw [params_eq]; decide
+theorem T5_eq : ((params 39).T5) = T5D := by rw [params_eq]; decide
 
 def T6D : List Block := [[(50, true), (49, false), (53, false), (55, true), (54, false), (51, true)]]
 
-theorem T6_eq : (params 39).T6 = T6D := by rw [params_eq]; decide
+theorem T6_eq : ((params 39).T6) = T6D := by rw [params_eq]; decide
 
 def QD : List Block := [[(67, true), (69, false), (73, false), (75, true)], [(33, true), (35, false), (37, false), (39, true)], [(57, true), (59, false), (61, false), (63, true)]]
 
-theorem Q_eq : (params 39).Q = QD := by rw [params_eq]; decide
+theorem Q_eq : ((params 39).Q) = QD := by rw [params_eq]; decide
 
 def QrestD : List Block := [[(67, true), (69, false), (73, false), (75, true)]]
 
-theorem Qrest_eq : (params 39).Qrest = QrestD := by rw [params_eq]; decide
+theorem Qrest_eq : ((params 39).Qrest) = QrestD := by rw [params_eq]; decide
 
 def FlD : List Block := [[(65, false), (42, true), (23, true)], [(25, true), (66, false), (41, true)], [(27, true), (70, false), (43, true)], [(29, true), (74, false), (45, true)], [(31, true), (78, false), (47, true)], [(21, true), (71, false), (46, true), (62, true), (58, false)], [(50, true), (49, false), (53, false), (55, true), (54, false), (51, true)], [(67, true), (69, false), (73, false), (75, true)]]
 
-theorem Fl_eq : (params 39).Fl = FlD := by rw [params_eq]; decide
+theorem Fl_eq : ((params 39).Fl) = FlD := by rw [params_eq]; decide
 
 def QaD : List Block := [[(33, true), (35, false), (37, false), (39, true)], [(57, true), (59, false), (61, false), (63, true)]]
 
-theorem Qa_eq : (params 39).Qa = QaD := by rw [params_eq]; decide
+theorem Qa_eq : ((params 39).Qa) = QaD := by rw [params_eq]; decide
 
 def bankD : List ℕ := [33, 57]
 
-theorem bank_eq : (params 39).bank = bankD := by rw [params_eq]; decide
+theorem bank_eq : ((params 39).bank) = bankD := by rw [params_eq]; decide
 
 def piecesD : List Piece := [⟨[(1, 77)], [], 0, 0⟩]
 
@@ -177,7 +177,7 @@ def ZD : List (Block × ℕ) := sortIdx.map fun i => (FlD.getD i [], i)
 
 def FsD : List Block := [[(65, false), (42, true), (23, true)], [(50, true), (49, false), (53, false), (55, true), (54, false), (51, true)], [(21, true), (71, false), (46, true), (62, true), (58, false)], [(25, true), (66, false), (41, true)], [(27, true), (70, false), (43, true)], [(29, true), (74, false), (45, true)], [(31, true), (78, false), (47, true)], [(67, true), (69, false), (73, false), (75, true)]]
 
-theorem Fs_eq : sortByD (params 39).Fl = FsD := by
+theorem Fs_eq : sortByD ((params 39).Fl) = FsD := by
   rw [Fl_eq, sortByD_eq_of_zipIdx FlD ZD (by decide) (by decide)]; decide
 
 def signsD : List ℤ := [-1, 1, 1, 1, -1, 1, -1, 1]
@@ -210,9 +210,9 @@ theorem final_eq : (oddCols (2 * 39)).map (finalBlocks 39 (use 39) T3D T5D T6D Q
 
 def tilesD : List Tile := exTiles 39 startD useD T3D T5D T6D QD tblD
 
-theorem tiles_rules : exTiles 39 (start 39) (use 39) (params 39).T3 (params 39).T5
-    (params 39).T6 (params 39).Q
-    (chosen (sortByD (params 39).Fl) (params 39).Qa (params 39).bank) = tilesD := by
+theorem tiles_rules : exTiles 39 (start 39) (use 39) ((params 39).T3) ((params 39).T5)
+    ((params 39).T6) ((params 39).Q)
+    (chosen (sortByD ((params 39).Fl)) ((params 39).Qa) ((params 39).bank)) = tilesD := by
   rw [start_eq, use_eq, T3_eq, T5_eq, T6_eq, Q_eq, Fs_eq, Qa_eq, bank_eq]; rfl
 
 theorem perm_ok : permB 39 tilesD piecesD = true := by decide
@@ -248,11 +248,27 @@ theorem toSolution_rhs : tiling.toSolution.rhs = rhsD := rhs_eq
 give a tiling whose two sides are `lhsD` and `rhsD`; these use every number of `1..2n` once
 and have equal products. -/
 theorem example_main : ∃ T : Tiling 39,
-    T.tiles = exTiles 39 (start 39) (use 39) (params 39).T3 (params 39).T5
-      (params 39).T6 (params 39).Q
-      (chosen (sortByD (params 39).Fl) (params 39).Qa (params 39).bank) ∧
+    T.tiles = exTiles 39 (start 39) (use 39) ((params 39).T3) ((params 39).T5)
+      ((params 39).T6) ((params 39).Q)
+      (chosen (sortByD ((params 39).Fl)) ((params 39).Qa) ((params 39).bank)) ∧
     T.pieces = (params 39).pieces ∧ T.lhs = lhsD ∧ T.rhs = rhsD ∧
     isPermOfRange (flattenPairs (lhsD ++ rhsD)) (2 * 39) = true ∧ prodPow lhsD = prodPow rhsD :=
   ⟨tiling, tiles_rules.symm, pieces_eq.symm, lhs_eq, rhs_eq, solution.valid, solution.eqProd⟩
+
+/-! ## The hypotheses of the general frame theorem at this `n`
+
+`TileFrame.solution_of_inventory_unsorted` is the theorem through which the general proof
+(`Slide.solution_of_specs` / `Free6`) produces its solutions. Its bound `M` is a free parameter
+of that theorem; the general proof takes `M = 6n` (= 234 here), for which `hsmall` FAILS at n = 39;
+with `M = max |D| = 88` it holds. The construction (tiles, order, greedy) does not depend on `M`. -/
+
+/-- the frame theorem's hypotheses hold for the construction's inventory at n = 39
+(with `M = 88`); hence a solution by the general route as well -/
+theorem general_route : Nonempty (Solution 39) :=
+  solution_of_inventory_unsorted 39 startD useD T3D T5D T6D QD piecesD (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    piecesD_valid (by decide) FlD QaD bankD (by decide) (by decide)
+    (.cons ⟨rfl, by decide⟩ (.cons ⟨rfl, by decide⟩ .nil))
+    (by decide) 88 (by decide) (by decide) ⟨93, by decide⟩
 
 end PowerProducts.Example.Slide39

@@ -193,7 +193,7 @@ def gen (ver : String) (n : ℕ) : String := Id.run do
     [("T3", I.ex "T3", showBs I.T3), ("T5", I.ex "T5", showBs I.T5), ("T6", I.ex "T6", showBs I.T6),
      ("Q", I.ex "Q", showBs I.Q), ("Qrest", I.ex "Qrest", showBs I.Qrest),
      ("Fl", I.ex "Fl", showBs I.Fl), ("Qa", I.ex "Qa", showBs I.Qa)]
-  let pexpr := fun (e : String) => e.replace "PN" s!"(params {n})"
+  let pexpr := fun (e : String) => "(" ++ e.replace "PN" s!"(params {n})" ++ ")"
   for (nmI, e, v) in invs do
     s := s ++ s!"def {nmI}D : List Block := {v}\n\n" ++
       s!"theorem {nmI}_eq : {pexpr e} = {nmI}D := by rw [params_eq]; decide\n\n"
@@ -256,6 +256,32 @@ def gen (ver : String) (n : ℕ) : String := Id.run do
     s!"    T.pieces = (params {n}).pieces ∧ T.lhs = lhsD ∧ T.rhs = rhsD ∧\n" ++
     s!"    isPermOfRange (flattenPairs (lhsD ++ rhsD)) (2 * {n}) = true ∧ prodPow lhsD = prodPow rhsD :=\n" ++
     "  ⟨tiling, tiles_rules.symm, pieces_eq.symm, lhs_eq, rhs_eq, solution.valid, solution.eqProd⟩\n\n"
+  -- the general frame theorem's hypotheses
+  let Ds := I.Fl.map fun b => |wsum 0 b|
+  let Mx : ℤ := Ds.foldl max 0
+  let K : ℤ := I.bank.length
+  let smallOK := decide (Mx ≤ 10 * K + (Ds.filter (fun d => decide (d ≤ 10 * K))).sum)
+  let small6 := decide (6 * (n : ℤ) ≤ 10 * K + (Ds.filter (fun d => decide (d ≤ 10 * K))).sum)
+  let parSum := (I.Fl.map (wsum 0)).sum
+  let gOK := smallOK && decide (2 ≤ I.bank.length) && parSum % 2 == 0
+  s := s ++ "/-! ## The hypotheses of the general frame theorem at this `n`\n\n" ++
+    "`TileFrame.solution_of_inventory_unsorted` is the theorem through which the general proof\n" ++
+    "(`Slide.solution_of_specs` / `Free6`) produces its solutions. Its bound `M` is a free parameter\n" ++
+    s!"of that theorem; the general proof takes `M = 6n` (= {6 * n} here), for which `hsmall` " ++
+    (if small6 then "holds" else "FAILS") ++ s!" at n = {n};\nwith `M = max |D| = {Mx}` " ++
+    (if smallOK then "it holds" else "it FAILS") ++ ". The construction (tiles, order, greedy) does not depend on `M`. -/\n\n"
+  if gOK then
+    let quads := I.bank.foldr (fun _ acc => s!"(.cons ⟨rfl, by decide⟩ {acc})") ".nil"
+    s := s ++ s!"/-- the frame theorem's hypotheses hold for the construction's inventory at n = {n}\n" ++
+      s!"(with `M = {Mx}`); hence a solution by the general route as well -/\n" ++
+      s!"theorem general_route : Nonempty (Solution {n}) :=\n" ++
+      s!"  solution_of_inventory_unsorted {n} startD useD T3D T5D T6D QD piecesD (by decide) (by decide)\n" ++
+      "    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)\n" ++
+      "    piecesD_valid (by decide) FlD QaD bankD (by decide) (by decide)\n" ++
+      s!"    {quads}\n" ++
+      s!"    (by decide) {Mx} (by decide) (by decide) ⟨{parSum / 2}, by decide⟩\n\n"
+  else
+    s := s ++ "-- (the hypotheses of `solution_of_inventory_unsorted` do not all hold at this n; no general-route theorem)\n\n"
   s := s ++ s!"end PowerProducts.Example.{modName}\n"
   if !ok then s := "-- WARNING: the computed tiling does NOT pass the checks; this file will not build\n" ++ s
   return s
