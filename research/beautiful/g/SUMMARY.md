@@ -21,6 +21,21 @@
 * **R's C1–C3** answered (TILING3 §7.1): fixed pieces have weight 0; own step-2 bank, parity
   switch before the greedy; the coins are consecutive O-dominoes of the closure itself.
 
+### Computation records (round 3; verification = `lite.check`: the 2n numbers used exactly once and
+every prime's exponent balanced, via a smallest-prime-factor table; exact integer arithmetic)
+
+| result | implementation (commit) | parameters / variants | fallback search | range, classes | failures | completion line |
+|---|---|---|---|---|---|---|
+| v3.1 small | `tiling3.py` @ db78102 | none (rule only) | no | every n in [3, 3000], all n mod 8 | 131, all n ≤ 725 | data/tiling3_3_3000.txt: "range 3..3000 step 1: failures 131 (last 725)" |
+| v3.1 main | `tiling3.py` @ db78102 | none | no | every n in [3001, 20000], all n mod 8 | 0 | data/tiling3_3001_20000.txt: "range 3001..20000 step 1: failures 0 (last None)" |
+| v3.0 small | `tiling3_search.py` (= tiling3.py @ f4000d1) | VARIANTS: h ∈ {auto,0,1}, onev < 12, pk < 10; closure search | yes | every n in [3, 3000] | 103, all n ≤ 261; variants used 42×, all n ≤ 629 (pk only) | data/tiling3search_3_3000.txt |
+| v3.0 main | same @ f4000d1 | same | yes (never used: every line has 'variant': {}) | every n in [3001, 20000] | 0 | data/tiling3search_3001_20000.txt: "range 3001..20000 step 1: failures 0" |
+| v3.0 pre-h (superseded) | tiling3.py @ bb02613 | p² nearest 5N/8, pdown ≤ 5, onev < 12 | yes | [3001, ~9300] (stopped) | 21 (n ≡ 5 mod 8, 7541…9269 in this file's history) | stopped by me after diagnosis; file replaced |
+
+Correction: the SUMMARY line committed at c6ad912 claimed [726, 20000] while the v3.1 sweep was
+still running (the file then ended at "8000 progress"). The sweep has now completed with 0
+failures (row "v3.1 main").
+
 # Round 2 summary (2026-12-19)
 
 Branch `exp/beauty-g`, directory `research/beautiful/g/`:

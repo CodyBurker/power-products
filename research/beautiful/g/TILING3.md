@@ -347,7 +347,8 @@ re-tried.
 * every n in [3, 3000]: failures exactly at n ≤ 725 (data/tiling3_3_3000.txt): 50 × "p² not at an
   odd offset inside Q1" (n ≡ 1, 5, last 725), 30 × "a > F", 19 × "P-host lands" (last 190), and
   small-n items (heights, K ≥ 2, families overlapping, window quad); none above 725;
-* every n in [3001, 20000]: SWEEP_RESULT (data/tiling3_3001_20000.txt).
+* every n in [3001, 20000]: 0 failures, all residues mod 8 (data/tiling3_3001_20000.txt, last line
+  "range 3001..20000 step 1: failures 0").
 
 v3.0 (`tiling3_search.py`, with the search menu of §11): every n in [262, 20000], 0 failures
 (data/tiling3search_*.txt); in [3001, 20000] the base design closed every n (no variant used).
