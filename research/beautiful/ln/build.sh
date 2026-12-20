@@ -4,14 +4,14 @@
 set -euo pipefail
 export PATH=$HOME/.elan/bin:$PATH
 mkdir -p .lake/build/lib/lean/LN
-for f in TileFrame Columns Balance Assemble Inventory Example64Balanced; do
+for f in TileFrame Columns Balance Assemble Inventory Example64Balanced Counting; do
   lake env lean research/beautiful/ln/$f.lean -o .lake/build/lib/lean/LN/$f.olean
 done
 for f in Example32 Example32Columns Example64Inventory; do
   lake env lean research/beautiful/ln/$f.lean
 done
 AX=$(mktemp --suffix=.lean)
-printf 'import LN.Inventory\nopen PowerProducts.TileFrame\n#print axioms solution_of_tiling\n#print axioms solution_of_columns\n#print axioms solution_of_columns_choice\n#print axioms solution_of_columns_balanced\n#print axioms balance_blocks\n#print axioms columns_perm\n#print axioms packing\n#print axioms solution_of_inventory\n' > "$AX"
+printf 'import LN.Counting\nopen PowerProducts.TileFrame\n#print axioms solution_of_tiling\n#print axioms solution_of_columns\n#print axioms solution_of_columns_choice\n#print axioms solution_of_columns_balanced\n#print axioms balance_blocks\n#print axioms columns_perm\n#print axioms packing\n#print axioms solution_of_inventory\n#print axioms card_height\n#print axioms card_bases_mod4\n#print axioms classCount_eq_sum\n' > "$AX"
 lake env lean "$AX"
 ! grep -nE "sorry|admit|native_decide|^axiom|implemented_by|@\[extern" research/beautiful/ln/*.lean
 echo "LN: all files OK"
