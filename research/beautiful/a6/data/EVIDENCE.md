@@ -112,5 +112,5 @@ in 622..1499 (e.g. n = 700: 1748 > 380 + 1020). One-off, recorded in LOG 05:20�
 
 ## E13. Crumb count (Room of `FC.solution_of_crumbs`)
 
-* `data/afc_crumbs_4096_12000.txt`: histogram of the number of crumbs for 4096 ≤ n ≤ 12000; n = 10417
-  has 11 crumbs, more than `FC.room_of_le` (r ≤ 10) allows (Room itself, r + 3 ≤ t + 1, still holds).
+* `data/afc_crumbs_4096_12000.txt`: histogram of the number of crumbs for 4096 ≤ n ≤ 12000;
+  and 11441 have 11 crumbs (histogram: 1:128, 2:512, 3:1082, 5:640, 6:2997, 7:1773, 9:256, 10:515, 11:2), more than `FC.room_of_le` (r ≤ 10) allows (Room itself, r + 3 ≤ t + 1, still holds).

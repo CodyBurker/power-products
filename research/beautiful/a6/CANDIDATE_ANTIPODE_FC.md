@@ -80,7 +80,7 @@ violated obligation; verifier `build_n.verify` (permutation of 1..2n, prime-by-p
 * every n ∈ 3..12000: 11936 ok, 62 failures, all ≤ 108 (board 2, square 5, slide room 12, notes 14,
   re-orders 32). **Every n ∈ [109, 12000] passes** (K: [181, 12000]; FS rules: from 438).
 * around 2^14, 2^16 (43 values): 0 failures; sparse sample to 10⁶: `data/afc_sparse.txt`.
-* n ≥ 4096: re-orders 0–3, O-runs ≤ 7, V-runs ≤ 3, crumbs ≤ 10 except **n = 10417: 11 crumbs** (E13).
+* n ≥ 4096: re-orders 0–3, O-runs ≤ 7, V-runs ≤ 3, crumbs ≤ 10 except **n = 10417, 11441: 11 crumbs** (E13).
 
 ## 5. Verdict
 
@@ -98,7 +98,7 @@ from; K's strips as the *proof*.
 ## 6. Lean plan (through `FC.solution_of_crumbs`, `exp/fc-lean`)
 
 Inputs: `p` = `Slide.sqp n` (same square), `cr` = crumbs. **First blocker:** `room_of_le` and
-`torque_le_of_le_ten` assume r ≤ 10, and n = 10417 has 11 crumbs; `Room` itself (r + 3 ≤ t + 1)
+`torque_le_of_le_ten` assume r ≤ 10, and n = 10417, 11441 have 11 crumbs; `Room` itself (r + 3 ≤ t + 1)
 still holds, so a `room_of_le` with r ≤ t − 2 (and a torque bound for r ≤ log₂ N crumbs) is needed,
 or fewer runs (the generic bound `length_crumbsOf_le` gives #Os + #Vs + 4 ≈ 14 here);
 T3 = diagonal ++ slide (`c3`), T5 fives, T6 sixes, Q = coins ++ domino quads (`closure_shed_runs`);
