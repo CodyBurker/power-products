@@ -74,7 +74,7 @@ Everything the balance layer uses is a corollary (each line checked by `verify_u
 5. *Mirror.* Reversing the levels replaces (p, q) by (−p, −q): D ↦ −D. Reflecting the values
    does the same; a half-turn of the plane (both) keeps D.
 6. *Self-cancelling tiles* are the isotropic pairs B(u, w) = 0, i.e. a : b = −p : q. On four
-   consecutive cells this forces b = 2a: only arithmetic-progression quads can have D = 0. The
+   consecutive cells this forces b = 2a or a = 2b: only arithmetic-progression quads can have D = 0. The
    LEAN identities `gp_ap_balanced`, `parallelogram_balanced`, `triple_balanced`
    (`research/elegant/Binary.lean`) are exactly the isotropic cases of Lemma P.
 7. *Duality.* B is symmetric in (exponent differences) ↔ (level differences): the adjustable
@@ -131,7 +131,7 @@ v₂(x) + 1 hanging from x: the heights are the ruler sequence 1 2 1 3 1 2 1 4 �
 
 * exponents = the towers of height ≤ 2: all x ≢ 0 (mod 4) in (N/2, N] (B and V) and the halves
   of the x ≡ 2 (mod 4) (S). Bases = the towers under the multiples of 4. Exponent chains and
-  base columns are the same object: towers of the ruler, cut at height 2/3.
+  base columns are the same object: towers of the ruler, separated only by height (≤ 2 or ≥ 3).
 * **Exact digit formula.** With N = Σ b_i 2^i: the number of towers of height exactly h is
   **c_h = ⌊N/2^(h+1)⌋ + b_(h−1)**. *Proof.* The multiples of 2^j in (N/2, N] number
   A_j = ⌊N/2^j⌋ − ⌊N/2^(j+1)⌋ = ⌊N/2^(j+1)⌋ + b_j, and c_h = A_(h−1) − A_h. ∎
@@ -171,14 +171,15 @@ y − x = 2r forces slope(y) = slope(r) = −slope(x). ∎
 
 G's two runs are exactly these: the A-run is the fold with c = (s_i + b_i)/2 constant and
 v_i = 2·s_(a−1−i) — *each s is paired with its mirror image inside the same interval*; the
-C-run is the slide with radius 2c + 2h whose centres are the free run R1 (checked from G's
-formulas, `verify_u.py` §6). Moreover **the invariant of a run is its 2-adic weight**: with the
+C-run is the slide with radius 2·#(C-triples) + 2h whose centres are the free run R1 (checked
+from G's formulas, `verify_u.py` §6; for h = 1 the centres are the S-part of R1). Moreover **the invariant of a run is its 2-adic weight**: with the
 V-element on the middle cell a slide triple has D = ±2δ; in the order (s, v, b) a fold triple
 has D = ±2c. Both are constant along the run, so two triples of one run cancel exactly when one
 is mirrored (the slide's small weight 2δ = N/6 is what G's balance uses as N/24 equal weights).
 
-**Why thirds.** By §1.4, 2/3 of the base towers have odd height (heights ≥ 3: 1/8, 1/32, … of
-N against 1/16, 1/64, …), so the demand is m = (2/3)|S| triples (N/12; up to O(log N)). A fold
+**Why thirds.** By §1.4, 2/3 of the base towers have odd height (heights 3, 5, …: N/16, N/64, …,
+together N/12; heights 4, 6, …: N/32, N/128, …, together N/24), so the demand is
+m = (2/3)|S| triples (N/12; up to O(log N)). A fold
 uses an interval of S twice (as x and as r) if it is folded onto itself; a slide uses two
 intervals (its x and its centres). Tiling S without gaps by one self-folded interval S₁, the
 slide's left ends S₂ and the slide's centres S₃ needs a + 2c = |S| and a + c = m, hence
@@ -236,8 +237,7 @@ E, F, G; the single slide escapes this bound only by putting right ends inside S
   **0 for r ≥ 3** (an AP octet in Thue–Morse order cancels itself).
 * The same one level up: if a run of tiles has D affine in the index (every run of §1.5; G's
   sixes; fives whose pairs are taken along a run), four consecutive tiles oriented + − − +
-  cancel exactly; degree-r
-  dependence is cancelled by Thue–Morse blocks of 2^(r+1) tiles.
+  cancel exactly; a dependence of degree r is cancelled by Thue–Morse blocks of 2^(r+1) tiles.
 
 So the bulk of the design is balanced *by symmetry*: runs cancel in pairs (constant D, §1.5)
 or in fours, AP quads can be set to 0, and what is left to steer is a bounded number of tiles
@@ -257,13 +257,15 @@ larger side sum to more than N/2, so the matched differences (at most j of them)
 than N/2. (ii) One element s ∈ S (N/4 < s ≤ N/2): there are 2j tops. If they split j + j, the
 matched differences sum to ±s, of absolute value > N/4. Otherwise one side has at least two
 more tops (their sum exceeds N), and the matched differences, at most j − 1 of them, sum to
-more than N − N/2. In every case some matched pair differs by more than N/(4j). ∎
+more than N − N/2. (There is always a matched pair: a side without top elements would be
+empty or the single element s, and could not balance the other side.) In every case some
+matched pair differs by more than N/(4j). ∎
 (Exhaustive check, N = 48, 64, 80, 96, sizes 3 and 5: minimal spans 13, 17, 21, 25 > N/4 and
 8, 10, 12, 14 > N/8.)
 
 **Theorem N (no local design).** In any tiling of E(N) with tiles of size ≤ 7 stacked on the
-towers (so every tower of odd height contains an odd tile), at least **N/48 − O(log N)** odd tiles contain two
-top elements more than N/12 apart; if every odd tile contains an element of S (all triples;
+towers (so every tower of odd height contains an odd tile), at least **N/48 − O(log N)** odd
+tiles contain two top elements more than N/12 apart; if every odd tile contains an element of S (all triples;
 G's fives), at least N/24 − O(log N).
 
 *Proof.* An odd tile whose top elements lie in a window of length N/12 has ≥ 2 elements of S
@@ -298,8 +300,8 @@ Impossible by Theorem N (S-budget N/6 > N/8). Φ-invariance alone only forces *r
 Lemma): Φ maps a fold with centre c to a fold with centre 2c and a slide to a slide.
 
 **F4. "Equality follows from a global involution."** No involution of {1..N} exchanges the two
-sides: x ↦ N + 1 − x fixes no solution for n = 6, 7 and a sample at n = 8 (E), and inside the frame mirroring a whole
-column is not a symmetry of the exponent set. The reflections that exist are local: the fold
+sides: x ↦ N + 1 − x fixes no solution for n = 6, 7 and a sample at n = 8 (E), and inside the
+frame mirroring a whole column is not a symmetry of the exponent set. The reflections that exist are local: the fold
 is symmetric under x ↦ 2c − x (c = 7N/12: it exchanges s_i and b_i, nothing else in the
 design); every quad is symmetric about its own centre; the chain O has no distinguished centre
 for the design (the reflection about 5N/8 maps the fold's S₁ onto the free run R4). The correct
@@ -460,10 +462,11 @@ of triples leave five numbers that do not split 3 ‖ 2) — small-n effects; n 
 32, 35: no answer within 100 s (the bare model is too slow; not evidence either way). So P2 is
 confirmed only for n ≤ 22; for large n the evidence is P1.
 
-**P3 (even numbers; PAPER sketch conditional on G's Theorem G3 + TESTED small n).** For d = 2^j the loose pieces
-are harmless: the 2-adic equation becomes Σ D + j·(signed loose exponents) = 0, one more fixed
-weight on the scale (of size ≤ 3jN/2, inside the greedy hypothesis for N large). Prediction: {2, 4, …, 4n} has a power-product split for every large n,
-by the same proof. TESTED in the general model (`variants.py`, no column assumption): solvable
+**P3 (even numbers; PAPER sketch conditional on G's Theorem G3 + TESTED small n).** For
+d = 2^j the loose pieces are harmless: the 2-adic equation becomes
+Σ D + j·(signed loose exponents) = 0, one more fixed weight on the scale (of size ≤ 3jN/2,
+inside the greedy hypothesis for N large). Prediction: {2, 4, …, 4n} has a power-product split
+for every large n, by the same proof. TESTED in the general model (`variants.py`, no column assumption): solvable
 for every n in 3..16 except n = 4 (UNSAT).
 
 **P4 (other ratios; PAPER, negative).** No tower design with ratio r ≥ 3 (F6).
@@ -529,5 +532,6 @@ high (short proofs, all re-checked by `verify_u.py`); Lemma P and its special ca
   (s, v, b): both runs cancel in pairs, so the greedy only has to handle fives, sixes and
   closing quads.
 * (H) The counting lemma can be replaced by the exact digit formula c_h = ⌊N/2^(h+1)⌋ + b_(h−1).
-* (LN) Lemma P in ℕ: for the pattern + − − + (p, q ≥ 0) it is literally the displayed identity;
-  for − + + − state it as LHS·r^(bp) = RHS·r^(aq).
+* (LN) Lemma P is kernel-checked in `u/Parallelogram.lean` (ℕ statements; the pattern − + + −
+  is stated as LHS·r^(bp) = RHS·r^(aq)); it could replace the separate value tables of the
+  block quad and of the triple orders.
