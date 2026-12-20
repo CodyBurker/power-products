@@ -18,7 +18,7 @@ Neither uses its `CountSpec`/`PositionSpec`/`ParitySpec` hypotheses. The counts 
 
 ## Method (why it is fast)
 
-* `Base P` is a structure that holds the closed forms of σ, τ, the C3 bounds, log₂ and the facts
+* `PosBase P` is a structure that holds the closed forms of σ, τ, the C3 bounds, log₂ and the facts
   on p. `base_params n : 4096 ≤ n → Base (params n)`. Every other theorem is stated for an
   arbitrary `P` with `B : Base P` (namespace `Params`), so `params n` is never unfolded inside
   `omega`. Unfolding it is what caused the earlier OOM.
@@ -33,7 +33,7 @@ Neither uses its `CountSpec`/`PositionSpec`/`ParitySpec` hypotheses. The counts 
 | claim (G PROOF.md / RV) | Lean |
 |---|---|
 | 8192·(log₂N − 12) ≤ N | `log_sub12` |
-| `use n` ≠ height on ≤ 2 columns | `countP_use_ne` |
+| `use n` ≠ height on ≤ 2 columns | `pos_countP_use_ne` |
 | odd count moves ≤ j | `classCount_odd`, `oddCount_diff` |
 | C3 for `params n` (F, H, m two-sided) | `params_counts` |
 | Base facts for n ≥ 4096 | `base_params` |

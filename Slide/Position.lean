@@ -44,7 +44,7 @@ theorem use_eq_height (n k : ℕ) (h1 : k ≠ 1) (hp : k ≠ sqp n) :
   simp [use, start, h1, hp]
 
 /-- `use n` differs from `height (2n)` on at most two columns (`1` and `sqp n`). -/
-theorem countP_use_ne (n : ℕ) :
+theorem pos_countP_use_ne (n : ℕ) :
     (oddCols (2 * n)).countP (fun k => use n k ≠ height (2 * n) k) ≤ 2 := by
   have hnd : (oddCols (2 * n)).Nodup := List.Nodup.filter _ List.nodup_range'
   rw [List.countP_eq_length_filter]
@@ -103,7 +103,7 @@ theorem params_counts (n : ℕ) :
     2 * n ≤ 120 * (params n).H + 120 * ((Nat.log 2 (2 * n) + 5 - 6) / 4) + 367 ∧
     12 * (params n).m ≤ 2 * n + 12 * (Nat.log 2 (2 * n) / 4 + (Nat.log 2 (2 * n) + 2) / 4) + 24 ∧
     2 * n ≤ 12 * (params n).m + 12 * (Nat.log 2 (2 * n) / 4 + (Nat.log 2 (2 * n) + 2) / 4) + 48 := by
-  have hj := countP_use_ne n
+  have hj := pos_countP_use_ne n
   have ha := count_adjusted (2 * n) 2 (use n) hj
   have ho := oddCount_diff (use n) (height (2 * n)) (oddCols (2 * n)) 2 hj
   have hodd := count_odd (2 * n)
@@ -113,12 +113,12 @@ theorem params_counts (n : ℕ) :
 
 /-! ## Fact lemmas
 
-`Base P` collects what the position inequalities use about the parameters, in a form without
+`PosBase P` collects what the position inequalities use about the parameters, in a form without
 truncated subtraction; `base_params` proves it for `params n`, `4096 ≤ n`. The theorems of §2–§5
-are stated for an arbitrary `P` with `Base P` (so `omega` never sees `params n` unfolded) and
+are stated for an arbitrary `P` with `PosBase P` (so `omega` never sees `params n` unfolded) and
 instantiated for `params n` at the end. -/
 
-structure Base (P : Params) : Prop where
+structure PosBase (P : Params) : Prop where
   n4096 : 4096 ≤ P.n
   sig : P.σ = 2 * ((2 * P.n / 4 + 1) / 2) + 1
   tau : P.τ + 1 = 2 * ((2 * P.n / 2 + 1) / 2)
@@ -137,7 +137,7 @@ structure Base (P : Params) : Prop where
   pp2 : P.n < P.p * P.p + 4 * P.p + 4
   psq : Nat.sqrt P.n ≤ P.p + 1
 
-theorem base_params (n : ℕ) (hn : 4096 ≤ n) : Base (params n) := by
+theorem base_params (n : ℕ) (hn : 4096 ≤ n) : PosBase (params n) := by
   have hc := params_counts n
   have hl : 13 ≤ Nat.log 2 (2 * n) :=
     (Nat.le_log_iff_pow_le (by norm_num) (by omega)).2 (by norm_num; omega)
@@ -181,7 +181,7 @@ theorem flags (P : Params) :
 /-! ## 2. Honesty of the truncated operations, P1–P7, the block order -/
 
 namespace Params
-variable {P : Params} (B : Base P)
+variable {P : Params} (B : PosBase P)
 include B
 
 /-- linear facts on `σ`, `τ` and the flags (no `mod`, no case splits for `omega`) -/
@@ -211,7 +211,7 @@ theorem lin : 4096 ≤ P.n ∧ 13 ≤ P.tl ∧ 8192 * P.tl ≤ 2 * P.n + 98304 �
 
 set_option hygiene false in
 /-- the linear facts as hypotheses -/
-macro "base" : tactic => `(tactic| (obtain ⟨_l1, _l2, _l3, _l4, _l5, _l6, _l7, _l8, _l9, _l10⟩ := lite B; obtain ⟨_b1, _b2, _b3, _b4, _b5, _b6, _b7, _b8, _b9⟩ := lin B))
+local macro "lc_base" : tactic => `(tactic| (obtain ⟨_l1, _l2, _l3, _l4, _l5, _l6, _l7, _l8, _l9, _l10⟩ := lite B; obtain ⟨_b1, _b2, _b3, _b4, _b5, _b6, _b7, _b8, _b9⟩ := lin B))
 
 /-- `S` honest: `σ + 2 ≤ τ`, `2S + σ = τ + 2` -/
 theorem honest_S : P.σ + 2 ≤ P.τ ∧ 2 * P.S + P.σ = P.τ + 2 := by
@@ -223,7 +223,7 @@ theorem honest_S : P.σ + 2 ≤ P.τ ∧ 2 * P.S + P.σ = P.τ + 2 := by
 theorem honest_c : P.c + P.m + P.ε + P.h + P.ι = P.S := by
   have key : P.m + P.ε + P.h + P.ι ≤ P.S := by
     have := (honest_S B).2
-    base; linarith
+    lc_base; linarith
   have : P.c = P.S - (P.m + P.ε + P.h + P.ι) := rfl
   omega
 
@@ -231,7 +231,7 @@ theorem honest_c : P.c + P.m + P.ε + P.h + P.ι = P.S := by
 theorem honest_a : P.a + P.ι + P.c = P.m := by
   have key : P.ι + P.c ≤ P.m := by
     have := (honest_S B).2; have := honest_c B
-    base; linarith
+    lc_base; linarith
   have : P.a = P.m - P.ι - P.c := rfl
   omega
 
@@ -255,45 +255,45 @@ theorem clean : 2 * P.S + P.σ = P.τ + 2 ∧ P.c + P.m + P.ε + P.h + P.ι = P.
 
 set_option hygiene false in
 /-- `base` and `clean` as hypotheses -/
-macro "cbase" : tactic => `(tactic| (obtain ⟨_c1, _c2, _c3, _c4, _c5, _c6, _c7, _c8, _c9, _c10, _c11, _c12, _c13, _c14, _c15, _c16⟩ := clean B; base))
+local macro "lc_cbase" : tactic => `(tactic| (obtain ⟨_c1, _c2, _c3, _c4, _c5, _c6, _c7, _c8, _c9, _c10, _c11, _c12, _c13, _c14, _c15, _c16⟩ := clean B; lc_base))
 
 /-! ### P1–P7 (G's PROOF.md §4.2), by `linarith` from the linear facts -/
 
 /-- **P2** `a − F ≥ 1` (the A-triples exist; the parity switch triple `i = F`) -/
 theorem pos_P2 : P.F + 1 ≤ P.a := by
-  cbase; linarith
+  lc_cbase; linarith
 
 /-- **P3** `F ≥ 2` (the domino `D`) -/
 theorem pos_P3 : 2 ≤ P.F := by
-  base; linarith
+  lc_base; linarith
 
 /-- **P1** `c ≥ 2p + 3` and `c ≥ 2⌊√n⌋ + 1` (the square in R1); also `n ≤ 16c`, `96 ≤ c` -/
 theorem pos_P1 : 2 * P.p + 3 ≤ P.c ∧ 2 * Nat.sqrt P.n + 1 ≤ P.c ∧ P.n ≤ 16 * P.c ∧ 96 ≤ P.c := by
   have hp := B.p64; have hs := B.psq
-  cbase
+  lc_cbase
   refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
 /-- **P4** `|R2| ≥ 0`: `r2Start ≤ y0` (with margin: `r2Start + 400 ≤ y0`) -/
 theorem pos_P4 : P.r2Start + 400 ≤ P.y0 := by
-  cbase; linarith
+  lc_cbase; linarith
 
 /-- **P5** `|R3| ≥ 4`: `r3Start + 8 ≤ bLow` (with margin `+ 600`) -/
 theorem pos_P5 : P.r3Start + 608 ≤ P.bLow := by
-  cbase; linarith
+  lc_cbase; linarith
 
 /-- R4: `r4Start + 2θ + 400 ≤ N + 1` (so `|R4| ≥ 200`) -/
 theorem pos_r4 : P.r4Start + 2 * P.θ + 400 ≤ 2 * P.n + 1 := by
-  cbase; linarith
+  lc_cbase; linarith
 
 /-- **P6** `|W| ≥ 3`: `2H + 3 ≤ c + h + ι` -/
 theorem pos_P6 : 2 * P.H + 3 ≤ P.c + P.h + P.ι := by
-  cbase; linarith
+  lc_cbase; linarith
 
 /-- **P7** `|R4| ≥ 2F − |W| + 3`, with `|R4| = (N + 1 − 2θ − r4Start)/2`, `|W| = c + h + ι − 2H`:
 `2·(2F + 3 + 2H) + r4Start + 2θ ≤ N + 1 + 2(c + h + ι)` -/
 theorem pos_P7 : 2 * (2 * P.F + 3 + 2 * P.H) + P.r4Start + 2 * P.θ ≤
     2 * P.n + 1 + 2 * (P.c + P.h + P.ι) := by
-  cbase; linarith
+  lc_cbase; linarith
 
 /-! ### Honest run lengths and the block order on both chains -/
 
@@ -401,7 +401,7 @@ theorem pairs_enough : P.F ≤ P.pairs4.length + 2 * P.apA.length := by
   have e3 : P.r4Len ≤ 4 * (P.r4Len / 2 / 2) + 3 := by omega
   have hF : 2 * P.F + 12 ≤ P.r2Len + P.r4Len := by
     obtain ⟨h1, -, h3, -⟩ := honest_runs B
-    cbase; linarith
+    lc_cbase; linarith
   omega
 
 /-- **The bank** (numeric): `K ≥ 2`, `4(c + h + ι) ≤ 10K`, `6n ≤ 10K + 4c(c + h + ι)`
@@ -422,7 +422,7 @@ theorem bank_numeric :
       have e3 : 4 * (P.r4Len / 2 / 2) + 3 ≥ P.r4Len := by omega
       have hk' : 2 * P.recuts ≤ P.F := hk
       obtain ⟨h1, h2, h3, -⟩ := hr
-      cbase; linarith
+      lc_cbase; linarith
     omega
   refine ⟨by omega, by omega, ?_⟩
   have : 6 * P.n ≤ P.c * (4 * (P.c + P.h + P.ι)) := by
