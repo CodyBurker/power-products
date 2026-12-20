@@ -96,6 +96,14 @@ def bankQuads (Fs : List Block) (bank : List ℕ) : List Block :=
 def chosen (Fs Qa : List Block) (bank : List ℕ) : List (Block × Block) :=
   Fs.zip (turned Fs) ++ Qa.zip (bankQuads Fs bank)
 
+/-- the same with given signs `sg` (for `Fs`) and coins `cs` (for the bank): used only by
+VARIANT examples whose signs are not the greedy's -/
+def chosenWith (sg cs : List ℤ) (Fs Qa : List Block) (bank : List ℕ) : List (Block × Block) :=
+  Fs.zip (List.zipWith orientB sg Fs) ++ Qa.zip (List.zipWith apOrderFor bank cs)
+
+theorem chosen_eq_chosenWith (Fs Qa : List Block) (bank : List ℕ) :
+    chosen Fs Qa bank = chosenWith (signs Fs) (coins Fs bank) Fs Qa bank := rfl
+
 /-- the chosen version of a canonical block -/
 def lookupB (tbl : List (Block × Block)) (b : Block) : Block :=
   match tbl.find? (fun p => p.1 == b) with
