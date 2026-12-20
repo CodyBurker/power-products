@@ -64,3 +64,28 @@ free (B's polytope), so these scripts are superseded.
 - verify_all.py: 256/256 (transition, r', class mod 128) cases verified at 21 values each,
   2^12..2^30; interior blocks also with shifts ±1. small.py: direct check N' ∈ [344, 1200).
 - Written up in RULES_T.md. Open: terminal lemma n ≡ 1, base window.
+
+## 2026-12-20 — Agent D2 (successor of D), round 2
+
+- Setup: branch exp/beauty-d (worktree branch d2-work, pushed to exp/beauty-d), master merged.
+- Orchestrator input 1 (interval designs): **Run Lemma** PAPER + `runlemma.py` (1200 random runs of
+  every family, exact). Caveat found: G's run lengths do not commute with Φ (m(2N) − 2m(N) up to 23
+  at N ≈ 2^37, growing like log N) — same shape, different parameters.
+- `endmap.py`: End Lemma map, every residue vector of end lengths, lifts ≤ r + 4, two sizes per
+  class (affine ⇒ whole class). Class 0: 192 OK, 64 NONE = exactly (r_Olo, r_Ohi) both odd (the last
+  4 parity rows hit the 600 s limit, recorded as 'NONE (unknown seen)'); class 1: 256/256; class 3:
+  192 = parity prediction, 0 mismatches; class 2 (parity-excluded rows skipped): 102 OK, 128 parity,
+  **26 NONE beyond parity** (Chi-odd fives need long spans in class 2; larger lifts OPEN; none of
+  them is a recursion row).
+- Parity lemma = D's NEG: the four rows out of n ≡ 1 are exactly the end-parity-excluded vectors.
+- `rows.py`: 16 rows re-derived with the fewest odd tiles, checked on whole classes N' mod 8
+  (mod 16 with a site) at 33 sizes 2^10..2^40 → PAPER. γ(T) = (n3, n5) depends only on the
+  transition: 0→0 (1,0), 0→1 (0,0), 1→2 (0,2), 1→3 (0,2), 2→0 (1,0), 2→1 (1,1), 3→2 (0,1),
+  3→3 (0,2). Bulk inventory doubles exactly; K_p = 2, K_q = 4.
+- Every tile of the rows = domino quad, chord s_{c−i}+s_{c+i}=v_c, or an α-relation with its defect
+  paid by a domino ("dominoes pay defects").
+- Terminal (n ≡ 1): `terminal.py` square move: e near p², special piece = chord around e
+  ((e−1)+(e+1) = 2e or (e−4)+(e+4) = 2e), one domino quad, one defect five, z at the high end.
+  First run (`terminal_out_run1.txt`): 6 of 16 alignments for 0→1 r=(0,1,0,1) found, 0 NONE, then
+  stopped (too slow); rerun with a restricted search.
+- Q(n) and base window written in RULES_T §7. X: no counterexamples reported (f91f49b).

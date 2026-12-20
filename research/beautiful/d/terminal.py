@@ -112,11 +112,15 @@ if __name__ == '__main__':
             for aO in range(4):
                 for aC in range(4):
                     found = None
-                    for J in sorted(itertools.product(range(2), repeat=4), key=sum):
+                    for J in ((0, 0, 1, 0), (0, 0, 0, 0), (1, 0, 1, 0), (0, 0, 1, 1), (0, 1, 1, 0)):
                         g = tuple(ri + 4 * j for ri, j in zip(r, J))
                         for lo, lc in ((4, 4), (8, 4), (4, 8), (8, 8)):
-                            res = [solve(N, P2, g, lo, lc, aO, aC) for N, P2 in pts]
-                            if all(isinstance(x, tuple) for x in res):
+                            res = []
+                            for N, P2 in pts:
+                                res.append(solve(N, P2, g, lo, lc, aO, aC, timeout=8.0))
+                                if not isinstance(res[-1], tuple):
+                                    break
+                            if len(res) == 3 and all(isinstance(x, tuple) for x in res):
                                 found = (g, lo, lc, res[0])
                                 break
                         if found:

@@ -160,3 +160,45 @@ polytope (to be built, e.g. by Agent G's explicit tiling with the reserves impos
   placement-dependent item besides the n ≡ 1 special piece). F's alternative (drop the top cell of
   column 1 instead) is not used by this table.
 - **Terminal n ≡ 1**: TERMINAL.md.
+
+## 7. The invariant Q(n) in full, and the base window (Agent D2, task 3)
+
+**Q(n)** (N = 2n): a state consisting of
+1. (T) a partition into zero-sum tiles of sizes 3, 4, 5 of E(N) minus the free part:
+   n ≡ 0, 3 (mod 4): one free z (the pair 1^z; z odd iff n ≡ 4, 7 mod 8, F); n ≡ 2 (mod 8): nothing
+   free, the number 1 is in a tile; n ≡ 6 (mod 8): 1 is a loose exponent on a column-1 cell; n ≡ 1:
+   the pre-gadget (two free exponents, B's "virtual cell on top of column 1"), or, at the target
+   only, the terminal square (TERMINAL.md);
+2. at the four chain ends: the gadget of the last transition T (a row of `rows_out.txt`, sizes g),
+   then at least one run quad (reserve); for n ≡ 1 also the eighth-site reserves (≥ 2 run quads on
+   each side of 5N/8 in O and 7N/8 in C); for a target n_target ≡ 1, the ancestor windows of the
+   square (TERMINAL §4) inside run quads;
+3. Agent C's ladder (AP quads of steps 2, 4, …, 2^J, J with 2^J ≥ 3N/40 + 1; two per step, or one
+   when no parity switch is needed) in the bulk, disjoint from the reserves; under the step the
+   rungs are split (a step-d rung has two step-2d rungs as children) and the step-2 rung is re-cut
+   from a reserve;
+4. (C) the inventory (p, q) = 2^k (p, q)_bulk + γ(T) (§6) packs exactly with B's margins
+   (EXACT.md, Theorem E; Theorem R with K_p = 2, K_q = 4).
+Then Q(n) ⇒ Q(2n) ∧ Q(2n+1): split the bulk, re-cut reserves, tile the new gadget by the row of the
+new transition (PAPER for the 16 rows, `rows.py`); (C) by Theorem R; (L) by C's balance lemma, which
+needs only the ladder and is memoryless. For n_target ≡ 1 the last step uses the terminal gadget.
+
+**What the base window [n₀, 2n₀ + 1] must contain.** For every n in it, a state Q(n) as above.
+Lower bounds on n₀ (honest):
+- gadget room: the rows' windows plus reserves are disjoint for N' ≥ 344 (D's `small.py` for D's
+  sizes; my rows: see LOG); so n₀ ≥ 172;
+- packing: B's Theorem R threshold with K_p = 2, K_q = 4 (B: K = 12 gave N₀ ≈ 2^14; to be redone by
+  B with the γ table);
+- small-N facts: at N = 64, 128 the inventory is forced and a ladder cannot exist (X), so n₀ is
+  certainly above 64.
+Sources for the base states: (a) direct CP-SAT per n (X's engine realized N = 256, 260, 262 with an
+exact check); this needs ~n₀ solves; (b) Agent G's explicit design (valid for 2n ≥ 6352), modified
+so that the four chain ends carry run quads (G's design has A-triples at Olo/Clo and C-triples at
+Chi; shifting each run inward by one quad costs O(1) in inequalities that have margins of order N).
+Honest assessment: with (b) the base window is n₀ = 3176 and then G's design already covers every
+n ≥ 3176 directly, so the recursion is not needed for existence; it explains the scale-invariance.
+A small base (n₀ of a few hundred) would make the recursion an independent proof; it needs (a).
+
+**Agent X's counterexamples.** X's SUMMARY/LOG (exp/beauty-x, f91f49b) report no counterexample to
+the rules of this file; the small-N facts above (forced inventory at N = 64, 128; no class-1 gadget
+column at N = 66, 130) concern the base, not the step.
