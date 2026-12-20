@@ -67,3 +67,4 @@
 197 5 FAIL free sixes: O-block not available
 241 1 FAIL free sixes: O-block not available
 245 5 FAIL free sixes: O-block not available
+range 3..8000: 7929 ok, 69 failures; last failure 245; leftovers histogram {0: 136, 1: 532, 2: 1334, 3: 400, 4: 875, 5: 1872, 6: 1919, 7: 264, 8: 337, 9: 260}

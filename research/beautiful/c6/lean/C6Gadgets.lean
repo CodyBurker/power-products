@@ -108,3 +108,41 @@ end PowerProducts.C6
 #print axioms PowerProducts.C6.twoTriple_ssum
 #print axioms PowerProducts.C6.even_odd_count_of_ssum_zero
 #print axioms PowerProducts.C6.exists_base_off_frame
+
+namespace PowerProducts.C6
+
+open PowerProducts PowerProducts.TileFrame
+
+/-- A leftover exponent `e` alone on the cell `2^j` of column 1 (no zero sum needed there). -/
+def pursePiece (j e : ℕ) : Piece := ⟨[(2 ^ j, e)], [], 0, j * e⟩
+
+theorem pursePiece_valid (j e : ℕ) : (pursePiece j e).Valid := by
+  simp [pursePiece, Piece.Valid, ← pow_mul]
+
+@[simp] theorem pursePiece_excess (j e : ℕ) : (pursePiece j e).excess = (j : ℤ) * e := by
+  simp [pursePiece, Piece.excess]
+
+/-- the same piece on the other side of the equation -/
+def pursePiece' (j e : ℕ) : Piece := ⟨[], [(2 ^ j, e)], j * e, 0⟩
+
+theorem pursePiece'_valid (j e : ℕ) : (pursePiece' j e).Valid := by
+  simp [pursePiece', Piece.Valid, ← pow_mul]
+
+@[simp] theorem pursePiece'_excess (j e : ℕ) : (pursePiece' j e).excess = -((j : ℤ) * e) := by
+  simp [pursePiece', Piece.excess]
+
+/-- the coin square on the other side of the equation -/
+def coinSquare' (p e : ℕ) : Piece := ⟨[(p, e - 2), (2 * p, e + 2)], [(p ^ 2, e)], 0, e + 2⟩
+
+theorem coinSquare'_valid (p e : ℕ) (he : 2 ≤ e) : (coinSquare' p e).Valid := by
+  have h := coinSquare_valid p e he
+  simp only [coinSquare, coinSquare', Piece.Valid] at h ⊢
+  exact h.symm
+
+@[simp] theorem coinSquare'_excess (p e : ℕ) : (coinSquare' p e).excess = (e : ℤ) + 2 := by
+  simp [coinSquare', Piece.excess]
+
+end PowerProducts.C6
+
+#print axioms PowerProducts.C6.pursePiece_valid
+#print axioms PowerProducts.C6.coinSquare'_valid

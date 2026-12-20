@@ -82,3 +82,4 @@
 437 5 FAIL coin square: 361 is not available
 441 1 FAIL coin square: 361 is not available
 445 5 FAIL coin square: 361 is not available
+range 3..8000: 7914 ok, 84 failures; last failure 445; leftovers histogram {0: 136, 1: 532, 2: 1331, 3: 400, 4: 874, 5: 1868, 6: 1910, 7: 266, 8: 337, 9: 260}

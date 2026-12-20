@@ -32,3 +32,17 @@ First thoughts (paper, before any computation):
   at isolated n (last 549 for 3/4); R1 pick fails exactly when R1 has no odd square (last 437).
   Not better yet; recorded as open.
 * INITIAL.md written.
+
+## 05:00–05:10 UTC — Lemma R in Lean; the PURSE candidate
+
+* `lean/C6Rigid.lean` [LEAN]: `bases_in_frame_of_columnBalanced` (column-balanced ⇒ every base is a
+  frame base), `not_columnBalanced_of_mod4_eq_one` (n ≡ 1 mod 4: no column-balanced solution),
+  `bases_eq_frame_of_columnBalanced` (n ≡ 0, 3 mod 4: bases = frame). Axioms standard, no sorry.
+* `lean/C6Gadgets.lean` [LEAN] extended: `pursePiece_valid` ((2^j)^e alone, excess j·e),
+  `coinSquare'` (other side).
+* New candidate **PURSE** (`scripts/build_purse.py`): column 1 needs no zero sums, so it takes
+  whatever is left over ("pair up; the odd one out goes to column 1"). No n mod 8, no bit h, no
+  window quad, no loose-exponent rule, no 1-triple, no 1^(2^t), no hole pair, no parity proofs.
+  d = +1: 2^t is a leftover; d = −1: coin square, always upward (p², p²+2, p²+4, p²+6), p² ≤ 3n/2.
+  TESTED to 1500: classes n ≢ 1 (mod 4) work for every n ≥ 107; class n ≡ 1 (mod 4) for n ≥ 250
+  (pick 3n/2) or ≥ 446 (pick n − 8). Long sweeps to 8000 running.
