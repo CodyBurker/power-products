@@ -1,0 +1,21 @@
+range 30001..1000000 step 9973: 98 values of n, ALL CHECKS PASSED
+  window quad used 49 times; parity switch 38 times; max re-cut blocks k = 4156; hole pair by n mod 8: {1: 13, 6: 0, 3: 0, 0: 0, 5: 0, 2: 0, 7: 0, 4: 0}
+  min hsmall margin (10K + sum_small - M, M = 15N) = 56733617; min (10K - kappa) = 14992
+  exact minimum margins (value, n): {'B1': (14992, 30001), 'B2': (2498, 30001), 'B3': (626, 30001), 'P1': (2154, 30001), 'P2': (1499, 30001), 'P3': (995, 30001), 'P4': (2492, 30001), 'P5': (2994, 30001), 'P6': (1497, 30001), 'P7': (2504, 30001)}
+EXIT 0
+1000000 ok
+range 999993..1000000 step 1: 8 values of n, ALL CHECKS PASSED
+  window quad used 4 times; parity switch 2 times; max re-cut blocks k = 4166; hole pair by n mod 8: {1: 1, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 0: 0}
+  min hsmall margin (10K + sum_small - M, M = 15N) = 63986353009; min (10K - kappa) = 499964
+  exact minimum margins (value, n): {'B1': (499964, 999993), 'B2': (83328, 999993), 'B3': (20831, 999994), 'P1': (81331, 999994), 'P2': (49996, 999997), 'P3': (33330, 999993), 'P4': (83324, 999997), 'P5': (99994, 999993), 'P6': (49997, 999993), 'P7': (83324, 999994)}
+EXIT 0
+range 524281..524296 step 1: 16 values of n, ALL CHECKS PASSED
+  window quad used 8 times; parity switch 7 times; max re-cut blocks k = 2185; hole pair by n mod 8: {1: 2, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 0: 0}
+  min hsmall margin (10K + sum_small - M, M = 15N) = 17579821475; min (10K - kappa) = 262090
+  exact minimum margins (value, n): {'B1': (262090, 524281), 'B2': (43683, 524281), 'B3': (10919, 524282), 'P1': (42237, 524282), 'P2': (26210, 524293), 'P3': (17474, 524281), 'P4': (43682, 524293), 'P5': (52418, 524281), 'P6': (26209, 524281), 'P7': (43676, 524282)}
+EXIT 0
+range 262137..262152 step 1: 16 values of n, ALL CHECKS PASSED
+  window quad used 8 times; parity switch 3 times; max re-cut blocks k = 1093; hole pair by n mod 8: {1: 2, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 0: 0}
+  min hsmall margin (10K + sum_small - M, M = 15N) = 4390314711; min (10K - kappa) = 131006
+  exact minimum margins (value, n): {'B1': (131006, 262137), 'B2': (21837, 262137), 'B3': (5458, 262146), 'P1': (20817, 262146), 'P2': (13102, 262141), 'P3': (8736, 262137), 'P4': (21836, 262141), 'P5': (26202, 262137), 'P6': (13101, 262137), 'P7': (21834, 262146)}
+EXIT 0

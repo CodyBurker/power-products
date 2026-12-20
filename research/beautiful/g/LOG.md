@@ -136,4 +136,4 @@ was ~23:15–23:30 UTC)
   LN's block orders; M = 15N). Realigned proof_check.py, bounds.py (B3 for M = 15N; P7 now only
   |R4| ≥ 0) and PROOF.md §3.2, §5.3–§5.5, §7, §8, §9. Sweep [4096, 30000] rerun: all pass.
   Binding margin now B3 (69.8 at N = 8192).
-
+* Samples to 10^6 (138 values) and every n in [2048, 4095]: all pass (Layout-aligned).

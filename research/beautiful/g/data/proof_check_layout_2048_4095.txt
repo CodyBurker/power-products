@@ -1,0 +1,7 @@
+3000 ok
+4000 ok
+range 2048..4095 step 1: 2048 values of n, ALL CHECKS PASSED
+  window quad used 1024 times; parity switch 1024 times; max re-cut blocks k = 17; hole pair by n mod 8: {0: 0, 1: 256, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+  min hsmall margin (10K + sum_small - M, M = 15N) = 203083; min (10K - kappa) = 972
+  exact minimum margins (value, n): {'B1': (972, 2057), 'B2': (164, 2057), 'B3': (40, 2050), 'P1': (77, 2050), 'P2': (98, 2053), 'P3': (66, 2048), 'P4': (160, 2069), 'P5': (198, 2049), 'P6': (99, 2049), 'P7': (160, 2058)}
+EXIT 0

@@ -763,8 +763,8 @@ only. Every numbered statement is an `assert` with its number. Nothing is retrie
 | run | range | result | completion line |
 |---|---|---|---|
 | main (Layout-aligned) | every n in [4096, 30000], all n mod 8 | ALL CHECKS PASSED (25905 values) | data/proof_check_layout_4096_30000.txt: "range 4096..30000 step 1: 25905 values of n, ALL CHECKS PASSED", "EXIT 0" |
-| samples | n = 30001 + 9973j ≤ 10^6; [999993, 10^6]; [524281, 524296]; [262137, 262152] | see file (rerun after a timeout kill) | data/proof_check_layout_samples.txt |
-| below threshold | every n in [2048, 4095] | see file | data/proof_check_layout_2048_4095.txt |
+| samples | n = 30001 + 9973j ≤ 10^6 (98 values); [999993, 10^6]; [524281, 524296]; [262137, 262152] | ALL CHECKS PASSED (138 values) | data/proof_check_layout_samples.txt: four "ALL CHECKS PASSED" lines, each "EXIT 0" (first attempt killed by the background time limit, rerun) |
+| below threshold | every n in [2048, 4095] | ALL CHECKS PASSED (2048 values; min margin B3 = 40) | data/proof_check_layout_2048_4095.txt: "range 2048..4095 step 1: 2048 values of n, ALL CHECKS PASSED", "EXIT 0" |
 | superseded first version (ed67f59; G's own closure choices) | every n in [4096, 30000] | ALL CHECKS PASSED | data/proof_check_4096_30000.txt |
 | margins | `bounds.py` (13), (12), (12 --sharp) | ALL INEQUALITIES PROVED FOR N ≥ 8192 (and ≥ 4096) | stdout, reproduced in §4.2/§7.3 |
 
