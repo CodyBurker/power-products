@@ -1,0 +1,5 @@
+'PowerProducts.D6.K.k_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.D6.K.k_room_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.D6.K.B.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.D6.K.Q.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.D6.K.B.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
