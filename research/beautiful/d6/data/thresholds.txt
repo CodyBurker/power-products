@@ -1,0 +1,12 @@
+('F_lt_a', 'C3') 463
+('F_lt_a', 'intrinsic') 151
+('c_pos', 'C3') 106
+('c_pos', 'intrinsic') 66
+('r23', 'C3') 575
+('r23', 'intrinsic') 175
+('r4', 'C3') 418
+('r4', 'intrinsic') 178
+('sq(4p+3)', 'C3') 769
+('sq(4p+3)', 'intrinsic') 661
+('w', 'C3') 357
+('w', 'intrinsic') 127
