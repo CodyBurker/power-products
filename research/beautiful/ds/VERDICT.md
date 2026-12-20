@@ -75,9 +75,17 @@ Full statement, comparison list and the n = 64 example: `CANDIDATE_Q4.md`.
 **Parities.** None in the main line: all window values are even powers of 2 and the table's
 remainders are even, so the remainder before the coins is even (observed ≤ 8); two coins reach
 every even value up to 20. The number of B-columns mod 4 decides whether one six
-(windows 0, 2, 6 against 1, 3, 4) and one three (two O′-windows against one V-window) are used.
+(windows 0, 2, 6 against 1, 3, 4) and one three (first and third O′-window against the second
+V-window: s + (s + 16) = 2s + 16) are used; with the present table 26 of 32 classes use one.
 The count of leftovers at the top of each run (lengths mod 4) and the alignment of the windows
 at the two zone borders of O′ depend on n mod 32; this is the table.
+
+Alignment (PAPER + TESTED, 46400 cases): with L members of O′ below the least cell 3c, cutting
+from the bottom gives symmetric windows iff L ≡ 0, 2 (mod 4), or L ≡ 1 and the number of
+B-columns is even.
+
+**The lemma behind it** (LEAN, `Q4Parallelogram.lean`): if α·δ = β·γ and a + d = b + c′ then
+α^a δ^d = β^b γ^c′ · (β/α)^(d−b) (γ/α)^(d−c′); the factor depends on the two shapes only.
 
 **Positions and margins.** There are no position inequalities. The one capacity statement:
 the windows of O′ and V that lie in blocks of four are at least as many as the B-columns.

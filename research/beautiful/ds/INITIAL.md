@@ -59,8 +59,13 @@ columns, in `CANDIDATE_Q4.md` §4), both kernel-checked as solutions.
 
 1. A rule for Q4's end game (for n ≡ 0, 1 mod 4 only a parity condition is needed, so a rule
    looks reachable; for n ≡ 2, 3 mod 4 the rows use end quads).
-2. Paper proof of Q4's alignment statement (windows across the two zone borders of O′).
-3. Whether the six and the three can go: with the number of B-columns forced to a multiple of
-   4, 28 of 32 classes still have a row, but with more end quads (relocation so far).
+2. Q4's alignment statement: for O′ it is now a lemma with a short reason (PAPER; TESTED in
+   46400 cases, `CANDIDATE_Q4.md` §6); for M with strays it is open.
+3. Whether the six and the three can go. They are used in most classes (the three in 24 of 32).
+   With the number of B-columns forced to a multiple of 4, 28 of 32 classes still have a row,
+   but with more end quads; n ≡ 3 (mod 8) has none in the search space (relocation so far).
+4. The one lemma behind Q4 (LEAN, `Q4Parallelogram.lean`): if α·δ = β·γ and a + d = b + c′,
+   then α^a δ^d and β^b γ^c′ differ by a factor that depends on the two shapes only. It also
+   gives a "box" variant for the short columns (two columns wrong by exactly 9/4), not tested.
 
 I have not committed to SS; Q4 is the more fundamental candidate.

@@ -143,3 +143,21 @@ for a general base t (`window_A_gen` …) and then read at t = 2 with `norm_num`
 ## 14. Not done
 * No paper proof of Q4's alignment, block count or remainder bound; no rule for the table.
 * No Lean beyond identities and example solutions.
+
+## 15. Later on Q4
+* The three is a fixed rule: O′-windows 0 and 2 against V-window 1 (least members s, s + 16,
+  2s + 16; V begins at 2s). Checked: the first-match lookup returned (0, 2, 1) for every n in
+  [155, 6000) and every class that uses it. `three_of` now is this rule; sweep [8, 12000]
+  re-run with identical result (11887 ok, 106 failures, last 154); samples re-run.
+* Use of the B-groups with the present table (n = 640..671): number of B-columns ≡ 0 (mod 4)
+  in 6 classes, ≡ 1 in 14 (three + six), ≡ 2 in 2 (six), ≡ 3 in 10 (three).
+* Alignment lemma for O′ (CANDIDATE_Q4.md §6): predicted against `cut_all` for n ∈ [100, 3000),
+  j ∈ 0..3, bO ∈ 0..3: 46400 cases, 0 mismatches.
+* Fours only, wide search for n ≡ 3 (mod 8) (n = 643, 651, 659, 667): not found. There the j
+  that makes the number of B-columns a multiple of 4 gives L ≡ 3 (mod 4), the one bad case.
+* `Q4Parallelogram.lean`: the parallelogram lemma ((αδ)^d = (βγ)^d), the column as a special
+  case, the box identity; compiles (propext).
+* Column 1 can balance itself only if 1 + … + k1 is even (k1 = 3, 4); that is why n ≡ 2, 3
+  (mod 4) need 2^8 or the twisted window.
+* Capacity of the sign-greedy (estimate, not used): the A-windows carry about 1.6 N in total
+  (M: N, V: N/2, O′: N/8), so a head charge of order N could be absorbed; no head needs it.

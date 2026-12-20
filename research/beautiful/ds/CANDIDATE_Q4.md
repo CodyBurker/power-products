@@ -65,9 +65,12 @@ M (16,16,16) → 2^64; with strays (8,8,8) → 2^32.
 - *Prime 3* lives in the B-columns only. The B-columns take windows from the bottom of O′ (then
   V) in blocks of four consecutive windows of one shape, sides + − − +; both charges of the
   block cancel (`DS.Q4.four_cancel`). When the number of B-columns is not a multiple of 4: one
-  **six** (windows 0, 2, 6 against 1, 3, 4 of seven consecutive ones, `six_cancel`) for a
-  remainder 2, and one **three** (two O′-windows against one V-window with a + a′ = a″; 8 + 8 = 16,
-  `three_cancel`) for an odd number.
+  **three** for an odd number — the first and the third window of O′ against the second window
+  of V; their least members are s, s + 16 and 2s + 16, because V begins at twice the beginning
+  of O′ (8 + 8 = 16 for the powers of two, `three_cancel`) — and then one **six** (windows
+  0, 2, 6 against 1, 3, 4 of seven consecutive ones, `six_cancel`) if two columns remain mod 4.
+  These are not rare: with the present table the three is used in 24 of the 32 classes and
+  the six in 16; only 6 classes use fours alone.
 - *Prime 2*: every other window goes to an A-column. From the largest charge down (2^64, 2^16,
   2^14, 2^10, 2^8), each window goes on the lighter side; the remainder is even and at most 8 in
   absolute value (every n ∈ [155, 3000)); two coins reach every even value up to 20 (TESTED;
@@ -85,6 +88,10 @@ row is one identity. The four kinds of row:
 | 1 | 1^z · 2^a · 16^d = 4^b · 8^c (a + 4d = 2b + 3c) | none of 8 |
 | 2 | 1^4 · 2^8 — the 2^8 pays one unpaired window | 6 of 8 (2 to 4 quads) |
 | 3 | 1^z · 2^8 · 4^N against the *twisted* top window (2c)^(N−7) (8c)^(N−1) = c^(N−3) (4c)^(N−5) · 4^N (`DS.Q4.twisted`) | 4 of 8 (one more quad) |
+
+Why n ≡ 2, 3 (mod 4) differ (PAPER): column 1 holds the cells 2^1 … 2^k1 with exponents near N,
+so it can balance itself only if 1 + 2 + … + k1 is even (1 + 2 = 3; 1 + 4 = 2 + 3). For
+k1 = 1, 2 it cannot, and something must pay: 2^8 = one window, or the twisted window.
 
 Examples of rows: n ≡ 0 (32): 1^(N−32) · 2^(N−48) · 4^N = 8^(N−16); n ≡ 4 (32):
 1^(N−1) · 2^N · 4^(N−3) = 8^(N−2); n ≡ 2, 18 (32): 1^4 · 2^8 and nothing else.
@@ -190,8 +197,16 @@ coins. No exact check ever failed on a built solution; every failure is a refuse
 Smallest precise statements that are open (all TESTED, none proved):
 
 1. **Alignment.** For every n ≥ 155, with the row of n mod 32, each run minus the row's
-   leftovers splits into windows with a + d = b + c′ (the only danger: a window that straddles
-   a zone border of O′ with gaps (2,2,4) or (4,2,2), and the strays in M).
+   leftovers splits into windows with a + d = b + c′. For O′ this is now a lemma (PAPER, and
+   TESTED against the cutter for all n ∈ [100, 3000), j ≤ 3, 0–3 bottom members removed: 46400
+   cases, no mismatch): *let L be the number of members of O′ below the least cell 3c. Cutting
+   from the bottom gives symmetric windows iff L ≡ 0 or 2 (mod 4), or L ≡ 1 (mod 4) and the
+   number of B-columns is even.* Reason: the gaps are 2…2, 4, (2, 4)…2, 4, 2…2; with L even
+   the pairs of neighbours at distance 2 survive both borders and any two adjacent pairs are a
+   window; with L odd the pairs at the border have distance 4 and close again at the upper
+   border only if the middle zone has the right parity. What remains open is the same
+   statement for M with its strays (top of the run only) and that L mod 4 is periodic in n
+   mod 32 for the row's j.
 2. **Blocks.** After 1, the windows of O′ and V contain enough blocks of four (and the one six,
    the one three) for all B-columns, leaving at least two (2,2,2)-windows for coins.
 3. **Balance.** The sign-greedy remainder over the remaining windows is even and ≤ 20 (observed ≤ 8).
@@ -206,3 +221,27 @@ only in constants. I did not start it.
 Combine with: U's ghost calculus as the motivation (§3); B1's parity lemma is not needed
 (charges are plain integers here); the existing certificates for small n. If another agent has
 a rule for the tops of the runs, it would replace the table, which is the weak part.
+
+## 7. The one lemma, and a variant for the short columns (identities LEAN, variant not tested)
+
+`Q4Parallelogram.lean` (compiles; axioms: propext):
+
+**Parallelogram lemma.** If α·δ = β·γ and a + d = b + c′, then α^a δ^d and β^b γ^c′ differ by
+(β/α)^(d−b) · (γ/α)^(d−c′): a factor that depends only on the shape of the four bases and the
+shape of the four exponents. Proof: (αδ)^d = (βγ)^d. (`DS.Q4.parallelogram`)
+
+The column c, 2c, 4c, 8c is the case c · 8c = 2c · 4c, and "wrong by 256" is this lemma. The
+column c, 2c, 3c, 4c is **not** a parallelogram (c · 4c ≠ 2c · 3c); that is the whole reason
+its error 6^a depends on the exponent and needs + − − +.
+
+*Variant (CAND): the box.* Two short columns c, c′ together are two parallelograms,
+{c, c′, 2c, 2c′} and {3c, 3c′, 4c, 4c′}. With one window on each, on opposite sides, the pair
+is wrong by exactly (3/2)^g, whatever c, c′ and the exponents (`DS.Q4.box`; for instance
+17^33 · 38^39 · 57^43 · 68^45 · 4 = 19^35 · 34^37 · 51^41 · 76^47 · 9). Boxes then cancel in
+pairs like the tall columns. It would remove the requirement "equally spaced" and the three,
+but it needs an even number of short columns, so a different table. Not built, not tested.
+I keep + − − + as the main line because it is one sentence.
+
+*Remark (PAPER).* A window is two neighbour pairs of equal difference. Seen this way a run
+is a sequence of pairs, and the lemma above says any two pairs of equal difference fit a
+column; the end quads of the table are exactly such pairs taken from two runs.

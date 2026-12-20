@@ -8,7 +8,8 @@
 Frame, windows, B-blocks, A-pairs and coins: see q4.py.  New here:
   * j extra B-columns (below N/8) are allowed; B-columns cancel in fours (+ - - +), in one six when
     their number is 2 or 1 mod 4 (windows 0,2,6 against 1,3,4 of seven consecutive ones), and in
-    one three when their number is odd (two windows of O against one of V: x + x' = x'');
+    one three when their number is odd (the first and third window of O against the second
+    window of V: s + (s + 16) = 2s + 16);
   * column 1 has the cells 1, 2, .., 2^k1 with k1 = 3, 4, 1, 2 for n = 0, 1, 2, 3 (mod 4);
   * the END GAME of a class: which exponents stay out of the windows (bottom members bO, bV, bM
     and top members tO, tV, tM of the three runs), how column 1 takes k1 + 1 of them, and how the
@@ -221,13 +222,15 @@ def clean_end_game(cls, k1, pool, special, top, col1_fixed, fixed_quads, z_free)
 
 
 def three_of(wO, wV):
-    """the three: two windows of O and one of V with least members x + x' = x'' (first match)"""
-    for t in range(0, min(3, len(wV))):
-        for w in range(1, min(5, len(wO))):
-            for u in range(0, w):
-                if (shape(wO[u]) == shape(wO[w]) == (2, 2, 2) and shape(wV[t]) == (4, 4, 4)
-                        and wO[u][0] + wO[w][0] == wV[t][0]):
-                    return u, w, t
+    """the three: the first and the third window of O against the second window of V.
+    Their least members are s, s + 16 and 2s + 16, because the least member of V is twice the
+    least member of O.  (A fixed rule; every violated condition returns None.)"""
+    u, w, t = 0, 2, 1
+    if len(wO) < 3 or len(wV) < 2:
+        return None
+    if (shape(wO[u]) == shape(wO[w]) == (2, 2, 2) and shape(wV[t]) == (4, 4, 4)
+            and wO[u][0] + wO[w][0] == wV[t][0]):
+        return u, w, t
     return None
 
 
