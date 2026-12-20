@@ -131,7 +131,7 @@ the notes' capacity T·Δ ≈ N²/112; the cover of twelve intervals (generic "r
 2a₀ + Δ + 4T + 4F − 4 ≤ 2τ; (I2) the d's end below the top of O (below p² for d = −1);
 (I3) the sixes fit: 8H ≤ Δ; (I4) crumbs ≤ |column 1|; (I5) k ≤ number of triples on that side;
 (I6) small change: Δ/10 + 2 coins. **I1 is tight: slack ≈ N/127 members** (baseline: N/40);
-it is the price of one slide (T + 2H ≈ N/12 = ⅔ |S|). TESTED from closed parameters: I1–I3
+it is the price of one slide (6T + 4F ≈ 0.467 N of the N/2 that V offers). TESTED from closed parameters: I1–I3
 hold for every n ∈ [107, 100000], least slack 0.0078 N beyond 4096.
 
 **Certificates.** The rules work from 181 (107 with the option `--oppose`); a Lean threshold
