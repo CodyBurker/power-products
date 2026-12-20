@@ -8,7 +8,9 @@ loose-exponent rule, no 1-triple, no 1^(2^t), no hole pair:
     number of pairs of difference 4 sheds the top one; these LEFTOVERS go on the cells 1, 2, 4, ... of
     column 1 (largest on the cell 1), each on its own, with torque level * exponent; the rest of
     column 1 is filled with quads like every other column;
-  * d = +1: the top cell 2^t of column 1 is itself a leftover;  d = -1: the coin square.
+  * d = +1: the top cell 2^t of column 1 is itself a leftover;
+  * d = -1: the square (p^2)^n = p^(2n) (n = top of S, 2n = top of V; p^2 leaves a hole in a free
+    run, harmless here).  Options: --coin (coin square), --plainlow ((p^2)^sigma = p^(2 sigma)).
 It never searches; a violated obligation raises Fail.  Exact check as in build.py.
 
 Usage: build_fc.py N [--full] | build_fc.py LO HI [-q]
@@ -18,7 +20,7 @@ from math import isqrt
 from build_c import Fail, oddpart, runs_of, torque, tq, verify
 
 
-def build(n, pick=(3, 4), order="desc", offset=False):
+def build(n, pick=(3, 4), order="desc", offset=False, sq="plain"):
     N = 2 * n
     t = N.bit_length() - 1
     cols = {}
@@ -40,8 +42,11 @@ def build(n, pick=(3, 4), order="desc", offset=False):
             p -= 1
         if 4 * p * p <= N:
             raise Fail("square: p^2 <= N/4")
-        sqcells = cols[p][:2]
-        cols[p] = cols[p][2:]
+        if sq == "coin":
+            sqcells = cols[p][:2]
+            cols[p] = cols[p][2:]
+        else:                                  # plain square (p^2)^e = p^(2e): only the cell p
+            cols[p] = cols[p][1:]
     L = {k: len(c) for k, c in cols.items() if k >= 3}
     if not L or min(L.values()) < 3:
         raise Fail("a column has fewer than 3 usable cells")
@@ -51,8 +56,12 @@ def build(n, pick=(3, 4), order="desc", offset=False):
     sigma = N // 4 + 1 + (N // 4) % 2
     tau = n - 1 + n % 2
     S = (tau - sigma) // 2 + 1
-    c = S - m
-    a = m - c
+    plain = 1 if (d == -1 and sq == "plain") else 0
+    low = 1 if (d == -1 and sq == "plainlow") else 0
+    c = S - m - 2 * plain - low                # plain square: S and V lose their tops n and 2n
+    a = m - c                                  # (plainlow: their bottoms sigma and 2 sigma)
+    sig0 = sigma
+    sigma = sigma + 2 * low
     if c < 1 or a < F:
         raise Fail(f"counts: a={a} c={c} F={F}")
     free = set(exps)
@@ -73,12 +82,24 @@ def build(n, pick=(3, 4), order="desc", offset=False):
             take([s, v, s + v], "fold")
             triples.append(('fold', [(s, +1), (s + v, -1), (v, +1)]))
     for j in range(c):
-        b, v = tau + 2 + 2 * j, 2 * tau - 4 * (c - 1 - j)
+        b, v = tau + 2 + 2 * j, 2 * tau - 4 * plain - 4 * (c - 1 - j)
         take([v - b, b, v], "slide")
         triples.append(('slide', [(v - b, +1), (v, -1), (b, +1)]))
     info = dict(n=n, N=N, d=d, sigma=sigma, tau=tau, S=S, m=m, F=F, H=H, a=a, c=c, p=p)
     sqitem = None
-    if d == -1:
+    if low:
+        q = p * p
+        take([q, sig0, 2 * sig0], "square")
+        sqitem = dict(kind='square', cells=[q, p], levels=[0, 0], tile=[(sig0, +1), (2 * sig0, -1)])
+        info['square'] = (q, sig0, 2 * sig0)
+    elif plain:
+        # the plain square (p^2)^n = p^(2n): exponents n = top of S, 2n = top of V; p^2 leaves a
+        # hole in a free run, which is harmless here (odd runs shed their tops)
+        q = p * p
+        take([q, n, N], "square")
+        sqitem = dict(kind='square', cells=[q, p], levels=[0, 0], tile=[(n, +1), (N, -1)])
+        info['square'] = (q, n, N)
+    elif d == -1:
         # the coin square: p^2 and the next three odd numbers;  (p^2)^e * 2^g = p^f * (2p)^g
         q = p * p
         f, e, g = q + 2, q + 4, q + 6
@@ -277,16 +298,17 @@ if __name__ == "__main__":
     args = [int(x) for x in sys.argv[1:] if not x.startswith('-')]
     flags = [x for x in sys.argv[1:] if x.startswith('-')]
     OFFSET = '--offset' in flags
+    SQ = 'coin' if '--coin' in flags else ('plainlow' if '--plainlow' in flags else 'plain')
     PICK = "S" if '--S' in flags else (3, 4)       # default: largest odd p with p^2 <= 3N/4 = 3n/2
     if len(args) == 1:
         n = args[0]
-        lhs, rhs, info = build(n, pick=PICK, offset=OFFSET)
+        lhs, rhs, info = build(n, pick=PICK, offset=OFFSET, sq=SQ)
         ok = verify(n, lhs, rhs, big=n <= 600)
         for key in ('n', 'd', 'sigma', 'tau', 'S', 'm', 'F', 'H', 'a', 'c', 'p', 'free_O', 'free_V', 'left',
                     'recut', 'quads', 'bank', 'switched', 'residual'):
             print(f"{key} = {info.get(key)}")
         if 'square' in info:
-            print("square (p^2, e, f, g) =", info['square'])
+            print("square =", info["square"])
         print("exact check against the original statement:", "OK" if ok else "FAILED")
         if '--full' in flags:
             print("LHS:", " ".join(f"{a}^{b}" for a, b in sorted(lhs)))
@@ -297,7 +319,7 @@ if __name__ == "__main__":
         hist = {}
         for n in range(lo, hi + 1):
             try:
-                lhs, rhs, info = build(n, pick=PICK, offset=OFFSET)
+                lhs, rhs, info = build(n, pick=PICK, offset=OFFSET, sq=SQ)
                 if not verify(n, lhs, rhs):
                     raise Fail("CHECK FAILED")
                 hist[len(info['left'])] = hist.get(len(info['left']), 0) + 1

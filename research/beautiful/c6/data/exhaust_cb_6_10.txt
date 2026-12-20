@@ -1,0 +1,12 @@
+n = 6: d = 1; 12 column-balanced solutions (up to exchanging sides)
+  frame cell(s) used as exponent: (2,): 12
+COMPLETED 6
+n = 8: d = 0; 236 column-balanced solutions (up to exchanging sides)
+  frame cell(s) used as exponent: (): 236
+COMPLETED 8
+n = 10: d = 1; 2192 column-balanced solutions (up to exchanging sides)
+  frame cell(s) used as exponent: (2,): 848
+  frame cell(s) used as exponent: (4,): 672
+  frame cell(s) used as exponent: (1,): 480
+  frame cell(s) used as exponent: (8,): 192
+COMPLETED 10

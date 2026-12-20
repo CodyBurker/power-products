@@ -8,7 +8,7 @@
 10 2 FAIL counts: a=2 c=0 F=0
 11 3 FAIL bank: fewer than 2 coins
 12 4 FAIL counts: a=-1 c=2 F=0
-13 5 FAIL a column has fewer than 3 usable cells
+13 5 FAIL counts: a=2 c=0 F=0
 14 6 FAIL bank: fewer than 2 coins
 15 7 FAIL bank: fewer than 2 coins
 16 0 FAIL bank: fewer than 2 coins
@@ -16,55 +16,40 @@
 18 2 FAIL fold: 37 is not available
 19 3 FAIL bank: fewer than 2 coins
 20 4 FAIL counts: a=-1 c=3 F=0
-21 5 FAIL a column has fewer than 3 usable cells
+21 5 FAIL bank: fewer than 2 coins
 22 6 FAIL bank: fewer than 2 coins
 23 7 FAIL bank: fewer than 2 coins
 24 0 FAIL bank: fewer than 2 coins
-25 1 FAIL a column has fewer than 3 usable cells
+25 1 FAIL counts: a=5 c=0 F=1
 26 2 FAIL five: 61 is not available
 27 3 FAIL five: 57 is not available
 28 4 FAIL bank: fewer than 2 coins
-29 5 FAIL a column has fewer than 3 usable cells
+29 5 FAIL five: 61 is not available
 30 6 FAIL five: 63 is not available
 31 7 FAIL bank: fewer than 2 coins
 32 0 FAIL bank: fewer than 2 coins
-33 1 FAIL a column has fewer than 3 usable cells
+33 1 FAIL five: 71 is not available
 34 2 FAIL five: 73 is not available
 35 3 FAIL bank: fewer than 2 coins
 36 4 FAIL parity switch: no triple
-37 5 FAIL a column has fewer than 3 usable cells
+37 5 FAIL bank: fewer than 2 coins
 40 0 FAIL bank: fewer than 2 coins
-41 1 FAIL a column has fewer than 3 usable cells
+41 1 FAIL five: 91 is not available
 42 2 FAIL five: 93 is not available
 43 3 FAIL five: 89 is not available
-45 5 FAIL a column has fewer than 3 usable cells
+45 5 FAIL five: 93 is not available
 46 6 FAIL five: 95 is not available
-49 1 FAIL a column has fewer than 3 usable cells
+49 1 FAIL square: 49 is not available
 52 4 FAIL parity switch: no triple
-53 5 FAIL a column has fewer than 3 usable cells
-57 1 FAIL a column has fewer than 3 usable cells
+57 1 FAIL five: 115 is not available
 58 2 FAIL five: 117 is not available
-61 5 FAIL a column has fewer than 3 usable cells
-65 1 FAIL a column has fewer than 3 usable cells
-69 5 FAIL a column has fewer than 3 usable cells
-73 1 FAIL coin square: 81 is not available
+73 1 FAIL square: 81 is not available
 74 2 FAIL five: 149 is not available
-77 5 FAIL coin square: 81 is not available
-81 1 FAIL a column has fewer than 3 usable cells
-85 5 FAIL a column has fewer than 3 usable cells
-89 1 FAIL free sixes: O-block not available
-101 5 FAIL coin square: 121 is not available
-105 1 FAIL coin square: 121 is not available
+77 5 FAIL square: 81 is not available
+81 1 FAIL free sixes: O-block not available
+105 1 FAIL square: 121 is not available
 106 2 FAIL five: 213 is not available
-109 5 FAIL coin square: 121 is not available
+109 5 FAIL square: 121 is not available
 113 1 FAIL free sixes: O-block not available
-117 5 FAIL free sixes: O-block not available
-145 1 FAIL coin square: 169 is not available
-149 5 FAIL coin square: 169 is not available
-153 1 FAIL free sixes: O-block not available
-157 5 FAIL free sixes: O-block not available
-193 1 FAIL free sixes: O-block not available
-197 5 FAIL free sixes: O-block not available
-241 1 FAIL free sixes: O-block not available
-245 5 FAIL free sixes: O-block not available
-range 3..8000: 7929 ok, 69 failures; last failure 245; leftovers histogram {0: 136, 1: 532, 2: 1334, 3: 400, 4: 875, 5: 1872, 6: 1919, 7: 264, 8: 337, 9: 260}
+145 1 FAIL square: 169 is not available
+149 5 FAIL square: 169 is not available
