@@ -1,3 +1,7 @@
+/- STATUS (agent CL, 2026-12-20): UNVERIFIED DRAFT. This file has NOT been kernel-checked: the
+   Lean process was killed (exit 137) before finishing. It is superseded by LN's
+   `Slide/Parity.lean` on exp/slide-lean (commit 4a379d5, `parity_obl : ParityObl`).
+   Kept only as a record; nothing may be cited from it as LEAN. -/
 import Slide.Spec
 
 /-!

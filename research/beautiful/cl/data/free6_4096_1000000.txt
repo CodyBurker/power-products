@@ -1,0 +1,33 @@
+# free6.py 4096 1000000: every n in the range; closed formulas only, nothing is built
+parity / count violations: 0
+least margin of each obligation (value, at n):
+   c - 1: 337 at n = 4098
+   a - F - 1: 203 at n = 4100
+   |R4|: 328 at n = 4106
+   q (O-elements of R23 below the window): 338 at n = 4116
+   mid (R23 between window and six blocks): 402 at n = 4105
+   v - 1 - H (V-dominoes beyond sixes and window): 101 at n = 4096
+   blocks - recut - 2 (bank K - 2): 335 at n = 4101
+   old |R2|: 338 at n = 4116
+   old |R3| - 4: 402 at n = 4097
+   old (|W| - zv)/2 - 1: 101 at n = 4096
+   hole offset in R1: 224 at n = 4221
+   |R1| - 1 - hole offset: 1 at n = 4225
+window quad by n mod 16 (n mod 16, used, form): count
+   (0, 1, 1) 62245
+   (1, 0, 0) 62244
+   (2, 1, 2) 62244
+   (3, 1, 1) 62244
+   (4, 0, 0) 62244
+   (5, 1, 2) 62244
+   (6, 1, 1) 62244
+   (7, 0, 0) 62244
+   (8, 0, 0) 62244
+   (9, 1, 1) 62244
+   (10, 0, 0) 62244
+   (11, 0, 0) 62244
+   (12, 1, 2) 62244
+   (13, 0, 0) 62244
+   (14, 0, 0) 62244
+   (15, 1, 2) 62244
+COMPLETED: 995905 values of n, 0 violations

@@ -55,5 +55,23 @@
 * G1–G6 answered in RESPONSE_RV.md; CLOSURE.md §2.3 (finite Theorem 2 is TESTED only), §4.2 step 7
   (|X| ≡ 2F mod 4, two proofs), §4.4 (complete obligations; balance must be re-derived, RV's κ = 4(c+h+ι)).
 * Lean: `cl/lean/Slide/Parity.lean` written against LA's Layout/Spec before the coordinator moved
-  Slide/Parity.lean to LN; first compile produced no message (8 min; being re-run with axioms).
+  Slide/Parity.lean to LN; **NOT kernel-checked**: the first compile printed nothing after 8 min (inconclusive, the
+  output was piped through `head`), the re-run with `#print axioms` was killed (exit 137, presumably
+  memory). Not bisected, because the file is LN's now; LN's own `Slide/Parity.lean` (exp/slide-lean
+  4a379d5, `parity_obl : ParityObl`) is the kernel-checked proof and uses the same count mod 4.
   The harness refuses writes and git in the shared worktree slide-lean, so the file lives here.
+
+## Items 2 and 3 of the coordinator's last message
+
+* Item 2 (verdict): PARITY.md §7. For the proof of the fixed design the F₂/graph language adds
+  complexity (LN's kernel-checked `parity_obl` is 148 lines of linear arithmetic, no graph); it
+  does not give the mod-4 bit; it helps for design and explanation (three laws instead of residue
+  tables; predicts the free-sixes contraction and N2). General theorem = packaging; only C has
+  content. PARITY.md §5 C corrected like Theorem 3 (blocks ≥ max(0, (f − v − p + [o odd])/2)).
+* Item 3 (free sixes): FREE6.md, `free6.py`. Layout in closed form (R2 ∪ R3 → R23,
+  |R23| = σ − 1 − 3c − ε − 2h − 2ι; W = c + h + ι); slides (h), (top) remain, (t) becomes the
+  choice of window form (form 1 iff n mod 8 ∈ {0, 1, 3, 6}); |X| ≡ 2(F + H) (mod 4); window iff
+  o odd, same set of n mod 16; pairs + hole pairs ≡ F + H. Margins identical to the old design
+  (q = |R2| + t, mid slack = |R3| − 4, v − 1 − H = (|W| − zv)/2 − 1).
+  TESTED: `free6.py 438 1500 --cross` against N's `build(n, free6=True)`: 1063 values agree;
+  `free6.py 4096 1000000`: 995905 values, 0 violations (data/free6_*.txt). Nothing in Lean.

@@ -1,0 +1,2 @@
+# free6.py 438 1500 --cross (Agent N's build.py at origin/exp/beauty-n 018225d)
+cross-check with Agent N's build(n, free6=True): 1063 values of n in [438, 1500] agree (m, F, H, h, c, a, free runs R23, D, R4, W, hole pair, window quad and its form, re-cuts, bank); 0 skipped (N's builder fails there)

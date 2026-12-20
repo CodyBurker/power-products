@@ -49,8 +49,10 @@ New step 7 of Theorem 4 (CLOSURE.md §4.2), two proofs:
 2. (from the run lengths) |X| in closed form and the cell count mod 4,
    **3m + 2F + 2H + 1 + 2ε ≡ n + ι (mod 4)**, checked in the eight classes.
 The deficit F − v′ − |P| is then even. A Lean version of proof 2 (`free_mod_four`, and the
-obligation `ParityObl` including LA's field `quads`) is in `cl/lean/Slide/Parity.lean`; its
-status is in SUMMARY.md (the owner of `Slide/Parity.lean` on exp/slide-lean is now LN).
+obligation `ParityObl` including LA's field `quads`) is in `cl/lean/Slide/Parity.lean`; that
+draft is **NOT kernel-checked** (Lean process killed, exit 137). The kernel-checked proof is LN's
+`Slide/Parity.lean` on exp/slide-lean (commit 4a379d5, `parity_obl`; LEAN by LN's report), which
+uses the same count (`hcnt`, RV's G2).
 
 ## G3 — balance numbers are v3.1's, not this layout's: ACCEPTED
 

@@ -336,7 +336,7 @@ taken at the bottom of W: {W₀, W₀ + 4 ‖ W₀ + 1, W₀ + 3} if t = 1 and
    *Second proof, from the run lengths:* with the table of 4.1, |X| = S − 3m′ − 3ε − ι − 6H −
    zv + 1 + σ + (N − 3σ − 1)/2 − θ, and the cell count mod 4 reads 3m + 2F + 2H + 1 + 2ε ≡
    n + ι (mod 4); the eight classes of n give |X| ≡ 2F each time. (This is the form checked in
-   Lean: `free_mod_four` in `cl/lean/Slide/Parity.lean`, see SUMMARY for its status.) ∎
+   Lean: kernel-checked by LN as `quads_par` in `Slide/Parity.lean` on exp/slide-lean, commit 4a379d5, by LN's report; CL's own draft `cl/lean/Slide/Parity.lean` is NOT kernel-checked.) ∎
 
 *Why z may be put where the rule says.* The loose exponent exists iff n mod 8 ∉ {2, 6} (cells
 vs exponents, G §1). By 1.–5., before z is removed the only odd run is R4 (the O chain) in the

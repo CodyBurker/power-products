@@ -284,3 +284,40 @@ m ≡ Σ heights (mod 2).
 | the same argument handles the square and the exponent 1 | CONFIRMED (defect on the path; double sink edge) |
 | closure is *fundamentally* F₂ linear algebra | PARTLY: the first level is; the second level is the Z/4 ⊕ Z/2 tiling group and needs one tile (window quad), not a slide; positions are inequalities |
 | a three-line table would be simpler | for *using* the rule, yes: "c even; y₀ ≡ b_low (mod 4); take the odd tops" is three lines and needs no graph. The graph earns its place by explaining why three lines suffice and why they always succeed |
+
+## 7. Verdict after the formalisation: does the F₂ / graph language remove more than it adds?
+
+**For the proof of the fixed design: no. For designing and explaining: yes.** Evidence:
+
+* *What a formal proof of Theorem 4 actually needs.* The kernel-checked proof is LN's
+  `Slide/Parity.lean` on `exp/slide-lean` (commit 4a379d5, `parity_obl : ParityObl`, 148 lines;
+  LEAN by LN's report, not re-checked by CL): a structure of closed forms and residue flags, the
+  cell count, and then six parity lemmas, each closed by linear arithmetic (`omega`). No graph,
+  no vector space, no state "with all slides off" appears; the slides h and t are just two
+  defined numbers. My own draft `cl/lean/Slide/Parity.lean` has the same shape (26 layout
+  equations in additive form, six short parity lemmas) plus the abstract slide-graph lemma
+  (connected + even total defect ⟺ reachable, `mem_reach_iff`, about 45 lines, used by no other
+  declaration); **that draft is NOT kernel-checked** (the Lean process was killed, exit 137,
+  before finishing) and is superseded by LN's file. Formalising the graph instance (state at
+  h = t = 0, Lemma P1's legality, Lemma P2's effect vectors) would be strictly more work than
+  the direct proof, for the same statement. So in Lean the graph language adds complexity.
+* *What the F₂ model does not give at all*: the second-level bit. The closure needs
+  |X| ≡ 2F (mod 4), i.e. the count **3m + 2F + 2H + 1 + 2ε ≡ n + ι (mod 4)**, and the window
+  quad when the number of O-dominoes is odd. Both live in the tiling group Z/4 ⊕ Z/2, not in
+  F₂^runs. A proof organised around the graph still needs this separate count.
+* *What it does give*: (i) the three laws (L1)–(L3) replace the two eight-row residue tables in
+  the **explanation** (each law is one count valid for all n; the tables reappear only if one
+  wants the values of h, t, θ); (ii) it predicts the effect of a design change without
+  recomputation — the free-sixes variant (FREE6.md) is "contract the edge (t)", and the law
+  |R1| + |R23| ≡ ε is read off; the negative result N2 (the flush layout's run P is an isolated
+  odd vertex, so no slide can fix it) was found the same way; (iii) it says why two binary
+  choices suffice and always succeed (a path with one defect), which a table cannot say.
+* *The general closure theorem (§5)* is honest packaging: A (graph parity) is a standard fact
+  and trivial on a forest; B (slack) is a list of inequalities; the only part with content is C
+  (even runs + enough blocks outside the window ⟹ f pairs and quads), which is CLOSURE
+  Theorem 3 — and that is the part that was wrong in its first version (RV's E1) and is now
+  LEAN in its part (a) (`closure_runs`). The separation A / B / C is the useful thing: it is
+  exactly LA's split into `ParitySpec` / `PositionSpec` / the closure lemma.
+
+Recommendation: one picture (the path with the sink) and the three laws in the manuscript and
+the explainer; plain arithmetic in Lean.
