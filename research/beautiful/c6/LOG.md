@@ -131,3 +131,13 @@ First thoughts (paper, before any computation):
 * Read (synthesis round): B's CANDIDATE_PAIRS.md / CANDIDATE_STEELYARD.md (paired tiles, lone set
   of order N), LF's FC/README.md (needs: `hpar`, `3 ≤ use 1`). Answers in SECOND_BRIEF.md §1, §2.
 * Dead ends: fine weight at the top or middle of W; the hinge is not simpler than the square.
+
+## C2 (continuation of C), 2026-12-20: fine weight on K's coins design
+- `scripts/coins_fine.py` (copy of K's coins_fc.py + C2 changes; `coins.py` copied for `verify`):
+  pool v-3, v-1, v, v+1 at the top (v = largest member of V with v+1 < N), coins in one order,
+  no switch. TESTED: ok for every n in [484, 12000] and 88/88 sampled to 196610 (E1, E2 in
+  FINE_ON_COINS.md). First pool tried (v-1, v, v+1, v+3) collides with p^2 for infinitely many n.
+- Negative: no zero-sum quad (2 odd + 2 members of V within +-9) has torque range beyond +-3, so
+  a "fine weight on any column" does not exist; the fine weight needs column 1.
+- `lean/C6FineFrame.lean`: `solution_of_crumbs_fine`, `solution_of_inventory_free`, `fine_pays`,
+  RoomF board lemmas. LEAN (standard axioms, no sorry).
