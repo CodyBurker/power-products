@@ -1,0 +1,84 @@
+3 3 FAIL a column has fewer than 3 usable cells
+4 4 FAIL a column has fewer than 3 usable cells
+5 5 FAIL square: p^2 <= N/4
+6 6 FAIL counts: a=1 c=0 F=0
+7 7 FAIL bank: fewer than 2 coins
+8 0 FAIL bank: fewer than 2 coins
+9 1 FAIL square: p^2 <= N/4
+10 2 FAIL counts: a=2 c=0 F=0
+11 3 FAIL bank: fewer than 2 coins
+12 4 FAIL counts: a=-1 c=2 F=0
+13 5 FAIL square: p^2 <= N/4
+14 6 FAIL bank: fewer than 2 coins
+15 7 FAIL bank: fewer than 2 coins
+16 0 FAIL bank: fewer than 2 coins
+17 1 FAIL a column has fewer than 3 usable cells
+18 2 FAIL fold: 37 is not available
+19 3 FAIL bank: fewer than 2 coins
+20 4 FAIL counts: a=-1 c=3 F=0
+21 5 FAIL square: p^2 <= N/4
+22 6 FAIL bank: fewer than 2 coins
+23 7 FAIL bank: fewer than 2 coins
+24 0 FAIL bank: fewer than 2 coins
+25 1 FAIL square: p^2 <= N/4
+26 2 FAIL five: 61 is not available
+27 3 FAIL five: 57 is not available
+28 4 FAIL bank: fewer than 2 coins
+29 5 FAIL square: p^2 <= N/4
+30 6 FAIL five: 63 is not available
+31 7 FAIL bank: fewer than 2 coins
+32 0 FAIL bank: fewer than 2 coins
+33 1 FAIL a column has fewer than 3 usable cells
+34 2 FAIL five: 73 is not available
+35 3 FAIL bank: fewer than 2 coins
+36 4 FAIL parity switch: no triple
+37 5 FAIL a column has fewer than 3 usable cells
+40 0 FAIL bank: fewer than 2 coins
+41 1 FAIL coin square: 25 is not available
+42 2 FAIL five: 93 is not available
+43 3 FAIL five: 89 is not available
+45 5 FAIL coin square: 25 is not available
+46 6 FAIL five: 95 is not available
+49 1 FAIL coin square: 25 is not available
+52 4 FAIL parity switch: no triple
+53 5 FAIL square: p^2 <= N/4
+58 2 FAIL five: 117 is not available
+65 1 FAIL coin square: 49 is not available
+69 5 FAIL coin square: 49 is not available
+73 1 FAIL coin square: 49 is not available
+74 2 FAIL five: 149 is not available
+77 5 FAIL coin square: 49 is not available
+81 1 FAIL coin square: 49 is not available
+85 5 FAIL coin square: 49 is not available
+101 5 FAIL coin square: 81 is not available
+105 1 FAIL coin square: 81 is not available
+106 2 FAIL five: 213 is not available
+109 5 FAIL coin square: 81 is not available
+113 1 FAIL coin square: 81 is not available
+117 5 FAIL coin square: 81 is not available
+121 1 FAIL coin square: 81 is not available
+125 5 FAIL coin square: 81 is not available
+153 1 FAIL coin square: 121 is not available
+157 5 FAIL coin square: 121 is not available
+161 1 FAIL coin square: 121 is not available
+165 5 FAIL coin square: 121 is not available
+169 1 FAIL coin square: 121 is not available
+173 5 FAIL coin square: 121 is not available
+209 1 FAIL coin square: 169 is not available
+213 5 FAIL coin square: 169 is not available
+217 1 FAIL coin square: 169 is not available
+221 5 FAIL coin square: 169 is not available
+225 1 FAIL coin square: 169 is not available
+229 5 FAIL coin square: 169 is not available
+277 5 FAIL coin square: 225 is not available
+281 1 FAIL coin square: 225 is not available
+285 5 FAIL coin square: 225 is not available
+289 1 FAIL coin square: 225 is not available
+293 5 FAIL coin square: 225 is not available
+353 1 FAIL coin square: 289 is not available
+357 5 FAIL coin square: 289 is not available
+361 1 FAIL coin square: 289 is not available
+365 5 FAIL coin square: 289 is not available
+437 5 FAIL coin square: 361 is not available
+441 1 FAIL coin square: 361 is not available
+445 5 FAIL coin square: 361 is not available
