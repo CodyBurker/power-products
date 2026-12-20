@@ -579,7 +579,7 @@ quad `pairBlock d x y` (x < y) is [x +, x+d −, y −, y+d +], with D = y − x
 
 | tile | D | bound |
 |---|---|---|
-| A-triple `tripleBlock s v` | v − s | 0 < D < N (v ≤ 2τ ≤ N, v > s ≥ σ > 0) |
+| A-triple `tripleBlock s v` | v − s | 0 < D < N (s ≤ τ ≤ N/2 < 2σ ≤ v ≤ 2τ ≤ N) |
 | switch triple `tripleBlock' s v` = [b −, v +, s +] (§7.2) | v + 2s | 0 < D < 2N |
 | C-triple `tripleBlock s′ b′` | b′ − s′ = **κ = 4(c + h + ι)**, the same for every j | 0 < κ ≤ N |
 | 1-triple `tripleBlock 1 (N−2)` (ι) | N − 3 | < N |
