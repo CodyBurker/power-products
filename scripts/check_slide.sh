@@ -16,6 +16,8 @@
 # NOT a failure of this script: the script certifies that what exists is sound, and says what
 # is open.
 # Usage: scripts/check_slide.sh [--full]      (from anywhere inside the repository)
+#        SLIDE_SKIP="Slide/X.lean …" scripts/check_slide.sh   leaves out work-in-progress files
+#        (they are reported as SKIPPED; a run with SLIDE_SKIP is not a full audit).
 # The audited files are the ones tracked by git (untracked work in progress is reported but not
 # built). Never run `lake update` / `lake clean`; if Lake starts compiling Mathlib, stop.
 set -euo pipefail
@@ -64,6 +66,14 @@ fi
 echo "   ok: identical to origin/master ($(git rev-parse --short origin/master))"
 
 mapfile -t BD < <(git ls-files 'LN/*.lean' 'Slide/*.lean' | sort)
+# SLIDE_SKIP="Slide/A.lean Slide/B.lean": work-in-progress files to leave out (reported, NOT audited)
+if [ -n "${SLIDE_SKIP:-}" ]; then
+  KEEP=()
+  for f in "${BD[@]}"; do
+    case " $SLIDE_SKIP " in *" $f "*) echo "   SKIPPED (not built, not audited): $f";; *) KEEP+=("$f");; esac
+  done
+  BD=("${KEEP[@]}")
+fi
 [ "${#BD[@]}" -gt 0 ] || fail "no LN/Slide files"
 UNTRACKED="$(git ls-files --others --exclude-standard 'LN/*.lean' 'Slide/*.lean' || true)"
 [ -z "$UNTRACKED" ] || echo "   note: untracked (not audited): $(echo $UNTRACKED)"

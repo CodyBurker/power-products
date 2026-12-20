@@ -6,8 +6,12 @@ a Python scout (discovery tools, not proofs).
 
 **Where we are.** The construction is defined (`Slide/Layout.lean`), the proof is decomposed into
 seven specs (`Slide/Spec.lean`), and the reduction "specs ⟹ conjecture" is LEAN
-(`Slide/Main.lean`, `PowerProductsSlide.lean`). The conjecture itself is **not** yet proved by
-this route: it is conditional on the open obligations in the table below.
+(`Slide/Main.lean`, `PowerProductsSlide.lean`). Three obligations are LEAN (`count_obl`,
+`pack_obl`, `board_obl`); four are open (`position_obl`, `bank_obl`, `parity_obl`, `cover_obl`).
+For `parity_obl` a file exists (`Slide/Parity.lean`, LN, commit 4a379d5) but it does **not**
+compile as committed (see the audit state below), so it is not LEAN.
+The conjecture itself is therefore **not** yet proved by this route: it is conditional on the
+four open obligations.
 
 ## Layout changes (newest first) — read this if you prove things about `Slide/Layout.lean`
 
@@ -32,6 +36,26 @@ The definitions are meant to be stable from here on. Any further change will be 
     nice -n 5 lake build PowerProductsSlide    # + certificates 3 ≤ n ≤ 4099 (compiled .olean must be in .lake/build)
     scripts/check_slide.sh                     # spec unchanged, build, placeholder scan, axiom audit of every theorem, open obligations
     scripts/check_slide.sh --full              # the same + PowerProductsSlide
+    SLIDE_SKIP="Slide/Position.lean Slide/Parity.lean" scripts/check_slide.sh --full   # leave out files that do not build (reported as SKIPPED; their obligations are reported OPEN)
+
+State of the audit at the end of stage 2 (LA, 2026-12-20, branch head 4a379d5 + this README,
+`SLIDE_SKIP="Slide/Position.lean Slide/Parity.lean" scripts/check_slide.sh --full`): PASSED —
+spec identical to origin/master (b6a64dd); 27 modules + `PowerProductsSlide` built, 28 files
+clean, 327 theorems with axioms ⊆ {propext, Classical.choice, Quot.sound}; obligations proved:
+`count_obl`, `pack_obl`, `board_obl`; open: `position_obl`, `bank_obl`, `parity_obl`,
+`cover_obl`; `power_products_slide` does not exist yet. Without `SLIDE_SKIP` the script FAILS at
+the build step, because of the two skipped files:
+
+* `Slide/Position.lean` (LC, work in progress at 2a15e5b): `lake build` ran 303 s and Lean was
+  killed for memory (exit 137). Not re-tested since; LC has newer uncommitted work.
+* `Slide/Parity.lean` (LN, 4a379d5, announced as LEAN): **does not compile as committed.**
+  (i) line 52, `hFm := by show _ ≤ _ + _; omega` — `omega could not prove the goal`
+  (`(params n).F` stays an atom; `hFm := Nat.le_add_right _ _` works); (ii) the last `omega` of
+  `quads_par` (line 135) exhausts memory: three `lake build Slide.Parity` runs were killed by the
+  memory cgroup (exit 137) after ≈ 190 s at ≈ 11 GB resident. With (i) fixed and that one `omega`
+  replaced by `sorry`, the file compiles in ≈ 40 s under 4.5 GB (scratch test, nothing
+  committed), so `r1_par` … `w_par` are fine and `quads_par` is the only obstacle: it needs a
+  lighter proof (case split on the flags first, or separate lemmas for `|R2| + |R3|` etc.).
 
 Never run `lake update`, `lake clean`, `lake exe cache get`; if Lake starts compiling `Mathlib.*`
 or `Certs.*`, stop. Lake libraries (in `lakefile.toml`): `LN` (globs `LN.+`), `Slide` (globs
@@ -57,8 +81,9 @@ Tests (discovery tools):
 | `Slide/Cover.lean` | LA | `cover_obl : CoverObl` | to do (stage 3) |
 | `Slide/Count.lean` | LC | Lemma C3 for the raw heights, `count_adjusted` | LEAN |
 | `Slide/Position.lean` | LC | `position_obl : PositionObl`, `bank_obl : BankObl` | in progress |
-| `Slide/Balance.lean` | LN | balance layer for arbitrary `Params` (`balance_slide`, `solution_of_slide`), closure part of hnum | LEAN |
-| `Slide/Parity.lean` | CL | `parity_obl : ParityObl` | to do |
+| `Slide/Balance.lean` | LN | balance layer for arbitrary `Params` (`balance_slide`, `solution_of_slide`), closure part of hnum (`closure_slide`, `T5_exps`) | LEAN |
+| `Slide/Pack.lean`, `Slide/Board.lean` | LN | `pack_obl : PackObl`, `board_obl : BoardObl` | LEAN |
+| `Slide/Parity.lean` | LN | `parity_obl : ParityObl` | committed (4a379d5) but does not compile: `hFm` (line 52) fails, `quads_par` runs out of memory — not LEAN |
 | `PowerProductsSlide.lean` | LA | certificates 3 ≤ n ≤ 4095 + slide design ⟹ `PowerProductConjecture` (conditional) | LEAN reductions |
 | `scripts/check_slide.sh`, `scripts/slide_crosscheck.py`, `scripts/slide_specs.py`, `lakefile.toml` | LA | audit, cross-check, scout | — |
 
@@ -83,10 +108,10 @@ Commit only your own files:
 | spec | one line | obligation | owner / file | status |
 |---|---|---|---|---|
 | `CountSpec n` | Lemma C3 for `(params n).F, H, m` (LC's `count_adjusted (2n) 2 (use n)`, classes 1, 2, 3) | `CountObl := ∀ n, CountSpec n` | LA, `Slide/Main.lean` | **LEAN** (`count_obl`) |
-| `PackSpec n` | `∀ k ∈ oddCols (2n), 3 ≤ use n k ∧ start n k + use n k ≤ height (2n) k` | `PackObl := ∀ n, n₀ ≤ n → PackSpec n` | LA | open (S) |
-| `BoardSpec n` | `hcount` for `(params n).pieces`, `start n`, `use n` | `BoardObl := ∀ n, n₀ ≤ n → BoardSpec n` | LA (with LN's `hcount_of_class`) | open (S) |
-| `PositionSpec n` = `Position (params n)` | 8 fields: `c_pos`, `F_lt_a`, `r2`, `r3`, `r4`, `w`, `sq`, `pairs` | `PositionObl := ∀ n, n₀ ≤ n → CountSpec n → PositionSpec n` | LC, `Slide/Position.lean` | open (M) |
-| `ParitySpec n` = `Parity (params n)` | `r1Len % 2 = ε`; `r2Len`, `r3Len`, `r4Len`, `wLen` even; `quads`: (#O-dominoes + #V-dominoes + #hole pairs + F) even | `ParityObl := ∀ n, n₀ ≤ n → PackSpec n → PositionSpec n → ParitySpec n` | CL, `Slide/Parity.lean` | open (M) |
+| `PackSpec n` | `∀ k ∈ oddCols (2n), 3 ≤ use n k ∧ start n k + use n k ≤ height (2n) k` | `PackObl := ∀ n, n₀ ≤ n → PackSpec n` | LN, `Slide/Pack.lean` | **LEAN** (`pack_obl`) |
+| `BoardSpec n` | `hcount` for `(params n).pieces`, `start n`, `use n` | `BoardObl := ∀ n, n₀ ≤ n → BoardSpec n` | LN, `Slide/Board.lean` | **LEAN** (`board_obl`) |
+| `PositionSpec n` = `Position (params n)` | 8 fields: `c_pos`, `F_lt_a`, `r2`, `r3`, `r4`, `w`, `sq`, `pairs` | `PositionObl := ∀ n, n₀ ≤ n → CountSpec n → PositionSpec n` | LC, `Slide/Position.lean` | open (M), in progress |
+| `ParitySpec n` = `Parity (params n)` | `r1Len % 2 = ε`; `r2Len`, `r3Len`, `r4Len`, `wLen` even; `quads`: (#O-dominoes + #V-dominoes + #hole pairs + F) even | `ParityObl := ∀ n, n₀ ≤ n → PackSpec n → PositionSpec n → ParitySpec n` | LN, `Slide/Parity.lean` | open: file exists, does not compile yet (S to repair) |
 | `CoverSpec n` | `hnum`: pieces' cells ++ exponents of `T3 ++ T5 ++ T6 ++ Q` ++ pieces' exponents ~ `uncoveredU (2n) (start n) (use n) ++ frameExps (2n)` | `CoverObl := ∀ n, n₀ ≤ n → PositionSpec n → ParitySpec n → CoverSpec n` | LA, `Slide/Cover.lean` | open (L) |
 | `BankSpec n` | `2 ≤ K`, `\|κ\| ≤ 10K`, `6n ≤ 10K + c·\|κ\|` (`K = bank.length`, `κ = cB0 − cS0`) | `BankObl := ∀ n, n₀ ≤ n → CountSpec n → PositionSpec n → ParitySpec n → BankSpec n` | LC, `Slide/Position.lean` | open (S–M) |
 
@@ -114,7 +139,7 @@ When every obligation is proved, add to the end of `PowerProductsSlide.lean`:
   `Params.length_pairs4` (Main.lean) gives `pairs4.length`, and `apA.length = Σ_{r ∈ Os} r.2 / 2`
   (`simp [apA, Os, apStarts, List.length_flatMap]`). `sq` needs only the lower end
   `r1Start ≤ p²`; use `sqp_spec`.
-* **Parity** (CL). `r3` is slide (t), `r1` slide (h), `r2` CL's step 3, `r4` the table mod 8 —
+* **Parity** (LN took it over from CL; `Slide/Parity.lean`, see the audit state above). `r3` is slide (t), `r1` slide (h), `r2` CL's step 3, `r4` the table mod 8 —
   all linear arithmetic over the definitions once `Position` makes the subtractions honest
   (case split on `n % 8`, `n = 8q + r`). `w` and `quads` need the *cell count*: from `PackSpec`,
   LN's `sum_use`, `length_uncoveredU_of`, `card_frameBases`, `card_bases_mod4`, `nO_add_nV`:
@@ -222,4 +247,30 @@ of writing) on every `n` compared (below).
   [438, 4 000 000]**; the last failures are `Position.sq` at n = 425, 429, 433, 437.
   So `n₀ = 4096` has a wide numeric margin; nothing suggests a larger threshold is needed.
 
-SWEEPS_PLACEHOLDER
+### Sweep table (Lean harness `Slide/Test.lean`, command `check LO CNT STEP`: n = LO + STEP·i, i < CNT)
+
+Every line was run as `lake env lean --run Slide/Test.lean check LO CNT STEP` (at most 128 values
+per process: a single process over thousands of n grows beyond 3 GB). "all" = the 17 hypotheses
+of `solution_of_inventory_unsorted` and the six decidable specs (Count, Pack, Board, Position,
+Parity, Bank); `CoverSpec` is the hypothesis `hnum`, tested by sorting.
+
+| n | what | failures |
+|---|---|---|
+| 4096..5119 (all 1024) | the 17 hypotheses only, with the layout *before* it was rewritten with LN's family definitions (same parameters, checked by the closure.py cross-check); not repeated with the current harness | 0 |
+| 4096..4111 (`Slide/TestRun.lean`) | all | 0 |
+| 5120..5183 (step 1, 64) | all | 0 |
+| 5120 + 3i, i < 128 | all | 0 |
+| 5504 + 3i, i < 128 | all | 0 |
+| 5888 + 3i, i < 128 | all | 0 |
+| 6272 + 3i, i < 128 | all | 0 |
+| 6656 + 13i, i < 128 | all | 0 |
+| 8320 + 13i, i < 128 | all | 0 |
+| 10000 + 97i, i < 64 | all | 0 |
+| 20000..20015 | all | 0 |
+| 50000..50007 | all | 0 |
+| 100000..100007 | all | 0 |
+| 100..105 (below the threshold, control) | all | failures at every n (BankSpec at all six; PositionSpec and hnum at 101, 104, 105; ParitySpec at 104): the harness does detect failures |
+
+With the current layout that is 16 + 64 + 6·128 + 64 + 16 + 8 + 8 = 944 checks, 922 distinct
+n ≥ 4096 (22 values of 5120..5183 occur twice), all true. These are tests, not proofs: the largest
+tested n is 100 007, and nothing here replaces the open obligations.
