@@ -59,3 +59,7 @@ Agent ids of this session (resumable with SendMessage while the session lives): 
 B a6db6eec9a978b799, C a4b6ddb4242f1f62a, D aaa318dfb6a8d87b7, K ac61a403eb4b8a764,
 DS a74bceaa0f19fe29d, N ab681f9ee7c1c968a; idle: LA ae52fd22b3a78c51f, LN a582764a83b795016,
 LC a0f4c18e96da059ed, LF a1580e2d48514a5b7, EX a0e013df757c195e4.
+
+Budget rule since 2026-12-20 ≈ 06:15 UTC (owner): sub-agents on Opus only, few at a time, narrow
+briefs. Opus agents of this phase: LF a1580e2d48514a5b7 (Coins Lean), D aaa318dfb6a8d87b7,
+A2 a820c23d1f1a43f95, C2 a65eb387482e37a36. State of the review: `SYNTHESIS_2.md`.

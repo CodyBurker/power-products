@@ -56,6 +56,14 @@ part LEAN; layout, cover, position, balance of the candidate are stage 2, starte
 change" (`Coins/` on exp/fc-lean, LF; room inequalities D). A: Antipode + free column. B, C:
 balance in the free-column world. N: independent tally. DS still independent. S2 ≈ 12:00 UTC.
 
+**≈ 06:15 UTC — budget: owner asked to switch sub-agents to Opus.** All Fable agents (A, B, C, N,
+DS) were stopped; their work is pushed (DS's uncommitted files saved by the orchestrator as
+exp/beauty-ds 984facb; DS also has a second candidate Q4 and a VERDICT.md, to be read at S2).
+Running now, all Opus: LF (`Coins/` on exp/fc-lean), D (room inequalities of K's design),
+A2 (Antipode + free column, exp/adj6-a-conserve), C2 (fine weight on K's design + frame theorem,
+exp/adj6-c-uniform). Not relaunched for now: B (pairs + free column balance), N (independent
+tally — one Opus pass at S2), DS. (The S1 time above should read ≈ 06:05 UTC.)
+
 Common brief: `ADJ6_BRIEF.md`. Independence until the **first synthesis checkpoint (S1): when the
 first reports are in, target 09:00 UTC**; then cross-sharing and the combinations of adjustment 6 §2.
 At each checkpoint: is further research likely to remove a concept, an exception or a substantial
