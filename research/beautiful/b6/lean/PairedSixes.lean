@@ -33,7 +33,8 @@ over balances the pair wherever the two tiles start (`six_balance_at`); the twel
 * the three rotations of a triple have torques `v − s`, `v + 2s`, `−(2v + s)`, sum zero
   (`rot_sum`);
 * two fold triples `i` steps apart in the order `tripleBlock`, one turned over: `6 i`
-  (`fold_slider`).
+  (`fold_slider`);
+* three fold triples of one run, one in each rotation, same side: `6 t` (`fold_trio`).
 -/
 
 namespace PowerProducts.B6
@@ -157,6 +158,16 @@ theorem fold_slider (a b s v i : ℕ) :
     tripleBlock_D, tripleBlock_D]
   push_cast; ring
 
+/-- **the trio**: three fold triples of one run (so `v' + 2 s'` is the run's constant), one in each
+rotation, on the same side: total torque `6 t`, where `t` is the distance of the first and the
+third.  An odd number of fold triples is therefore pairs + one trio. -/
+theorem fold_trio (s v t s' v' : ℕ) (h : v' + 2 * s' = v + 4 * t + 2 * s) :
+    wsum 0 (tripleBlock s (v + 4 * t)) + wsum 0 (tripleBlock' s' v') +
+      wsum 0 (tripleBlock'' (s + 2 * t) v) = 6 * (t : ℤ) := by
+  have h' : (v' : ℤ) + 2 * s' = v + 4 * t + 2 * s := by exact_mod_cast h
+  rw [tripleBlock_D, tripleBlock'_D, tripleBlock''_D]
+  push_cast; linarith
+
 /-! ## The example of n = 87: `x = 105`, both sixes have `D = −89` -/
 
 example : sixA 105 = [(105, true), (107, false), (109, true), (111, false), (113, false),
@@ -180,3 +191,4 @@ end PowerProducts.B6
 #print axioms PowerProducts.B6.fold_pair_balance
 #print axioms PowerProducts.B6.rot_sum
 #print axioms PowerProducts.B6.fold_slider
+#print axioms PowerProducts.B6.fold_trio

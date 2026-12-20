@@ -109,7 +109,7 @@ def steelyard(items, bank, info):
 
 
 
-def build(n, mode='overlay', info_only=False, bal='greedy'):
+def build(n, mode='overlay', info_only=False, bal='greedy', extra=(0, 0, 0, 0), hx=0):
     N = 2 * n
     r8 = n % 8
     eps = 1 if n % 4 == 1 else 0
@@ -148,25 +148,26 @@ def build(n, mode='overlay', info_only=False, bal='greedy'):
     cuts = []
     if mode == 'cut':
         # parity of the sixes: one column of height 6 takes two triples
-        if H % 2:
-            k6 = [k for k in sorted(L) if L[k] == 6]
-            if not k6:
-                raise Fail("cut: no column of height 6")
-            plan[k6[0]] = [3, 3]
-            H -= 1
-            m += 2
-            cuts.append((k6[0], '3+3'))
         # parity of the fives: one column of height 8 takes a triple and a five
-        if F % 2:
-            k8 = [k for k in sorted(L) if L[k] == 8]
-            if not k8:
-                raise Fail("cut: no column of height 8")
-            plan[k8[0]] = [3, 1]
-            F += 1
-            m += 2
-            cuts.append((k8[0], '3+5'))
+        # extra = (x6, x8, x9, x10): voluntary cuts 6 -> 3+3, 8 -> 3+5, 9 -> 3+3+3, 10 -> 5+5 (experiments)
+        x6, x8, x9, x10 = extra
+        if (H - x6 - x10) % 2:
+            x6 += 1
+        if (F + x8 - x9) % 2:
+            x8 += 1
+        for height, cnt, pl, dH, dF, dm, name in ((6, x6, [3, 3], -1, 0, 2, '3+3'), (8, x8, [3, 1], 0, 1, 2, '3+5'),
+                                                  (9, x9, [3, 3, 3], 0, -1, 2, '3+3+3'), (10, x10, [1, 1], -1, 2, 0, '5+5')):
+            ks = [k for k in sorted(L) if L[k] == height]
+            if len(ks) < cnt:
+                raise Fail(f"cut: not enough columns of height {height}")
+            for k in ks[:cnt]:
+                plan[k] = pl
+                H += dH
+                F += dF
+                m += dm
+                cuts.append((k, name))
     mm = m - iota
-    h = (S - mm - eps - eps) % 2
+    h = (S - mm - eps - eps) % 2 + 2 * hx            # hx: experiment (shift the slide by 4 hx)
     c = S - mm - eps - h - 2 * iota
     a = mm - c
     if c < 1 or a < F or F < 0:

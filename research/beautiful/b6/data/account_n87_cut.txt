@@ -1,0 +1,26 @@
+n = 87, mode cut: F = 2 (old 0, pairs 1), H = 2 (old 0, pairs 1), a = 6, c = 8, h = 0
+free O-runs after fold/slide/fixed: [(73, 87, 8), (105, 143, 20), (157, 171, 8)]  free V-runs: [(114, 142, 8)]
+blocks: 9  re-cuts: 0  left-over O-dominoes: 0  V-quads: 2  bank: 5  tiles in the greedy: 14  switched: False  greedy residual: 0
+  column   1: triple[+71 -174 +103] D=32  coin[-83 +81 +87 -85] D=0
+  column   3: six*[-115 +121 +125 -123 -127 +119] D=89
+  column   5: six*[+105 -107 +109 -111 -113 +117] D=-89
+  column   7: five*[-47 +155 -106 -79 +77] D=14
+  column   9: five*[+45 -153 +110 +73 -75] D=-14
+  column  11: coin[-131 +129 +135 -133] D=0
+  column  13: coin[-139 +137 +143 -141] D=0
+  column  15: coin[-159 +157 +163 -161] D=0
+  column  17: coin[-167 +165 +171 -169] D=0
+  column  19: quad[-118 +114 +126 -122] D=0
+  column  21: quad[-134 +130 +142 -138] D=0
+  column  23: triple[-69 +170 -101] D=-32
+  column  25: triple[+67 -166 +99] D=32
+  column  27: triple[-65 +162 -97] D=-32
+  column  29: triple[+63 -158 +95] D=32
+  column  31: triple[-61 +154 -93] D=-32
+  column  33: triple[+59 -150 +91] D=32
+  column  35: triple[-57 +146 -89] D=-32
+  column  37: triple[+55 -145 +90] D=35
+  column  39: triple[-53 +147 -94] D=-41
+  column  41: triple[-51 +149 -98] D=-47
+  column  43: triple[+49 -151 +102] D=53
+total torque: 0   exact check: OK
