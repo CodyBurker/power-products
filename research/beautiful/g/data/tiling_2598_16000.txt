@@ -1,0 +1,1 @@
+range 2598..16000 step 1 (+ products mod 5 primes): 0 failures

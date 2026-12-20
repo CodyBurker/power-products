@@ -167,5 +167,7 @@ six (S-scarcity, SUMMARY §2).
 
 ## 9. TESTED
 
-`tiling.py` (exact check: 1..2n used once, every prime balanced; `--big`: the two products as
-integers) and `lite.py --v2` (same design with p² ≤ 21N/32): ranges in SUMMARY.md.
+`tiling.py` (exact check: 1..2n used once, every prime balanced; `--big`: also the products modulo
+five large primes): every n in [2598, 16000] and sampled n up to 524290, 0 failures; the failures
+for 764 ≤ n < 2598 are all n ≡ 1 (mod 4) with p² below the window (the paper bound for the
+window starts at n = 3176). `lite.py --v2` (same design with p² ≤ 21N/32): every n in [830, 25000].

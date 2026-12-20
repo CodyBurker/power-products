@@ -19,7 +19,7 @@ baseline, unchanged), `LOG.md`, `data/`.
 * **Counting lemma (PAPER, TESTED)**: |m − N/12|, |F − N/60|, |H − N/120| ≤ ½log₂N + 2.
   Every obligation of the proof is a linear inequality whose density form has a margin ≥ N/40.
 * Round 1 (still valid): Design L-lite v1/v2 (LITE.md), v1 TESTED n ∈ [1914, 20000], v2 TESTED
-  n ∈ [830, 24000+] (`data/lite_v2_830_30000.txt`, 0 failures).
+  n ∈ [830, 25000] (`data/lite_v2_830_30000.txt`, 0 failures).
 
 ## 2. Obstructions and forced pieces
 
@@ -73,8 +73,13 @@ construction) is not given by this route: that is O2 (recursion).
 
 ## 5. TESTED ranges (exact checker: 1..2n once, every prime balanced)
 
-* `lite.py --v2` (p² ≤ 21N/32): every n in [830, 24000+], 0 failures (sweep log in data/).
-* `tiling.py` (p² ≤ 5N/8): see LOG.md (running).
+* `lite.py --v2` (p² ≤ 21N/32): every n in [830, 25000], 0 failures (sweep log in data/).
+* `tiling.py` (p² ≤ 5N/8, the TILING.md design): every n in [2598, 16000], 0 failures
+  (`data/tiling_2598_16000.txt`); n = 16001 + 15997t ≤ 2·10⁵ (12 values); n = 32766..32769,
+  65535..65538, 131070..131073, 262145, 524290: 0 failures. All with the products also compared
+  modulo five large primes. Below 2598: failures for n ≥ 764 are only n ≡ 1 (mod 4) with p²
+  colliding with the C-run's b′ (`data/tiling_100_6000.txt`); below 764 the paper conditions
+  (Lv)/(O1) fail. True threshold of this exact design: n₀ = 2598 (paper: 3176).
 * `ineq.py`: all corners satisfied for every even N ∈ [6352, 2·10⁵].
 * `counts.py`: counting error ≤ 0.31 log₂N, N ≤ 2·10⁶ (sampled above 20000).
 

@@ -76,3 +76,11 @@ was ~23:15–23:30 UTC)
 * Agent E's facts integrated: V-currency = my (V); single AP family capacity N/16.
 * Decision: keep the six (S-free, local) rather than {3,4,5} with S-free two-scale fives;
   reason in SUMMARY §2.
+
+* tiling.py: every n in [2598, 16000] 0 failures (+ products mod 5 primes); samples up to 524290 ok;
+  100..6000: failures above 763 only n ≡ 1 (p² collision), below 764 paper conditions (Lv)/(O1).
+  lite v2 sweep stopped at n = 25000 (0 failures in [830, 25000]).
+* Agent C's balance lemma (BALANCE.md) noted in TILING §6: not directly applicable while column 1
+  holds loose junk (sizes up to (L₁−1)N); the C-triple bridge plays the role of the upper rungs.
+* Full big-int product comparison is too slow for n in the thousands (pure Python); replaced by
+  residues modulo five primes; the exact test remains the prime-exponent balance.
