@@ -31,8 +31,9 @@ Round 2 starting with the owner's adjusted allocation.
 | X (new) | O4 end-to-end hybrid engine, exact checks, long random chains | exp/beauty-x |
 | C | O3 balance layer: DONE on paper (c/BALANCE.md, 8835d80); idle | exp/beauty-c |
 | E | O6: round 2 reported (V is the currency; no better representation found); idle | exp/beauty-e |
-| H | O5 review of the frame and of B's/A's proofs; storyboard; scorecard | exp/beauty-h |
-| A, B | round 1 complete; idle (resume for constructive packing / Lean target) | exp/beauty-a, -b |
+| H | O5 done: review (discard gap found), N = 64 worked example, storyboard v1, scores (h/REVIEW_ROUND2.md, b97178b); idle | exp/beauty-h |
+| B | exact packing theorem E + exact reserve theorem R done on paper (b/EXACT.md, 71ec6a7); idle | exp/beauty-b |
+| A | round 1 complete; idle | exp/beauty-a |
 
 ## Old obligations still being closed (certified proofs; not part of the research)
 - Certificate library build (main checkout, at n ≈ 2970 of 4099 at 23:21 UTC) → compile

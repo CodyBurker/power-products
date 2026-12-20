@@ -160,3 +160,16 @@ All PAPER (proofs in that file) and TESTED (ranges there); independent scripts.
   NEG (PAPER): a repair located at quarter sites (ends, N/2, 3N/4) cannot perform 1 → 2 or
   1 → 3 (parity of elements at α ≡ ¼ mod ½); a site at an odd eighth removes it, key tile
   shaped {N/4, 5N/8, 5N/8 | N/2, N}.
+- B-exact (Agent B, round 2; PAPER + TESTED against exact DP; `exp/beauty-b`, b/EXACT.md, 71ec6a7).
+  Closes H's discard gap. Theorem E (exact packing, nothing discarded): heights L_i ≥ 3 are filled
+  exactly by p threes, r fours, q fives iff each column gets a clock setting z_i ≡ L_i (mod 4),
+  −L_i/3 ≤ z_i ≤ L_i/5, with Σz = q − p, Σ|z| ≤ p + q, #{i : L_i ≢ 5z_i (mod 8)} ≤ r. (In a
+  column with setting z the odd tiles are |z| of one kind plus neutral pairs 3+5 replacing 4+4;
+  spare odd tiles enter as 3+5 pairs and are never dissolved.) Self-contained five-line proof;
+  the cited lattice-polygon theorem is no longer needed. Corollary W: an explicit window around
+  the canonical point p* ≈ 0.0856 N, q* ≈ 0.0179 N (room ≈ N/410 pairs 3+5, switch pools
+  ≈ N/1100). Theorem R (exact reserve along the recursion, "charge copy": children copy the
+  parent's setting, a digit split turns z, z into z − 1, z + 1): margins ≥ 24ℓ + 4K + 64 renew
+  themselves under both transitions; in tests with D's worst case K = 12 the base must be at
+  N₀ ≈ 2^14. Class n ≡ 1 inside the recursion: one virtual cell on top of column 1; terminal
+  gadget: column p shortened by 3.
