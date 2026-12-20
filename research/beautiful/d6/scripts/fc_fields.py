@@ -23,7 +23,11 @@ def oddpart(x):
 
 def params(n):
     N = 2 * n
-    exps = sum(1 for x in range(1, N + 1) if 4 * oddpart(x) > N)
+    odd = lambda x: (x + 1) // 2                     # number of odd numbers <= x
+    exps, j = 0, 0
+    while N >> j > N // 4:
+        exps += odd(N >> j) - odd(N // 4)
+        j += 1
     d = (N - exps) - n
     P = dict(n=n, N=N, d=d, t=N.bit_length() - 1)
     pl = 1 if d == -1 else 0
