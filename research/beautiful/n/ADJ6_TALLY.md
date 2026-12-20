@@ -16,6 +16,7 @@ and are marked ≈. Sources: `exp/fc-lean` @ 9facc66; `exp/adj6-k-coins` (`k6/CA
 |---|---|---|---|---|---|---|---|---|---|
 | **Free Sixes** (baseline) | verified end to end | 23 | 16 | 5 | 9 | 12 | **42** | — | 4096 / 438 / 4093 |
 | **Coins, crumbs, change** (K's design B, as verified) | **verified end to end** (`coins_solutions` LEAN; root theorem direct `lean` only) | 21 | 17 | 3 | 5 | 11 | **36** | K: 19 / 12.3 / 3 / 4 / 9 ≈ 28 | 4096 / Lean layout: exact from 399, all hypotheses from 463 (TESTED ≥ 181; ≤ 180 not evaluated); K's paper rules from 181 / 4093 |
+| **Coins balanced by rule** (`power_products_coins_notes`, exp/fc-lean @ 87324ff) | **verified end to end** (orchestrator's full audit) | 22 | 19 | 3 | 5 | 11 | **38** | — | 4096 / rules: every n ∈ [181, 1200] (TESTED), 5 kernel-checked instances incl. n = 11 / 4093 |
 | C: free column on the Free Sixes generators | frame LEAN; layout TESTED (`FC/Layout.lean`), not proved | ≈ 21 | ≈ 18 | 3 | 6 | ≈ 11 | **≈ 38** | C (corrected): 21 / 16 / 3 / 6 / 11 = 36 | — / 150 (Lean-def layout: exact from 427) / — |
 | A: Antipode + free column | identities LEAN | ≈ 21 | ≈ 18 | ≈ 4 | 6 | ≈ 12 | **≈ 40** | A: ≈ 20 / 15 / 4 / 5 / 11 ≈ 35 | — / 109 / — (smallest example n = 21) |
 | C2: fine weight on coins | frame `solution_of_crumbs_fine` LEAN (single file); layout not proved | ≈ 21 | ≈ 17 | ≈ 3 | 4 | ≈ 11 | **≈ 35** | C2: ≈ 26.5 on K's scale (28 − 1.5) | — / 484 / — (smallest example n = 64) |
@@ -89,6 +90,42 @@ files it reuses.
 K's tally is of the **paper** construction (notes and change). The verified construction balances
 by the baseline's greedy with an offset, and its balance group *grew* (6.5 → 9). The improvement is
 real but sits in the count gadgets and the leftovers, not in the balance.
+
+### 2.4 The proof balanced by rule (`CoinsN/`, exp/fc-lean @ 87324ff; path `PATH_COINS_RULE.md`)
+
+**Count: 22 / 19 / 3 / 5 / 11 = 38, missing 4 — the count does not drop; it rises by 2 against 36.**
+Ledger against `PATH_COINS.md`:
+
+| item | 36 (greedy) | 38 (rule) |
+|---|---|---|
+| moves | balance in one move | fixed sides, and parity/notes/change: +1 move |
+| CHOICE crumbs as a one-sided offset | 1 | → crumbs on alternating sides: 1 (**new**, replaces) |
+| CHOICE sign patterns (+ −, + − − +) | — | **+1 new** |
+| CHOICE which notes change side (first of the heavier side) | — | **+1 new** |
+| CHOICE which triple switches | 1 | 1 (its side "the one that lowers \|R₀\|" is a per-object rule) |
+| CONSTANT coin values | 1 | → the change table 10s; 8−6 / 10−6 / 6 / 8 (**new**, replaces) |
+| CONSTANT bounds | 6N, 45N, 10K | Δ + 39N + 14, 45N, Δ + 20 ≤ 10K (same item) |
+| HIDDEN tile bounds \|D\| ≤ 6N (5 forms) | 1 | → remainder bound (5 estimates, `foursome`, ≤ 3 domino quads): 1 |
+| HIDDEN capacity, offset | 2 | → enough coins, enough notes: 2 |
+| HIDDEN room of column 1 | 3 spare cells | column 1 may be full (`Tray`); same item |
+| MISSING notes and change; examples not instances | 2 | **0** (both now LEAN) |
+| exceptions | 5 | 5 |
+
+**New in the free part, counted as 0:** free runs are *maximal* stretches (adjacent gaps joined,
+empty ones dropped — inert for n ≥ 4096; if read as a rule rather than a definition it is +1
+exception); p² is cut out of whichever run contains it (replaces "a fourth O-run above p²");
+V-runs are cut into V-coins like O-runs (level 1 now the same on both ladders).
+
+**Honest reading.** The greedy carried untagged tie-break rules (sort order, side on ties) that my
+36 did not charge; charging them would give 38 against 38. Either way the count is flat. What
+improved is not the count but the fit between story and proof: the sorted greedy, the one-sided
+offset and the five tile bounds are gone; every sign is a stated rule; two MISSING links closed; the
+smallest example (n = 11) and n = 39 are kernel-checked instances; column 1 may be full.
+
+**Still grade F for a viewer (three lines).**
+1. The square pair (p²)^σ = p^(2σ) for n ≡ 1 (mod 4), with its choice of p² and its window.
+2. The shapes and places of the fives and sixes (four choices; "runs add up" helps, does not derive them).
+3. Why the leftover R is small enough for the notes: the remainder bound and T·Δ ≥ 45N (hidden constants); also the arbitrary crumb conventions (largest first, alternating sides).
 
 ## 3. C — free column on the Free Sixes generators (from the candidate file; ≈)
 
