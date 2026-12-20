@@ -6,8 +6,9 @@ Only d = #cells - #exponents in {-1, 0, +1} is used (n mod 4 = 1: -1; n mod 4 = 
 
   board     columns m >= 3 used in full; column 1 = 1, 2, ..., 2^t is free (crumbs).
             d = +1: the cell 2^t is an exponent (a crumb).
-            d = -1: square (p^2)^sigma = p^(2 sigma), p^2 the largest odd square < N,
-                    sigma = least odd exponent; column p starts at 2p.
+            d = -1: square (p^2)^n = p^(2n), p the largest odd number with p^2 <= 3n/2
+                    (Agent C's form, the one in FC.solution_of_crumbs); column p starts at 2p.
+                    (--sigma: K's form (p^2)^sigma = p^(2 sigma), p^2 the largest odd square < N.)
   antipodes the odd exponents o_0 = least remaining, ..., N-1 (one arithmetic progression; a hole
             at p^2 is allowed).  If the progression has odd length its top N-1 is left free.
             Pair from the outside in: {x, C - x}, C = o_0 + top.  Differences: the numbers
@@ -52,7 +53,7 @@ def runs_of(xs, step):
     return [tuple(r) for r in out]
 
 
-def build(n, blocks=False, oppose=False):
+def build(n, blocks=False, oppose=False, sq_sigma=False):
     N = 2 * n
     r = n % 4
     cols = {}
@@ -76,13 +77,18 @@ def build(n, blocks=False, oppose=False):
     if r == 2:
         crumbs.append(cols[1].pop())
     if r == 1:
-        p = isqrt(N - 1)
+        if sq_sigma:                       # K's square (p^2)^sigma = p^(2 sigma), p^2 < N
+            p = isqrt(N - 1)
+            e = sigma
+        else:                              # C's square (p^2)^n = p^(2n), p^2 <= 3n/2 (FC.solution_of_crumbs)
+            p = isqrt(3 * n // 2)
+            e = n
         p -= 1 - p % 2
-        if p < 3 or p not in cols or len(cols[p]) < 4 or p * p not in freeO or p * p == sigma:
+        if p < 3 or p not in cols or len(cols[p]) < 4 or p * p not in freeO or p * p == e:
             raise Fail("square: no room for p")
-        freeO -= {p * p, sigma}
-        freeV.discard(2 * sigma)
-        fixed += [(p * p, sigma, +1), (p, 2 * sigma, -1)]
+        freeO -= {p * p, e}
+        freeV.discard(2 * e)
+        fixed += [(p * p, e, +1), (p, 2 * e, -1)]
         cols[p] = cols[p][1:]
     L = {k: len(c) for k, c in cols.items() if k >= 3}
     if not L or min(L.values()) < 3:
@@ -310,7 +316,7 @@ if __name__ == "__main__":
     flags = [x for x in sys.argv[1:] if x.startswith('-')]
     if len(args) == 1:
         n = args[0]
-        lhs, rhs, info = build(n, '--blocks' in flags, '--oppose' in flags)
+        lhs, rhs, info = build(n, '--blocks' in flags, '--oppose' in flags, '--sigma' in flags)
         ok = verify(n, lhs, rhs, big=n <= 400)
         print(info)
         print("exact check against the original statement:", "OK" if ok else "FAILED")
@@ -325,7 +331,7 @@ if __name__ == "__main__":
         for n in range(lo, hi + 1, step):
             tot += 1
             try:
-                lhs, rhs, info = build(n, '--blocks' in flags, '--oppose' in flags)
+                lhs, rhs, info = build(n, '--blocks' in flags, '--oppose' in flags, '--sigma' in flags)
                 if not verify(n, lhs, rhs):
                     raise Fail("CHECK FAILED")
                 nok += 1

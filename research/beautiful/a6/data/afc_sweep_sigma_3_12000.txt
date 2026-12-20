@@ -1,0 +1,9 @@
+range 3..12000 step 1: 11933 ok, 65 failures; last failure 108
+  board: no column 1: 1 (max 3)
+  board: a column ha: 1 (max 4)
+  square: no room for: 5 (max 25)
+  minimal: no room: 8 (max 93)
+  change: re-orders R: 34 (max 108)
+  change: notes: 16 (max 58)
+  maxima: {'crumbs': 10, 'reorders': 4, 'coins_used': 824, 'minimal': 103}
+completed
