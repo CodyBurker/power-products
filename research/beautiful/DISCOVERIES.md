@@ -351,3 +351,14 @@ all balance hypotheses of `solution_of_inventory_unsorted` for LA's inventory fo
   [438, 1500]). Costs: sixes become outputs of the closure; window quad in the middle of R23;
   balance for the variant has no proof yet. Orchestrator's end-to-end sweep of N's `--free6`
   build: [8001, 14000] 0 failures; samples to 262155 0 failures (rest running).
+
+**Agent G final (exp/beauty-g 490a918), 03:20 UTC.** `g/PROOF.md` §0–§10: complete PAPER proof
+(a candidate argument, the blueprint of the Lean development) of the slide design as fixed by
+`Slide/Layout.lean`, for n ≥ 4096: closed forms per n mod 8, Lemma C3 in LC's Lean form, position
+rows P1–P7 and bank rows B1–B3 as integer linear inequalities with worst-case margins at N = 8192
+(binding: B3, c ≥ N/32, margin 69.8; no row forces a larger threshold), coverage lemmas, |D| table
+in LN's block orders, hypothesis-by-hypothesis map to `solution_of_inventory_unsorted`. TESTED by
+`proof_check.py` on every n in [4096, 30000] + samples to 10^6. G1–G3 of v3.1 superseded; G4
+(hand example) is answered by N's n = 39. Unexplained observation: over [4096, 30000] the window
+quad and the parity switch are each used exactly 12953 times (half of the values: both are parity
+bits of n mod 16-type classes — to be explained in the manuscript).
