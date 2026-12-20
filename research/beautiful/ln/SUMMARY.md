@@ -120,6 +120,40 @@ Note: TILING3 §1 says "#bases − #exponents = 0, −1, +1, 0"; the correct rea
 tail ≤ 1), plus the column-1/column-p adjustments (≤ 1 each). Estimated medium (rational
 arithmetic over a Finset sum; no new ideas).
 
+## Round 3: closure (CL's slide design) and the dependency map
+
+`DEPENDENCY_MAP.md`: maps every hypothesis of `solution_of_inventory` to the paper statement that
+discharges it, gives its class (established / reusable lemma / layout-specific / uncertain /
+formalization) and an effort estimate, and proposes the missing reusable lemmas. **Interface:** no
+structural change is needed. The hole pair, window quad, z = N − 1, the 1-triple, the square
+piece and 1^(2^t) all fit as they are. One convenience was added (below).
+
+`Closure.lean` (LEAN):
+```lean
+def pairBlock (d x y : ℕ) : Block := [(x,true),(x+d,false),(y,false),(y+d,true)]   -- {x, y+d ‖ x+d, y}
+def apBlock (x : ℕ) : Block := pairBlock 2 x (x+4)        -- {x, x+6 ‖ x+2, x+4}; apBlock_isAPQuad
+theorem pairUp_spec (d) (l) (Even l.length) : quads of length 4, sum 0, exps ~ pairsFlat d l   -- CL Lemma 1
+theorem orun_perm (a k) : orun a k = (apStarts a k).flatMap ap4 ++ pairsFlat 2 (leftover a k)
+theorem closure_pairs (A L2 P4 : List ℕ) (f) (Even L2.length) (f ≤ |P4| + 2|A|) (Even (|P4| + f)) :
+  ∃ Fp Q xs, Fp.length = f ∧ (∀ q ∈ Q, q.length = 4 ∧ ssum q = 0) ∧ xs.length + (f - |P4|)/2 = |A| ∧
+    (pairsFlat 4 Fp ++ Q.flatMap (map fst) ++ xs.flatMap ap4).Perm (A.flatMap ap4 ++ pairsFlat 2 L2 ++ pairsFlat 4 P4)
+theorem closure_runs (Os Vs : List (ℕ × ℕ)) (H : List ℕ) (f) (ho : Even (#O-dominoes))
+  (hf : f ≤ #V-dominoes + |H| + 2·#AP quads) (hpar : Even (#V-dominoes + |H| + f)) :
+  ∃ Fp Q xs, … (pairsFlat 4 Fp ++ Q.flatMap (map fst) ++ xs.flatMap ap4).Perm
+    (Os.flatMap orun ++ Vs.flatMap vrun ++ pairsFlat 4 H)                                     -- CL Theorem 3 (a)
+theorem orun_window, orun_window'      -- run surgery for the two window quads (Theorem 3 (b))
+theorem windowQuad_ssum, windowQuad'_ssum, typeLaw, quad_odd_even
+```
+The remaining AP quads `xs` are the bank (`apBlocks_spec`: `Forall₂ IsAPQuad xs (xs.map apBlock)`).
+
+`Greedy.lean` (LEAN): `greedy_of_sorted` and `solution_of_inventory_unsorted`. Here F can be in any
+order; the theorem sorts it by |D|. `hg` is replaced by `hM : ∀ b ∈ F, |D b| ≤ M` and
+`hsmall : M ≤ 10K + Σ_{b ∈ F, |D b| ≤ 10K} |D b|` (TILING3 §7: M = 3N; the C-triples are small).
+
+Not done in round 3: CL's Theorem 5 (intervals of Z∖4Z) and Lemma C3. The C3 plan is in
+`DEPENDENCY_MAP.md`: a floor-sum recursion G(N) = ⌊N/64⌋ + G(⌊N/16⌋) and a sandwich from
+`card_height_approx`.
+
 ## Remaining obligations for an end-to-end TILING v3 (estimates)
 
 1. **Define the layout as functions of n** (`start`, `blocks k`, `pieces`, `F`, `Q`, `xs`) from the

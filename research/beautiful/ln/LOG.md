@@ -39,3 +39,5 @@
   O-run is AP quads + ≤ 1 domino), `closure_pairs` (Theorem 3 (a) abstract, with re-cuts),
   `closure_runs` (Theorem 3 (a) for runs + hole pairs), `windowQuad`/`windowQuad'`, `typeLaw`,
   `quad_odd_even`.
+- `orun_window(')` (window run surgery), `DEPENDENCY_MAP.md`, `Greedy.lean` (LEAN:
+  `greedy_of_sorted`, `solution_of_inventory_unsorted`). Not done: CL Theorem 5, Lemma C3.
