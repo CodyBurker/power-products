@@ -5,6 +5,7 @@ R1 ∪ R2 ∪ R3 ∪ domino ∪ R4 ∪ W as tabulated, and every run length form
 
 usage: rv_sweep.py OUT lo hi            (every n in [lo, hi])
        rv_sweep.py OUT --random K MAX SEED   (K random n in [5398, MAX], all classes)
+       rv_sweep.py OUT --list FILE            (the n listed in FILE)
 """
 import sys, time, random
 import rv_construct as R
@@ -64,6 +65,8 @@ if __name__ == '__main__':
             r = i % 8
             x = rng.randrange(5398, MX + 1)
             ns.append(x - x % 8 + r if x - x % 8 + r >= 5398 else x - x % 8 + r + 8)
+    elif sys.argv[2] == '--list':
+        ns = [int(x) for x in open(sys.argv[3]).read().split()]
     else:
         ns = range(int(sys.argv[2]), int(sys.argv[3]) + 1)
     done = set()

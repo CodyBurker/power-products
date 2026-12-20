@@ -7,3 +7,11 @@
   Choices the text leaves open are marked `AMBIG(...)` in the code. First run: n = 262..269,
   1000..1007, 5398..5405 all build and verify, except n = 265, 269 (square not free; below the
   claimed range 441).
+- Sweep [262, 20000] running (`data/rv_sweep_262_20000.txt`, incremental). Up to 9307: only
+  failures are 14 n ≡ 1 (mod 4) in [265, 437] ("square p^2 not a free exponent").
+- Closed-form thresholds (`rv_threshold.py`, every even N in [10796, 2e6]): every inequality
+  holds, min margins in data/rv_threshold_10796_2e6.txt. Lemma C3 exact errors ≤ 0.56 λ.
+- Brute force (`rv_brute.py`): Theorem 2 on E(N) = Z/2+Z/4 for N in [18,48]; Theorem 5 agrees
+  on 416 intervals; **Theorem 3(b) is false as stated**: X = {13..23 odd} ∪ {18,22}, f = 2
+  (the block hypothesis is counted before the window quad destroys the block).
+- REVIEW.md drafted (findings E1, G1–G6, A1–A7, C1–C6).
