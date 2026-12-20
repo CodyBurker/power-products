@@ -5,6 +5,10 @@ the one in `research/plan_review.md`, adopted by the owner on 2026-12-05.
 
 ## CURRENT MISSION (owner, 2026-12-19): find a beautiful proof
 
+Read [strategic adjustment 5](research/beautiful/MISSION_ADJUSTMENT_5.md) for current
+priorities. Finish Free Sixes in Lean and review elegance before explainer production.
+Defer counting distinct solutions until the owner reopens it.
+
 The conjecture is proven in Lean (master, `power_products_proven`; and the binary Design L,
 `exp/binary-final`). The standing mission is now **`research/beautiful/MISSION.md`** (the owner's
 text, verbatim): discover a substantially more elegant proof (target Tier A, stretch Tier S), fit
