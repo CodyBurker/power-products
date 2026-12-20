@@ -1,6 +1,9 @@
 # HANDOFF — how to resume the beautiful-proof program after a context reset or a new session
 
-1. Read `MISSION.md`, `MISSION_ADJUSTMENT_1.md` … `MISSION_ADJUSTMENT_4.md` (verbatim owner texts; 3 and 4 are the current strategy: convergence, and **Lean-first**), `COMPARISON.md`, `LEAN_MAP.md`, then `SYNTHESIS_1.md`,
+Read [adjustment 5](MISSION_ADJUSTMENT_5.md) on every restart. Resume at the first unfinished
+milestone, including the post-Free Sixes elegance review. Counting solutions is deferred.
+
+1. Read `MISSION.md`, `MISSION_ADJUSTMENT_1.md` … `MISSION_ADJUSTMENT_4.md` (verbatim owner texts; 3 and 4 cover: convergence, and **Lean-first**), `COMPARISON.md`, `LEAN_MAP.md`, then `SYNTHESIS_1.md`,
    `STATUS.md`, `RESEARCH_PLAN.md`, then
    `DISCOVERIES.md`, `CONJECTURES.md`, `OBSTRUCTIONS.md`, `ELEGANCE_SCORECARD.md`, `BEST_PROOF.md`.
 2. `git fetch --all --prune`; the agents' work is on `origin/exp/beauty-a` … `exp/beauty-h`, each
