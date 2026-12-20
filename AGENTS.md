@@ -11,6 +11,12 @@ common brief `research/beautiful/ADJ6_BRIEF.md`) and [strategic adjustment 5](re
 priorities. Finish Free Sixes in Lean and review elegance before explainer production.
 Defer counting distinct solutions until the owner reopens it.
 
+**State on 2026-12-20 ≈ 08:50 UTC** (read `research/beautiful/SYNTHESIS_3.md` and the last section of
+`research/beautiful/HANDOFF.md`): the review of adjustment 6 is closed; the chosen verified proof is
+"coins, crumbs, change" balanced by rule (`power_products_coins_notes`, `exp/fc-lean` @ 87324ff; example
+`exp/example-coins` @ a12a6ee); the paper (`research/beautiful/paper/power_products.pdf`), the explainer
+script, the Manim plan and the storyboard are on master. Open items are listed in HANDOFF.md.
+
 The conjecture is proven in Lean (master, `power_products_proven`; and the binary Design L,
 `exp/binary-final`). The standing mission is now **`research/beautiful/MISSION.md`** (the owner's
 text, verbatim): discover a substantially more elegant proof (target Tier A, stretch Tier S), fit
