@@ -5,7 +5,7 @@
 | CONSTANT | 7 | 5 |
 | EXCEPTION | 10 | 9 |
 | HIDDEN | 12 | 12 |
-| MISSING | 8 | 8 |
+| MISSING | 7 | 7 |
 
 | move | title | fields that differ |
 |---|---|---|

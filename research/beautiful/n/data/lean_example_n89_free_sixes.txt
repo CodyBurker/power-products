@@ -3,72 +3,72 @@ Lean checks failing (of the 17 hypotheses of solution_of_inventory_unsorted + sp
 greedy hypothesis hg (solution_of_inventory): True; hsmall: False; hpar: True
 columns (odd part k; cells bottom-up; each tile: exponents bottom-up with side, D of the tile as defined, turned?):
   column 1: height 8, start level 1, usable 7
-    triple cells [2, 4, 8]: 155− 106+ 49+   D = +204 (as defined)
-    quad   cells [16, 32, 64, 128]: 122− 123+ 125+ 126−   D = -5 (turned)
+    triple cells [2, 4, 8]: 155+ 106− 49−   D = -204 (turned)
+    quad   cells [16, 32, 64, 128]: 122+ 123− 125− 126+   D = +5 (as defined)
   column 3: height 6, start level 0, usable 6
-    six    cells [3, 6, 12, 24, 48, 96]: 85+ 87− 150+ 146− 91− 89+   D = -144 (as defined)
+    six    cells [3, 6, 12, 24, 48, 96]: 85− 87+ 150− 146+ 91+ 89−   D = +144 (turned)
   column 5: height 6, start level 0, usable 6
-    six    cells [5, 10, 20, 40, 80, 160]: 107+ 109− 83+ 79− 113− 111+   D = -77 (as defined)
+    six    cells [5, 10, 20, 40, 80, 160]: 107− 109+ 83− 79+ 113+ 111−   D = +77 (turned)
   column 7: height 5, start level 0, usable 5
-    five   cells [7, 14, 28, 56, 112]: 45− 163+ 114− 134− 130+   D = +53 (turned)
+    five   cells [7, 14, 28, 56, 112]: 45+ 163− 114+ 134+ 130−   D = -53 (as defined)
   column 9: height 5, start level 1, usable 4
-    quad   cells [18, 36, 72, 144]: 75+ 77− 143− 145+   D = +72 (as defined)
+    quad   cells [18, 36, 72, 144]: 75− 77+ 143+ 145−   D = -72 (turned)
   column 11: height 5, start level 0, usable 5
-    five   cells [11, 22, 44, 88, 176]: 47+ 161− 110+ 142+ 138−   D = -67 (as defined)
+    five   cells [11, 22, 44, 88, 176]: 47− 161+ 110− 142− 138+   D = +67 (turned)
   column 13: height 4, start level 0, usable 4
-    quad   cells [13, 26, 52, 104]: 157+ 159− 173− 175+   D = +20 (as defined)
+    quad   cells [13, 26, 52, 104]: 157− 159+ 173+ 175−   D = -20 (turned)
   column 15: height 4, start level 0, usable 4
-    quad   cells [15, 30, 60, 120]: 115+ 119− 117− 121+   D = +10 (coin)
+    quad   cells [15, 30, 60, 120]: 117− 115+ 121+ 119−   D = +0 (coin)
   column 17: height 4, start level 0, usable 4
-    quad   cells [17, 34, 68, 136]: 127− 131+ 129+ 133−   D = -10 (coin)
+    quad   cells [17, 34, 68, 136]: 129− 127+ 133+ 131−   D = +0 (coin)
   column 19: height 4, start level 0, usable 4
-    quad   cells [19, 38, 76, 152]: 139+ 135− 141− 137+   D = -6 (coin)
+    quad   cells [19, 38, 76, 152]: 139− 135+ 141+ 137−   D = +6 (coin)
   column 21: height 4, start level 0, usable 4
-    quad   cells [21, 42, 84, 168]: 169+ 165− 171− 167+   D = -6 (coin)
+    quad   cells [21, 42, 84, 168]: 169− 165+ 171+ 167−   D = +6 (coin)
   column 23: height 3, start level 0, usable 3
-    triple cells [23, 46, 92]: 51− 153+ 102−   D = -51 (turned)
+    triple cells [23, 46, 92]: 51+ 153− 102+   D = +51 (as defined)
   column 25: height 3, start level 0, usable 3
-    triple cells [25, 50, 100]: 53+ 151− 98+   D = +45 (as defined)
+    triple cells [25, 50, 100]: 53− 151+ 98−   D = -45 (turned)
   column 27: height 3, start level 0, usable 3
-    triple cells [27, 54, 108]: 55− 149+ 94−   D = -39 (turned)
+    triple cells [27, 54, 108]: 55+ 149− 94+   D = +39 (as defined)
   column 29: height 3, start level 0, usable 3
-    triple cells [29, 58, 116]: 57+ 147− 90+   D = +33 (as defined)
+    triple cells [29, 58, 116]: 57− 147+ 90−   D = -33 (turned)
   column 31: height 3, start level 0, usable 3
-    triple cells [31, 62, 124]: 61− 154+ 93−   D = -32 (turned)
+    triple cells [31, 62, 124]: 61+ 154− 93+   D = +32 (as defined)
   column 33: height 3, start level 0, usable 3
-    triple cells [33, 66, 132]: 63+ 158− 95+   D = +32 (as defined)
+    triple cells [33, 66, 132]: 63− 158+ 95−   D = -32 (turned)
   column 35: height 3, start level 0, usable 3
-    triple cells [35, 70, 140]: 65− 162+ 97−   D = -32 (turned)
+    triple cells [35, 70, 140]: 65+ 162− 97+   D = +32 (as defined)
   column 37: height 3, start level 0, usable 3
-    triple cells [37, 74, 148]: 67+ 166− 99+   D = +32 (as defined)
+    triple cells [37, 74, 148]: 67− 166+ 99−   D = -32 (turned)
   column 39: height 3, start level 0, usable 3
-    triple cells [39, 78, 156]: 69− 170+ 101−   D = -32 (turned)
+    triple cells [39, 78, 156]: 69+ 170− 101+   D = +32 (as defined)
   column 41: height 3, start level 0, usable 3
-    triple cells [41, 82, 164]: 71+ 174− 103+   D = +32 (as defined)
+    triple cells [41, 82, 164]: 71− 174+ 103−   D = -32 (turned)
   column 43: height 3, start level 0, usable 3
-    triple cells [43, 86, 172]: 73− 178+ 105−   D = -32 (turned)
+    triple cells [43, 86, 172]: 73+ 178− 105+   D = +32 (as defined)
 greedy trace (tile as defined, D, turned, running sum):
-    155− 106+ 49+                            D = +204          running +204
-    85+ 87− 150+ 146− 91− 89+                D = -144          running +60
-    107+ 109− 83+ 79− 113− 111+              D =  -77          running -17
-    75+ 77− 143− 145+                        D =  +72          running +55
-    47+ 161− 110+ 142+ 138−                  D =  -67          running -12
-    45+ 163− 114+ 134+ 130−                  D =  -53  turned  running +41
-    51+ 153− 102+                            D =  +51  turned  running -10
-    53+ 151− 98+                             D =  +45          running +35
-    55+ 149− 94+                             D =  +39  turned  running -4
-    57+ 147− 90+                             D =  +33          running +29
-    61+ 154− 93+                             D =  +32  turned  running -3
-    63+ 158− 95+                             D =  +32          running +29
-    65+ 162− 97+                             D =  +32  turned  running -3
-    67+ 166− 99+                             D =  +32          running +29
-    69+ 170− 101+                            D =  +32  turned  running -3
-    71+ 174− 103+                            D =  +32          running +29
-    73+ 178− 105+                            D =  +32  turned  running -3
-    157+ 159− 173− 175+                      D =  +20          running +17
-    122+ 123− 125− 126+                      D =   +5  turned  running +12
-residual +12; bank of 4 coins pays: coin at 115: +10, coin at 127: -10, coin at 135: -6, coin at 165: -6
+    155− 106+ 49+                            D = +204  turned  running -204
+    85+ 87− 150+ 146− 91− 89+                D = -144  turned  running -60
+    107+ 109− 83+ 79− 113− 111+              D =  -77  turned  running +17
+    75+ 77− 143− 145+                        D =  +72  turned  running -55
+    47+ 161− 110+ 142+ 138−                  D =  -67  turned  running +12
+    45+ 163− 114+ 134+ 130−                  D =  -53          running -41
+    51+ 153− 102+                            D =  +51          running +10
+    53+ 151− 98+                             D =  +45  turned  running -35
+    55+ 149− 94+                             D =  +39          running +4
+    57+ 147− 90+                             D =  +33  turned  running -29
+    61+ 154− 93+                             D =  +32          running +3
+    63+ 158− 95+                             D =  +32  turned  running -29
+    65+ 162− 97+                             D =  +32          running +3
+    67+ 166− 99+                             D =  +32  turned  running -29
+    69+ 170− 101+                            D =  +32          running +3
+    71+ 174− 103+                            D =  +32  turned  running -29
+    73+ 178− 105+                            D =  +32          running +3
+    157+ 159− 173− 175+                      D =  +20  turned  running -17
+    122+ 123− 125− 126+                      D =   +5          running -12
+residual -12; bank of 4 coins pays: coin at 115: +0, coin at 127: +0, coin at 135: +6, coin at 165: +6
 pieces: [([(1, 177)], []), ([(81, 59)], [(9, 118)])]
-LHS: 1^177 · 3^85 · 4^106 · 5^107 · 8^49 · 11^47 · 12^150 · 13^157 · 14^163 · 15^115 · 18^75 · 19^139 · 20^83 · 21^169 · 25^53 · 29^57 · 32^123 · 33^63 · 34^131 · 37^67 · 41^71 · 44^110 · 46^153 · 54^149 · 62^154 · 64^125 · 68^129 · 70^162 · 78^170 · 81^59 · 86^178 · 88^142 · 96^89 · 100^98 · 104^175 · 112^130 · 116^90 · 120^121 · 132^95 · 144^145 · 148^99 · 152^137 · 160^111 · 164^103 · 168^167
-RHS: 2^155 · 6^87 · 7^45 · 9^118 · 10^109 · 16^122 · 17^127 · 22^161 · 23^51 · 24^146 · 26^159 · 27^55 · 28^114 · 30^119 · 31^61 · 35^65 · 36^77 · 38^135 · 39^69 · 40^79 · 42^165 · 43^73 · 48^91 · 50^151 · 52^173 · 56^134 · 58^147 · 60^117 · 66^158 · 72^143 · 74^166 · 76^141 · 80^113 · 82^174 · 84^171 · 92^102 · 108^94 · 124^93 · 128^126 · 136^133 · 140^97 · 156^101 · 172^105 · 176^138
+LHS: 1^177 · 2^155 · 6^87 · 7^45 · 10^109 · 16^122 · 22^161 · 23^51 · 24^146 · 26^159 · 27^55 · 28^114 · 30^115 · 31^61 · 34^127 · 35^65 · 36^77 · 38^135 · 39^69 · 40^79 · 42^165 · 43^73 · 48^91 · 50^151 · 52^173 · 56^134 · 58^147 · 60^121 · 66^158 · 68^133 · 72^143 · 74^166 · 76^141 · 80^113 · 81^59 · 82^174 · 84^171 · 92^102 · 108^94 · 124^93 · 128^126 · 140^97 · 156^101 · 172^105 · 176^138
+RHS: 3^85 · 4^106 · 5^107 · 8^49 · 9^118 · 11^47 · 12^150 · 13^157 · 14^163 · 15^117 · 17^129 · 18^75 · 19^139 · 20^83 · 21^169 · 25^53 · 29^57 · 32^123 · 33^63 · 37^67 · 41^71 · 44^110 · 46^153 · 54^149 · 62^154 · 64^125 · 70^162 · 78^170 · 86^178 · 88^142 · 96^89 · 100^98 · 104^175 · 112^130 · 116^90 · 120^119 · 132^95 · 136^131 · 144^145 · 148^99 · 152^137 · 160^111 · 164^103 · 168^167
 original statement: every number of 1..178 once in 89 pairs: True; equal products (big integers, 8480 digits): True

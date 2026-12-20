@@ -5,15 +5,21 @@ The Lean definitions are the authority for every rule stated here (`Slide/Layout
 each move names the declarations that state it. Where a sentence has no Lean counterpart it is
 flagged **MISSING** (it is then motivation or a tested observation, not part of the proof).
 
-**The worked example, n = 39.** Tiles, gaps and counts are the values of the Lean definitions at
-n = 39 (evaluated with `lean --run`, `n/lean/Dump.lean`, output in `n/data/lean_dump_n39.txt`).
-The placement on the columns follows the rule of the Lean function `assign`; the choice of sides
-follows the greedy rule of Move 21 and is computed and checked against the original statement by
-`n/scripts/from_lean.py` (exact integer arithmetic). That is a computation, **not a kernel
-proof**: the Lean theorem covers n = 39 by a certificate (another solution), because 39 is below
-the threshold 4096 of the general argument. A kernel-checked n = 39 instance of exactly this
-construction is agent EX's task (`exp/example-lean`, not yet available when this was written);
-when it appears, its numbers replace these. This part is therefore **PRELIMINARY**.
+**The worked example, n = 39, is kernel-checked.** Every n = 39 number below is the value of the
+Lean definitions as proved in agent EX's example file `Example/Slide39.lean` (theorem `example_main`:
+rules → these tiles → this placement → these sides → these pairs → equal products, against the
+original specification; branch `exp/example-lean` @ 8814d8d, trace in
+`research/beautiful/example/TRACE.md`). n = 39 is the smallest n at which the exact rules work
+(`Example/MinimalSlide.lean`, `Example/MinimalFree6.lean`, same branch). The generator of this
+file asserts every quoted number against EX's literals (`n/data/ex_verified.json`) and against a
+second, independent evaluation of the Lean definitions (`n/lean/Dump.lean`,
+`n/data/lean_dump_n39.txt`, completed by `n/scripts/from_lean.py`; all comparisons agree,
+`n/data/ex_vs_dump.txt`). Note that the general theorem itself covers n = 39 by a certificate
+(another solution), because 39 is below the threshold 4096 of the general argument (Move 22).
+
+**What n = 39 does not show.** Some mechanisms are *inactive* at n = 39. Each such place says so
+and names the kernel-checked close-up (other files of `exp/example-lean`: `Example/Slide78.lean`, `Slide80.lean`, `Slide81.lean`, `Slide130.lean`); a table at
+the end of this file collects them. A statement marked TESTED is an evaluation, not a proof.
 
 **How to read.** Each move is: a *question* a reader has a reason to ask at that point; a stop
 line; then the *move*, what it buys, the example, the Lean declarations, and tags.
@@ -161,7 +167,12 @@ one it is, is settled in Move 15). Three gadgets repair the count:
 
 **What it buys.** The numbers of bases and exponents that remain for the zero-sum groups agree in every class.
 
-**n = 39.** No gadget (39 ≡ 3 mod 4). The cell 1 will carry the loose exponent: 1^77.
+**n = 39.** No gadget (39 ≡ 3 mod 4): all three are **inactive at n = 39**. The cell 1 will carry
+the loose exponent: 1^77. Kernel-checked close-ups: the square pair at n = 81, 81^51 = 9^102
+(`Example/Slide81.lean`, `Example/Free6_81.lean`); the group 1 + (N − 2) = N − 1 at n = 130,
+1 + 258 = 259 as 65^1 · 260^258 against 130^259 (`Example/Slide130.lean`; three-slide version
+only — the gadget is the same Lean definition in both versions); 1^(2^t) at n = 78, 1^128
+(`Example/Slide78.lean`), and at n = 54, 1^64 (`Example/Free6_54.lean`).
 
 **Lean.** `Piece`, `Piece.loose`, `Piece.square`, `Piece.loose_valid`, `Piece.square_valid`
 (`LN/TileFrame.lean`); `start`, `use`, `Params.pieces`, `Params.oneTriple` (`Slide/Layout.lean`);
@@ -330,6 +341,7 @@ chosen in Move 14.
 **What it buys.** Both numbers follow from counts the reader already has, up to one free bit.
 
 **n = 39.** |S| = 10, m = 6, no gadget, h = 0: a + c = 6 and a + 2c = 10, so c = 4 and a = 2.
+(The corrections ε, ι and the bit h are **inactive at n = 39**; close-up with h = 1: Move 14.)
 
 **Lean.** `Params.S`, `Params.ε`, `Params.ι`, `Params.h`, `Params.c`, `Params.a`
 (`Slide/Layout.lean`); the subtractions are honest: `honest_c`, `honest_a`
@@ -391,6 +403,9 @@ D = y in both.
 **What it buys.** H sixes from one identity, in one solid block of each track.
 
 **n = 39.** H = 1, x0 = 50, t = 0: the window 49, …, 56 gives the six 50 + 51 + 55 = 49 + 53 + 54.
+(The second form is **inactive at n = 39**. Kernel-checked close-ups with t = 1: n = 78, 80, 81;
+at n = 80 the first window 107, …, 114 gives the six 107 + 111 + 114 = 109 + 110 + 113,
+`Example/Slide80.lean`.)
 
 **Lean.** `six1`, `six3`, `six1_ssum`, `six3_ssum`, `sixes1`, `sixes3`, `sixes1_exps`,
 `sixes3_exps` (`LN/Families.lean`); `Params.x0`, `Params.t6`, `Params.y0`, `Params.sixes`
@@ -423,7 +438,8 @@ arrange is: *every gap is even.* Six gaps.
 
 **n = 39.** Track O: 21, 23 | 25–31 | R1 = 33–39 | 41–47 | R2 empty | 49–55 (the six) |
 R3 = 57–63 | 65 | 67, 69 | 71 | R4 = 73, 75 | 77. Track V: 42, 46 | 50, 54 (the six) |
-W = 58, 62 | 66–78.
+W = 58, 62 | 66–78. (Gap R2 is empty: **inactive at n = 39**; it has members in the
+kernel-checked close-ups n = 78, 80, 81, 130.)
 
 **Lean.** `Params.r1Start`, `r1Len`, `r2Start`, `r2Len`, `r3Start`, `r3Len`, `domStart`,
 `r4Start`, `r4Len`, `wStart`, `wLen` (`Slide/Layout.lean`); the tracks are these blocks in this
@@ -451,8 +467,11 @@ one. Three such shifts are available, one bit each.
 **What it buys.** Every gap of track O below the top is even, by two bits.
 
 **n = 39.** |S| + m = 16 is even, so h = 0 and c = 4: R1 has 4 members. t = 0: the sixes start at
-49, R2 is empty and R3 has 4 members. (Both bits are 0 here; a close-up with h = t = 1 is
-n = 83, `n/data/lean_example_n83_three_slide.txt`.)
+49, R2 is empty and R3 has 4 members. Shifts (h) and (t) are both **inactive at n = 39**.
+Kernel-checked close-ups: h = 1 at n = 80, 81, 130; t = 1 at n = 78, 80, 81. At n = 80
+(`Example/Slide80.lean`): |S| + m = 20 + 13 is odd, so h = 1 and c = 6; R1 = 67, …, 81 has
+6 + 2 = 8 members; t = 1: the sixes start at 107 = x0 − 3, R2 = 95, …, 105 and R3 = 123, …, 133
+have 6 members each.
 
 **Lean.** `Params.h`, `Params.t6` (`Slide/Layout.lean`); `r1_par`, `r2_par`, `r3_par`
 (`Slide/Parity.lean`); fields `r1`, `r2`, `r3` of `Parity` (`Slide/Spec.lean`).
@@ -484,7 +503,11 @@ member. The rule, by n mod 8:
 
 **What it buys.** R4 and W are even, and the cell 1 is filled.
 
-**n = 39.** 39 ≡ 7 (mod 8): z = 77 = N − 1; R4 = 73, 75; W keeps all its members.
+**n = 39.** 39 ≡ 7 (mod 8): z = 77 = N − 1; R4 = 73, 75; W keeps all its members. The other three
+lines of the rule are **inactive at n = 39**. Kernel-checked close-ups: the top of W is loose at
+n = 80, z = 134 (`Example/Slide80.lean`, three-slide version; z is the same Lean definition in
+both versions); n ≡ 2 at n = 130 (`Example/Slide130.lean`); n ≡ 6 at n = 78, 1^128
+(`Example/Slide78.lean`) and n = 54, 1^64 (`Example/Free6_54.lean`).
 
 **Lean.** `Params.θ`, `Params.zv`, `Params.z`, `Params.pieces` (`Slide/Layout.lean`);
 `r4_par`, `w_par`, `Params.Facts` (`Slide/Parity.lean`); fields `r4`, `w` of `Parity`
@@ -512,8 +535,9 @@ exponents, and what happens to the hole it leaves in its gap?
 
 **Move.** Take p = the largest odd number with p² ≤ n. Then p² lies in gap R1, between the two
 blocks of the slide. The pair is (p²)^e = p^(2e) with e the first member of track O above the
-fold's s (so 2e is the first member of track V above the fold's v); the cell p leaves column p,
-which starts one level higher. Gap R1 then has an odd number of members and a hole at p². If an
+fold's s (so 2e is the first member of track V above the fold's v; the slide's s′ and the next
+block of track V start one step higher); the cell p leaves column p, which starts one level
+higher. Gap R1 then has an odd number of members and a hole at p². If an
 even number of members lies below the hole, both sides are even. If an odd number, the two
 neighbours p² − 2 and p² + 2 are a ready-made pair of difference 4 (the *hole pair*), and the rest
 is even on both sides.
@@ -521,9 +545,12 @@ is even on both sides.
 **What it buys.** The count is repaired by one self-balancing pair, and the hole costs nothing: its
 neighbours are a pair that a five can use.
 
-**n = 39.** Not active (39 ≡ 3 mod 4). Close-up n = 89 (values of the Lean definitions,
-`n/data/lean_dump_n89.txt`): p = 9, the pair 81^59 = 9^118, gap R1 = 75, …, 91 with the hole 81
-and the hole pair {79, 83}.
+**n = 39.** **Inactive at n = 39** (39 ≡ 3 mod 4). Kernel-checked close-up n = 81
+(`Example/Slide81.lean`, `Example/Free6_81.lean`): p = 9, the pair 81^51 = 9^102 (the fold's s
+are 41, …, 49 and its v are 82, …, 98); gap R1 = 67, …, 83 with the hole 81; seven members lie
+below the hole, so {79, 83} is the hole pair and 67, …, 77 are three dominoes. The other case
+(an even number below the hole, no hole pair) has no kernel-checked close-up; by the rules it
+occurs at n = 93 (TESTED).
 
 **Lean.** `sqp`, `sqp_spec`, `Params.e`, `Params.sq`, `Params.holeOff`, `Params.r1Pieces`,
 `Params.holePairs` (`Slide/Layout.lean`); `Piece.square_valid` (`LN/TileFrame.lean`);
@@ -567,7 +594,10 @@ are blocks of four consecutive odd exponents are set aside as the *bank*.
 domino {67, 69}; R4 = {73, 75}. Six dominoes: even, no window quad. The two left-over dominoes
 give the quad 67 + 75 = 69 + 73. Track V: W = {58, 62}, one pair, taken by the five:
 21 + 46 + 62 = 71 + 58. No re-cut. Bank: the blocks at 33 and at 57.
-(Window quad and re-cut are not active here; close-up n = 83.)
+Window quad and re-cut are **inactive at n = 39**. Kernel-checked close-ups: window quad at
+n = 80 (t = 1: {126, 130} with {127, 129}, `Example/Slide80.lean`) and at n = 130 (t = 0:
+{202, 206} with {201, 207}, `Example/Slide130.lean`); re-cut at n = 78, 80, 130 (at n = 80 the
+block 67, 69, 71, 73 is re-cut into {67, 71}, {69, 73} for the two fives).
 
 **Lean.** `Params.Os`, `Vs`, `apA`, `left2`, `pairs4`, `recuts`, `fivePairs`, `bank`,
 `Qrest`, `Qa`, `oDom0`, `win`, `windowBlock`, `r3Pieces`, `wPieces` (`Slide/Layout.lean`);
@@ -639,9 +669,11 @@ for n ≥ 4096.
 
 **What it buys.** The layout is legitimate for every large n.
 
-**n = 39.** All of them hold (evaluated by Lean, not proved: 39 < 4096). 39 is the smallest n at
-which the rules of this path produce a solution (TESTED by evaluating the Lean definitions for
-3 ≤ n ≤ 4095, `n/data/lean_rules_work_3_4095.txt`).
+**n = 39.** All of them hold at n = 39 (by evaluation; the general proof of them starts at 4096).
+39 is the smallest n at which the exact rules of this path produce a solution: kernel-checked
+for the deterministic pipeline (`Example/MinimalSlide.lean`, `Example/MinimalFree6.lean` on
+`exp/example-lean`: for every 3 ≤ n ≤ 38 the computed tiling fails — the blocks collide or a gap
+is odd, except at n = 22, and in free sixes n = 32, where only the balance fails).
 
 **Lean.** `Position` (8 fields), `PositionSpec` (`Slide/Spec.lean`); `position_obl`,
 `PosBase`, `base_params`, `pos_P1` … `pos_P7`, `pos_r4`, `square_mem_R1`, `pairs_enough`
@@ -675,7 +707,8 @@ else has to be checked.
 {67, 69, 73, 75}, the block at 33, the block at 57. Columns 11, …, 19: the triples 23 + 42 = 65,
 25 + 41 = 66, 27 + 43 = 70, 29 + 45 = 74, 31 + 47 = 78.
 
-**Lean.** `assign`, `assign_spec`, `solution_of_inventory` (`LN/Inventory.lean`).
+**Lean.** `assign`, `assign_spec`, `solution_of_inventory` (`LN/Inventory.lean`); at n = 39:
+`placement_eq` (EX's example file).
 
 **Tags.** none.
 
@@ -688,7 +721,7 @@ else has to be checked.
 *— stop: write your own attempt before reading on —*
 
 **Move.** *The scale.* Sort the tiles by |D|, largest first, and put each one against the running
-total. If every |D| is at most B plus the sum of all later ones, the total ends within B of zero.
+total (on the minus side when the total is 0 or more, else on the plus side). If every |D| is at most B plus the sum of all later ones, the total ends within B of zero.
 *The purse.* A block x, x + 2, x + 4, x + 6 is the quad x + (x + 6) = (x + 2) + (x + 4), and
 according to the order of its members on the column its D is 0, ±6, ±8 or ±10 — a *coin*
 (orders x + 2, x, x + 6, x + 4 for 0; x + 4, x, x + 6, x + 2 for 6; x, x + 2, x + 4, x + 6 for 8;
@@ -705,10 +738,13 @@ change that keeps the scale's condition true.
 **What it buys.** The task *balance* is done: the prime 2 cancels, and with Move 2 so does every prime.
 
 **n = 39.** With the fold triple as (23, 65, 42), D = 19, the total would be odd, so it is written
-(65, 42, 23), D = 88. The scale, largest first: 88, 49 (six), 25 (five), 16, 16, 16, 16 (slide),
-10 (quad); running totals +88, +39, +14, −2, +14, −2, +14, +4. Two coins pay −10 and +6: total 0.
-(Here Lean's sufficient condition `hsmall` is false — K = 2 is too small — but the scale's own
-condition holds, checked directly.)
+(65, 42, 23), D = 88: the change of order is **active at n = 39**. The scale, largest first: 88,
+49 (six), 25 (five), 16, 16, 16, 16 (slide), 10 (quad); running totals −88, −39, −14, +2, −14,
++2, −14, −4. The purse owes +4 and pays it with two coins: −6 (the block at 33 written 37, 33,
+39, 35) and +10 (the block at 57 written 57, 61, 59, 63). Total 0.
+(At this small n the general proof's sufficient condition `hsmall` with its bound 6n is false —
+it is a large-n bound — but the scale's own condition holds: with the bound max |D| = 88 all 17
+hypotheses of the general theorem hold, `general_route` in `Example/Slide39.lean`.)
 
 **Lean.** `greedy`, `apOrders`, `apOrders_spec`, `apOrders_D`, `coin`, `bank_two`, `bank`,
 `balance_blocks` (`LN/Balance.lean`); `sortByD`, `greedy_of_sorted`,
@@ -716,7 +752,10 @@ condition holds, checked directly.)
 `tripleBlock_absD`, … (`LN/DBounds.lean`); `Params.switch`, `Params.M` (`Slide/Layout.lean`);
 `hpar_slide`, `Fl_good`, `hM_slide`, `cRun_D`, `hsmall_slide`, `balance_slide`,
 `solution_of_slide` (`Slide/Balance.lean`); `BankSpec` (`Slide/Spec.lean`), `bank_numeric`,
-`bank_obl` (`Slide/Position.lean`).
+`bank_obl` (`Slide/Position.lean`). The sides as functions, mirroring these existence proofs:
+`greedySigns`, `orientB`, `bankTwo`, `bankCoins`, `apOrderFor`, `chosen` (`Example/Basic.lean`,
+`exp/example-lean`); at n = 39: `Fs_eq`, `signs_eq`, `running_eq`, `residual_eq`, `coins_eq`,
+`bankQuads_eq`, `final_eq`, `general_route` (`Example/Slide39.lean`).
 
 **Tags.**
 
@@ -730,9 +769,6 @@ condition holds, checked directly.)
 3N ≤ 10K + 4c(c + h + ι) (`bank_obl`).
 - **[HIDDEN]** |D| ≤ 3N, checked for each of 8 written-out tile forms (two triples, the
 five, two sixes, the pair quad, two window quads) (`Fl_good`).
-- **MISSING** the sides shown in the example: Lean proves that a choice of sides and coin orders
-exists (`balance_blocks`); it has no function that computes them. The sides printed here are one
-valid choice, computed by `n/scripts/from_lean.py`.
 
 ---
 
@@ -750,8 +786,11 @@ produce a solution for 3986 of the 4093 values, and fail for 107 values, the lar
 
 **What it buys.** The statement for every n ≥ 3.
 
-**n = 39.** In the Lean theorem n = 39 is covered by a certificate, which is a different solution
-from the one built on this path.
+**n = 39.** In the general theorem n = 39 is covered by a certificate, which is a different solution
+from the one built on this path (the one built on this path is kernel-checked separately,
+`example_main`). Agent EX's sweep of the whole pipeline over 3 ≤ n ≤ 500 agrees with the count
+above (392 values pass in the three-slide version, 394 in free sixes; it also counts n = 56 of
+the three-slide version, where a purse of one coin happens to suffice).
 
 **Lean.** `solution_of_le_4099` and the range lemmas before it (`PowerProductsSlide.lean`);
 `Certs/` (4560 files, 294 MB of Lean source) and `PowerProducts/Certificates/`.
@@ -777,13 +816,13 @@ by Moves 2 to 21, for smaller n by the certificates of Move 22.
 
 **n = 39.** The solution built on this path:
 
-1^77 · 3^21 · 4^49 · 8^53 · 10^69 · 12^46 · 14^37 · 15^27 · 18^57 · 19^31 · 20^73 · 22^42 · 24^62 · 26^66 · 28^35 · 32^54 · 34^74 · 36^63 · 44^23 · 60^43 · 76^47
+1^77 · 2^50 · 5^67 · 6^71 · 7^37 · 9^57 · 11^65 · 13^25 · 16^55 · 17^29 · 30^70 · 38^78 · 40^75 · 48^58 · 52^41 · 56^35 · 64^51 · 68^45 · 72^63
 
 =
 
-2^50 · 5^67 · 6^71 · 7^33 · 9^61 · 11^65 · 13^25 · 16^55 · 17^29 · 30^70 · 38^78 · 40^75 · 48^58 · 52^41 · 56^39 · 64^51 · 68^45 · 72^59
+3^21 · 4^49 · 8^53 · 10^69 · 12^46 · 14^33 · 15^27 · 18^61 · 19^31 · 20^73 · 22^42 · 24^62 · 26^66 · 28^39 · 32^54 · 34^74 · 36^59 · 44^23 · 60^43 · 76^47
 
-(1268 digits; every number 1, …, 78 once; checked with exact integers.)
+(1268 digits; every number 1, …, 78 once. Kernel-checked: `lhs_eq`, `rhs_eq`, `solution`, `example_main` in `Example/Slide39.lean`.)
 
 **Lean.** `solution_of_specs`, `slide_theorem`, `slide_of_obligations` (`Slide/Main.lean`);
 `power_products_slide : PowerProductConjecture` (`PowerProductsSlide.lean`); axioms: propext,
@@ -793,6 +832,26 @@ Classical.choice, Quot.sound (`Slide/README.md`, audit at c7fec89).
 
 ---
 
+## What n = 39 does not show
+
+Kernel-checked close-ups are files of `exp/example-lean` @ 8814d8d (each with its own
+`example_main`); TESTED = evaluation only.
+
+| mechanism | move | inactive at n = 39 because | kernel-checked close-up |
+|---|---|---|---|
+| the three gadgets: square pair, 1 + (N − 2) = N − 1, 1^(2^t) | 5 | 39 ≡ 3 (mod 4) | n = 81 (81^51 = 9^102); n = 130 (1 + 258 = 259); n = 78 (1^128) |
+| shift (h) | 10, 14 | \|S\| + m is even | n = 80, 81, 130 |
+| shift (t) and the second form of the six | 12, 14 | t = 0 | n = 78, 80, 81 |
+| gap R2 with members | 13 | R2 is empty | n = 78, 80, 81, 130 |
+| loose exponent = top of W; no loose exponent; loose exponent 2^t | 15 | 39 ≡ 7 (mod 8) | n = 80 (z = 134); n = 130; n = 78 |
+| the square's hole and the hole pair | 16 | no square | n = 81 (hole 81, hole pair {79, 83}); the case without hole pair: none (n = 93, TESTED) |
+| window quad | 17 | six dominoes on track O, an even number | n = 80 (form for t = 1), n = 130 (form for t = 0) |
+| re-cut | 17 | one ready-made pair, one five | n = 78, 80, 130 |
+
+Active at n = 39 although optional: the change of order of one triple (Move 21).
+
+---
+
 ## Tally of this path
 
-23 moves; [CHOICE] 18, [CONSTANT] 7, [EXCEPTION] 10, [HIDDEN] 12; MISSING Lean links 8.
+23 moves; [CHOICE] 18, [CONSTANT] 7, [EXCEPTION] 10, [HIDDEN] 12; MISSING Lean links 7.

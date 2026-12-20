@@ -5,8 +5,10 @@ One source for both paths: a field that is a plain string is emitted word for wo
 a field that is a dict {'T': ..., 'F': ...} differs (T = three-slide, F = free sixes).  So
 `diff PATH_THREE_SLIDE.md PATH_FREE_SIXES.md` shows exactly where the two verified versions differ.
 
-The n = 39 numbers quoted in the text are asserted against the output of the Lean definitions
-(data/lean_dump_n39.txt, produced by lean/Dump.lean) before anything is written.
+The n = 39 numbers and the close-up numbers quoted in the text are asserted, before anything is
+written, against (a) agent EX's kernel-checked example files (data/ex_verified.json, read from
+exp/example-lean @ 8814d8d by scripts/ex_data.py) and (b) my own evaluation of the Lean
+definitions (data/lean_dump_n*.txt, produced by lean/Dump.lean).
 
 usage: make_paths.py      (run from research/beautiful/n)
 """
@@ -17,9 +19,20 @@ import os
 sys.path.insert(0, os.path.dirname(__file__))
 from from_lean import load, complete, D  # noqa: E402
 
+import ex_data  # noqa: E402
+
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-d39 = load(os.path.join(HERE, 'data', 'lean_dump_n39.txt'))
-d89 = load(os.path.join(HERE, 'data', 'lean_dump_n89.txt'))
+
+
+def dump(n):
+    return load(os.path.join(HERE, 'data', f'lean_dump_n{n}.txt'))
+
+
+d39 = dump(39)
+EX = ex_data.load()          # agent EX's kernel-checked literals (exp/example-lean)
+assert EX['commit'].startswith('8814d8d')
+EXF = EX['files']
+assert all(r['has_example_main'] for r in EXF.values())
 
 # ---------------------------------------------------------------- checks of the quoted numbers
 
@@ -58,22 +71,60 @@ def check_numbers():
     assert d['F.bank'] == [49, 57]
     assert D(d['F.switch']) == 19
     assert d['F.fail'] == ['hsmall', 'BankSpec6']
-    # the close-up n = 89
-    e = d89
-    assert (e['p'], e['e'], e['sq'], e['holePairs'], e['r1'], e['eps']) == (9, 59, 81, [79], (75, 9), 1)
-    assert ([(81, 59)], [(9, 118)]) in e['pieces']
+    # ---- agent EX's kernel-checked n = 39 (authoritative): my evaluation must agree exactly
     res = {}
-    for v in 'SF':
+    for v, name in (('S', 'Slide39'), ('F', 'Free6_39')):
         r = complete(d, v)
+        x = EXF[name]
         assert r['hg'] and r['hpar'] and r['ok_perm'] and r['ok_prod'] and not r['hsmall']
+        assert sorted(map(tuple, x['lhsD'])) == sorted(r['lhs'])
+        assert sorted(map(tuple, x['rhsD'])) == sorted(r['rhs'])
+        assert x['runningD'][1:] == [run for _, _, _, run in r['trace']]
+        assert x['coinsD'] == [c for _, c, _ in r['coins']]
+        assert [[tuple(e) for e in b] for b in x['FsD']] == [list(b) for b, _, _, _ in r['trace']]
         res[v] = r
-    assert [dd for _, dd, _, _ in res['S']['trace']] == [88, 49, -25, 16, 16, 16, 16, 10]
-    assert [run for _, _, _, run in res['S']['trace']] == [88, 39, 14, -2, 14, -2, 14, 4]
-    assert [c for _, c, _ in res['S']['coins']] == [-10, 6]
-    assert [dd for _, dd, _, _ in res['F']['trace']] == [-56, 19, -17, 16, 16, 16, 16, 10]
+    assert [abs(dd) for _, dd, _, _ in res['S']['trace']] == [88, 49, 25, 16, 16, 16, 16, 10]
+    assert [run for _, _, _, run in res['S']['trace']] == [-88, -39, -14, 2, -14, 2, -14, -4]
+    assert [(x, c) for x, c, _ in res['S']['coins']] == [(33, -6), (57, 10)]
+    assert [e for e, _ in res['S']['coins'][0][2]] == [37, 33, 39, 35]
+    assert [e for e, _ in res['S']['coins'][1][2]] == [57, 61, 59, 63]
+    assert [abs(dd) for _, dd, _, _ in res['F']['trace']] == [56, 19, 17, 16, 16, 16, 16, 10]
     assert [run for _, _, _, run in res['F']['trace']] == [-56, -37, -20, -4, 12, -4, 12, 2]
-    assert [c for _, c, _ in res['F']['coins']] == [-10, 8]
-    assert res['S']['digits'] == 1268 and res['F']['digits'] == 1283
+    assert [(x, c) for x, c, _ in res['F']['coins']] == [(49, 6), (57, -8)]
+    assert [e for e, _ in res['F']['coins'][0][2]] == [53, 49, 55, 51]
+    assert [e for e, _ in res['F']['coins'][1][2]] == [57, 59, 61, 63]
+    assert res['S']['digits'] == 1268 and res['F']['digits'] == 1282
+    # ---- the close-ups quoted in the text (EX's verified files + my dumps of the same n)
+    e = dump(81)
+    assert (e['p'], e['e'], e['sq'], e['holePairs'], e['r1'], e['eps'], e['h'], e['c']) == \
+        (9, 51, 81, [79], (67, 9), 1, 1, 7)
+    assert ([(81, 51)], [(9, 102)]) in e['pieces'] and '(81, 51)' in EXF['Slide81']['piecesD']
+    assert '(81, 51)' in EXF['Free6_81']['piecesD']
+    assert e['S.pairs4'] == [122, 130, 79] and e['S.fivePairs'] == [122]
+    assert e['F.r23'] == (99, 16) and e['S.t6'] == 1
+    e = dump(80)
+    assert (e['h'], e['c'], e['zv'], e['z'], e['S.t6'], e['S.win'], e['S.recuts']) == (1, 6, 1, 134, 1, 1, 1)
+    assert (e['r1'], e['S.r2'], e['S.r3'], e['S.y0'], e['S']) == ((67, 8), (95, 6), (123, 6), 107, 20)
+    assert exps(e['S.windowBlock']) == [126, 127, 129, 130] and e['S.fivePairs'] == [67, 69]
+    assert exps(EXF['Slide80']['T6D'][0]) == [107, 109, 110, 111, 113, 114]
+    assert '(1, 134)' in EXF['Slide80']['piecesD']
+    e = dump(78)
+    assert e['pieces'] == [([(1, 128)], [])] and (e['S.t6'], e['S.recuts'], e['S.r2']) == (1, 1, (91, 8))
+    assert '(1, 128)' in EXF['Slide78']['piecesD'] and D(e['F.switch']) == 94 + 2 * 47
+    e = dump(130)
+    assert e['pieces'] == [] and (e['h'], e['S.t6'], e['S.win'], e['S.recuts']) == (1, 0, 1, 1)
+    assert exps(e['S.windowBlock']) == [201, 202, 206, 207] and exps(e['F.windowBlock']) == [185, 186, 190, 191]
+    assert [[1, True], [259, False], [258, True]] in EXF['Slide130']['T3D']
+    assert [65, 1] in EXF['Slide130']['lhsD'] + EXF['Slide130']['rhsD']
+    for nn in (78, 80, 130):                 # the free-sixes statements marked TESTED
+        r = complete(dump(nn), 'F')
+        assert r['ok_perm'] and r['ok_prod'] and r['hg'] and r['hpar']
+    assert dump(80)['z'] == 134 and dump(130)['pieces'] == []
+    e = dump(54)
+    assert e['pieces'] == [([(1, 64)], [])] and (e['F.win'], e['F.recuts'], e['F.q']) == (1, 1, 7)
+    assert exps(e['F.windowBlock']) == [78, 79, 81, 82] and e['F.d4'] == [86, 47, 49]
+    assert exps(EXF['Free6_54']['T6D'][0]) == [49, 53, 63, 65, 67, 69]
+    assert '(1, 64)' in EXF['Free6_54']['piecesD']
     return res
 
 
@@ -118,15 +169,21 @@ The Lean definitions are the authority for every rule stated here (`Slide/Layout
 each move names the declarations that state it. Where a sentence has no Lean counterpart it is
 flagged **MISSING** (it is then motivation or a tested observation, not part of the proof).
 
-**The worked example, n = 39.** Tiles, gaps and counts are the values of the Lean definitions at
-n = 39 (evaluated with `lean --run`, `n/lean/Dump.lean`, output in `n/data/lean_dump_n39.txt`).
-The placement on the columns follows the rule of the Lean function `assign`; the choice of sides
-follows the greedy rule of Move 21 and is computed and checked against the original statement by
-`n/scripts/from_lean.py` (exact integer arithmetic). That is a computation, **not a kernel
-proof**: the Lean theorem covers n = 39 by a certificate (another solution), because 39 is below
-the threshold 4096 of the general argument. A kernel-checked n = 39 instance of exactly this
-construction is agent EX's task (`exp/example-lean`, not yet available when this was written);
-when it appears, its numbers replace these. This part is therefore **PRELIMINARY**.
+**The worked example, n = 39, is kernel-checked.** Every n = 39 number below is the value of the
+Lean definitions as proved in agent EX's example file {exfile} (theorem `example_main`:
+rules → these tiles → this placement → these sides → these pairs → equal products, against the
+original specification; branch `exp/example-lean` @ 8814d8d, trace in
+`research/beautiful/example/TRACE.md`). n = 39 is the smallest n at which the exact rules work
+(`Example/MinimalSlide.lean`, `Example/MinimalFree6.lean`, same branch). The generator of this
+file asserts every quoted number against EX's literals (`n/data/ex_verified.json`) and against a
+second, independent evaluation of the Lean definitions (`n/lean/Dump.lean`,
+`n/data/lean_dump_n39.txt`, completed by `n/scripts/from_lean.py`; all comparisons agree,
+`n/data/ex_vs_dump.txt`). Note that the general theorem itself covers n = 39 by a certificate
+(another solution), because 39 is below the threshold 4096 of the general argument (Move 22).
+
+**What n = 39 does not show.** Some mechanisms are *inactive* at n = 39. Each such place says so
+and names the kernel-checked close-up (other files of `exp/example-lean`: {closeups}); a table at
+the end of this file collects them. A statement marked TESTED is an evaluation, not a proof.
 
 **How to read.** Each move is: a *question* a reader has a reason to ask at that point; a stop
 line; then the *move*, what it buys, the example, the Lean declarations, and tags.
@@ -165,7 +222,7 @@ them on the left and the rest on the right; the two products must be equal. An a
 is the two lists of pairs (a, b). The theorem is an answer for every n ≥ 3.""",
     buys="A precise target: an equation between two integers that anyone can check.",
     ex={'T': "78 numbers, 39 powers. The two products reached at the end of this path have 1268 digits.",
-        'F': "78 numbers, 39 powers. The two products reached at the end of this path have 1283 digits."},
+        'F': "78 numbers, 39 powers. The two products reached at the end of this path have 1282 digits."},
     lean="`Solution`, `PowerProductConjecture` (`PowerProducts.lean`, the immutable specification).",
     tags=[], missing=[])
 
@@ -241,7 +298,12 @@ one it is, is settled in Move 15). Three gadgets repair the count:
 * n ≡ 6 (mod 8), one base over: the top power of two 2^t becomes the exponent of 1, as 1^(2^t);
   it is the loose exponent.""",
     buys="The numbers of bases and exponents that remain for the zero-sum groups agree in every class.",
-    ex="No gadget (39 ≡ 3 mod 4). The cell 1 will carry the loose exponent: 1^77.",
+    ex="""No gadget (39 ≡ 3 mod 4): all three are **inactive at n = 39**. The cell 1 will carry
+the loose exponent: 1^77. Kernel-checked close-ups: the square pair at n = 81, 81^51 = 9^102
+(`Example/Slide81.lean`, `Example/Free6_81.lean`); the group 1 + (N − 2) = N − 1 at n = 130,
+1 + 258 = 259 as 65^1 · 260^258 against 130^259 (`Example/Slide130.lean`; three-slide version
+only — the gadget is the same Lean definition in both versions); 1^(2^t) at n = 78, 1^128
+(`Example/Slide78.lean`), and at n = 54, 1^64 (`Example/Free6_54.lean`).""",
     lean="""`Piece`, `Piece.loose`, `Piece.square`, `Piece.loose_valid`, `Piece.square_valid`
 (`LN/TileFrame.lean`); `start`, `use`, `Params.pieces`, `Params.oneTriple` (`Slide/Layout.lean`);
 the count with the gadgets: `BoardSpec`, `board_obl` (`Slide/Spec.lean`, `Slide/Board.lean`),
@@ -360,7 +422,8 @@ classes with a gadget), where h ∈ {0, 1} says whether b′ starts at the first
 number above N/2. Hence c = |S| − m − h (− ε − ι) and a = m − c (− ι). The bit h is free; it is
 chosen in Move 14.""",
     buys="Both numbers follow from counts the reader already has, up to one free bit.",
-    ex="|S| = 10, m = 6, no gadget, h = 0: a + c = 6 and a + 2c = 10, so c = 4 and a = 2.",
+    ex="""|S| = 10, m = 6, no gadget, h = 0: a + c = 6 and a + 2c = 10, so c = 4 and a = 2.
+(The corrections ε, ι and the bit h are **inactive at n = 39**; close-up with h = 1: Move 14.)""",
     lean={'T': """`Params.S`, `Params.ε`, `Params.ι`, `Params.h`, `Params.c`, `Params.a`
 (`Slide/Layout.lean`); the subtractions are honest: `honest_c`, `honest_a`
 (`Slide/Position.lean`); the slide ends at the top of V: `vChain_eq` (`Slide/CoverCore.lean`).""",
@@ -413,9 +476,14 @@ D = 2 − w."""},
     buys={'T': "H sixes from one identity, in one solid block of each track.",
           'F': """No block, no identity beyond 4 = 2 + 2, no extra bit: the six is the sibling of the
 five (five = triple + one pair; six = one pair + two short dominoes)."""},
-    ex={'T': "H = 1, x0 = 50, t = 0: the window 49, …, 56 gives the six 50 + 51 + 55 = 49 + 53 + 54.",
+    ex={'T': """H = 1, x0 = 50, t = 0: the window 49, …, 56 gives the six 50 + 51 + 55 = 49 + 53 + 54.
+(The second form is **inactive at n = 39**. Kernel-checked close-ups with t = 1: n = 78, 80, 81;
+at n = 80 the first window 107, …, 114 gives the six 107 + 111 + 114 = 109 + 110 + 113,
+`Example/Slide80.lean`.)""",
         'F': """H = 1: the six will be 62 + 33 + 37 = 58 + 35 + 39, from the pair {58, 62} and the block
-33, 35, 37, 39 (Move 17)."""},
+33, 35, 37, 39 (Move 17). (Here the pair is a domino of track V. A six of six odd numbers, its
+pair cut from a block, is the kernel-checked close-up n = 54: 53 + 63 + 67 = 49 + 65 + 69,
+`Example/Free6_54.lean`.)"""},
     lean={'T': """`six1`, `six3`, `six1_ssum`, `six3_ssum`, `sixes1`, `sixes3`, `sixes1_exps`,
 `sixes3_exps` (`LN/Families.lean`); `Params.x0`, `Params.t6`, `Params.y0`, `Params.sixes`
 (`Slide/Layout.lean`).""",
@@ -447,7 +515,8 @@ arrange is: *every gap is even.* Five gaps."""},
     buys="Cutting the exponents into tiles is reduced to a handful of parities.",
     ex={'T': """Track O: 21, 23 | 25–31 | R1 = 33–39 | 41–47 | R2 empty | 49–55 (the six) |
 R3 = 57–63 | 65 | 67, 69 | 71 | R4 = 73, 75 | 77. Track V: 42, 46 | 50, 54 (the six) |
-W = 58, 62 | 66–78.""",
+W = 58, 62 | 66–78. (Gap R2 is empty: **inactive at n = 39**; it has members in the
+kernel-checked close-ups n = 78, 80, 81, 130.)""",
         'F': """Track O: 21, 23 | 25–31 | R1 = 33–39 | 41–47 | R23 = 49–63 |
 65 | 67, 69 | 71 | R4 = 73, 75 | 77. Track V: 42, 46 |
 W = 50, 54, 58, 62 | 66–78."""},
@@ -480,11 +549,16 @@ one. Two such shifts are available, one bit each.
     buys={'T': "Every gap of track O below the top is even, by two bits.",
           'F': "Every gap of track O below the top is even, by one bit."},
     ex={'T': """|S| + m = 16 is even, so h = 0 and c = 4: R1 has 4 members. t = 0: the sixes start at
-49, R2 is empty and R3 has 4 members. (Both bits are 0 here; a close-up with h = t = 1 is
-n = 83, `n/data/lean_example_n83_three_slide.txt`.)""",
+49, R2 is empty and R3 has 4 members. Shifts (h) and (t) are both **inactive at n = 39**.
+Kernel-checked close-ups: h = 1 at n = 80, 81, 130; t = 1 at n = 78, 80, 81. At n = 80
+(`Example/Slide80.lean`): |S| + m = 20 + 13 is odd, so h = 1 and c = 6; R1 = 67, …, 81 has
+6 + 2 = 8 members; t = 1: the sixes start at 107 = x0 − 3, R2 = 95, …, 105 and R3 = 123, …, 133
+have 6 members each.""",
         'F': """|S| + m = 16 is even, so h = 0 and c = 4: R1 has 4 members, R23 has
-21 − 1 − 12 = 8. (The bit is 0 here; a close-up with h = 1 is
-n = 83, `n/data/lean_example_n83_free_sixes.txt`.)"""},
+21 − 1 − 12 = 8. Shift (h) is **inactive at n = 39**. Kernel-checked close-up with h = 1:
+n = 81 (`Example/Free6_81.lean`): |S| + m = 21 + 12 is odd, so h = 1 and c = 7 (odd: the class
+with the square); R1 = 67, …, 83 has 7 + 2 = 9 members, one of them the square; R23 = 99, …, 129
+has 41 − 1 − 21 − 2 − 1 = 16."""},
     lean={'T': """`Params.h`, `Params.t6` (`Slide/Layout.lean`); `r1_par`, `r2_par`, `r3_par`
 (`Slide/Parity.lean`); fields `r1`, `r2`, `r3` of `Parity` (`Slide/Spec.lean`).""",
           'F': """`Params.h` (`Slide/Layout.lean`); `r1_par`, `r23_len`, `r23_par`
@@ -509,7 +583,11 @@ member. The rule, by n mod 8:
 * n ≡ 2: N − 1 leaves R4 for the gadget 1 + (N − 2) = N − 1; nothing is loose;
 * n ≡ 6: nothing leaves; the loose exponent is 2^t (Move 5).""",
     buys="R4 and W are even, and the cell 1 is filled.",
-    ex="39 ≡ 7 (mod 8): z = 77 = N − 1; R4 = 73, 75; W keeps all its members.",
+    ex="""39 ≡ 7 (mod 8): z = 77 = N − 1; R4 = 73, 75; W keeps all its members. The other three
+lines of the rule are **inactive at n = 39**. Kernel-checked close-ups: the top of W is loose at
+n = 80, z = 134 (`Example/Slide80.lean`, three-slide version; z is the same Lean definition in
+both versions); n ≡ 2 at n = 130 (`Example/Slide130.lean`); n ≡ 6 at n = 78, 1^128
+(`Example/Slide78.lean`) and n = 54, 1^64 (`Example/Free6_54.lean`).""",
     lean={'T': """`Params.θ`, `Params.zv`, `Params.z`, `Params.pieces` (`Slide/Layout.lean`);
 `r4_par`, `w_par`, `Params.Facts` (`Slide/Parity.lean`); fields `r4`, `w` of `Parity`
 (`Slide/Spec.lean`); `extras_perm` (`Slide/Cover.lean`).""",
@@ -531,16 +609,20 @@ move(
 exponents, and what happens to the hole it leaves in its gap?""",
     move="""Take p = the largest odd number with p² ≤ n. Then p² lies in gap R1, between the two
 blocks of the slide. The pair is (p²)^e = p^(2e) with e the first member of track O above the
-fold's s (so 2e is the first member of track V above the fold's v); the cell p leaves column p,
-which starts one level higher. Gap R1 then has an odd number of members and a hole at p². If an
+fold's s (so 2e is the first member of track V above the fold's v; the slide's s′ and the next
+block of track V start one step higher); the cell p leaves column p, which starts one level
+higher. Gap R1 then has an odd number of members and a hole at p². If an
 even number of members lies below the hole, both sides are even. If an odd number, the two
 neighbours p² − 2 and p² + 2 are a ready-made pair of difference 4 (the *hole pair*), and the rest
 is even on both sides.""",
     buys="""The count is repaired by one self-balancing pair, and the hole costs nothing: its
 neighbours are a pair that a five can use.""",
-    ex="""Not active (39 ≡ 3 mod 4). Close-up n = 89 (values of the Lean definitions,
-`n/data/lean_dump_n89.txt`): p = 9, the pair 81^59 = 9^118, gap R1 = 75, …, 91 with the hole 81
-and the hole pair {79, 83}.""",
+    ex="""**Inactive at n = 39** (39 ≡ 3 mod 4). Kernel-checked close-up n = 81
+(`Example/Slide81.lean`, `Example/Free6_81.lean`): p = 9, the pair 81^51 = 9^102 (the fold's s
+are 41, …, 49 and its v are 82, …, 98); gap R1 = 67, …, 83 with the hole 81; seven members lie
+below the hole, so {79, 83} is the hole pair and 67, …, 77 are three dominoes. The other case
+(an even number below the hole, no hole pair) has no kernel-checked close-up; by the rules it
+occurs at n = 93 (TESTED).""",
     lean={'T': """`sqp`, `sqp_spec`, `Params.e`, `Params.sq`, `Params.holeOff`, `Params.r1Pieces`,
 `Params.holePairs` (`Slide/Layout.lean`); `Piece.square_valid` (`LN/TileFrame.lean`);
 `hole_even`, `hole_odd` (`Slide/CoverRuns.lean`); `hole_facts` (`Slide/CoverLin.lean`), `r1_exps`
@@ -593,13 +675,20 @@ are blocks of four consecutive odd exponents are set aside as the *bank*.""",
 domino {67, 69}; R4 = {73, 75}. Six dominoes: even, no window quad. The two left-over dominoes
 give the quad 67 + 75 = 69 + 73. Track V: W = {58, 62}, one pair, taken by the five:
 21 + 46 + 62 = 71 + 58. No re-cut. Bank: the blocks at 33 and at 57.
-(Window quad and re-cut are not active here; close-up n = 83.)""",
+Window quad and re-cut are **inactive at n = 39**. Kernel-checked close-ups: window quad at
+n = 80 (t = 1: {126, 130} with {127, 129}, `Example/Slide80.lean`) and at n = 130 (t = 0:
+{202, 206} with {201, 207}, `Example/Slide130.lean`); re-cut at n = 78, 80, 130 (at n = 80 the
+block 67, 69, 71, 73 is re-cut into {67, 71}, {69, 73} for the two fives).""",
         'F': """Track O: R1 = {33, 35}, {37, 39} (a block); R23 = {49, 51}, {53, 55} (a block),
 {57, 59}, {61, 63} (a block); the domino {67, 69}; R4 = {73, 75}. Eight dominoes: even, no window
 quad. The two left-over dominoes give the quad 67 + 75 = 69 + 73. Track V: W = {50, 54}, {58, 62}.
 The five takes {50, 54}: 21 + 46 + 54 = 71 + 50. The six takes {58, 62} and the lowest block:
 62 + 33 + 37 = 58 + 35 + 39. No re-cut. Bank: the blocks at 49 and at 57.
-(Window quad and re-cut are not active here; close-up n = 83.)"""},
+Window quad and re-cut are **inactive at n = 39**. Kernel-checked close-up for both: n = 54
+(`Example/Free6_54.lean`): window quad {78, 82} with {79, 81} (eight members of R23 lie below
+78); the block 47, 49, 51, 53 is re-cut into {47, 51} for a five and {49, 53} for the six. The
+other form of the window quad has no kernel-checked close-up; it occurs at n = 130
+({186, 190} with {185, 191}; TESTED, `n/data/lean_dump_n130.txt`)."""},
     lean={'T': """`Params.Os`, `Vs`, `apA`, `left2`, `pairs4`, `recuts`, `fivePairs`, `bank`,
 `Qrest`, `Qa`, `oDom0`, `win`, `windowBlock`, `r3Pieces`, `wPieces` (`Slide/Layout.lean`);
 `closure_explicit` (`LN/ClosureExplicit.lean`), `recut_perm`, `apBlocks_spec`
@@ -683,9 +772,11 @@ m ≈ N/12 give a ≈ c ≈ N/24, while F ≈ N/60 and H ≈ N/120, all with err
 each inequality holds with a margin proportional to N, once N is large enough. Lean proves them
 for n ≥ 4096."""},
     buys="The layout is legitimate for every large n.",
-    ex="""All of them hold (evaluated by Lean, not proved: 39 < 4096). 39 is the smallest n at
-which the rules of this path produce a solution (TESTED by evaluating the Lean definitions for
-3 ≤ n ≤ 4095, `n/data/lean_rules_work_3_4095.txt`).""",
+    ex="""All of them hold at n = 39 (by evaluation; the general proof of them starts at 4096).
+39 is the smallest n at which the exact rules of this path produce a solution: kernel-checked
+for the deterministic pipeline (`Example/MinimalSlide.lean`, `Example/MinimalFree6.lean` on
+`exp/example-lean`: for every 3 ≤ n ≤ 38 the computed tiling fails — the blocks collide or a gap
+is odd, except at n = 22, and in free sixes n = 32, where only the balance fails).""",
     lean={'T': """`Position` (8 fields), `PositionSpec` (`Slide/Spec.lean`); `position_obl`,
 `PosBase`, `base_params`, `pos_P1` … `pos_P7`, `pos_r4`, `square_mem_R1`, `pairs_enough`
 (`Slide/Position.lean`, 461 lines); from `CountSpec`, `count_obl` (Move 7); `Slide.n₀`
@@ -717,14 +808,15 @@ else has to be checked.""",
         'F': """Column 1 (cells 2, …, 64): the six. Column 3: the five. Columns 5, 7, 9: the quad
 {67, 69, 73, 75}, the block at 49, the block at 57. Columns 11, …, 19: the triples 23 + 42 = 65,
 25 + 41 = 66, 27 + 43 = 70, 29 + 45 = 74, 31 + 47 = 78."""},
-    lean="`assign`, `assign_spec`, `solution_of_inventory` (`LN/Inventory.lean`).",
+    lean="""`assign`, `assign_spec`, `solution_of_inventory` (`LN/Inventory.lean`); at n = 39:
+`placement_eq` (EX's example file).""",
     tags=[], missing=[])
 
 move(
     title="Balance: a scale and a purse",
     q="Each tile can be turned over, D becoming −D. How can the D be made to add up to zero?",
     move="""*The scale.* Sort the tiles by |D|, largest first, and put each one against the running
-total. If every |D| is at most B plus the sum of all later ones, the total ends within B of zero.
+total (on the minus side when the total is 0 or more, else on the plus side). If every |D| is at most B plus the sum of all later ones, the total ends within B of zero.
 *The purse.* A block x, x + 2, x + 4, x + 6 is the quad x + (x + 6) = (x + 2) + (x + 4), and
 according to the order of its members on the column its D is 0, ±6, ±8 or ±10 — a *coin*
 (orders x + 2, x, x + 6, x + 4 for 0; x + 4, x, x + 6, x + 2 for 6; x, x + 2, x + 4, x + 6 for 8;
@@ -739,29 +831,44 @@ D = 4(c + h + ι), at most 10K, and together with the purse they reach 3N: they 
 change that keeps the scale's condition true.""",
     buys="The task *balance* is done: the prime 2 cancels, and with Move 2 so does every prime.",
     ex={'T': """With the fold triple as (23, 65, 42), D = 19, the total would be odd, so it is written
-(65, 42, 23), D = 88. The scale, largest first: 88, 49 (six), 25 (five), 16, 16, 16, 16 (slide),
-10 (quad); running totals +88, +39, +14, −2, +14, −2, +14, +4. Two coins pay −10 and +6: total 0.
-(Here Lean's sufficient condition `hsmall` is false — K = 2 is too small — but the scale's own
-condition holds, checked directly.)""",
-        'F': """The fold triple (23, 65, 42) has D = 19 and the total is even: no change of order. The
-scale, largest first: 56 (six), 19, 17 (five), 16, 16, 16, 16 (slide), 10 (quad); running totals
-−56, −37, −20, −4, +12, −4, +12, +2. Two coins pay −10 and +8: total 0.
-(Here Lean's sufficient condition `hsmall` is false — K = 2 is too small — but the scale's own
-condition holds, checked directly.)"""},
+(65, 42, 23), D = 88: the change of order is **active at n = 39**. The scale, largest first: 88,
+49 (six), 25 (five), 16, 16, 16, 16 (slide), 10 (quad); running totals −88, −39, −14, +2, −14,
++2, −14, −4. The purse owes +4 and pays it with two coins: −6 (the block at 33 written 37, 33,
+39, 35) and +10 (the block at 57 written 57, 61, 59, 63). Total 0.
+(At this small n the general proof's sufficient condition `hsmall` with its bound 6n is false —
+it is a large-n bound — but the scale's own condition holds: with the bound max |D| = 88 all 17
+hypotheses of the general theorem hold, `general_route` in `Example/Slide39.lean`.)""",
+        'F': """The fold triple (23, 65, 42) has D = 19 and the total is even: no change of order —
+**inactive at n = 39** in this version. (The three-slide example at n = 39 shows it; in free
+sixes it first occurs at n = 68, and at n = 78 the triple 47 + 94 = 141 is written (141, 94, 47);
+TESTED, no kernel-checked free-sixes close-up.) The scale, largest first: 56 (six), 19,
+17 (five), 16, 16, 16, 16 (slide), 10 (quad); running totals −56, −37, −20, −4, +12, −4, +12, +2.
+The purse owes −2 and pays it with two coins: +6 (the block at 49 written 53, 49, 55, 51) and −8
+(the block at 57 written 57, 59, 61, 63, turned over). Total 0.
+(At this small n the general proof's sufficient condition `hsmall` with its bound 6n is false —
+it is a large-n bound — but the scale's own condition holds: with the bound max |D| = 56 all 17
+hypotheses of the general theorem hold, `general_route` in `Example/Free6_39.lean`.)"""},
     lean={'T': """`greedy`, `apOrders`, `apOrders_spec`, `apOrders_D`, `coin`, `bank_two`, `bank`,
 `balance_blocks` (`LN/Balance.lean`); `sortByD`, `greedy_of_sorted`,
 `solution_of_inventory_unsorted` (`LN/Greedy.lean`); `triple_parity_switch` and the bounds
 `tripleBlock_absD`, … (`LN/DBounds.lean`); `Params.switch`, `Params.M` (`Slide/Layout.lean`);
 `hpar_slide`, `Fl_good`, `hM_slide`, `cRun_D`, `hsmall_slide`, `balance_slide`,
 `solution_of_slide` (`Slide/Balance.lean`); `BankSpec` (`Slide/Spec.lean`), `bank_numeric`,
-`bank_obl` (`Slide/Position.lean`).""",
+`bank_obl` (`Slide/Position.lean`). The sides as functions, mirroring these existence proofs:
+`greedySigns`, `orientB`, `bankTwo`, `bankCoins`, `apOrderFor`, `chosen` (`Example/Basic.lean`,
+`exp/example-lean`); at n = 39: `Fs_eq`, `signs_eq`, `running_eq`, `residual_eq`, `coins_eq`,
+`bankQuads_eq`, `final_eq`, `general_route` (`Example/Slide39.lean`).""",
           'F': """`greedy`, `apOrders`, `apOrders_spec`, `apOrders_D`, `coin`, `bank_two`, `bank`,
 `balance_blocks` (`LN/Balance.lean`); `sortByD`, `greedy_of_sorted`,
 `solution_of_inventory_unsorted` (`LN/Greedy.lean`); `triple_parity_switch` and the bounds
 `tripleBlock_absD`, … (`LN/DBounds.lean`); `switch` (`Free6/Layout.lean`), `Params.M`
 (`Slide/Layout.lean`); `hpar6`, `Fl_good`, `hM6`, `hsmall6`, `balance6`, `solution_of_free6`
 (`Free6/Balance.lean`), `cRun_D` (`Slide/Balance.lean`); `BankSpec6` (`Free6/Spec.lean`),
-`bank_numeric`, `bank_obl6` (`Free6/Position.lean`)."""},
+`bank_numeric`, `bank_obl6` (`Free6/Position.lean`). The sides as functions, mirroring these
+existence proofs: `greedySigns`, `orientB`, `bankTwo`, `bankCoins`, `apOrderFor`, `chosen`
+(`Example/Basic.lean`, `exp/example-lean`); at n = 39: `Fs_eq`, `signs_eq`, `running_eq`,
+`residual_eq`, `coins_eq`, `bankQuads_eq`, `final_eq`, `general_route`
+(`Example/Free6_39.lean`)."""},
     tags={'T': [("CONSTANT", "the coin values 0, ±6, ±8, ±10."),
                 ("CONSTANT", "the bounds |D| ≤ 3N for every tile and 10K for the purse."),
                 ("EXCEPTION", "the change of order of one triple when the total is odd."),
@@ -782,9 +889,7 @@ five, two sixes, the pair quad, two window quads) (`Fl_good`).""")],
 3N ≤ 10K + 4c(c + h + ι) (`bank_obl6`)."""),
                 ("HIDDEN", """|D| ≤ 3N, checked for each of 7 written-out tile forms (two triples, the
 five, the six, the pair quad, two window quads) (`Fl_good`).""")]},
-    missing=["""the sides shown in the example: Lean proves that a choice of sides and coin orders
-exists (`balance_blocks`); it has no function that computes them. The sides printed here are one
-valid choice, computed by `n/scripts/from_lean.py`."""])
+    missing=[])
 
 move(
     title="Small n",
@@ -800,8 +905,11 @@ Evaluating the Lean definitions shows how much of this is really needed: the rul
 produce a solution for %d of the 4093 values, and fail for %d values, the largest being
 437.""" % (SMALL['F']['ok'], SMALL['F']['fail'])},
     buys="The statement for every n ≥ 3.",
-    ex="""In the Lean theorem n = 39 is covered by a certificate, which is a different solution
-from the one built on this path.""",
+    ex="""In the general theorem n = 39 is covered by a certificate, which is a different solution
+from the one built on this path (the one built on this path is kernel-checked separately,
+`example_main`). Agent EX's sweep of the whole pipeline over 3 ≤ n ≤ 500 agrees with the count
+above (392 values pass in the three-slide version, 394 in free sixes; it also counts n = 56 of
+the three-slide version, where a purse of one coin happens to suffice).""",
     lean={'T': """`solution_of_le_4099` and the range lemmas before it (`PowerProductsSlide.lean`);
 `Certs/` (4560 files, 294 MB of Lean source) and `PowerProducts/Certificates/`.""",
           'F': """`solution_of_le_4099` and the range lemmas before it (`PowerProductsFree6.lean`);
@@ -817,9 +925,11 @@ move(
 by Moves 2 to 21, for smaller n by the certificates of Move 22.""",
     buys="Friedman's conjecture.",
     ex={'T': "The solution built on this path:\n\n" + side(RES['S']) + "\n\n=\n\n" + side(RES['S'], False) +
-        "\n\n(1268 digits; every number 1, …, 78 once; checked with exact integers.)",
+        "\n\n(1268 digits; every number 1, …, 78 once. Kernel-checked: `lhs_eq`, `rhs_eq`, `solution`, "
+        "`example_main` in `Example/Slide39.lean`.)",
         'F': "The solution built on this path:\n\n" + side(RES['F']) + "\n\n=\n\n" + side(RES['F'], False) +
-        "\n\n(1283 digits; every number 1, …, 78 once; checked with exact integers.)"},
+        "\n\n(1282 digits; every number 1, …, 78 once. Kernel-checked: `lhs_eq`, `rhs_eq`, `solution`, "
+        "`example_main` in `Example/Free6_39.lean`.)"},
     lean={'T': """`solution_of_specs`, `slide_theorem`, `slide_of_obligations` (`Slide/Main.lean`);
 `power_products_slide : PowerProductConjecture` (`PowerProductsSlide.lean`); axioms: propext,
 Classical.choice, Quot.sound (`Slide/README.md`, audit at c7fec89).""",
@@ -828,6 +938,39 @@ Classical.choice, Quot.sound (`Slide/README.md`, audit at c7fec89).""",
 (`PowerProductsFree6.lean`); axioms: propext, Classical.choice, Quot.sound (`Free6/README.md`;
 master `LEAN_MAP.md` records the full audit at 2307610)."""},
     tags=[], missing=[])
+
+# ---------------------------------------------------------------- inactive mechanisms
+
+INACTIVE = {'T': """Kernel-checked close-ups are files of `exp/example-lean` @ 8814d8d (each with its own
+`example_main`); TESTED = evaluation only.
+
+| mechanism | move | inactive at n = 39 because | kernel-checked close-up |
+|---|---|---|---|
+| the three gadgets: square pair, 1 + (N − 2) = N − 1, 1^(2^t) | 5 | 39 ≡ 3 (mod 4) | n = 81 (81^51 = 9^102); n = 130 (1 + 258 = 259); n = 78 (1^128) |
+| shift (h) | 10, 14 | \\|S\\| + m is even | n = 80, 81, 130 |
+| shift (t) and the second form of the six | 12, 14 | t = 0 | n = 78, 80, 81 |
+| gap R2 with members | 13 | R2 is empty | n = 78, 80, 81, 130 |
+| loose exponent = top of W; no loose exponent; loose exponent 2^t | 15 | 39 ≡ 7 (mod 8) | n = 80 (z = 134); n = 130; n = 78 |
+| the square's hole and the hole pair | 16 | no square | n = 81 (hole 81, hole pair {79, 83}); the case without hole pair: none (n = 93, TESTED) |
+| window quad | 17 | six dominoes on track O, an even number | n = 80 (form for t = 1), n = 130 (form for t = 0) |
+| re-cut | 17 | one ready-made pair, one five | n = 78, 80, 130 |
+
+Active at n = 39 although optional: the change of order of one triple (Move 21).
+""",
+            'F': """Kernel-checked close-ups are files of `exp/example-lean` @ 8814d8d (each with its own
+`example_main`); TESTED = evaluation only.
+
+| mechanism | move | inactive at n = 39 because | kernel-checked close-up |
+|---|---|---|---|
+| the three gadgets: square pair, 1 + (N − 2) = N − 1, 1^(2^t) | 5 | 39 ≡ 3 (mod 4) | n = 81 (81^51 = 9^102); n = 130 in the three-slide version only (free sixes: TESTED); n = 54 (1^64) |
+| shift (h) | 10, 14 | \\|S\\| + m is even | n = 81 |
+| a six of six odd numbers (its pair cut from a block) | 12, 17 | the six gets a domino of track V | n = 54 |
+| loose exponent = top of W; no loose exponent; loose exponent 2^t | 15 | 39 ≡ 7 (mod 8) | n = 80 (z = 134) and n = 130 in the three-slide version only (free sixes: TESTED); n = 54 |
+| the square's hole and the hole pair | 16 | no square | n = 81 (hole 81, hole pair {79, 83}); the case without hole pair: none (n = 93, TESTED) |
+| window quad | 17 | eight dominoes on track O, an even number | n = 54 (form {w + 1, w + 3}); the form {w − 1, w + 5}: none (n = 130, TESTED) |
+| re-cut | 17 | two ready-made pairs for one five and one six | n = 54 |
+| change of order of one triple | 21 | the total is already even | none in free sixes (first at n = 68, TESTED); the three-slide example at n = 39 shows the mechanism |
+"""}
 
 # ---------------------------------------------------------------- output
 
@@ -843,7 +986,12 @@ def clean(s):
 def render(v):
     up = {'T': 'THREE_SLIDE', 'F': 'FREE_SIXES'}[v]
     extra = "" if v == 'T' else ", `Free6/Layout.lean`"
-    out = [HEADER.format(UP=up, name=NAME[v], thm=THM[v], commit=COMMIT[v], extra=extra)]
+    exfile = {'T': '`Example/Slide39.lean`', 'F': '`Example/Free6_39.lean`'}[v]
+    closeups = {'T': '`Example/Slide78.lean`, `Slide80.lean`, `Slide81.lean`, `Slide130.lean`',
+                'F': '`Example/Free6_54.lean`, `Free6_81.lean`, and, for mechanisms that are the same '
+                     'Lean definitions in both versions, `Slide78.lean`, `Slide80.lean`, `Slide130.lean`'}[v]
+    out = [HEADER.format(UP=up, name=NAME[v], thm=THM[v], commit=COMMIT[v], extra=extra,
+                         exfile=exfile, closeups=closeups)]
     counts = dict(CHOICE=0, CONSTANT=0, EXCEPTION=0, HIDDEN=0, MISSING=0)
     for i, m in enumerate(M, 1):
         out.append(f"---\n\n## Move {i} — {m['title']}\n")
@@ -865,6 +1013,8 @@ def render(v):
             out.append("")
         else:
             out.append("**Tags.** none.\n")
+    out.append("---\n\n## What n = 39 does not show\n")
+    out.append(INACTIVE[v])
     out.append("---\n\n## Tally of this path\n")
     out.append(f"{len(M)} moves; [CHOICE] {counts['CHOICE']}, [CONSTANT] {counts['CONSTANT']}, "
                f"[EXCEPTION] {counts['EXCEPTION']}, [HIDDEN] {counts['HIDDEN']}; "

@@ -9,9 +9,9 @@ columns (odd part k; cells bottom-up; each tile: exponents bottom-up with side, 
   column 5: height 4, start level 0, usable 4
     quad   cells [5, 10, 20, 40]: 67− 69+ 73+ 75−   D = -10 (turned)
   column 7: height 4, start level 0, usable 4
-    quad   cells [7, 14, 28, 56]: 49− 53+ 51+ 55−   D = -10 (coin)
+    quad   cells [7, 14, 28, 56]: 53− 49+ 55+ 51−   D = +6 (coin)
   column 9: height 4, start level 0, usable 4
-    quad   cells [9, 18, 36, 72]: 57+ 59− 61− 63+   D = +8 (coin)
+    quad   cells [9, 18, 36, 72]: 57− 59+ 61+ 63−   D = -8 (coin)
   column 11: height 3, start level 0, usable 3
     triple cells [11, 22, 44]: 23+ 65− 42+   D = +19 (as defined)
   column 13: height 3, start level 0, usable 3
@@ -31,8 +31,8 @@ greedy trace (tile as defined, D, turned, running sum):
     29+ 74− 45+                              D =  +16  turned  running -4
     31+ 78− 47+                              D =  +16          running +12
     67+ 69− 73− 75+                          D =  +10  turned  running +2
-residual +2; bank of 2 coins pays: coin at 49: -10, coin at 57: +8
+residual +2; bank of 2 coins pays: coin at 49: +6, coin at 57: -8
 pieces: [([(1, 77)], [])]
-LHS: 1^77 · 2^33 · 6^71 · 8^62 · 9^57 · 10^69 · 11^23 · 13^25 · 14^53 · 15^27 · 19^31 · 20^73 · 28^51 · 34^74 · 44^42 · 48^50 · 52^41 · 60^43 · 64^37 · 72^63 · 76^47
-RHS: 3^21 · 4^35 · 5^67 · 7^49 · 12^46 · 16^58 · 17^29 · 18^59 · 22^65 · 24^54 · 26^66 · 30^70 · 32^39 · 36^61 · 38^78 · 40^75 · 56^55 · 68^45
-original statement: every number of 1..78 once in 39 pairs: True; equal products (big integers, 1283 digits): True
+LHS: 1^77 · 2^33 · 6^71 · 8^62 · 10^69 · 11^23 · 13^25 · 14^49 · 15^27 · 18^59 · 19^31 · 20^73 · 28^55 · 34^74 · 36^61 · 44^42 · 48^50 · 52^41 · 60^43 · 64^37 · 76^47
+RHS: 3^21 · 4^35 · 5^67 · 7^53 · 9^57 · 12^46 · 16^58 · 17^29 · 22^65 · 24^54 · 26^66 · 30^70 · 32^39 · 38^78 · 40^75 · 56^51 · 68^45 · 72^63
+original statement: every number of 1..78 once in 39 pairs: True; equal products (big integers, 1282 digits): True

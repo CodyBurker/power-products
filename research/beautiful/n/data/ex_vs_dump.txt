@@ -1,0 +1,10 @@
+EX's verified data: exp/example-lean @ 8814d8d
+Slide39: n = 39, 1268 digits, max|D| = 88, K = 2, residual 4, coins [-6, 10]: all 15 comparisons agree
+Slide78: n = 78, 6224 digits, max|D| = 188, K = 3, residual 2, coins [0, -6, 8]: all 15 comparisons agree
+Slide80: n = 80, 6600 digits, max|D| = 115, K = 3, residual -4, coins [0, 6, -10]: all 15 comparisons agree
+Slide81: n = 81, 6812 digits, max|D| = 111, K = 4, residual -14, coins [0, 0, -6, -8]: all 15 comparisons agree
+Slide130: n = 130, 19812 digits, max|D| = 316, K = 8, residual 0, coins [0, 0, 0, 0, 0, 0, 0, 0]: all 15 comparisons agree
+Free6_39: n = 39, 1282 digits, max|D| = 56, K = 2, residual -2, coins [6, -8]: all 15 comparisons agree
+Free6_54: n = 54, 2726 digits, max|D| = 47, K = 2, residual -4, coins [6, -10]: all 15 comparisons agree
+Free6_81: n = 81, 6858 digits, max|D| = 120, K = 5, residual -4, coins [0, 0, 0, 6, -10]: all 15 comparisons agree
+total differences: 0

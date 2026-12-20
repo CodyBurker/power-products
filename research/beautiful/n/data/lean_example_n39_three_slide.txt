@@ -3,36 +3,36 @@ Lean checks failing (of the 17 hypotheses of solution_of_inventory_unsorted + sp
 greedy hypothesis hg (solution_of_inventory): True; hsmall: False; hpar: True
 columns (odd part k; cells bottom-up; each tile: exponents bottom-up with side, D of the tile as defined, turned?):
   column 1: height 7, start level 1, usable 6
-    six    cells [2, 4, 8, 16, 32, 64]: 50− 49+ 53+ 55− 54+ 51−   D = -49 (turned)
+    six    cells [2, 4, 8, 16, 32, 64]: 50+ 49− 53− 55+ 54− 51+   D = +49 (as defined)
   column 3: height 5, start level 0, usable 5
-    five   cells [3, 6, 12, 24, 48]: 21+ 71− 46+ 62+ 58−   D = -25 (as defined)
+    five   cells [3, 6, 12, 24, 48]: 21− 71+ 46− 62− 58+   D = +25 (turned)
   column 5: height 4, start level 0, usable 4
-    quad   cells [5, 10, 20, 40]: 67− 69+ 73+ 75−   D = -10 (turned)
+    quad   cells [5, 10, 20, 40]: 67+ 69− 73− 75+   D = +10 (as defined)
   column 7: height 4, start level 0, usable 4
-    quad   cells [7, 14, 28, 56]: 33− 37+ 35+ 39−   D = -10 (coin)
+    quad   cells [7, 14, 28, 56]: 37+ 33− 39− 35+   D = -6 (coin)
   column 9: height 4, start level 0, usable 4
-    quad   cells [9, 18, 36, 72]: 61− 57+ 63+ 59−   D = +6 (coin)
+    quad   cells [9, 18, 36, 72]: 57+ 61− 59− 63+   D = +10 (coin)
   column 11: height 3, start level 0, usable 3
-    triple cells [11, 22, 44]: 65− 42+ 23+   D = +88 (as defined)
+    triple cells [11, 22, 44]: 65+ 42− 23−   D = -88 (turned)
   column 13: height 3, start level 0, usable 3
-    triple cells [13, 26, 52]: 25− 66+ 41−   D = -16 (turned)
+    triple cells [13, 26, 52]: 25+ 66− 41+   D = +16 (as defined)
   column 15: height 3, start level 0, usable 3
-    triple cells [15, 30, 60]: 27+ 70− 43+   D = +16 (as defined)
+    triple cells [15, 30, 60]: 27− 70+ 43−   D = -16 (turned)
   column 17: height 3, start level 0, usable 3
-    triple cells [17, 34, 68]: 29− 74+ 45−   D = -16 (turned)
+    triple cells [17, 34, 68]: 29+ 74− 45+   D = +16 (as defined)
   column 19: height 3, start level 0, usable 3
-    triple cells [19, 38, 76]: 31+ 78− 47+   D = +16 (as defined)
+    triple cells [19, 38, 76]: 31− 78+ 47−   D = -16 (turned)
 greedy trace (tile as defined, D, turned, running sum):
-    65− 42+ 23+                              D =  +88          running +88
-    50+ 49− 53− 55+ 54− 51+                  D =  +49  turned  running +39
-    21+ 71− 46+ 62+ 58−                      D =  -25          running +14
-    25+ 66− 41+                              D =  +16  turned  running -2
-    27+ 70− 43+                              D =  +16          running +14
-    29+ 74− 45+                              D =  +16  turned  running -2
-    31+ 78− 47+                              D =  +16          running +14
-    67+ 69− 73− 75+                          D =  +10  turned  running +4
-residual +4; bank of 2 coins pays: coin at 33: -10, coin at 57: +6
+    65− 42+ 23+                              D =  +88  turned  running -88
+    50+ 49− 53− 55+ 54− 51+                  D =  +49          running -39
+    21+ 71− 46+ 62+ 58−                      D =  -25  turned  running -14
+    25+ 66− 41+                              D =  +16          running +2
+    27+ 70− 43+                              D =  +16  turned  running -14
+    29+ 74− 45+                              D =  +16          running +2
+    31+ 78− 47+                              D =  +16  turned  running -14
+    67+ 69− 73− 75+                          D =  +10          running -4
+residual -4; bank of 2 coins pays: coin at 33: -6, coin at 57: +10
 pieces: [([(1, 77)], [])]
-LHS: 1^77 · 3^21 · 4^49 · 8^53 · 10^69 · 12^46 · 14^37 · 15^27 · 18^57 · 19^31 · 20^73 · 22^42 · 24^62 · 26^66 · 28^35 · 32^54 · 34^74 · 36^63 · 44^23 · 60^43 · 76^47
-RHS: 2^50 · 5^67 · 6^71 · 7^33 · 9^61 · 11^65 · 13^25 · 16^55 · 17^29 · 30^70 · 38^78 · 40^75 · 48^58 · 52^41 · 56^39 · 64^51 · 68^45 · 72^59
+LHS: 1^77 · 2^50 · 5^67 · 6^71 · 7^37 · 9^57 · 11^65 · 13^25 · 16^55 · 17^29 · 30^70 · 38^78 · 40^75 · 48^58 · 52^41 · 56^35 · 64^51 · 68^45 · 72^63
+RHS: 3^21 · 4^49 · 8^53 · 10^69 · 12^46 · 14^33 · 15^27 · 18^61 · 19^31 · 20^73 · 22^42 · 24^62 · 26^66 · 28^39 · 32^54 · 34^74 · 36^59 · 44^23 · 60^43 · 76^47
 original statement: every number of 1..78 once in 39 pairs: True; equal products (big integers, 1268 digits): True

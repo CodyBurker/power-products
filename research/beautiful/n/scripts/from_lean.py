@@ -16,6 +16,8 @@ usage: from_lean.py DUMPFILE {S|F} [--text]
 """
 import ast
 import math
+import sys as _sys
+_sys.set_int_max_str_digits(0)
 import sys
 
 
@@ -44,6 +46,25 @@ AP = {0: lambda x: [(x + 2, False), (x, True), (x + 6, True), (x + 4, False)],
       6: lambda x: [(x + 4, False), (x, True), (x + 6, True), (x + 2, False)],
       8: lambda x: [(x, True), (x + 2, False), (x + 4, False), (x + 6, True)],
       10: lambda x: [(x, True), (x + 4, False), (x + 2, False), (x + 6, True)]}
+
+
+BANK_TWO = {-10: (-10, -10), -9: (-8, -10), -8: (-6, -10), -7: (-6, -8), -6: (-6, -6),
+            -5: (0, -10), -4: (0, -8), -3: (0, -6), -2: (6, -10), -1: (6, -8), 0: (0, 0),
+            1: (-6, 8), 2: (-6, 10), 3: (0, 6), 4: (0, 8), 5: (0, 10), 6: (6, 6), 7: (6, 8),
+            8: (6, 10), 9: (8, 10), 10: (10, 10)}
+
+
+def bank_coins(K, t):
+    """EX's `bankCoins` (mirror of `TileFrame.bank` / `bank_two`); None outside its domain"""
+    if t % 2 or abs(t) > 10 * K:
+        return None
+    if K >= 3:
+        if 10 * (K - 1) < t:
+            return [10] + bank_coins(K - 1, t - 10)
+        if t < -10 * (K - 1):
+            return [-10] + bank_coins(K - 1, t + 10)
+        return [0] + bank_coins(K - 1, t)
+    return list(BANK_TWO[t // 2])
 
 
 def flip(b):
@@ -80,28 +101,40 @@ def complete(d, design):
              for i in range(len(order)))
     hsmall = d['M'] <= 10 * K + sum(abs(D(b)) for b in Fl if abs(D(b)) <= 10 * K)
     hpar = sum(D(b) for b in Fl) % 2 == 0
+    # greedy and bank exactly as agent EX's computable mirror of the Lean existence proofs
+    # (`Example/Basic.lean` on exp/example-lean: greedySigns, orientB, bankTwo, bankCoins,
+    # apOrderFor): running sum r >= 0 -> the next tile contributes -|D|, else +|D|.
     run = 0
     trace = []
     final = {}
     for b in order:
         dd = D(b)
-        turned = run * dd > 0
+        sgn = -1 if run >= 0 else 1
+        turned = sgn * abs(dd) != dd
         bb = flip(b) if turned else b
         run += D(bb)
         trace.append((b, dd, turned, run))
         final[id(b)] = bb
     rem = -run
-    coins = []
+    values = bank_coins(K, rem) if K >= 2 else None
+    if values is None or sum(values) != rem or len(values) != K:
+        # outside the proof's hypotheses (K < 2 or |rem| > 10K): fall back to a search
+        values = []
+        r2 = rem
 
-    def reach(v, k):
-        return v % 2 == 0 and abs(v) <= 10 * k and not (k == 1 and abs(v) in (2, 4)) and not (k == 0 and v)
-    for idx, x in enumerate(bank):
-        left = K - idx - 1
-        for cand in (10, -10, 8, -8, 6, -6, 0):
-            if reach(rem - cand, left):
-                break
-        else:
-            raise SystemExit("bank: unreachable")
+        def reach(v, k):
+            return v % 2 == 0 and abs(v) <= 10 * k and not (k == 1 and abs(v) in (2, 4)) and not (k == 0 and v)
+        for idx in range(K):
+            left = K - idx - 1
+            for cand in (10, -10, 8, -8, 6, -6, 0):
+                if reach(r2 - cand, left):
+                    break
+            else:
+                raise SystemExit("bank: unreachable")
+            values.append(cand)
+            r2 -= cand
+    coins = []
+    for x, cand in zip(bank, values):
         b = AP[abs(cand)](x)
         if D(b) != cand:
             b = flip(b)
@@ -136,7 +169,7 @@ def complete(d, design):
         Qv *= a ** b
     return dict(n=n, placed=placed, trace=trace, coins=coins, lhs=lhs, rhs=rhs, K=K,
                 hg=hg, hsmall=hsmall, hpar=hpar, ok_perm=ok_perm, ok_prod=(P == Qv),
-                residual=run, digits=int(sum(b * math.log10(a) for a, b in lhs)) + 1,
+                residual=run, digits=len(str(P)),
                 fail=g('fail'))
 
 
