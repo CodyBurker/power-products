@@ -6,7 +6,7 @@ verbatim; the third is the current strategy). Candidate selection: `COMPARISON.m
 `ELEGANCE_SCORECARD.md`, `BEST_PROOF.md`, `STORYBOARD.md`, `DEPENDENCIES.md`. Resuming after a
 reset: `HANDOFF.md`. Rules for agents: `RULES.md`.
 
-Last update: 2026-12-20 ~02:00 UTC.
+Last update: 2026-12-20 ~02:35 UTC.
 
 ## Lean-first (owner, MISSION_ADJUSTMENT_4, 2026-12-20 ~02:10 UTC)
 Nothing below is *established* unless LEAN_MAP.md says LEAN. Milestone order is now
@@ -16,6 +16,19 @@ worktree; agents LA (architect, Fable: layout, specs, glue, coverage), LC (Opus:
 (Opus: generic lemmas), CL (Fable: parity theorem in Lean after its sweep); G writes the blueprint
 with threshold n₀ = 4096; RV reviews; N continues only as a discovery aid. U finished (8547b38:
 UNIFY.md, Parallelogram.lean LEAN; verdict Tier B, 65/100, ≈ 72–75 once closure is a short theorem).
+
+## Lean progress board (02:35 UTC)
+* LEAN and re-built by the orchestrator: frame + inventory theorem (LN/…), generic closure, Chains,
+  Families, Board, DBounds, LayoutBlocks (LN rounds 1–4), Lemma C3 (LC, `Slide/Count.lean`).
+* Definitions: `Slide/Layout.lean` (LA, pushed 9915880). LA is writing Spec/Main/CoverSpec.
+* Running: LC round 2 → `Slide/Position.lean` (P1–P7, honesty of subtractions, square in R1);
+  LN round 5 → `Slide/Balance.lean` (hM, hpar, hK, hg, hsmall); CL → `Slide/Parity.lean` after its
+  paper tasks; G → blueprint `g/PROOF.md` (§0–§9 pushed, a884b2f), `proof_check.py` sweep running.
+* Review (RV, draft ad7e19f): CL's Theorem 3(b) is false as stated (8-element counterexample);
+  construction unaffected; six gaps with fixes (balance constants were the fallback's; tile orders
+  unspecified; |X| ≡ 2F mod 4 not derived; frame lemma must cover the square piece …) → G and LA.
+* Evidence records complete in COMPARISON.md §4 (orchestrator re-run of v3.1: 0 failures on
+  [726, 20000]; CL's sweep of the primary [262, 20000]: 1 failure, n = 265).
 
 ## Phase
 Round 5, under the owner's **strategic adjustment 3** (convergence, unification, compression).
