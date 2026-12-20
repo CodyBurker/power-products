@@ -108,3 +108,20 @@ consumption as FS; (2) normalising the free runs by voluntary cuts — impossibl
 (3) balancing the lone set by a bounded identity — its least signed sum is of order N;
 (4) one fold slider pair or the bank alone as the device — range N/4 and 10·coins are too small
 for the lone total (`lone.py`: 3264 resp. 3215 of 3675 n fail).
+
+**05:48 UTC** balance "identities" in `build_pf.py` (no greedy, no bank, no steelyard; a tile with
+torque outside the identities raises; an odd number of fold or slide triples is pairs + one trio
++ one coin of ∓6). First run failed for n ≡ 14: I had put the rotations (s, −b, v) and (v, s, −b)
+on triples two apart (torque 12); corrected to neighbours (6). Sweep 39..4200: exact for every
+n ≡ 7 (mod 16) from 135, every n ≡ 14 from 222; with `hx1` every n ≡ 8 from 216 (E14).
+
+**05:50 UTC** the ruler: the least fold torque (order (s, −b, v), last fold triple) minus the slide
+torque is d₀ = 2σ − τ + 2ε − 2h ∈ {1, 3, 5} (derived from |S| = a + ε + 2c + h + 2ι and Δ = 4(c + h + ι);
+`ruler_gap` LEAN; E16: inline loop n = 603..1399 printing d₀, h, ε, ι, trios per class mod 16).
+So the parity switch can be "one fold triple faces one slide triple". Balance "ruler" in
+`build_pf.py`; cut + ruler 39..4200: 167 failures, last 602 (E15); the failures above 440 are all
+n ≡ 2 (mod 8) (the 1-triple). E10 (inline): `build(n, 'cut', bal=…)` for n = 20..299, list of
+successes. Commit 5b9138d.
+
+**05:55 UTC** documents revised (`CANDIDATE_PAIRS.md` §2 (b), §4, §9; `PAIRED_FIVES_EVAL.md` §5, §7, §8;
+`CANDIDATE_STEELYARD.md` pointer).

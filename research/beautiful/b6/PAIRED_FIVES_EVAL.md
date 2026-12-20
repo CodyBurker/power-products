@@ -103,9 +103,12 @@ triples per cut move the blocks slightly.
   small instances); the least signed sum of the lone torques is of order N (median 0.76 N, max
   1.21 N at n = 542). A residual of order N from a bounded number of tiles therefore remains and
   needs one adjustable device: FS's greedy + bank still works on the reduced list (table above),
-  or the fold family as a steelyard (`CANDIDATE_PAIRS.md` §4; rules work from n = 859).
-* The greedy is *reduced* (the fives and sixes leave it; with the conserved orders the triples
-  could leave it too) but not *eliminated* by the exchange alone.
+  or the triples as one ruler (`CANDIDATE_PAIRS.md` §2 (b): the fold torques continue the slide
+  torque in steps of 6; rules work from n = 603; E15).
+* With the balance "identities only" (any other tile with torque is an error) the construction
+  is exact for every n ≡ 7 (mod 16) from 135, every n ≡ 14 from 222 and, with the slide shifted
+  by 4, every n ≡ 8 from 216, up to 4200 (E14). For these n the greedy, the bank and the parity
+  switch are **eliminated**; for the other 13 classes they are *reduced* to a bounded lone set.
 
 ## 6. Cost against `Free6/Layout.lean` and `Slide/Layout.lean` — CAND
 
@@ -141,6 +144,8 @@ agree, by exact prime-exponent comparison; n = 87 also by big-integer products).
 | E6 | `build_pf.py 39 4200 pairs steelyard -q`, `… overlay steelyard -q` | b5b5cca | 39..4200 | last failure 874 / 858 (`data/sweep_pf_steelyard_39_4200.txt`) |
 | E7 | `lone.py 526 4200 cut` | 8269cb1 | 526..4200 | lone set sizes 0:230, 1:459, 2:690, 3:918, 4:1149, 5:229; empty exactly for n ≡ 7 mod 16 in the range |
 | E8 | `account.py 87 fs / overlay / cut` | 8269cb1 | n = 87 | exact check OK, `data/account_n87_*.txt` |
+| E14 | `build_pf.py 39 4200 cut identities -q`; `… identities hx1 -q` | 5b9138d | 39..4200 | `509 ok` (n ≡ 7: 256, n ≡ 14: 253); with `hx1`: `254 ok` (all n ≡ 8) (`data/sweep_identities_39_4200.txt`) |
+| E15 | `build_pf.py 39 4200 cut ruler -q` | 5b9138d | 39..4200 | `3995 ok, 167 failures, last failure 602; n with re-cuts: 0` (`data/sweep_ruler_39_4200.txt`) |
 | E9 | `paired_sixes.py O12` (exhaustive over splits and orders) | 17d7974 | 12 consecutive odd numbers | 144 zero-sum splits, 31076 (split, order) hits with D(A) = ±D(B) identically; `W2+O10`: none |
 
 Failure count of the verification itself: 0 (no built solution failed the exact check).
@@ -151,6 +156,7 @@ Failure count of the verification itself: 0 (no built solution failed the exact 
 * Global rule that disappears: the re-cut (and with `cut`: the shifted sums, the domino island,
   the pairs of difference 4 as a supply, the V-domino inside a six). **TESTED**, not proved.
 * Price: the parity of F (and of H): one old tile, or one cut column each.
-* Balance: the paired tiles carry no torque; the greedy and the bank are still needed for a
-  bounded lone set of order-N torques, except for n ≡ 7 (mod 16), where nothing is left.
+* Balance: the paired tiles carry no torque; for n ≡ 7, 8, 14 (mod 16) nothing is left to
+  balance (TESTED exactly); otherwise a bounded lone set of order-N torques remains, absorbed by
+  FS's greedy and bank or by one ruler and one coin.
 * **Pursue**; smallest blocking statement in `CANDIDATE_PAIRS.md` §7.
