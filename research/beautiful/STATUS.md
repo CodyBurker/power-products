@@ -168,7 +168,7 @@ using U's and N's findings; then the A–D decision report.
 3. Merge exp/binary-final to master when machine time allows the full check.
 4. Stop before the owner's deadline (assumed Mon 2026-12-21 03:00 UTC) with everything pushed.
 
-**07:15 UTC — independent review of the verified coins proof (N2, exp/beauty-n 72333a6).** Tally of
+**07:12 UTC — independent review of the verified coins proof (N2, exp/beauty-n 72333a6).** Tally of
 the proof *as verified*: 21 moves / 17 choices / 3 constants / 5 exceptions / 11 hidden = **36**
 (Free Sixes 42; the designer's ≈ 28 counted the paper balance, which Lean does not yet use).
 Recommendation: adopt coins over Free Sixes; stop broad exploration; continue the balance, the
@@ -177,7 +177,7 @@ example, a cold review, and one bounded look at Q4's table. Recorded in `ELEGANC
 change") as a second root theorem on exp/fc-lean; **EX** (Opus) — `example/COINS_GAP.md` on
 exp/example-coins, then the verified example after LF. Next checkpoint S2 ≈ 12:00 UTC.
 
-**07:35 UTC — EX's gap note** (`example/COINS_GAP.md`, exp/example-coins c8d4f99; TESTED, not LEAN).
+**07:15 UTC — EX's gap note** (`example/COINS_GAP.md`, exp/example-coins c8d4f99; TESTED, not LEAN).
 The Lean pipeline at 9facc66 first outputs a valid solution at n = 11, but not as an instance of
 the theorem (bank empty, hK and hg fail; the greedy ends at 0 by chance); all hypotheses of
 `solution_of_crumbs_unsorted` hold from n = 83 with M = max|D| and from n = 278 with the proof's
