@@ -51,3 +51,22 @@ roster are in SYNTHESIS_1 §6 and STATUS.md. Working hypothesis replaced by the 
 (SYNTHESIS_1 §1): tiles / clock / ladder; L-lite and the recursion both supply the tiling.
 Order of value: O1 gives the first complete simplified proof (baseline); O2 gives the
 explanation and is the Tier A/S target; neither is dropped when the other succeeds.
+
+
+## Round 4 (2026-12-20; owner's MISSION_ADJUSTMENT_2.md)
+Primary target: Tiling v3 (explicit tiling in the frame). Milestones M1–M6 (STATUS.md).
+Allocation (owner's suggestion, adopted): 35% v3 closure and square selection (G, SQ, CL);
+25% geometric explanation and structural generalization (CL's general theorem, U);
+20% recursive invariants (X: the six resource questions, conservation laws; then results kept
+as explanation if the recursion needs more machinery than the explicit proof);
+10% adversarial review (R, F after M2); 10% Lean of stable components (LN: frame theorem).
+Orchestrator's working hypothesis for M2 (to be attacked): closure is a parity design problem —
+make every free run even by one-step boundary shifts; then closure is "dominoes + one nested
+pair"; the residue obstruction is the class invariant mod 4 (STATUS.md). The square should be a
+hole absorbed by one local quad, with a canonical choice explained by where odd squares are
+(spacing ≤ 4√N + 4, always ≡ 1 mod 8).
+Acceptance test for every serious candidate (adjustment 2 §7): five-sentence explanation,
+one-page sketch, small worked example, complete proof or explicit gap list, storyboard,
+accounting of every exceptional rule; plus: which definitions a viewer would invent, which steps
+feel arbitrary, which constants have structural explanations, reconstructible from few diagrams,
+what is remembered a month later. No score may hide complexity behind named lemmas.

@@ -1,51 +1,78 @@
 # STATUS — where the beautiful-proof program stands (orchestrator, kept current)
 
-Mission: `MISSION.md` (owner's text, verbatim) + `MISSION_ADJUSTMENT_1.md` (owner, verbatim,
-after round 1). Synthesis: `SYNTHESIS_1.md` (read this first after the mission). Plan:
+Mission: `MISSION.md` (owner's text, verbatim) + `MISSION_ADJUSTMENT_1.md` and `MISSION_ADJUSTMENT_2.md` (owner,
+verbatim; the second is the current strategy). Synthesis: `SYNTHESIS_1.md` (read this first after the mission). Plan:
 `RESEARCH_PLAN.md`. Results: `DISCOVERIES.md`, `CONJECTURES.md`, `OBSTRUCTIONS.md`. Evaluation:
 `ELEGANCE_SCORECARD.md`, `BEST_PROOF.md`, `STORYBOARD.md`, `DEPENDENCIES.md`. Resuming after a
 reset: `HANDOFF.md`. Rules for agents: `RULES.md`.
 
-Last update: 2026-12-20 ~00:45 UTC.
+Last update: 2026-12-20 ~01:40 UTC.
 
 ## Phase
-Round 1 (exploration) done for B, F, H; A, C, D, E, G have pushed substantial results.
-Phase 2 (synthesis) written: `SYNTHESIS_1.md` — the three-layer frame *tiles / clock / ladder*.
-Round 2 starting with the owner's adjusted allocation.
+Round 4, under the owner's **strategic adjustment 2** (2026-12-20): Tiling v3 (Agent G's explicit
+tiling in the frame) is the primary target; milestones in order
+**M1** resolve and explain the observed v3 failures → **M2** rigorous universal closure lemma →
+**M3** complete, independently reviewed explicit proof → **M4** compress to the smallest natural
+collection of ideas → **M5** self-contained manuscript and storyboard → **M6** end-to-end Lean
+formalization against the original specification. Then continue towards Tier A/S.
+Current milestone: **M1/M2 in progress** (nothing in M1–M6 is reached yet).
 
-## The picture in five lines
-1. A solution = (T) a tiling of the exponent set by zero-sum tiles of sizes 3, 4, 5, + (C) the
-   numbers of 3s and 5s fit the column heights (Agent B's clock criterion), + (L) Σ D(T) = 0.
+## The picture in five lines (unchanged; SYNTHESIS_1.md)
+1. A solution = (T) a tiling of the exponent set by zero-sum tiles of sizes 3, 4, 5, 6, + (C) the
+   tiles stack exactly on the column heights, + (L) Σ D(T) = 0.
 2. The three layers are independent (tiles keep their balance wherever they sit).
-3. (L) is solved by a ladder of AP quads (G's 0, ±3d, ±4d, ±5d), which replicates under doubling.
-4. Doubling Φ acts on the whole board; everything doubles except O(1) elements at the four ends
-   of the exponent chains and one tear per block of binary 1s (handled by layer C with a reserve).
-5. Open: supply (T) explicitly (O1, L-lite in the frame) and recursively (O2, eight transitions).
+3. (L): greedy mirroring + a ladder/bank of AP quads (PAPER: c/BALANCE.md; LEAN core: g/Bank.lean).
+4. (C): exact packing Theorem E (PAPER, b/EXACT.md); the explicit design needs only "one head tile
+   by L mod 4, then quads".
+5. (T): explicit = Tiling v3 (g/TILING3.md: families PAPER for N ≥ 6352, closure of the free set
+   TESTED + sketch = **the open obligation**); recursive = explanation, Tier B, not closed.
 
-## Round 2 roster (owner's allocation: 35 recursion / 35 L-lite / 15 alternatives / 10 review / 5 synthesis)
-| Agent | Task (SYNTHESIS_1 §6) | Branch |
-|---|---|---|
-| G | O1: Theorem G (2n ≥ 6352, PAPER outline + TESTED; g/TILING.md). Round 3: Tiling v3 in pure frame form (column 1 ordinary, C's balance as black box, self-contained) → g/TILING3.md | exp/beauty-g |
-| F | done: frame attacked (class rules corrected), forcedness chain C1–C11 (f/ROUND2.md, 50d8dc0); idle | exp/beauty-f |
-| D, D2 | O2 done as far as Tier B: Run Lemma, 16 rows PAPER (N' mod 8/16, N' > 148), counts γ (K_p = 2, K_q = 4), terminal lemma for n ≡ 1 (64 cases), End Lemma partly (d/END_LEMMA.md, d/TERMINAL.md, 57eb450); idle | exp/beauty-d |
-| X (new) | O4 end-to-end hybrid engine, exact checks, long random chains | exp/beauty-x |
-| C | O3 balance layer: DONE on paper (c/BALANCE.md, 8835d80); idle | exp/beauty-c |
-| E | O6: round 2 reported (V is the currency; no better representation found); idle | exp/beauty-e |
-| H | O5 done: review (discard gap found), N = 64 worked example, storyboard v1, scores (h/REVIEW_ROUND2.md, b97178b); idle | exp/beauty-h |
-| B | exact packing theorem E + exact reserve theorem R done on paper (b/EXACT.md, 71ec6a7); idle | exp/beauty-b |
-| A | round 1 complete; idle | exp/beauty-a |
+## What the orchestrator found about the closure (2026-12-20, PAPER, short)
+* **Class invariant.** A quad of four odd numbers with a + b = c + d has an even number of
+  elements ≡ 1 (mod 4); a mixed quad a + b = y + y′ (y, y′ ∈ V) has exactly one; a + y = b + y′
+  has 0 or 2. So in any quad tiling of the free set, #{free odd x ≡ 1 mod 4} ≡ number of sum-type
+  mixed quads (mod 2). G's "remaining gap" (two odd runs of the same class far apart) is this
+  invariant: no larger repair menu or search radius can remove it.
+* **Even runs close in three lines**: dominoes; two dominoes of one chain are a quad; one left
+  over in each chain = a V-domino {w, w+4} around the O-domino {w+1, w+3}.
+* Hence the closure problem is exactly a **parity design problem**: choose the block boundaries
+  (one-step shifts like G's h) so that every free run is even; the square, the 1-triple and z are
+  the only perturbations left. Status: analysis PAPER; the parity rule itself OPEN (G, CL).
 
-| R (new) | adversarial review of B/C/D layers done (r/SUMMARY.md, a502c72): cores confirmed, 2 errors + gaps in D's invariant, D5 substantial; idle | exp/beauty-r |
+## Round 4 roster (owner's suggested allocation: 35 v3 closure + square / 25 geometric
+## explanation + structure / 20 recursive invariants / 10 adversarial review / 10 Lean)
+| Agent | Model | Task | Branch | State |
+|---|---|---|---|---|
+| G | Opus | complete explicit v3 proof with a rigorous closure RULE (no fallback search); M1–M3 | exp/beauty-g | running |
+| SQ (new) | Opus | square selection (adjustment 2 §2, all seven items): reproduce the 21 failures at bb02613, sweep canonical rules without fallback, why an admissible square exists | exp/beauty-sq | running |
+| CL (new) | Fable | geometric closure programme (§3): general closure theorem + invariants; prevent odd runs by construction; layouts with fewer free runs | exp/beauty-cl | running |
+| U (new) | Fable | unifying structure (§5): common cancellation theorem, coordinates, symmetry, minimal conceptual core, generality test | exp/beauty-u | running |
+| LN (new) | Opus | Lean: reusable "tiling ⇒ solution" frame theorem against the spec (on top of BinaryDesign/Compose), small instance, packing lemma | exp/beauty-ln | running |
+| X | Opus | recursion at reduced priority: the six resource questions of §4, conservation laws, final report | exp/beauty-x | running, wrapping up |
+| R, F | Opus | adversarial review of the complete v3 proof — to be resumed when G's closure rule is written | exp/beauty-r, -f | idle |
+| H | Opus | explanatory acceptance test of §7 (five sentences, one page, worked example, exceptional rules, "what would a viewer invent") on the v3 candidate — to be resumed after M2 | exp/beauty-h | idle |
+| A, B, C, D, D2, E | Opus | results recorded (DISCOVERIES.md, SYNTHESIS_1 §8–9); not resumed (owner's suggested re-assignments replaced by fresh agents with focused briefs: cheaper than reloading large old contexts) | exp/beauty-a…e | idle |
 
-## Old obligations still being closed (certified proofs; not part of the research)
-- Certificate library build (main checkout, at n ≈ 2970 of 4099 at 23:21 UTC) → compile
-  `PowerProductsBinary.lean`, run `scripts/check_binary.sh --full` in the exp/binary-final
-  worktree, merge to master.
-- Design L paper: complete 16-page first draft, `paper/` on exp/binary-final (fe75fcb); needs
-  author name, repository URL, final `\leanstatus`.
+Decisions that differ from the owner's suggested assignments (owner invited this): fresh agents
+SQ/CL/U instead of reusing A/B/E/C (their contexts are long and about other layers; their results
+are distilled in the briefs); the two conceptual agents run on Fable (owner, 2026-12-20: "switch
+sub agents to fable where it will benefit"); H's storyboard work waits for a stable candidate.
+
+## Certified proofs (not part of the research; never modified)
+* Master: W1, `power_products_proven` (LEAN, all n ≥ 3).
+* **Design L is now completely LEAN on `exp/binary-final` (e06c2c2)**:
+  `PowerProducts.power_products_binary : PowerProductConjecture` compiled against the
+  certificates ≤ 4099, and `scripts/check_binary.sh --full` passed on 2026-12-20 01:05 UTC
+  (13 files, 375 theorems, axioms within {propext, Classical.choice, Quot.sound}).
+  Not yet merged to master (needs `scripts/check.sh` on the merge, i.e. the full certificate
+  build to 5397; the background build was stopped at n ≈ 4126 to free the machine for agents).
+* Design L paper: `paper/power_products.pdf` on exp/binary-final (16 pages; Lean status sentence
+  updated); still needs author name and repository URL from the owner.
 
 ## Next steps for the orchestrator
-1. Collect round-2 reports; check the ladder/balance lemma and the first explicit tiling myself.
-2. When O1 has a complete PAPER proof: adversarial review (H, F), rewrite BEST_PROOF.md, start
-   the manuscript and the Lean plan (frame lemma on top of `BinaryDesign/Compose.lean`).
-3. Close the old obligations when the certificate build finishes.
+1. Collect SQ, CL, G reports → decide the closure rule and the square rule (M1, M2); have G write
+   the complete proof (M3); then R/F review, H acceptance test.
+2. Rewrite BEST_PROOF.md and ELEGANCE_SCORECARD.md for the v3 candidate after M3; start the
+   manuscript (M5) and the Lean plan on LN's frame theorem (M6).
+3. Merge exp/binary-final to master when machine time allows the full check.
+4. Stop before the owner's deadline (assumed Mon 2026-12-21 03:00 UTC) with everything pushed.

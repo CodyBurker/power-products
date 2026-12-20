@@ -208,3 +208,21 @@ All PAPER (proofs in that file) and TESTED (ranges there); independent scripts.
   2–4 cells; needs run-quad runways around p², maintained as ancestor windows of p².
   D2's verdict: Tier B as a proof; the best explanation of why scale-invariant designs exist; not
   shorter than G's explicit design as an existence proof.
+
+
+## Round 4 opening (orchestrator, 2026-12-20)
+* **Design L completely LEAN** on exp/binary-final (e06c2c2): `power_products_binary`
+  (Design L for n ≥ 4096 + certificates 3..4099), `scripts/check_binary.sh --full` passed.
+* **Class invariant of quad closure (PAPER, three lines).** For odd a, b, c, d with a + b = c + d
+  the pairs {a, b}, {c, d} are both of mixed class mod 4 (sum ≡ 0) or both of equal class
+  (sum ≡ 2): the number of elements ≡ 1 (mod 4) is even. For y, y′ ≡ 2 (mod 4): a + b = y + y′
+  forces {a, b} mixed (exactly one element ≡ 1), a + y = b + y′ forces a ≡ b (0 or 2). Hence for
+  every quad tiling of a set X ⊂ O ∪ V: #{x ∈ X ∩ O, x ≡ 1 mod 4} ≡ #(sum-type mixed quads) mod 2.
+  Consequence: two odd free runs of the same class cannot be repaired through O-hosts; G's open
+  closure case is an invariant, and the cure is to control run parities by construction.
+* **Even-run closure (PAPER).** A union of even runs with |X| ≡ 0 (mod 4) that contains a
+  V-domino {w, w+4} with {w+1, w+3} free is tiled by quads: dominoes of one chain pair up
+  (equal differences); a left-over pair of dominoes, one per chain, is the nested 5-window quad.
+* X (interim): 256 → 514 composes end to end; 514 → 1028 fails by a triple deficit (79 available,
+  ≥ 85 needed); no local move creates a triple (every triple needs a small odd and an even
+  element): reserves must live inside the tiling.
