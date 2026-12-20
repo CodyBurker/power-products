@@ -11,3 +11,8 @@
 'PowerProducts.TileFrame.K6.five_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerProducts.TileFrame.K6.coin0_D' depends on axioms: [propext, Quot.sound]
 'PowerProducts.TileFrame.K6.trim_valid' depends on axioms: [propext]
+'PowerProducts.TileFrame.K6.six0_D' depends on axioms: [propext, Quot.sound]
+'PowerProducts.TileFrame.K6.six0_ssum' depends on axioms: [propext]
+'PowerProducts.TileFrame.K6.fourSq_valid' depends on axioms: [propext]
+'PowerProducts.TileFrame.K6.purse' depends on axioms: [propext, Quot.sound]
+'PowerProducts.TileFrame.K6.five_tilt' depends on axioms: [propext, Quot.sound]

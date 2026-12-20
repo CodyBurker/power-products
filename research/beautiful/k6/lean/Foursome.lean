@@ -16,6 +16,8 @@ Foundational identities of the coin-grid lead, in the conventions of the verifie
   (a V-domino against two O-dominoes), their zero sums and the exact cancellations
   `tri_four`, `tri_pair`, `five_four`, `six_four`, `six_pair`.
 * `mid_pair`: one coin and the doubles of its two middle members make two triples that cancel.
+* the seam: `six0` (the bottom six, torque 0), `fourSq` (`4^2`, excess 4) and `purse`
+  (two coins in the orders 6 and −10 pay it), `trim_valid` (`(q²)^e = q^(2e)`), `five_tilt`.
 
 Nothing here is used by the verified proofs; this file is checked alone
 (`lake env lean research/beautiful/k6/lean/Foursome.lean` in a tree where `LN` is built).
@@ -187,6 +189,51 @@ of the V-ladder out of the tiling -/
 theorem trim_valid (q e : ℕ) : (Piece.square q e).Valid ∧ (Piece.square q e).excess = 0 :=
   ⟨Piece.square_valid q e, Piece.square_excess q e⟩
 
+/-! ## The seam: the bottom six, the class-2 piece, the tilted coins -/
+
+/-- the bottom six: the coin `{x, …, x+6}` with the doubles `2x`, `2x+4` of its first two
+members, `{x+4, x, 2x+4 ‖ x+2, x+6, 2x}`, in the order
+`(x+4)+, (x+2)−, x+, (x+6)−, (2x)−, (2x+4)+` -/
+def six0 (x : ℕ) : List (ℕ × Bool) :=
+  [(x + 4, true), (x + 2, false), (x, true), (x + 6, false), (2 * x, false), (2 * x + 4, true)]
+
+theorem six0_ssum (x : ℕ) : ssum (six0 x) = 0 := by
+  simp [six0, ssum, sgn]; ring
+
+/-- the bottom six has torque 0: a single six that needs no partner -/
+theorem six0_D (x : ℕ) : wsum 0 (six0 x) = 0 := by
+  simp [six0, wsum, sgn]; ring
+
+/-- the piece `4^2` (the number 2 as the exponent of the cell 4, class `n ≡ 2 mod 4`):
+valid with excess 4 (`4² = 2⁴`) -/
+def fourSq : Piece := ⟨[(4, 2)], [], 0, 4⟩
+
+theorem fourSq_valid : fourSq.Valid := by
+  simp [fourSq, Piece.Valid, prodPow]
+
+theorem fourSq_excess : fourSq.excess = 4 := by simp [fourSq, Piece.excess]
+
+/-- the coin in the orders of torque 6 and −10 (`q6` and the turned `q10` of `apOrders`):
+together they pay the excess 4 of `fourSq` -/
+def coin6 (x : ℕ) : List (ℕ × Bool) := [(x + 4, false), (x, true), (x + 6, true), (x + 2, false)]
+def coin10' (y : ℕ) : List (ℕ × Bool) := [(y, false), (y + 4, true), (y + 2, true), (y + 6, false)]
+
+theorem coin6_ssum (x : ℕ) : ssum (coin6 x) = 0 := by simp [coin6, ssum, sgn]; ring
+theorem coin10'_ssum (y : ℕ) : ssum (coin10' y) = 0 := by simp [coin10', ssum, sgn]; ring
+
+theorem purse (x y : ℕ) : wsum 0 (coin6 x) + wsum 0 (coin10' y) + fourSq.excess = 0 := by
+  simp [coin6, coin10', wsum, sgn, fourSq_excess]; ring
+
+/-- a five from one coin and the double of its first member, `{x, x+2, x+4 ‖ x+6, 2x}`, and the
+next coin in a tilted order cancel (found by `scripts/molecule.py`; not used by the builder:
+it would shift the two ladders by an odd amount against each other) -/
+theorem five_tilt (x : ℕ) :
+    ssum [(x, true), (x + 6, false), (2 * x, false), (x + 4, true), (x + 2, true)] = 0 ∧
+    ssum [(x + 8, true), (x + 12, false), (x + 14, true), (x + 10, false)] = 0 ∧
+    wsum 0 [(x, true), (x + 6, false), (2 * x, false), (x + 4, true), (x + 2, true)] +
+      wsum 0 [(x + 8, true), (x + 12, false), (x + 14, true), (x + 10, false)] = 0 := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [ssum, wsum, sgn] <;> ring
+
 /-- the fives as a linear family, as an instance of `foursome` -/
 theorem five_lin (a b c d w : ℕ) (h : a + b + c = d + w) :
     (∀ i, ssum (lin (five a b c d w) [2, 2, 2, 4, 2] i) = 0) ∧
@@ -224,3 +271,13 @@ open PowerProducts.TileFrame.K6 in
 #print axioms coin0_D
 open PowerProducts.TileFrame.K6 in
 #print axioms trim_valid
+open PowerProducts.TileFrame.K6 in
+#print axioms six0_D
+open PowerProducts.TileFrame.K6 in
+#print axioms six0_ssum
+open PowerProducts.TileFrame.K6 in
+#print axioms fourSq_valid
+open PowerProducts.TileFrame.K6 in
+#print axioms purse
+open PowerProducts.TileFrame.K6 in
+#print axioms five_tilt

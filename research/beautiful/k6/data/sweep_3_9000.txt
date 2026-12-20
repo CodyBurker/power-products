@@ -1,0 +1,577 @@
+3 3 FAIL trim: bottom pair not available
+4 4 FAIL trim: cell 3 is not the bottom of column 3
+5 5 FAIL trim: cell 3 is not the bottom of column 3
+6 6 FAIL a column has fewer than 3 usable cells
+7 7 FAIL trim: cell 9 is not the bottom of column 9
+8 8 FAIL trim: cell 9 is not the bottom of column 9
+9 9 FAIL trim: cell 5 is not the bottom of column 5
+10 10 FAIL trim: cell 9 is not the bottom of column 9
+11 11 FAIL ladders: nothing left
+12 12 FAIL trim: cell 9 is not the bottom of column 9
+13 13 FAIL bottom six: 26 is not available
+14 14 FAIL trim: cell 9 is not the bottom of column 9
+15 15 FAIL trim: cell 9 is not the bottom of column 9
+16 0 FAIL triple: 34 is not available
+17 1 FAIL trim: not enough trim columns
+18 2 FAIL a column has fewer than 3 usable cells
+19 3 FAIL trim: cell 25 is not the bottom of column 25
+20 4 FAIL trim: cell 25 is not the bottom of column 25
+21 5 FAIL trim: cell 49 is not the bottom of column 49
+22 6 FAIL triple: 42 is not available
+23 7 FAIL a column has fewer than 3 usable cells
+24 8 FAIL trim: cell 25 is not the bottom of column 25
+25 9 FAIL a column has fewer than 3 usable cells
+26 10 FAIL trim: cell 25 is not the bottom of column 25
+27 11 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+28 12 FAIL a column has fewer than 3 usable cells
+29 13 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+30 14 FAIL trim: cell 25 is not the bottom of column 25
+31 15 FAIL trim: cell 25 is not the bottom of column 25
+32 0 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+33 1 FAIL trim: not enough trim columns
+34 2 FAIL a column has fewer than 3 usable cells
+35 3 FAIL trim: cell 25 is not the bottom of column 25
+36 4 FAIL trim: cell 25 is not the bottom of column 25
+37 5 FAIL trim: cell 25 is not the bottom of column 25
+38 6 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+39 7 FAIL triple: 78 is not available
+40 8 FAIL trim: cell 25 is not the bottom of column 25
+41 9 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+42 10 FAIL trim: cell 25 is not the bottom of column 25
+43 11 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+44 12 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+45 13 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+46 14 FAIL trim: cell 25 is not the bottom of column 25
+47 15 FAIL trim: cell 25 is not the bottom of column 25
+48 0 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+49 1 FAIL trim: cell 9 is not the bottom of column 9
+50 2 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+51 3 FAIL a column has fewer than 3 usable cells
+52 4 FAIL trim: cell 49 is not the bottom of column 49
+53 5 FAIL trim: cell 9 is not the bottom of column 9
+54 6 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+55 7 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+56 8 FAIL a column has fewer than 3 usable cells
+57 9 FAIL trim: cell 9 is not the bottom of column 9
+58 10 FAIL trim: cell 49 is not the bottom of column 49
+59 11 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+60 12 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+61 13 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+62 14 FAIL a column has fewer than 3 usable cells
+63 15 FAIL trim: cell 49 is not the bottom of column 49
+64 0 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+65 1 FAIL trim: cell 9 is not the bottom of column 9
+66 2 FAIL triple: 130 is not available
+67 3 FAIL a column has fewer than 3 usable cells
+68 4 FAIL trim: cell 49 is not the bottom of column 49
+69 5 FAIL a column has fewer than 3 usable cells
+70 6 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+71 7 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+72 8 FAIL a column has fewer than 3 usable cells
+73 9 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+74 10 FAIL trim: cell 49 is not the bottom of column 49
+75 11 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+76 12 FAIL triple: 154 is not available
+77 13 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+78 14 FAIL a column has fewer than 3 usable cells
+79 15 FAIL trim: cell 49 is not the bottom of column 49
+80 0 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+81 1 FAIL trim: cell 49 is not the bottom of column 49
+82 2 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+83 3 FAIL a column has fewer than 3 usable cells
+84 4 FAIL trim: cell 49 is not the bottom of column 49
+85 5 FAIL a column has fewer than 3 usable cells
+86 6 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+87 7 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+88 8 FAIL a column has fewer than 3 usable cells
+89 9 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+90 10 FAIL trim: cell 49 is not the bottom of column 49
+91 11 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+92 12 FAIL five: 186 is not available
+93 13 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+94 14 FAIL a column has fewer than 3 usable cells
+95 15 FAIL trim: cell 49 is not the bottom of column 49
+96 0 FAIL five: 194 is not available
+97 1 FAIL trim: cell 49 is not the bottom of column 49
+98 2 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+99 3 FAIL a column has fewer than 3 usable cells
+100 4 FAIL a column has fewer than 3 usable cells
+101 5 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+102 6 FAIL five: 202 is not available
+103 7 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+104 8 FAIL five: 210 is not available
+105 9 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+106 10 FAIL a column has fewer than 3 usable cells
+107 11 FAIL triple: 214 is not available
+108 12 FAIL triple: 218 is not available
+109 13 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+110 14 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+111 15 FAIL a column has fewer than 3 usable cells
+113 1 FAIL a column has fewer than 3 usable cells
+114 2 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+115 3 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+116 4 FAIL a column has fewer than 3 usable cells
+117 5 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+119 7 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+121 9 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+122 10 FAIL a column has fewer than 3 usable cells
+123 11 FAIL triple: 246 is not available
+124 12 FAIL five: 250 is not available
+125 13 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+126 14 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+127 15 FAIL a column has fewer than 3 usable cells
+128 0 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+129 1 FAIL a column has fewer than 3 usable cells
+130 2 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+131 3 FAIL triple: 262 is not available
+132 4 FAIL a column has fewer than 3 usable cells
+133 5 FAIL triple: 266 is not available
+134 6 FAIL five: 266 is not available
+135 7 FAIL five: 270 is not available
+136 8 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+137 9 FAIL five: 274 is not available
+138 10 FAIL a column has fewer than 3 usable cells
+139 11 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+140 12 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+141 13 FAIL five: 225 is not available
+142 14 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+143 15 FAIL a column has fewer than 3 usable cells
+144 0 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+145 1 FAIL a column has fewer than 3 usable cells
+146 2 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+147 3 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+148 4 FAIL a column has fewer than 3 usable cells
+149 5 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+151 7 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+152 8 FAIL five: 306 is not available
+153 9 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+154 10 FAIL a column has fewer than 3 usable cells
+155 11 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+156 12 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+157 13 FAIL O: free run [227..231] has length 3, not 0 mod 4
+158 14 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+159 15 FAIL a column has fewer than 3 usable cells
+160 0 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+161 1 FAIL a column has fewer than 3 usable cells
+162 2 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+163 3 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+164 4 FAIL a column has fewer than 3 usable cells
+165 5 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+166 6 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+167 7 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+168 8 FAIL five: 338 is not available
+169 9 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+170 10 FAIL a column has fewer than 3 usable cells
+171 11 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+172 12 FAIL five: 346 is not available
+173 13 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+174 14 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+175 15 FAIL a column has fewer than 3 usable cells
+176 0 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+177 1 FAIL a column has fewer than 3 usable cells
+178 2 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+179 3 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+180 4 FAIL a column has fewer than 3 usable cells
+181 5 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+182 6 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+183 7 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+185 9 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+186 10 FAIL a column has fewer than 3 usable cells
+187 11 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+188 12 FAIL five: 378 is not available
+189 13 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+190 14 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+191 15 FAIL a column has fewer than 3 usable cells
+192 0 FAIL five: 386 is not available
+193 1 FAIL a column has fewer than 3 usable cells
+194 2 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+195 3 FAIL five: 390 is not available
+196 4 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+197 5 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+198 6 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+199 7 FAIL five: 398 is not available
+200 8 FAIL five: 402 is not available
+201 9 FAIL five: 402 is not available
+202 10 FAIL five: 402 is not available
+203 11 FAIL five: 406 is not available
+204 12 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+205 13 FAIL five: 410 is not available
+206 14 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+207 15 FAIL five: 414 is not available
+209 1 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+210 2 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+211 3 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+212 4 FAIL five: 426 is not available
+213 5 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+214 6 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+215 7 FAIL five: 430 is not available
+217 9 FAIL five: 361 is not available
+218 10 FAIL triple: 434 is not available
+219 11 FAIL five: 438 is not available
+220 12 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+221 13 FAIL five: 442 is not available
+222 14 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+223 15 FAIL five: 446 is not available
+225 1 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+226 2 FAIL five: 450 is not available
+227 3 FAIL five: 454 is not available
+228 4 FAIL five: 458 is not available
+229 5 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+232 8 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+233 9 FAIL five: 361 is not available
+234 10 FAIL five: 466 is not available
+235 11 FAIL five: 470 is not available
+236 12 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+237 13 FAIL five: 474 is not available
+241 1 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+242 2 FAIL five: 482 is not available
+243 3 FAIL five: 486 is not available
+244 4 FAIL five: 490 is not available
+245 5 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+246 6 FAIL five: 490 is not available
+247 7 FAIL five: 494 is not available
+248 8 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+249 9 FAIL five: 498 is not available
+250 10 FAIL five: 498 is not available
+251 11 FAIL five: 502 is not available
+252 12 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+253 13 FAIL five: 506 is not available
+254 14 FAIL five: 506 is not available
+255 15 FAIL five: 510 is not available
+257 1 FAIL five: 514 is not available
+258 2 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+259 3 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+260 4 FAIL five: 522 is not available
+261 5 FAIL five: 522 is not available
+263 7 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+264 8 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+265 9 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+266 10 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+267 11 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+268 12 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+269 13 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+270 14 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+271 15 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+274 2 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+275 3 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+279 7 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+280 8 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+281 9 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+282 10 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+283 11 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+284 12 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+285 13 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+286 14 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+287 15 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+288 0 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+289 1 FAIL five: 441 is not available
+290 2 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+291 3 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+292 4 FAIL five: 586 is not available
+293 5 FAIL five: 586 is not available
+294 6 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+295 7 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+296 8 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+297 9 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+298 10 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+299 11 FAIL five: 598 is not available
+300 12 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+301 13 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+302 14 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+303 15 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+304 0 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+306 2 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+307 3 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+310 6 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+311 7 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+312 8 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+313 9 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+314 10 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+315 11 FAIL five: 630 is not available
+316 12 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+317 13 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+318 14 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+319 15 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+321 1 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+322 2 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+323 3 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+324 4 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+325 5 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+326 6 FAIL five: 650 is not available
+328 8 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+329 9 FAIL five: 529 is not available
+330 10 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+333 13 FAIL five: 529 is not available
+334 14 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+335 15 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+337 1 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+338 2 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+339 3 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+340 4 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+341 5 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 0
+344 8 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+345 9 FAIL O: free run [531..535] has length 3, not 0 mod 4
+346 10 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+347 11 FAIL five: 694 is not available
+348 12 FAIL five: 698 is not available
+349 13 FAIL five: 698 is not available
+350 14 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+351 15 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+353 1 FAIL trim: cell 25 is not the bottom of column 25
+354 2 FAIL five: 706 is not available
+355 3 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+356 4 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+357 5 FAIL trim: cell 25 is not the bottom of column 25
+358 6 FAIL five: 714 is not available
+360 8 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+362 10 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+363 11 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+366 14 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+367 15 FAIL five: 734 is not available
+369 1 FAIL trim: cell 25 is not the bottom of column 25
+370 2 FAIL five: 738 is not available
+371 3 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+372 4 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 0
+373 5 FAIL trim: cell 25 is not the bottom of column 25
+376 8 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+378 10 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+379 11 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+382 14 FAIL trades: need 1 columns of usable height 0 mod 4, >= 8; have 0
+384 0 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+385 1 FAIL trim: cell 25 is not the bottom of column 25
+389 5 FAIL trim: cell 25 is not the bottom of column 25
+390 6 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+391 7 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+393 9 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+394 10 FAIL five: 786 is not available
+395 11 FAIL five: 790 is not available
+396 12 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+397 13 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+400 0 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+401 1 FAIL trim: cell 25 is not the bottom of column 25
+402 2 FAIL five: 802 is not available
+403 3 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+405 5 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+406 6 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+407 7 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+408 8 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+409 9 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+410 10 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+411 11 FAIL five: 822 is not available
+412 12 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+413 13 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+414 14 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+415 15 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+416 0 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+417 1 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+418 2 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+419 3 FAIL five: 838 is not available
+420 4 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+421 5 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+422 6 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+423 7 FAIL five: 846 is not available
+424 8 FAIL five: 850 is not available
+425 9 FAIL five: 850 is not available
+426 10 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+427 11 FAIL five: 854 is not available
+428 12 FAIL five: 858 is not available
+429 13 FAIL five: 858 is not available
+430 14 FAIL five: 858 is not available
+431 15 FAIL five: 862 is not available
+432 0 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+433 1 FAIL five: 866 is not available
+434 2 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+435 3 FAIL five: 870 is not available
+436 4 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+437 5 FAIL five: 874 is not available
+438 6 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+442 10 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+445 13 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+446 14 FAIL five: 890 is not available
+449 1 FAIL five: 729 is not available
+450 2 FAIL five: 898 is not available
+452 4 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+453 5 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+457 9 FAIL five: 914 is not available
+458 10 FAIL five: 914 is not available
+459 11 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+461 13 FAIL five: 922 is not available
+465 1 FAIL five: 729 is not available
+466 2 FAIL five: 930 is not available
+467 3 FAIL five: 934 is not available
+468 4 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+469 5 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+474 10 FAIL five: 946 is not available
+475 11 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+477 13 FAIL five: 954 is not available
+481 1 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+482 2 FAIL five: 962 is not available
+483 3 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+484 4 FAIL five: 970 is not available
+485 5 FAIL five: 970 is not available
+488 8 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+489 9 FAIL five: 978 is not available
+490 10 FAIL five: 978 is not available
+491 11 FAIL five: 982 is not available
+493 13 FAIL five: 986 is not available
+494 14 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+495 15 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+497 1 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+499 3 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+501 5 FAIL five: 1002 is not available
+504 8 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+506 10 FAIL five: 1010 is not available
+507 11 FAIL five: 1014 is not available
+510 14 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+511 15 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+512 0 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+513 1 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+515 3 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+516 4 FAIL five: 1034 is not available
+517 5 FAIL five: 841 is not available
+521 9 FAIL five: 841 is not available
+522 10 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+523 11 FAIL five: 1046 is not available
+524 12 FAIL five: 1050 is not available
+525 13 FAIL five: 841 is not available
+527 15 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+528 0 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+529 1 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+531 3 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+533 5 FAIL five: 1066 is not available
+534 6 FAIL five: 1066 is not available
+536 8 FAIL five: 1074 is not available
+538 10 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+539 11 FAIL five: 1078 is not available
+540 12 FAIL five: 1082 is not available
+542 14 FAIL five: 1082 is not available
+543 15 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+545 1 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+546 2 FAIL five: 1090 is not available
+547 3 FAIL five: 1094 is not available
+548 4 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+549 5 FAIL five: 1098 is not available
+554 10 FAIL five: 1106 is not available
+559 15 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+561 1 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+562 2 FAIL five: 1122 is not available
+563 3 FAIL five: 1126 is not available
+564 4 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 1
+570 10 FAIL five: 1138 is not available
+571 11 FAIL five: 1142 is not available
+572 12 FAIL five: 1146 is not available
+575 15 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+578 2 FAIL five: 1154 is not available
+579 3 FAIL five: 1158 is not available
+580 4 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+581 5 FAIL five: 1162 is not available
+586 10 FAIL five: 1170 is not available
+589 13 FAIL five: 961 is not available
+591 15 FAIL five: 1182 is not available
+593 1 FAIL five: 961 is not available
+594 2 FAIL five: 1186 is not available
+595 3 FAIL five: 1190 is not available
+596 4 FAIL trades: need 2 columns of usable height 0 mod 4, >= 8; have 1
+597 5 FAIL five: 961 is not available
+602 10 FAIL five: 1202 is not available
+605 13 FAIL five: 1210 is not available
+612 4 FAIL five: 1226 is not available
+613 5 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+616 8 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+617 9 FAIL five: 1234 is not available
+618 10 FAIL five: 1234 is not available
+619 11 FAIL five: 1238 is not available
+622 14 FAIL five: 1242 is not available
+626 2 FAIL five: 1250 is not available
+627 3 FAIL five: 1254 is not available
+628 4 FAIL five: 1258 is not available
+629 5 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+632 8 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+634 10 FAIL five: 1266 is not available
+635 11 FAIL five: 1270 is not available
+637 13 FAIL five: 1274 is not available
+638 14 FAIL five: 1274 is not available
+641 1 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+642 2 FAIL five: 1282 is not available
+643 3 FAIL five: 1286 is not available
+645 5 FAIL five: 1290 is not available
+647 7 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+648 8 FAIL five: 1298 is not available
+650 10 FAIL five: 1298 is not available
+652 12 FAIL five: 1306 is not available
+654 14 FAIL five: 1306 is not available
+655 15 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+657 1 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+658 2 FAIL five: 1314 is not available
+659 3 FAIL five: 1318 is not available
+661 5 FAIL five: 1322 is not available
+663 7 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+665 9 FAIL five: 1089 is not available
+666 10 FAIL five: 1330 is not available
+671 15 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+673 1 FAIL five: 1089 is not available
+674 2 FAIL five: 1346 is not available
+675 3 FAIL five: 1350 is not available
+676 4 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+677 5 FAIL five: 1089 is not available
+682 10 FAIL five: 1362 is not available
+684 12 FAIL five: 1370 is not available
+685 13 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+690 2 FAIL five: 1378 is not available
+691 3 FAIL five: 1382 is not available
+692 4 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+693 5 FAIL five: 1386 is not available
+698 10 FAIL five: 1394 is not available
+701 13 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+703 15 FAIL five: 1406 is not available
+708 4 FAIL five: 1418 is not available
+713 9 FAIL five: 1426 is not available
+714 10 FAIL five: 1426 is not available
+715 11 FAIL five: 1430 is not available
+740 4 FAIL five: 1482 is not available
+741 5 FAIL five: 1225 is not available
+746 10 FAIL five: 1490 is not available
+747 11 FAIL five: 1494 is not available
+748 12 FAIL five: 1498 is not available
+757 5 FAIL five: 1225 is not available
+760 8 FAIL five: 1522 is not available
+764 12 FAIL five: 1530 is not available
+766 14 FAIL five: 1530 is not available
+769 1 FAIL five: 1538 is not available
+770 2 FAIL five: 1538 is not available
+771 3 FAIL five: 1542 is not available
+772 4 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+778 10 FAIL five: 1554 is not available
+802 2 FAIL five: 1602 is not available
+803 3 FAIL five: 1606 is not available
+804 4 FAIL five: 1610 is not available
+809 9 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+810 10 FAIL five: 1618 is not available
+825 9 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+833 1 FAIL five: 1369 is not available
+841 9 FAIL five: 1369 is not available
+842 10 FAIL five: 1682 is not available
+858 10 FAIL five: 1714 is not available
+860 12 FAIL five: 1722 is not available
+866 2 FAIL five: 1730 is not available
+868 4 FAIL five: 1738 is not available
+869 5 FAIL five: 1738 is not available
+874 10 FAIL five: 1746 is not available
+882 2 FAIL five: 1762 is not available
+884 4 FAIL five: 1770 is not available
+890 10 FAIL five: 1778 is not available
+905 9 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+921 9 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+940 12 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+956 12 FAIL trades: need 3 columns of usable height 0 mod 4, >= 8; have 2
+978 2 FAIL five: 1954 is not available
+986 10 FAIL five: 1970 is not available
+1058 2 FAIL five: 2114 is not available
+1066 10 FAIL five: 2130 is not available
+1345 1 FAIL trim: cell 49 is not the bottom of column 49
+1361 1 FAIL trim: cell 49 is not the bottom of column 49
+1377 1 FAIL trim: cell 49 is not the bottom of column 49
+1393 1 FAIL trim: cell 49 is not the bottom of column 49
+1409 1 FAIL trim: cell 49 is not the bottom of column 49
+1425 1 FAIL trim: cell 49 is not the bottom of column 49
+1441 1 FAIL trim: cell 49 is not the bottom of column 49

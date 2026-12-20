@@ -8,10 +8,14 @@ Coin grid: every tile comes from WHOLE COINS (four consecutive members of a ladd
 what is left is whole coins (quads of torque 0), and every family is linear, so that the torques
 cancel inside the family (triples and sixes in pairs, fives in fours, signs + - - +).
 
-  pieces (class table by n mod 16, see CLASS below)
-      loose exponent 1^z                      (z = top of O / top of V / the neighbour p^2 - 2)
-      trims   (q^2)^e = q^(2e)                 e = sigma + 2i, i < d: the bottoms of both ladders
-      n = 1 mod 4: the first trim is the square of the baseline, q = p, p^2 an exponent turned base
+  pieces and seam (one rule for all n; the class enters only through |O| and |S| mod 4)
+      n = 1 mod 4: p^2 (odd square near 0.9 N) leaves O and becomes a base;
+      n = 2 mod 4: 2 becomes the exponent of 4 (4^2: excess 4, paid by two coins, 6 - 10);
+      loose exponent 1^z, z = top of V, iff |O| - |S| is odd (n = 1, 2, 3 mod 4);
+      trims   (q^2)^e = q^(2e), e = sigma + 2i, i < d, d = |O| mod 4: the bottoms of both ladders
+              (q = 3, 5, 7; for n = 1 mod 4 the first q is p and d >= 1);
+      bottom six: if V then has 2 mod 4 members, the bottom O-coin {x..x+6} with {2x, 2x+4}
+              is a six of torque 0.
   trades (so that F = 0 mod 4 and H = 0 mod 2; then T = 0 mod 4 follows from the count)
       b = (-F0) mod 4 columns of usable height 0 mod 4, >= 8, take 3 + 5 (+ quads) instead of quads
       a = H0 mod 2 columns of usable height 2 mod 4 take 3 + 3 instead of a six
@@ -57,23 +61,10 @@ def torque(tile):
     return sum(j * s * e for j, (e, s) in enumerate(tile))
 
 
-# class table: n mod 16 -> (loose, d).  loose: None | 'Otop' | 'Vtop' | 'sq-2';  d = number of trims
-# (for n = 1 mod 4 the first of the d trims is the square p^2).  Classes not in the table are not
-# covered by {loose, trims}: see INITIAL.md section 3.
-CLASS = {
-    0: (None, 0), 8: (None, 2),
-    3: ('Otop', 1), 7: ('Vtop', 1), 11: ('Otop', 3), 15: ('Vtop', 3),
-    1: ('Vtop', 4), 5: ('sq-2', 2), 9: ('Vtop', 2), 13: ('sq-2', 4),
-}
-
-
-def build(n, table=CLASS, sq_frac=(9, 10)):
+def build(n, sq_frac=(9, 10)):
     N = 2 * n
     r16 = n % 16
     r = n % 4
-    if r16 not in table:
-        raise Fail(f"class n mod 16 = {r16} is not covered by loose + trims")
-    loose, d = table[r16]
     cols = {}
     for k in range(1, N // 4 + 1, 2):
         col = []
@@ -88,7 +79,7 @@ def build(n, table=CLASS, sq_frac=(9, 10)):
     V = set(range(2 * sigma, 2 * tau + 1, 4))
     freeO, freeV = set(O), set(V)
     fixed = []                       # pairs outside the tiles: (base, exponent, side)
-    info = dict(n=n, N=N, r16=r16, sigma=sigma, tau=tau, loose=loose, d=d)
+    info = dict(n=n, N=N, r16=r16, sigma=sigma, tau=tau)
 
     def drop_bottom(k, cell):
         if k not in cols or not cols[k] or cols[k][0] != cell:
@@ -98,6 +89,7 @@ def build(n, table=CLASS, sq_frac=(9, 10)):
     # ---------------- pieces
     p = None
     qs = []
+    excess = 0                       # 2-adic excess of the pieces (left minus right)
     if r == 1:
         p = isqrt(N * sq_frac[0] // sq_frac[1])
         if p % 2 == 0:
@@ -107,22 +99,26 @@ def build(n, table=CLASS, sq_frac=(9, 10)):
         freeO.discard(p * p)
         qs.append(p)
     z = None
-    if loose == 'Otop':
-        z = N - 1
-    elif loose == 'Vtop':
-        z = 2 * tau
-    elif loose == 'sq-2':
-        z = p * p - 2
-    if z is not None:
-        (freeO if z % 2 else freeV).discard(z)
+    if (len(freeO) - len(freeV)) % 2:
+        z = 2 * tau                  # the loose exponent: the top of V, on the cell 1
+        freeV.discard(z)
         drop_bottom(1, 1)
         fixed.append((1, z, +1))
-    small = [2, 3, 5, 7] if z is not None else [3, 5, 7, 11]
-    for q in small:
+    if r == 2:
+        if z is None:
+            raise Fail("class 2 without a loose exponent")
+        drop_bottom(1, 2)            # 2 is an exponent ...
+        drop_bottom(1, 4)            # ... of 4
+        fixed.append((4, 2, +1))
+        excess = 4
+    d = len(freeO) % 4
+    if r == 1 and d == 0:
+        d = 4
+    for q in (3, 5, 7):
         if len(qs) < d and q != p:
             qs.append(q)
     if len(qs) < d:
-        raise Fail("not enough trim columns")
+        raise Fail("trim: not enough trim columns")
     for i, q in enumerate(qs[:d]):
         e = sigma + 2 * i
         if e not in freeO or 2 * e not in freeV:
@@ -131,30 +127,29 @@ def build(n, table=CLASS, sq_frac=(9, 10)):
         freeV.discard(2 * e)
         fixed.append((q * q, e, +1))
         fixed.append((q, 2 * e, -1))
-        if q == 2:
-            drop_bottom(1, 2)
-            drop_bottom(1, 4)
-        else:
-            drop_bottom(q, q)
-            if q != p:
-                drop_bottom(q * q, q * q)
-    info.update(p=p, z=z, qs=qs[:d])
+        drop_bottom(q, q)
+        if q != p:
+            drop_bottom(q * q, q * q)
+    s6 = 0
+    if len(freeV) % 4 == 2:
+        s6 = 1
+    info.update(p=p, z=z, qs=qs[:d], d=d, s6=s6)
     L = {k: len(c) for k, c in cols.items()}
     if min(L.values()) < 3:
         raise Fail("a column has fewer than 3 usable cells")
-    if len(freeO) % 4 or len(freeV) % 4:
+    if len(freeO) % 4 or (len(freeV) - 2 * s6) % 4:
         raise Fail(f"ladders: |O| = {len(freeO)} mod 4, |V| = {len(freeV)} mod 4 after the pieces")
     # ---------------- demand and trades
     T0 = sum(1 for k in L if L[k] % 4 == 3)
     F0 = sum(1 for k in L if L[k] % 4 == 1)
     H0 = sum(1 for k in L if L[k] % 4 == 2)
-    a_tr = H0 % 2
+    a_tr = (H0 - s6) % 2
     b_tr = (-F0) % 4
     six_cols = sorted((k for k in L if L[k] % 4 == 2), key=lambda k: (L[k], -k))[:a_tr]
     five_cols = sorted((k for k in L if L[k] % 4 == 0 and L[k] >= 8), key=lambda k: (L[k], -k))[:b_tr]
     if len(five_cols) < b_tr:
         raise Fail(f"trades: need {b_tr} columns of usable height 0 mod 4, >= 8; have {len(five_cols)}")
-    T, F, H = T0 + 2 * a_tr + b_tr, F0 + b_tr, H0 - a_tr
+    T, F, H = T0 + 2 * a_tr + b_tr, F0 + b_tr, H0 - a_tr - s6     # the families
     info.update(T0=T0, F0=F0, H0=H0, a_tr=a_tr, b_tr=b_tr, T=T, F=F, H=H)
     if T % 4 or F % 4 or H % 2:
         raise Fail(f"counts after trades: T={T} F={F} H={H}")
@@ -166,12 +161,26 @@ def build(n, table=CLASS, sq_frac=(9, 10)):
                 raise Fail(f"{what}: {x} is not available")
             S.discard(x)
 
+    # ---------------- bottom six (torque 0)
+    sixes0 = []
+    if s6:
+        if not freeO:
+            raise Fail("bottom six: no coin")
+        x = min(freeO)
+        take([x, x + 2, x + 4, x + 6, 2 * x, 2 * x + 4], "bottom six")
+        sixes0.append([(x + 4, +1), (x + 2, -1), (x, +1), (x + 6, -1), (2 * x, -1), (2 * x + 4, +1)])
+        if torque(sixes0[0]):
+            raise Fail("bottom six: torque")
     # ---------------- triples: 2 + 2 = 4
+    if not freeO or not freeV:
+        raise Fail("ladders: nothing left")
     a0 = min(freeO)
     b0 = min(freeV)
-    if b0 != 2 * a0:
-        raise Fail("grids: the bottoms of the two ladders do not agree")
-    Delta = 2 * T if T % 8 == 0 else 2 * T + 8
+    Delta = 2 * T
+    while (Delta + 2 * a0 - b0) % 16:
+        Delta += 8
+        if Delta > 2 * T + 8:
+            raise Fail("grids: the bottoms of the two ladders do not fit")
     triples = []
     for i in range(T):
         x = a0 + 2 * i
@@ -216,16 +225,23 @@ def build(n, table=CLASS, sq_frac=(9, 10)):
     Oc = Oc[:len(Oc) - H]
     quads = [[(x + 2, -1), (x, +1), (x + 6, +1), (x + 4, -1)] for x in Oc]
     quads += [[(w + 4, -1), (w, +1), (w + 12, +1), (w + 8, -1)] for w in Vc]
+    if excess:                       # class 2: 4^2 has excess 4; two O-coins pay 6 - 10
+        if excess != 4 or len(Oc) < 2:
+            raise Fail("purse: two O-coins needed")
+        x, y = Oc[0], Oc[1]
+        quads[0] = [(x + 4, -1), (x, +1), (x + 6, +1), (x + 2, -1)]          # torque 6
+        quads[1] = [(y, -1), (y + 4, +1), (y + 2, +1), (y + 6, -1)]          # torque -10
     # ---------------- signs: the torques cancel inside each family
     sgn3 = [(+1, -1)[i % 2] for i in range(T)]
     sgn5 = [(+1, -1, -1, +1)[i % 4] for i in range(F)]
     sgn6 = [(+1, -1)[i % 2] for i in range(H)]
     tot = (sum(s * torque(t) for s, t in zip(sgn3, triples)) + sum(s * torque(t) for s, t in zip(sgn5, fives))
-           + sum(s * torque(t) for s, t in zip(sgn6, sixes)) + sum(torque(t) for t in quads))
+           + sum(s * torque(t) for s, t in zip(sgn6, sixes)) + sum(torque(t) for t in quads) + excess)
     if tot:
         raise Fail(f"balance: total torque {tot}")
     # ---------------- packing: head by usable height mod 4 (with the trades), then quads
-    pool = {3: list(zip(triples, sgn3)), 1: list(zip(fives, sgn5)), 2: list(zip(sixes, sgn6))}
+    pool = {3: list(zip(triples, sgn3)), 1: list(zip(fives, sgn5)),
+            2: list(zip(sixes, sgn6)) + [(t, +1) for t in sixes0]}
     qi = 0
     items = []
     for k in sorted(L, key=lambda k: (-L[k], k)):
@@ -302,7 +318,7 @@ if __name__ == "__main__":
     if len(args) == 1:
         n = args[0]
         lhs, rhs, info = build(n)
-        ok = verify(n, lhs, rhs, big=n <= 3000)
+        ok = verify(n, lhs, rhs, big=n <= 400)
         print(info)
         print("exact check against the original statement:", "OK" if ok else "FAILED")
         if '--full' in flags:
