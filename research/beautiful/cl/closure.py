@@ -23,7 +23,8 @@ Usage: python closure.py LO HI [STEP] [--big] [-q] [-v] [--prule=NAME]
 import sys
 from math import isqrt
 from lite import odd, check, Fail
-from g_tiling3 import runs, balance
+from lite import reachable
+from g_tiling3 import runs, dsum
 
 
 def square(N, tau, rule):
@@ -299,6 +300,63 @@ def close(free, F, zpar, hole, N, info):
             keep.append(d2.pop(0))
     d2 += keep
     return pairs + d2 + d4, z
+
+
+def balance(items, info):   # G's balance (g_tiling3.py), verbatim except the marked line
+    """Layer L: greedy mirror (largest first), one parity switch, bank of odd AP quads."""
+    bank = [it for it in items if it['quad'] and it['quad'][2] == 2 and it['quad'][1] == it['quad'][0] + 4]
+    bank_ids = set(id(it) for it in bank)
+    nonbank = [it for it in items if id(it) not in bank_ids]   # (CL) same list, linear time
+    if len(bank) < 2:
+        raise Fail("bank too small")
+    if sum(dsum(it) for it in nonbank) % 2:
+        for it in nonbank:
+            g = it['vals']
+            if len(g) == 3 and g[0][0] != 1 and g[1][1] == -1 and (g[2][0] - g[0][0]) % 2:
+                (s, _), (b, _), (v, _) = g
+                it['vals'] = [(b, -1), (v, 1), (s, 1)]
+                break
+        else:
+            raise Fail("no parity switch")
+        info['switched'] = True
+        if sum(dsum(it) for it in nonbank) % 2:
+            raise Fail("parity switch failed")
+    Bcap = 10 * len(bank)
+    sz = sorted((abs(dsum(it)), i) for i, it in enumerate(nonbank))
+    run = 0
+    for s, _ in sz:
+        if s > Bcap + run:
+            raise Fail(f"greedy incomplete {s} > {Bcap}+{run}")
+        run += s
+    r = 0
+    for s, i in reversed(sz):
+        it = nonbank[i]
+        dd = dsum(it)
+        sg = -1 if (r > 0) == (dd > 0) else 1
+        if dd == 0:
+            sg = 1
+        r += sg * dd
+        it['sign'] = sg
+    if abs(r) > Bcap or r % 2:
+        raise Fail(f"residual {r}")
+    rem = -r
+    for t, it in enumerate(bank):
+        left = len(bank) - t - 1
+        for cand in (10, -10, 8, -8, 6, -6, 0):
+            if reachable(rem - cand, left):
+                break
+        else:
+            raise Fail("bank")
+        x = it['quad'][0]
+        orders = {0: [(x + 2, -1), (x, 1), (x + 6, 1), (x + 4, -1)],
+                  8: [(x, 1), (x + 2, -1), (x + 4, -1), (x + 6, 1)],
+                  10: [(x, 1), (x + 4, -1), (x + 2, -1), (x + 6, 1)],
+                  6: [(x + 4, -1), (x, 1), (x + 6, 1), (x + 2, -1)]}
+        it['vals'] = orders[abs(cand)]
+        it['sign'] = 1 if dsum(it) == cand else -1
+        rem -= cand
+    info['bank'] = len(bank)
+    info['maxD'] = sz[-1][0]
 
 
 def show(n):

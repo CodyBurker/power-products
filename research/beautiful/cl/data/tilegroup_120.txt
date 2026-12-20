@@ -1,0 +1,4 @@
+N : order of G(E(N)) [expected 8] ; order of G(O(N)) [expected 8]
+   exceptions (N, |G(E)|, |G(O)|; None = infinite): [(16, None, None), (20, None, 8)]
+   every other even N in [16, 120]: both groups have order 8
+Theorem 5 (intervals of Z minus 4Z): brute force agrees on 725 intervals in [1, 40] with at most 20 elements

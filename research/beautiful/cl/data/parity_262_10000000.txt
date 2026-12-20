@@ -1,0 +1,2 @@
+n in [262, 10000000]: violated obligations (count, last n):
+   square in R1: 14 times, last at n = 437
