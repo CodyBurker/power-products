@@ -263,8 +263,9 @@ Section~\ref{sec:crumbs}. The count is then corrected as follows.
 and the exponents still to be used are equally many: see Lemma~\ref{lem:tray}.
 
 \begin{remark}[an exception for $n\equiv 1 \bmod 4$ is unavoidable]\label{rem:rigid}
-Call a solution \emph{column-balanced} if every odd column $k\ge3$ balances on its own. By
-Lemma~\ref{lem:three}, every base of a column-balanced solution is a base in the sense above. For
+Call a solution \emph{column-balanced} if every odd column $k\ge3$ balances on its own. A column
+$k\ge3$ with $4k>N$ has at most two cells, so by Lemma~\ref{lem:three} it contains no base of a
+column-balanced solution: every base of such a solution is a base in the sense above. For
 $n\equiv 1\pmod 4$ there are only $n-1$ such numbers (Proposition~\ref{prop:count}), but a
 solution needs $n$ bases. So \emph{no solution with $n\equiv1\pmod 4$ is column-balanced}, and
 some identity across columns, such as the square pair, is unavoidable. \PAPER. A Lean proof
@@ -734,7 +735,8 @@ construction of this paper.} The construction itself does much better than $4096
   there is no tray; for $7,8$ \NF fails. So $n=11$ is the smallest order at which
   \emph{this rule} applies. This is not a claim of minimality over all constructions.
 \item \TESTED: the rule yields an exactly verified solution for every $n\in[181,1200]$
-  ($1020/1020$), for $476$ sampled values $n\ge4096$ (by the Lean layout's harness), and for $129$
+  ($1020/1020$), for $476$ sampled values $n\ge4096$ (by the Lean layout's evaluation harness; the developer's
+run, not repeated by the auditor), and for $129$
   of the $178$ values $3\le n\le180$. The $49$ failures are $3$--$10$, $12$, $13$, $15$--$19$, $21$,
   $23$--$34$, $36$, $38$, $41$, $42$, $47$, $52$, $53$, $55$, $57$, $59$, $61$, $63$, $64$, $70$,
   $73$, $74$, $77$, $78$, $81$, $106$, $180$. The program \texttt{check\_paper.py}, which accompanies
