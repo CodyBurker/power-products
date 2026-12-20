@@ -30,6 +30,7 @@ TIMING = BUILD / "timing.json"
 DATA = ROOT / "research/beautiful/explainer/data_n11.json"
 
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "video"))
 
 
 def probe(path: Path) -> dict:
@@ -55,6 +56,46 @@ def factor(n: int) -> Counter:
 
 def main() -> int:
     errors = []
+    # Shared tile-conservation invariant: 1..2n exactly once among active tiles.
+    try:
+        import tile_invariants
+        import tile_plan
+
+        tile_invariants.selftest()
+        plan_ledger = tile_plan.audit_tile_plan()
+        plan_pool = tile_plan.POOL_FINAL
+        if plan_pool != [14, 15, 17, 19, 21]:
+            errors.append(f"tile plan final pool is {plan_pool}, expected [14,15,17,19,21]")
+        print(f"[tiles] invariant selftest OK; plan conserved 1..22; "
+              f"final pool={plan_pool}; badges={sorted(tile_plan.ALL_ASSIGNMENTS)}")
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"tile invariant plan check failed: {exc}")
+        tile_plan = None
+
+    audit_path = BUILD / "tile_audit.json"
+    if not audit_path.exists():
+        errors.append(f"missing scene tile audit {audit_path} (render did not run invariant)")
+    else:
+        audit = json.loads(audit_path.read_text())
+        if not audit.get("ok"):
+            errors.append("scene tile audit is not ok")
+        if audit.get("final_pool") != [14, 15, 17, 19, 21]:
+            errors.append(f"scene final pool is {audit.get('final_pool')}, "
+                          "expected [14, 15, 17, 19, 21]")
+        if int(audit.get("checks", 0)) < 6:
+            errors.append(f"scene ran only {audit.get('checks')} tile checks")
+        if tile_plan is not None:
+            expected_badges = {str(b): e for b, e, _ in tile_plan.ALL_ASSIGNMENTS}
+            if audit.get("badges") != expected_badges:
+                errors.append(f"scene badges {audit.get('badges')} != plan {expected_badges}")
+            try:
+                tile_invariants.check_tile_conservation(
+                    audit["by_location"], expected=range(1, 23))
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"scene tile audit registry invalid: {exc}")
+        print(f"[tiles] scene audit OK: {audit.get('checks')} checks, "
+              f"pool={audit.get('final_pool')}, badges={audit.get('badges')}")
+
     data = json.loads(DATA.read_text())
     lhs = [(int(b), int(e)) for b, e in data["lhs"]]
     rhs = [(int(b), int(e)) for b, e in data["rhs"]]

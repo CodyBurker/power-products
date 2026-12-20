@@ -25,10 +25,18 @@ from manim import *  # noqa: F401,F403
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
 from components import (  # noqa: E402
     BG, INK, MUTED, DIM, HAIR, BLUE, RED, RIGHT_C, GOLD, TEAL, ORANGE, GREEN,
     SILVER, SLATE, TWOS, NumberTile, FactorChip, ExpBadge, check_path, caption,
     side_label,
+)
+from tile_invariants import (  # noqa: E402
+    TileConservationError, TileLedger, check_tile_conservation,
+)
+from tile_plan import (  # noqa: E402
+    ALL_ASSIGNMENTS, ASSIGN_INITIAL, ASSIGN_LATE, ASSIGN_SEVEN,
+    EXPECTED_POOL_FINAL, POOL_FINAL, POOL_INITIAL,
 )
 
 TIMING_PATH = Path(os.environ.get("S04_TIMING", HERE / "build/timing.json"))
@@ -66,6 +74,14 @@ if len(str(L_PRODUCT)) != int(DATA["checks"]["product_digits"]):
     raise SystemExit("product digit check mismatch")
 BASES_SOL = sorted(b for b, _ in ALL_PAIRS)
 EXPS_SOL = sorted(e for _, e in ALL_PAIRS)
+if POOL_INITIAL != sorted(m for m in EXPS_SOL if m not in (7, 14)):
+    raise SystemExit(f"S04 pool plan disagrees with the data: {POOL_INITIAL}")
+if POOL_FINAL != EXPECTED_POOL_FINAL:
+    raise SystemExit(f"S04 final pool unexpected: {POOL_FINAL}")
+if (ASSIGN_INITIAL != [(5, 9, "R"), (20, 13, "R"), (10, 22, "L")]
+        or ASSIGN_SEVEN != (3, 7, "L")
+        or ASSIGN_LATE != [(6, 18, "R"), (12, 11, "L")]):
+    raise SystemExit("S04 assignment beats disagree with tile_plan")
 
 
 def _odd_level(m: int):
@@ -170,6 +186,7 @@ Z_BACKDROP = -3.0
 Z_BASE = -1.0
 Z_EXP = 0.5
 Z_ANNOT = 1.0
+Z_BADGE = 1.5   # exponent badges over annotations (highlight rings) on the same base
 
 TALLY_Y3, TALLY_Y5, TALLY_Y1 = -2.72, -3.16, -3.60
 
@@ -209,10 +226,14 @@ class S04Preview(Scene):
     def construct(self):
         self.camera.background_color = BG
         self.clock = 0.0
+        self.ledger = TileLedger(range(1, N_NUMBERS + 1))
+        self.pool_members: set[int] = set()
+        self._tile_check_count = 0
         self.backdrop_layer = []
         self.base_layer = []
         self.exp_layer = []
         self.annot_layer = []
+        self.badge_layer = []
         self.add_updater(lambda _dt: self._enforce_paint_order())
         self._build_echo()
         self._l1_columns()
@@ -227,7 +248,8 @@ class S04Preview(Scene):
         if abs(self.clock - TOTAL) > 0.10:
             print(f"[S04] TIMING DRIFT: clock={self.clock:.3f}s vs timeline={TOTAL:.3f}s")
         else:
-            print(f"[S04] timing check OK: scene {self.clock:.3f}s, timeline {TOTAL:.3f}s")
+            print(f"[S04] timing check OK: scene {self.clock:.3f}s, timeline={TOTAL:.3f}s")
+        print(f"[S04] tile conservation checks passed: {self._tile_check_count}")
 
     # ------------------------------------------------------------ infrastructure
     def _now(self) -> float:
@@ -291,6 +313,8 @@ class S04Preview(Scene):
             m.set_z_index(Z_EXP, family=True)
         for m in self.annot_layer:
             m.set_z_index(Z_ANNOT, family=True)
+        for m in self.badge_layer:
+            m.set_z_index(Z_BADGE, family=True)
 
     def _clear_except(self, keep_objs=(), run_time: float = 0.6):
         keep = [k for k in keep_objs if any(k is x for x in self.mobjects)]
@@ -303,6 +327,42 @@ class S04Preview(Scene):
                       fill_color="#17251B", fill_opacity=0.95).move_to(center)
         tick = check_path(center=center, scale=scale, color=color, stroke_width=4.4)
         return VGroup(ring, tick)
+
+    def _audit_live_tiles(self, tag: str):
+        """Check that every number 1..22 has exactly one visible token object."""
+        counts = Counter()
+        seen = set()
+        stack = list(self.mobjects)
+        while stack:
+            mob = stack.pop()
+            if id(mob) in seen:
+                continue
+            seen.add(id(mob))
+            stack.extend(mob.submobjects or [])
+            if getattr(mob, "echo_snapshot", False):
+                continue
+            val = None
+            if isinstance(mob, NumberTile):
+                val = getattr(mob, "number", None)
+            elif isinstance(mob, ExpBadge):
+                txt = str(getattr(mob, "text", ""))
+                if txt.isdigit():
+                    val = int(txt)
+            if isinstance(val, int) and 1 <= val <= N_NUMBERS:
+                counts[val] += 1
+        missing = [m for m in range(1, N_NUMBERS + 1) if counts[m] == 0]
+        duplicated = [m for m in range(1, N_NUMBERS + 1) if counts[m] > 1]
+        if missing or duplicated:
+            raise TileConservationError(
+                f"live tile audit failed at {tag}: "
+                f"missing={missing}, duplicated={duplicated}"
+            )
+
+    def _check_tiles(self, tag: str):
+        self.ledger.check()
+        self._audit_live_tiles(tag)
+        self._tile_check_count += 1
+        print(f"[S04] tile conservation OK ({tag}): {self.ledger.summary()}")
 
     def _xmark(self, center, size=0.42, color=RED, width=4.6):
         c = np.array(center, dtype=float)
@@ -342,6 +402,10 @@ class S04Preview(Scene):
         for side, b, e, base_c, exp_c in eq_layout:
             bt = NumberTile(b, size=E_BASE, state="base").move_to(base_c)
             et = NumberTile(e, size=E_EXP, state="exponent").move_to(exp_c)
+            # Frozen dimmed snapshot of the S03 end-state equation: decorative
+            # echo only, NOT active S04 tokens (excluded from the tile audit).
+            bt.echo_snapshot = True
+            et.echo_snapshot = True
             bt.set_opacity(0.24)
             et.set_opacity(0.24)
             self.add(bt)
@@ -476,6 +540,7 @@ class S04Preview(Scene):
         # Do not fade the 22 rack tiles here; they become the board tiles.
         self.echo_fade = [o for o in self.echo_fade
                           if all(o is not self.tiles[m] for m in range(1, N_NUMBERS + 1))]
+        self._check_tiles("S03 end state")
 
     @staticmethod
     def _expr_parts(tokens, colors=None, font_size=46):
@@ -784,25 +849,72 @@ class S04Preview(Scene):
             anims.append(badge.animate.set_opacity(1.0))
         self._play(*anims, run_time=run_time)
 
-    def _add_badge(self, base_num, exp_val, side, when, run_time=0.30, pulse_tile=False):
+    def _assign_motion(self, base_num, exp_val, side, path_arc=None):
+        """Build the physical pool -> badge move of token ``exp_val`` onto ``base_num``."""
+        m = int(exp_val)
+        where = self.ledger.location_of(m)
+        if where != "pool":
+            raise TileConservationError(
+                f"cannot assign exponent {m} to base {base_num}: token is at "
+                f"{where!r}, not in the pool"
+            )
+        tile = self.tiles[m]
         k, j = _odd_level(base_num)
-        pos = badge_pos(k, j)
-        b = ExpBadge(str(exp_val), side, size=BADGE_S).move_to(pos)
-        if isinstance(exp_val, str):
-            pass
-        b.set_z_index(Z_EXP, family=True)
-        self._reg(b, "exp")
-        self.attached_badges[base_num] = b
-        self.all_badges.append(b)
-        anims = [FadeIn(b, scale=0.45)]
+        target = ExpBadge(str(m), side, size=BADGE_S).move_to(badge_pos(k, j))
+        target.set_z_index(Z_EXP, family=True)
+        if path_arc is None:
+            path_arc = 0.22 if m % 2 else -0.22
+        self.ledger.move(m, f"badge:{base_num}")
+        self.pool_members.discard(m)
+        self._reg(tile, "exp")
+        self.attached_badges[base_num] = tile
+        self.all_badges.append(tile)
+        return tile, Transform(tile, target, path_arc=path_arc)
+
+    def _add_badge(self, base_num, exp_val, side, when, run_time=0.36, pulse_tile=False):
+        """Move the SAME token from the exponent pool onto a base's badge slot."""
+        tile, anim = self._assign_motion(base_num, exp_val, side)
+        anims = [anim]
         if pulse_tile:
             anims.append(self._bump(self.tiles[base_num], 1.08))
         self._play_at(when, *anims, run_time=run_time)
-        return b
+        self._check_tiles(f"badge {base_num} <- {int(exp_val)}")
+        return tile
 
     def _l2_column5(self):
         t = SEG["S04_L2a"]["start"]
         self.focus5 = VMobject()
+
+        # The exponent pool exists BEFORE the first exponent is assigned, so
+        # every assignment is a physical move of the SAME token out of it.
+        # The nine exponents that are not in column 7 leave their columns and
+        # gather here; 7 and 14 stay in column 7 for the L3 obstruction beat.
+        self.pool_box = RoundedRectangle(width=8.0, height=4.55, corner_radius=0.18,
+                                         stroke_color=GOLD, stroke_width=2.2,
+                                         stroke_opacity=0.55, fill_color="#181613",
+                                         fill_opacity=0.55).move_to([POOL_BOX[0], POOL_BOX[1], 0])
+        self.pool_label = caption("exponents", size=40, color=GOLD,
+                                  weight="BOLD").move_to([POOL_CX, 2.20, 0])
+        self.pool_box.set_z_index(Z_BACKDROP, family=True)
+        self._reg(self.pool_box, "backdrop")
+        self._reg(self.pool_label, "annot")
+        self.add(self.pool_box, self.pool_label)
+        self.pool_box.set_opacity(0)
+        self.pool_label.set_opacity(0)
+
+        fly = []
+        for m in POOL_INITIAL:
+            target = NumberTile(m, size=EXP_S, state="exponent").move_to(pool_pos(m))
+            target.set_opacity(0.55)
+            fly.append(Transform(self.tiles[m], target,
+                                 path_arc=0.12 if m % 2 else -0.12))
+            self.exp_layer.append(self.tiles[m])
+            k = _odd_level(m)[0]
+            self.col_tiles[k] = [tile for tile in self.col_tiles[k]
+                                 if tile is not self.tiles[m]]
+            self.pool_members.add(m)
+            self.ledger.move(m, "pool")
+
         self._play_at(
             t,
             FadeOut(self.l1_caption),
@@ -811,14 +923,18 @@ class S04Preview(Scene):
             *[self.col_labels[k].animate.set_opacity(0.22) for k in COL_KEYS if k != 5],
             self.axis_group.animate.set_opacity(0.28),
             self.ring7_alpha.animate.set_value(0.22),
-            run_time=0.45,
+            self.pool_box.animate.set_opacity(1.0),
+            self.pool_label.animate.set_opacity(1.0),
+            run_time=0.35,
         )
         t_cf = self._cue("S04_L2a", ["column", "5", "five"], 0.45)
         self._play_at(
-            max(self._now() + 0.05, t_cf - 0.06),
-            *[self._bump(t, 1.05) for t in self.col_tiles[5]],
-            run_time=0.42,
+            max(self._now() + 0.02, t_cf - 0.06),
+            LaggedStart(*fly, lag_ratio=0.10),
+            *[self._bump(self.tiles[m], 1.05) for m in (5, 10, 20)],
+            run_time=1.30,
         )
+        self._check_tiles("pool formed")
 
         # L2b: 5, 10, 20 are bases
         seg = "S04_L2b"
@@ -965,6 +1081,10 @@ class S04Preview(Scene):
         for base_num, badge in self.attached_badges.items():
             k, _ = _odd_level(base_num)
             anims.append(badge.animate.set_opacity(1.0 if k == 7 else 0.20))
+        for m in sorted(self.pool_members):
+            anims.append(self.tiles[m].animate.set_opacity(0.20))
+        anims.append(self.pool_box.animate.set_opacity(0.28))
+        anims.append(self.pool_label.animate.set_opacity(0.22))
         anims.append(self.ring7_alpha.animate.set_value(1.0))
         self._play_at(t, *anims, run_time=0.45)
 
@@ -1028,11 +1148,13 @@ class S04Preview(Scene):
         t_same = self._cue(seg, ["same"], 0.62)
         self.eL = ExpBadge("e", "L", BADGE_S).move_to(badge_pos(7, 0))
         self._reg(self.eL, "exp")
+        self._reg(self.eL, "badge")
         self._play_at(max(self._now() + 0.03, t_same - 0.05),
                       FadeIn(self.eL, scale=0.45), run_time=0.30)
         t_opp = self._cue(seg, ["opposite"], 0.82)
         self.eR = ExpBadge("e", "R", BADGE_S).move_to(badge_pos(7, 1))
         self._reg(self.eR, "exp")
+        self._reg(self.eR, "badge")
         self._play_at(max(self._now() + 0.03, t_opp - 0.05),
                       FadeIn(self.eR, scale=0.45), run_time=0.30)
 
@@ -1090,6 +1212,8 @@ class S04Preview(Scene):
             board_objs.append(self.col_labels[k])
         board_objs.append(self.axis_group)
         board_objs.extend(self.all_badges)
+        board_objs.extend([self.pool_box, self.pool_label])
+        board_objs.extend(self.tiles[m] for m in sorted(self.pool_members))
         self._play_at(
             t0,
             FadeOut(self.question),
@@ -1255,6 +1379,8 @@ class S04Preview(Scene):
             board_objs.append(self.col_labels[k])
         board_objs.append(self.axis_group)
         board_objs.extend(self.all_badges)
+        board_objs.extend([self.pool_box, self.pool_label])
+        board_objs.extend(self.tiles[m] for m in sorted(self.pool_members))
         self._play_at(
             ta,
             *[FadeOut(o) for o in self.card_objs],
@@ -1294,20 +1420,8 @@ class S04Preview(Scene):
             run_time=0.42,
         )
 
-        # ---- L6c: every other number becomes an exponent; pool appears
+        # ---- L6c: every other number becomes an exponent (pool already holds nine)
         tc = SEG["S04_L6c"]["start"]
-        self.pool_box = RoundedRectangle(width=8.0, height=4.55, corner_radius=0.18,
-                                         stroke_color=GOLD, stroke_width=2.2,
-                                         stroke_opacity=0.55, fill_color="#181613",
-                                         fill_opacity=0.55).move_to([POOL_BOX[0], POOL_BOX[1], 0])
-        self.pool_label = caption("exponents", size=40, color=GOLD,
-                                  weight="BOLD").move_to([POOL_CX, 2.20, 0])
-        self.pool_box.set_z_index(Z_BACKDROP, family=True)
-        self._reg(self.pool_box, "backdrop")
-        self._reg(self.pool_label, "annot")
-        self.add(self.pool_box, self.pool_label)
-        self.pool_box.set_opacity(0)
-        self.pool_label.set_opacity(0)
         # dashed dock for 7
         dock_rect = RoundedRectangle(width=EXP_S, height=EXP_S, corner_radius=0.19 * EXP_S,
                                      stroke_color=GOLD, stroke_width=2.2, fill_opacity=0)
@@ -1323,21 +1437,34 @@ class S04Preview(Scene):
             tc - 0.02,
             FadeOut(self.l6_caption),
             *[FadeOut(lab) for lab in leave_labels],
-            self.pool_box.animate.set_opacity(1.0),
-            self.pool_label.animate.set_opacity(1.0),
             self.pool_dock.animate.set_opacity(1.0),
             run_time=0.30,
         )
-        # 10 exponent tiles fly to the pool (7 stays behind in its column)
+        # 14 is the last board tile to become an exponent here; the other nine
+        # exponent tokens already left their columns for the pool at L2a.  7
+        # stays behind in its column until its own beat at L6e.
+        movers = [14]
         fly = []
-        movers = [m for m in EXPS_SOL if m != 7]
         for m in movers:
             target = NumberTile(m, size=EXP_S, state="exponent").move_to(pool_pos(m))
-            fly.append(Transform(self.tiles[m], target, path_arc=0.12 if m % 2 else -0.12))
+            fly.append(Transform(self.tiles[m], target,
+                                 path_arc=0.12 if m % 2 else -0.12))
             self.exp_layer.append(self.tiles[m])  # z override: exponent above bases
+            k = _odd_level(m)[0]
+            self.col_tiles[k] = [tile for tile in self.col_tiles[k]
+                                 if tile is not self.tiles[m]]
+            self.pool_members.add(m)
+            self.ledger.move(m, "pool")
         self._play_at(tc + 0.34,
                       LaggedStart(*fly, lag_ratio=0.10),
-                      run_time=1.55)
+                      run_time=0.55)
+        t_exp = self._cue("S04_L6c", ["exponent"], 0.68)
+        self._play_at(
+            max(self._now() + 0.02, t_exp - 0.05),
+            *[self._bump(self.tiles[m], 1.08) for m in sorted(self.pool_members)],
+            run_time=0.32,
+        )
+        self._check_tiles("pool complete")
 
         # ---- L6d: seven doesn't vanish
         td = SEG["S04_L6d"]["start"]
@@ -1353,6 +1480,8 @@ class S04Preview(Scene):
         te = SEG["S04_L6e"]["start"]
         t_moves = self._cue("S04_L6e", ["moves"], 0.03)
         t7_here = col_pos(7, 0)
+        self.col_tiles[7] = [tile for tile in self.col_tiles[7]
+                             if tile is not self.tiles[7]]
         # turn into a pool-style exponent tile at the same spot
         self._play_at(
             max(self._now() + 0.03, t_moves - 0.04),
@@ -1368,6 +1497,9 @@ class S04Preview(Scene):
         self._play_at(max(self._now() + 0.03, t_pool - 0.55),
                       MoveAlongPath(self.tiles[7], path1, rate_func=smooth),
                       run_time=0.72)
+        self.pool_members.add(7)
+        self.ledger.move(7, "pool")
+        self._check_tiles("7 joined pool")
         self._play_at(
             max(self._now() + 0.02, self._cue("S04_L6e", ["exponents"], 0.28)),
             FadeOut(self.pool_dock),
@@ -1395,9 +1527,12 @@ class S04Preview(Scene):
         )
         badge7_obj = self.tiles[7]
         self._reg(badge7_obj, "exp")
+        self.pool_members.discard(7)
+        self.ledger.move(7, "badge:3")
         self.attached_badges[3] = badge7_obj
         self.all_badges.append(badge7_obj)
         self.badge7 = badge7_obj
+        self._check_tiles("badge 3 <- 7")
         t_seventh = self._cue("S04_L6e", ["7th", "seventh"], 0.88)
         self._play_at(
             max(self._now() + 0.02, t_seventh - 0.05),
@@ -1493,18 +1628,15 @@ class S04Preview(Scene):
         # L7d: exponents cancel in every column -> every odd prime cancels
         td = SEG["S04_L7d"]["start"]
         t_exps = self._cue("S04_L7d", ["exponents"], 0.0)
-        b18 = ExpBadge("18", "R", BADGE_S).move_to(badge_pos(3, 1))
-        b11 = ExpBadge("11", "L", BADGE_S).move_to(badge_pos(3, 2))
-        for b in (b18, b11):
-            self._reg(b, "exp")
+        t18, a18 = self._assign_motion(6, 18, "R", path_arc=-0.26)
+        t11, a11 = self._assign_motion(12, 11, "L", path_arc=0.26)
         self._play_at(
             max(self._now() + 0.03, t_exps - 0.05),
-            FadeIn(b18, scale=0.45), FadeIn(b11, scale=0.45),
-            run_time=0.34,
+            a18, a11,
+            run_time=0.50,
         )
-        self.attached_badges[6] = b18
-        self.attached_badges[12] = b11
-        self.all_badges.extend([b18, b11])
+        b18, b11 = t18, t11
+        self._check_tiles("badges 6 <- 18, 12 <- 11")
         # summary rows for column 3 and column 5
         def row_line(prime, pcolor, tokens, colors, y):
             expr, parts = self._expr_parts(tokens, colors, 42)
@@ -1631,6 +1763,37 @@ class S04Preview(Scene):
         )
         self._wait_to(TOTAL - 0.85)
 
+    def _final_tile_audit(self):
+        self._check_tiles("final")
+        locs = self.ledger.locations()
+        pool = sorted(n for n, loc in locs.items() if loc == "pool")
+        if pool != POOL_FINAL or pool != EXPECTED_POOL_FINAL:
+            raise TileConservationError(
+                f"final exponent pool is {pool}, expected {EXPECTED_POOL_FINAL}"
+            )
+        badges = {int(loc.split(":")[1]): n for n, loc in locs.items()
+                  if loc.startswith("badge:")}
+        expected_badges = {base: exp for base, exp, _ in ALL_ASSIGNMENTS}
+        if badges != expected_badges:
+            raise TileConservationError(
+                f"final exponent badges are {badges}, expected {expected_badges}"
+            )
+        # Cross-check the static plan as well.
+        check_tile_conservation(self.ledger, expected=range(1, N_NUMBERS + 1))
+        audit = {
+            "ok": True,
+            "n": N,
+            "N": N_NUMBERS,
+            "checks": self._tile_check_count,
+            "final_pool": pool,
+            "badges": {str(k): v for k, v in sorted(badges.items())},
+            "by_location": self.ledger.by_location(),
+        }
+        (HERE / "build").mkdir(parents=True, exist_ok=True)
+        (HERE / "build/tile_audit.json").write_text(json.dumps(audit, indent=2) + "\n")
+        print(f"[S04] FINAL tile audit OK: pool={pool}; badges={badges}")
+
     def _finish(self):
+        self._final_tile_audit()
         self._clear_except(run_time=0.82)
         self._wait_to(TOTAL)

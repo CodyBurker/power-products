@@ -32,6 +32,7 @@ python "$HERE/align_words.py"
 # 3) Render video only. In Manim 0.22.1 `-qh` is 1920x1080 at 60 fps; the mux
 #    step resamples to the requested 30 fps output. Use `-qm` for a 720p30 draft.
 rm -rf "$HERE/build/manim_final"
+rm -f "$HERE/build/tile_audit.json"
 manim -qh --disable_caching \
   --media_dir "$HERE/build/manim_final" \
   -o S04_video_1080.mp4 \
