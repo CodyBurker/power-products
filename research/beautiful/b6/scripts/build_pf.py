@@ -21,7 +21,90 @@ from math import isqrt
 from build import Fail, oddpart, runs_of, torque, verify
 
 
-def build(n, mode='overlay', info_only=False):
+COIN = {0: lambda x: [(x + 2, -1), (x, +1), (x + 6, +1), (x + 4, -1)],
+        8: lambda x: [(x, +1), (x + 2, -1), (x + 4, -1), (x + 6, +1)],
+        10: lambda x: [(x, +1), (x + 4, -1), (x + 2, -1), (x + 6, +1)],
+        6: lambda x: [(x + 4, -1), (x, +1), (x + 6, +1), (x + 2, -1)]}
+
+
+def emit(items, fixed, cols, info):
+    if sum(it['side'] * torque(it['tile']) for it in items) != 0:
+        raise Fail("total torque")
+    lhs, rhs = [], []
+    for base, e, side in fixed:
+        (lhs if side > 0 else rhs).append((base, e))
+    for it in items:
+        col = cols[it['col']]
+        for j, (e, s) in enumerate(it['tile']):
+            (lhs if s * it['side'] > 0 else rhs).append((col[it['pos'] + j], e))
+    info['items'] = items
+    return lhs, rhs, info
+
+
+def steelyard(items, bank, info):
+    """Balance without sorting, greedy or bank.
+    1. paired fives / sixes: fixed (A one side, B the other); coins: zero order (one tuning coin).
+    2. slide triples (s', -v', b'), all of torque Delta: sides alternate.
+    3. the lone tiles (old five, old six, 1-triple, quads that are not coins): sides alternate.
+    4. the fold triples in the order (s, -b, v), torques K - 6i (odd): the steelyard.  If the total
+       would be odd, the last fold triple leaves it in the order (-b, v, s) (torque C, even).
+    5. R = total of 2-4 (and the triple that left); the tuning coin makes the target a multiple of 12
+       away from the steelyard's base value; the plus signs of the steelyard are a block of
+       consecutive triples with one gap."""
+    slide = sorted((it for it in items if it.get('lab') == 'slide'), key=lambda it: it['tile'][0][0])
+    fold = sorted((it for it in items if it.get('lab') == 'fold'), key=lambda it: it['tile'][0][0])
+    lone = [it for it in items if not it.get('paired') and it.get('lab') not in ('slide', 'fold') and it['kind'] != 'coin']
+    lone = [it for it in lone if torque(it['tile']) != 0] + [it for it in lone if torque(it['tile']) == 0]
+    R = 0
+    for fam in (slide, lone):
+        for i, it in enumerate(fam):
+            it['side'] = +1 if i % 2 == 0 else -1
+            R += it['side'] * torque(it['tile'])
+    for it in bank:
+        it['tile'] = COIN[0](it['x'])
+        it['side'] = +1
+    info['lone'] = sum(1 for it in lone if torque(it['tile'])) + len(slide) % 2
+    info['R0'] = R
+    f = len(fold)
+    info['switched'] = False
+    if (R + f) % 2:                                    # every fold torque is odd
+        if not fold:
+            raise Fail("parity: no fold triple")
+        it = fold.pop()
+        (s, _), (b, _), (v, _) = it['tile']
+        it['tile'] = [(b, -1), (v, +1), (s, +1)]
+        it['side'] = -1 if R > 0 else +1
+        R += it['side'] * torque(it['tile'])
+        f -= 1
+        info['switched'] = True
+    p = (f + 1) // 2                                   # plus signs
+    base = torque(fold[0]['tile']) if f % 2 else 0     # f odd: one K is not cancelled
+    # total of the yard with plus set P: base_term - 6 * (2 * sum(P) - f(f-1)/2), base_term = K if f odd
+    # want yard = -(R + coin):  12 * sum(P) = R + coin + base + 3 f (f-1)
+    if not bank:
+        raise Fail("no coin")
+    for cval in (0, 6, -6, 8, -8, 10, -10):
+        if (R + cval + base + 3 * f * (f - 1)) % 12 == 0:
+            break
+    else:
+        raise Fail("coin: no value")
+    c0 = bank[0]
+    c0['tile'] = COIN[abs(cval)](c0['x'])
+    c0['side'] = +1 if torque(c0['tile']) == cval else -1
+    T = (R + cval + base + 3 * f * (f - 1)) // 12
+    lo = p * (p - 1) // 2
+    info.update(R=R, f=f, need=T - lo, room=p * (f - p))
+    if not lo <= T <= lo + p * (f - p):
+        raise Fail(f"steelyard: sum of plus indices {T} outside [{lo}, {lo + p * (f - p)}]")
+    q, r = divmod(T - lo, p) if p else (0, 0)
+    P = set(range(q, q + p - r)) | set(range(q + p - r + 1, q + p + 1))
+    assert len(P) == p and sum(P) == T and (not P or max(P) < f)
+    for i, it in enumerate(fold):
+        it['side'] = +1 if i in P else -1
+
+
+
+def build(n, mode='overlay', info_only=False, bal='greedy'):
     N = 2 * n
     r8 = n % 8
     eps = 1 if n % 4 == 1 else 0
@@ -218,10 +301,9 @@ def build(n, mode='overlay', info_only=False):
     info['left2'] = len(left2)
     info['v_quads'] = len(d4) // 2
     # ---------------- packing: head tile by height mod 4, then quads
-    pfives = [(t, +1) for A, Bt, kd in paired if kd == 'five' for t in (A,)] + []
-    heads = {3: [(tile, None) for _, tile in triples],
-             1: [(t, None) for t in fives] + [x for A, Bt, kd in paired if kd == 'five' for x in ((A, +1), (Bt, -1))],
-             2: [(t, None) for t in sixes] + [x for A, Bt, kd in paired if kd == 'six' for x in ((A, +1), (Bt, -1))]}
+    heads = {3: [(tile, None, lab) for lab, tile in triples],
+             1: [(t, None, 'five') for t in fives] + [x for A, Bt, kd in paired if kd == 'five' for x in ((A, +1, 'five'), (Bt, -1, 'five'))],
+             2: [(t, None, 'six') for t in sixes] + [x for A, Bt, kd in paired if kd == 'six' for x in ((A, +1, 'six'), (Bt, -1, 'six'))]}
     counts = {r: len(heads[r]) for r in (3, 1, 2)}
     need = {r: sum(1 for k in L if L[k] % 4 == r) for r in (1, 2, 3)}
     if counts != need:
@@ -230,8 +312,8 @@ def build(n, mode='overlay', info_only=False):
     for k in sorted(L, key=lambda k: (-L[k], k)):
         pos = 0
         if L[k] % 4:
-            tile, side = heads[L[k] % 4].pop()
-            it = dict(col=k, pos=0, tile=tile, kind={3: 'triple', 1: 'five', 2: 'six'}[L[k] % 4])
+            tile, side, lab = heads[L[k] % 4].pop()
+            it = dict(col=k, pos=0, tile=tile, kind={3: 'triple', 1: 'five', 2: 'six'}[L[k] % 4], lab=lab)
             if side is not None:
                 it['side'] = side
                 it['paired'] = True
@@ -255,6 +337,9 @@ def build(n, mode='overlay', info_only=False):
     info['counts'] = dict(triples=counts[3], fives=counts[1], sixes=counts[2], quads=len(quads))
     if info_only:
         return None, None, info
+    if bal == 'steelyard':
+        steelyard(items, bank, info)
+        return emit(items, fixed, cols, info)
     # ---------------- balance: paired tiles are fixed; parity switch, greedy, bank on the others
     others = [it for it in items if it['kind'] != 'coin' and not it.get('paired')]
     info['greedy_tiles'] = len(others)
@@ -308,30 +393,22 @@ def build(n, mode='overlay', info_only=False):
         rem -= cand
     if rem:
         raise Fail("bank: remainder")
-    if sum(it['side'] * torque(it['tile']) for it in items) != 0:
-        raise Fail("total torque")
-    lhs, rhs = [], []
-    for base, e, side in fixed:
-        (lhs if side > 0 else rhs).append((base, e))
-    for it in items:
-        col = cols[it['col']]
-        for j, (e, s) in enumerate(it['tile']):
-            (lhs if s * it['side'] > 0 else rhs).append((col[it['pos'] + j], e))
-    info['items'] = items
-    return lhs, rhs, info
+    return emit(items, fixed, cols, info)
 
 
 if __name__ == "__main__":
     args = [int(x) for x in sys.argv[1:] if x.isdigit()]
     mode = [x for x in sys.argv[1:] if x in ('fs', 'overlay', 'pairs')][0]
     quiet = '-q' in sys.argv
+    bal = 'steelyard' if 'steelyard' in sys.argv else 'greedy'
     if len(args) == 1:
         n = args[0]
-        lhs, rhs, info = build(n, mode)
+        lhs, rhs, info = build(n, mode, bal=bal)
         ok = verify(n, lhs, rhs, big=True)
         for k in ('n', 'N', 'r8', 'm', 'F', 'H', 'a', 'c', 'h', 'Fold', 'Fpair', 'Hpair', 'Hold', 'free_O', 'free_V',
-                  'window', 'blocks', 'recut', 'left2', 'v_quads', 'bank', 'counts', 'greedy_tiles', 'switched', 'residual'):
-            print(f"  {k} = {info[k]}")
+                  'window', 'blocks', 'recut', 'left2', 'v_quads', 'bank', 'counts', 'greedy_tiles', 'switched', 'residual', 'lone', 'R0', 'R', 'f', 'need', 'room'):
+            if k in info:
+                print(f"  {k} = {info[k]}")
         for it in info['items']:
             if it.get('paired'):
                 print("  paired", it['kind'], "col", it['col'], "side", it['side'], it['tile'], "D =", torque(it['tile']))
@@ -341,7 +418,7 @@ if __name__ == "__main__":
         fails, recuts, stats = [], 0, []
         for n in range(lo, hi + 1):
             try:
-                lhs, rhs, info = build(n, mode)
+                lhs, rhs, info = build(n, mode, bal=bal)
                 if not verify(n, lhs, rhs):
                     raise Fail("CHECK FAILED")
                 recuts += info['recut'] > 0
@@ -349,5 +426,5 @@ if __name__ == "__main__":
                 fails.append(n)
                 if not quiet:
                     print(n, n % 8, "FAIL", ex, flush=True)
-        print(f"mode {mode}, range {lo}..{hi}: {hi - lo + 1 - len(fails)} ok, {len(fails)} failures, last failure "
+        print(f"mode {mode}, balance {bal}, range {lo}..{hi}: {hi - lo + 1 - len(fails)} ok, {len(fails)} failures, last failure "
               f"{fails[-1] if fails else None}; n with re-cuts: {recuts}")

@@ -1,0 +1,3 @@
+mode overlay, range 39..4200: 4100 ok, 62 failures, last failure 437; n with re-cuts: 0
+mode pairs, range 39..4200: 4091 ok, 71 failures, last failure 437; n with re-cuts: 0
+Sun Dec 20 05:23:55 UTC 2026
