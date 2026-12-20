@@ -176,3 +176,13 @@ example, a cold review, and one bounded look at Q4's table. Recorded in `ELEGANC
 (table, where complexity moved, decisions). Running: **LF** (Opus) — balance by rule ("notes and
 change") as a second root theorem on exp/fc-lean; **EX** (Opus) — `example/COINS_GAP.md` on
 exp/example-coins, then the verified example after LF. Next checkpoint S2 ≈ 12:00 UTC.
+
+**07:35 UTC — EX's gap note** (`example/COINS_GAP.md`, exp/example-coins c8d4f99; TESTED, not LEAN).
+The Lean pipeline at 9facc66 first outputs a valid solution at n = 11, but not as an instance of
+the theorem (bank empty, hK and hg fail; the greedy ends at 0 by chance); all hypotheses of
+`solution_of_crumbs_unsorted` hold from n = 83 with M = max|D| and from n = 278 with the proof's
+M = 6N. Gap to the paper rules: one-sided crumbs, greedy + bank instead of signs + notes + change,
+V-coin torque 16 instead of 0, the M bound. EX waits for LF's balance by rule.
+**Agent Q** (Opus, exp/adj6-q4-rule, `q4/`): one bounded attempt (≈ 2.5 h) at a uniform rule for
+the end game of DS's Q4 (columns of four) in place of its searched 32-row table, with the
+free-column principle as lead; or the precise obstruction.
