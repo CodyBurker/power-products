@@ -290,3 +290,40 @@ blocks → columns with the counting lemma; ordering and parity of F; glue to ce
   0 (six: 4 − 2 − 2). Ruler board: 1..N as the interval (N/2, N] with towers; height class =
   lowest non-zero hex digit. Non-locality: ≥ N/48 − O(log N) odd tiles must join exponents more
   than N/12 apart, so a macroscopic interval structure is forced. U's verdict so far: Tier B.
+
+## Round 5 results (2026-12-20 ~02:40 UTC)
+
+**Agent N (narrative, exp/beauty-n 018225d) — PRELIMINARY discovery aid.** Six deliverables
+(`n/FIVE_SENTENCES.md`, `ONE_PAGE.md`, `NARRATIVE.md`, `EXAMPLE.md`, `STORYBOARD.md`,
+`CONCEPTS.md`) and an independent re-implementation `n/scripts/build.py` from CL's text.
+* TESTED: the selected construction passes every n in [438, 8000]; the general rules already work
+  at n = 39 (worked example with all 78 numbers), first passing n per class mod 8:
+  80, 81, 130, 83, 68, 93, 78, 39.
+* **Compression candidate P1, "free sixes"** (TESTED by N on [438, 8000]; orchestrator's extension
+  to 20000 and samples to 10^6 running): delete the six block, identity I3 and slide (t). A six is
+  one pair of difference 4 and two consecutive O-dominoes, (w+4) + x + (x+4) = w + (x+2) + (x+6),
+  taken from the free set after the closure. Then only the fold and the slide are laid out, R2
+  and R3 merge, and fives and sixes each absorb one pair of difference 4. Orchestrator's check
+  of the alternative "a six = two triples": impossible in this layout (it needs a = 9N/120 > N/16,
+  the fold's b would exceed N).
+* P2: "after (h) the only gap that can be odd is the top gap of each track, and the leftover is
+  its top element" (= CL's laws L2, L3) replaces the n mod 8 table in the exposition.
+* Verdicts (N): B (understandable without extensive casework) yes with two limits (layout shown
+  not derived; a dozen inequalities trusted); C (animation) not yet, close — adopt P1 + P2;
+  score 67/100 as selected, 73/100 with P1 + P2.
+* Decision (orchestrator): the current slide design is verified in Lean first (M6); P1 is
+  compression candidate no. 1 and replaces nothing until kernel-checked (adjustment 4, rule 8).
+  CL derives its parity/closure statement (`cl/FREE6.md`).
+
+**Agent RV (review, exp/beauty-rv, draft ad7e19f).** Independent implementation from the text;
+E1: CL's Theorem 3(b) is false as stated (X = {13, …, 23 odd} ∪ {18, 22}, f = 2); gaps G1–G6
+with fixes (missing inequalities; |X| ≡ 2F mod 4 not derived; balance constants were v3.1's:
+κ = 4(c + h + ι); tile orders unspecified; frame lemma must cover the square piece).
+
+**Lean (exp/slide-lean), all re-built by the orchestrator unless marked.** LC: Lemma C3
+(`Slide/Count.lean`). LN round 4: Chains, Families, Board, DBounds, LayoutBlocks. LA: Layout
+(definitions), Spec (seven specs as decidable statements), Main (`slide_theorem` conditional on the
+obligations; agent's report). LN round 5 (agent's report, to be re-built): `Slide/Balance.lean` —
+all balance hypotheses of `solution_of_inventory_unsorted` for LA's inventory for any `Params`
+(`balance_slide`, `solution_of_slide`, `kappa_eq`, `bank_of_numeric`), `LN/ClosureExplicit.lean`
+(`closure_explicit`), `closure_slide`, `T5_exps`.
