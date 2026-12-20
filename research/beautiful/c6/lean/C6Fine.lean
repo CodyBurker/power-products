@@ -113,13 +113,14 @@ theorem fineWeight'_excess (a b c d : ℕ) :
   simp [fineWeight']; ring
 
 /-- **The scale without a bank.** If every block's torque is at most `c` plus the torques after it,
-the blocks can be turned so that the total is at most `c` in absolute value. (With `c = 11` the
-fine weight pays the rest; no parity condition.) -/
-theorem balance_blocks_residual (bs : List (List (ℕ × Bool))) (c : ℤ)
+the blocks can be turned so that the total, started from a fixed offset `E` (the leftovers that
+are not turned), is at most `c` in absolute value. With `c = 11` the fine weight pays the rest:
+no parity condition, no coins with several orders. -/
+theorem balance_blocks_residual (bs : List (List (ℕ × Bool))) (c E : ℤ)
     (hg : ∀ i (h : i < bs.length), |wsum 0 bs[i]| ≤
       c + ((bs.drop (i + 1)).map fun b => |wsum 0 b|).sum)
-    (hc : 0 ≤ c + (bs.map fun b => |wsum 0 b|).sum) :
-    ∃ bs', List.Forall₂ FlipOf bs bs' ∧ |(bs'.map (wsum 0)).sum| ≤ c := by
+    (hE : |E| ≤ c + (bs.map fun b => |wsum 0 b|).sum) :
+    ∃ bs', List.Forall₂ FlipOf bs bs' ∧ |E + (bs'.map (wsum 0)).sum| ≤ c := by
   set l := bs.map fun b => |wsum 0 b|
   have hl : ∀ i (h : i < l.length), 0 ≤ l[i] ∧ l[i] ≤ c + (l.drop (i + 1)).sum := by
     intro i h
@@ -127,9 +128,55 @@ theorem balance_blocks_residual (bs : List (List (ℕ × Bool))) (c : ℤ)
     refine ⟨by simp [l], ?_⟩
     have := hg i h'
     simpa [l, List.map_drop] using this
-  obtain ⟨s, hs1, hs2, hs3⟩ := greedy c l hl 0 (by simpa using hc)
+  obtain ⟨s, hs1, hs2, hs3⟩ := greedy c l hl E hE
   obtain ⟨bs', hf, hsum⟩ := orient bs s (by simpa [l] using hs1) hs2
   exact ⟨bs', hf, by simpa [hsum, l] using hs3⟩
+
+/-- **Scale and fine weight together.** Under the hypotheses of `balance_blocks_residual` with
+`c = 11`, for every `v ≥ 1` the blocks can be turned and the numbers `v − 1, v, v + 1, v + 3` put
+on the cells 1, 2, 4, 8 (as `a, b` on 2, 4 and `c` on 8, `d` on 1; `fineWeight` or its mirror
+image) so that the exponent of 2 is balanced exactly. -/
+theorem balance_fine (bs : List (List (ℕ × Bool))) (E : ℤ) (v : ℕ) (hv : 1 ≤ v)
+    (hg : ∀ i (h : i < bs.length), |wsum 0 bs[i]| ≤
+      11 + ((bs.drop (i + 1)).map fun b => |wsum 0 b|).sum)
+    (hE : |E| ≤ 11 + (bs.map fun b => |wsum 0 b|).sum) :
+    ∃ (bs' : List (List (ℕ × Bool))) (a b c d : ℕ) (ps : List Piece),
+      List.Forall₂ FlipOf bs bs' ∧ [a, b, c, d].Perm [v - 1, v, v + 1, v + 3] ∧
+      (ps = fineWeight a b c d ∨ ps = fineWeight' a b c d) ∧
+      E + (bs'.map (wsum 0)).sum + (ps.map Piece.excess).sum = 0 := by
+  obtain ⟨bs', hf, hR⟩ := balance_blocks_residual bs 11 E hg hE
+  set R := E + (bs'.map (wsum 0)).sum
+  obtain ⟨a, b, c, d, hp, h⟩ := fine_offsets R hR
+  have key : ∀ x : ℤ, x ∈ [a, b, c, d] → -1 ≤ x := by
+    intro x hx
+    have := hp.subset hx
+    simp at this
+    rcases this with rfl | rfl | rfl | rfl <;> norm_num
+  have ha := key a (by simp); have hb := key b (by simp)
+  have hc := key c (by simp); have hd := key d (by simp)
+  obtain ⟨A, hA⟩ : ∃ A : ℕ, (A : ℤ) = v + a := ⟨((v : ℤ) + a).toNat, by omega⟩
+  obtain ⟨B, hB⟩ : ∃ B : ℕ, (B : ℤ) = v + b := ⟨((v : ℤ) + b).toNat, by omega⟩
+  obtain ⟨C, hC⟩ : ∃ C : ℕ, (C : ℤ) = v + c := ⟨((v : ℤ) + c).toNat, by omega⟩
+  obtain ⟨D, hD⟩ : ∃ D : ℕ, (D : ℤ) = v + d := ⟨((v : ℤ) + d).toNat, by omega⟩
+  have hperm : [A, B, C, D].Perm [v - 1, v, v + 1, v + 3] := by
+    have h1 := hp.map (fun x : ℤ => ((v : ℤ) + x).toNat)
+    have e1 : ((v : ℤ) + -1).toNat = v - 1 := by omega
+    have e2 : ((v : ℤ) + 0).toNat = v := by omega
+    have e3 : ((v : ℤ) + 1).toNat = v + 1 := by omega
+    have e4 : ((v : ℤ) + 3).toNat = v + 3 := by omega
+    have f1 : ((v : ℤ) + a).toNat = A := by omega
+    have f2 : ((v : ℤ) + b).toNat = B := by omega
+    have f3 : ((v : ℤ) + c).toNat = C := by omega
+    have f4 : ((v : ℤ) + d).toNat = D := by omega
+    simpa [e1, e2, e3, e4, f1, f2, f3, f4] using h1
+  by_cases h' : a + 2 * b - 3 * c = R
+  · refine ⟨bs', A, B, C, D, fineWeight' A B C D, hf, hperm, Or.inr rfl, ?_⟩
+    rw [fineWeight'_excess, hA, hB, hC]
+    linarith
+  · have h2 : a + 2 * b - 3 * c = -R := by tauto
+    refine ⟨bs', A, B, C, D, fineWeight A B C D, hf, hperm, Or.inl rfl, ?_⟩
+    rw [fineWeight_excess, hA, hB, hC]
+    linarith
 
 /-- **The count behind the crumbs.** Supply: the `n` exponents are used by `T` exponents of rigid
 tiles and gadgets, `4 Q` of quads and `r` leftovers. Demand: the `n` bases are `T` cells of rigid
@@ -144,4 +191,5 @@ end PowerProducts.C6F
 #print axioms PowerProducts.C6F.fine_weight
 #print axioms PowerProducts.C6F.fineWeight_excess
 #print axioms PowerProducts.C6F.balance_blocks_residual
+#print axioms PowerProducts.C6F.balance_fine
 #print axioms PowerProducts.C6F.crumbs_count

@@ -20,7 +20,7 @@ from math import isqrt
 from build_c import Fail, oddpart, runs_of, torque, tq, verify
 
 
-def build(n, pick=(3, 4), order="desc", offset=False, sq="plain", fine=False, vpick="bottom"):
+def build(n, pick=(3, 4), order="desc", offset=False, sq="plain", fine=False, vpick="bottom", balance="rule"):
     N = 2 * n
     t = N.bit_length() - 1
     cols = {}
@@ -256,6 +256,65 @@ def build(n, pick=(3, 4), order="desc", offset=False, sq="plain", fine=False, vp
         it['side'] = +1
     E = sum(tq(it) for it in fixed_items)
     info['E'] = E
+    if balance == "search":
+        # SMALL EXAMPLES ONLY, and declared: the layout is by the rules, the balance is SEARCHED --
+        # over the order of the leftovers on their cells of column 1, the two orders of each triple,
+        # the four orders of each coin and the side of every item.  Not part of the candidate's rules.
+        from itertools import permutations, product
+        crumbs = [it for it in items if it['kind'] == 'crumb']
+        rest = [it for it in items if it['kind'] != 'crumb']
+        opts = []
+        for it in rest:
+            o = [it['tile']]
+            if it['kind'] == 'triple':
+                (s_, _), (b_, _), (v_, _) = it['tile']
+                o.append([(b_, -1), (v_, +1), (s_, +1)])
+            if it['kind'] == 'coin':
+                x = it['x']
+                o = [[(x + 2, -1), (x, +1), (x + 6, +1), (x + 4, -1)], [(x, +1), (x + 2, -1), (x + 4, -1), (x + 6, +1)],
+                     [(x, +1), (x + 4, -1), (x + 2, -1), (x + 6, +1)], [(x + 4, -1), (x, +1), (x + 6, +1), (x + 2, -1)]]
+            opts.append(o)
+        exps_c = [it['tile'][0][0] for it in crumbs]
+        lev_c = [it['levels'][0] for it in crumbs]
+        found = None
+        count = 0
+        for perm in permutations(exps_c):
+            for choice in product(*opts):
+                ds = [torque(tl, it.get('levels')) for tl, it in zip(choice, rest)] + [l_ * e_ for l_, e_ in zip(lev_c, perm)]
+                reach = {0: ()}
+                for dd in ds:
+                    new = {}
+                    for tot_, sg in reach.items():
+                        new.setdefault(tot_ + dd, sg + (1,))
+                        new.setdefault(tot_ - dd, sg + (-1,))
+                    reach = new
+                if 0 in reach:
+                    count += 1
+                    if found is None:
+                        found = (perm, choice, reach[0])
+            if found is not None and len(exps_c) > 5:
+                break
+        if found is None:
+            raise Fail("balance search: no balance exists with this layout")
+        perm, choice, sg = found
+        for it, tl in zip(rest, choice):
+            it['tile'] = tl
+        for it, e_ in zip(crumbs, perm):
+            it['tile'] = [(e_, +1)]
+        for it, s_ in zip(rest + crumbs, sg):
+            it['side'] = s_
+        info['searched'] = count
+        lhs, rhs = [], []
+        for it in items:
+            if 'cells' in it:
+                for cell, (e, s_) in zip(it['cells'], it['tile']):
+                    (lhs if s_ * it['side'] > 0 else rhs).append((cell, e))
+                continue
+            col = cols[it['col']]
+            for j, (e, s_) in enumerate(it['tile']):
+                (lhs if s_ * it['side'] > 0 else rhs).append((col[it['pos'] + j], e))
+        info['items'] = items
+        return lhs, rhs, info
     if fine:
         # No bank and no parity switch: every tile keeps its written order (a coin, written upwards,
         # has torque 8), the scale leaves |residual| <= 11, and the fine weight pays it exactly:
