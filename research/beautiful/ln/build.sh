@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Check all LN files in dependency order (module names LN.<File>), from the worktree root.
+# Needs .lake/packages and .lake/build set up as in research/beautiful/RULES.md ("Machine").
+set -euo pipefail
+export PATH=$HOME/.elan/bin:$PATH
+mkdir -p .lake/build/lib/lean/LN
+for f in TileFrame Columns Balance Assemble; do
+  lake env lean research/beautiful/ln/$f.lean -o .lake/build/lib/lean/LN/$f.olean
+done
+for f in Example32 Example32Columns Example64Balanced; do
+  lake env lean research/beautiful/ln/$f.lean
+done
+AX=$(mktemp --suffix=.lean)
+printf 'import LN.Assemble\nopen PowerProducts.TileFrame\n#print axioms solution_of_tiling\n#print axioms solution_of_columns\n#print axioms solution_of_columns_choice\n#print axioms solution_of_columns_balanced\n#print axioms balance_blocks\n#print axioms columns_perm\n#print axioms packing\n' > "$AX"
+lake env lean "$AX"
+! grep -nE "sorry|admit|native_decide|^axiom|implemented_by|@\[extern" research/beautiful/ln/*.lean
+echo "LN: all files OK"
