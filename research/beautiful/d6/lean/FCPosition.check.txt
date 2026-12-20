@@ -1,0 +1,2 @@
+'PowerProducts.D6.FC.fc_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerProducts.D6.FC.fc_square' depends on axioms: [propext, Classical.choice, Quot.sound]
