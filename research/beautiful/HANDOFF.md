@@ -45,3 +45,13 @@ milestone, including the post-Free Sixes elegance review. Counting solutions is 
 * Agent ids for resuming (this session only): LA ae52fd22b3a78c51f, LN a582764a83b795016,
   LC a0f4c18e96da059ed, LF a1580e2d48514a5b7, G aaf86ce7e9d5ba792, CL a0057917f8c6711e0,
   RV a598b7f344d5f9484, N ab681f9ee7c1c968a.
+
+## Adjustment 6 (2026-12-20 ≈ 04:50 UTC) — for the next session
+
+Read `MISSION_ADJUSTMENT_6.md`, `ADJ6_BRIEF.md`, the table in `STATUS.md`. Agents A, B, C, D, K
+work on branches exp/adj6-{a-conserve,b-symmetry,c-uniform,d-bounds,k-coins} in
+`research/beautiful/{a6,b6,c6,d6,k6}`; DS on exp/beauty-ds; N on exp/beauty-n. Each pushes
+`INITIAL.md` first. The orchestrator's own lead is `orch/COIN_GRID.md` (not to be shown to
+A–D and DS before the synthesis round). Paired fives: B reads it after its own first report;
+nobody else before synthesis. Old agent worktrees (first portfolio, binary designs) were removed
+to free disk; all their branches are on the remote.

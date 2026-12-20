@@ -5,7 +5,9 @@ the one in `research/plan_review.md`, adopted by the owner on 2026-12-05.
 
 ## CURRENT MISSION (owner, 2026-12-19): find a beautiful proof
 
-Read [strategic adjustment 5](research/beautiful/MISSION_ADJUSTMENT_5.md) for current
+Read [strategic adjustment 6](research/beautiful/MISSION_ADJUSTMENT_6.md) (latest: reopen focused
+exploration of the remaining sources of complexity before production; agents A, B, C, DS, D;
+common brief `research/beautiful/ADJ6_BRIEF.md`) and [strategic adjustment 5](research/beautiful/MISSION_ADJUSTMENT_5.md) for current
 priorities. Finish Free Sixes in Lean and review elegance before explainer production.
 Defer counting distinct solutions until the owner reopens it.
 

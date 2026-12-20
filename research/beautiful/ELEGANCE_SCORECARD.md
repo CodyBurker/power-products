@@ -25,3 +25,26 @@ because its complexity has been hidden behind named lemmas": the score counts ev
 every residue rule and every fallback as a visible cost.
 Recursive candidate after review R and Agent X (2026-12-20): Tier B as a proof (≈ 66 as a target),
 not closed (terminal runway D5, triple deficit 514 → 1028, no base window); kept as explanation.
+
+## Adjustment 6 review (opened 2026-12-20 ≈ 04:50 UTC) — in progress
+
+Baseline for measuring improvement (owner): the discovery path of Free Sixes has **23 moves,
+16 choices, 5 constants, 9 exceptions, 12 pieces of hidden work** (three-slide: 23 / 18 / 7 / 10 /
+12; N, `n/data/path_tally.md`, exp/beauty-n c26dc6c). Verified versions: three-slide
+(exp/slide-lean 1d9d65b), Free Sixes (exp/free6-lean 2307610); verified example n = 39 for both
+(exp/example-lean 8814d8d).
+
+Every candidate is entered here with: concepts eliminated / introduced; exceptions eliminated /
+introduced; independent choices; hidden bookkeeping; capacity inequalities (number, nature);
+dependence on certificates; smallest faithful example; visual advantages; Lean status; where
+complexity moved; tally (moves / choices / constants / exceptions / hidden).
+
+| Candidate | Source | Status | Tally | Verdict |
+|---|---|---|---|---|
+| Free Sixes | LF, N | LEAN | 23 / 16 / 5 / 9 / 12 | baseline |
+| Three-slide | G, CL, LA, LN, LC | LEAN | 23 / 18 / 7 / 10 / 12 | verified fallback |
+| Single-slide (SS) | DS | TESTED (every n ∈ [2001, 12000], samples to 300000; fails below 870) | — | active candidate |
+| Paired fives | owner | local identity: paper check only | — | B evaluates after its independent pass |
+| Coin grid (tiles in fours, + − − +) | orchestrator | CAND, identities TESTED | — | K investigates |
+
+Checkpoints: S1 ≈ 09:00 UTC, S2 ≈ 15:00 UTC (reasons to continue or stop are recorded here).

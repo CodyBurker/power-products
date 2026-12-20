@@ -21,6 +21,28 @@ worktree; agents LA (architect, Fable: layout, specs, glue, coverage), LC (Opus:
 with threshold n₀ = 4096; RV reviews; N continues only as a discovery aid. U finished (8547b38:
 UNIFY.md, Parallelogram.lean LEAN; verdict Tier B, 65/100, ≈ 72–75 once closure is a short theorem).
 
+## Strategic adjustment 6 (owner, 2026-12-20 ≈ 04:25 UTC) — in force
+
+`MISSION_ADJUSTMENT_6.md` (verbatim). Focused exploration is reopened before any production;
+M5 / M5a are deferred until this review is complete; counting stays deferred.
+Baseline to beat: Free Sixes, discovery-path tally 23 moves / 16 choices / 5 constants /
+9 exceptions / 12 hidden work (N, `path_tally.md` on exp/beauty-n).
+
+| Agent | Direction | Model | Branch / directory | Priority |
+|---|---|---|---|---|
+| A | conservation-preserving construction (complete partition + local exchanges) | Fable | exp/adj6-a-conserve, `a6/` | highest |
+| B | symmetry-first balancing (reads PAIRED_FIVES.md only after its own first report; then the Lean lemma) | Fable | exp/adj6-b-symmetry, `b6/` | high |
+| C | uniform counting and exceptions (square, hole, loose exponent, the number 1; necessity proofs) | Fable | exp/adj6-c-uniform, `c6/` | high |
+| DS | unified tile generation, Single-slide (eliminates / retains / introduces / relocates) | Fable | exp/beauty-ds, `ds/` | continue |
+| D | structural bounds and small cases | Opus | exp/adj6-d-bounds, `d6/` | secondary |
+| K | orchestrator's lead `orch/COIN_GRID.md` (tiles in fours from whole coins; + − − + balance) | Fable | exp/adj6-k-coins, `k6/` | lead, kept from A–D and DS until synthesis |
+| N | discovery path; the same tally for every candidate | Fable | exp/beauty-n | parallel |
+
+Common brief: `ADJ6_BRIEF.md`. Independence until the **first synthesis checkpoint (S1): when the
+first reports are in, target 09:00 UTC**; then cross-sharing and the combinations of adjustment 6 §2.
+At each checkpoint: is further research likely to remove a concept, an exception or a substantial
+obligation? Record in `ELEGANCE_SCORECARD.md`.
+
 ## Where we are (04:10 UTC) — under strategic adjustment 5
 * **M6 done.** Three-slide baseline: `power_products_slide : PowerProductConjecture`, exp/slide-lean
   1d9d65b, full audit passed twice (shared build; from-scratch rebuild by the orchestrator).
@@ -35,7 +57,7 @@ UNIFY.md, Parallelogram.lean LEAN; verdict Tier B, 65/100, ≈ 72–75 once clos
     (free fives, one triple family, uniform count exceptions, window quad, balance, threshold);
   - discovery paths of both verified versions derived from the Lean definitions (N resumed),
     then fresh cold reviewers.
-* **M4a verified (04:45 UTC, both candidate versions; to be tied to the chosen one after M4)**:
+* **M4a verified (≈ 04:15 UTC, both candidate versions; to be tied to the chosen one after M4)**:
   exp/example-lean 8814d8d, `Example.Slide39.example_main` / `Example.Free6_39.example_main`;
   n = 39 is the proved minimum for the exact rules (n ≤ 20 impossible for this pipeline; n = 22
   only as a labelled sign variant without fives and sixes); close-ups at 78, 80, 81, 130 / 54, 81;

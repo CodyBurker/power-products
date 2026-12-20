@@ -209,3 +209,15 @@ Order of work from here (adjustment 5 wins where earlier schedules differ):
    the chosen verified version and the verified example; independent read-through and Lean
    reference check before sign-off.
 Deferred by the owner: counting distinct solutions (Friedman's second question).
+
+## Orchestrator's plan under strategic adjustment 6 (2026-12-20 ≈ 04:50 UTC)
+
+Order: (1) independent exploration by A, B, C, DS, D (+ K on the orchestrator's coin-grid lead),
+first reports by ≈ 08:30 UTC; (2) synthesis checkpoint S1 ≈ 09:00 UTC: compare every candidate with
+Free Sixes by the list of adjustment 6 §3 and N's tally, try the four combinations of §2, decide
+which candidate(s) get a global exact-check sweep and then Lean; (3) Lean end-to-end for a
+candidate only after its global inventory and coverage are validated; reuse the frame
+(`LN/`) and the audit scripts; (4) checkpoint S2 ≈ 15:00 UTC: continue or stop (stop when the
+approaches relocate complexity without reducing it); (5) only then M4 decision in
+`ELEGANCE_SCORECARD.md`, M4a recheck for the chosen version, clean standalone Lean library,
+M5, M5a. The verified proofs and the verified n = 39 example stay as they are.

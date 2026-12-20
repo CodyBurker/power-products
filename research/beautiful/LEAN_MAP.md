@@ -10,7 +10,7 @@ Lean development of the new proof: branch `exp/slide-lean` (shared worktree), li
 (frame, generic lemmas) and `Slide` (the construction); detailed hypothesis map:
 `research/beautiful/ln/DEPENDENCY_MAP.md` on that branch.
 
-Last update: 2026-12-20 ~04:50 UTC.
+Last update: 2026-12-20 ~04:20 UTC.
 
 ## 0. The top
 
@@ -98,7 +98,7 @@ field for n in [438, 4·10⁶].
 ## 4a. The worked example (M4a) — exp/example-lean @ 8814d8d
 
 Replay: `lake build Example` and `lake env lean research/beautiful/example/Axioms.lean`.
-Orchestrator's run (fresh checkout, Example built from scratch, 2026-12-20 04:45 UTC):
+Orchestrator's run (fresh checkout, Example built from scratch, 2026-12-20 ≈ 04:15 UTC):
 `Build completed successfully (6440 jobs)`; 182 theorems: 173 on {propext, Classical.choice,
 Quot.sound}, 9 on no axioms; no placeholder in `Example/`. Trace for the animator (generated from
 the verified literals): `research/beautiful/example/TRACE.md`; search tables: `…/SUMMARY.md`.
