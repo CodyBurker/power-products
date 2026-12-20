@@ -25,7 +25,7 @@ Branch `exp/adj6-d-bounds`, directory `research/beautiful/d6/`. Status words: LE
 - `scripts/thresholds.py` → `data/thresholds.txt`.
 - FAILURES.md, INITIAL.md (partial) written.
 
-## ~06:00 UTC — LEAN: lower thresholds for the position and bank layers
+## 05:15 UTC — LEAN: lower thresholds for the position and bank layers
 - `lean/LowPosition.lean` (checked with `lake env lean` in the audit-slide tree, 14 s; axioms
   propext, Classical.choice, Quot.sound; no sorry):
   * `linear_fields`: the six linear fields of `Position6` (c_pos, F_lt_a, r23, room, r4, w) for
@@ -39,7 +39,7 @@ Branch `exp/adj6-d-bounds`, directory `research/beautiful/d6/`. Status words: LE
   fixed by `linarith only` and cleared omega contexts.
 - Python `scripts/build_mod.py` (N's builder + rule modification `sq23`) started; see below.
 
-## ~06:30 UTC — rule modifications (TESTED, exact sweeps, no search)
+## 05:25 UTC — rule modifications (TESTED, exact sweeps, no search)
 - `scripts/gen.py`: the closure of Free Sixes computed generically from the free set (maximal
   runs). `gen.py check 3 4095`: identical lists (apA, left2, pairs4, window) and identical
   `works` to the Lean port at all 3993 n with Position6 — 0 mismatches. TESTED.
