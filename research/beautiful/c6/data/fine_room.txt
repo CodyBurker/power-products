@@ -1,0 +1,2 @@
+n in [150, 2000000]: the fine weight's room fails for 54 values, last 909; least room / n among the others: (0.008695652173913044, 805)
+n in [4096, 2000000]: the fine weight's room fails for 0 values, last None; least room / n among the others: (0.09405821505893673, 4157)

@@ -40,9 +40,20 @@ def build(n, pick=(3, 4), order="desc", offset=False, sq="plain", fine=False, vp
         p = isqrt(max(n - 8, 1)) if pick == "S" else isqrt(N * pick[0] // pick[1])   # p^2 + 8 <= n
         if p % 2 == 0:
             p -= 1
-        if 4 * p * p <= N:
+        if sq == "hinge":
+            # the HINGE: no square.  r = the largest odd number <= N/4; the number 3r (an exponent of
+            # the frame) becomes a base that belongs to the columns r and 3 at once.  Its piece:
+            # the cells r, 2r, 3r, 4r and 3, 6, 12 with seven consecutive odd exponents.
+            p = None
+            rh = N // 4 - 1 + (N // 4) % 2
+            if rh <= 3 or len(cols[rh]) != 3 or len(cols[3]) < 6:
+                raise Fail("hinge: columns too short")
+            hcells = [3 * rh, 2 * rh, 12, rh, 4 * rh, 3, 6]
+            del cols[rh]
+            cols[3] = cols[3][3:]
+        elif 4 * p * p <= N:
             raise Fail("square: p^2 <= N/4")
-        if sq == "coin":
+        elif sq == "coin":
             sqcells = cols[p][:2]
             cols[p] = cols[p][2:]
         else:                                  # plain square (p^2)^e = p^(2e): only the cell p
@@ -99,6 +110,13 @@ def build(n, pick=(3, 4), order="desc", offset=False, sq="plain", fine=False, vp
         take([q, n, N], "square")
         sqitem = dict(kind='square', cells=[q, p], levels=[0, 0], tile=[(n, +1), (N, -1)])
         info['square'] = (q, n, N)
+    elif d == -1 and sq == "hinge":
+        x = 3 * rh
+        e = x - 8                              # 3r and the seven odd numbers below it
+        take([x] + [e + k for k in (-6, -4, -2, 0, 2, 4, 6)], "hinge")
+        sqitem = dict(kind='square', cells=hcells, levels=[0, 1, 2, 0, 2, 0, 1],
+                      tile=[(e, +1), (e - 6, +1), (e + 6, +1), (e - 2, -1), (e - 4, -1), (e + 4, -1), (e + 2, -1)])
+        info['square'] = ('hinge', rh, x, e)
     elif d == -1:
         # the coin square: p^2 and the next three odd numbers;  (p^2)^e * 2^g = p^f * (2p)^g
         q = p * p
@@ -357,7 +375,7 @@ if __name__ == "__main__":
     OFFSET = '--offset' in flags
     FINE = '--fine' in flags
     VP = 'top' if '--vtop' in flags else 'mid' if '--vmid' in flags else 'bottom'
-    SQ = 'coin' if '--coin' in flags else ('plainlow' if '--plainlow' in flags else 'plain')
+    SQ = 'coin' if '--coin' in flags else 'hinge' if '--hinge' in flags else ('plainlow' if '--plainlow' in flags else 'plain')
     PICK = "S" if '--S' in flags else (3, 4)       # default: largest odd p with p^2 <= 3N/4 = 3n/2
     if len(args) == 1:
         n = args[0]

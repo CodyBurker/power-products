@@ -1,0 +1,1 @@
+sample of 280 values of n in [8001, 65540]: 280 ok, 0 failures; max crumbs 8; residuals paid by the fine weight: {-7: 5, -6: 8, -5: 12, -4: 14, -3: 25, -2: 16, -1: 22, 0: 27, 1: 26, 2: 24, 3: 18, 4: 24, 5: 15, 6: 12, 7: 13, 8: 19}

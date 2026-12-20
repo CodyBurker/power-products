@@ -1,0 +1,58 @@
+5 FAIL hinge: columns too short
+9 FAIL hinge: columns too short
+13 FAIL hinge: columns too short
+17 FAIL hinge: columns too short
+21 FAIL hinge: columns too short
+25 FAIL hinge: columns too short
+29 FAIL hinge: columns too short
+33 FAIL hinge: columns too short
+37 FAIL hinge: columns too short
+41 FAIL hinge: columns too short
+45 FAIL hinge: columns too short
+49 FAIL hinge: 55 is not available
+53 FAIL counts: a=0 c=7 F=1
+57 FAIL hinge: 67 is not available
+61 FAIL hinge: 73 is not available
+65 FAIL hinge: 79 is not available
+69 FAIL hinge: 85 is not available
+85 FAIL free sixes: O-block not available
+97 FAIL free sixes: O-block not available
+101 FAIL counts: a=2 c=12 F=3
+109 FAIL parity switch: no triple
+113 FAIL free sixes: O-block not available
+117 FAIL counts: a=2 c=14 F=3
+121 FAIL free sixes: O-block not available
+125 FAIL free sixes: O-block not available
+129 FAIL free sixes: O-block not available
+141 FAIL free sixes: O-block not available
+145 FAIL free sixes: O-block not available
+149 FAIL free sixes: O-block not available
+153 FAIL free sixes: O-block not available
+157 FAIL free sixes: O-block not available
+177 FAIL free sixes: O-block not available
+181 FAIL free sixes: O-block not available
+189 FAIL free sixes: O-block not available
+209 FAIL free sixes: O-block not available
+213 FAIL free sixes: O-block not available
+221 FAIL free sixes: O-block not available
+277 FAIL free sixes: O-block not available
+341 FAIL free sixes: O-block not available
+389 FAIL free sixes: O-block not available
+401 FAIL free sixes: O-block not available
+405 FAIL free sixes: O-block not available
+409 FAIL free sixes: O-block not available
+413 FAIL free sixes: O-block not available
+437 FAIL free sixes: O-block not available
+453 FAIL free sixes: O-block not available
+465 FAIL free sixes: O-block not available
+469 FAIL free sixes: O-block not available
+473 FAIL free sixes: O-block not available
+477 FAIL free sixes: O-block not available
+501 FAIL free sixes: O-block not available
+529 FAIL free sixes: O-block not available
+533 FAIL free sixes: O-block not available
+541 FAIL free sixes: O-block not available
+593 FAIL free sixes: O-block not available
+597 FAIL free sixes: O-block not available
+605 FAIL free sixes: O-block not available
+n = 1 (mod 4) in [5, 3000], sq = hinge, fine = False: 692 ok, 57 failures; last failure 605
