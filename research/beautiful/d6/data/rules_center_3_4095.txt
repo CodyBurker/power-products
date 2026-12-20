@@ -1,0 +1,96 @@
+3 3 std a fixed exponent is not an exponent
+4 4 std a fixed exponent is not an exponent
+5 5 std a fixed exponent is not an exponent
+6 6 std a fixed exponent is not an exponent
+7 7 std a fixed exponent is not an exponent
+8 0 std ['hK', 'hsmall', 'hg']
+9 1 std center h+2 odd free run (13, 1)
+10 2 std a fixed exponent is not an exponent
+11 3 std a fixed exponent is not an exponent
+12 4 std center h+2 window: partner not free
+13 5 std odd free run (13, 1)
+14 6 std center h-2 window: W does not start at x0
+15 7 std center h+2 a fixed exponent is not an exponent
+16 0 std center h-2 odd free run (19, 5)
+17 1 std center h-2 a fixed exponent is not an exponent
+18 2 std a fixed exponent is not an exponent
+19 3 std center h-2 a fixed exponent is not an exponent
+20 4 std center h+2 a fixed exponent is not an exponent
+21 5 std a fixed exponent is not an exponent
+22 6 std center h+2 a fixed exponent is not an exponent
+23 7 std a fixed exponent is not an exponent
+24 0 std center h-2 a fixed exponent is not an exponent
+25 1 std center h-4 a fixed exponent is not an exponent
+26 2 std center h-2 a fixed exponent is not an exponent
+27 3 std center h-4 odd free run (31, 9)
+28 4 std a fixed exponent is not an exponent
+29 5 std center h-2 window: W does not start at x0
+30 6 std a fixed exponent is not an exponent
+31 7 std a fixed exponent is not an exponent
+32 0 std ['hK', 'hsmall', 'hg']
+33 1 std center h-2 odd free run (31, 1)
+34 2 std center h-2 a fixed exponent is not an exponent
+35 3 std a fixed exponent is not an exponent
+37 5 std odd free run (33, 3)
+38 6 std center h-2 ['hK', 'hsmall']
+39 7 std center h+2 a fixed exponent is not an exponent
+40 0 std center h-2 ['hK', 'hsmall', 'hg']
+41 1 std odd free run (35, 5)
+42 2 std center h-2 a fixed exponent is not an exponent
+43 3 std center h-2 ['hK', 'hsmall', 'hg']
+44 4 std center h+2 a fixed exponent is not an exponent
+45 5 std center h+4 odd free run (37, 9)
+46 6 std center h-2 a fixed exponent is not an exponent
+47 7 std ['hK', 'hsmall']
+48 0 std center h+2 ['hK', 'hsmall', 'hg']
+49 1 std ['hK', 'hsmall', 'hg']
+50 2 std a fixed exponent is not an exponent
+51 3 std ['hK', 'hsmall', 'hg']
+53 5 std center h+2 ['c6', 'hnum', 'hK', 'hsmall', 'hg']
+55 7 std center h+4 a fixed exponent is not an exponent
+56 0 std ['hK', 'hsmall', 'hg']
+57 1 std center h+2 ['hK', 'hsmall']
+60 4 std center h+2 ['hK', 'hsmall']
+63 7 std center h+2 ['hK', 'hsmall']
+65 1 std odd free run (55, 7)
+66 2 std center h-2 a fixed exponent is not an exponent
+69 5 std center h+4 odd free run (57, 11)
+73 1 std odd free run (63, 7)
+77 5 std center h+2 odd free run (65, 9)
+97 1 std odd free run (83, 9)
+101 5 std center h+2 odd free run (85, 11)
+105 1 std center h-2 odd free run (91, 7)
+109 5 std odd free run (93, 9)
+113 1 std odd free run (95, 11)
+117 5 std center h+4 odd free run (97, 15)
+153 1 std center h+2 odd free run (127, 17)
+157 5 std center h+4 odd free run (129, 19)
+161 1 std odd free run (135, 15)
+165 5 std center h+4 odd free run (137, 19)
+209 1 std odd free run (175, 19)
+213 5 std center h+4 odd free run (177, 23)
+217 1 std odd free run (183, 19)
+221 5 std center h+2 odd free run (185, 21)
+265 1 std center h-4 odd free run (227, 17)
+269 5 std center h-2 odd free run (229, 19)
+273 1 std center h-2 odd free run (231, 21)
+277 5 std odd free run (233, 23)
+281 1 std center h-4 odd free run (239, 19)
+285 5 std odd free run (241, 23)
+289 1 std center h-4 odd free run (247, 19)
+297 1 std center h-6 odd free run (255, 17)
+345 1 std center h-2 odd free run (291, 27)
+349 5 std odd free run (293, 29)
+353 1 std center h-4 odd free run (299, 25)
+357 5 std odd free run (301, 29)
+361 1 std center h-4 odd free run (307, 25)
+425 1 std center h-8 odd free run (363, 25)
+429 5 std center h-4 odd free run (365, 29)
+433 1 std center h-4 odd free run (367, 31)
+437 5 std center h-2 odd free run (369, 33)
+441 1 std center h-6 odd free run (375, 29)
+445 5 std center h-4 odd free run (377, 31)
+729 1 std center h-2 odd free run (611, 59)
+2025 1 std center h-2 odd free run (1691, 167)
+2601 1 std center h-2 odd free run (2171, 215)
+rules ('center',): n = 3..4095: 3998 work, 95 fail; last 2601

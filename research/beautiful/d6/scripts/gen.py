@@ -12,6 +12,8 @@ MODS
   sqfree n = 1 (mod 4): p = the largest odd number such that p^2 lies in a free O-run of the
          same parity class as required (R1 with the standard h, else R23 with h flipped);
          i.e. sq23 but also used when the standard square works (not needed; for comparison).
+  center generalised slide (h) chosen so that the fold length a is the integer nearest n/12
+         with the parity of the Lean a (a no longer depends on m; c = m - iota - a).
   hk     the fold run is too long (R4 < 0): generalised slide (h): h := h - 2k with the least
          k >= 0 that makes |R4| >= 0 (moves 2k triples from the fold run to the slide run;
          c + h, kappa = 4(c + h + iota) and all parities are unchanged; R1 shrinks by 2k).
@@ -172,6 +174,14 @@ def rule(n, mods=()):
             return False, 'sq23', 'no odd square in R23'
         how = f'sq23 p={p_over}'
     hd = 0
+    if 'center' in mods:
+        pt = layout(params(n, p_over=p_over), h_flip=h_flip)
+        t = round(n / 12)
+        if (t - pt.a) % 2:
+            t += 1
+        hd = t - pt.a
+        if hd:
+            how += f' center h{hd:+d}'
     if 'hk' in mods:
         pt = layout(params(n, p_over=p_over), h_flip=h_flip)
         s4 = 2 * n + 1 - 2 * pt.theta - pt.r4Start

@@ -1,0 +1,70 @@
+3 3 std a fixed exponent is not an exponent
+4 4 std a fixed exponent is not an exponent
+5 5 sq23 no odd square in R23
+6 6 std a fixed exponent is not an exponent
+7 7 std a fixed exponent is not an exponent
+8 0 std ['hK', 'hsmall', 'hg']
+9 1 std center h+2 odd free run (13, 1)
+10 2 std a fixed exponent is not an exponent
+11 3 std a fixed exponent is not an exponent
+12 4 std center h+2 window: partner not free
+13 5 sq23 no odd square in R23
+14 6 std center h-2 window: W does not start at x0
+15 7 std center h+2 a fixed exponent is not an exponent
+16 0 std center h-2 odd free run (19, 5)
+17 1 sq23 no odd square in R23
+18 2 std a fixed exponent is not an exponent
+19 3 std center h-2 a fixed exponent is not an exponent
+20 4 std center h+2 a fixed exponent is not an exponent
+21 5 sq23 p=5 center h-2 window: W does not start at x0
+22 6 std center h+2 a fixed exponent is not an exponent
+23 7 std a fixed exponent is not an exponent
+24 0 std center h-2 a fixed exponent is not an exponent
+25 1 sq23 no odd square in R23
+26 2 std center h-2 a fixed exponent is not an exponent
+27 3 std center h-4 odd free run (31, 9)
+28 4 std a fixed exponent is not an exponent
+29 5 sq23 p=7 center h-4 window: W does not start at x0
+30 6 std a fixed exponent is not an exponent
+31 7 std a fixed exponent is not an exponent
+32 0 std ['hK', 'hsmall', 'hg']
+33 1 sq23 p=7 a fixed exponent is not an exponent
+34 2 std center h-2 a fixed exponent is not an exponent
+35 3 std a fixed exponent is not an exponent
+37 5 sq23 p=7 ['hK', 'hsmall', 'hg']
+38 6 std center h-2 ['hK', 'hsmall']
+39 7 std center h+2 a fixed exponent is not an exponent
+40 0 std center h-2 ['hK', 'hsmall', 'hg']
+41 1 sq23 p=7 center h-2 ['c6', 'hnum', 'hK', 'hsmall', 'hg']
+42 2 std center h-2 a fixed exponent is not an exponent
+43 3 std center h-2 ['hK', 'hsmall', 'hg']
+44 4 std center h+2 a fixed exponent is not an exponent
+45 5 sq23 no odd square in R23
+46 6 std center h-2 a fixed exponent is not an exponent
+47 7 std ['hK', 'hsmall']
+48 0 std center h+2 ['hK', 'hsmall', 'hg']
+49 1 std ['hK', 'hsmall', 'hg']
+50 2 std a fixed exponent is not an exponent
+51 3 std ['hK', 'hsmall', 'hg']
+53 5 std center h+2 ['c6', 'hnum', 'hK', 'hsmall', 'hg']
+55 7 std center h+4 a fixed exponent is not an exponent
+56 0 std ['hK', 'hsmall', 'hg']
+57 1 std center h+2 ['hK', 'hsmall']
+60 4 std center h+2 ['hK', 'hsmall']
+63 7 std center h+2 ['hK', 'hsmall']
+66 2 std center h-2 a fixed exponent is not an exponent
+73 1 sq23 p=11 center h-4 odd free run (83, 19)
+101 5 sq23 p=13 center h-4 odd free run (117, 25)
+165 5 sq23 p=15 center h+2 window: x0 - 1 not free
+213 5 sq23 p=17 center h+6 window: x0 - 1 not free
+265 1 sq23 p=19 window: partner not free
+289 1 std center h-4 odd free run (247, 19)
+297 1 std center h-6 odd free run (255, 17)
+361 1 std center h-4 odd free run (307, 25)
+437 5 sq23 p=27 center h-4 odd free run (509, 109)
+441 1 std center h-6 odd free run (375, 29)
+445 5 std center h-4 odd free run (377, 31)
+729 1 std center h-2 odd free run (611, 59)
+2025 1 std center h-2 odd free run (1691, 167)
+2601 1 std center h-2 odd free run (2171, 215)
+rules ('sq23', 'center', 'sqwin'): n = 3..4095: 4024 work, 69 fail; last 2601

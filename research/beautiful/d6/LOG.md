@@ -53,3 +53,15 @@ Branch `exp/adj6-d-bounds`, directory `research/beautiful/d6/`. Status words: LE
 - Results n = 3..4095 (`data/rules_*.txt`): Lean rules 104 failures (last 437); hk 88 (last 437);
   sq23 76 (last 265); sq23+hk 55 (last 265); sq23+hk+sqwin **54 failures: every n ≤ 63 except
   36, 39, 52, 54, 55, 58, 59, 61, 62, and n = 73, 265**.
+
+## 05:40 UTC — consolidation, candidate
+- INEQUALITIES.md: inventory of the Lean capacity inequalities; exact slack table; one free
+  parameter (slide h ∈ ℤ) with invariant Σ = slack(r23) + slack(r4) (TESTED n = 200..3000);
+  window of the fold length a ≈ [n/24, n/8] (`scripts/slide_window.py`, non-empty for every
+  60 ≤ n ≤ 1200); thresholds C3 / intrinsic / exact; LEAN results; blocking statement.
+- CANDIDATE_STEERED.md: hk + sq23 (+ sqwin). Regenerated `data/rules_*` with the final code:
+  Lean 104 / hk 84 / sq23 76 / sq23+hk 55 / sq23+hk+sqwin 54 failures (largest 437, 437, 265, 265, 265).
+- Negative: `center` (a := nearest n/12) breaks the square at n = odd squares (289, 361, 441, 729,
+  2025, 2601, …): R1 shrinks when h goes down.
+- Inspection (CAND): Pack/Board use n₀ = 4096 only via height(col 1) ≥ 13, p ≥ 63, 8p ≤ 2n
+  (`Slide/Pack.lean`, `Slide/Board.lean`); Parity via `Facts.hn`; all true far below 2048.
