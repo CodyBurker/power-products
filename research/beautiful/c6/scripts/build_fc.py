@@ -20,7 +20,7 @@ from math import isqrt
 from build_c import Fail, oddpart, runs_of, torque, tq, verify
 
 
-def build(n, pick=(3, 4), order="desc", offset=False, sq="plain"):
+def build(n, pick=(3, 4), order="desc", offset=False, sq="plain", fine=False, vpick="bottom"):
     N = 2 * n
     t = N.bit_length() - 1
     cols = {}
@@ -107,6 +107,17 @@ def build(n, pick=(3, 4), order="desc", offset=False, sq="plain"):
         sqitem = dict(kind='square', cells=[q] + sqcells, levels=[0, 0, 1],
                       tile=[(e, +1), (f, -1), (g, -1)])
         info['square'] = (q, e, f, g)
+    # ---------------- the fine weight (option): v - 1, v, v + 1, v + 3 for the cells 1, 2, 4, 8,
+    # v = the bottom (or top) of the free run W of track V
+    fw = None
+    if fine:
+        Vf = sorted(x for x in free if x % 2 == 0)
+        if not Vf:
+            raise Fail("fine weight: no free member of V")
+        v = Vf[0] if vpick == "bottom" else Vf[-1] if vpick == "top" else Vf[len(Vf) // 2]
+        fw = [v - 1, v, v + 1, v + 3]
+        take(fw, "fine weight")
+        info['fine'] = fw
     # ---------------- closure: odd runs shed their tops
     RO = runs_of([x for x in free if x % 2], 2)
     RV = runs_of([x for x in free if x % 2 == 0], 4)
@@ -208,12 +219,13 @@ def build(n, pick=(3, 4), order="desc", offset=False, sq="plain"):
     # ---------------- column 1: the leftovers, then quads
     r = len(left)
     info['left'] = sorted(left, reverse=True)
-    if r > len(cols[1]):
-        raise Fail(f"column 1: {r} leftovers for {len(cols[1])} cells")
+    base = 4 if fine else 0                    # the fine weight sits on the cells 1, 2, 4, 8
+    if base + r > len(cols[1]):
+        raise Fail(f"column 1: {base + r} leftovers for {len(cols[1])} cells")
     lo_ = sorted(left, reverse=(order == "desc"))
     for j, e in enumerate(lo_):
-        items.append(dict(kind='crumb', cells=[cols[1][j]], levels=[j], tile=[(e, +1)]))
-    put_quads(1, r, len(cols[1]))
+        items.append(dict(kind='crumb', cells=[cols[1][base + j]], levels=[base + j], tile=[(e, +1)]))
+    put_quads(1, base + r, len(cols[1]))
     if qi != len(quads):
         raise Fail("packing: quads left over")
     if sqitem is not None:
@@ -226,6 +238,51 @@ def build(n, pick=(3, 4), order="desc", offset=False, sq="plain"):
         it['side'] = +1
     E = sum(tq(it) for it in fixed_items)
     info['E'] = E
+    if fine:
+        # No bank and no parity switch: every tile keeps its written order (a coin, written upwards,
+        # has torque 8), the scale leaves |residual| <= 11, and the fine weight pays it exactly:
+        # a + 2b - 3c = +-residual with a, b, c on the cells 2, 4, 8 and the fourth on the cell 1.
+        for it in bank:
+            x = it['x']
+            it['tile'] = [(x, +1), (x + 2, -1), (x + 4, -1), (x + 6, +1)]
+        order_ = sorted(items, key=lambda it: -abs(tq(it)))
+        tail = 0
+        for it in reversed(order_):
+            dd = abs(tq(it))
+            if dd > 11 + tail:
+                raise Fail(f"greedy hypothesis: {dd} > 11 + {tail}")
+            tail += dd
+        rr = 0
+        for it in order_:
+            dd = tq(it)
+            it['side'] = -1 if (rr > 0) == (dd > 0) and dd != 0 else +1
+            rr += it['side'] * dd
+        info['residual'] = rr
+        from itertools import permutations
+        for a_, b_, c_, d_ in permutations(fw):
+            if abs(a_ + 2 * b_ - 3 * c_) == abs(rr):
+                break
+        else:
+            raise Fail(f"fine weight: residual {rr} out of reach")
+        it = dict(kind='fine', cells=cols[1][:4], levels=[0, 1, 2, 3],
+                  tile=[(d_, +1), (a_, +1), (b_, +1), (c_, -1)])
+        it['side'] = -1 if (a_ + 2 * b_ - 3 * c_) == rr and rr != 0 else +1
+        items.append(it)
+        if rr + it['side'] * tq(it) != 0:
+            raise Fail("fine weight: arithmetic")
+        lhs, rhs = [], []
+        for it in items:
+            if 'cells' in it:
+                for cell, (e, s_) in zip(it['cells'], it['tile']):
+                    (lhs if s_ * it['side'] > 0 else rhs).append((cell, e))
+                continue
+            col = cols[it['col']]
+            for j, (e, s_) in enumerate(it['tile']):
+                (lhs if s_ * it['side'] > 0 else rhs).append((col[it['pos'] + j], e))
+        info['items'] = items
+        info['quads'] = len(quads)
+        info['bank'] = len(bank)
+        return lhs, rhs, info
     others = [it for it in items if it['kind'] != 'coin' and not (offset and it['kind'] in ('crumb', 'square'))]
     if len(bank) < 2:
         raise Fail("bank: fewer than 2 coins")
@@ -298,14 +355,16 @@ if __name__ == "__main__":
     args = [int(x) for x in sys.argv[1:] if not x.startswith('-')]
     flags = [x for x in sys.argv[1:] if x.startswith('-')]
     OFFSET = '--offset' in flags
+    FINE = '--fine' in flags
+    VP = 'top' if '--vtop' in flags else 'mid' if '--vmid' in flags else 'bottom'
     SQ = 'coin' if '--coin' in flags else ('plainlow' if '--plainlow' in flags else 'plain')
     PICK = "S" if '--S' in flags else (3, 4)       # default: largest odd p with p^2 <= 3N/4 = 3n/2
     if len(args) == 1:
         n = args[0]
-        lhs, rhs, info = build(n, pick=PICK, offset=OFFSET, sq=SQ)
+        lhs, rhs, info = build(n, pick=PICK, offset=OFFSET, sq=SQ, fine=FINE, vpick=VP)
         ok = verify(n, lhs, rhs, big=n <= 600)
         for key in ('n', 'd', 'sigma', 'tau', 'S', 'm', 'F', 'H', 'a', 'c', 'p', 'free_O', 'free_V', 'left',
-                    'recut', 'quads', 'bank', 'switched', 'residual'):
+                    'recut', 'quads', 'bank', 'switched', 'residual', 'fine'):
             print(f"{key} = {info.get(key)}")
         if 'square' in info:
             print("square =", info["square"])
@@ -319,7 +378,7 @@ if __name__ == "__main__":
         hist = {}
         for n in range(lo, hi + 1):
             try:
-                lhs, rhs, info = build(n, pick=PICK, offset=OFFSET, sq=SQ)
+                lhs, rhs, info = build(n, pick=PICK, offset=OFFSET, sq=SQ, fine=FINE, vpick=VP)
                 if not verify(n, lhs, rhs):
                     raise Fail("CHECK FAILED")
                 hist[len(info['left'])] = hist.get(len(info['left']), 0) + 1

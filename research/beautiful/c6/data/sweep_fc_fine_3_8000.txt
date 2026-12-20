@@ -1,0 +1,116 @@
+3 3 FAIL a column has fewer than 3 usable cells
+4 4 FAIL a column has fewer than 3 usable cells
+5 5 FAIL square: p^2 <= N/4
+6 6 FAIL counts: a=1 c=0 F=0
+7 7 FAIL fine weight: 9 is not available
+8 0 FAIL fine weight: 9 is not available
+9 1 FAIL a column has fewer than 3 usable cells
+10 2 FAIL counts: a=2 c=0 F=0
+11 3 FAIL fine weight: 21 is not available
+12 4 FAIL counts: a=-1 c=2 F=0
+13 5 FAIL counts: a=2 c=0 F=0
+14 6 FAIL packing: quads exhausted
+15 7 FAIL fine weight: 17 is not available
+16 0 FAIL fine weight: 17 is not available
+17 1 FAIL a column has fewer than 3 usable cells
+18 2 FAIL fold: 37 is not available
+19 3 FAIL greedy hypothesis: 124 > 11 + 41
+20 4 FAIL counts: a=-1 c=3 F=0
+21 5 FAIL greedy hypothesis: 135 > 11 + 50
+22 6 FAIL packing: quads exhausted
+23 7 FAIL fine weight: 25 is not available
+24 0 FAIL fives: not enough pairs of difference 4
+25 1 FAIL counts: a=5 c=0 F=1
+26 2 FAIL five: 61 is not available
+27 3 FAIL five: 57 is not available
+28 4 FAIL fine weight: 33 is not available
+29 5 FAIL five: 61 is not available
+30 6 FAIL five: 63 is not available
+31 7 FAIL packing: quads exhausted
+32 0 FAIL greedy hypothesis: 186 > 11 + 106
+33 1 FAIL five: 71 is not available
+34 2 FAIL five: 73 is not available
+35 3 FAIL greedy hypothesis: 210 > 11 + 125
+36 4 FAIL fine weight: 41 is not available
+37 5 FAIL greedy hypothesis: 204 > 11 + 134
+38 6 FAIL greedy hypothesis: 185 > 11 + 135
+39 7 FAIL greedy hypothesis: 308 > 11 + 142
+40 0 FAIL packing: quads exhausted
+41 1 FAIL five: 91 is not available
+42 2 FAIL five: 93 is not available
+43 3 FAIL five: 89 is not available
+44 4 FAIL packing: quads exhausted
+45 5 FAIL five: 93 is not available
+46 6 FAIL five: 95 is not available
+47 7 FAIL packing: quads exhausted
+48 0 FAIL fine weight: 57 is not available
+49 1 FAIL square: 49 is not available
+50 2 FAIL packing: quads exhausted
+52 4 FAIL fine weight: 57 is not available
+55 7 FAIL fine weight: 65 is not available
+56 0 FAIL packing: quads exhausted
+57 1 FAIL five: 115 is not available
+58 2 FAIL five: 117 is not available
+59 3 FAIL packing: quads exhausted
+60 4 FAIL packing: quads exhausted
+61 5 FAIL packing: quads exhausted
+62 6 FAIL packing: quads exhausted
+63 7 FAIL packing: quads exhausted
+64 0 FAIL greedy hypothesis: 508 > 11 + 475
+65 1 FAIL packing: quads exhausted
+66 2 FAIL packing: quads exhausted
+68 4 FAIL fine weight: 81 is not available
+70 6 FAIL packing: quads exhausted
+73 1 FAIL square: 81 is not available
+74 2 FAIL five: 149 is not available
+76 4 FAIL packing: quads exhausted
+77 5 FAIL square: 81 is not available
+79 7 FAIL packing: quads exhausted
+81 1 FAIL free sixes: O-block not available
+82 2 FAIL packing: quads exhausted
+84 4 FAIL fine weight: 97 is not available
+86 6 FAIL packing: quads exhausted
+87 7 FAIL fine weight: 105 is not available
+92 4 FAIL packing: quads exhausted
+93 5 FAIL fine weight: 109 is not available
+95 7 FAIL packing: quads exhausted
+97 1 FAIL packing: quads exhausted
+98 2 FAIL packing: quads exhausted
+102 6 FAIL packing: quads exhausted
+105 1 FAIL square: 121 is not available
+106 2 FAIL five: 213 is not available
+108 4 FAIL packing: quads exhausted
+109 5 FAIL square: 121 is not available
+111 7 FAIL packing: quads exhausted
+113 1 FAIL free sixes: O-block not available
+114 2 FAIL packing: quads exhausted
+118 6 FAIL packing: quads exhausted
+124 4 FAIL packing: quads exhausted
+127 7 FAIL packing: quads exhausted
+129 1 FAIL fine weight: 169 is not available
+133 5 FAIL fine weight: 169 is not available
+138 2 FAIL packing: quads exhausted
+145 1 FAIL square: 169 is not available
+149 5 FAIL square: 169 is not available
+154 2 FAIL packing: quads exhausted
+170 2 FAIL packing: quads exhausted
+186 2 FAIL packing: quads exhausted
+202 2 FAIL packing: quads exhausted
+218 2 FAIL packing: quads exhausted
+234 2 FAIL packing: quads exhausted
+250 2 FAIL packing: quads exhausted
+385 1 FAIL fine weight: 529 is not available
+389 5 FAIL fine weight: 529 is not available
+457 1 FAIL fine weight: 625 is not available
+461 5 FAIL fine weight: 625 is not available
+465 1 FAIL fine weight: 625 is not available
+469 5 FAIL fine weight: 625 is not available
+537 1 FAIL fine weight: 729 is not available
+541 5 FAIL fine weight: 729 is not available
+617 1 FAIL fine weight: 841 is not available
+621 5 FAIL fine weight: 841 is not available
+625 1 FAIL fine weight: 841 is not available
+629 5 FAIL fine weight: 841 is not available
+905 1 FAIL fine weight: 1225 is not available
+909 5 FAIL fine weight: 1225 is not available
+range 3..8000: 7883 ok, 115 failures; last failure 909; leftovers histogram {2: 812, 3: 324, 4: 1011, 5: 2668, 6: 2432, 7: 316, 8: 320}
