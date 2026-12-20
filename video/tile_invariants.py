@@ -7,6 +7,8 @@ exactly one place:
     "board"          still on the board / rack as an unassigned number
     "pool"           inside the exponent pool box
     "badge:<base>"   attached to <base> as its exponent badge
+    "tile" / "tile:<name>"
+                     grouped inside a movable tile / card (S07's column-3 tile)
     "ladder" / "ladder:<name>"
                      parked on a ladder diagram (S05's odd / even ladders)
 
@@ -63,19 +65,19 @@ class TileConservationError(AssertionError):
 
 def validate_location(location: str) -> str:
     """Return the normalized location string or raise ValueError."""
-    if location in ("board", "pool", "ladder"):
+    if location in ("board", "pool", "ladder", "tile"):
         return location
     if isinstance(location, str) and location.startswith("badge:"):
         base = location.split(":", 1)[1]
         if base.isdigit():
             return location
-    if isinstance(location, str) and location.startswith("ladder:"):
+    if isinstance(location, str) and location.startswith(("ladder:", "tile:")):
         name = location.split(":", 1)[1]
         if name and all(ch.isalnum() or ch in "_-" for ch in name):
             return location
     raise ValueError(
         f"invalid tile location {location!r}; expected 'board', 'pool', "
-        "'ladder:[:name]' or 'badge:<positive base>'"
+        "'ladder:[:name]', 'tile:[:name]' or 'badge:<positive base>'"
     )
 
 
@@ -88,8 +90,8 @@ def _normalize_registry(registry):
     if isinstance(registry, Mapping):
         keys = list(registry.keys())
         if keys and all(isinstance(k, str) for k in keys) and any(
-            k in ("board", "pool", "ladder") or k.startswith("badge:")
-            or k.startswith("ladder:") for k in keys
+            k in ("board", "pool", "ladder", "tile") or k.startswith("badge:")
+            or k.startswith("ladder:") or k.startswith("tile:") for k in keys
         ):
             # {location: [numbers]}
             for loc, nums in registry.items():
@@ -232,7 +234,9 @@ def selftest() -> None:
     ok = TileLedger(range(1, 5))
     ok.move(2, "pool")
     ok.move(3, "badge:1")
+    ok.move(4, "tile")
     assert ok.locations()[3] == "badge:1"
+    assert ok.locations()[4] == "tile"
 
     # duplicate: number 2 appears in pool and on the board
     dup = list(ok.entries) + [[2, "board"]]
