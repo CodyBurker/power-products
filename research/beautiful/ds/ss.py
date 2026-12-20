@@ -26,7 +26,7 @@ from math import isqrt
 from build import Fail, oddpart, runs_of, torque, verify
 
 
-def build_ss(n, sq_num=7, sq_den=8, even=False):
+def build_ss(n, sq_num=15, sq_den=16, even=False):
     N = 2 * n
     r8 = n % 8
     eps = 1 if n % 4 == 1 else 0
@@ -52,7 +52,7 @@ def build_ss(n, sq_num=7, sq_den=8, even=False):
     if eps:
         p = isqrt(sq_num * N // sq_den)
         if p % 2 == 0:
-            p -= 1                        # largest odd p with p^2 <= (7/8) N
+            p -= 1                        # largest odd p with p^2 <= (15/16) N (first runs: 7/8)
         cols[p] = cols[p][1:]
     L = {k: len(c) for k, c in cols.items()}
     if min(L.values()) < 3:

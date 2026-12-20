@@ -1,0 +1,1 @@
+SS (15/16, even orders), range 12001..40000 step 37: 757 ok, 0 failures []; COMPLETED
