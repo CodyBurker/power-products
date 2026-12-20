@@ -217,3 +217,12 @@ and its window; the shapes and places of fives and sixes; why the remainder is s
 for the notes (Δ + 39N + 14 against T·Δ ≥ 45N) and the crumb conventions.
 A cold review of `PATH_COINS_RULE.md` (a fresh reader, with an implementation test from the
 text alone) is running.
+
+### Cold review of the rule-balanced coins proof (≈ 08:11 UTC; `review/cold_coins_rule/`)
+A fresh reader, given only `n/PATH_COINS_RULE.md`, graded the 22 moves **D 10 / C 8 / F 4 /
+N 0** (no move "from nowhere") and wrote a builder from the text alone that reproduces the
+Lean layout's success set exactly (n = 11; every n ≥ 181; 129 of 178 below; re-run by the
+orchestrator). Least motivated: the sixes, the fives' shape and place, the change table and
+parity switch. "Moves 2–10 are one idea; it becomes a list at Moves 11–14 and at Move 20."
+Twelve defects of the text are listed for the manuscript (`review/cold_coins_rule/README.md`).
+Limits: one reviewer, an agent, not the staged four-hour protocol.

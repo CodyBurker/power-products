@@ -212,3 +212,8 @@ the session scratchpad, to be copied to `research/beautiful/review/`). Idle: LF,
 order at which the rule's hypotheses hold (`Small.rule_min`), with the displayed equation
 1^14·3^7·4^15·8^21·10^22·12^11 = 2^17·5^9·6^18·16^19·20^13; close-ups n = 14, 22, 37, 48.
 n = 11 shows almost no mechanism; n = 48 is the first order showing all. Waiting: cold review.
+
+**08:20 UTC — cold review done** (`review/cold_coins_rule/`): 22 moves graded D 10 / C 8 / F 4 /
+N 0; builder from the text alone reproduces the Lean success set; list of text defects for the
+manuscript. Running: Q round 2 (remove the three and the six of Q4 with a roomier tray; ≤ 75
+min). Then S2 and the M4 decision.
