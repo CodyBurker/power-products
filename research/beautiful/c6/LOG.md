@@ -111,7 +111,7 @@ First thoughts (paper, before any computation):
   Open: Lean layout / cover / room of the candidate (fork of Free6), blocking statement in
   CANDIDATE_FREE_COLUMN.md §9.
 
-## 05:50–07:20 UTC — second brief (orchestrator's items 1–5; synthesis round with B, D opened)
+## 05:46–06:05 UTC — second brief (orchestrator's items 1–5; synthesis round with B, D opened)
 
 * Item 1. **Fine weight**: a + 2b − 3c on the cells 2, 4 | 8 with v − 1, v, v + 1, v + 3
   (v = bottom of W) gives every |R| ≤ 11 (pool search: best pools of four within ±9 of v are

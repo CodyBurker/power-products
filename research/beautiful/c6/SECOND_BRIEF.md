@@ -28,7 +28,7 @@ them as a, b, c and the fourth on the cell 1:
 | 2 | v−1, v+3 | v+1 | v | | 8 | v+3, v+1 | v−1 | v |
 | 3 | v, v+3 | v+1 | v−1 | | 9 | v, v+3 | v−1 | v+1 |
 | 4 | v+1, v | v−1 | v+3 | | 10 | v+1, v+3 | v−1 | v |
-| 5 | v, v+1 | v−1 | v+3 | | 11 | v+3 (on 8), mirror of: v, v−1 on 2, 4 | | v+1 |
+| 5 | v, v+1 | v−1 | v+3 | | 11 | v, v−1 (the two sides exchanged) | v+3 | v+1 |
 
 (R = 0 is the identity 2^(v+3) · 4^v = 8^(v+1).) Three exponents on 2, 4, 8 alone do not give an
 interval (v−1, v, v+1: only ±1, ±4, ±5). Among the pools of four exponents within ±9 of a member v
