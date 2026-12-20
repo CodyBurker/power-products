@@ -185,25 +185,107 @@ namespace Params
 variable {P : Params} (B : Base P)
 include B
 
+/-- linear facts on `σ`, `τ` and the flags (no `mod`, no case splits for `omega`) -/
+theorem lite : 2 * P.n < 4 * P.σ ∧ 4 * P.σ ≤ 2 * P.n + 8 ∧ P.τ ≤ P.n ∧ P.n ≤ P.τ + 1 ∧
+    P.ε ≤ 1 ∧ P.ι ≤ 1 ∧ P.θ ≤ 1 ∧ P.zv ≤ 1 ∧ P.t6 ≤ 1 ∧ P.h ≤ 1 := by
+  have hs := B.sig; have ht := B.tau; have hn := B.n4096
+  have hh : P.h = (P.S + P.m + P.ι) % 2 := rfl
+  refine ⟨by omega, by omega, by omega, by omega, ?_, ?_, ?_, ?_, ?_, by omega⟩
+  · unfold Params.ε; split_ifs <;> omega
+  · unfold Params.ι; split_ifs <;> omega
+  · unfold Params.θ; split_ifs <;> omega
+  · unfold Params.zv; split_ifs <;> omega
+  · unfold Params.t6; split_ifs <;> omega
+
+/-- `σ`, `τ` are odd -/
+theorem par : P.σ % 2 = 1 ∧ P.τ % 2 = 1 := by
+  have hs := B.sig; have ht := B.tau; have hn := B.n4096
+  omega
+
+/-- the counts, linear in `tl` (no divisions) -/
+theorem lin : 4096 ≤ P.n ∧ 13 ≤ P.tl ∧ 8192 * P.tl ≤ 2 * P.n + 98304 ∧
+    60 * P.F ≤ 2 * P.n + 15 * P.tl + 120 ∧ 2 * P.n ≤ 60 * P.F + 15 * P.tl + 183 ∧
+    120 * P.H ≤ 2 * P.n + 30 * P.tl + 210 ∧ 2 * P.n ≤ 120 * P.H + 30 * P.tl + 337 ∧
+    12 * P.m ≤ 2 * P.n + 6 * P.tl + 30 ∧ 2 * P.n ≤ 12 * P.m + 6 * P.tl + 54 := by
+  obtain ⟨b1, -, -, b4, b5, b6, b7, b8, b9, b10, b11, -⟩ := B
+  refine ⟨b1, b4, b5, by omega, by omega, by omega, by omega, by omega, by omega⟩
+
 set_option hygiene false in
-/-- the base facts and the flags as hypotheses -/
-macro "base" : tactic => `(tactic| (obtain ⟨_b1, _b2, _b3, _b4, _b5, _b6, _b7, _b8, _b9, _b10, _b11, _b12, _b13, _b14, _b15, _b16, _b17⟩ := B; obtain ⟨_g1, _g2, _g3, _g4, _g5⟩ := flags P))
+/-- the linear facts as hypotheses -/
+macro "base" : tactic => `(tactic| (obtain ⟨_l1, _l2, _l3, _l4, _l5, _l6, _l7, _l8, _l9, _l10⟩ := lite B; obtain ⟨_b1, _b2, _b3, _b4, _b5, _b6, _b7, _b8, _b9⟩ := lin B))
 
-/-- `S` honest: `σ ≤ τ`, `2S = τ − σ + 2` -/
-theorem honest_S : P.σ + 2 ≤ P.τ ∧ 2 * P.S = P.τ - P.σ + 2 := by
+/-- `S` honest: `σ + 2 ≤ τ`, `2S + σ = τ + 2` -/
+theorem honest_S : P.σ + 2 ≤ P.τ ∧ 2 * P.S + P.σ = P.τ + 2 := by
   have : P.S = (P.τ - P.σ) / 2 + 1 := rfl
-  base; omega
-
-omit B in
-theorem h_le : P.h ≤ 1 := by
-  have : P.h = (P.S + P.m + P.ι) % 2 := rfl
+  have := par B; have := lite B; have := B.n4096
   omega
 
 /-- `c` honest: `S = c + m + ε + h + ι` -/
 theorem honest_c : P.c + P.m + P.ε + P.h + P.ι = P.S := by
-  have := honest_S B; have := h_le (P := P)
+  have := honest_S B
   have : P.c = P.S - (P.m + P.ε + P.h + P.ι) := rfl
   base; omega
+
+/-- `a` honest: `m = a + ι + c` -/
+theorem honest_a : P.a + P.ι + P.c = P.m := by
+  have := honest_S B; have := honest_c B
+  have : P.a = P.m - P.ι - P.c := rfl
+  base; omega
+
+/-- the clean linear equations of the layout (all honest) -/
+theorem clean : 2 * P.S + P.σ = P.τ + 2 ∧ P.c + P.m + P.ε + P.h + P.ι = P.S ∧
+    P.a + P.ι + P.c = P.m ∧
+    P.x0 = 2 * P.σ + 4 * P.a + 4 * P.ε ∧ P.bLow + 2 = 3 * P.σ + 2 * P.a ∧
+    P.y0 + 1 + 2 * P.t6 = P.x0 ∧ P.cS0 = P.σ + 2 * P.a + 2 * P.ε ∧
+    P.cB0 = P.τ + 2 + 2 * P.h ∧ P.r1Start = P.cS0 + 2 * P.c ∧
+    P.r1Len = P.c + 2 * P.h + 2 * P.ι ∧ P.r2Start = P.cB0 + 2 * P.c ∧
+    P.r3Start = P.y0 + 8 * P.H ∧ P.r4Start = 3 * P.σ + 4 * P.a + 2 ∧
+    P.wStart = P.x0 + 8 * P.H ∧ P.sF = P.σ + 2 * P.F ∧ P.e = P.σ + 2 * P.a := by
+  have h1 := honest_S B; have h2 := honest_c B; have h3 := honest_a B; have := lite B
+  have : P.bLow = 3 * P.σ + 2 * P.a - 2 := rfl
+  have : P.y0 = P.x0 - 1 - 2 * P.t6 := rfl
+  have : P.x0 = 2 * P.σ + 4 * P.a + 4 * P.ε := rfl
+  refine ⟨h1.2, h2, h3, rfl, by omega, by omega, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    rfl⟩
+
+set_option hygiene false in
+/-- `base` and `clean` as hypotheses -/
+macro "cbase" : tactic => `(tactic| (obtain ⟨_c1, _c2, _c3, _c4, _c5, _c6, _c7, _c8, _c9, _c10, _c11, _c12, _c13, _c14, _c15, _c16⟩ := clean B; base))
+
+/-- **P2** `a − F ≥ 1` (the A-triples exist; the parity switch triple `i = F`) -/
+theorem pos_P2 : P.F + 1 ≤ P.a := by
+  cbase; omega
+
+/-- **P3** `F ≥ 2` (the domino `D`) -/
+theorem pos_P3 : 2 ≤ P.F := by
+  base; omega
+
+/-- **P1** `c ≥ 2p + 3` and `c ≥ 2⌊√n⌋ + 1` (the square in R1); also `n ≤ 16c` -/
+theorem pos_P1 : 2 * P.p + 3 ≤ P.c ∧ 2 * Nat.sqrt P.n + 1 ≤ P.c ∧ P.n ≤ 16 * P.c := by
+  have hp := B.p64; have hs := B.psq
+  cbase; omega
+
+/-- **P4** `|R2| ≥ 0`: `r2Start ≤ y0` -/
+theorem pos_P4 : P.r2Start ≤ P.y0 := by
+  cbase; omega
+
+/-- **P5** `|R3| ≥ 4`: `r3Start + 8 ≤ bLow` -/
+theorem pos_P5 : P.r3Start + 8 ≤ P.bLow := by
+  cbase; omega
+
+/-- R4 is nonempty-or-empty honestly: `r4Start + 2θ ≤ N + 1` -/
+theorem pos_r4 : P.r4Start + 2 * P.θ ≤ 2 * P.n + 1 := by
+  cbase; omega
+
+/-- **P6** `|W| ≥ 3`: `2H + 3 ≤ c + h + ι` -/
+theorem pos_P6 : 2 * P.H + 3 ≤ P.c + P.h + P.ι := by
+  cbase; omega
+
+/-- **P7** `|R4| ≥ 2F − |W| + 3`, with `|R4| = (N + 1 − 2θ − r4Start)/2`, `|W| = c + h + ι − 2H`:
+`2·(2F + 3 + 2H) + r4Start + 2θ ≤ N + 1 + 2(c + h + ι)` -/
+theorem pos_P7 : 2 * (2 * P.F + 3 + 2 * P.H) + P.r4Start + 2 * P.θ ≤
+    2 * P.n + 1 + 2 * (P.c + P.h + P.ι) := by
+  cbase; omega
 
 end Params
 
