@@ -755,9 +755,41 @@ The flush layout (v3.1) is not better: CL's N2 holds (P is odd for every even n 
 
 ## 10. TESTED (exact; `proof_check.py`, `bounds.py`)
 
-RERUN IN PROGRESS for the Layout-aligned `proof_check.py` (commit 9ecb106):
-data/proof_check_layout_*.txt.
+All checks are exact integer computations. `lite.check` verifies the end-to-end criterion:
+1..2n used exactly once, and every prime's exponent balanced (via a smallest-prime-factor
+table). `proof_check.py` (commit 9ecb106, Layout-aligned) builds from the formulas of §3–§5
+only. Every numbered statement is an `assert` with its number. Nothing is retried.
 
-The superseded first version (commit ed67f59, G's own closure choices) passed every n in
-[4096, 30000]: data/proof_check_4096_30000.txt, "range 4096..30000 step 1: 25905 values of n,
-ALL CHECKS PASSED".
+| run | range | result | completion line |
+|---|---|---|---|
+| main (Layout-aligned) | every n in [4096, 30000], all n mod 8 | ALL CHECKS PASSED (25905 values) | data/proof_check_layout_4096_30000.txt: "range 4096..30000 step 1: 25905 values of n, ALL CHECKS PASSED", "EXIT 0" |
+| samples | n = 30001 + 9973j ≤ 10^6; [999993, 10^6]; [524281, 524296]; [262137, 262152] | see file (rerun after a timeout kill) | data/proof_check_layout_samples.txt |
+| below threshold | every n in [2048, 4095] | see file | data/proof_check_layout_2048_4095.txt |
+| superseded first version (ed67f59; G's own closure choices) | every n in [4096, 30000] | ALL CHECKS PASSED | data/proof_check_4096_30000.txt |
+| margins | `bounds.py` (13), (12), (12 --sharp) | ALL INEQUALITIES PROVED FOR N ≥ 8192 (and ≥ 4096) | stdout, reproduced in §4.2/§7.3 |
+
+**Main-run statistics.**
+
+* The window quad was used 12953 times, and the parity switch 12953 times. The counts are equal;
+  this is observed, not explained.
+* The largest number of re-cuts was k = 125.
+* The hole pair occurs only for n ≡ 1 (mod 8) (3238 times), never for n ≡ 5. This confirms CL's
+  remark.
+
+**Exact minimum margins over [4096, 30000]** (value, n):
+
+| quantity | minimum | at n |
+|---|---|---|
+| B1 = 10K − κ | 2000 | 4105 |
+| B2 = K − 2 | 334 | 4105 |
+| B3 = min(c − N/32, c − 120) | 82 | 4098 |
+| P1 | 209 | 4098 |
+| P2 | 203 | 4100 |
+| P3 | 134 | 4102 |
+| P4 | 338 | 4116 |
+| P5 | 402 | 4097 |
+| P6 | 201 | 4097 |
+| P7 = \|R4\| | 328 | 4106 |
+| hsmall = 10K + Σ_small − 15N | ≥ 946275 | — |
+
+Every exact minimum exceeds the paper lower bounds of §4.2 and §7.3 at N = 8192.

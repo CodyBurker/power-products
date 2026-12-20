@@ -131,4 +131,9 @@ was ~23:15–23:30 UTC)
 * Observations: hole pair only for n ≡ 1 (mod 8); window-quad count = parity-switch count over
   the range (unexplained).
 * PROOF.md §0–§10 pushed in three commits; TILING3: LN correction + G1–G4 status paragraph.
+* Slide/Layout.lean appeared on exp/slide-lean (36bce07). Its closure choices differ from my first
+  draft (per-run AP quads + leftover pairing; re-cuts = first AP quads; hole pair last in pairs4;
+  LN's block orders; M = 15N). Realigned proof_check.py, bounds.py (B3 for M = 15N; P7 now only
+  |R4| ≥ 0) and PROOF.md §3.2, §5.3–§5.5, §7, §8, §9. Sweep [4096, 30000] rerun: all pass.
+  Binding margin now B3 (69.8 at N = 8192).
 

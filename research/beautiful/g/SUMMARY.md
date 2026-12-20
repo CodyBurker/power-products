@@ -13,8 +13,11 @@
   Σ over C-triples ≥ 4c² > 2N. §8 maps every hypothesis of `solution_of_inventory_unsorted`.
 * **TESTED** (`proof_check.py`, built from PROOF.md formulas alone, every numbered statement
   asserted, exact end-to-end check): every n in [4096, 30000], all pass
-  (data/proof_check_4096_30000.txt, "25905 values of n, ALL CHECKS PASSED"); samples to 10^6 and
-  [2048, 4095] in data/proof_check_samples.txt, data/proof_check_2048_4095.txt.
+  (data/proof_check_layout_4096_30000.txt, "25905 values of n, ALL CHECKS PASSED"); samples to 10^6 and
+  [2048, 4095] in data/proof_check_layout_samples.txt, data/proof_check_layout_2048_4095.txt.
+* PROOF.md, proof_check.py and bounds.py were realigned with LA's authoritative `Slide/Layout.lean`
+  (per-run AP quads, pairs4 order, re-cuts from apA, LN block orders, M = 15N; B3: c ≥ N/32, c ≥ 120).
+  Main sweep rerun: all pass. No disagreement Layout ↔ CL §4.1 ↔ PROOF.md beyond these documented choices.
 * No flaw found in CL's construction; the flush layout (v3.1) is not better (CL N2 confirmed).
 * TILING3 §1 corrected: #bases − #exponents = 0, −2, +2, 0 (LN).
 
@@ -22,8 +25,9 @@
 
 | result | implementation (commit) | parameters | search | range | failures | completion line |
 |---|---|---|---|---|---|---|
-| slide design, PROOF.md | `proof_check.py` @ ed67f59 | none (formulas) | no | every n in [4096, 30000] | 0 | data/proof_check_4096_30000.txt: "range 4096..30000 step 1: 25905 values of n, ALL CHECKS PASSED" / "EXIT 0" |
-| margins | `bounds.py` @ a884b2f | C3 Lean constants | — | all N ≥ 8192 (symbolic) | 0 | "ALL INEQUALITIES PROVED FOR N >= 8192" |
+| slide design, PROOF.md, first version (G's closure choices; superseded) | `proof_check.py` @ ed67f59 | none (formulas) | no | every n in [4096, 30000] | 0 | data/proof_check_4096_30000.txt: "range 4096..30000 step 1: 25905 values of n, ALL CHECKS PASSED" / "EXIT 0" |
+| slide design aligned with Slide/Layout.lean | `proof_check.py` @ 9ecb106 | none | no | every n in [4096, 30000] | 0 | data/proof_check_layout_4096_30000.txt: same line, "EXIT 0" |
+| margins | `bounds.py` @ 9ecb106 | C3 Lean constants | — | all N ≥ 8192 (symbolic) | 0 | "ALL INEQUALITIES PROVED FOR N >= 8192" |
 
 ## Round 3 — Tiling v3.1 (`TILING3.md`, `tiling3.py`)
 

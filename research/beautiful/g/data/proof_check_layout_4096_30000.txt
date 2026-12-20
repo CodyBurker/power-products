@@ -8,3 +8,24 @@
 12000 ok
 13000 ok
 14000 ok
+15000 ok
+16000 ok
+17000 ok
+18000 ok
+19000 ok
+20000 ok
+21000 ok
+22000 ok
+23000 ok
+24000 ok
+25000 ok
+26000 ok
+27000 ok
+28000 ok
+29000 ok
+30000 ok
+range 4096..30000 step 1: 25905 values of n, ALL CHECKS PASSED
+  window quad used 12953 times; parity switch 12953 times; max re-cut blocks k = 125; hole pair by n mod 8: {0: 0, 1: 3238, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+  min hsmall margin (10K + sum_small - M, M = 15N) = 946275; min (10K - kappa) = 2000
+  exact minimum margins (value, n): {'B1': (2000, 4105), 'B2': (334, 4105), 'B3': (82, 4098), 'P1': (209, 4098), 'P2': (203, 4100), 'P3': (134, 4102), 'P4': (338, 4116), 'P5': (402, 4097), 'P6': (201, 4097), 'P7': (328, 4106)}
+EXIT 0
