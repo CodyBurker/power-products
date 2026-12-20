@@ -174,3 +174,33 @@ and return to the Lean-verified M4a example for the full construction.
 - Before sign-off, time a read-through with the planned pauses, record the runtime,
   and have an independent reviewer check narration, visuals and Lean references
   against the same verified version of the proof.
+
+## Orchestrator's alignment with strategic adjustment 5 (2026-12-20 04:15 UTC)
+
+State when the adjustment arrived: M6 done for the three-slide baseline (`power_products_slide`,
+exp/slide-lean 1d9d65b) and Free Sixes verified (`power_products_free6`, exp/free6-lean 2307610);
+both audited by the orchestrator, records in LEAN_MAP.md §0.
+
+Order of work from here (adjustment 5 wins where earlier schedules differ):
+1. **M4 — elegance review before production.** (a) N (Fable, resumed): discovery paths of both
+   verified versions derived from the Lean definitions, same worked example, tags CHOICE /
+   CONSTANT / EXCEPTION / HIDDEN, tally and recommendation, reviewer packet. (b) Fresh cold
+   reviewers (one per version) reconstruct the moves from the puzzle with the packet. (c) DS
+   (Fable): is a deeper, simpler, more intuitive construction realistically discoverable — leads:
+   free fives / one triple family, a uniform rule for the count exceptions, avoiding the window
+   quad, balance by symmetry, lowering the threshold 4096 (small cases are hidden work).
+   (d) Orchestrator: hidden-work count, decision in ELEGANCE_SCORECARD.md (chosen verified
+   version, alternatives, reviewer findings, reasons to continue or stop). A further
+   simplification is pursued when it removes a concept, motivates a hard step or helps the
+   picture; each replacement is verified in Lean before adoption; stop when proposals only
+   relocate complexity.
+2. **M4a — smallest faithful Lean-verified worked example.** EX (Opus, exp/example-lean): search
+   table (exact rules: n = 39 found by N; variants toward n ≤ 20), Lean chain rules → tiles →
+   placement → pairs → equal products for the displayed example, animator's trace, close-ups for
+   inactive steps. Rechecked if M4 changes the construction.
+3. **Clean-up of the chosen version** into a standalone Lean library (Free6 currently imports the
+   reusable half of Slide and carries six names of the six block) — after the M4 decision.
+4. **M5** manuscript and storyboard, **M5a** `EXPLAINER_SCRIPT.md` + `MANIM_PLAN.md`, derived from
+   the chosen verified version and the verified example; independent read-through and Lean
+   reference check before sign-off.
+Deferred by the owner: counting distinct solutions (Friedman's second question).
