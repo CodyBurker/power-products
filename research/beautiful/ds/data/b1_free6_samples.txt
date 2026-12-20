@@ -1,0 +1,2 @@
+B1 free sixes, range 8001..40000 step 37: 865 ok, 0 failures []; COMPLETED
+B1 free sixes, range 40001..300000 step 4001: 65 ok, 0 failures []; COMPLETED

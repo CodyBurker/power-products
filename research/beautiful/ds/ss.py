@@ -284,6 +284,7 @@ def build_ss(n, sq_num=7, sq_den=8, even=False):
         for j, (e_, s) in enumerate(it['tile']):
             (lhs if s * it['side'] > 0 else rhs).append((col[it['pos'] + j], e_))
     info['counts'] = dict(triples=counts[3], fives=counts[1], sixes=counts[2], quads=len(quads))
+    info['_items'], info['_cols'], info['_fixed'] = items, cols, fixed      # for example.py
     return lhs, rhs, info
 
 
