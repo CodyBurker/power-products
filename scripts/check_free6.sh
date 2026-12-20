@@ -8,8 +8,8 @@
 #   (b) the modules of Free6/ build (and, with --full, the library PowerProductsFree6, which
 #       needs the certificate library for 3 <= n <= 4099);
 #   (c) no sorry / admit / native_decide / axiom declarations / implemented_by / @[extern] /
-#       unsafe / partial def in Free6/** (except the test harness Free6/Test.lean, which is not
-#       imported by any proof) and PowerProductsFree6.lean;
+#       unsafe / partial def in Free6/** and PowerProductsFree6.lean (comments, docstrings and
+#       string literals are stripped before the scan);
 #   (d) `#print axioms` of the main theorems and of every theorem of Free6/** shows only
 #       propext, Classical.choice, Quot.sound;
 #   (e) the seven obligations are proved (`Slide.count_obl`, `Slide.pack_obl`, `Slide.board_obl`,
@@ -84,7 +84,7 @@ if [ "$FULL" = 1 ]; then
 fi
 
 echo "== (c) placeholder scan"
-SCAN=(); for f in "${BD[@]}"; do [ "$f" = "Free6/Test.lean" ] || SCAN+=("$f"); done
+SCAN=("${BD[@]}")
 [ -f PowerProductsFree6.lean ] && SCAN+=(PowerProductsFree6.lean)
 python3 - "${SCAN[@]}" <<'PY' || fail "prohibited construct found"
 import re, sys
@@ -118,10 +118,7 @@ for f in sys.argv[1:]:
             print(f"{f}:{k}: {line.strip()}"); found = True
 sys.exit(1 if found else 0)
 PY
-echo "   ok: ${#SCAN[@]} files clean (Free6/Test.lean is a test harness, imported by no proof, not scanned)"
-for f in "${SCAN[@]}"; do
-  if grep -q '^import Free6.Test' "$f"; then fail "$f imports the test harness"; fi
-done
+echo "   ok: ${#SCAN[@]} files clean"
 
 echo "== (d) axiom audit"
 AUDIT="$(mktemp --suffix=.lean)"; trap 'rm -f "$AUDIT"' EXIT
