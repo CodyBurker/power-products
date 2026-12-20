@@ -495,19 +495,30 @@ theorem use_cols3 (n r p : ℕ) {k : ℕ} (hk : k ∈ cols3 (2 * n)) :
   have h1 : k ≠ 1 := by have := mem_cols3.1 hk; omega
   simp [use, start, h1]
 
+/-- usable height of a column `m ≥ 3`: it does not depend on the crumbs -/
+def use3 (n p k : ℕ) : ℕ := height (2 * n) k - (if dn n = 1 ∧ k = p then 1 else 0)
+
+/-- the demand of the columns `m ≥ 3` does not depend on the number of crumbs -/
+theorem classCount_use (n r p j : ℕ) :
+    classCount (use n r p) (cols3 (2 * n)) j = classCount (use3 n p) (cols3 (2 * n)) j := by
+  unfold classCount
+  refine List.countP_congr fun k hk => ?_
+  rw [use_cols3 n r p hk, use3]
+
 /-- **The frame theorem for the free column with crumbs.** `cr` = the crumbs (in the order of
 their cells `1, 2, 4, …`), `p` = the root of the square (used only when `d = −1`). Given room,
 an inventory that meets the demand of the columns `m ≥ 3`, exponents that are exactly the frame's
 (with the corrections for `d = ±1`), and a scale that absorbs the crumbs' torque as an offset,
 there is a solution. The pieces' validity, `huse`, `hcount`, the reduction of `hnum`, and the
-class of column 1 are discharged here. -/
+class of column 1 are discharged here. The demand (`c3`, `c5`, `c6`) is stated with `use3`, which
+does not depend on the crumbs. -/
 theorem solution_of_crumbs (n : ℕ) (hn : 2 ≤ n) (p : ℕ) (cr : List ℕ)
     (hroom : Room n cr.length p) (T3 T5 T6 Q : List Block)
     (l3 : ∀ b ∈ T3, b.length = 3) (l5 : ∀ b ∈ T5, b.length = 5) (l6 : ∀ b ∈ T6, b.length = 6)
     (l4 : ∀ b ∈ Q, b.length = 4)
-    (c3 : T3.length = classCount (use n cr.length p) (cols3 (2 * n)) 3)
-    (c5 : T5.length = classCount (use n cr.length p) (cols3 (2 * n)) 1)
-    (c6 : T6.length = classCount (use n cr.length p) (cols3 (2 * n)) 2)
+    (c3 : T3.length = classCount (use3 n p) (cols3 (2 * n)) 3)
+    (c5 : T5.length = classCount (use3 n p) (cols3 (2 * n)) 1)
+    (c6 : T6.length = classCount (use3 n p) (cols3 (2 * n)) 2)
     (hexps : ((T3 ++ T5 ++ T6 ++ Q).flatMap (List.map Prod.fst) ++ cr ++
         (if dn n = 1 then [p ^ 2, n, 2 * n] else [])).Perm
       ((if up n = 1 then [2 ^ Nat.log 2 (2 * n)] else []) ++ frameExps (2 * n)))
@@ -519,7 +530,8 @@ theorem solution_of_crumbs (n : ℕ) (hn : 2 ≤ n) (p : ℕ) (cr : List ℕ)
     (hpar : Even ((F.map (wsum 0)).sum + (torque cr : ℤ))) :
     Nonempty (Solution n) := by
   refine solution_of_free_column n hn (start n cr.length p) (use n cr.length p) T3 T5 T6 Q
-    (pieces n p cr) (pack hroom) l3 l5 l6 l4 c3 c5 c6 (board_count cr hn hroom)
+    (pieces n p cr) (pack hroom) l3 l5 l6 l4 (by rw [classCount_use]; exact c3)
+    (by rw [classCount_use]; exact c5) (by rw [classCount_use]; exact c6) (board_count cr hn hroom)
     (hnum_of_exps cr hn hroom _ hexps) (pieces_valid n p cr) F Qa xs hsplit hF hQ hK hg ?_ ?_
   · rw [pieces_excess, abs_of_nonneg (by positivity)]; exact hE
   · rw [pieces_excess]; exact hpar
