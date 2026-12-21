@@ -1,0 +1,243 @@
+{
+  "source": "exact integer arithmetic (video/s22/make_data.py) from research/beautiful/explainer/data_n11.json, data_n3.json, data_room_n4096.json; n = 11 is LEAN literals (exp/example-coins @ a12a6ee)",
+  "n11": {
+    "n": 11,
+    "N": 22,
+    "lhs": [
+      [
+        1,
+        14
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        15
+      ],
+      [
+        8,
+        21
+      ],
+      [
+        10,
+        22
+      ],
+      [
+        12,
+        11
+      ]
+    ],
+    "rhs": [
+      [
+        2,
+        17
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        16,
+        19
+      ],
+      [
+        20,
+        13
+      ]
+    ],
+    "bases": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20
+    ],
+    "exponents": [
+      7,
+      9,
+      11,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      21,
+      22
+    ],
+    "product_digits": 66,
+    "prime_tallies": {
+      "3": {
+        "left": 18,
+        "right": 18
+      },
+      "5": {
+        "left": 22,
+        "right": 22
+      },
+      "2": {
+        "left": 137,
+        "right": 137
+      }
+    },
+    "column3": {
+      "cells": [
+        {
+          "cell": 3,
+          "level": 0,
+          "exp": 7,
+          "side": "L"
+        },
+        {
+          "cell": 6,
+          "level": 1,
+          "exp": 18,
+          "side": "R"
+        },
+        {
+          "cell": 12,
+          "level": 2,
+          "exp": 11,
+          "side": "L"
+        }
+      ],
+      "signed_sum": 0,
+      "torque": 4,
+      "contributions": [
+        0,
+        -18,
+        22
+      ],
+      "slid_cells": [
+        {
+          "cell": 3,
+          "level": 1,
+          "exp": 7,
+          "side": "L"
+        },
+        {
+          "cell": 6,
+          "level": 2,
+          "exp": 18,
+          "side": "R"
+        },
+        {
+          "cell": 12,
+          "level": 3,
+          "exp": 11,
+          "side": "L"
+        }
+      ],
+      "slid_contributions": [
+        7,
+        -36,
+        33
+      ],
+      "slid_torque": 4
+    },
+    "column_torques": {
+      "1": 0,
+      "3": 4,
+      "5": -4
+    },
+    "column_cells": {
+      "1": [
+        {
+          "cell": 1,
+          "level": 0,
+          "exp": 14,
+          "side": "L"
+        },
+        {
+          "cell": 2,
+          "level": 1,
+          "exp": 17,
+          "side": "R"
+        },
+        {
+          "cell": 4,
+          "level": 2,
+          "exp": 15,
+          "side": "L"
+        },
+        {
+          "cell": 8,
+          "level": 3,
+          "exp": 21,
+          "side": "L"
+        },
+        {
+          "cell": 16,
+          "level": 4,
+          "exp": 19,
+          "side": "R"
+        }
+      ],
+      "3": [
+        {
+          "cell": 3,
+          "level": 0,
+          "exp": 7,
+          "side": "L"
+        },
+        {
+          "cell": 6,
+          "level": 1,
+          "exp": 18,
+          "side": "R"
+        },
+        {
+          "cell": 12,
+          "level": 2,
+          "exp": 11,
+          "side": "L"
+        }
+      ],
+      "5": [
+        {
+          "cell": 5,
+          "level": 0,
+          "exp": 9,
+          "side": "R"
+        },
+        {
+          "cell": 10,
+          "level": 1,
+          "exp": 22,
+          "side": "L"
+        },
+        {
+          "cell": 20,
+          "level": 2,
+          "exp": 13,
+          "side": "R"
+        }
+      ]
+    },
+    "torque_order": [
+      "3",
+      "5",
+      "1"
+    ],
+    "total_torque": 0
+  },
+  "ranges": {
+    "min_n": 3,
+    "max_small": 4095,
+    "boundary": 4096,
+    "cert_count": 4093,
+    "cert_count_formula": "boundary - 1 - min_n + 1"
+  }
+}
