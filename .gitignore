@@ -23,3 +23,6 @@ build/
 .cache/
 tmp/
 data/tmp/
+
+# Rendered video output (master MP4, parts, contact sheet)
+output/

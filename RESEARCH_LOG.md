@@ -1149,3 +1149,11 @@ check_certs.sh pass; axioms propext, Classical.choice, Quot.sound. Write-up: FIN
 Recorded the [sum exchange](research/beautiful/PAIRED_FIVES.md) and its worked
 example. The local argument is PAPER pending Lean verification. Global coverage
 and the cost to the balancing bank remain OPEN. No proof changes.
+
+## 2026-12-21 — Explainer master cut stitched
+
+Stitched the 21 scene preview files (S02+S03 combined) into `output/PowerProducts_explainer_1080p.mp4`
+(1920x1080, 60 fps CFR, H.264 High, AAC 48 kHz stereo, +1 dB uniform gain, chapters, faststart):
+21:50.883, 143 MiB. Script timing totals 22:33; 20 of 21 segments deviate >1 s (total -42.1 s);
+all inputs present and valid. Script `video/stitch_master.py`, notes `video/STITCH_NOTES.md`.
+Master and contact sheet are gitignored under `output/`.
