@@ -116,7 +116,7 @@ LABEL_Y = 2.02
 BRACKET_Y = 2.52
 BANNER_Y = 2.95
 
-TICK_LABEL_Y = 0.30
+TICK_LABEL_Y = 0.24
 
 CARD_CY = -2.08
 CARD_H = 3.55
@@ -376,21 +376,21 @@ class S20Preview(Scene):
                      stroke_color=INK, stroke_width=2.2, stroke_opacity=0.85)
             self.ticks.add(t)
             if val == LO:
-                lab = MathTex(str(LO), font_size=30, color=INK)
+                lab = MathTex(str(LO), font_size=40, color=INK)
             elif is_cut:
-                lab = MathTex(str(CUTOFF), font_size=30, color=INK)
+                lab = MathTex(str(CUTOFF), font_size=40, color=INK)
             else:
                 k = int(round(math.log10(val)))
-                lab = MathTex(f"10^{{{k}}}", font_size=30, color=INK)
+                lab = MathTex(f"10^{{{k}}}", font_size=40, color=INK)
             lab.move_to([x, TICK_LABEL_Y, 0])
             self._reg(lab)
             self.tick_labels[val] = lab
             self.ticks.add(lab)
-        self.inf_label = MathTex(r"\infty", font_size=34, color=INK)
+        self.inf_label = MathTex(r"\infty", font_size=40, color=INK)
         self.inf_label.move_to([6.30, TICK_LABEL_Y, 0])
         self._reg(self.inf_label)
         self.ticks.add(self.inf_label)
-        self.log_cap = caption("log scale", size=21, color=MUTED)
+        self.log_cap = caption("log scale", size=23, color=MUTED)
         self.log_cap.move_to([X_LO + 0.10, 1.42, 0], aligned_edge=LEFT)
         self._reg(self.log_cap)
 
@@ -563,12 +563,12 @@ class S20Preview(Scene):
         ).move_to([cx, CARD_CY, 0])
         self._reg(frame, "backdrop")
 
-        mtex = MathTex("n", "=", str(n), font_size=30)
+        mtex = MathTex("n", "=", str(n), font_size=32)
         mtex[0].set_color(BLUE)
         mtex[1].set_color(MUTED)
         mtex[2].set_color(GOLD)
-        chk = caption("✓", size=24, color=GREEN, weight="BOLD")
-        tag = caption(L.CHECK_TAG, size=24, color=INK)
+        chk = caption("✓", size=26, color=GREEN, weight="BOLD")
+        tag = caption(L.CHECK_TAG, size=26, color=INK)
         title = VGroup(mtex, chk, tag).arrange(RIGHT, buff=0.16)
         title.move_to([cx, TITLE_Y, 0])
         self._reg(title)
@@ -585,11 +585,11 @@ class S20Preview(Scene):
             tokens[m] = tok
 
         footer = VGroup(
-            caption("rule works", size=22, color=GREEN, weight="BOLD"),
-            caption("·", size=22, color=MUTED),
-            caption(f"{ex['count_bases']} bases", size=22, color=BLUE, weight="BOLD"),
-            caption("·", size=22, color=MUTED),
-            caption(f"{ex['count_exps']} exponents", size=22, color=GOLD, weight="BOLD"),
+            caption("rule works", size=24, color=GREEN, weight="BOLD"),
+            caption("·", size=24, color=MUTED),
+            caption(f"{ex['count_bases']} bases", size=24, color=BLUE, weight="BOLD"),
+            caption("·", size=24, color=MUTED),
+            caption(f"{ex['count_exps']} exponents", size=24, color=GOLD, weight="BOLD"),
         ).arrange(RIGHT, buff=0.10).move_to([cx, FOOTER_Y, 0])
         self._reg(footer)
 
@@ -637,7 +637,7 @@ class S20Preview(Scene):
                          fill_opacity=1.0, stroke_width=0)
         self.dot_a.set_stroke(BG, width=1.5)
         self._reg(self.dot_a)
-        self.axis_lab_a = MathTex(str(card11["n"]), font_size=30, color=GOLD)
+        self.axis_lab_a = MathTex(str(card11["n"]), font_size=40, color=GOLD)
         self.axis_lab_a.move_to([x_a, TICK_LABEL_Y, 0])
         self._reg(self.axis_lab_a)
         t_eleven = self._cue("S20_L4a", ["eleven", "eleventh", "11"], 0.55)
@@ -689,7 +689,7 @@ class S20Preview(Scene):
                          fill_opacity=1.0, stroke_width=0)
         self.dot_b.set_stroke(BG, width=1.5)
         self._reg(self.dot_b)
-        self.axis_lab_b = MathTex(str(n_b), font_size=30, color=GOLD)
+        self.axis_lab_b = MathTex(str(n_b), font_size=40, color=GOLD)
         self.axis_lab_b.move_to([x_b, TICK_LABEL_Y, 0])
         self._reg(self.axis_lab_b)
         self._play_at(max(self._now() + 0.02, t4d + 0.05),
